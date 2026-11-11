@@ -123,6 +123,8 @@ def main():
         source_sha256=sha(__file__),
         limitations=['A small number of held-out configurations cannot support strong OOD conclusions.',
             'Initial-condition seeds are not independent physical configurations or PhysX internal RNG seeds.',
+            'Candidate actions execute left then right after verified explicit-state restoration; '
+                'unexposed solver caches are not restored, so action-order effects are not ruled out.',
             'Symmetric candidate outcomes cannot establish left-versus-right information advantage.'])
     write(target,result)
     report = ROOT/'research/round4070_comprehensive_traversability/sim5090_v2'/(args.name.upper()+'.json')

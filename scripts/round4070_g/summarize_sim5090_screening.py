@@ -62,7 +62,11 @@ def summarize(run, cohort_path):
             screening.append(row)
             if metric['split']=='test' and metric['target']=='overall':
                 ablations.append(row)
-        per_scene.extend(dict(identity, **metric) for metric in result['per_scene'])
+        for metric in result['per_scene']:
+            row = dict(identity, **metric)
+            if result['method']=='M0':
+                row.update(brier='', ece='')
+            per_scene.append(row)
         uncertainty = result['uncertainty']
         ood.append(dict(identity, train_configurations=cohort['role_counts']['train']['configurations'],
             test_configurations=cohort['role_counts']['test']['configurations'],
@@ -117,6 +121,7 @@ def summarize(run, cohort_path):
         limitations=['Training seeds are repeated fits on the same test episodes, not new physical samples.',
             'Abstentions count against coverage-aware balanced accuracy.',
             'M0 scores are fixed three-valued decisions; Brier/ECE are not reported as probability calibration.',
+            'Left-then-right action order and unexposed solver caches limit causal interpretation of side differences.',
             'No asymmetric test outcomes means left/right choice cannot be assessed.'],
         source_sha256=sha(__file__),
         raw_results=[dict(path=r['raw_result_path'],sha256=r['raw_result_sha256']) for r in results])
