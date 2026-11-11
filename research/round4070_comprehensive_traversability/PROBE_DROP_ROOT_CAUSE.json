@@ -1,0 +1,451 @@
+{
+  "source_run": "outputs/round4070_comprehensive_traversability/sim5090_v1/g1_safety/attempt10_both_force",
+  "raw_sha256": {
+    "synchronized_bilateral_diagnostic.npz": "a9a8740b7dbf4aa5858c540639b8e2ec3b38626a2569429265100652acbdc1ca",
+    "steps.json": "3c5fdc4c1fa6d9dd87881c44adc3a1289117a66fb9c6dcf8c20f1e43751ce3f9",
+    "video_quality.json": "959be96ed00fd05cd4407dc36b77a612a7793367bc7ec7d505036bbd71144309"
+  },
+  "video_time_mapping": "frame n at 10 fps -> source_indices[n] -> steps[index].time_s; state is sampled before the next controlled physics step",
+  "video_9s_source_index": 1800,
+  "video_9s_physics_s": 9.0,
+  "stop_step": 1794,
+  "stop_time_s": 8.97,
+  "stop_reason": "NATIVE_OBSTACLE_CONTACT_STOP",
+  "mechanical_contact": [
+    {
+      "step": 1794,
+      "hand": "left",
+      "force_w_n": [
+        -11.091766357421875,
+        0.023298444226384163,
+        0.008346893824636936
+      ],
+      "normal_force_sum_n": 11.091794967651367,
+      "minimum_separation_m": 3.7037043512100354e-05,
+      "contact_points": 3,
+      "point_positions_w": [
+        [
+          0.41842442750930786,
+          0.013787884265184402,
+          0.8174096345901489
+        ],
+        [
+          0.4199611246585846,
+          0.0066114068031311035,
+          0.84330153465271
+        ],
+        [
+          0.4187239408493042,
+          0.0031348615884780884,
+          0.8161582350730896
+        ]
+      ]
+    }
+  ],
+  "source_is_cloth": false,
+  "last_pre_stop_forward_mm": [
+    31.805217742919922,
+    35.51164245605469
+  ],
+  "stop_forward_mm": [
+    31.892417907714844,
+    35.640567779541016
+  ],
+  "stop_command_changes": [
+    {
+      "joint": "left_shoulder_pitch_joint",
+      "delta_rad": 0.057994067668914795
+    },
+    {
+      "joint": "left_shoulder_roll_joint",
+      "delta_rad": -0.00624656630679965
+    },
+    {
+      "joint": "left_shoulder_yaw_joint",
+      "delta_rad": -0.0024617065209895372
+    },
+    {
+      "joint": "left_elbow_joint",
+      "delta_rad": 0.028047263622283936
+    },
+    {
+      "joint": "left_wrist_roll_joint",
+      "delta_rad": 0.0021192189306020737
+    },
+    {
+      "joint": "left_wrist_pitch_joint",
+      "delta_rad": 0.09520241618156433
+    },
+    {
+      "joint": "left_wrist_yaw_joint",
+      "delta_rad": -0.0018734211334958673
+    },
+    {
+      "joint": "right_shoulder_pitch_joint",
+      "delta_rad": 0.05758786201477051
+    },
+    {
+      "joint": "right_shoulder_roll_joint",
+      "delta_rad": 0.007658021990209818
+    },
+    {
+      "joint": "right_shoulder_yaw_joint",
+      "delta_rad": 0.0035350765101611614
+    },
+    {
+      "joint": "right_elbow_joint",
+      "delta_rad": 0.027926743030548096
+    },
+    {
+      "joint": "right_wrist_roll_joint",
+      "delta_rad": -0.0008995537646114826
+    },
+    {
+      "joint": "right_wrist_pitch_joint",
+      "delta_rad": 0.09515149146318436
+    },
+    {
+      "joint": "right_wrist_yaw_joint",
+      "delta_rad": 0.002627367852255702
+    }
+  ],
+  "post_stop_300ms_drop_mm": [
+    39.99000930786133,
+    39.30270767211914
+  ],
+  "post_stop_tracking": [
+    {
+      "joint": "right_wrist_pitch_joint",
+      "max_error_rad": 0.12702855467796326
+    },
+    {
+      "joint": "left_wrist_pitch_joint",
+      "max_error_rad": 0.1261064112186432
+    },
+    {
+      "joint": "left_shoulder_pitch_joint",
+      "max_error_rad": 0.06709814071655273
+    },
+    {
+      "joint": "right_shoulder_pitch_joint",
+      "max_error_rad": 0.06600421667098999
+    },
+    {
+      "joint": "right_elbow_joint",
+      "max_error_rad": 0.04354250431060791
+    },
+    {
+      "joint": "left_elbow_joint",
+      "max_error_rad": 0.04337716102600098
+    }
+  ],
+  "post_stop_upper_projected_incoming_load_peak_ratio": 0.2410842329263687,
+  "post_stop_upper_unclipped_pd_proxy_peak_ratio": 0.24859917163848877,
+  "post_stop_base_displacement_peak_mm": 2.589553128927946,
+  "post_stop_base_tilt_peak_deg": 1.4442845582962036,
+  "post_stop_torso_rpy_minmax_deg": [
+    [
+      -0.6927972435951233,
+      1.513641595840454,
+      -6.3489203453063965
+    ],
+    [
+      -0.5272802710533142,
+      2.068446159362793,
+      -6.1370697021484375
+    ]
+  ],
+  "imu_note": "Original diagnostic did not log IMU angular velocity or acceleration. Orientation is actual recorded base/torso quaternion; no IMU values invented.",
+  "effort_note": "Incoming link-load projection and computed PD effort are proxies, not measured implicit drive torque. Native motor caps remained active; zero-filled drive query is not evidence of zero torque.",
+  "samples": [
+    {
+      "time_s": 8.9,
+      "step": 1780,
+      "phase": "bilateral_bounded_probe",
+      "hand_xyz_m": [
+        [
+          0.3021632730960846,
+          0.07116973400115967,
+          0.8414360284805298
+        ],
+        [
+          0.2802973687648773,
+          -0.1258765012025833,
+          0.8435619473457336
+        ]
+      ],
+      "hand_forward_from_probe_start_mm": [
+        30.423433303833008,
+        33.921897888183594
+      ],
+      "upper_tracking_peak_rad": 0.0955001562833786,
+      "upper_projected_incoming_load_peak_ratio": 0.17829737067222595,
+      "upper_unclipped_pd_proxy_peak_ratio": 0.19900982081890106,
+      "base_rpy_deg": [
+        -0.31820887327194214,
+        1.2009706497192383,
+        -5.205459117889404
+      ],
+      "torso_rpy_deg": [
+        -0.5816799998283386,
+        1.953632116317749,
+        -6.335554599761963
+      ],
+      "base_position_m": [
+        -0.060121096670627594,
+        0.010228067636489868,
+        0.7439320683479309
+      ]
+    },
+    {
+      "time_s": 8.965,
+      "step": 1793,
+      "phase": "bilateral_bounded_probe",
+      "hand_xyz_m": [
+        [
+          0.3035450577735901,
+          0.06965050846338272,
+          0.8427280187606812
+        ],
+        [
+          0.28188711404800415,
+          -0.1250838339328766,
+          0.844778299331665
+        ]
+      ],
+      "hand_forward_from_probe_start_mm": [
+        31.805217742919922,
+        35.51164245605469
+      ],
+      "upper_tracking_peak_rad": 0.09534161537885666,
+      "upper_projected_incoming_load_peak_ratio": 0.19095361232757568,
+      "upper_unclipped_pd_proxy_peak_ratio": 0.1931479424238205,
+      "base_rpy_deg": [
+        -0.31634941697120667,
+        1.2277754545211792,
+        -5.214420318603516
+      ],
+      "torso_rpy_deg": [
+        -0.5718956589698792,
+        2.001314163208008,
+        -6.350507736206055
+      ],
+      "base_position_m": [
+        -0.0605454258620739,
+        0.010229067876935005,
+        0.744013249874115
+      ]
+    },
+    {
+      "time_s": 8.97,
+      "step": 1794,
+      "phase": "coordinated_retract",
+      "hand_xyz_m": [
+        [
+          0.3036322593688965,
+          0.06956829130649567,
+          0.8428017497062683
+        ],
+        [
+          0.2820160388946533,
+          -0.1250191032886505,
+          0.8448673486709595
+        ]
+      ],
+      "hand_forward_from_probe_start_mm": [
+        31.892417907714844,
+        35.640567779541016
+      ],
+      "upper_tracking_peak_rad": 0.0,
+      "upper_projected_incoming_load_peak_ratio": 0.18693380057811737,
+      "upper_unclipped_pd_proxy_peak_ratio": 0.017095176503062248,
+      "base_rpy_deg": [
+        -0.31644299626350403,
+        1.2280068397521973,
+        -5.216624736785889
+      ],
+      "torso_rpy_deg": [
+        -0.5701752305030823,
+        2.0050573348999023,
+        -6.3489203453063965
+      ],
+      "base_position_m": [
+        -0.060580287128686905,
+        0.010232239030301571,
+        0.7440210580825806
+      ]
+    },
+    {
+      "time_s": 9.0,
+      "step": 1800,
+      "phase": "coordinated_retract",
+      "hand_xyz_m": [
+        [
+          0.3018101751804352,
+          0.07006020843982697,
+          0.8392989635467529
+        ],
+        [
+          0.2805129289627075,
+          -0.12475711107254028,
+          0.841708779335022
+        ]
+      ],
+      "hand_forward_from_probe_start_mm": [
+        30.070335388183594,
+        34.13745880126953
+      ],
+      "upper_tracking_peak_rad": 0.010195553302764893,
+      "upper_projected_incoming_load_peak_ratio": 0.07508338242769241,
+      "upper_unclipped_pd_proxy_peak_ratio": 0.08299407362937927,
+      "base_rpy_deg": [
+        -0.31917843222618103,
+        1.407535433769226,
+        -5.235476016998291
+      ],
+      "torso_rpy_deg": [
+        -0.546089231967926,
+        1.833835482597351,
+        -6.314730644226074
+      ],
+      "base_position_m": [
+        -0.060036640614271164,
+        0.010202394798398018,
+        0.7442923188209534
+      ]
+    },
+    {
+      "time_s": 9.1,
+      "step": 1820,
+      "phase": "coordinated_retract",
+      "hand_xyz_m": [
+        [
+          0.28628233075141907,
+          0.07637514173984528,
+          0.8077675104141235
+        ],
+        [
+          0.2645576000213623,
+          -0.12567314505577087,
+          0.8101030588150024
+        ]
+      ],
+      "hand_forward_from_probe_start_mm": [
+        14.542490005493164,
+        18.18212890625
+      ],
+      "upper_tracking_peak_rad": 0.0999956801533699,
+      "upper_projected_incoming_load_peak_ratio": 0.24036026000976562,
+      "upper_unclipped_pd_proxy_peak_ratio": 0.2474437654018402,
+      "base_rpy_deg": [
+        -0.33844590187072754,
+        1.05423903465271,
+        -5.204839706420898
+      ],
+      "torso_rpy_deg": [
+        -0.5987321734428406,
+        1.5556089878082275,
+        -6.137711524963379
+      ],
+      "base_position_m": [
+        -0.058839257806539536,
+        0.009813455864787102,
+        0.7445192337036133
+      ]
+    },
+    {
+      "time_s": 9.27,
+      "step": 1854,
+      "phase": "coordinated_retract",
+      "hand_xyz_m": [
+        [
+          0.2872578501701355,
+          0.07721420377492905,
+          0.8130372762680054
+        ],
+        [
+          0.26540809869766235,
+          -0.12733076512813568,
+          0.8155817985534668
+        ]
+      ],
+      "hand_forward_from_probe_start_mm": [
+        15.518009185791016,
+        19.03262710571289
+      ],
+      "upper_tracking_peak_rad": 0.09103734791278839,
+      "upper_projected_incoming_load_peak_ratio": 0.16133716702461243,
+      "upper_unclipped_pd_proxy_peak_ratio": 0.16596508026123047,
+      "base_rpy_deg": [
+        -0.3324328660964966,
+        1.2976875305175781,
+        -5.165560245513916
+      ],
+      "torso_rpy_deg": [
+        -0.6807165145874023,
+        2.034679889678955,
+        -6.1370697021484375
+      ],
+      "base_position_m": [
+        -0.06315387785434723,
+        0.010515241883695126,
+        0.7439728379249573
+      ]
+    },
+    {
+      "time_s": 9.3,
+      "step": 1860,
+      "phase": "coordinated_retract",
+      "hand_xyz_m": [
+        [
+          0.28737103939056396,
+          0.07646352797746658,
+          0.8148688673973083
+        ],
+        [
+          0.2657577395439148,
+          -0.12621049582958221,
+          0.8174299597740173
+        ]
+      ],
+      "hand_forward_from_probe_start_mm": [
+        15.63119888305664,
+        19.38226890563965
+      ],
+      "upper_tracking_peak_rad": 0.08444515615701675,
+      "upper_projected_incoming_load_peak_ratio": 0.16090896725654602,
+      "upper_unclipped_pd_proxy_peak_ratio": 0.16393518447875977,
+      "base_rpy_deg": [
+        -0.3072609007358551,
+        1.288732886314392,
+        -5.17564582824707
+      ],
+      "torso_rpy_deg": [
+        -0.6674202084541321,
+        1.9657447338104248,
+        -6.128783702850342
+      ],
+      "base_position_m": [
+        -0.06331878155469894,
+        0.01057035755366087,
+        0.7442529201507568
+      ]
+    }
+  ],
+  "continuous_command_control": {
+    "run": "outputs/round4070_comprehensive_traversability/sim5090_v2/g1/continuous_stop_control",
+    "stop_step": 1794,
+    "stop_time_s": 8.97,
+    "command_jump_peak_rad": 0.0,
+    "drop_300ms_each_hand_mm": [
+      0.0,
+      0.02944469451904297
+    ],
+    "maximum_hand_speed_300ms_mps": 0.036591604547268515,
+    "retract_return_error_m": [
+      0.00356702390126884,
+      0.0035577358212321997
+    ],
+    "raw_sha256": "c0e4b32c81d3c0c808630c1fe4237f4a7780674fa25acb714bbf640eca013f3d"
+  }
+}

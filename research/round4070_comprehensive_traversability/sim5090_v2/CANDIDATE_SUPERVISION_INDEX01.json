@@ -1,0 +1,299 @@
+{
+  "schema": "round4070-g.sim5090.candidate-supervision.v1",
+  "episodes": [
+    {
+      "run_id": "followup_board_left_s1_v35",
+      "physical_configuration_group": "fcfef4aa1b77470e00a0cdbc306cef12172148ba143d92605eeee91a36e59e3a",
+      "initial_condition_seed": 1,
+      "labels": {
+        "left": "BLOCKED",
+        "right": "LABEL_UNKNOWN",
+        "overall": "LABEL_UNKNOWN"
+      },
+      "supervision_mask": {
+        "left": true,
+        "right": false,
+        "overall": false
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": false,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": false,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_board_left_s1_v35/metadata.json",
+      "metadata_sha256": "6cd5c64ca813b4da3a975ebafa70268bd09d193e678a08481bbd2a623ab32b22",
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "followup_board_left_s2_v35",
+      "physical_configuration_group": "fcfef4aa1b77470e00a0cdbc306cef12172148ba143d92605eeee91a36e59e3a",
+      "initial_condition_seed": 2,
+      "labels": {
+        "left": "BLOCKED",
+        "right": "LABEL_UNKNOWN",
+        "overall": "LABEL_UNKNOWN"
+      },
+      "supervision_mask": {
+        "left": true,
+        "right": false,
+        "overall": false
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": false,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": true,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_board_left_s2_v35/metadata.json",
+      "metadata_sha256": "c473a20650ca6078ceb543faf0cd34079ba7a0d94b50f4ba84a304fefcce10e6",
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "followup_board_left_s3_v35",
+      "physical_configuration_group": "fcfef4aa1b77470e00a0cdbc306cef12172148ba143d92605eeee91a36e59e3a",
+      "initial_condition_seed": 3,
+      "labels": {
+        "left": "BLOCKED",
+        "right": "LABEL_UNKNOWN",
+        "overall": "LABEL_UNKNOWN"
+      },
+      "supervision_mask": {
+        "left": true,
+        "right": false,
+        "overall": false
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": false,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": true,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_board_left_s3_v35/metadata.json",
+      "metadata_sha256": "553f001d6efc6b632d3afff54d1aa9f9b2d0bdc21eacb796832d85ad76aa69cf",
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "followup_board_right_s1_v35",
+      "physical_configuration_group": "fcfef4aa1b77470e00a0cdbc306cef12172148ba143d92605eeee91a36e59e3a",
+      "initial_condition_seed": 1,
+      "labels": {
+        "left": "LABEL_UNKNOWN",
+        "right": "BLOCKED",
+        "overall": "LABEL_UNKNOWN"
+      },
+      "supervision_mask": {
+        "left": false,
+        "right": true,
+        "overall": false
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": false,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": true,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_board_right_s1_v35/metadata.json",
+      "metadata_sha256": "32dc34d3ce875c3593c3599daa71e4d1b0e7ce96ef70b8cb2b00c5c4180614d5",
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "followup_board_right_s2_v35",
+      "physical_configuration_group": "fcfef4aa1b77470e00a0cdbc306cef12172148ba143d92605eeee91a36e59e3a",
+      "initial_condition_seed": 2,
+      "labels": {
+        "left": "LABEL_UNKNOWN",
+        "right": "BLOCKED",
+        "overall": "LABEL_UNKNOWN"
+      },
+      "supervision_mask": {
+        "left": false,
+        "right": true,
+        "overall": false
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": false,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": true,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_board_right_s2_v35/metadata.json",
+      "metadata_sha256": "f53b493da8178d8deff33517678e307c2ce02acca16657077f1433503facc687",
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "followup_board_right_s3_v35",
+      "physical_configuration_group": "fcfef4aa1b77470e00a0cdbc306cef12172148ba143d92605eeee91a36e59e3a",
+      "initial_condition_seed": 3,
+      "labels": {
+        "left": "LABEL_UNKNOWN",
+        "right": "BLOCKED",
+        "overall": "LABEL_UNKNOWN"
+      },
+      "supervision_mask": {
+        "left": false,
+        "right": true,
+        "overall": false
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": false,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": true,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_board_right_s3_v35/metadata.json",
+      "metadata_sha256": "98e6a09ed7d39b47f762461c60e535ed3b7dab86b601270307a83e959127fec1",
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "followup_light_left_s1_v35",
+      "physical_configuration_group": "f9e9e43b4aa543b24249b98f14440cc8a98a71edfb11180533a64b2902ac972e",
+      "initial_condition_seed": 1,
+      "labels": {
+        "left": "PASSABLE",
+        "right": "LABEL_UNKNOWN",
+        "overall": "PASSABLE"
+      },
+      "supervision_mask": {
+        "left": true,
+        "right": false,
+        "overall": true
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": true,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": false,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_light_left_s1_v35/metadata.json",
+      "metadata_sha256": "07351ea6900189d73ec61e4856f60f651d1e1d1a9963e1eef949d7c38d18298e",
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "followup_light_left_s2_v35",
+      "physical_configuration_group": "f9e9e43b4aa543b24249b98f14440cc8a98a71edfb11180533a64b2902ac972e",
+      "initial_condition_seed": 2,
+      "labels": {
+        "left": "PASSABLE",
+        "right": "LABEL_UNKNOWN",
+        "overall": "PASSABLE"
+      },
+      "supervision_mask": {
+        "left": true,
+        "right": false,
+        "overall": true
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": true,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": true,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_light_left_s2_v35/metadata.json",
+      "metadata_sha256": "d1fc1cbfb552de2f8dbb1e604094cbb482f770999459fc39981be24a2f9b8382",
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "followup_light_left_s3_v35",
+      "physical_configuration_group": "f9e9e43b4aa543b24249b98f14440cc8a98a71edfb11180533a64b2902ac972e",
+      "initial_condition_seed": 3,
+      "labels": {
+        "left": "PASSABLE",
+        "right": "LABEL_UNKNOWN",
+        "overall": "PASSABLE"
+      },
+      "supervision_mask": {
+        "left": true,
+        "right": false,
+        "overall": true
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": true,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": true,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_light_left_s3_v35/metadata.json",
+      "metadata_sha256": "1f6e65383d4613996565696155189582f919840fac0eaebb943f66e998acc814",
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "followup_light_right_s1_v35",
+      "physical_configuration_group": "f9e9e43b4aa543b24249b98f14440cc8a98a71edfb11180533a64b2902ac972e",
+      "initial_condition_seed": 1,
+      "labels": {
+        "left": "LABEL_UNKNOWN",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "supervision_mask": {
+        "left": false,
+        "right": true,
+        "overall": true
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": true,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": true,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_light_right_s1_v35/metadata.json",
+      "metadata_sha256": "340ecb80a07acde317595043837e0fc7efa3860e759f0b239d34568781cb3bcb",
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "followup_light_right_s2_v35",
+      "physical_configuration_group": "f9e9e43b4aa543b24249b98f14440cc8a98a71edfb11180533a64b2902ac972e",
+      "initial_condition_seed": 2,
+      "labels": {
+        "left": "LABEL_UNKNOWN",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "supervision_mask": {
+        "left": false,
+        "right": true,
+        "overall": true
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": true,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": true,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_light_right_s2_v35/metadata.json",
+      "metadata_sha256": "485fca89a0effe17adc6f31569666852f5a3b6e24fe531639abdbc6fd742763b",
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "followup_light_right_s3_v35",
+      "physical_configuration_group": "f9e9e43b4aa543b24249b98f14440cc8a98a71edfb11180533a64b2902ac972e",
+      "initial_condition_seed": 3,
+      "labels": {
+        "left": "LABEL_UNKNOWN",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "supervision_mask": {
+        "left": false,
+        "right": true,
+        "overall": true
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": true,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": true,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_light_right_s3_v35/metadata.json",
+      "metadata_sha256": "e70d4804f99b89bcaedc89cb642ceb67c94d3d95afce493e7ceb55b04ecbb642",
+      "immutable_pilot_record_retained": true
+    }
+  ],
+  "eligible_bilateral_episodes_with_candidate_label": 12,
+  "candidate_label_counts": {
+    "BLOCKED": 6,
+    "PASSABLE": 6
+  },
+  "prospective_common_window_episodes": 10,
+  "independent_physical_configurations": 2,
+  "fully_labeled_left_right_overall": 0,
+  "overall_label_counts": {
+    "PASSABLE": 6
+  },
+  "train_configurations": 0,
+  "test_configurations": 0,
+  "screening_cohort_ready": false,
+  "scope": "Technical per-target supervision eligibility, not administrative approval. Each record has genuine synchronous left/right/body history and an executed selected-side outcome; UNKNOWN targets are masked. Retrospective interface diagnostics are separate from prospective evaluation. Physical configuration groups stay intact; no method ranking or OOD claim from this small cohort.",
+  "indexer_sha256": "0c8e0477c5b252247400f380ae36a540c82d4474f542fdd26b4bfe0e187c6874",
+  "raw_index_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/candidate_supervision_index01.json",
+  "raw_index_sha256": "96f09c738a48ef1527c93c1107d06fdc6738040bb31605fff7b70814cf01d725"
+}

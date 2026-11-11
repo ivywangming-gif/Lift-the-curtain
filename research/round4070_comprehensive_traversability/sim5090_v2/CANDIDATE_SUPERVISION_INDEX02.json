@@ -1,0 +1,525 @@
+{
+  "schema": "round4070-g.sim5090.candidate-supervision.v1",
+  "episodes": [
+    {
+      "run_id": "followup_board_left_s1_v35",
+      "physical_configuration_group": "ec1ddd416c15d7d025978d073680e38c675f139f7a350be2f3b16472d0cb1252",
+      "physical_group_contract": "SIM5090_PHYSICAL_FIELDS_ONLY_V1",
+      "original_export_physical_group": "fcfef4aa1b77470e00a0cdbc306cef12172148ba143d92605eeee91a36e59e3a",
+      "initial_condition_seed": 1,
+      "labels": {
+        "left": "BLOCKED",
+        "right": "LABEL_UNKNOWN",
+        "overall": "LABEL_UNKNOWN"
+      },
+      "supervision_mask": {
+        "left": true,
+        "right": false,
+        "overall": false
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": false,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": false,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_board_left_s1_v35/metadata.json",
+      "metadata_sha256": "6cd5c64ca813b4da3a975ebafa70268bd09d193e678a08481bbd2a623ab32b22",
+      "additional_physics_audits": {},
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "followup_board_left_s2_v35",
+      "physical_configuration_group": "ec1ddd416c15d7d025978d073680e38c675f139f7a350be2f3b16472d0cb1252",
+      "physical_group_contract": "SIM5090_PHYSICAL_FIELDS_ONLY_V1",
+      "original_export_physical_group": "fcfef4aa1b77470e00a0cdbc306cef12172148ba143d92605eeee91a36e59e3a",
+      "initial_condition_seed": 2,
+      "labels": {
+        "left": "BLOCKED",
+        "right": "LABEL_UNKNOWN",
+        "overall": "LABEL_UNKNOWN"
+      },
+      "supervision_mask": {
+        "left": true,
+        "right": false,
+        "overall": false
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": false,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": true,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_board_left_s2_v35/metadata.json",
+      "metadata_sha256": "c473a20650ca6078ceb543faf0cd34079ba7a0d94b50f4ba84a304fefcce10e6",
+      "additional_physics_audits": {},
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "followup_board_left_s3_v35",
+      "physical_configuration_group": "ec1ddd416c15d7d025978d073680e38c675f139f7a350be2f3b16472d0cb1252",
+      "physical_group_contract": "SIM5090_PHYSICAL_FIELDS_ONLY_V1",
+      "original_export_physical_group": "fcfef4aa1b77470e00a0cdbc306cef12172148ba143d92605eeee91a36e59e3a",
+      "initial_condition_seed": 3,
+      "labels": {
+        "left": "BLOCKED",
+        "right": "LABEL_UNKNOWN",
+        "overall": "LABEL_UNKNOWN"
+      },
+      "supervision_mask": {
+        "left": true,
+        "right": false,
+        "overall": false
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": false,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": true,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_board_left_s3_v35/metadata.json",
+      "metadata_sha256": "553f001d6efc6b632d3afff54d1aa9f9b2d0bdc21eacb796832d85ad76aa69cf",
+      "additional_physics_audits": {},
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "followup_board_right_s1_v35",
+      "physical_configuration_group": "ec1ddd416c15d7d025978d073680e38c675f139f7a350be2f3b16472d0cb1252",
+      "physical_group_contract": "SIM5090_PHYSICAL_FIELDS_ONLY_V1",
+      "original_export_physical_group": "fcfef4aa1b77470e00a0cdbc306cef12172148ba143d92605eeee91a36e59e3a",
+      "initial_condition_seed": 1,
+      "labels": {
+        "left": "LABEL_UNKNOWN",
+        "right": "BLOCKED",
+        "overall": "LABEL_UNKNOWN"
+      },
+      "supervision_mask": {
+        "left": false,
+        "right": true,
+        "overall": false
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": false,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": true,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_board_right_s1_v35/metadata.json",
+      "metadata_sha256": "32dc34d3ce875c3593c3599daa71e4d1b0e7ce96ef70b8cb2b00c5c4180614d5",
+      "additional_physics_audits": {},
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "followup_board_right_s2_v35",
+      "physical_configuration_group": "ec1ddd416c15d7d025978d073680e38c675f139f7a350be2f3b16472d0cb1252",
+      "physical_group_contract": "SIM5090_PHYSICAL_FIELDS_ONLY_V1",
+      "original_export_physical_group": "fcfef4aa1b77470e00a0cdbc306cef12172148ba143d92605eeee91a36e59e3a",
+      "initial_condition_seed": 2,
+      "labels": {
+        "left": "LABEL_UNKNOWN",
+        "right": "BLOCKED",
+        "overall": "LABEL_UNKNOWN"
+      },
+      "supervision_mask": {
+        "left": false,
+        "right": true,
+        "overall": false
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": false,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": true,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_board_right_s2_v35/metadata.json",
+      "metadata_sha256": "f53b493da8178d8deff33517678e307c2ce02acca16657077f1433503facc687",
+      "additional_physics_audits": {},
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "followup_board_right_s3_v35",
+      "physical_configuration_group": "ec1ddd416c15d7d025978d073680e38c675f139f7a350be2f3b16472d0cb1252",
+      "physical_group_contract": "SIM5090_PHYSICAL_FIELDS_ONLY_V1",
+      "original_export_physical_group": "fcfef4aa1b77470e00a0cdbc306cef12172148ba143d92605eeee91a36e59e3a",
+      "initial_condition_seed": 3,
+      "labels": {
+        "left": "LABEL_UNKNOWN",
+        "right": "BLOCKED",
+        "overall": "LABEL_UNKNOWN"
+      },
+      "supervision_mask": {
+        "left": false,
+        "right": true,
+        "overall": false
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": false,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": true,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_board_right_s3_v35/metadata.json",
+      "metadata_sha256": "98e6a09ed7d39b47f762461c60e535ed3b7dab86b601270307a83e959127fec1",
+      "additional_physics_audits": {},
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "followup_free_left_s1_v35",
+      "physical_configuration_group": "561714489165be06b5c6c2496adfd264a4701d5fdc42bb8202a2581eef659dfb",
+      "physical_group_contract": "SIM5090_PHYSICAL_FIELDS_ONLY_V1",
+      "original_export_physical_group": "fc7c8474d014868adbfe04b9c44875ea9a06b22beba1868ea453aaea0870a348",
+      "initial_condition_seed": 1,
+      "labels": {
+        "left": "PASSABLE",
+        "right": "LABEL_UNKNOWN",
+        "overall": "PASSABLE"
+      },
+      "supervision_mask": {
+        "left": true,
+        "right": false,
+        "overall": true
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": true,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": true,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_free_left_s1_v35/metadata.json",
+      "metadata_sha256": "aa05e4ec70a34ff7df73b3a0dced5620ad73631ac1d66da14d1ae8b60712091e",
+      "additional_physics_audits": {},
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "followup_light_left_s1_v35",
+      "physical_configuration_group": "e3a2d63c2fafc79708b20d61e59330eabb7327041fc55c044a66285dd2285689",
+      "physical_group_contract": "SIM5090_PHYSICAL_FIELDS_ONLY_V1",
+      "original_export_physical_group": "f9e9e43b4aa543b24249b98f14440cc8a98a71edfb11180533a64b2902ac972e",
+      "initial_condition_seed": 1,
+      "labels": {
+        "left": "PASSABLE",
+        "right": "LABEL_UNKNOWN",
+        "overall": "PASSABLE"
+      },
+      "supervision_mask": {
+        "left": true,
+        "right": false,
+        "overall": true
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": true,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": false,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_light_left_s1_v35/metadata.json",
+      "metadata_sha256": "07351ea6900189d73ec61e4856f60f651d1e1d1a9963e1eef949d7c38d18298e",
+      "additional_physics_audits": {},
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "followup_light_left_s2_v35",
+      "physical_configuration_group": "e3a2d63c2fafc79708b20d61e59330eabb7327041fc55c044a66285dd2285689",
+      "physical_group_contract": "SIM5090_PHYSICAL_FIELDS_ONLY_V1",
+      "original_export_physical_group": "f9e9e43b4aa543b24249b98f14440cc8a98a71edfb11180533a64b2902ac972e",
+      "initial_condition_seed": 2,
+      "labels": {
+        "left": "PASSABLE",
+        "right": "LABEL_UNKNOWN",
+        "overall": "PASSABLE"
+      },
+      "supervision_mask": {
+        "left": true,
+        "right": false,
+        "overall": true
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": true,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": true,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_light_left_s2_v35/metadata.json",
+      "metadata_sha256": "d1fc1cbfb552de2f8dbb1e604094cbb482f770999459fc39981be24a2f9b8382",
+      "additional_physics_audits": {},
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "followup_light_left_s3_v35",
+      "physical_configuration_group": "e3a2d63c2fafc79708b20d61e59330eabb7327041fc55c044a66285dd2285689",
+      "physical_group_contract": "SIM5090_PHYSICAL_FIELDS_ONLY_V1",
+      "original_export_physical_group": "f9e9e43b4aa543b24249b98f14440cc8a98a71edfb11180533a64b2902ac972e",
+      "initial_condition_seed": 3,
+      "labels": {
+        "left": "PASSABLE",
+        "right": "LABEL_UNKNOWN",
+        "overall": "PASSABLE"
+      },
+      "supervision_mask": {
+        "left": true,
+        "right": false,
+        "overall": true
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": true,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": true,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_light_left_s3_v35/metadata.json",
+      "metadata_sha256": "1f6e65383d4613996565696155189582f919840fac0eaebb943f66e998acc814",
+      "additional_physics_audits": {},
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "followup_light_right_s1_v35",
+      "physical_configuration_group": "e3a2d63c2fafc79708b20d61e59330eabb7327041fc55c044a66285dd2285689",
+      "physical_group_contract": "SIM5090_PHYSICAL_FIELDS_ONLY_V1",
+      "original_export_physical_group": "f9e9e43b4aa543b24249b98f14440cc8a98a71edfb11180533a64b2902ac972e",
+      "initial_condition_seed": 1,
+      "labels": {
+        "left": "LABEL_UNKNOWN",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "supervision_mask": {
+        "left": false,
+        "right": true,
+        "overall": true
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": true,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": true,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_light_right_s1_v35/metadata.json",
+      "metadata_sha256": "340ecb80a07acde317595043837e0fc7efa3860e759f0b239d34568781cb3bcb",
+      "additional_physics_audits": {},
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "followup_light_right_s2_v35",
+      "physical_configuration_group": "e3a2d63c2fafc79708b20d61e59330eabb7327041fc55c044a66285dd2285689",
+      "physical_group_contract": "SIM5090_PHYSICAL_FIELDS_ONLY_V1",
+      "original_export_physical_group": "f9e9e43b4aa543b24249b98f14440cc8a98a71edfb11180533a64b2902ac972e",
+      "initial_condition_seed": 2,
+      "labels": {
+        "left": "LABEL_UNKNOWN",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "supervision_mask": {
+        "left": false,
+        "right": true,
+        "overall": true
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": true,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": true,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_light_right_s2_v35/metadata.json",
+      "metadata_sha256": "485fca89a0effe17adc6f31569666852f5a3b6e24fe531639abdbc6fd742763b",
+      "additional_physics_audits": {},
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "followup_light_right_s3_v35",
+      "physical_configuration_group": "e3a2d63c2fafc79708b20d61e59330eabb7327041fc55c044a66285dd2285689",
+      "physical_group_contract": "SIM5090_PHYSICAL_FIELDS_ONLY_V1",
+      "original_export_physical_group": "f9e9e43b4aa543b24249b98f14440cc8a98a71edfb11180533a64b2902ac972e",
+      "initial_condition_seed": 3,
+      "labels": {
+        "left": "LABEL_UNKNOWN",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "supervision_mask": {
+        "left": false,
+        "right": true,
+        "overall": true
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": true,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": true,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_light_right_s3_v35/metadata.json",
+      "metadata_sha256": "e70d4804f99b89bcaedc89cb642ceb67c94d3d95afce493e7ceb55b04ecbb642",
+      "additional_physics_audits": {},
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "followup_mesh_left_s1_v35",
+      "physical_configuration_group": "a1c202041ba52edd13ad04cf890b47baa9a690ab521a7d779ae93f1d5a9fd041",
+      "physical_group_contract": "SIM5090_PHYSICAL_FIELDS_ONLY_V1",
+      "original_export_physical_group": "cf5193e6353d6c14ddc295703471e64e695fac819405eec41c4c637d3456afe7",
+      "initial_condition_seed": 1,
+      "labels": {
+        "left": "PASSABLE",
+        "right": "LABEL_UNKNOWN",
+        "overall": "PASSABLE"
+      },
+      "supervision_mask": {
+        "left": true,
+        "right": false,
+        "overall": true
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": true,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": true,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_mesh_left_s1_v35/metadata.json",
+      "metadata_sha256": "2055a7af7926f6e4fffdf46aa18f7f33b579d0b7707ee825913d7e663afcdb3d",
+      "additional_physics_audits": {},
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "followup_mesh_right_s1_v35",
+      "physical_configuration_group": "a1c202041ba52edd13ad04cf890b47baa9a690ab521a7d779ae93f1d5a9fd041",
+      "physical_group_contract": "SIM5090_PHYSICAL_FIELDS_ONLY_V1",
+      "original_export_physical_group": "cf5193e6353d6c14ddc295703471e64e695fac819405eec41c4c637d3456afe7",
+      "initial_condition_seed": 1,
+      "labels": {
+        "left": "LABEL_UNKNOWN",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "supervision_mask": {
+        "left": false,
+        "right": true,
+        "overall": true
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": true,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": true,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_mesh_right_s1_v35/metadata.json",
+      "metadata_sha256": "cfccf0813ab646a846c22cc76e10175e4f6412938a4ab3a3bc4097587401f1ab",
+      "additional_physics_audits": {},
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "followup_wall04_left_s1_v35",
+      "physical_configuration_group": "7e4d9b06218eaf03956307c8315bfa8bbbd41a06661fb3c53b59b8162cbc2292",
+      "physical_group_contract": "SIM5090_PHYSICAL_FIELDS_ONLY_V1",
+      "original_export_physical_group": "1154219d4e8ad82096621170074b0da0d59b89adfe1f553b1362b93993d8b378",
+      "initial_condition_seed": 1,
+      "labels": {
+        "left": "BLOCKED",
+        "right": "LABEL_UNKNOWN",
+        "overall": "LABEL_UNKNOWN"
+      },
+      "supervision_mask": {
+        "left": true,
+        "right": false,
+        "overall": false
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": false,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": true,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_wall04_left_s1_v35/metadata.json",
+      "metadata_sha256": "0943b4feb17e5c7fe58ff74959694700dfbefea2edd8a1ed6686058cb9d9580d",
+      "additional_physics_audits": {
+        "static_wall_cloth_audit_v1.json": "025b2ed9f5a1e350c562f83a28d38d6ad54c9a489d1374215324d6fd96c8e131"
+      },
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "followup_wall06_left_s1_v35",
+      "physical_configuration_group": "d439c3c1bd83cfaeae95fd6a79b1beb0856bdb2cb2efc897d679225237c94ed1",
+      "physical_group_contract": "SIM5090_PHYSICAL_FIELDS_ONLY_V1",
+      "original_export_physical_group": "2d18ce341c80164321041987e9de979e950a694d478980ed5b2166f92b93a577",
+      "initial_condition_seed": 1,
+      "labels": {
+        "left": "BLOCKED",
+        "right": "LABEL_UNKNOWN",
+        "overall": "LABEL_UNKNOWN"
+      },
+      "supervision_mask": {
+        "left": true,
+        "right": false,
+        "overall": false
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": false,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": true,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_wall06_left_s1_v35/metadata.json",
+      "metadata_sha256": "e0b45028e23786477304cf50fc13398901dfa0fe73330a5b97587af961e91023",
+      "additional_physics_audits": {
+        "static_wall_cloth_audit_v1.json": "a994d2c1fef0d8192e8ccc4c6a1d63202c138329a740eb21229e547342d7304a"
+      },
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "followup_wall08_left_s1_v35",
+      "physical_configuration_group": "32c7a1b05240f18652bda91c7f14b4d96a23ad8260f897f511ebe8fe6d91a7f1",
+      "physical_group_contract": "SIM5090_PHYSICAL_FIELDS_ONLY_V1",
+      "original_export_physical_group": "337ddd13eff0a7cc45b2f52d2d630989f56c725482a8907a615a3d976bfa264a",
+      "initial_condition_seed": 1,
+      "labels": {
+        "left": "BLOCKED",
+        "right": "LABEL_UNKNOWN",
+        "overall": "LABEL_UNKNOWN"
+      },
+      "supervision_mask": {
+        "left": true,
+        "right": false,
+        "overall": false
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": false,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": true,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/followup_wall08_left_s1_v35/metadata.json",
+      "metadata_sha256": "377b1092fa40ef89a0d295247c47350818c3042cf86eb3d30db260b7bbb404a3",
+      "additional_physics_audits": {
+        "static_wall_cloth_audit_v1.json": "46b0fc989c06fed000edf39f88b9655cc319eb71eff6083876803dfc61dc1afa"
+      },
+      "immutable_pilot_record_retained": true
+    },
+    {
+      "run_id": "pvc_initial_velocity_v1_left_s1",
+      "physical_configuration_group": "53f1e54f16dc0d61a427463fbd24e0f9d727fb598a23bb0176922902a579cec4",
+      "physical_group_contract": "SIM5090_PHYSICAL_FIELDS_ONLY_V1",
+      "original_export_physical_group": "65cdd2adbdcec086031d82d34c087524a603d2fcb05d41fc8e3d766e0dedbccc",
+      "initial_condition_seed": 1,
+      "labels": {
+        "left": "PASSABLE",
+        "right": "LABEL_UNKNOWN",
+        "overall": "PASSABLE"
+      },
+      "supervision_mask": {
+        "left": true,
+        "right": false,
+        "overall": true
+      },
+      "candidate_supervision_eligible": true,
+      "overall_supervision_eligible": true,
+      "fully_labeled_left_right_overall": false,
+      "prospective_common_window": true,
+      "split": "UNASSIGNED_REQUIRES_CONFIGURATION_GROUP_COHORT",
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/dataset_pilots_v1/pvc_initial_velocity_v1_left_s1/metadata.json",
+      "metadata_sha256": "8bc4073a338f1fec11a4f5f6c0460b067d8d10cc162b872389bfd63efa8be186",
+      "additional_physics_audits": {
+        "cloth_initial_velocity_v1.json": "e42c982e9e8cc608f22b44d8fbcf1230471a0b5670d15c879a3522b2ab0a48e0"
+      },
+      "immutable_pilot_record_retained": true
+    }
+  ],
+  "eligible_bilateral_episodes_with_candidate_label": 19,
+  "candidate_label_counts": {
+    "BLOCKED": 9,
+    "PASSABLE": 10
+  },
+  "prospective_common_window_episodes": 17,
+  "independent_physical_configurations": 8,
+  "fully_labeled_left_right_overall": 0,
+  "overall_label_counts": {
+    "PASSABLE": 10
+  },
+  "train_configurations": 0,
+  "test_configurations": 0,
+  "screening_cohort_ready": false,
+  "scope": "Technical per-target supervision eligibility, not administrative approval. Each record has genuine synchronous left/right/body history and an executed selected-side outcome; UNKNOWN targets are masked. Retrospective interface diagnostics are separate from prospective evaluation. Physical configuration groups stay intact; no method ranking or OOD claim from this small cohort.",
+  "indexer_sha256": "12792d63bd8d6b7a2c61680c62d0c7036c4b8ab930025267c643e8a6d0dd9771",
+  "raw_index_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/candidate_supervision_index02.json",
+  "raw_index_sha256": "4b125084632188c98994a4cec6cf0a598ac46ec9adee84f53ddedea04e135fd9"
+}

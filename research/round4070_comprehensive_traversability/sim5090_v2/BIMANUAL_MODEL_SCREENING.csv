@@ -1,0 +1,8 @@
+method,name,status,episodes,trained_initializations,tp,tn,fp,fn,false_pass,false_reject,coverage,balanced_accuracy,left_right_accuracy,rank
+M0,E1_FIXED_G_V1_REAL_DT symmetric bimanual adapter,DIAGNOSTIC_ONLY_FORMAL_NOT_RUN,0,0,,,,,,,,,,
+M1,Bimanual GRU,NOT_RUN_FORMAL_COHORT_NOT_AVAILABLE,0,0,,,,,,,,,,
+M2,TS2Vec-style CNN Fine-tune,NOT_RUN_FORMAL_COHORT_NOT_AVAILABLE,0,0,,,,,,,,,,
+M3,GRU + TS2Vec-style pretraining,NOT_RUN_FORMAL_COHORT_NOT_AVAILABLE,0,0,,,,,,,,,,
+M4,M3 + Matched SupCon,NOT_RUN_FORMAL_COHORT_NOT_AVAILABLE,0,0,,,,,,,,,,
+M5,M2 + Matched SupCon,NOT_RUN_FORMAL_COHORT_NOT_AVAILABLE,0,0,,,,,,,,,,
+M6,M2 + Ordinary SupCon,NOT_RUN_FORMAL_COHORT_NOT_AVAILABLE,0,0,,,,,,,,,,

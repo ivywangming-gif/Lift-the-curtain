@@ -1,0 +1,215 @@
+{
+  "id": "SIM5090_MEASURED_PROBE_V1",
+  "frozen_utc": "2026-11-11T17:44:44Z",
+  "nominal_depth_m": 0.1,
+  "nominal_endpoint_tolerance_m": 0.005,
+  "vertical_reference_rise_m": 0.08,
+  "trajectory": "6s minimum-jerk Cartesian forward-and-up reference; actual bounded STOP can occur sooner; maximum probe phase8s",
+  "prepose_shoulder_rad": -0.1,
+  "prepose_elbow_rad": 0.6,
+  "worker_sha256": "171e8c0f4634f4a6dabb2d1f6d02eb994ba257a962253bb7dfd63440f112cb3f",
+  "physics_dt_s": 0.005,
+  "controller_dt_s": 0.02,
+  "arm_command_velocity_cap_radps": 0.25,
+  "arm_command_acceleration_cap_radps2": 0.6,
+  "source_evidence": [
+    {
+      "run_id": "free_d100_s1_868fde3752f6",
+      "condition": "free",
+      "seed": 1,
+      "stop_forward_mm": [
+        98.2941665649414,
+        99.03057098388672
+      ],
+      "retract_error_mm": [
+        1.6338557470589876,
+        2.3011374287307262
+      ],
+      "summary_sha256": "bd84af0b7dfc2a3bd5d82df0ec498906a3bcf72c57b334ce07c1d8fd4557fec6",
+      "raw_sha256": "38a64b3a91b2bd8c8a2696f6d3c7a2976b5dac664a70e494e79b0cfdd0182820",
+      "cloth_audit_sha256": null
+    },
+    {
+      "run_id": "free_d100_s2_8c0b8d140ae2",
+      "condition": "free",
+      "seed": 2,
+      "stop_forward_mm": [
+        98.42974090576172,
+        98.1966552734375
+      ],
+      "retract_error_mm": [
+        7.498415187001228,
+        5.5601466447114944
+      ],
+      "summary_sha256": "be551dc2e1e0efb8e7f086b76766635b9fff27833fb44fac2af919216b88f3fd",
+      "raw_sha256": "c0e458502e1326f736e6a5882975ef789344a2c66653e25e55646867cc60837e",
+      "cloth_audit_sha256": null
+    },
+    {
+      "run_id": "free_d100_s3_04cc40e937a5",
+      "condition": "free",
+      "seed": 3,
+      "stop_forward_mm": [
+        98.27635955810547,
+        98.56574249267578
+      ],
+      "retract_error_mm": [
+        2.7629693504422903,
+        1.3444459764286876
+      ],
+      "summary_sha256": "db539ca26aac27a674152b89d823ae8e2e09fae9745d38f5786d8914ea12bbf3",
+      "raw_sha256": "f5ba07d1296ea73cdf561a3f701599bc8b3af8ac25891750f20f65bfccdaca46",
+      "cloth_audit_sha256": null
+    },
+    {
+      "run_id": "light_d100_s1_5786f4f4ff65",
+      "condition": "light",
+      "seed": 1,
+      "stop_forward_mm": [
+        97.05907440185547,
+        97.29060363769531
+      ],
+      "retract_error_mm": [
+        3.092265222221613,
+        2.491850173100829
+      ],
+      "summary_sha256": "b2c43c6076a7e4fb1745f3fc12c955638900a76c0552b7c7437da90cab988382",
+      "raw_sha256": "b2a4415c7e55cc685d724de2d5fc8e24ac376f13494f79385a1fb6029ef6e9a3",
+      "cloth_audit_sha256": "491b4896f4c9e92670500eec51da870720a257c2299021bd51c833a8b90f2138"
+    },
+    {
+      "run_id": "light_d100_s2_9c465d0733b4",
+      "condition": "light",
+      "seed": 2,
+      "stop_forward_mm": [
+        96.49251556396484,
+        96.2799072265625
+      ],
+      "retract_error_mm": [
+        3.784219501540065,
+        3.208407200872898
+      ],
+      "summary_sha256": "c51548c4883a10324fe32b24e8a10c14b689b3edcded042b7ec226569b6d43dc",
+      "raw_sha256": "aa5b768dc70bf61cb8f300a08b1d720358e0768dde7cb1119164d9457bf6ae60",
+      "cloth_audit_sha256": "b35d2a1b1e61c2155da4a2608150b80fcba7668a0d0c94da0e40862fa39f1814"
+    },
+    {
+      "run_id": "light_d100_s3_9460f3a7d0c2",
+      "condition": "light",
+      "seed": 3,
+      "stop_forward_mm": [
+        96.58416748046875,
+        97.0384292602539
+      ],
+      "retract_error_mm": [
+        2.7715100441128016,
+        2.2174729965627193
+      ],
+      "summary_sha256": "274782be2361278bff1204e1247b941c1ce1d0a0830a798b54f589beafaaf4fd",
+      "raw_sha256": "ca0c4f1257bc8ee9127b372ff9befd90c357e4286a65482d9f58b4ca26e2ecc4",
+      "cloth_audit_sha256": "71cff80eca97e2253a91633971d871544a67d8fb88ff0fae2e8521d7317605f9"
+    },
+    {
+      "run_id": "medium_d100_s1_b6cb424dd51e",
+      "condition": "medium",
+      "seed": 1,
+      "stop_forward_mm": [
+        97.22664642333984,
+        97.52848815917969
+      ],
+      "retract_error_mm": [
+        1.5786431031301618,
+        1.324416953139007
+      ],
+      "summary_sha256": "4e3aaebed8975bc41627f52887edd4a43efcf78149fbcf1bdc25240975f06c34",
+      "raw_sha256": "53de35a2c94d93f17a72e0016f6d7f4a48c1642fd1523d8906a280b5abdcc8d9",
+      "cloth_audit_sha256": "15b0ef976a7661991a3f32204983075173b32580f1a6a23cea6866692b2368b3"
+    },
+    {
+      "run_id": "medium_d100_s2_9ab7eabb20c4",
+      "condition": "medium",
+      "seed": 2,
+      "stop_forward_mm": [
+        96.55648803710938,
+        96.62865447998047
+      ],
+      "retract_error_mm": [
+        2.9093525372445583,
+        2.345629967749119
+      ],
+      "summary_sha256": "79d4ef88ba73e82e83cc661ddb62798ac789bf97d5abc95d25736d8fcb1bbe85",
+      "raw_sha256": "4aa67fc8b4f434e9089ad6122f105f56565c4f5fe73e90dfc5e28dccd5094080",
+      "cloth_audit_sha256": "02504d7ad28efc7cffb8142a59a9a166bd32aa0a7bf56012d9eff0cee559a6fe"
+    },
+    {
+      "run_id": "medium_d100_s3_1aa3daa1dc7f",
+      "condition": "medium",
+      "seed": 3,
+      "stop_forward_mm": [
+        96.96502685546875,
+        97.27658081054688
+      ],
+      "retract_error_mm": [
+        3.0972049571573734,
+        2.2535622119903564
+      ],
+      "summary_sha256": "57e65a7ee23a1f9e61f106fb9d609d64d6d4a422c06449d5003da0e5e199ed3e",
+      "raw_sha256": "13d9ac560019164a31ebba332d0baf0f065a8998e66b760795cbfb2c6a6ded50",
+      "cloth_audit_sha256": "3a04915abe006bc5c942d5cc9ad7086ac7e326d746351a5f70e85d913b96d996"
+    },
+    {
+      "run_id": "rigid_d100_s1_10f1e99ebf98",
+      "condition": "rigid",
+      "seed": 1,
+      "stop_forward_mm": [
+        73.67378234863281,
+        72.755859375
+      ],
+      "retract_error_mm": [
+        1.3153498293831944,
+        1.3035375159233809
+      ],
+      "summary_sha256": "5c783f18fe5e058bdff33e0111ca6ee87de0b08376c4ed1208ae12c9f98f0005",
+      "raw_sha256": "fb05b545ad109c2e998ff87cf5b7d99ed4ba12dbf81538182995f2f15a38cb0b",
+      "cloth_audit_sha256": null
+    },
+    {
+      "run_id": "rigid_d100_s2_fb6b2d0f85ef",
+      "condition": "rigid",
+      "seed": 2,
+      "stop_forward_mm": [
+        78.25088500976562,
+        77.61722564697266
+      ],
+      "retract_error_mm": [
+        3.0423691496253014,
+        2.3501741234213114
+      ],
+      "summary_sha256": "5ce756c1283e2e32594841356b519d214ba4815f4a45db8ebfcac97ab63c1870",
+      "raw_sha256": "be6dc71f5c072ac9322b5a1f0b5c8d25c42ceed61f5a0dbf7d7789f51854c84b",
+      "cloth_audit_sha256": null
+    },
+    {
+      "run_id": "rigid_d100_s3_532ec5c46039",
+      "condition": "rigid",
+      "seed": 3,
+      "stop_forward_mm": [
+        77.47997283935547,
+        76.78907775878906
+      ],
+      "retract_error_mm": [
+        2.3663693573325872,
+        2.170996740460396
+      ],
+      "summary_sha256": "dfbca326a014f64b00475b7449f97fd26c811b482f9fa4e550b695c8c316ccf0",
+      "raw_sha256": "e3865ba0cc358f3f5c5101067ce08a7cac1b7a132a0a2c21cfcc1ff05114cf6f",
+      "cloth_audit_sha256": null
+    }
+  ],
+  "effort_scope": "PD proxy, not measured implicit motor torque; unchanged native motor caps",
+  "seed_scope": "PCG64 initial-joint-state perturbation +-0.002rad; not internal PhysX seeds, not three independent physical configurations",
+  "validity_scope": "Measured probe/retract stability for these exact proxy conditions, not all-scene traversability certification; cloth penetration audit discrete50Hz for sweep and200Hz in followup pilots; GPU flexible-body numerical nondeterminism remains",
+  "rigid_scope": "Isolated 0.05x0.65x0.50m kinematic diagnostic obstacle at front x0.38, not full BI_A02 scene board",
+  "visibility_limit": "Hidden obstacles beyond actual hand interaction depth may be unobservable",
+  "legacy_v5_v6_status_unchanged": true
+}

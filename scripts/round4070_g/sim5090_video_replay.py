@@ -20,7 +20,7 @@ def capture(args, app):
     import omni.kit.app
     omni.kit.app.get_app().get_extension_manager().set_extension_enabled_immediate("isaacsim.sensors.camera", True)
     from isaacsim.core.utils.stage import open_stage, get_current_stage
-    from pxr import Gf, UsdGeom, UsdLux, UsdShade, Sdf
+    from pxr import Gf, Usd, UsdGeom, UsdLux, UsdShade, Sdf
 
     source = Path(args.source).resolve()
     out = Path(args.output).resolve()
@@ -37,11 +37,20 @@ def capture(args, app):
     timeline.pause()
     before = timeline.get_current_time()
     stage = get_current_stage()
+    binding = None
+    cloth_snapshots = None
+    cloth_path = source / ("followup_synchronized_cloth.npz" if args.followup else "synchronized_cloth_diagnostic.npz")
+    cloth_sha = sha(cloth_path) if args.g1 and cloth_path.exists() else None
+    if args.g1 and cloth_path.exists():
+        binding = __import__("json").loads(stage.GetPrimAtPath("/World/Bimanual").GetCustomDataByKey("round4070BundleMetadataJson"))
+        with np.load(cloth_path, allow_pickle=False) as raw:
+            cloth_snapshots = {k:raw[k] for k in ('step','positions')}
     light = UsdLux.DomeLight.Define(stage, "/World/DiagnosticLight")
     light.CreateIntensityAttr(1600.)
     if args.g1:
-        snapshots_path = source / "synchronized_bilateral_diagnostic.npz"
-        snapshots = np.load(snapshots_path, allow_pickle=False)
+        snapshots_path = source / ("followup_synchronized_bilateral.npz" if args.followup else "synchronized_bilateral_diagnostic.npz")
+        with np.load(snapshots_path, allow_pickle=False) as raw:
+            snapshots = {k:raw[k] for k in ('q','step','body_pos','body_quat','physics_time_s') if k in raw.files}
         names = read(source / "asset_evidence.json")["body_names"]
         def material(name, color, opacity):
             result = UsdShade.Material.Define(stage, "/World/DiagnosticMaterials/" + name)
@@ -54,10 +63,30 @@ def capture(args, app):
             return result
         robot_material = material("Robot", (.25, .31, .35), 1.)
         hand_material = material("Hands", (.9, .3, .08), 1.)
+        cloth_material = material("Cloth", (.1, .65, .8), .20)
+        wire_material = material("ClothWire", (.02, .45, .7), 1.)
         obstacle_material = material("Obstacle", (.15, .65, .4), .12)
-        obstacle = stage.GetPrimAtPath("/World/SafetyObstacle")
-        if obstacle:
-            UsdShade.MaterialBindingAPI.Apply(obstacle).Bind(obstacle_material, bindingStrength=UsdShade.Tokens.strongerThanDescendants)
+        obstacle_wire_material = material("ObstacleWire", (.05, .5, .18), 1.)
+        def curves(path, points, count, mat, width=.003):
+            result = UsdGeom.BasisCurves.Define(stage, path)
+            result.CreateTypeAttr(UsdGeom.Tokens.linear)
+            result.CreateWrapAttr(UsdGeom.Tokens.nonperiodic)
+            result.CreateCurveVertexCountsAttr([2]*count)
+            result.CreateWidthsAttr([width])
+            result.SetWidthsInterpolation(UsdGeom.Tokens.constant)
+            result.CreatePointsAttr(points)
+            UsdShade.MaterialBindingAPI.Apply(result.GetPrim()).Bind(mat)
+            return result
+        for path in ("/World/SafetyObstacle","/World/Bimanual/RigidBarrier"):
+            obstacle = stage.GetPrimAtPath(path)
+            if obstacle:
+                UsdShade.MaterialBindingAPI.Apply(obstacle).Bind(obstacle_material, bindingStrength=UsdShade.Tokens.strongerThanDescendants)
+                box = UsdGeom.BBoxCache(Usd.TimeCode.Default(), [UsdGeom.Tokens.default_]).ComputeWorldBound(obstacle).ComputeAlignedRange()
+                low, high = np.array(box.GetMin()), np.array(box.GetMax())
+                corners = np.array([[high[j] if i & (1 << j) else low[j] for j in range(3)] for i in range(8)])
+                edges = [(i,i^(1<<j)) for i in range(8) for j in range(3) if not i & (1<<j)]
+                curves(path+'_DiagnosticBounds', [Gf.Vec3f(*map(float,p)) for p in corners[np.array(edges).ravel()]],
+                    len(edges), obstacle_wire_material, .004)
         body_transforms = []
         for name in names:
             prim = stage.GetPrimAtPath("/World/envs/env_0/Robot/" + name)
@@ -69,8 +98,8 @@ def capture(args, app):
             xf.ClearXformOpOrder()
             body_transforms.append((prim, xf.AddTransformOp(opSuffix="diagnosticReplay")))
         selected = np.arange(0, len(snapshots["q"]), 20)
-        views = {"front": ((2.5, 0., 1.15), (0., 0., .85)),
-                 "side": ((.2, -2.5, 1.15), (0., 0., .85)),
+        views = {"front": ((3.2, 0., 1.15), (.35, 0., .72)),
+                 "side": ((.3, -3.2, 1.15), (.3, 0., .72)),
                  "hand_closeup": ((.95, -.8, 1.12), (.33, 0., .85))}
     else:
         binding = __import__("json").loads(stage.GetPrimAtPath("/World/Bimanual").GetCustomDataByKey("round4070BundleMetadataJson"))
@@ -87,15 +116,18 @@ def capture(args, app):
                  "side": ((x - .5, -3., 1.25), target),
                  "probe_closeup": ((x - .55, -.55, 1.1), (x, 0., .95))}
     cameras = {}
+    camera_transforms = {}
     writers = {}
     stats = {}
     for name, (eye, look) in views.items():
         path = "/World/DiagnosticCamera_" + name
         camera = UsdGeom.Camera.Define(stage, path)
-        camera.CreateFocalLengthAttr(24.)
+        camera.CreateFocalLengthAttr(24. if name=='hand_closeup' or not args.g1 else 20.)
         camera.CreateClippingRangeAttr(Gf.Vec2f(.01, 100.))
         matrix = Gf.Matrix4d().SetLookAt(Gf.Vec3d(*eye), Gf.Vec3d(*look), Gf.Vec3d(0, 0, 1)).GetInverse()
-        UsdGeom.Xformable(camera).AddTransformOp().Set(matrix)
+        camera_transform = UsdGeom.Xformable(camera).AddTransformOp()
+        camera_transform.Set(matrix)
+        camera_transforms[name] = camera_transform
         product = rep.create.render_product(path, (960, 720))
         annotator = rep.AnnotatorRegistry.get_annotator("rgb")
         annotator.attach([product])
@@ -106,17 +138,29 @@ def capture(args, app):
         writers[name] = writer
         stats[name] = {"frames_written": 0, "black_frames": 0, "minimum_std": 255.}
     mesh_rows = []
+    cloth_wires = []
     if not args.g1:
         proxy = UsdGeom.Cube.Define(stage, "/World/DiagnosticProbeReplay")
         proxy.CreateSizeAttr(.12)
         proxy.CreateDisplayColorAttr([(1., .3, .1)])
         probe_translate = proxy.AddTranslateOp()
         probe_orient = proxy.AddOrientOp()
+    if binding is not None:
         offset = 0
         for info in binding["infos"]:
             mesh = UsdGeom.Mesh(stage.GetPrimAtPath(info["prim_path"]))
             mesh.CreateDisplayColorAttr([(.1, .65, .8)])
             mesh.CreateDoubleSidedAttr(True)
+            if args.g1:
+                UsdShade.MaterialBindingAPI.Apply(mesh.GetPrim()).Bind(cloth_material,
+                    bindingStrength=UsdShade.Tokens.strongerThanDescendants)
+                faces = np.array(mesh.GetFaceVertexIndicesAttr().Get(), int).reshape(-1, 3)
+                edges = np.sort(np.vstack([faces[:,[0,1]],faces[:,[1,2]],faces[:,[2,0]]]), axis=1)
+                edges, counts = np.unique(edges, axis=0, return_counts=True)
+                edges = edges[(counts==1)|(np.arange(len(edges))%6==0)]
+                wire = curves('/World/DiagnosticClothWire_'+str(len(cloth_wires)),
+                    [Gf.Vec3f(0,0,0)]*(2*len(edges)),len(edges),wire_material)
+                cloth_wires.append((wire,offset,edges))
             inverse = np.linalg.inv(np.asarray(UsdGeom.XformCache().GetLocalToWorldTransform(mesh.GetPrim()), float).T)
             count = len(info["rest_points"])
             mesh_rows.append((mesh, offset, count, inverse))
@@ -136,9 +180,18 @@ def capture(args, app):
                 resources.append(sample)
                 if sample["gpu_mib"] >= 24576 or sample["available_ram_mib"] < 4096 or sample["rss_mib"] >= 36864 or time.monotonic() - started > 300.:
                     raise RuntimeError("Video resource or time limit")
+            if args.g1 and cloth_snapshots is not None:
+                cloth_index = int(np.searchsorted(cloth_snapshots["step"], snapshots["step"][index]))
+                if cloth_index >= len(cloth_snapshots["step"]) or cloth_snapshots["step"][cloth_index] != snapshots["step"][index]:
+                    raise RuntimeError("No same-tick frozen cloth state for replay frame")
+                frame_nodes = cloth_snapshots["positions"][cloth_index]
+            elif not args.g1:
+                frame_nodes = nodes[index]
             for mesh, offset, count, inverse in mesh_rows:
-                local = (np.c_[nodes[index, offset:offset + count], np.ones(count)] @ inverse.T)[:, :3]
+                local = (np.c_[frame_nodes[offset:offset + count], np.ones(count)] @ inverse.T)[:, :3]
                 mesh.GetPointsAttr().Set([Gf.Vec3f(*map(float, point)) for point in local])
+            for wire, offset, edges in cloth_wires:
+                wire.GetPointsAttr().Set([Gf.Vec3f(*map(float,point)) for point in frame_nodes[offset+edges.ravel()]])
             if args.g1:
                 for body_index, (prim, operation) in enumerate(body_transforms):
                     q = snapshots["body_quat"][index, body_index]
@@ -147,6 +200,11 @@ def capture(args, app):
                     world.SetTranslateOnly(Gf.Vec3d(*map(float, position)))
                     parent = UsdGeom.XformCache().GetLocalToWorldTransform(prim.GetParent())
                     operation.Set(world * parent.GetInverse())
+                hand_indices = [names.index(side+'_rubber_hand') for side in ('left','right')]
+                target = snapshots['body_pos'][index,hand_indices].mean(axis=0)
+                eye = target+np.asarray([.45,-.75,.30])
+                camera_transforms['hand_closeup'].Set(Gf.Matrix4d().SetLookAt(
+                    Gf.Vec3d(*map(float,eye)),Gf.Vec3d(*map(float,target)),Gf.Vec3d(0,0,1)).GetInverse())
             else:
                 probe_translate.Set(Gf.Vec3d(*map(float, poses[index, 1:4])))
                 probe_orient.Set(Gf.Quatf(float(poses[index, 4]), Gf.Vec3f(*map(float, poses[index, 5:8]))))
@@ -198,10 +256,15 @@ def capture(args, app):
         "views": stats, "source_run": source.name, "source_usd_sha256": initial_usd_sha,
         "source_usd_unchanged": sha(usd_path) == initial_usd_sha,
         "source_snapshots_sha256": sha(snapshots_path), "source_indices": selected.tolist(),
+        "synchronized_cloth_replayed": cloth_snapshots is not None,
+        "cloth_snapshots_sha256": cloth_sha,
+        "cloth_snapshots_unchanged": sha(cloth_path) == cloth_sha if cloth_sha else None,
+        "recorded_phase": "candidate_followup" if args.followup else "probe_and_retract",
+        "actual_source_physics_times_s": snapshots["physics_time_s"][selected].tolist() if args.g1 and "physics_time_s" in snapshots else None,
         "fps": 10, "resolution": [960, 720], "physics_steps_called": 0,
         "timeline_time_before": before, "timeline_time_after": timeline.get_current_time(),
         "resource_samples": resources, "source_sha256": sha(__file__),
-        "display_only_adaptations": "G1 gray body, orange hands and translucent obstacle to expose contact/retract; saved source USD untouched" if args.g1 else "Probe and cloth diagnostic colors",
+        "display_only_adaptations": "G1 gray body, orange hands, translucent cloth plus sampled actual mesh edges, native obstacle bounding-box edges and hand-following closeup camera; all edge overlays have no physics API; saved source USD untouched" if args.g1 else "Probe and cloth diagnostic colors",
         "scope": "Diagnostic G1 body-pose replay sampled at 10Hz; no new physics/evaluation steps" if args.g1 else "Diagnostic native USD replay of recorded 10Hz snapshots; probe closeup, no G1 hands in this scene. Not a new physics or evaluation run."}
     if timeline.get_current_time() != before:
         report["status"] = "FAIL_TIMELINE_ADVANCED"
@@ -214,7 +277,10 @@ def main():
     parser.add_argument("--source", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--g1", action="store_true")
+    parser.add_argument("--followup", action="store_true")
     args = parser.parse_args()
+    if args.followup and not args.g1:
+        raise ValueError('Follow-up replay requires actual G1 frozen state recordings')
     Path(args.output).mkdir(parents=True, exist_ok=False)
     import faulthandler
     trace_handle = (Path(args.output) / "python_tracebacks.log").open("w")

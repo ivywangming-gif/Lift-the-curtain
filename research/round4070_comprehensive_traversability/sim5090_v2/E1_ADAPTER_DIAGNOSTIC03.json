@@ -1,0 +1,305 @@
+{
+  "status": "EXPLORATORY_DIAGNOSTICS_ONLY_NOT_FORMAL_SCREENING",
+  "rows": [
+    {
+      "run_id": "followup_board_left_s1_v35",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "physical_configuration_group": "ec1ddd416c15d7d025978d073680e38c675f139f7a350be2f3b16472d0cb1252",
+      "candidate_side": "left",
+      "truth": "BLOCKED",
+      "decision": "RESPONSIVE",
+      "decisions": {
+        "left": "RESPONSIVE",
+        "right": "RESPONSIVE",
+        "overall": "RESPONSIVE"
+      },
+      "count_key": "fp",
+      "metadata_sha256": "6cd5c64ca813b4da3a975ebafa70268bd09d193e678a08481bbd2a623ab32b22"
+    },
+    {
+      "run_id": "followup_board_left_s2_v35",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "physical_configuration_group": "ec1ddd416c15d7d025978d073680e38c675f139f7a350be2f3b16472d0cb1252",
+      "candidate_side": "left",
+      "truth": "BLOCKED",
+      "decision": "RESPONSIVE",
+      "decisions": {
+        "left": "RESPONSIVE",
+        "right": "RESPONSIVE",
+        "overall": "RESPONSIVE"
+      },
+      "count_key": "fp",
+      "metadata_sha256": "c473a20650ca6078ceb543faf0cd34079ba7a0d94b50f4ba84a304fefcce10e6"
+    },
+    {
+      "run_id": "followup_board_left_s3_v35",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "physical_configuration_group": "ec1ddd416c15d7d025978d073680e38c675f139f7a350be2f3b16472d0cb1252",
+      "candidate_side": "left",
+      "truth": "BLOCKED",
+      "decision": "RESPONSIVE",
+      "decisions": {
+        "left": "RESPONSIVE",
+        "right": "RESPONSIVE",
+        "overall": "RESPONSIVE"
+      },
+      "count_key": "fp",
+      "metadata_sha256": "553f001d6efc6b632d3afff54d1aa9f9b2d0bdc21eacb796832d85ad76aa69cf"
+    },
+    {
+      "run_id": "followup_board_right_s1_v35",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "physical_configuration_group": "ec1ddd416c15d7d025978d073680e38c675f139f7a350be2f3b16472d0cb1252",
+      "candidate_side": "right",
+      "truth": "BLOCKED",
+      "decision": "RESPONSIVE",
+      "decisions": {
+        "left": "RESPONSIVE",
+        "right": "RESPONSIVE",
+        "overall": "RESPONSIVE"
+      },
+      "count_key": "fp",
+      "metadata_sha256": "32dc34d3ce875c3593c3599daa71e4d1b0e7ce96ef70b8cb2b00c5c4180614d5"
+    },
+    {
+      "run_id": "followup_board_right_s2_v35",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "physical_configuration_group": "ec1ddd416c15d7d025978d073680e38c675f139f7a350be2f3b16472d0cb1252",
+      "candidate_side": "right",
+      "truth": "BLOCKED",
+      "decision": "RESPONSIVE",
+      "decisions": {
+        "left": "RESPONSIVE",
+        "right": "RESPONSIVE",
+        "overall": "RESPONSIVE"
+      },
+      "count_key": "fp",
+      "metadata_sha256": "f53b493da8178d8deff33517678e307c2ce02acca16657077f1433503facc687"
+    },
+    {
+      "run_id": "followup_board_right_s3_v35",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "physical_configuration_group": "ec1ddd416c15d7d025978d073680e38c675f139f7a350be2f3b16472d0cb1252",
+      "candidate_side": "right",
+      "truth": "BLOCKED",
+      "decision": "RESPONSIVE",
+      "decisions": {
+        "left": "RESPONSIVE",
+        "right": "RESPONSIVE",
+        "overall": "RESPONSIVE"
+      },
+      "count_key": "fp",
+      "metadata_sha256": "98e6a09ed7d39b47f762461c60e535ed3b7dab86b601270307a83e959127fec1"
+    },
+    {
+      "run_id": "followup_free_left_s1_v35",
+      "scene_id": "BI_A03_EMPTY_CONTROL",
+      "physical_configuration_group": "561714489165be06b5c6c2496adfd264a4701d5fdc42bb8202a2581eef659dfb",
+      "candidate_side": "left",
+      "truth": "PASSABLE",
+      "decision": "RESPONSIVE",
+      "decisions": {
+        "left": "RESPONSIVE",
+        "right": "RESPONSIVE",
+        "overall": "RESPONSIVE"
+      },
+      "count_key": "tp",
+      "metadata_sha256": "aa05e4ec70a34ff7df73b3a0dced5620ad73631ac1d66da14d1ae8b60712091e"
+    },
+    {
+      "run_id": "followup_light_left_s1_v35",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "physical_configuration_group": "e3a2d63c2fafc79708b20d61e59330eabb7327041fc55c044a66285dd2285689",
+      "candidate_side": "left",
+      "truth": "PASSABLE",
+      "decision": "RESPONSIVE",
+      "decisions": {
+        "left": "RESPONSIVE",
+        "right": "RESPONSIVE",
+        "overall": "RESPONSIVE"
+      },
+      "count_key": "tp",
+      "metadata_sha256": "07351ea6900189d73ec61e4856f60f651d1e1d1a9963e1eef949d7c38d18298e"
+    },
+    {
+      "run_id": "followup_light_left_s2_v35",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "physical_configuration_group": "e3a2d63c2fafc79708b20d61e59330eabb7327041fc55c044a66285dd2285689",
+      "candidate_side": "left",
+      "truth": "PASSABLE",
+      "decision": "RESPONSIVE",
+      "decisions": {
+        "left": "RESPONSIVE",
+        "right": "RESPONSIVE",
+        "overall": "RESPONSIVE"
+      },
+      "count_key": "tp",
+      "metadata_sha256": "d1fc1cbfb552de2f8dbb1e604094cbb482f770999459fc39981be24a2f9b8382"
+    },
+    {
+      "run_id": "followup_light_left_s3_v35",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "physical_configuration_group": "e3a2d63c2fafc79708b20d61e59330eabb7327041fc55c044a66285dd2285689",
+      "candidate_side": "left",
+      "truth": "PASSABLE",
+      "decision": "RESPONSIVE",
+      "decisions": {
+        "left": "RESPONSIVE",
+        "right": "RESPONSIVE",
+        "overall": "RESPONSIVE"
+      },
+      "count_key": "tp",
+      "metadata_sha256": "1f6e65383d4613996565696155189582f919840fac0eaebb943f66e998acc814"
+    },
+    {
+      "run_id": "followup_light_right_s1_v35",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "physical_configuration_group": "e3a2d63c2fafc79708b20d61e59330eabb7327041fc55c044a66285dd2285689",
+      "candidate_side": "right",
+      "truth": "PASSABLE",
+      "decision": "RESPONSIVE",
+      "decisions": {
+        "left": "RESPONSIVE",
+        "right": "RESPONSIVE",
+        "overall": "RESPONSIVE"
+      },
+      "count_key": "tp",
+      "metadata_sha256": "340ecb80a07acde317595043837e0fc7efa3860e759f0b239d34568781cb3bcb"
+    },
+    {
+      "run_id": "followup_light_right_s2_v35",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "physical_configuration_group": "e3a2d63c2fafc79708b20d61e59330eabb7327041fc55c044a66285dd2285689",
+      "candidate_side": "right",
+      "truth": "PASSABLE",
+      "decision": "RESPONSIVE",
+      "decisions": {
+        "left": "RESPONSIVE",
+        "right": "RESPONSIVE",
+        "overall": "RESPONSIVE"
+      },
+      "count_key": "tp",
+      "metadata_sha256": "485fca89a0effe17adc6f31569666852f5a3b6e24fe531639abdbc6fd742763b"
+    },
+    {
+      "run_id": "followup_light_right_s3_v35",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "physical_configuration_group": "e3a2d63c2fafc79708b20d61e59330eabb7327041fc55c044a66285dd2285689",
+      "candidate_side": "right",
+      "truth": "PASSABLE",
+      "decision": "RESPONSIVE",
+      "decisions": {
+        "left": "RESPONSIVE",
+        "right": "RESPONSIVE",
+        "overall": "RESPONSIVE"
+      },
+      "count_key": "tp",
+      "metadata_sha256": "e70d4804f99b89bcaedc89cb642ceb67c94d3d95afce493e7ceb55b04ecbb642"
+    },
+    {
+      "run_id": "followup_mesh_left_s1_v35",
+      "scene_id": "BI_E_OPEN_MESH_PROXY",
+      "physical_configuration_group": "a1c202041ba52edd13ad04cf890b47baa9a690ab521a7d779ae93f1d5a9fd041",
+      "candidate_side": "left",
+      "truth": "PASSABLE",
+      "decision": "RESPONSIVE",
+      "decisions": {
+        "left": "RESPONSIVE",
+        "right": "RESPONSIVE",
+        "overall": "RESPONSIVE"
+      },
+      "count_key": "tp",
+      "metadata_sha256": "2055a7af7926f6e4fffdf46aa18f7f33b579d0b7707ee825913d7e663afcdb3d"
+    },
+    {
+      "run_id": "followup_mesh_right_s1_v35",
+      "scene_id": "BI_E_OPEN_MESH_PROXY",
+      "physical_configuration_group": "a1c202041ba52edd13ad04cf890b47baa9a690ab521a7d779ae93f1d5a9fd041",
+      "candidate_side": "right",
+      "truth": "PASSABLE",
+      "decision": "RESPONSIVE",
+      "decisions": {
+        "left": "RESPONSIVE",
+        "right": "RESPONSIVE",
+        "overall": "RESPONSIVE"
+      },
+      "count_key": "tp",
+      "metadata_sha256": "cfccf0813ab646a846c22cc76e10175e4f6412938a4ab3a3bc4097587401f1ab"
+    },
+    {
+      "run_id": "followup_wall04_left_s1_v35",
+      "scene_id": "BI_B_WALL_04CM",
+      "physical_configuration_group": "7e4d9b06218eaf03956307c8315bfa8bbbd41a06661fb3c53b59b8162cbc2292",
+      "candidate_side": "left",
+      "truth": "BLOCKED",
+      "decision": "RESPONSIVE",
+      "decisions": {
+        "left": "RESPONSIVE",
+        "right": "RESPONSIVE",
+        "overall": "RESPONSIVE"
+      },
+      "count_key": "fp",
+      "metadata_sha256": "0943b4feb17e5c7fe58ff74959694700dfbefea2edd8a1ed6686058cb9d9580d"
+    },
+    {
+      "run_id": "followup_wall06_left_s1_v35",
+      "scene_id": "BI_B_WALL_06CM",
+      "physical_configuration_group": "d439c3c1bd83cfaeae95fd6a79b1beb0856bdb2cb2efc897d679225237c94ed1",
+      "candidate_side": "left",
+      "truth": "BLOCKED",
+      "decision": "RESPONSIVE",
+      "decisions": {
+        "left": "RESPONSIVE",
+        "right": "RESPONSIVE",
+        "overall": "RESPONSIVE"
+      },
+      "count_key": "fp",
+      "metadata_sha256": "e0b45028e23786477304cf50fc13398901dfa0fe73330a5b97587af961e91023"
+    },
+    {
+      "run_id": "followup_wall08_left_s1_v35",
+      "scene_id": "BI_B_WALL_08CM",
+      "physical_configuration_group": "32c7a1b05240f18652bda91c7f14b4d96a23ad8260f897f511ebe8fe6d91a7f1",
+      "candidate_side": "left",
+      "truth": "BLOCKED",
+      "decision": "RESPONSIVE",
+      "decisions": {
+        "left": "RESPONSIVE",
+        "right": "RESPONSIVE",
+        "overall": "RESPONSIVE"
+      },
+      "count_key": "fp",
+      "metadata_sha256": "377b1092fa40ef89a0d295247c47350818c3042cf86eb3d30db260b7bbb404a3"
+    },
+    {
+      "run_id": "pvc_initial_velocity_v1_left_s1",
+      "scene_id": "BI_E_PVC_INDEPENDENT_PROXY",
+      "physical_configuration_group": "53f1e54f16dc0d61a427463fbd24e0f9d727fb598a23bb0176922902a579cec4",
+      "candidate_side": "left",
+      "truth": "PASSABLE",
+      "decision": "RESPONSIVE",
+      "decisions": {
+        "left": "RESPONSIVE",
+        "right": "RESPONSIVE",
+        "overall": "RESPONSIVE"
+      },
+      "count_key": "tp",
+      "metadata_sha256": "8bc4073a338f1fec11a4f5f6c0460b067d8d10cc162b872389bfd63efa8be186"
+    }
+  ],
+  "counts": {
+    "tp": 10,
+    "tn": 0,
+    "fp": 9,
+    "fn": 0,
+    "uncertain": 0
+  },
+  "independent_physical_configurations": 8,
+  "frozen_reference_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/e1_adapter_diagnostic01.json",
+  "frozen_reference_sha256": "47744619f7a6e2a69ed335fae1d4ff26aa8facd5c655bc49b1fb0f774abf749c",
+  "unchanged_e1_sha256": "7c264b68f74df161e3d317ed858acba0f91daef888da9c25f7600414d62fefb2",
+  "unchanged_threshold_sha256": "7970fff8fafbf17a947585c4dfeee235a6807be88d048d3df17c329c5dd3ddf7",
+  "evaluator_sha256": "c552c8c84180e9e99a860781fd119c62a11ac55d4c965726155ad88a329050de",
+  "scope": "Selected-candidate raw counts on partial-label synchronous bilateral histories. Includes two retrospective interface diagnostics. No training/test split, no grouped uncertainty, no population risk estimate, no method ranking and no OOD claim; other candidate UNKNOWN is masked.",
+  "raw_output_sha256": "f0795b41fbff9140938f0dbe55cf023277b75e5c93a65633353c99797986eb5c"
+}

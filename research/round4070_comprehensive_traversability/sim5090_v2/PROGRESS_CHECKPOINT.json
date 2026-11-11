@@ -1,0 +1,1764 @@
+{
+  "schema": "round4070-g.sim5090.progress.v2",
+  "generated_utc": "2026-11-11T19:32:27Z",
+  "completion": "IN_PROGRESS_NOT_COMPLETE",
+  "phase": "ACTUAL_SHARED_PROBE_COLLECTION",
+  "g1_new_launches": 99,
+  "g1_new_recorded_control_steps": 442743,
+  "physics_only_launches": 135,
+  "physics_only_pass_runs": 96,
+  "physics_scene_status_counts": {
+    "PHYSICS_STABLE_V1": 9,
+    "SINGLE_CONDITION_CHECKS_PASS": 22,
+    "MIXED_OR_FAILED": 22,
+    "NOT_RUN_OR_MISSING_REAL_MATERIAL_ASSET": 3
+  },
+  "stable_free_space_depth_candidates": [
+    {
+      "worker_sha256": "171e8c0f4634f4a6dabb2d1f6d02eb994ba257a962253bb7dfd63440f112cb3f",
+      "nominal_mm": 40.0,
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "worker_sha256": "171e8c0f4634f4a6dabb2d1f6d02eb994ba257a962253bb7dfd63440f112cb3f",
+      "nominal_mm": 60.0,
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "worker_sha256": "171e8c0f4634f4a6dabb2d1f6d02eb994ba257a962253bb7dfd63440f112cb3f",
+      "nominal_mm": 80.0,
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "worker_sha256": "171e8c0f4634f4a6dabb2d1f6d02eb994ba257a962253bb7dfd63440f112cb3f",
+      "nominal_mm": 100.0,
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "measured_nominal_D_PROBE_m": 0.1,
+  "measured_probe_contract_sha256": "ca1c327b92903446a958954a216fe48a60ac3e5a5c87665df07fa5ead57166aa",
+  "fully_labeled_bimanual_episodes": 9,
+  "formal_valid_labeled_bimanual_episodes": 9,
+  "formal_screening_cohort_ready": false,
+  "train_physical_configurations": 0,
+  "test_physical_configurations": 0,
+  "formal_episode_count_scope": "Technically valid three-target episodes, not a claim of 400-episode statistical sufficiency; partial candidate supervision separate",
+  "eligible_candidate_supervised_bilateral_episodes": 29,
+  "eligible_candidate_label_counts": {
+    "BLOCKED": 18,
+    "PASSABLE": 20
+  },
+  "eligible_candidate_physical_configurations": 10,
+  "prospective_candidate_episodes": 27,
+  "exploratory_target": 120,
+  "formal_screening_target": 400,
+  "desired_target": 600,
+  "methods_trained": 0,
+  "ppo_runs": 0,
+  "method_recommendation": null,
+  "actual_followup_action_launches": 48,
+  "actual_followup_physics_steps": 131739,
+  "independently_validated_pilot_candidate_outcomes": 39,
+  "partial_label_pilot_exports": 19,
+  "partial_label_pilot_physical_configurations": 8,
+  "partial_label_candidate_counts": {
+    "PASSABLE": 10,
+    "BLOCKED": 9
+  },
+  "e1_adapter_diagnostic_runs": 19,
+  "e1_candidate_exploratory_counts": {
+    "tp": 10,
+    "tn": 0,
+    "fp": 9,
+    "fn": 0,
+    "uncertain": 0
+  },
+  "observed_resource_peaks": {
+    "gpu_mib": 5063.0,
+    "process_rss_mib": 5481.4765625
+  },
+  "raw_v2_size_bytes": 7195684373,
+  "videos": [
+    {
+      "run_id": "light_followup_v35_a2",
+      "status": "PASS",
+      "views": {
+        "front": {
+          "frames_written": 183,
+          "black_frames": 0,
+          "minimum_std": 68.2354747749255,
+          "decoded_frames": 183,
+          "decoded_black_frames": 0,
+          "pass_decode": true,
+          "mp4_sha256": "1d4b2f5dea472ae1443cdd3b80d0fa43f54a345e97cae2e3b06035af75d9aca8"
+        },
+        "side": {
+          "frames_written": 183,
+          "black_frames": 0,
+          "minimum_std": 67.83118029669474,
+          "decoded_frames": 183,
+          "decoded_black_frames": 0,
+          "pass_decode": true,
+          "mp4_sha256": "eebb1f8d517612148af7aa143622616e2ec87c472871f6b53a5be757df48069e"
+        },
+        "hand_closeup": {
+          "frames_written": 183,
+          "black_frames": 0,
+          "minimum_std": 29.8783557574544,
+          "decoded_frames": 183,
+          "decoded_black_frames": 0,
+          "pass_decode": true,
+          "mp4_sha256": "469390c147c5365e019075cb37f638b235fdeb7dfff7b5a43e05a40f908f0e85"
+        }
+      },
+      "source_usd_unchanged": true,
+      "synchronized_cloth_replayed": true,
+      "physics_steps_called": 0
+    },
+    {
+      "run_id": "board_probe_v35_a2",
+      "status": "PASS",
+      "views": {
+        "front": {
+          "frames_written": 215,
+          "black_frames": 0,
+          "minimum_std": 72.26982925750748,
+          "decoded_frames": 215,
+          "decoded_black_frames": 0,
+          "pass_decode": true,
+          "mp4_sha256": "7e8660e473bea928ea04527556de1d34112df9a5c64a0b20b6b5bf62005b9bc4"
+        },
+        "side": {
+          "frames_written": 215,
+          "black_frames": 0,
+          "minimum_std": 67.58402933628285,
+          "decoded_frames": 215,
+          "decoded_black_frames": 0,
+          "pass_decode": true,
+          "mp4_sha256": "f3b06b0f88c95b6095dcc09c9dff3ad8d0f1ab07dbbb5ca23402f345cbd9c62c"
+        },
+        "hand_closeup": {
+          "frames_written": 215,
+          "black_frames": 0,
+          "minimum_std": 33.31900355325634,
+          "decoded_frames": 215,
+          "decoded_black_frames": 0,
+          "pass_decode": true,
+          "mp4_sha256": "9e9e0dcea70dfc67e57e4d135598d46ac58c60f80dbdf4452a0fefce881fcfd9"
+        }
+      },
+      "source_usd_unchanged": true,
+      "synchronized_cloth_replayed": false,
+      "physics_steps_called": 0
+    },
+    {
+      "run_id": "light_followup_v35",
+      "status": "PASS",
+      "views": {
+        "front": {
+          "frames_written": 183,
+          "black_frames": 0,
+          "minimum_std": 58.64475748557718,
+          "decoded_frames": 183,
+          "decoded_black_frames": 0,
+          "pass_decode": true,
+          "mp4_sha256": "e0d1f9fe7a374f88eff2b603bd443369ca17b6dbcda3fc61f8ca16cd5a397d3f"
+        },
+        "side": {
+          "frames_written": 183,
+          "black_frames": 0,
+          "minimum_std": 63.55542723040683,
+          "decoded_frames": 183,
+          "decoded_black_frames": 0,
+          "pass_decode": true,
+          "mp4_sha256": "6f3261bb870e5a3d2c6cb3124070f5c4b5338b1cdf107228203bac2b86bbce65"
+        },
+        "hand_closeup": {
+          "frames_written": 183,
+          "black_frames": 0,
+          "minimum_std": 56.43759718902225,
+          "decoded_frames": 183,
+          "decoded_black_frames": 0,
+          "pass_decode": true,
+          "mp4_sha256": "fa63af825d80542bf476ff3e33852bfd7d99f79df7da255ec41a8d0b6d165788"
+        }
+      },
+      "source_usd_unchanged": true,
+      "synchronized_cloth_replayed": true,
+      "physics_steps_called": 0
+    },
+    {
+      "run_id": "board_probe_v35",
+      "status": "PASS",
+      "views": {
+        "front": {
+          "frames_written": 215,
+          "black_frames": 0,
+          "minimum_std": 72.4836584266815,
+          "decoded_frames": 215,
+          "decoded_black_frames": 0,
+          "pass_decode": true,
+          "mp4_sha256": "469be5b0ff487b4a64dfe2ea7c6a00983d51457426771d3387ad04fa2d4e1b9e"
+        },
+        "side": {
+          "frames_written": 215,
+          "black_frames": 0,
+          "minimum_std": 67.7199914991837,
+          "decoded_frames": 215,
+          "decoded_black_frames": 0,
+          "pass_decode": true,
+          "mp4_sha256": "a7d43dcc0cd5d044c3309a0f21a16ab27e11cd65e9569c42ac9f3fd820ad9f13"
+        },
+        "hand_closeup": {
+          "frames_written": 215,
+          "black_frames": 0,
+          "minimum_std": 32.62574578530025,
+          "decoded_frames": 215,
+          "decoded_black_frames": 0,
+          "pass_decode": true,
+          "mp4_sha256": "518cca55d62e144fcf697b606b5fa3c1f7a58db3d1706312687b6a61089e63d7"
+        }
+      },
+      "source_usd_unchanged": true,
+      "synchronized_cloth_replayed": false,
+      "physics_steps_called": 0
+    },
+    {
+      "run_id": "light_followup_v35_a3",
+      "status": "PASS",
+      "views": {
+        "front": {
+          "frames_written": 183,
+          "black_frames": 0,
+          "minimum_std": 68.16302417155194,
+          "decoded_frames": 183,
+          "decoded_black_frames": 0,
+          "pass_decode": true,
+          "mp4_sha256": "2750b37074969cb942cd36e5d654c8f6da1988a5dbb438a017bc44b9fbb42e5f"
+        },
+        "side": {
+          "frames_written": 183,
+          "black_frames": 0,
+          "minimum_std": 67.82279843704463,
+          "decoded_frames": 183,
+          "decoded_black_frames": 0,
+          "pass_decode": true,
+          "mp4_sha256": "7a0cb0d10a823243540a855769c850c9d518320a800bc378603b65a5ffe7a55b"
+        },
+        "hand_closeup": {
+          "frames_written": 183,
+          "black_frames": 0,
+          "minimum_std": 33.12636024117716,
+          "decoded_frames": 183,
+          "decoded_black_frames": 0,
+          "pass_decode": true,
+          "mp4_sha256": "fff6d94210509300c3824978f1da1ae7d806588464950ac4e3ad2a28cf463398"
+        }
+      },
+      "source_usd_unchanged": true,
+      "synchronized_cloth_replayed": true,
+      "physics_steps_called": 0
+    }
+  ],
+  "paired_exports": 10,
+  "paired_overall_label_counts": {
+    "BLOCKED": 4,
+    "PASSABLE": 5,
+    "LABEL_UNKNOWN": 1
+  },
+  "paired_physical_configurations": 10,
+  "paired_candidate_side_disagreement": 0,
+  "pilot_scope": "Single-candidate histories retain the opposite UNKNOWN mask. Shared-probe episodes use actual explicit-state branches and count once, never twice; unexposed solver state is not serialized.",
+  "blocking_technical_gaps": [
+    "More independent physical configurations/families and class-balanced candidate labels are needed",
+    "Partial labels require per-target masks; complete three-target labels are not an extra administrative admission gate",
+    "Formal configuration-group Train/Validation/Calibration/Test splits and class coverage absent",
+    "Cloth contact-force identity and continuous-time penetration remain unverified; current geometry evidence is discrete 200 Hz"
+  ],
+  "administrative_approvals_required": false,
+  "resume_command": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u scripts/round4070_g/run_sim5090_paired_queue.py --scene-version mesh:v2 --queue-name paired_collection02",
+  "depth_sweep_resume_command": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u scripts/round4070_g/run_sim5090_probe_sweep.py",
+  "queue_state": {
+    "status": "COMPLETE",
+    "worker_sha256": "171e8c0f4634f4a6dabb2d1f6d02eb994ba257a962253bb7dfd63440f112cb3f",
+    "completed_jobs": 48,
+    "remaining": []
+  },
+  "candidate_queue_state": {
+    "status": "COMPLETE",
+    "completed": [
+      {
+        "run_id": "followup_light_left_s1_v35",
+        "status": "MOTION_DIAGNOSTIC_PASS",
+        "hard_stop": null,
+        "labels": {
+          "left": "PASSABLE",
+          "right": "LABEL_UNKNOWN",
+          "overall": "PASSABLE"
+        },
+        "independently_validated": true,
+        "exported": true
+      },
+      {
+        "run_id": "followup_light_right_s1_v35",
+        "status": "MOTION_DIAGNOSTIC_PASS",
+        "hard_stop": null,
+        "labels": {
+          "left": "LABEL_UNKNOWN",
+          "right": "PASSABLE",
+          "overall": "PASSABLE"
+        },
+        "independently_validated": true,
+        "exported": true
+      },
+      {
+        "run_id": "followup_board_left_s1_v35",
+        "status": "MOTION_DIAGNOSTIC_PASS",
+        "hard_stop": null,
+        "labels": {
+          "left": "BLOCKED",
+          "right": "LABEL_UNKNOWN",
+          "overall": "LABEL_UNKNOWN"
+        },
+        "independently_validated": true,
+        "exported": true
+      },
+      {
+        "run_id": "followup_board_right_s1_v35",
+        "status": "MOTION_DIAGNOSTIC_PASS",
+        "hard_stop": null,
+        "labels": {
+          "left": "LABEL_UNKNOWN",
+          "right": "BLOCKED",
+          "overall": "LABEL_UNKNOWN"
+        },
+        "independently_validated": true,
+        "exported": true
+      },
+      {
+        "run_id": "followup_light_left_s2_v35",
+        "status": "MOTION_DIAGNOSTIC_PASS",
+        "hard_stop": null,
+        "labels": {
+          "left": "PASSABLE",
+          "right": "LABEL_UNKNOWN",
+          "overall": "PASSABLE"
+        },
+        "independently_validated": true,
+        "exported": true
+      },
+      {
+        "run_id": "followup_light_right_s2_v35",
+        "status": "MOTION_DIAGNOSTIC_PASS",
+        "hard_stop": null,
+        "labels": {
+          "left": "LABEL_UNKNOWN",
+          "right": "PASSABLE",
+          "overall": "PASSABLE"
+        },
+        "independently_validated": true,
+        "exported": true
+      },
+      {
+        "run_id": "followup_board_left_s2_v35",
+        "status": "OBSTACLE_CONTACT_TEST_INCOMPLETE",
+        "hard_stop": null,
+        "labels": {
+          "left": "BLOCKED",
+          "right": "LABEL_UNKNOWN",
+          "overall": "LABEL_UNKNOWN"
+        },
+        "independently_validated": true,
+        "exported": true
+      },
+      {
+        "run_id": "followup_board_right_s2_v35",
+        "status": "OBSTACLE_CONTACT_TEST_INCOMPLETE",
+        "hard_stop": null,
+        "labels": {
+          "left": "LABEL_UNKNOWN",
+          "right": "BLOCKED",
+          "overall": "LABEL_UNKNOWN"
+        },
+        "independently_validated": true,
+        "exported": true
+      },
+      {
+        "run_id": "followup_light_left_s3_v35",
+        "status": "MOTION_DIAGNOSTIC_PASS",
+        "hard_stop": null,
+        "labels": {
+          "left": "PASSABLE",
+          "right": "LABEL_UNKNOWN",
+          "overall": "PASSABLE"
+        },
+        "independently_validated": true,
+        "exported": true
+      },
+      {
+        "run_id": "followup_light_right_s3_v35",
+        "status": "MOTION_DIAGNOSTIC_PASS",
+        "hard_stop": null,
+        "labels": {
+          "left": "LABEL_UNKNOWN",
+          "right": "PASSABLE",
+          "overall": "PASSABLE"
+        },
+        "independently_validated": true,
+        "exported": true
+      },
+      {
+        "run_id": "followup_board_left_s3_v35",
+        "status": "OBSTACLE_CONTACT_TEST_INCOMPLETE",
+        "hard_stop": null,
+        "labels": {
+          "left": "BLOCKED",
+          "right": "LABEL_UNKNOWN",
+          "overall": "LABEL_UNKNOWN"
+        },
+        "independently_validated": true,
+        "exported": true
+      },
+      {
+        "run_id": "followup_board_right_s3_v35",
+        "status": "OBSTACLE_CONTACT_TEST_INCOMPLETE",
+        "hard_stop": null,
+        "labels": {
+          "left": "LABEL_UNKNOWN",
+          "right": "BLOCKED",
+          "overall": "LABEL_UNKNOWN"
+        },
+        "independently_validated": true,
+        "exported": true
+      }
+    ],
+    "source_sha256": {
+      "sim5090_g1_safety.py": "11847a376d75b2b353ead1de8c8774a74e23207fb8d9834e2b4c554efd07256c",
+      "sim5090_followup.py": "6ff196b3e1f5fd721938399df77e0614e295bafc105e56dce984d6c1a15c4e63",
+      "audit_sim5090_cloth.py": "7b26346214b881a87cdce5cacd5f66de6e4f9f018b9536f2a8c6f76cfbd545ff",
+      "audit_sim5090_followup.py": "ef89fa4e2038c6239389f45395086c747652653e6a99cd906118d993293848f7",
+      "sim5090_observation.py": "f10c2223b94f6621aaa6ae354d8e9bb2452ea422f9a73e63333b3860ffd5494d",
+      "export_sim5090_observation.py": "96ceb0254f5b440013bfd88768ee4e1b71459d71ad956e0abe72c85edc682265"
+    },
+    "remaining": [],
+    "formal_screening_complete": false
+  },
+  "additional_candidate_queues": {
+    "candidate_diversity01_state": {
+      "status": "COMPLETE",
+      "completed": [
+        {
+          "run_id": "followup_heavy_left_s1_v35",
+          "status": "FOLLOWUP_TECHNICAL_FAILURE",
+          "hard_stop": "FOLLOWUP_JOINT_VELOCITY_LIMIT",
+          "labels": {
+            "left": "LABEL_UNKNOWN",
+            "right": "LABEL_UNKNOWN",
+            "overall": "LABEL_UNKNOWN"
+          },
+          "independently_validated": false,
+          "exported": false
+        },
+        {
+          "run_id": "followup_heavy_right_s1_v35",
+          "status": "MOTION_DIAGNOSTIC_PASS",
+          "hard_stop": null,
+          "labels": {
+            "left": "LABEL_UNKNOWN",
+            "right": "LABEL_UNKNOWN",
+            "overall": "LABEL_UNKNOWN"
+          },
+          "independently_validated": false,
+          "exported": false
+        },
+        {
+          "run_id": "followup_mesh_left_s1_v35",
+          "status": "MOTION_DIAGNOSTIC_PASS",
+          "hard_stop": null,
+          "labels": {
+            "left": "PASSABLE",
+            "right": "LABEL_UNKNOWN",
+            "overall": "PASSABLE"
+          },
+          "independently_validated": true,
+          "exported": true
+        },
+        {
+          "run_id": "followup_mesh_right_s1_v35",
+          "status": "MOTION_DIAGNOSTIC_PASS",
+          "hard_stop": null,
+          "labels": {
+            "left": "LABEL_UNKNOWN",
+            "right": "PASSABLE",
+            "overall": "PASSABLE"
+          },
+          "independently_validated": true,
+          "exported": true
+        },
+        {
+          "run_id": "followup_pvc_left_s1_v35",
+          "status": "TECHNICAL_FAILURE",
+          "hard_stop": "CLOTH_NUMERICAL_OR_ATTACHMENT_LIMIT",
+          "labels": null,
+          "independently_validated": false,
+          "exported": false
+        },
+        {
+          "run_id": "followup_pvc_right_s1_v35",
+          "status": "TECHNICAL_FAILURE",
+          "hard_stop": "CLOTH_NUMERICAL_OR_ATTACHMENT_LIMIT",
+          "labels": null,
+          "independently_validated": false,
+          "exported": false
+        }
+      ],
+      "source_sha256": {
+        "sim5090_g1_safety.py": "11847a376d75b2b353ead1de8c8774a74e23207fb8d9834e2b4c554efd07256c",
+        "sim5090_followup.py": "6ff196b3e1f5fd721938399df77e0614e295bafc105e56dce984d6c1a15c4e63",
+        "audit_sim5090_cloth.py": "7b26346214b881a87cdce5cacd5f66de6e4f9f018b9536f2a8c6f76cfbd545ff",
+        "audit_sim5090_followup.py": "ef89fa4e2038c6239389f45395086c747652653e6a99cd906118d993293848f7",
+        "sim5090_observation.py": "f10c2223b94f6621aaa6ae354d8e9bb2452ea422f9a73e63333b3860ffd5494d",
+        "export_sim5090_observation.py": "96ceb0254f5b440013bfd88768ee4e1b71459d71ad956e0abe72c85edc682265"
+      },
+      "remaining": [],
+      "formal_screening_complete": false
+    }
+  },
+  "paired_collection_queues": {
+    "paired_collection02_state": {
+      "status": "RUNNING",
+      "active": "paired_light_x42_s1_v1",
+      "completed": [
+        {
+          "run_id": "paired_free_s1_v1",
+          "status": "MOTION_DIAGNOSTIC_PASS",
+          "hard_stop": null,
+          "audit_failure": null,
+          "labels": {
+            "left": "PASSABLE",
+            "right": "PASSABLE",
+            "overall": "PASSABLE"
+          },
+          "exported": true,
+          "fully_labeled": true
+        },
+        {
+          "run_id": "paired_light_s1_v1",
+          "status": "MOTION_DIAGNOSTIC_PASS",
+          "hard_stop": null,
+          "audit_failure": null,
+          "labels": {
+            "left": "PASSABLE",
+            "right": "PASSABLE",
+            "overall": "PASSABLE"
+          },
+          "exported": true,
+          "fully_labeled": true
+        },
+        {
+          "run_id": "paired_board_s1_v1",
+          "status": "MOTION_DIAGNOSTIC_PASS",
+          "hard_stop": null,
+          "audit_failure": null,
+          "labels": {
+            "left": "BLOCKED",
+            "right": "BLOCKED",
+            "overall": "BLOCKED"
+          },
+          "exported": true,
+          "fully_labeled": true
+        },
+        {
+          "run_id": "paired_mesh_s1_v2",
+          "status": "MOTION_DIAGNOSTIC_PASS",
+          "hard_stop": null,
+          "audit_failure": null,
+          "labels": {
+            "left": "PASSABLE",
+            "right": "PASSABLE",
+            "overall": "PASSABLE"
+          },
+          "exported": true,
+          "fully_labeled": true
+        },
+        {
+          "run_id": "paired_pvc_rest_s1_v1",
+          "status": "MOTION_DIAGNOSTIC_PASS",
+          "hard_stop": null,
+          "audit_failure": null,
+          "labels": {
+            "left": "PASSABLE",
+            "right": "PASSABLE",
+            "overall": "PASSABLE"
+          },
+          "exported": true,
+          "fully_labeled": true
+        },
+        {
+          "run_id": "paired_wall04_s1_v1",
+          "status": "OBSTACLE_CONTACT_TEST_INCOMPLETE",
+          "hard_stop": null,
+          "audit_failure": null,
+          "labels": {
+            "left": "BLOCKED",
+            "right": "BLOCKED",
+            "overall": "BLOCKED"
+          },
+          "exported": true,
+          "fully_labeled": true
+        },
+        {
+          "run_id": "paired_wall06_s1_v1",
+          "status": "OBSTACLE_CONTACT_TEST_INCOMPLETE",
+          "hard_stop": null,
+          "audit_failure": null,
+          "labels": {
+            "left": "BLOCKED",
+            "right": "BLOCKED",
+            "overall": "BLOCKED"
+          },
+          "exported": true,
+          "fully_labeled": true
+        },
+        {
+          "run_id": "paired_wall08_s1_v1",
+          "status": "FOLLOWUP_TECHNICAL_FAILURE",
+          "hard_stop": "FOLLOWUP_JOINT_VELOCITY_LIMIT",
+          "audit_failure": null,
+          "labels": {
+            "left": "BLOCKED",
+            "right": "LABEL_UNKNOWN",
+            "overall": "LABEL_UNKNOWN"
+          },
+          "exported": true,
+          "fully_labeled": false
+        },
+        {
+          "run_id": "paired_light_x40_s1_v1",
+          "status": "MOTION_DIAGNOSTIC_PASS",
+          "hard_stop": null,
+          "audit_failure": null,
+          "labels": {
+            "left": "PASSABLE",
+            "right": "PASSABLE",
+            "overall": "PASSABLE"
+          },
+          "exported": true,
+          "fully_labeled": true
+        },
+        {
+          "run_id": "paired_board_x44_s1_v1",
+          "status": "OBSTACLE_CONTACT_TEST_INCOMPLETE",
+          "hard_stop": null,
+          "audit_failure": null,
+          "labels": {
+            "left": "BLOCKED",
+            "right": "BLOCKED",
+            "overall": "BLOCKED"
+          },
+          "exported": true,
+          "fully_labeled": true
+        }
+      ],
+      "remaining": [
+        [
+          "light_x42",
+          1
+        ],
+        [
+          "light_x44",
+          1
+        ],
+        [
+          "board_x46",
+          1
+        ],
+        [
+          "board_x48",
+          1
+        ],
+        [
+          "free",
+          2
+        ],
+        [
+          "light",
+          2
+        ],
+        [
+          "board",
+          2
+        ],
+        [
+          "mesh",
+          2
+        ],
+        [
+          "pvc_rest",
+          2
+        ],
+        [
+          "wall04",
+          2
+        ],
+        [
+          "wall06",
+          2
+        ],
+        [
+          "wall08",
+          2
+        ],
+        [
+          "light_x40",
+          2
+        ],
+        [
+          "board_x44",
+          2
+        ],
+        [
+          "light_x42",
+          2
+        ],
+        [
+          "light_x44",
+          2
+        ],
+        [
+          "board_x46",
+          2
+        ],
+        [
+          "board_x48",
+          2
+        ],
+        [
+          "free",
+          3
+        ],
+        [
+          "light",
+          3
+        ],
+        [
+          "board",
+          3
+        ],
+        [
+          "mesh",
+          3
+        ],
+        [
+          "pvc_rest",
+          3
+        ],
+        [
+          "wall04",
+          3
+        ],
+        [
+          "wall06",
+          3
+        ],
+        [
+          "wall08",
+          3
+        ],
+        [
+          "light_x40",
+          3
+        ],
+        [
+          "board_x44",
+          3
+        ],
+        [
+          "light_x42",
+          3
+        ],
+        [
+          "light_x44",
+          3
+        ],
+        [
+          "board_x46",
+          3
+        ],
+        [
+          "board_x48",
+          3
+        ],
+        [
+          "free",
+          4
+        ],
+        [
+          "light",
+          4
+        ],
+        [
+          "board",
+          4
+        ],
+        [
+          "mesh",
+          4
+        ],
+        [
+          "pvc_rest",
+          4
+        ],
+        [
+          "wall04",
+          4
+        ],
+        [
+          "wall06",
+          4
+        ],
+        [
+          "wall08",
+          4
+        ],
+        [
+          "light_x40",
+          4
+        ],
+        [
+          "board_x44",
+          4
+        ],
+        [
+          "light_x42",
+          4
+        ],
+        [
+          "light_x44",
+          4
+        ],
+        [
+          "board_x46",
+          4
+        ],
+        [
+          "board_x48",
+          4
+        ],
+        [
+          "free",
+          5
+        ],
+        [
+          "light",
+          5
+        ],
+        [
+          "board",
+          5
+        ],
+        [
+          "mesh",
+          5
+        ],
+        [
+          "pvc_rest",
+          5
+        ],
+        [
+          "wall04",
+          5
+        ],
+        [
+          "wall06",
+          5
+        ],
+        [
+          "wall08",
+          5
+        ],
+        [
+          "light_x40",
+          5
+        ],
+        [
+          "board_x44",
+          5
+        ],
+        [
+          "light_x42",
+          5
+        ],
+        [
+          "light_x44",
+          5
+        ],
+        [
+          "board_x46",
+          5
+        ],
+        [
+          "board_x48",
+          5
+        ],
+        [
+          "free",
+          6
+        ],
+        [
+          "light",
+          6
+        ],
+        [
+          "board",
+          6
+        ],
+        [
+          "mesh",
+          6
+        ],
+        [
+          "pvc_rest",
+          6
+        ],
+        [
+          "wall04",
+          6
+        ],
+        [
+          "wall06",
+          6
+        ],
+        [
+          "wall08",
+          6
+        ],
+        [
+          "light_x40",
+          6
+        ],
+        [
+          "board_x44",
+          6
+        ],
+        [
+          "light_x42",
+          6
+        ],
+        [
+          "light_x44",
+          6
+        ],
+        [
+          "board_x46",
+          6
+        ],
+        [
+          "board_x48",
+          6
+        ],
+        [
+          "free",
+          7
+        ],
+        [
+          "light",
+          7
+        ],
+        [
+          "board",
+          7
+        ],
+        [
+          "mesh",
+          7
+        ],
+        [
+          "pvc_rest",
+          7
+        ],
+        [
+          "wall04",
+          7
+        ],
+        [
+          "wall06",
+          7
+        ],
+        [
+          "wall08",
+          7
+        ],
+        [
+          "light_x40",
+          7
+        ],
+        [
+          "board_x44",
+          7
+        ],
+        [
+          "light_x42",
+          7
+        ],
+        [
+          "light_x44",
+          7
+        ],
+        [
+          "board_x46",
+          7
+        ],
+        [
+          "board_x48",
+          7
+        ],
+        [
+          "free",
+          8
+        ],
+        [
+          "light",
+          8
+        ],
+        [
+          "board",
+          8
+        ],
+        [
+          "mesh",
+          8
+        ],
+        [
+          "pvc_rest",
+          8
+        ],
+        [
+          "wall04",
+          8
+        ],
+        [
+          "wall06",
+          8
+        ],
+        [
+          "wall08",
+          8
+        ],
+        [
+          "light_x40",
+          8
+        ],
+        [
+          "board_x44",
+          8
+        ],
+        [
+          "light_x42",
+          8
+        ],
+        [
+          "light_x44",
+          8
+        ],
+        [
+          "board_x46",
+          8
+        ],
+        [
+          "board_x48",
+          8
+        ],
+        [
+          "free",
+          9
+        ],
+        [
+          "light",
+          9
+        ],
+        [
+          "board",
+          9
+        ],
+        [
+          "mesh",
+          9
+        ],
+        [
+          "pvc_rest",
+          9
+        ],
+        [
+          "wall04",
+          9
+        ],
+        [
+          "wall06",
+          9
+        ],
+        [
+          "wall08",
+          9
+        ],
+        [
+          "light_x40",
+          9
+        ],
+        [
+          "board_x44",
+          9
+        ],
+        [
+          "light_x42",
+          9
+        ],
+        [
+          "light_x44",
+          9
+        ],
+        [
+          "board_x46",
+          9
+        ],
+        [
+          "board_x48",
+          9
+        ],
+        [
+          "free",
+          10
+        ],
+        [
+          "light",
+          10
+        ],
+        [
+          "board",
+          10
+        ],
+        [
+          "mesh",
+          10
+        ],
+        [
+          "pvc_rest",
+          10
+        ],
+        [
+          "wall04",
+          10
+        ],
+        [
+          "wall06",
+          10
+        ],
+        [
+          "wall08",
+          10
+        ],
+        [
+          "light_x40",
+          10
+        ],
+        [
+          "board_x44",
+          10
+        ],
+        [
+          "light_x42",
+          10
+        ],
+        [
+          "light_x44",
+          10
+        ],
+        [
+          "board_x46",
+          10
+        ],
+        [
+          "board_x48",
+          10
+        ]
+      ],
+      "source_sha256": {
+        "sim5090_g1_paired.py": "acdd7e8c5e9f043661517ad40603eb0ff4a39de54d26a0c9ad98a5cce5910fc2",
+        "sim5090_g1_safety.py": "c1b3c4359abc667a7f849ea441d07cc29fccf83d786b704790ca765126c9613a",
+        "sim5090_followup.py": "6ff196b3e1f5fd721938399df77e0614e295bafc105e56dce984d6c1a15c4e63",
+        "audit_sim5090_paired_run.py": "de95d0680cadbf07777e50d50c45b10b41c529424d46efad700231a3f7f5d16f",
+        "audit_sim5090_paired_outcome.py": "eb1f53b0b4b2413c21a5235ae1e33fe8319ddcbaf08ff6abd4f18a0ea22f47ff",
+        "audit_sim5090_followup.py": "ef89fa4e2038c6239389f45395086c747652653e6a99cd906118d993293848f7",
+        "audit_sim5090_cloth.py": "4b16cf53459e4e62c4ddec1a9862c5d10aa2fedc14314c3e1c1e3a14362c2f8d",
+        "audit_sim5090_static_cloth.py": "f3494bd731d6937518f081b579778bbfd0ed563fdff5650a08b93d28ff1e68e3",
+        "sim5090_observation.py": "f10c2223b94f6621aaa6ae354d8e9bb2452ea422f9a73e63333b3860ffd5494d",
+        "export_sim5090_paired.py": "2c22a47a074efaf6972afa2cc613881c01a868be6f755dd17660aa7e04ca029e",
+        "admit_sim5090_candidates.py": "12792d63bd8d6b7a2c61680c62d0c7036c4b8ab930025267c643e8a6d0dd9771",
+        "run_sim5090_candidate_pilots.py": "49f73af14372144dd68cdd2925ac56f636e3896ae0a084d4adf49a9dbca13ff2"
+      },
+      "runner_sha256": "753cc5caf4fee7bccc2d30cd429d226c9c2a35adfe4f8379b0a005d10b439f82"
+    },
+    "paired_collection01_state": {
+      "status": "CHECKPOINT_NOT_COMPLETE",
+      "completed": [
+        {
+          "run_id": "paired_free_s1_v1",
+          "status": "MOTION_DIAGNOSTIC_PASS",
+          "hard_stop": null,
+          "audit_failure": null,
+          "labels": {
+            "left": "PASSABLE",
+            "right": "PASSABLE",
+            "overall": "PASSABLE"
+          },
+          "exported": true,
+          "fully_labeled": true
+        },
+        {
+          "run_id": "paired_light_s1_v1",
+          "status": "MOTION_DIAGNOSTIC_PASS",
+          "hard_stop": null,
+          "audit_failure": null,
+          "labels": {
+            "left": "PASSABLE",
+            "right": "PASSABLE",
+            "overall": "PASSABLE"
+          },
+          "exported": true,
+          "fully_labeled": true
+        },
+        {
+          "run_id": "paired_board_s1_v1",
+          "status": "MOTION_DIAGNOSTIC_PASS",
+          "hard_stop": null,
+          "audit_failure": null,
+          "labels": {
+            "left": "BLOCKED",
+            "right": "BLOCKED",
+            "overall": "BLOCKED"
+          },
+          "exported": true,
+          "fully_labeled": true
+        },
+        {
+          "run_id": "paired_mesh_s1_v1",
+          "status": "NO_SUMMARY",
+          "hard_stop": null,
+          "audit_failure": "NO_ACTUAL_CANDIDATE_BRANCHES",
+          "labels": null,
+          "exported": false,
+          "fully_labeled": false
+        },
+        {
+          "run_id": "paired_pvc_rest_s1_v1",
+          "status": "MOTION_DIAGNOSTIC_PASS",
+          "hard_stop": null,
+          "audit_failure": null,
+          "labels": {
+            "left": "PASSABLE",
+            "right": "PASSABLE",
+            "overall": "PASSABLE"
+          },
+          "exported": true,
+          "fully_labeled": true
+        }
+      ],
+      "remaining": [
+        [
+          "wall04",
+          1
+        ],
+        [
+          "wall06",
+          1
+        ],
+        [
+          "wall08",
+          1
+        ],
+        [
+          "light_x40",
+          1
+        ],
+        [
+          "board_x44",
+          1
+        ],
+        [
+          "free",
+          2
+        ],
+        [
+          "light",
+          2
+        ],
+        [
+          "board",
+          2
+        ],
+        [
+          "mesh",
+          2
+        ],
+        [
+          "pvc_rest",
+          2
+        ],
+        [
+          "wall04",
+          2
+        ],
+        [
+          "wall06",
+          2
+        ],
+        [
+          "wall08",
+          2
+        ],
+        [
+          "light_x40",
+          2
+        ],
+        [
+          "board_x44",
+          2
+        ],
+        [
+          "free",
+          3
+        ],
+        [
+          "light",
+          3
+        ],
+        [
+          "board",
+          3
+        ],
+        [
+          "mesh",
+          3
+        ],
+        [
+          "pvc_rest",
+          3
+        ],
+        [
+          "wall04",
+          3
+        ],
+        [
+          "wall06",
+          3
+        ],
+        [
+          "wall08",
+          3
+        ],
+        [
+          "light_x40",
+          3
+        ],
+        [
+          "board_x44",
+          3
+        ],
+        [
+          "free",
+          4
+        ],
+        [
+          "light",
+          4
+        ],
+        [
+          "board",
+          4
+        ],
+        [
+          "mesh",
+          4
+        ],
+        [
+          "pvc_rest",
+          4
+        ],
+        [
+          "wall04",
+          4
+        ],
+        [
+          "wall06",
+          4
+        ],
+        [
+          "wall08",
+          4
+        ],
+        [
+          "light_x40",
+          4
+        ],
+        [
+          "board_x44",
+          4
+        ],
+        [
+          "free",
+          5
+        ],
+        [
+          "light",
+          5
+        ],
+        [
+          "board",
+          5
+        ],
+        [
+          "mesh",
+          5
+        ],
+        [
+          "pvc_rest",
+          5
+        ],
+        [
+          "wall04",
+          5
+        ],
+        [
+          "wall06",
+          5
+        ],
+        [
+          "wall08",
+          5
+        ],
+        [
+          "light_x40",
+          5
+        ],
+        [
+          "board_x44",
+          5
+        ],
+        [
+          "free",
+          6
+        ],
+        [
+          "light",
+          6
+        ],
+        [
+          "board",
+          6
+        ],
+        [
+          "mesh",
+          6
+        ],
+        [
+          "pvc_rest",
+          6
+        ],
+        [
+          "wall04",
+          6
+        ],
+        [
+          "wall06",
+          6
+        ],
+        [
+          "wall08",
+          6
+        ],
+        [
+          "light_x40",
+          6
+        ],
+        [
+          "board_x44",
+          6
+        ],
+        [
+          "free",
+          7
+        ],
+        [
+          "light",
+          7
+        ],
+        [
+          "board",
+          7
+        ],
+        [
+          "mesh",
+          7
+        ],
+        [
+          "pvc_rest",
+          7
+        ],
+        [
+          "wall04",
+          7
+        ],
+        [
+          "wall06",
+          7
+        ],
+        [
+          "wall08",
+          7
+        ],
+        [
+          "light_x40",
+          7
+        ],
+        [
+          "board_x44",
+          7
+        ],
+        [
+          "free",
+          8
+        ],
+        [
+          "light",
+          8
+        ],
+        [
+          "board",
+          8
+        ],
+        [
+          "mesh",
+          8
+        ],
+        [
+          "pvc_rest",
+          8
+        ],
+        [
+          "wall04",
+          8
+        ],
+        [
+          "wall06",
+          8
+        ],
+        [
+          "wall08",
+          8
+        ],
+        [
+          "light_x40",
+          8
+        ],
+        [
+          "board_x44",
+          8
+        ],
+        [
+          "free",
+          9
+        ],
+        [
+          "light",
+          9
+        ],
+        [
+          "board",
+          9
+        ],
+        [
+          "mesh",
+          9
+        ],
+        [
+          "pvc_rest",
+          9
+        ],
+        [
+          "wall04",
+          9
+        ],
+        [
+          "wall06",
+          9
+        ],
+        [
+          "wall08",
+          9
+        ],
+        [
+          "light_x40",
+          9
+        ],
+        [
+          "board_x44",
+          9
+        ],
+        [
+          "free",
+          10
+        ],
+        [
+          "light",
+          10
+        ],
+        [
+          "board",
+          10
+        ],
+        [
+          "mesh",
+          10
+        ],
+        [
+          "pvc_rest",
+          10
+        ],
+        [
+          "wall04",
+          10
+        ],
+        [
+          "wall06",
+          10
+        ],
+        [
+          "wall08",
+          10
+        ],
+        [
+          "light_x40",
+          10
+        ],
+        [
+          "board_x44",
+          10
+        ],
+        [
+          "free",
+          11
+        ],
+        [
+          "light",
+          11
+        ],
+        [
+          "board",
+          11
+        ],
+        [
+          "mesh",
+          11
+        ],
+        [
+          "pvc_rest",
+          11
+        ],
+        [
+          "wall04",
+          11
+        ],
+        [
+          "wall06",
+          11
+        ],
+        [
+          "wall08",
+          11
+        ],
+        [
+          "light_x40",
+          11
+        ],
+        [
+          "board_x44",
+          11
+        ],
+        [
+          "free",
+          12
+        ],
+        [
+          "light",
+          12
+        ],
+        [
+          "board",
+          12
+        ],
+        [
+          "mesh",
+          12
+        ],
+        [
+          "pvc_rest",
+          12
+        ],
+        [
+          "wall04",
+          12
+        ],
+        [
+          "wall06",
+          12
+        ],
+        [
+          "wall08",
+          12
+        ],
+        [
+          "light_x40",
+          12
+        ],
+        [
+          "board_x44",
+          12
+        ]
+      ],
+      "quarantined": {
+        "mesh": "NO_ACTUAL_CANDIDATE_BRANCHES"
+      },
+      "source_sha256": {
+        "sim5090_g1_paired.py": "acdd7e8c5e9f043661517ad40603eb0ff4a39de54d26a0c9ad98a5cce5910fc2",
+        "sim5090_g1_safety.py": "c1b3c4359abc667a7f849ea441d07cc29fccf83d786b704790ca765126c9613a",
+        "sim5090_followup.py": "6ff196b3e1f5fd721938399df77e0614e295bafc105e56dce984d6c1a15c4e63",
+        "audit_sim5090_paired_run.py": "de95d0680cadbf07777e50d50c45b10b41c529424d46efad700231a3f7f5d16f",
+        "audit_sim5090_paired_outcome.py": "eb1f53b0b4b2413c21a5235ae1e33fe8319ddcbaf08ff6abd4f18a0ea22f47ff",
+        "audit_sim5090_followup.py": "ef89fa4e2038c6239389f45395086c747652653e6a99cd906118d993293848f7",
+        "audit_sim5090_cloth.py": "4b16cf53459e4e62c4ddec1a9862c5d10aa2fedc14314c3e1c1e3a14362c2f8d",
+        "audit_sim5090_static_cloth.py": "f3494bd731d6937518f081b579778bbfd0ed563fdff5650a08b93d28ff1e68e3",
+        "sim5090_observation.py": "f10c2223b94f6621aaa6ae354d8e9bb2452ea422f9a73e63333b3860ffd5494d",
+        "export_sim5090_paired.py": "2c22a47a074efaf6972afa2cc613881c01a868be6f755dd17660aa7e04ca029e",
+        "admit_sim5090_candidates.py": "12792d63bd8d6b7a2c61680c62d0c7036c4b8ab930025267c643e8a6d0dd9771"
+      },
+      "runner_sha256": "800c3b80da2200f3b501b68dfa19e057d951c0524fd398f55ecfc68b3b36331d",
+      "formal_screening_complete": false
+    }
+  }
+}

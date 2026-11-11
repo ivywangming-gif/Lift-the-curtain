@@ -1,0 +1,637 @@
+"""Actual floating-base virtual G1 bilateral motion and recovery diagnostic.
+
+No traversability labels or training samples are admitted by this diagnostic.
+All actual steps, both hands, commands, body poses and limits are retained.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import os
+from pathlib import Path
+import sys
+import time
+import traceback
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from run_sim5090_v1 import AUTHORIZATION, OUTPUT, read, sha, write
+
+
+def obstacle_geometry(side):
+    y = {"both": 0., "left": .15, "right": -.18}[side]
+    return (.445, y, .85), (.05, .65 if side == "both" else .30, .50)
+
+
+def run(args):
+    import torch
+    import isaaclab.sim as sim_utils
+    from isaaclab.actuators import ImplicitActuatorCfg, IdealPDActuatorCfg
+    from isaaclab.assets import Articulation, ArticulationCfg
+    from isaaclab.sensors import ContactSensor, ContactSensorCfg
+    from isaaclab.controllers import DifferentialIKController, DifferentialIKControllerCfg
+    from isaaclab.utils.math import skew_symmetric_matrix
+    from isaacsim.core.utils.stage import get_current_stage, save_stage
+    from lift_curtain.control.falcon_adapter import FalconAdapter, FalconAdapterConfig, VelocityCommand
+    from lift_curtain.control.falcon_contract import (
+        DEFAULT_JOINT_POS, JOINT_KP, JOINT_KD, JOINT_EFFORT_LIMIT,
+        JOINT_VELOCITY_LIMIT, JOINT_POS_LOWER, JOINT_POS_UPPER,
+        OFFICIAL_POLICY_JOINT_ORDER, OFFICIAL_TO_ISAACLAB, ISAACLAB_TO_OFFICIAL,
+        EXPECTED_ONNX_SHA256,
+    )
+    from pxr import Usd, UsdGeom, UsdPhysics, UsdUtils, PhysxSchema, PhysicsSchemaTools, Gf
+    from omni.physx import get_physx_simulation_interface
+    import carb.settings
+
+    root = Path(args.run_root)
+    rng = np.random.Generator(np.random.PCG64(args.seed))
+    initial_positions = DEFAULT_JOINT_POS.copy()
+    if args.seed:
+        initial_positions += rng.uniform(-.002, .002, 29).astype(np.float32)
+    asset = ROOT / "external_inputs/g1_5090_generated/g1_29dof_falcon_rubberhand.usd"
+    onnx = ROOT / "external_inputs/falcon/g1_29dof.onnx"
+    if sha(onnx) != EXPECTED_ONNX_SHA256:
+        raise RuntimeError("FALCON checkpoint mismatch")
+    sim = sim_utils.SimulationContext(sim_utils.SimulationCfg(dt=.005, render_interval=4, device="cuda:0",
+                                                            physics_prim_path="/World/PhysicsScene"))
+    sim_utils.GroundPlaneCfg().func("/World/Ground", sim_utils.GroundPlaneCfg())
+    actuator_cfg = IdealPDActuatorCfg if args.actuator_mode == "explicit" else ImplicitActuatorCfg
+    robot = Articulation(ArticulationCfg(
+        prim_path="/World/envs/env_0/Robot",
+        spawn=sim_utils.UsdFileCfg(usd_path=str(asset), activate_contact_sensors=True,
+            rigid_props=sim_utils.RigidBodyPropertiesCfg(disable_gravity=False, retain_accelerations=True,
+                max_depenetration_velocity=.5),
+            articulation_props=sim_utils.ArticulationRootPropertiesCfg(fix_root_link=False,
+                enabled_self_collisions=True, solver_position_iteration_count=8, solver_velocity_iteration_count=4)),
+        init_state=ArticulationCfg.InitialStateCfg(pos=(0., 0., args.initial_root_z),
+            joint_pos={n: float(initial_positions[i]) for i, n in enumerate(OFFICIAL_POLICY_JOINT_ORDER)},
+            joint_vel={".*": 0.}),
+        actuators={n: actuator_cfg(joint_names_expr=[n],
+            effort_limit=float(JOINT_EFFORT_LIMIT[i]),
+            effort_limit_sim=float(JOINT_EFFORT_LIMIT[i]), velocity_limit_sim=float(JOINT_VELOCITY_LIMIT[i]),
+            stiffness=float(JOINT_KP[i]), damping=float(JOINT_KD[i]))
+            for i, n in enumerate(OFFICIAL_POLICY_JOINT_ORDER)},
+    ))
+    stage = get_current_stage()
+    cloth_bundle = None
+    cloth = None
+    cloth_positions = []
+    cloth_velocities = []
+    cloth_steps = []
+    cloth_reference = None
+    cloth_rows = []
+    if args.scene_id:
+        import copy
+        from bimanual_dynamic_scene_builder import BimanualSceneComposer
+        from physics_scene_builder import serialize_bundle
+        asset_path = ROOT / "research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs" / (args.scene_id + ".json")
+        scene_asset = copy.deepcopy(read(asset_path))
+        scene_asset["scene_config"]["geometry"]["center_x_m"] = args.scene_plane_x
+        scene_asset["scene_config"]["physical_config_id"] += "_SIM5090_G1_REACH_V2"
+        UsdGeom.Xform.Define(stage, "/World/Bimanual")
+        composed = BimanualSceneComposer().build_native(stage, scene_asset, prim_root="/World/Bimanual")
+        cloth_bundle = composed["fabric_bundle"]
+        binding = serialize_bundle(cloth_bundle, door=composed["door"], prim_root="/World/Bimanual")
+        stage.GetPrimAtPath("/World/Bimanual").SetCustomDataByKey("round4070BundleMetadataJson", __import__("json").dumps(binding))
+        write(root / "effective_scene.json", {"source_asset_sha256": sha(asset_path), "asset": scene_asset,
+            "adaptation": "Candidate plane translated for bounded stationary G1 reach; original source unchanged",
+            "candidate_plane_x_m": args.scene_plane_x})
+    carb.settings.get_settings().set("/physics/disableContactProcessing", False)
+    if args.obstacle:
+        obstacle_center, obstacle_size = obstacle_geometry(args.obstacle_side)
+        obstacle_center = (args.obstacle_front_x + obstacle_size[0]/2., *obstacle_center[1:])
+        cfg = sim_utils.CuboidCfg(size=obstacle_size,
+            rigid_props=sim_utils.RigidBodyPropertiesCfg(kinematic_enabled=True, disable_gravity=True),
+            mass_props=sim_utils.MassPropertiesCfg(mass=1.),
+            collision_props=sim_utils.CollisionPropertiesCfg(contact_offset=.002, rest_offset=0.))
+        cfg.func("/World/SafetyObstacle", cfg, translation=obstacle_center)
+    hand_sensors = [ContactSensor(ContactSensorCfg(
+        prim_path="/World/envs/env_0/Robot/" + side + "_rubber_hand", update_period=0.,
+        filter_prim_paths_expr=["/World/SafetyObstacle"] if args.obstacle else [],
+        track_contact_points=args.obstacle, max_contact_data_count_per_prim=64))
+        for side in ("left", "right")]
+    sensor_by_name = dict(zip(("left_rubber_hand", "right_rubber_hand"), hand_sensors))
+    body_sensors = []
+    for prim in Usd.PrimRange(stage.GetPrimAtPath("/World/envs/env_0/Robot"), Usd.TraverseInstanceProxies()):
+        if not prim.HasAPI(UsdPhysics.RigidBodyAPI):
+            continue
+        name = prim.GetName()
+        sensor = sensor_by_name.get(name)
+        if sensor is None:
+            sensor = ContactSensor(ContactSensorCfg(prim_path=str(prim.GetPath()), update_period=0.,
+                filter_prim_paths_expr=["/World/SafetyObstacle"] if args.obstacle else [],
+                track_contact_points=args.obstacle, max_contact_data_count_per_prim=64))
+        body_sensors.append((name, sensor))
+    contacts = []
+    clock = {"step": -1}
+    def on_contact(headers, data):
+        for header in headers:
+            actors = [str(PhysicsSchemaTools.intToSdfPath(header.actor0)),
+                      str(PhysicsSchemaTools.intToSdfPath(header.actor1))]
+            values = [data[i] for i in range(header.contact_data_offset,
+                                            header.contact_data_offset + header.num_contact_data)]
+            contacts.append({"step": clock["step"], "actors": actors,
+                "colliders": [str(PhysicsSchemaTools.intToSdfPath(header.collider0)),
+                              str(PhysicsSchemaTools.intToSdfPath(header.collider1))],
+                "separation_min_m": min((float(c.separation) for c in values), default=None),
+                "impulse_ns": sum(float(np.linalg.norm(np.asarray(c.impulse))) for c in values)})
+    for prim in Usd.PrimRange(stage.GetPrimAtPath("/World/envs/env_0/Robot"), Usd.TraverseInstanceProxies()):
+        if prim.HasAPI(UsdPhysics.RigidBodyAPI) and not prim.IsInstanceProxy():
+            PhysxSchema.PhysxContactReportAPI.Apply(prim).CreateThresholdAttr(0.)
+    subscription = get_physx_simulation_interface().subscribe_contact_report_events(on_contact)
+    sim.reset()
+    if cloth_bundle:
+        __import__("omni.kit.app", fromlist=["get_app"]).get_app().get_extension_manager().set_extension_enabled_immediate(
+            "isaacsim.core.experimental.prims", True)
+        cloth = cloth_bundle.make_deformable()
+        from physics_scene_builder import array
+        cloth_reference = array(cloth.get_nodal_positions()[0])[0].copy()
+    robot.reset()
+    robot.update(.005)
+    FalconAdapter.validate_articulation(robot)
+    from omni.physx import get_physx_property_query_interface
+    native_hands = []
+    for side in ("left", "right"):
+        body_path = "/World/envs/env_0/Robot/" + side + "_rubber_hand"
+        evidence = {"body_path": body_path, "finished": False, "colliders": [], "rigid_body": []}
+        def finished():
+            evidence["finished"] = True
+        def collider(response):
+            evidence["colliders"].append({"path": str(PhysicsSchemaTools.intToSdfPath(response.path_id)),
+                "result": str(response.result), "volume_m3": float(response.volume),
+                "local_position": list(response.local_pos), "local_rotation": list(response.local_rot),
+                "native_aabb_min": list(response.aabb_local_min), "native_aabb_max": list(response.aabb_local_max)})
+        def rigid(response):
+            evidence["rigid_body"].append(str(response.result))
+        get_physx_property_query_interface().query_prim(
+            stage_id=UsdUtils.StageCache.Get().GetId(stage).ToLongInt(),
+            prim_id=PhysicsSchemaTools.sdfPathToInt(body_path), timeout_ms=5000,
+            finished_fn=finished, rigid_body_fn=rigid, collider_fn=collider)
+        for _ in range(20):
+            if evidence["finished"]:
+                break
+            __import__("omni.kit.app", fromlist=["get_app"]).get_app().update()
+        native_hands.append(evidence)
+    write(root / "native_hand_queries.json", native_hands)
+    if not all(e["finished"] and e["colliders"] and all(c["volume_m3"] > 0. for c in e["colliders"]) for e in native_hands):
+        raise RuntimeError("Native hand collider query incomplete")
+    from physics_native_bind import query_native_inventory
+    native_inventory = query_native_inventory(stage, robot)
+    write(root / "native_body_inventory.json", native_inventory)
+    if native_inventory["status"] != "CAPTURED":
+        raise RuntimeError("Actual native body inventory incomplete")
+    adapter = FalconAdapter(FalconAdapterConfig(onnx_path=onnx))
+    hand_ids = [robot.body_names.index(side + "_rubber_hand") for side in ("left", "right")]
+    official_to_isaac = np.asarray(OFFICIAL_TO_ISAACLAB)
+    isaac_to_official = np.asarray(ISAACLAB_TO_OFFICIAL)
+    arm_ids = [[robot.joint_names.index(n) for n in OFFICIAL_POLICY_JOINT_ORDER[start:start + 7]]
+               for start in (15, 22)]
+    pose = robot.data.default_root_state[:, :7].clone()
+    robot.write_root_pose_to_sim(pose)
+    robot.write_root_velocity_to_sim(torch.zeros((1, 6), device=sim.device))
+    initial_q = torch.as_tensor(initial_positions[official_to_isaac], device=sim.device).unsqueeze(0)
+    robot.write_joint_state_to_sim(initial_q, torch.zeros_like(initial_q))
+    robot.set_joint_position_target(initial_q)
+    robot.write_data_to_sim()
+    sim.step(render=False)
+    robot.update(.005)
+    stage_layers = {str(Path(l.realPath)): sha(l.realPath) for l in stage.GetUsedLayers()
+                    if l.realPath and Path(l.realPath).is_file()}
+    colliders = []
+    for prim in Usd.PrimRange(stage.GetPrimAtPath("/World/envs/env_0/Robot"), Usd.TraverseInstanceProxies()):
+        if prim.HasAPI(UsdPhysics.CollisionAPI):
+            colliders.append({"path": str(prim.GetPath()), "type": prim.GetTypeName(),
+                              "enabled": UsdPhysics.CollisionAPI(prim).GetCollisionEnabledAttr().Get() is not False})
+    write(root / "asset_evidence.json", {"usd_sha256": sha(asset), "layer_hashes": stage_layers,
+          "onnx_sha256": sha(onnx), "body_names": robot.body_names, "joint_names": robot.joint_names,
+          "contact_sensor_body_order": [n for n, _ in body_sensors],
+          "colliders": colliders, "scope": "Authored inventory; native contact validation remains a separate test."})
+    save_stage(str(root / "g1_safety_scene.usd"), save_and_reload_in_place=False)
+    upper = np.zeros(14, np.float32)
+    prepose = np.tile(np.array([args.prepose_shoulder, 0., 0., args.prepose_elbow, 0., 0., 0.], np.float32), 2)
+    samples = []
+    arrays = {k: [] for k in ("q", "qdot", "q_cmd", "drive_effort", "projected_joint_force", "root",
+                              "body_pos", "body_quat", "hand_pos", "hand_vel", "body_contact_force", "step",
+                              "pd_effort_proxy", "base_ang_vel_b", "base_lin_vel_b", "projected_gravity_b", "physics_time_s")}
+    ik = DifferentialIKController(DifferentialIKControllerCfg(command_type="position", use_relative_mode=False,
+        ik_method="dls", ik_params={"lambda_val": .05}), num_envs=2, device=sim.device)
+    arm_command_velocity = np.zeros((2, 7), np.float32)
+    jacobian_audit = []
+    previous_hands = None
+    initial_hands = None
+    safe_entry_upper = None
+    retract_start = None
+    retract_upper = None
+    retract_entry_hands = None
+    stop_reason = None
+    hard_stop = None
+    resources = []
+    tensor_contacts = []
+    body_contacts = []
+    body_contact_force = np.zeros((len(body_sensors), 3))
+    previous_target = initial_q[0].cpu().numpy()
+    command = VelocityCommand(walk_mode=False)
+    started = time.monotonic()
+    for step in range(5200):
+        immediate_stop_command = False
+        t = step * .005
+        clock["step"] = step
+        if step % 200 == 0:
+            print(f"G1_DIAGNOSTIC_STEP {step} time={t:.3f}", flush=True)
+        if step % 200 == 0:
+            from run_sim5090_v1 import gpu_memory
+            import psutil
+            sample = {"step": step, "gpu_mib": gpu_memory(),
+                      "available_ram_mib": psutil.virtual_memory().available / 1024**2,
+                      "rss_mib": psutil.Process().memory_info().rss / 1024**2}
+            resources.append(sample)
+            if sample["gpu_mib"] >= 24576 or sample["available_ram_mib"] < 4096 or sample["rss_mib"] >= 36864:
+                hard_stop = "GLOBAL_RESOURCE_LIMIT"
+                break
+            if time.monotonic() - started > 300.:
+                hard_stop = "WALL_TIME_LIMIT"
+                break
+        state = adapter.make_state(robot)
+        hands = robot.data.body_pos_w[0, hand_ids].cpu().numpy().copy()
+        velocity = np.zeros((2, 3)) if previous_hands is None else (hands - previous_hands) / .005
+        previous_hands = hands.copy()
+        q = state.joint_pos[isaac_to_official]
+        qdot = state.joint_vel[isaac_to_official]
+        actual_effort = robot.root_physx_view.get_dof_actuation_forces()[0].cpu().numpy()[isaac_to_official]
+        projected = robot.root_physx_view.get_dof_projected_joint_forces()[0].cpu().numpy()[isaac_to_official]
+        pd_effort = JOINT_KP * (previous_target[isaac_to_official] - q) - JOINT_KD * qdot
+        if cloth is not None and step % 4 == 0:
+            from physics_scene_builder import array
+            nodes = array(cloth.get_nodal_positions()[0])[0].copy()
+            node_velocity = array(cloth.get_nodal_velocities())[0].copy()
+            stretch = cloth_bundle.max_neighbor_stretch(nodes, cloth_reference)
+            drift = cloth_bundle.constraint_drifts(nodes, cloth_reference)
+            row = {"step": step, "node_speed_mps": float(np.linalg.norm(node_velocity, axis=1).max()),
+                   "stretch": stretch, "top_attachment_drift_m": float(drift[0]), "other_attachment_drift_m": float(drift[1])}
+            cloth_rows.append(row)
+            cloth_positions.append(nodes)
+            cloth_velocities.append(node_velocity)
+            cloth_steps.append(step)
+            if not np.isfinite(nodes).all() or not np.isfinite(node_velocity).all():
+                hard_stop = "NONFINITE_CLOTH_STATE"
+            elif row["node_speed_mps"] > 5. or stretch > 4. or max(drift) > .02:
+                hard_stop = "CLOTH_NUMERICAL_OR_ATTACHMENT_LIMIT"
+        tilt = float(np.arccos(np.clip(-state.projected_gravity_b[2], -1., 1.)))
+        if not all(np.isfinite(x).all() for x in (q, qdot, actual_effort, projected, hands)):
+            hard_stop = "NONFINITE_STATE"
+        elif np.any(q < JOINT_POS_LOWER - .005) or np.any(q > JOINT_POS_UPPER + .005):
+            hard_stop = "JOINT_POSITION_LIMIT"
+        elif np.any(abs(qdot) > JOINT_VELOCITY_LIMIT + .01):
+            hard_stop = "JOINT_VELOCITY_LIMIT"
+        elif np.any(abs(actual_effort if args.actuator_mode == "explicit" else
+                       pd_effort if args.effort_monitor == "pd-proxy" else projected) > JOINT_EFFORT_LIMIT + .01):
+            hard_stop = "JOINT_ACTUATION_EFFORT_LIMIT"
+        elif tilt > .30 or state.base_pos_w[2] < .60 or state.base_pos_w[2] > .95:
+            hard_stop = "BASE_STABILITY_LIMIT"
+        elif np.linalg.norm(state.base_pos_w[:2]) > .15:
+            hard_stop = "BASE_DRIFT_LIMIT"
+        recent = [c for c in contacts if c["step"] == step - 1]
+        obstacle_contacts = [c for c in recent if "/World/SafetyObstacle" in c["actors"]]
+        if step % 4 == 0:
+            for body_index, (name, sensor) in enumerate(body_sensors):
+                sensor.update(.005, force_recompute=True)
+                body_contact_force[body_index] = sensor.data.net_forces_w[0, 0].cpu().numpy()
+                if not args.obstacle:
+                    continue
+                _, _, _, separations, counts, starts = sensor.contact_physx_view.get_contact_data(dt=.005)
+                indices = [i for count, start in zip(counts.cpu().numpy().ravel(), starts.cpu().numpy().ravel())
+                           for i in range(int(start), int(start + count))]
+                if not indices:
+                    continue
+                separation = float(separations.cpu().numpy().reshape(-1)[indices].min())
+                body_contacts.append({"step": step, "body": name, "minimum_separation_m": separation,
+                                      "contact_points": len(indices)})
+                if separation < -.005:
+                    hard_stop = "NATIVE_BODY_OBSTACLE_PENETRATION_5MM"
+                elif name not in ("left_rubber_hand", "right_rubber_hand"):
+                    hard_stop = "UNEXPECTED_NONHAND_OBSTACLE_CONTACT"
+        for side, sensor in enumerate(hand_sensors):
+            sensor.update(.005, force_recompute=True)
+            if args.obstacle:
+                force = sensor.data.force_matrix_w.cpu().numpy().reshape(-1, 3).sum(0)
+                normal_forces, points, _, separations, counts, starts = sensor.contact_physx_view.get_contact_data(dt=.005)
+                indices = [i for count, start in zip(counts.cpu().numpy().ravel(), starts.cpu().numpy().ravel())
+                           for i in range(int(start), int(start + count))]
+                if indices:
+                    separation = float(separations.cpu().numpy().reshape(-1)[indices].min())
+                    normal_force = float(abs(normal_forces.cpu().numpy().reshape(-1)[indices]).sum())
+                    if separation < -.005:
+                        hard_stop = "NATIVE_HAND_OBSTACLE_PENETRATION_5MM"
+                    entry = {"step": step, "hand": ("left", "right")[side], "force_w_n": force.tolist(),
+                             "normal_force_sum_n": normal_force,
+                             "minimum_separation_m": separation, "contact_points": len(indices),
+                             "point_positions_w": points.cpu().numpy()[indices].tolist()}
+                    tensor_contacts.append(entry)
+                    if normal_force > .05 or np.linalg.norm(force) > .05:
+                        obstacle_contacts.append({"separation_min_m": separation, "source": "PhysX RigidContactView"})
+        if any(c["separation_min_m"] is not None and c["separation_min_m"] < -.005 for c in obstacle_contacts):
+            hard_stop = "OBSTACLE_PENETRATION_5MM"
+        if obstacle_contacts and t < 7.:
+            hard_stop = "UNEXPECTED_CONTACT_BEFORE_PROBE"
+        if hard_stop:
+            samples.append({"step": step, "time_s": t, "phase": "HARD_STOP", "reason": hard_stop,
+                            "tilt_rad": tilt, "base_z_m": float(state.base_pos_w[2])})
+            write(root / "hard_stop_state.json", {"step": step, "reason": hard_stop,
+                "official_joint_order": OFFICIAL_POLICY_JOINT_ORDER,
+                "q": q.tolist(), "qdot": qdot.tolist(), "projected_joint_force": projected.tolist(),
+                "effort_limits": np.asarray(JOINT_EFFORT_LIMIT).tolist(),
+                "drive_effort": actual_effort.tolist(), "hand_positions": hands.tolist(),
+                "pd_effort_proxy": pd_effort.tolist(),
+                "base_position": state.base_pos_w.tolist()})
+            break
+        if t < 3.:
+            phase = "stand"
+        elif t < 6.:
+            phase = "bilateral_prepose"
+            a = (t - 3.) / 3.
+            upper = prepose * (a * a * (3. - 2. * a))
+        elif t < 7.:
+            phase = "prepose_hold"
+            upper = prepose.copy()
+        else:
+            if initial_hands is None:
+                initial_hands = hands.copy()
+                safe_entry_upper = upper.copy()
+            progress = hands[:, 0] - initial_hands[:, 0]
+            depth_stop = min(args.probe_depth, .099)
+            if retract_start is None and (obstacle_contacts or max(progress) >= depth_stop or t >= 15.):
+                stop_reason = "NATIVE_OBSTACLE_CONTACT_STOP" if obstacle_contacts else "BOUNDED_DEPTH_STOP" if max(progress) >= depth_stop else "TEST_TIMEOUT_STOP"
+                retract_start, retract_upper = t, previous_target[isaac_to_official][15:].copy()
+                upper = retract_upper.copy()
+                immediate_stop_command = True
+                retract_entry_hands = hands.copy()
+            if retract_start is None:
+                phase = "bilateral_bounded_probe"
+                if step % 4 == 0:
+                    if args.probe_mode == "cartesian":
+                        a = float(np.clip((t - 7.) / 6., 0., 1.))
+                        blend = a**3 * (10. - 15.*a + 6.*a*a)
+                        blend_dot = (30.*a*a*(1.-a)**2/6.) if a < 1. else 0.
+                        desired = initial_hands.copy()
+                        desired[:, 0] += args.probe_depth * blend
+                        desired[:, 2] += args.probe_depth * args.probe_rise_ratio * blend
+                        velocity_ref = 2. * (desired - hands)
+                        velocity_ref[:, 0] += args.probe_depth * blend_dot
+                        velocity_ref[:, 2] += args.probe_depth * args.probe_rise_ratio * blend_dot
+                        jacobians = robot.root_physx_view.get_jacobians()
+                        full_jac = jacobians[0, hand_ids].clone()
+                        offset = robot.data.body_link_pos_w[0, hand_ids] - robot.data.body_com_pos_w[0, hand_ids]
+                        full_jac[:, :3] -= torch.bmm(skew_symmetric_matrix(offset), full_jac[:, 3:])
+                        jac = torch.stack([full_jac[h, :3, 6:][:, arm_ids[h]] for h in range(2)])
+                        if step % 200 == 0:
+                            generalized_velocity = torch.cat((robot.data.root_com_vel_w[0], robot.data.joint_vel[0]))
+                            predicted_com = jacobians[0, hand_ids, :3] @ generalized_velocity
+                            predicted_link = full_jac[:, :3] @ generalized_velocity
+                            measured_link = robot.data.body_link_lin_vel_w[0, hand_ids]
+                            jacobian_audit.append({"step": step,
+                                "link_minus_com_m": offset.cpu().numpy().tolist(),
+                                "uncorrected_link_velocity_residual_mps": torch.linalg.norm(predicted_com-measured_link, dim=1).cpu().numpy().tolist(),
+                                "corrected_link_velocity_residual_mps": torch.linalg.norm(predicted_link-measured_link, dim=1).cpu().numpy().tolist()})
+                        hand_tensor = torch.as_tensor(hands, device=sim.device)
+                        ik.set_command(hand_tensor + torch.as_tensor(velocity_ref*.02, dtype=torch.float32, device=sim.device),
+                                       ee_quat=robot.data.body_quat_w[0, hand_ids])
+                        delta = ik.compute(hand_tensor, robot.data.body_quat_w[0, hand_ids], jac,
+                                           torch.zeros((2, 7), device=sim.device)).cpu().numpy()
+                        requested_velocity = np.clip(delta/.02, -.25, .25)
+                        arm_command_velocity += np.clip(requested_velocity-arm_command_velocity, -.6*.02, .6*.02)
+                        upper += (arm_command_velocity*.02).reshape(-1)
+                    else:
+                        a = float(np.clip((t - 7.) / 4., 0., 1.))
+                        amount = .60 * a * a * (3. - 2. * a)
+                        upper = safe_entry_upper.copy()
+                        upper[[0, 7]] -= amount
+                        upper[[3, 10]] += amount
+                    tracking = np.max(np.abs(q[15:] - upper))
+                    if tracking > .25 or np.max(np.linalg.norm(velocity, axis=1)) > .30:
+                        stop_reason = "BLOCKED_OR_HAND_SPEED_STOP"
+                        retract_start, retract_upper = t, previous_target[isaac_to_official][15:].copy()
+                        upper = retract_upper.copy()
+                        immediate_stop_command = True
+                        retract_entry_hands = hands.copy()
+            else:
+                elapsed = t - retract_start
+                if elapsed < 4.:
+                    phase = "coordinated_retract"
+                    a = np.clip(elapsed / 4., 0., 1.)
+                    upper = retract_upper + (safe_entry_upper - retract_upper) * (a * a * (3. - 2. * a))
+                elif elapsed < 5.:
+                    phase = "retract_return_hold"
+                    upper = safe_entry_upper.copy()
+                elif elapsed < 8.:
+                    phase = "bilateral_neutralize"
+                    a = np.clip((elapsed - 5.) / 3., 0., 1.)
+                    upper = safe_entry_upper * (1. - a * a * (3. - 2. * a))
+                else:
+                    phase = "post_retract_stand"
+                    upper = np.zeros(14, np.float32)
+                    if elapsed > 9.:
+                        break
+            if max(progress) > .100 or np.any(abs(hands[:, 1]) > .65) or np.any((hands[:, 2] < .25) | (hands[:, 2] > 1.4)):
+                hard_stop = "HAND_WORKSPACE_OR_DEPTH_LIMIT"
+                break
+        upper = np.clip(upper, JOINT_POS_LOWER[15:], JOINT_POS_UPPER[15:])
+        if step % 4 == 0:
+            target = adapter.compute_target(state, command, upper)
+            if t < args.startup_ramp_seconds:
+                a = t / args.startup_ramp_seconds
+                blend = a * a * (3. - 2. * a)
+                target = initial_q[0].cpu().numpy() + blend * (target - initial_q[0].cpu().numpy())
+            previous_target = target
+        else:
+            target = previous_target.copy()
+            if immediate_stop_command:
+                # Stop forward reference motion without erasing load-supporting position error.
+                official_target = target[isaac_to_official].copy()
+                official_target[15:] = upper
+                target = official_target[official_to_isaac]
+                previous_target = target
+        robot.set_joint_position_target(torch.as_tensor(target, device=sim.device).unsqueeze(0))
+        robot.write_data_to_sim()
+        for key, value in (("q", q), ("qdot", qdot), ("q_cmd", target[isaac_to_official]),
+                           ("drive_effort", actual_effort), ("projected_joint_force", projected),
+                           ("root", np.r_[state.base_pos_w, state.base_quat_w]),
+                           ("body_pos", robot.data.body_pos_w[0].cpu().numpy()),
+                           ("body_quat", robot.data.body_quat_w[0].cpu().numpy()),
+                           ("hand_pos", hands), ("hand_vel", velocity),
+                           ("body_contact_force", body_contact_force), ("step", np.asarray(step))):
+            arrays[key].append(value.copy())
+        for key, value in (("pd_effort_proxy", pd_effort), ("base_ang_vel_b", state.base_ang_vel_b),
+                           ("base_lin_vel_b", state.base_lin_vel_b), ("projected_gravity_b", state.projected_gravity_b),
+                           ("physics_time_s", np.asarray(sim.current_time))):
+            arrays[key].append(value.copy())
+        samples.append({"step": step, "time_s": t, "phase": phase, "tilt_rad": tilt,
+                        "base_z_m": float(state.base_pos_w[2]), "upper_tracking_max_rad": float(np.max(abs(q[15:] - upper)))})
+        sim.step(render=False)
+        on_contact(*get_physx_simulation_interface().get_contact_report())
+        robot.update(.005)
+    np.savez_compressed(root / "synchronized_bilateral_diagnostic.npz",
+                        **{k: np.asarray(v) for k, v in arrays.items()})
+    write(root / "steps.json", samples)
+    write(root / "resource_telemetry.json", resources)
+    write(root / "contact_events.json", contacts)
+    write(root / "native_tensor_hand_contacts.json", tensor_contacts)
+    write(root / "native_tensor_body_contacts.json", body_contacts)
+    write(root / "jacobian_frame_audit.json", jacobian_audit)
+    if cloth is not None:
+        np.savez_compressed(root / "synchronized_cloth_diagnostic.npz", step=np.asarray(cloth_steps),
+                            positions=np.asarray(cloth_positions), velocities=np.asarray(cloth_velocities))
+        write(root / "cloth_checks.json", cloth_rows)
+        write(root / "episode_labels.json", {"overall": "LABEL_UNKNOWN", "left": "LABEL_UNKNOWN", "right": "LABEL_UNKNOWN",
+            "reason": "No independently executed clearance/traversal outcome yet; never inferred from scene name or loading",
+            "learning_admitted": False})
+    phases = sorted({s["phase"] for s in samples})
+    summary = {"schema": "round4070-g.sim5090.g1-safety.v2", "owner_authorization": AUTHORIZATION,
+        "status": "MOTION_DIAGNOSTIC_PASS" if not hard_stop and "post_retract_stand" in phases else "TECHNICAL_FAILURE",
+        "hard_stop": hard_stop, "coordinated_stop_reason": stop_reason, "phases": phases,
+        "actual_physics_steps": len(arrays["q"]), "physics_dt_s": .005,
+        "step_count_scope": "Recorded control-loop physics steps; reset warmup and one explicit initialization step are additional",
+        "max_tilt_rad": max(s.get("tilt_rad", 0.) for s in samples),
+        "formal_episodes": 0, "formal_collection_admitted": False,
+        "pending_technical_checks": ["Native collider/contact/penetration certification in current asset",
+                                      "Obstacle-triggered STOP and actual bilateral retract verification"],
+        "source_sha256": sha(__file__), "onnx_sha256": sha(onnx), "asset_sha256": sha(asset)}
+    summary["native_body_count"] = native_inventory["body_count"]
+    summary["native_shape_count"] = native_inventory["shape_count"]
+    summary["native_body_obstacle_contact_samples"] = len(body_contacts)
+    summary["contact_sampling_hz"] = {"hands": 200, "other_bodies": 50}
+    summary["obstacle_requested"] = args.obstacle
+    summary["obstacle_side"] = args.obstacle_side
+    summary["scene_id"] = args.scene_id
+    summary["synchronized_scene_diagnostic"] = bool(cloth is not None)
+    summary["native_obstacle_contact_count"] = sum("/World/SafetyObstacle" in c["actors"] for c in contacts)
+    summary["native_tensor_hand_contact_samples"] = len(tensor_contacts)
+    summary["mechanical_hand_contact_samples"] = int(sum(bool(c["normal_force_sum_n"] > .05 or np.linalg.norm(c["force_w_n"]) > .05) for c in tensor_contacts))
+    if not hard_stop and args.obstacle and stop_reason != "NATIVE_OBSTACLE_CONTACT_STOP":
+        summary["status"] = "OBSTACLE_CONTACT_TEST_INCOMPLETE"
+    summary["drive_effort_query_zero_filled"] = not bool(np.any(arrays["drive_effort"]))
+    summary["actuator_mode"] = args.actuator_mode
+    summary["probe_mode"] = args.probe_mode
+    summary["nominal_probe_depth_m"] = args.probe_depth
+    summary["initial_condition_seed"] = args.seed
+    summary["effort_monitor"] = args.effort_monitor
+    summary["effort_monitor_note"] = ("Unclipped instantaneous PD proxy against unchanged native motor caps; incoming link loads recorded separately and not misidentified as motor torque"
+        if args.effort_monitor == "pd-proxy" else "Legacy conservative incoming-load stop; not an isolated drive torque measurement")
+    summary["effort_monitor_source"] = ("Actual get_dof_actuation_forces with bounded IdealPD commands; projected incoming load retained separately"
+        if args.actuator_mode == "explicit" else summary["effort_monitor_note"])
+    if retract_start is not None:
+        indices = [i for i, s in enumerate(samples[:len(arrays["hand_pos"])]) if s["phase"] == "retract_return_hold"]
+        if indices:
+            summary["retract_position_error_each_hand_m"] = np.linalg.norm(
+                np.asarray(arrays["hand_pos"])[indices[-1]] - initial_hands, axis=1).tolist()
+            summary["actual_retract_backward_each_hand_m"] = (
+                retract_entry_hands[:, 0] - np.asarray(arrays["hand_pos"])[indices[-1], :, 0]).tolist()
+            summary["retract_return_verified"] = all(e <= .01 for e in summary["retract_position_error_each_hand_m"])
+            if not summary["retract_return_verified"]:
+                summary["status"] = "RETRACT_RETURN_FAILED"
+    summary["technical_limits"] = {"max_hand_forward_m": .10, "nominal_probe_m": args.probe_depth,
+        "max_tilt_rad": .30, "base_xy_drift_m": .15, "joint_limits": "frozen FALCON contract",
+        "penetration_stop_m": .005, "obstacle_contact_stop": "both hands before next physics step",
+        "mechanical_contact_force_threshold_n": .05,
+        "collection_gate": "Requires actual native obstacle contact, bounded stop and verified retract; no signatures"}
+    if arrays["hand_pos"] and initial_hands is not None:
+        positions = np.asarray(arrays["hand_pos"])
+        summary["maximum_forward_depth_each_hand_m"] = (positions[int(7. / .005):, :, 0].max(0) - initial_hands[:, 0]).tolist()
+    summary["bounded_obstacle_profile_pass"] = bool(args.obstacle and not hard_stop
+        and stop_reason == "NATIVE_OBSTACLE_CONTACT_STOP" and summary["mechanical_hand_contact_samples"]
+        and summary.get("retract_return_verified") and "post_retract_stand" in phases
+        and (args.actuator_mode != "explicit" or not summary["drive_effort_query_zero_filled"]))
+    if summary["bounded_obstacle_profile_pass"]:
+        summary["pending_technical_checks"] = ["Scene-specific G1/deformable integration and synchronized contact monitoring",
+                                               "Independent executed traversability/left-right labels before learning admission"]
+    write(root / "summary.json", summary)
+    print(summary, flush=True)
+    return summary
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run-root", required=True)
+    parser.add_argument("--obstacle", action="store_true")
+    parser.add_argument("--obstacle-side", choices=("both", "left", "right"), default="both")
+    parser.add_argument("--scene-id", choices=("BI_A01_BASIC_CLOTH", "BI_D_DENSITY_HIGH", "BI_D_DENSITY_VERY_HIGH"))
+    parser.add_argument("--initial-root-z", type=float, default=.80)
+    parser.add_argument("--startup-ramp-seconds", type=float, default=0.)
+    parser.add_argument("--actuator-mode", choices=("implicit", "explicit"), default="implicit")
+    parser.add_argument("--probe-mode", choices=("legacy", "cartesian"), default="cartesian")
+    parser.add_argument("--probe-depth", type=float, choices=(.04, .06, .08, .10), default=.10)
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--effort-monitor", choices=("incoming-load", "pd-proxy"), default="incoming-load")
+    parser.add_argument("--prepose-shoulder", type=float, default=-.10)
+    parser.add_argument("--prepose-elbow", type=float, default=.60)
+    parser.add_argument("--probe-rise-ratio", type=float, default=0.)
+    parser.add_argument("--scene-plane-x", type=float, default=.43)
+    parser.add_argument("--obstacle-front-x", type=float, default=.420)
+    args = parser.parse_args()
+    if args.obstacle and args.scene_id:
+        raise ValueError("Use the isolated rigid obstacle or scene integration, separately")
+    if not .74 <= args.initial_root_z <= .85:
+        raise ValueError("Initial root height outside tested diagnostic envelope")
+    if not 0. <= args.startup_ramp_seconds <= 3.:
+        raise ValueError("Startup ramp outside diagnostic envelope")
+    if not -.60 <= args.prepose_shoulder <= 0. or not .30 <= args.prepose_elbow <= .80:
+        raise ValueError("Prepose outside bounded diagnostic joint envelope")
+    if not 0. <= args.probe_rise_ratio <= 1. or not .33 <= args.scene_plane_x <= .60 or not .33 <= args.obstacle_front_x <= .60:
+        raise ValueError("Candidate plane or rise outside bounded diagnostic envelope")
+    root = Path(args.run_root)
+    root.mkdir(parents=True, exist_ok=False)
+    import fcntl
+    lock = (OUTPUT / "campaign.lock").open("a+")
+    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    import shutil
+    sources = [Path(__file__), ROOT / "scripts/round4070_g/physics_native_bind.py",
+               ROOT / "lift_curtain/control/falcon_adapter.py", ROOT / "lift_curtain/control/falcon_contract.py",
+               ROOT / "scripts/round4070_g/bimanual_dynamic_scene_builder.py", ROOT / "scripts/round4070_g/physics_scene_builder.py"]
+    for source in sources:
+        destination = root / "source_snapshot" / source.name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, destination)
+    from run_sim5090_v1 import make_protocol
+    center, size = obstacle_geometry(args.obstacle_side)
+    center = (args.obstacle_front_x + size[0]/2., *center[1:])
+    write(root / "run_config.json", {"obstacle": args.obstacle, "obstacle_side": args.obstacle_side,
+        "scene_id": args.scene_id,
+        "initial_root_z_m": args.initial_root_z,
+        "startup_ramp_seconds": args.startup_ramp_seconds,
+        "actuator_mode": args.actuator_mode,
+        "probe_mode": args.probe_mode, "probe_depth_m": args.probe_depth, "seed": args.seed,
+        "effort_monitor": args.effort_monitor,
+        "prepose_shoulder_rad": args.prepose_shoulder, "prepose_elbow_rad": args.prepose_elbow,
+        "probe_rise_ratio": args.probe_rise_ratio, "scene_plane_x_m": args.scene_plane_x,
+        "cpu_thread_environment": {k: os.environ.get(k) for k in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS")},
+        "protocol": "SIM5090_G1_V2 continuous command STOP, frozen FALCON, bounded DLS Cartesian reference; diagnostic only",
+        "obstacle_center_m": center, "obstacle_size_m": size, "obstacle_kinematic": True,
+        "environment": make_protocol()["environment"], "source_sha256": {str(s): sha(s) for s in sources}})
+    import faulthandler
+    trace_handle = (root / "python_tracebacks.log").open("w")
+    faulthandler.dump_traceback_later(60, repeat=True, file=trace_handle)
+    from isaaclab.app import AppLauncher
+    app = AppLauncher(headless=True, device="cuda:0", multi_gpu=False).app
+    failed = False
+    try:
+        result = run(args)
+        failed = result["status"] != "MOTION_DIAGNOSTIC_PASS"
+    except Exception as exc:
+        failed = True
+        traceback.print_exc()
+        write(root / "summary.json", {"status": "TECHNICAL_FAILURE", "reason": str(exc),
+                                      "traceback": traceback.format_exc(), "formal_episodes": 0})
+        raise
+    finally:
+        import threading
+        watchdog = threading.Timer(15, lambda: os._exit(1 if failed else 0))
+        watchdog.daemon = True
+        watchdog.start()
+        app.close()
+        watchdog.cancel()
+    return int(failed)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
