@@ -34,7 +34,7 @@ def finalize(name, env):
     if (root/'paired_execution.json').exists():
         commands = []
         if not outcome_path.exists():
-            auditor = ('audit_sim5090_lateral_run_v2.py' if (root/'lateral_wall_dr_v3.json').exists()
+            auditor = ('audit_sim5090_lateral_run_v3.py' if (root/'lateral_wall_dr_v3.json').exists()
                 else 'audit_sim5090_paired_run.py')
             commands.append([sys.executable,'-u',str(HERE/auditor),'--run',str(root)])
         if not target.exists():
@@ -91,8 +91,8 @@ def main():
     if args.entry!='sim5090_g1_paired.py':
         names += ('sim5090_pre_followup_gate.py',)
     if args.entry=='sim5090_g1_lateral_wall_v3.py':
-        names += ('sim5090_g1_paired_fatal_trace_v2.py','audit_sim5090_lateral_outcome_v2.py',
-            'audit_sim5090_lateral_run_v2.py')
+        names += ('sim5090_g1_paired_fatal_trace_v2.py','audit_sim5090_lateral_outcome_v3.py',
+            'audit_sim5090_lateral_run_v3.py')
     pinned = {n:sha(HERE/n) for n in names}
     runner_sha = sha(__file__)
     archive = OUT/'queue_sources'/(runner_sha+'.py')
@@ -141,6 +141,8 @@ def main():
             for previous,(config,_) in list(pending.items()):
                 if config==c:
                     finish(previous,wait=True)
+            if stopping or (args.stop_at_complete and supervised_count()>=args.stop_at_complete):
+                break
             if c in quarantined:
                 dispatched.add(name)
                 completed[name] = dict(run_id=name,status='QUARANTINED_CONFIGURATION',reason=quarantined[c])

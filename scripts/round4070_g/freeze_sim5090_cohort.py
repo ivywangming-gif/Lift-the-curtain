@@ -58,11 +58,18 @@ def assign_groups(rows):
     for signature, members in strata.items():
         forced_train = [g for g in members if any(r['scene_id']=='BI_A03_EMPTY_CONTROL' for r in groups[g])]
         remaining = sorted(set(members)-set(forced_train), key=lambda g:hashlib.sha256(('5090:'+g).encode()).hexdigest())
-        if len(members) < 4 or len(remaining) < 3:
-            raise ValueError('Fewer than four independent configurations in label stratum: '+repr(signature))
-        for role, group in zip(('test','calibration','validation'), remaining[:3]):
-            roles[group] = role
-        for group in forced_train+remaining[3:]:
+        if len(members)<4 or len(remaining)<3:
+            for group in remaining:
+                digest = hashlib.sha256(('5090:rare:'+group).encode()).digest()
+                roles[group] = ROLES[digest[0]%len(ROLES)]
+            for group in forced_train:
+                roles[group] = 'train'
+            continue
+        held_out = max(1,min(len(members)//5,(len(remaining)-1)//3))
+        for index,role in enumerate(('test','calibration','validation')):
+            for group in remaining[index*held_out:(index+1)*held_out]:
+                roles[group] = role
+        for group in forced_train+remaining[3*held_out:]:
             roles[group] = 'train'
     for role in ROLES:
         selected = [r for r in rows if roles[r['group']]==role]
@@ -106,8 +113,12 @@ def main():
         matched_pairs=pairs,matched_pair_counts=dict(pair_counts),
         training_seeds=[40700,40701,40702,40703,40704],
         observation_contract='SIM5090_BI_OBSERVATION_V1',group_contract='SIM5090_PHYSICAL_FIELDS_ONLY_V1',
-        split_rule='Fixed SHA256(5090:canonical_group) ordering within label-pattern strata; first test, '
-            'second calibration, third validation, remaining train. EMPTY reference configuration forced into train.',
+        split_rule='Fixed SHA256(5090:canonical_group) ordering within label-pattern strata; approximately '
+            '20% of configurations each to test/calibration/validation, remaining train (at least one '
+            'configuration in each role). Each split must separately contain both '
+            'classes for left/right/overall. Strata with fewer than four groups use first byte of '
+            'SHA256(5090:rare:canonical_group) modulo four roles; their groups remain intact. '
+            'EMPTY reference configuration forced into train.',
         status='EXPLORATORY_ONLY',formal_400_episode_target_met=len(rows)>=400,
         source_sha256=sha(__file__),
         limitations=['A small number of held-out configurations cannot support strong OOD conclusions.',

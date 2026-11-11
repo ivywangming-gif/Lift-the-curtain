@@ -36,6 +36,18 @@ class ScreeningContracts(unittest.TestCase):
             self.assertEqual({r['labels']['overall'] for r in rows if roles[r['group']]==role},
                 {'PASSABLE','BLOCKED'})
 
+    def test_rare_asymmetric_outcomes_remain_whole_configurations(self):
+        rows = [dict(group=f'{label}_{i}',labels=dict(left=label,right=label,overall=label),
+            scene_id='OTHER',seed=1) for label in ('PASSABLE','BLOCKED') for i in range(10)]
+        rows.append(dict(group='asymmetric',labels=dict(left='BLOCKED',right='PASSABLE',overall='PASSABLE'),
+            scene_id='OTHER',seed=1))
+        roles = assign_groups(rows)
+        self.assertIn('asymmetric',roles)
+        for role in ('train','validation','calibration','test'):
+            for target in ('left','right','overall'):
+                self.assertEqual({r['labels'][target] for r in rows if roles[r['group']]==role},
+                    {'PASSABLE','BLOCKED'})
+
 
 if __name__=='__main__':
     unittest.main()
