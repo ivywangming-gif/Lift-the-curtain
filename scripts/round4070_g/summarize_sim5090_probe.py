@@ -185,6 +185,15 @@ def main():
                     diagnostic_runs=sum(p['scene_id']==r['scene_id'] for p in probes),
                     pilot_candidate_outcomes=sum(f['independently_validated_candidate_outcome'] for f in followups
                         if f['scene_id']==r['scene_id'] or (f['scene_id']=='FREE' and r['scene_id']=='BI_A03_EMPTY_CONTROL'))) for r in scenes]
+    cohort_path = OUT/'exploratory_cohort01.json'
+    if cohort_path.exists():
+        cohort = read(cohort_path)
+        for row in dataset:
+            members = [e for e in cohort['episodes'] if e['scene_id']==row['scene_id']]
+            for role in ('train','validation','calibration','test'):
+                selected = [e for e in members if e['split']==role]
+                row[role+'_configurations'] = len({e['group'] for e in selected})
+                row[role+'_episodes'] = len(selected)
     csv_report('BIMANUAL_DATASET_STATUS.csv',dataset)
     methods = [('M0','E1_FIXED_G_V1_REAL_DT symmetric bimanual adapter'),('M1','Bimanual GRU'),
                ('M2','TS2Vec-style CNN Fine-tune'),('M3','GRU + TS2Vec-style pretraining'),
@@ -279,11 +288,14 @@ def main():
             'Formal configuration-group Train/Validation/Calibration/Test splits and class coverage absent',
             'Cloth contact-force identity and continuous-time penetration remain unverified; current geometry evidence is discrete 200 Hz'],
         administrative_approvals_required=False,
-        resume_command='env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u scripts/round4070_g/run_sim5090_paired_queue.py --scene-version mesh:v2 --queue-name paired_collection02',
+        resume_command='env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u scripts/round4070_g/run_sim5090_paired_pipeline.py --queue-name paired_pipeline02 --entry sim5090_g1_paired_fatal_trace_v2.py --scene-version mesh:v2 pleat_gentle:tracev2 stretch_high:tracev2 --stop-at-complete 120',
+        freeze_exploratory_cohort_command='/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python scripts/round4070_g/freeze_sim5090_cohort.py --name exploratory_cohort01',
+        screening_resume_command='env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u scripts/round4070_g/train_sim5090_screening.py --cohort outputs/round4070_comprehensive_traversability/sim5090_v2/exploratory_cohort01.json --run outputs/round4070_comprehensive_traversability/sim5090_v2/screening/exploratory01',
         depth_sweep_resume_command='env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u scripts/round4070_g/run_sim5090_probe_sweep.py',
         queue_state=queue,candidate_queue_state=candidate,
         additional_candidate_queues={p.stem:read(p) for p in OUT.glob('candidate_diversity*_state.json')},
-        paired_collection_queues={p.stem:read(p) for p in OUT.glob('paired_collection*_state.json')})
+        paired_collection_queues={p.stem:read(p) for pattern in ('paired_collection*_state.json','paired_pipeline*_state.json')
+            for p in OUT.glob(pattern)})
     write(DEST/'PROGRESS_CHECKPOINT.json',status)
     (DEST/'METHOD_SCREENING_DECISION_ZH.md').write_text(
         f'# 方法筛选实际状态\n\n本轮尚未完成。左右和整体三目标均完整的双手标签为 {status["fully_labeled_bimanual_episodes"]}，训练和测试配置为 0，M0–M6 正式比较未运行，'
@@ -300,6 +312,29 @@ def main():
         f'不计为正式模型筛选；当前 E1 原始诊断计数为 {e1.get("counts",{})}。'
         '统一观测窗口为探测开始后第 5 秒或提前 STOP 前截至的最多 2 秒真实历史，所有方法共用；'
         '原始完整探测历史另行保留，不能额外提供给学习模型。\n')
+    cohort_path = OUT/'exploratory_cohort01.json'
+    screening_run = OUT/'screening/exploratory01'
+    if cohort_path.exists():
+        cohort = read(cohort_path)
+        role_counts = cohort['role_counts']
+        status.update(formal_screening_cohort_ready=True,
+            train_physical_configurations=role_counts['train']['configurations'],
+            test_physical_configurations=role_counts['test']['configurations'],
+            frozen_exploratory_cohort_sha256=sha(cohort_path),
+            frozen_exploratory_cohort_role_counts=role_counts)
+        status['blocking_technical_gaps'] = [g for g in status['blocking_technical_gaps']
+            if not g.startswith('Formal configuration-group')]
+    if (screening_run/'training_manifest.json').exists():
+        from summarize_sim5090_screening import summarize
+        model_status = summarize(screening_run,cohort_path)
+        if model_status:
+            status.update(phase='EXPLORATORY_MODEL_SCREENING',
+                methods_trained=model_status['methods_trained'],
+                evaluated_model_jobs=model_status['evaluated_model_jobs'],
+                exploratory_model_status=model_status['status'],
+                provisional_learning_candidates=model_status['provisional_learning_candidates'],
+                statistical_winner_established=False)
+    write(DEST/'PROGRESS_CHECKPOINT.json',status)
     print(json.dumps({k:status[k] for k in ('g1_new_launches','g1_new_recorded_control_steps','physics_scene_status_counts','stable_free_space_depth_candidates')}))
 
 

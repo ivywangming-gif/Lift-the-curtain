@@ -69,6 +69,27 @@ thickness. Its BLOCKED label applies to the frozen action tube, not all
 conceivable motions. Controller timeout alone never supplies this label.
 Original V3 UNKNOWN files are preserved.
 
+## Native process exit diagnostic
+
+The gentle-pleat and high-stretch paired runs exited with SIGSEGV (-11) at
+121.3801s and 61.3957s respectively. Their periodic Python traceback files
+ended inside a stack dump, coinciding with the 60-second diagnostic timer.
+The new `sim5090_g1_paired_fatal_trace_v2.py` entry reuses the exact controller,
+paired worker, solver and auditors; it replaces only periodic stack dumping
+with fatal-signal diagnostics. No joint, effort, penetration or resource
+limit changed. The original raw files remain intact.
+
+The same two configurations and initial-condition seed 1 then completed
+both actual candidate actions, exited 0 in 136.7052s and 135.7434s, and
+passed independent geometry/outcome audits (both candidates PASSABLE).
+These are two measured recoveries, supporting an instrumentation-race
+hypothesis; they do not identify the native crash stack or prove that all
+future native exits have the same cause. Runtime remains CPython 3.11.15.
+
+[CPython 3.11 documents the timer's watchdog thread](https://docs.python.org/3.11/library/faulthandler.html#dumping-the-tracebacks-after-a-timeout).
+[Upstream thread-stack traversal faults](https://github.com/python/cpython/issues/116008)
+provide related context, not confirmation of this exact Kit failure.
+
 ## Geometry and observation limits
 
 The Linux native library binds 39 actual bodies/shapes: 27 exact native

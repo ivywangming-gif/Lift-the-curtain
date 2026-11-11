@@ -137,6 +137,9 @@ def predict(model_,x):
 
 def ssl_state(kind,x,seed,cache):
     if cache.exists():
+        journal = read(cache.with_suffix('.json'))
+        if sha(cache)!=journal['sha256'] or journal['seed']!=seed or journal['training_episodes']!=len(x):
+            raise ValueError('Pretraining cache integrity failed')
         return torch.load(cache,map_location='cpu',weights_only=True)['state']
     started = time.monotonic()
     set_seed(seed)
@@ -171,6 +174,7 @@ def ssl_state(kind,x,seed,cache):
     state = {k:v.detach().cpu() for k,v in model_.encoder.state_dict().items()}
     torch.save(dict(state=state,curve=curve,seed=seed,training_episodes=len(x),
         wall_seconds=time.monotonic()-started),cache)
+    write(cache.with_suffix('.json'),dict(sha256=sha(cache),seed=seed,training_episodes=len(x)))
     return state
 
 
@@ -320,6 +324,12 @@ def main():
     cohort = read(args.cohort)
     if len(cohort['episodes'])<120:
         raise ValueError('Refuse a method ranking below 120 actual complete episodes')
+    frozen_contract = ROOT/'research/round4070_comprehensive_traversability/sim5090_v2/COMMON_OBSERVATION_CONTRACT_V1.json'
+    if sha(Path(__file__).with_name('sim5090_observation.py'))!=read(frozen_contract)['adapter_sha256']:
+        raise ValueError('Frozen common observation adapter changed')
+    if (sha(Path(__file__).with_name('if_else_baseline.py'))!='7c264b68f74df161e3d317ed858acba0f91daef888da9c25f7600414d62fefb2'
+            or sha(ROOT/'configs/proprioceptive_thresholds.json')!='7970fff8fafbf17a947585c4dfeee235a6807be88d048d3df17c329c5dd3ddf7'):
+        raise ValueError('Frozen E1 changed')
     run = args.run.resolve()
     run.mkdir(parents=True,exist_ok=True)
     config = dict(cohort_sha256=sha(args.cohort),source_sha256=sha(__file__),
@@ -331,6 +341,7 @@ def main():
         frozen_e1_sha256=sha(Path(__file__).with_name('if_else_baseline.py')),
         frozen_thresholds_sha256=sha(ROOT/'configs/proprioceptive_thresholds.json'),
         frozen_reference_sha256=sha(OUT/'e1_adapter_diagnostic01.json'),
+        observation_adapter_sha256=sha(Path(__file__).with_name('sim5090_observation.py')),
         torch_version=torch.__version__,cuda_version=torch.version.cuda,
         gpu_name=torch.cuda.get_device_name(0),
         cohort_status=cohort['status'],M6='Same CNN/pretraining/projector as M5; Ordinary SupCon replaces matched pairs')
@@ -345,7 +356,13 @@ def main():
             shutil.copyfile(Path(__file__).with_name(name),archive/name)
     torch.set_num_threads(1)
     x,valid,z,y,roles,observations,groups,mean,std = load_data(cohort)
-    np.savez_compressed(run/'train_only_normalization.npz',mean=mean,std=std)
+    normalization = run/'train_only_normalization.npz'
+    if normalization.exists():
+        with np.load(normalization,allow_pickle=False) as stored:
+            if not np.array_equal(stored['mean'],mean) or not np.array_equal(stored['std'],std):
+                raise ValueError('Train-only normalization changed')
+    else:
+        np.savez_compressed(normalization,mean=mean,std=std)
     for e,obs in zip(cohort['episodes'],observations):
         obs['_permutation_seed'] = int(e['observations_sha256'][:8],16)
     for view in args.views:
@@ -355,6 +372,13 @@ def main():
             for seed in ([0] if method=='M0' else cohort['training_seeds']):
                 folder = run/f'{method}_{slug}_{seed}'
                 if (folder/'result.json').exists():
+                    existing = read(folder/'result.json')
+                    if existing['status']=='EXPLORATORY_EVALUATED':
+                        if existing['training_manifest_sha256']!=sha(manifest):
+                            raise ValueError('Model result belongs to a different cohort/contract')
+                        for name,digest in existing['artifact_sha256'].items():
+                            if sha(folder/name)!=digest:
+                                raise ValueError('Model artifact changed: '+name)
                     continue
                 folder.mkdir(exist_ok=True)
                 write(run/'checkpoint.json',dict(status='RUNNING',method=method,view=view,seed=seed,
@@ -393,6 +417,9 @@ def main():
                 result = evaluate(y,pp,roles,cohort['episodes'],thresholds)
                 result.update(status='EXPLORATORY_EVALUATED',method=method,view=view,seed=seed,thresholds=thresholds,
                     training_manifest_sha256=sha(manifest),wall_seconds=elapsed,parameter_count=parameter_count,
+                    normalization_sha256=sha(normalization),
+                    output_score_scope='Frozen three-valued E1 decision scores, not calibrated probabilities' if method=='M0' else
+                        'Three sigmoid probabilities; thresholds chosen only on calibration configurations',
                     supervised_training_seconds=supervised_seconds,encoder_pretraining_seconds=pretraining_seconds,
                     pretraining_cache_reused=cached_pretraining,
                     algorithm_training_seconds=supervised_seconds+pretraining_seconds,
@@ -402,6 +429,8 @@ def main():
                 np.savez_compressed(folder/'predictions.npz',probabilities=pp,labels=y,
                     run_ids=np.array([e['run_id'] for e in cohort['episodes']]))
                 write(folder/'curves.json',curve)
+                result['artifact_sha256'] = {p.name:sha(p) for p in
+                    (folder/'predictions.npz',folder/'curves.json',folder/'model.pt') if p.exists()}
                 write(folder/'result.json',result)
                 print('MODEL_EVALUATED',method,view,seed,elapsed,
                     next(r for r in result['metrics'] if r['split']=='test' and r['target']=='overall'),flush=True)

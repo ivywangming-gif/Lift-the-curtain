@@ -13,14 +13,25 @@ from run_sim5090_v1 import ROOT, read, sha, write
 
 SCENES = dict(SCENES, light_x42=('BI_A01_BASIC_CLOTH','.42'),
     light_x44=('BI_A01_BASIC_CLOTH','.44'), board_x46=('BI_A02_RIGID_BOARD','.46'),
-    board_x48=('BI_A02_RIGID_BOARD','.48'))
+    board_x48=('BI_A02_RIGID_BOARD','.48'),
+    wall02=('BI_B_WALL_02CM','.38'),
+    bend_high=('BI_D_BEND_HIGH','.38'), damping_high=('BI_D_DAMPING_HIGH','.38'),
+    friction_high=('BI_D_FRICTION_HIGH','.38'), thickness_high=('BI_D_THICKNESS_HIGH','.38'),
+    pleat_gentle=('BI_D_PLEAT_GENTLE','.38'), stretch_high=('BI_D_STRETCH_HIGH','.38'),
+    three_corners=('BI_C_THREE_MISSING_BOTTOM_RIGHT','.38'),
+    top_bottom_corners=('BI_C_TOP_PLUS_BOTTOM_CORNERS','.38'),
+    perimeter=('BI_C_FULL_PERIMETER','.38'),
+    center_open=('BI_E_DOUBLE_CENTER_OPENING','.38'),
+    left_open=('BI_E_LEFT_OPEN','.38'),right_open=('BI_E_RIGHT_OPEN','.38'))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--scenes', nargs='+', choices=tuple(SCENES),
-        default=['free','light','board','mesh','pvc_rest','wall04','wall06','wall08','light_x40','board_x44',
-            'light_x42','light_x44','board_x46','board_x48'])
+        default=['free','light','board','mesh','pvc_rest','wall02','wall04','wall06','wall08','light_x40','board_x44',
+            'light_x42','light_x44','board_x46','board_x48','bend_high','damping_high','friction_high',
+            'thickness_high','pleat_gentle','stretch_high','three_corners','top_bottom_corners','perimeter',
+            'center_open','left_open','right_open'])
     parser.add_argument('--seeds', nargs='+', type=int, default=list(range(1,11)))
     parser.add_argument('--scene-version', nargs='*', default=[], help='Explicit new raw namespace, e.g. mesh:v2')
     parser.add_argument('--queue-name', default='paired_collection01')
