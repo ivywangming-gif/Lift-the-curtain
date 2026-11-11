@@ -9,6 +9,7 @@ from pathlib import Path
 import shutil
 
 import sim5090_g1_paired as paired
+from sim5090_pre_followup_gate import guarded_execute
 from run_sim5090_v1 import sha, write
 
 
@@ -34,8 +35,12 @@ def run(args):
     return paired.run(args)
 
 
+def guarded_paired_execute(*args,**kwargs):
+    return guarded_execute(paired.paired_execute,*args,**kwargs)
+
+
 if __name__ == '__main__':
     faulthandler.dump_traceback_later = fatal_trace_only
     paired.worker.run = run
-    paired.followup.execute = paired.paired_execute
+    paired.followup.execute = guarded_paired_execute
     raise SystemExit(paired.worker.main())

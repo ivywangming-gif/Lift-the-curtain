@@ -25,6 +25,18 @@ def csv_report(name, rows, fields=None):
         writer.writerows(rows)
 
 
+def queue_snapshot(path):
+    state = read(path)
+    completed = state.get('completed',[])
+    return dict(raw_state_path=str(path.relative_to(ROOT)),raw_state_sha256=sha(path),
+        status=state.get('status'),active=state.get('active'),worker_entry=state.get('worker_entry'),
+        completed_records=len(completed),
+        completed_status_counts=dict(Counter(r.get('status','UNSPECIFIED') for r in completed)),
+        pending_cpu_audits=state.get('pending_cpu_audits',[]),
+        remaining_records=len(state.get('remaining',[])),quarantined=state.get('quarantined',{}),
+        runner_sha256=state.get('runner_sha256'),source_sha256=state.get('source_sha256'))
+
+
 def probe_metrics(root):
     summary = read(root/'summary.json') if (root/'summary.json').exists() else {}
     config = read(root/'run_config.json')
@@ -244,6 +256,8 @@ def main():
     videos = [dict(run_id=p.parent.name,**{k:v for k,v in read(p).items() if k in
         ('status','views','physics_steps_called','source_usd_unchanged','synchronized_cloth_replayed')})
         for p in (OUT/'videos').glob('*/video_quality.json')]
+    paired_runs = [p.parent for p in (OUT/'g1').glob('paired_*/run_config.json')]
+    child_exits = [read(p/'child_exit.json') for p in paired_runs if (p/'child_exit.json').exists()]
     status = dict(schema='round4070-g.sim5090.progress.v2',generated_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),
         completion='IN_PROGRESS_NOT_COMPLETE',phase='ACTUAL_SHARED_PROBE_COLLECTION',
         g1_new_launches=len(probes),g1_new_recorded_control_steps=sum(r['recorded_steps'] for r in probes),
@@ -277,6 +291,10 @@ def main():
         raw_v2_size_bytes=sum(p.stat().st_size for p in OUT.rglob('*') if p.is_file()),
         videos=videos,
         paired_exports=len(paired_exports),
+        paired_actual_probe_launches=len(paired_runs),
+        paired_native_process_exits_with_code=dict(Counter(str(r['returncode']) for r in child_exits)),
+        paired_recorded_child_exits=len(child_exits),
+        paired_closed_runs=sum((p/'summary.json').exists() or (p/'child_exit.json').exists() for p in paired_runs),
         paired_overall_label_counts=dict(Counter(e['labels']['overall'] for e in paired_exports)),
         paired_physical_configurations=len({e['physical_configuration_group'] for e in paired_exports}),
         paired_candidate_side_disagreement=sum(e['labels']['left']!=e['labels']['right'] for e in paired_exports
@@ -293,8 +311,8 @@ def main():
         screening_resume_command='env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u scripts/round4070_g/train_sim5090_screening.py --cohort outputs/round4070_comprehensive_traversability/sim5090_v2/exploratory_cohort01.json --run outputs/round4070_comprehensive_traversability/sim5090_v2/screening/exploratory01',
         depth_sweep_resume_command='env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u scripts/round4070_g/run_sim5090_probe_sweep.py',
         queue_state=queue,candidate_queue_state=candidate,
-        additional_candidate_queues={p.stem:read(p) for p in OUT.glob('candidate_diversity*_state.json')},
-        paired_collection_queues={p.stem:read(p) for pattern in ('paired_collection*_state.json','paired_pipeline*_state.json')
+        additional_candidate_queues={p.stem:queue_snapshot(p) for p in OUT.glob('candidate_diversity*_state.json')},
+        paired_collection_queues={p.stem:queue_snapshot(p) for pattern in ('paired_collection*_state.json','paired_pipeline*_state.json')
             for p in OUT.glob(pattern)})
     write(DEST/'PROGRESS_CHECKPOINT.json',status)
     (DEST/'METHOD_SCREENING_DECISION_ZH.md').write_text(

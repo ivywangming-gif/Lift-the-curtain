@@ -23,6 +23,8 @@ SCENES = dict(SCENES, light_x42=('BI_A01_BASIC_CLOTH','.42'),
     perimeter=('BI_C_FULL_PERIMETER','.38'),
     center_open=('BI_E_DOUBLE_CENTER_OPENING','.38'),
     left_open=('BI_E_LEFT_OPEN','.38'),right_open=('BI_E_RIGHT_OPEN','.38'))
+SCENES.update({f'lateral{gap}_{side}':('BI_B_WALL_'+gap+'CM','.38')
+    for gap in ('02','04','06','08') for side in ('left','right')})
 
 
 def main():

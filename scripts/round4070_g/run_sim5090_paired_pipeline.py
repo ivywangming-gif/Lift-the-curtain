@@ -34,7 +34,9 @@ def finalize(name, env):
     if (root/'paired_execution.json').exists():
         commands = []
         if not outcome_path.exists():
-            commands.append([sys.executable,'-u',str(HERE/'audit_sim5090_paired_run.py'),'--run',str(root)])
+            auditor = ('audit_sim5090_lateral_run_v2.py' if (root/'lateral_wall_dr_v3.json').exists()
+                else 'audit_sim5090_paired_run.py')
+            commands.append([sys.executable,'-u',str(HERE/auditor),'--run',str(root)])
         if not target.exists():
             commands.append([sys.executable,str(HERE/'export_sim5090_paired.py'),'--run',str(root),'--output',str(target)])
         if target.exists() and not (target/'metadata.json').exists():
@@ -60,15 +62,21 @@ def finalize(name, env):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--scenes',nargs='+',choices=tuple(SCENES),default=[c for c in SCENES if c not in ('pvc','heavy')])
+    parser.add_argument('--scenes',nargs='+',choices=tuple(SCENES),default=[c for c in SCENES
+        if c not in ('pvc','heavy') and not c.startswith('lateral')])
     parser.add_argument('--seeds',nargs='+',type=int,default=list(range(1,21)))
     parser.add_argument('--scene-version',nargs='*',default=['mesh:v2'])
     parser.add_argument('--queue-name',default='paired_pipeline01')
-    parser.add_argument('--entry',choices=('sim5090_g1_paired.py','sim5090_g1_paired_fatal_trace_v2.py'),
-        default='sim5090_g1_paired.py')
+    parser.add_argument('--entry',choices=('sim5090_g1_paired.py','sim5090_g1_paired_fatal_trace_v2.py',
+        'sim5090_g1_lateral_wall_v3.py'),
+        default='sim5090_g1_paired_fatal_trace_v2.py')
     parser.add_argument('--stop-at-complete',type=int,default=120)
     parser.add_argument('--max-jobs',type=int,default=0)
     args = parser.parse_args()
+    if any(c.startswith('lateral') for c in args.scenes) != (args.entry=='sim5090_g1_lateral_wall_v3.py'):
+        raise ValueError('Lateral configurations require their versioned DR entry')
+    if args.entry=='sim5090_g1_lateral_wall_v3.py' and not all(c.startswith('lateral') for c in args.scenes):
+        raise ValueError('Keep the lateral DR queue separate from the ordinary queue')
     versions = dict(value.split(':',1) for value in args.scene_version)
     if (Path(args.queue_name).name!=args.queue_name or any(c not in SCENES or not v or Path(v).name!=v
             for c,v in versions.items())):
@@ -80,6 +88,11 @@ def main():
         'run_sim5090_candidate_pilots.py')
     if args.entry not in names:
         names += (args.entry,)
+    if args.entry!='sim5090_g1_paired.py':
+        names += ('sim5090_pre_followup_gate.py',)
+    if args.entry=='sim5090_g1_lateral_wall_v3.py':
+        names += ('sim5090_g1_paired_fatal_trace_v2.py','audit_sim5090_lateral_outcome_v2.py',
+            'audit_sim5090_lateral_run_v2.py')
     pinned = {n:sha(HERE/n) for n in names}
     runner_sha = sha(__file__)
     archive = OUT/'queue_sources'/(runner_sha+'.py')
@@ -89,7 +102,8 @@ def main():
     env = dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1')
     offline = dict(env,PYTHONPATH=str(USD_ROOT)+':'+str(HERE)+':'+str(ROOT),
         LD_LIBRARY_PATH=str(Path(sys.prefix)/'lib')+':'+str(USD_ROOT/'bin'))
-    jobs = [(c,s,f'paired_{c}_s{s}_{versions.get(c,"v1")}') for s in args.seeds for c in args.scenes]
+    jobs = [(c,s,f'paired_{c}_s{s}_{versions.get(c,"v3" if c.startswith("lateral") else "v1")}')
+        for s in args.seeds for c in args.scenes]
     completed, quarantined, pending, dispatched = {}, {}, {}, set()
     stopping, launched = False, 0
     def stop_after_current(*_):
@@ -149,6 +163,8 @@ def main():
                     '--probe-rise-ratio','.8','--effort-monitor','pd-proxy','--seed',str(s),'--followup-side','left']
                 if c=='pvc_rest':
                     command.append('--zero-initial-cloth-velocity')
+                if c.startswith('lateral'):
+                    command.extend(('--wall-lateral-side',c.rsplit('_',1)[1]))
                 write(OUT/'logs'/(name+'_launch.json'),dict(command=command,source_sha256=pinned,runner_sha256=runner_sha))
                 print('PIPELINE_KIT_LAUNCH',name,flush=True)
                 timed_out,started,started_utc = False,time.monotonic(),time.time()
