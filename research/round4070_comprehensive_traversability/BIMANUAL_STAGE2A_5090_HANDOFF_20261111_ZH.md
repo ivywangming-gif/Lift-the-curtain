@@ -14,7 +14,8 @@ GitHub 核对：`origin/codex/round4070-g-comprehensive-traversability` 的本�
 本记录不修改旧计划、旧 checkpoint、冻结 manifest、`PAUSE.flag`、`PAUSE_G1.flag`、Stage 2A runner 或 worker。所有新的物理数据和后续学习训练均指定由 RTX 5090 产生；4070 仅作为待迁移证据来源。
 
 完整机器可读审计见：
-`BIMANUAL_STAGE2A_5090_ADAPTER_20261111.json`。
+`BIMANUAL_STAGE2A_5090_FINAL_PREFLIGHT_20261111.json`。
+旧版环境/迁移快照仍保留在 `BIMANUAL_STAGE2A_5090_ADAPTER_20261111.json`。
 
 ## 5090 环境
 
@@ -35,6 +36,12 @@ GitHub 核对：`origin/codex/round4070-g-comprehensive-traversability` 的本�
 旧 4070 环境报告记录 Isaac Lab `0.54.4`；5090 当前实际 package/source 身份不同，已作为兼容性审查项保留，不能静默宣称两者完全相同。Isaac Sim 仍保持 5.1，未尝试升级到 6.x。
 
 Vulkan 枚举中 AMD 集成 GPU 排在 NVIDIA 之前，但 Kit 实际选择并报告了 RTX 5090。已使用 `CUDA_VISIBLE_DEVICES=0` 和 `--device cuda:0` 完成探针；正式运行前仍要保留设备选择和 GPU telemetry。
+
+## Isaac Lab 兼容性
+
+当前 5090 是 Isaac Lab `0.48.0`，4070 handoff 记录为 `0.54.4`。现有 Builder 顶层导入不依赖 Isaac Lab、Kit、USD 或 Omni；在不写回计划的情况下重新 compose 56 个场景，与已提交 dynamic plans 的语义内容差异为 0，结果为 53 个 `BUILDER_READY`、3 个真实材料缺失。worker 的 Kit 路径实际使用 `AppLauncher`、`SimulationCfg`、`SimulationContext`、`RigidObject/RigidObjectCfg`，这些 0.48.0 本地源符号均存在。
+
+5090 主机没有 4070 的 0.54.4 源树，因而不能伪造逐行 API diff；精确的 0.54.4 runtime 行为仍需在获准 Native USD pilot 中验证。没有升级 Isaac Lab 或 Isaac Sim 6.x，也没有把 offline Builder 兼容性误标成 runtime 兼容性。
 
 ## Kit/PhysX 探针
 
@@ -97,36 +104,39 @@ ONNX 未加入 Git。旧 Windows 绝对路径未写入新配置；目标路径�
 
 因此旧训练结果表、旧 Windows 路径和工作区中其他研究的 checkpoint 都不迁入本轮，也不作为新的 FALCON 或学习初始化。历史 raw trial 可按后续训练需要分批安全传输；每个文件必须先取得来源、原始 SHA256 和 campaign 绑定，再放入对应的 ignored output 目录。当前 5090 仅有上述 6 组 exact migration，未伪造任何 raw episode、暂停文件、签名或安全证据。
 
-## Frozen hash 审计
+## Frozen hash 与 5090 适配审计
 
-当前交接提交中的 runner 和 worker 与计划一致：
+最终机器可读记录：
+`BIMANUAL_STAGE2A_5090_FINAL_PREFLIGHT_20261111.json`。
 
-- runner：`fe0273adf7417a585ea252871abf3fdd3e6a55063ee26dd5f9416cdd8668381a`
-- worker：`611caef19fe9dc299f81c556c7fd56bd0e10865be85e29bf327092bd32b7d99a`
+旧 4070 证据没有被改写。四个 source hash 的 raw LF 值与冻结值不同，但逐个 LF->CRLF 后精确命中；8 个 scene plan 也全部 CRLF 精确命中，路径分隔符只在 5090 适配器内存解析时规范化。旧 approval 的 master-plan SHA 同样精确命中冻结计划的 CRLF 还原值。这个差异是跨系统字节/路径问题，不是代码或物理阈值差异。
 
-但计划锁定的以下四个源文件 SHA256 在当前 Git 历史和 5090 本机副本中均无法重现：
+5090 适配器不修改旧文件，而绑定当前 Linux 原始字节：
 
-| 文件 | 计划值 | 当前值 |
-|---|---|---|
-| `BIMANUAL_V1_SCENE_MATRIX.csv` | `626b90808cc96439bbfd772e15011104e40d3af064cda7b1bdece5eb57286f83` | `b8a0f63460f97190923b75a4f4a3600f617f1f827fb657609102664b82d5edd6` |
-| `BIMANUAL_DYNAMIC_SCENE_READINESS.csv` | `7a965394ae16974e66925210e7b5f6d55b3d7b052d3173762e53261af5d88140` | `83b5a1396064eaec2ffbc43c3510eb5626f93afaa6543a24cf8a172cdc774eb5` |
-| `BIMANUAL_PHYSICS_ENVIRONMENT_COMPATIBILITY.json` | `3391e6a1421ecb1a39b5442c5cec80863f0f5cfdec0eae8ec3c50fbab6e0fd03` | `324582251c4d54379475d74f5e75ade0f65adcbc49d3e435fb12f9827b7c6189` |
-| `g1_execution_protocol_v6.json` | `d02311b6d552b70a07dbfebe4712446a2b5646811fffb50302e295cdb1c2411e` | `d291081334f74e6d83e456f22b1e6f0d65ddb98d7d16ae3a551f2d27ed13fe05` |
+| 组件 | 5090 SHA256 |
+|---|---|
+| `BIMANUAL_STAGE2A_5090_EXECUTION_PLAN_20261111.json` | `07bd87b6f567e194f466dac7def638a1130f41397d0926f7c38fc37a923d3f81` |
+| `run_bimanual_kit_physics_only_5090.py` | `568a75c12b7e5b62406a98bc1700749c50c87c27185297d2fdd6605d6e7ee51d` |
+| `bimanual_stage2_kit_physics_worker_5090.py` | `10cdff7ec16f9b5aa29647058de55620f823d1f89eda5f84e6c0949d27531fd8` |
+| `BIMANUAL_STAGE2A_5090_DOOR_CONTRACT_20261111.json` | `bf313f63f6a612fa03966e0f573f06f463a0a5665cea58cdbbed810a482359f3` |
+| `BIMANUAL_STAGE2A_5090_AUTHORIZATION_20261111.json` | `6d45d22e3f20e21eeb4ae79eefda97be1cddcd2aa85a8508b42e95a35a362c1f` |
+| `bimanual_video_capture_5090.py` | `4afb2a0f0baa654539c5de6237da156af56d8ed7e66a9729103071a19cc23e3e` |
 
-这不是由 5090 适配器修改产生的差异。旧计划没有被覆盖，当前 Runner 的 fail-closed preflight 会继续拒绝执行。需要项目负责人和独立审查者决定是从 4070 找回原始字节，还是按项目规则重新生成准确 hash 并重新审批；本次不擅自重写旧计划。
-
-另外，审批模板内记录的 plan SHA `b59133f5481a4fe9516cee93a027f664f9ce07ac24a34e0cf2c0173da95f7eb4` 与当前计划实际 SHA `839c3cfbc88996884888f1df3b466a5b9e173ea04790b604303f36dd25e8295a` 不一致；因此即使补齐签名字段，当前模板也不能被当作对当前计划的批准。该差异一并交给同一项人工 hash 复核，不在 5090 上自行修补。
-
-进一步的 scene-binding 审计发现 8 个 Stage 2A scene plan 的实际文件 SHA 都与矩阵中的 `plan_sha256` 不一致；文件内容仍包含 Windows 反斜杠路径，5090 审计只能在内存中规范化路径读取，不能改变文件字节。预注册门合同绑定的门资产 SHA 和门 plan SHA 也分别与当前文件不一致。因而当前不能把“能找到文件”解释为“已满足 hash contract”，也不能直接运行 worker。
+最终 preflight 已验证：5090 source hashes 全部匹配、8 个 scene plan 全部匹配、door asset/plan 与新 contract 全部匹配、授权记录与新 plan/runner/worker 全部匹配。旧 V5/V6 证据、状态含义和 `7168 MiB` 资源门槛未被覆盖。
 
 ## 5090 Runner 适配规则
 
-- 使用现有 `run_bimanual_kit_physics_only.py` 和 `bimanual_stage2_kit_physics_worker.py`，不重写其物理逻辑。
+- 使用版本化的 `run_bimanual_kit_physics_only_5090.py` 和 `bimanual_stage2_kit_physics_worker_5090.py`；旧 4070 runner/worker 保持原样，物理逻辑仅做路径、计划绑定和进程门禁适配。
 - worker 由 `sys.executable` 启动，因此正式命令必须使用 `/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python`。
 - `cuda:0`、单进程、单场景、串行队列保持不变。
 - 计划中和 Runner 中的 `7168 MiB` GPU stop threshold 仍是冻结的有效门槛；没有因为 5090 显存增加而静默放宽，也没有应用新的 5090 threshold。任何改动都需要新 hash 和新审批。
 - Stage 2A 输出根保持：`outputs/round4070_comprehensive_traversability/physics_diagnostics/bimanual_v1_kit_physics_stage2_20261109`。
+- 正式队列前强制运行 `BI_A01_BASIC_CLOTH` / seed `4070701` 的 `--pilot-only`；必须保存并重开 Native USD、完成 attachment/schema、接触、释放、reset、资源 telemetry 等检查后，才允许继续剩余 23 次。pilot 不改变 `PHYSICS_VALID` 对 PhysX RNG 未验证的旧语义。
 - 5090 的物理采集、Domain Randomization、G1 双手同步采集和后续 E1/GRU/TS2Vec/Matched SupCon 训练均串行归属 5090；在 Stage 2A、Stage 2B 和正式 G1 准入前，不启动后续任务。
+
+## RGB 诊断录制
+
+独立模块：`scripts/round4070_g/bimanual_video_capture_5090.py`。它只接收已获准 Kit 渲染帧，输出 `front.mp4`、`side.mp4`、`hand_closeup.mp4` 和帧质量 manifest；不调用仿真步进，不改变物理评价 telemetry。当前已通过本地 MP4 编码、解码帧数和黑帧回归；真实 Kit RGB 测试仍需把 bounded render scope 纳入授权后执行。
 
 ## PhysX RNG 与复现性
 
@@ -154,11 +164,16 @@ ONNX 未加入 Git。旧 Windows 绝对路径未写入新配置；目标路径�
 
 ## 唯一待人工事项
 
-完成一次**精确 hash 绑定的 5090 Stage 2A 受控执行授权**：从可信来源传输并验证两枚 pause 文件及安全证据，复核四项无法重现的源 hash 和 Isaac Lab 版本差异；随后由项目负责人和独立安全审查者在现有审批模板中对原计划、runner、worker、门合同、24 次范围、资源限制、暂停状态和 PhysX RNG 未验证限制分别签字。没有这项授权，不启动 Stage 2A；Stage 2B 和正式 G1 仍需另行批准。
+只剩一项 Stage 2A 人工动作：
+
+1. 通过可信安全通道提供两枚原始 `PAUSE` 文件及可追溯安全证据；5090 将按冻结 SHA256 验证，不接受重建文件。
+2. 项目负责人和独立安全审查者在 `BIMANUAL_STAGE2A_5090_AUTHORIZATION_20261111.json` 中对精确 plan/runner/worker/door hash、24-run 范围、`7168 MiB` 门槛、pause 保留、仅 Stage 2A、不含 G1/action、pilot gate 和 PhysX RNG 未验证限制签字。
+
+这两步属于同一份授权包；当前尚未获得。Stage 2B/G1 安全准入仍然独立，不因 Stage 2A 授权自动解除。
 
 ## 续跑命令
 
-只读 5090 适配审计（当前会以阻塞状态退出码 `2`）：
+只读 5090 最终适配审计（当前会以阻塞状态退出码 `2`）：
 
 ```bash
 cd /home/ivy/curtein/round4070-g-5090
@@ -168,7 +183,7 @@ ENV=/home/ivy/miniconda3/envs/falcon_isaaclab
   --python "$ENV/bin/python" \
   --falcon "$PWD/external_inputs/falcon/g1_29dof.onnx" \
   --smoke-root "$PWD/outputs/round4070_comprehensive_traversability/5090_environment_smoke" \
-  --output "$PWD/research/round4070_comprehensive_traversability/BIMANUAL_STAGE2A_5090_ADAPTER_20261111.json"
+  --output "$PWD/research/round4070_comprehensive_traversability/BIMANUAL_STAGE2A_5090_FINAL_PREFLIGHT_20261111.json"
 ```
 
 只读 Runner preflight（不启动 Kit）：
@@ -176,18 +191,18 @@ ENV=/home/ivy/miniconda3/envs/falcon_isaaclab
 ```bash
 cd /home/ivy/curtein/round4070-g-5090
 ENV=/home/ivy/miniconda3/envs/falcon_isaaclab
-CUDA_VISIBLE_DEVICES=0 "$ENV/bin/python" scripts/round4070_g/run_bimanual_kit_physics_only.py \
+CUDA_VISIBLE_DEVICES=0 "$ENV/bin/python" scripts/round4070_g/run_bimanual_kit_physics_only_5090.py \
   --root "$PWD"
 ```
 
-只有精确审批证据已落盘、旧 hash 差异完成项目复核、且 preflight 返回 ready 后，才允许使用既有授权 Runner：
+只有两枚 pause 文件、安全证据和两方签字已按上述新 5090 bundle 落盘，且 preflight 返回 ready 后，才允许先运行 pilot：
 
 ```bash
 cd /home/ivy/curtein/round4070-g-5090
 ENV=/home/ivy/miniconda3/envs/falcon_isaaclab
 CUDA_VISIBLE_DEVICES=0 PYTHONUNBUFFERED=1 "$ENV/bin/python" \
-  scripts/round4070_g/run_bimanual_kit_physics_only.py \
-  --execute --root "$PWD"
+  scripts/round4070_g/run_bimanual_kit_physics_only_5090.py \
+  --execute --pilot-only --root "$PWD"
 ```
 
-当前不得执行最后一条命令。所有输出、Native USD、日志、配置 hash、物理步进状态和失败原因必须写入新的 Stage 2A 输出根；大型 raw trial 和 ONNX 不提交 Git。
+pilot 通过独立复核后，再去掉 `--pilot-only` 继续已有 24-run 队列。当前不得执行上述执行命令。所有输出、Native USD、日志、配置 hash、物理步进状态和失败原因必须写入新的 Stage 2A 输出根；大型 raw trial 和 ONNX 不提交 Git。

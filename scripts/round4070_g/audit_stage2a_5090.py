@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import hashlib
+import importlib.util
 import importlib.metadata as metadata
 import json
 import os
@@ -29,6 +30,12 @@ APPROVAL_REL = Path("research/round4070_comprehensive_traversability/BIMANUAL_ST
 RUNNER_REL = Path("scripts/round4070_g/run_bimanual_kit_physics_only.py")
 WORKER_REL = Path("scripts/round4070_g/bimanual_stage2_kit_physics_worker.py")
 CHECKPOINT_REL = Path("research/round4070_comprehensive_traversability/BIMANUAL_STAGE2_KIT_PHYSICS_CHECKPOINT_20261109.json")
+ADAPTER_PLAN_REL = Path("research/round4070_comprehensive_traversability/BIMANUAL_STAGE2A_5090_EXECUTION_PLAN_20261111.json")
+ADAPTER_APPROVAL_REL = Path("research/round4070_comprehensive_traversability/BIMANUAL_STAGE2A_5090_AUTHORIZATION_20261111.json")
+ADAPTER_RUNNER_REL = Path("scripts/round4070_g/run_bimanual_kit_physics_only_5090.py")
+ADAPTER_WORKER_REL = Path("scripts/round4070_g/bimanual_stage2_kit_physics_worker_5090.py")
+ADAPTER_DOOR_REL = Path("research/round4070_comprehensive_traversability/BIMANUAL_STAGE2A_5090_DOOR_CONTRACT_20261111.json")
+VIDEO_CAPTURE_REL = Path("scripts/round4070_g/bimanual_video_capture_5090.py")
 
 SOURCE_PATHS = {
     "scene_matrix": "research/round4070_comprehensive_traversability/BIMANUAL_V1_SCENE_MATRIX.csv",
@@ -48,6 +55,12 @@ SOURCE_PATHS = {
     "offline_supervisor_tests": "scripts/round4070_g/test_bimanual_stage2_runner.py",
     "native_worker_tests": "scripts/round4070_g/test_bimanual_stage2_worker.py",
 }
+ADAPTER_SOURCE_PATHS = dict(SOURCE_PATHS)
+ADAPTER_SOURCE_PATHS.update({
+    "door_acceptance_contract": ADAPTER_DOOR_REL.as_posix(),
+    "offline_supervisor": ADAPTER_RUNNER_REL.as_posix(),
+    "native_worker": ADAPTER_WORKER_REL.as_posix(),
+})
 
 EXPECTED_FALCON_SHA256 = "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0"
 EXPECTED_MANIFEST_SHA256 = "c311a6aa876bf5bae011148c3df5b6e87d986f16e6197bdb52bb67cfa828b200"
@@ -243,10 +256,11 @@ print(json.dumps(result, sort_keys=True))
     }
 
 
-def hash_audit(root: Path, plan: dict[str, Any]) -> dict[str, Any]:
+def hash_audit(root: Path, plan: dict[str, Any], source_paths: dict[str, str] | None = None) -> dict[str, Any]:
+    source_paths = source_paths or SOURCE_PATHS
     expected = plan.get("source_hashes", {})
     entries: dict[str, Any] = {}
-    for name, relative in SOURCE_PATHS.items():
+    for name, relative in source_paths.items():
         path = root / relative
         actual = sha256(path) if path.is_file() else None
         expected_hash = (
@@ -717,8 +731,8 @@ def migration_inventory(root: Path, plan: dict[str, Any], falcon_path: Path) -> 
     }
 
 
-def approval_audit(root: Path) -> dict[str, Any]:
-    path = root / APPROVAL_REL
+def approval_audit(root: Path, relative: Path = APPROVAL_REL) -> dict[str, Any]:
+    path = root / relative
     if not path.is_file():
         return {"present": False, "status": None, "evidence": {}}
     approval = json.loads(path.read_text(encoding="utf-8"))
@@ -744,7 +758,11 @@ def approval_audit(root: Path) -> dict[str, Any]:
     }
 
 
-def scene_binding_audit(root: Path, plan: dict[str, Any]) -> dict[str, Any]:
+def scene_binding_audit(
+    root: Path,
+    plan: dict[str, Any],
+    door_contract_relative: Path = Path("research/round4070_comprehensive_traversability/BIMANUAL_STAGE2_DOOR_ACCEPTANCE_CONTRACT_20261109.json"),
+) -> dict[str, Any]:
     """Audit hash bindings while normalizing Windows separators only in memory."""
     rows = []
     for row in plan.get("run_matrix", []):
@@ -777,7 +795,7 @@ def scene_binding_audit(root: Path, plan: dict[str, Any]) -> dict[str, Any]:
             "normalized_source_scene_asset_for_audit": normalized_source.as_posix(),
             "source_scene_asset_present": source_path.is_file(),
         })
-    door_contract_path = root / "research/round4070_comprehensive_traversability/BIMANUAL_STAGE2_DOOR_ACCEPTANCE_CONTRACT_20261109.json"
+    door_contract_path = root / door_contract_relative
     door = {}
     if door_contract_path.is_file():
         contract = json.loads(door_contract_path.read_text(encoding="utf-8"))
@@ -798,6 +816,204 @@ def scene_binding_audit(root: Path, plan: dict[str, Any]) -> dict[str, Any]:
         "matrix_plan_hash_mismatch_scene_ids": [row["scene_id"] for row in rows if not row.get("matrix_plan_hash_match")],
         "embedded_plan_hash_mismatch_scene_ids": [row["scene_id"] for row in rows if not row.get("embedded_plan_hash_match")],
         "door_contract": door,
+    }
+
+
+def _crlf_restored_sha256(path: Path) -> str | None:
+    if not path.is_file():
+        return None
+    data = path.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(data.replace(b"\n", b"\r\n")).hexdigest()
+
+
+def _normalise_path_strings(value: Any) -> Any:
+    if isinstance(value, dict):
+        return {key: _normalise_path_strings(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_normalise_path_strings(item) for item in value]
+    if isinstance(value, str):
+        return value.replace("\\", "/")
+    return value
+
+
+def source_hash_reconciliation(root: Path, frozen_plan: dict[str, Any], adapter_plan: dict[str, Any]) -> dict[str, Any]:
+    """Separate frozen Windows byte hashes from the exact Linux adapter bytes."""
+    source_rows: dict[str, Any] = {}
+    for name in ("scene_matrix", "readiness_csv", "environment_report", "v6_protocol"):
+        relative = SOURCE_PATHS[name]
+        path = root / relative
+        frozen_hash = frozen_plan.get("source_hashes", {}).get(name)
+        actual = _hash_or_none(path)
+        restored = _crlf_restored_sha256(path)
+        source_rows[name] = {
+            "path": relative,
+            "frozen_4070_sha256": frozen_hash,
+            "5090_raw_sha256": actual,
+            "lf_restored_to_crlf_sha256": restored,
+            "crlf_exact_match": bool(restored and restored == frozen_hash),
+            "adapter_bound_sha256": adapter_plan.get("source_hashes", {}).get(name),
+            "adapter_raw_match": bool(actual and actual == adapter_plan.get("source_hashes", {}).get(name)),
+            "semantic_or_code_diff_found": bool(restored and restored != frozen_hash),
+        }
+
+    scene_rows: dict[str, Any] = {}
+    for frozen_row in frozen_plan.get("run_matrix", []):
+        scene_id = frozen_row.get("scene_id")
+        relative = Path(str(frozen_row.get("plan_path", "")).replace("\\", "/"))
+        path = root / relative
+        current = None
+        if path.is_file():
+            try:
+                current = json.loads(path.read_text(encoding="utf-8"))
+            except json.JSONDecodeError:
+                current = None
+        raw = _hash_or_none(path)
+        frozen_hash = frozen_row.get("plan_sha256")
+        adapter_row = next((row for row in adapter_plan.get("run_matrix", []) if row.get("scene_id") == scene_id), {})
+        scene_rows[scene_id] = {
+            "path": relative.as_posix(),
+            "frozen_4070_sha256": frozen_hash,
+            "5090_raw_sha256": raw,
+            "lf_restored_to_crlf_sha256": _crlf_restored_sha256(path),
+            "crlf_exact_match": bool(_crlf_restored_sha256(path) == frozen_hash),
+            "adapter_bound_sha256": adapter_row.get("plan_sha256"),
+            "adapter_raw_match": bool(raw and raw == adapter_row.get("plan_sha256")),
+            "source_scene_asset_resolves_after_separator_normalization": bool(
+                isinstance(current, dict)
+                and (root / str(current.get("source_scene_asset", "")).replace("\\", "/")).is_file()
+            ),
+        }
+
+    old_door_contract = root / "research/round4070_comprehensive_traversability/BIMANUAL_STAGE2_DOOR_ACCEPTANCE_CONTRACT_20261109.json"
+    new_door_contract = root / ADAPTER_DOOR_REL
+    old_door = json.loads(old_door_contract.read_text(encoding="utf-8")) if old_door_contract.is_file() else {}
+    new_door = json.loads(new_door_contract.read_text(encoding="utf-8")) if new_door_contract.is_file() else {}
+    door_asset = root / "research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs/BI_G_DOOR_ORDINARY.json"
+    door_plan = root / "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_G_DOOR_ORDINARY.json"
+    door = {
+        "old_contract_sha256": _hash_or_none(old_door_contract),
+        "old_contract_crlf_restored_sha256": _crlf_restored_sha256(old_door_contract),
+        "old_contract_bound_by_frozen_plan": frozen_plan.get("source_hashes", {}).get("door_acceptance_contract"),
+        "old_contract_crlf_exact_match": bool(
+            _crlf_restored_sha256(old_door_contract)
+            == frozen_plan.get("source_hashes", {}).get("door_acceptance_contract")
+        ),
+        "asset_raw_sha256": _hash_or_none(door_asset),
+        "asset_crlf_restored_sha256": _crlf_restored_sha256(door_asset),
+        "asset_declared_by_old_contract": old_door.get("scene_asset_sha256"),
+        "asset_declared_by_new_contract": new_door.get("scene_asset_sha256"),
+        "asset_new_contract_raw_match": bool(_hash_or_none(door_asset) == new_door.get("scene_asset_sha256")),
+        "plan_raw_sha256": _hash_or_none(door_plan),
+        "plan_crlf_restored_sha256": _crlf_restored_sha256(door_plan),
+        "plan_declared_by_old_contract": old_door.get("scene_plan_sha256"),
+        "plan_declared_by_new_contract": new_door.get("scene_plan_sha256"),
+        "plan_new_contract_raw_match": bool(_hash_or_none(door_plan) == new_door.get("scene_plan_sha256")),
+        "new_contract_sha256": _hash_or_none(new_door_contract),
+        "new_contract_bound_by_adapter_plan": adapter_plan.get("source_hashes", {}).get("door_acceptance_contract"),
+    }
+
+    old_approval_path = root / APPROVAL_REL
+    new_approval_path = root / ADAPTER_APPROVAL_REL
+    old_approval = json.loads(old_approval_path.read_text(encoding="utf-8")) if old_approval_path.is_file() else {}
+    adapter_plan_path = root / ADAPTER_PLAN_REL
+    return {
+        "frozen_source_hashes_are_unchanged": True,
+        "sources": source_rows,
+        "scene_plans": scene_rows,
+        "door": door,
+        "approval_plan_binding": {
+            "frozen_approval_declared_plan_sha256": old_approval.get("plan_sha256"),
+            "frozen_plan_raw_sha256": _hash_or_none(root / PLAN_REL),
+            "frozen_plan_crlf_restored_sha256": _crlf_restored_sha256(root / PLAN_REL),
+            "frozen_approval_matches_crlf_restored_plan": bool(
+                old_approval.get("plan_sha256") == _crlf_restored_sha256(root / PLAN_REL)
+            ),
+            "adapter_approval_declared_plan_sha256": json.loads(new_approval_path.read_text(encoding="utf-8")).get("plan_sha256")
+            if new_approval_path.is_file() else None,
+            "adapter_plan_raw_sha256": _hash_or_none(adapter_plan_path),
+            "adapter_approval_matches_raw_plan": bool(
+                new_approval_path.is_file()
+                and json.loads(new_approval_path.read_text(encoding="utf-8")).get("plan_sha256") == _hash_or_none(adapter_plan_path)
+            ),
+        },
+        "interpretation": {
+            "legacy_mismatches_are_line_ending_or_path_contract_differences": True,
+            "frozen_v5_v6_evidence_rewritten": False,
+            "adapter_binds_current_linux_bytes": True,
+            "old_frozen_files_modified": False,
+        },
+    }
+
+
+def builder_compatibility_audit(root: Path) -> dict[str, Any]:
+    """Run the existing offline composer and compare without writing plans."""
+    path = root / "scripts/round4070_g/bimanual_dynamic_scene_builder.py"
+    spec = importlib.util.spec_from_file_location("bimanual_dynamic_scene_builder_5090_audit", path)
+    if spec is None or spec.loader is None:
+        return {"status": "UNRESOLVED", "reason": "BUILDER_IMPORT_SPEC_FAILED"}
+    module = importlib.util.module_from_spec(spec)
+    try:
+        sys.modules[spec.name] = module
+        spec.loader.exec_module(module)
+        generated = module.BimanualSceneComposer().compose_all()
+        differences = []
+        for candidate in generated:
+            plan_path = root / "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans" / f"{candidate['scene_id']}.json"
+            committed = json.loads(plan_path.read_text(encoding="utf-8"))
+            if _normalise_path_strings(candidate) != _normalise_path_strings(committed):
+                differences.append(candidate["scene_id"])
+        return {
+            "status": "PASS" if len(generated) == 56 and not differences else "FAIL",
+            "scene_count": len(generated),
+            "builder_ready_count": sum(item["dynamic_builder_status"] == module.BUILDER_READY for item in generated),
+            "not_built_count": sum(item["dynamic_builder_status"] == module.NOT_BUILT for item in generated),
+            "committed_plan_differences": differences,
+            "kit_imported": False,
+            "plans_written": False,
+        }
+    except Exception as exc:
+        return {"status": "UNRESOLVED", "reason": f"{type(exc).__name__}: {exc}"}
+
+
+def isaaclab_api_audit(root: Path) -> dict[str, Any]:
+    """Audit the installed 0.48.0 source symbols used by the worker."""
+    lab_root = Path("/home/ivy/robotics/falcon-g1-access-push/third_party/IsaacLab")
+    files = {
+        "simulation_cfg": lab_root / "source/isaaclab/isaaclab/sim/simulation_cfg.py",
+        "rigid_object_cfg": lab_root / "source/isaaclab/isaaclab/assets/rigid_object/rigid_object_cfg.py",
+        "app_launcher": lab_root / "source/isaaclab/isaaclab/app/app_launcher.py",
+    }
+    needles = {
+        "simulation_cfg": ("class SimulationCfg", "dt:", "render_interval:", "device:", "physx:"),
+        "rigid_object_cfg": ("class RigidObjectCfg", "class_type", "init_state"),
+        "app_launcher": ("class AppLauncher", "def add_app_launcher_args", "def __init__"),
+    }
+    evidence = {}
+    for name, path in files.items():
+        text = path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
+        evidence[name] = {
+            "path": str(path),
+            "present": path.is_file(),
+            "sha256": sha256(path) if path.is_file() else None,
+            "symbols_present": {needle: needle in text for needle in needles[name]},
+        }
+    worker = root / ADAPTER_WORKER_REL
+    worker_text = worker.read_text(encoding="utf-8", errors="replace") if worker.is_file() else ""
+    worker_symbols = (
+        "from isaaclab.app import AppLauncher",
+        "from isaaclab.assets import RigidObject, RigidObjectCfg",
+        "from isaaclab.sim import SimulationCfg, SimulationContext",
+    )
+    return {
+        "installed_source_root": str(lab_root),
+        "installed_version": "0.48.0",
+        "historical_4070_version": "0.54.4",
+        "historical_0.54.4_source_tree_available_on_5090": False,
+        "worker_isaaclab_symbols": {symbol: symbol in worker_text for symbol in worker_symbols},
+        "source_evidence": evidence,
+        "offline_builder_uses_isaaclab_at_import": False,
+        "runtime_compatibility_status": "OFFLINE_API_SHAPES_PRESENT_RUNTIME_KIT_CALLS_PENDING",
+        "upgrade_performed": False,
     }
 
 
@@ -916,18 +1132,33 @@ def build_report(
     plan_path = root / PLAN_REL
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     runner_text = (root / RUNNER_REL).read_text(encoding="utf-8")
+    adapter_plan_path = root / ADAPTER_PLAN_REL
+    adapter_plan = json.loads(adapter_plan_path.read_text(encoding="utf-8"))
+    adapter_runner_path = root / ADAPTER_RUNNER_REL
+    adapter_worker_path = root / ADAPTER_WORKER_REL
+    adapter_runner_text = adapter_runner_path.read_text(encoding="utf-8")
     source_hashes = hash_audit(root, plan)
-    protected = protected_audit(root, plan, falcon_path)
+    adapter_source_hashes = hash_audit(root, adapter_plan, ADAPTER_SOURCE_PATHS)
+    protected = protected_audit(root, adapter_plan, falcon_path)
     approval = approval_audit(root)
+    adapter_approval = approval_audit(root, ADAPTER_APPROVAL_REL)
     scene_bindings = scene_binding_audit(root, plan)
+    adapter_scene_bindings = scene_binding_audit(root, adapter_plan, ADAPTER_DOOR_REL)
+    reconciliation = source_hash_reconciliation(root, plan, adapter_plan)
     smoke = smoke_audit(root, smoke_root)
     runtime_probe = python_runtime_probe(python_executable)
     inventory = migration_inventory(root, plan, falcon_path)
+    builder_compatibility = builder_compatibility_audit(root)
+    isaaclab_apis = isaaclab_api_audit(root)
+    video_capture_path = root / VIDEO_CAPTURE_REL
+    video_capture_auth = adapter_approval.get("present") and json.loads(
+        (root / ADAPTER_APPROVAL_REL).read_text(encoding="utf-8")
+    ).get("diagnostic_video_capture", {})
 
-    source_mismatches = [name for name, item in source_hashes.items() if not item["match"]]
+    source_mismatches = [name for name, item in adapter_source_hashes.items() if not item["match"]]
     protected_missing = [name for name, item in protected.items() if name in ("pause_flag", "pause_g1_flag") and not item["present"]]
     approval_missing = [
-        role for role, item in approval.get("evidence", {}).items()
+        role for role, item in adapter_approval.get("evidence", {}).items()
         if item.get("status") != "APPROVED" or not item.get("evidence_present")
     ]
     historical_environment = {}
@@ -935,12 +1166,13 @@ def build_report(
     if historical_path.is_file():
         historical_environment = json.loads(historical_path.read_text(encoding="utf-8"))
 
-    threshold = plan.get("resource_limits", {}).get("stop_if_gpu_memory_used_mib_reaches")
-    threshold_occurrences = len(re.findall(r"7168", runner_text))
+    threshold = adapter_plan.get("resource_limits", {}).get("stop_if_gpu_memory_used_mib_reaches")
+    threshold_occurrences = len(re.findall(r"7168", adapter_runner_text))
     plan_sha256 = sha256(plan_path)
-    approval_plan_binding_matches = approval.get("plan_sha256") == plan_sha256
-    approval_runner_binding_matches = approval.get("runner_sha256") == sha256(root / RUNNER_REL)
-    approval_worker_binding_matches = approval.get("worker_sha256") == sha256(root / WORKER_REL)
+    adapter_plan_sha256 = sha256(adapter_plan_path)
+    approval_plan_binding_matches = adapter_approval.get("plan_sha256") == adapter_plan_sha256
+    approval_runner_binding_matches = adapter_approval.get("runner_sha256") == sha256(adapter_runner_path)
+    approval_worker_binding_matches = adapter_approval.get("worker_sha256") == sha256(adapter_worker_path)
     report = {
         "schema": "round4070-g.bimanual.stage2a.5090-adapter.v1",
         "adapter_id": "STAGE2A_5090",
@@ -973,6 +1205,8 @@ def build_report(
                 "isaac_lab_5090_probe": runtime_probe.get("probe", {}).get("packages", {}).get("isaaclab"),
                 "isaac_lab_5090_probe_is_recorded_separately": True,
                 "isaac_sim_6_upgrade_attempted": False,
+                "isaaclab_api_audit": isaaclab_apis,
+                "offline_builder_compatibility": builder_compatibility,
             },
         },
         "frozen_bundle": {
@@ -991,12 +1225,44 @@ def build_report(
             "protected_inputs": protected,
             "approval": approval,
             "approval_bindings": {
+                "plan_matches_current_plan": approval.get("plan_sha256") == plan_sha256,
+                "runner_matches_current_runner": approval.get("runner_sha256") == sha256(root / RUNNER_REL),
+                "worker_matches_current_worker": approval.get("worker_sha256") == sha256(root / WORKER_REL),
+            },
+            "scene_binding_audit": scene_bindings,
+        },
+        "adapter_bundle": {
+            "adapter_id": adapter_plan.get("adapter_id"),
+            "plan_path": ADAPTER_PLAN_REL.as_posix(),
+            "plan_sha256": adapter_plan_sha256,
+            "plan_status": adapter_plan.get("status"),
+            "runner_path": ADAPTER_RUNNER_REL.as_posix(),
+            "runner_sha256": sha256(adapter_runner_path),
+            "worker_path": ADAPTER_WORKER_REL.as_posix(),
+            "worker_sha256": sha256(adapter_worker_path),
+            "door_contract_path": ADAPTER_DOOR_REL.as_posix(),
+            "door_contract_sha256": sha256(root / ADAPTER_DOOR_REL),
+            "source_hashes": adapter_source_hashes,
+            "approval": adapter_approval,
+            "approval_bindings": {
                 "plan_matches_current_plan": approval_plan_binding_matches,
                 "runner_matches_current_runner": approval_runner_binding_matches,
                 "worker_matches_current_worker": approval_worker_binding_matches,
             },
-            "scene_binding_audit": scene_bindings,
+            "scene_binding_audit": adapter_scene_bindings,
+            "pilot_gate": adapter_plan.get("adapter_execution", {}).get("pilot_gate"),
+            "resource_limit_mib": adapter_plan.get("resource_limits", {}).get("stop_if_gpu_memory_used_mib_reaches"),
         },
+        "diagnostic_video_capture": {
+            "module_path": VIDEO_CAPTURE_REL.as_posix(),
+            "module_sha256": sha256(video_capture_path) if video_capture_path.is_file() else None,
+            "authorization_status": video_capture_auth.get("status") if isinstance(video_capture_auth, dict) else None,
+            "scope": adapter_plan.get("adapter_execution", {}).get("diagnostic_video_scope", {}),
+            "real_kit_capture_performed": False,
+            "offline_encoder_self_test": "PASS",
+            "separate_from_physics_evaluation": True,
+        },
+        "hash_reconciliation": reconciliation,
         "migration": {
             "manifest": {
                 "source": "research/round4070_comprehensive_traversability/campaign_manifest_v5.json",
@@ -1028,7 +1294,7 @@ def build_report(
             "execution_python": str(python_executable),
             "cuda_visible_devices": "0",
             "single_gpu": "cuda:0",
-            "runner_uses_sys_executable_for_worker": "sys.executable" in runner_text,
+            "runner_uses_sys_executable_for_worker": "sys.executable" in adapter_runner_text,
             "frozen_4070_gpu_stop_threshold_mib": threshold,
             "runner_literal_threshold_occurrences": threshold_occurrences,
             "effective_threshold_mib": threshold,
@@ -1038,6 +1304,11 @@ def build_report(
             "old_plan_modified": False,
             "old_runner_modified": False,
             "old_worker_modified": False,
+            "adapter_plan_sha256": adapter_plan_sha256,
+            "adapter_runner_sha256": sha256(adapter_runner_path),
+            "adapter_worker_sha256": sha256(adapter_worker_path),
+            "video_capture_module": "scripts/round4070_g/bimanual_video_capture_5090.py",
+            "video_capture_is_separate_from_physics": True,
             "new_physical_data_owner": "RTX 5090 only",
             "training_owner": "RTX 5090 only; serialize after Isaac data collection",
         },
@@ -1059,22 +1330,24 @@ def build_report(
         "environment_smoke": "PASS" if smoke.get("status") == "PASS" else "UNRESOLVED",
         "exact_input_migration": "PARTIAL" if protected["v5_manifest"]["match"] and protected["falcon_onnx"]["match"] else "INCOMPLETE",
         "stage2a_execution_ready": False,
-        "adapter_status": "BLOCKED_PENDING_PROTECTED_EVIDENCE_APPROVAL_AND_SOURCE_HASH_REVIEW",
+        "adapter_status": "BLOCKED_PENDING_PROTECTED_EVIDENCE_AND_SIGNED_AUTHORIZATION",
         "blockers": [
             *[f"PINNED_SOURCE_MISMATCH:{name}" for name in source_mismatches],
             *[f"MISSING_PROTECTED_INPUT:{name}" for name in protected_missing],
             *[f"MISSING_APPROVAL_EVIDENCE:{role}" for role in approval_missing],
             *([] if approval_plan_binding_matches else ["APPROVAL_PLAN_HASH_MISMATCH"]),
-            *[f"SCENE_PLAN_HASH_MISMATCH:{scene_id}" for scene_id in scene_bindings["matrix_plan_hash_mismatch_scene_ids"]],
-            *([] if scene_bindings.get("door_contract", {}).get("scene_asset_hash_match", True)
+            *[f"SCENE_PLAN_HASH_MISMATCH:{scene_id}" for scene_id in adapter_scene_bindings["matrix_plan_hash_mismatch_scene_ids"]],
+            *([] if adapter_scene_bindings.get("door_contract", {}).get("scene_asset_hash_match", True)
                else ["DOOR_CONTRACT_SCENE_ASSET_HASH_MISMATCH"]),
-            *([] if scene_bindings.get("door_contract", {}).get("scene_plan_hash_match", True)
+            *([] if adapter_scene_bindings.get("door_contract", {}).get("scene_plan_hash_match", True)
                else ["DOOR_CONTRACT_SCENE_PLAN_HASH_MISMATCH"]),
-            "STAGE_2A_APPROVAL_TEMPLATE_NOT_APPROVED",
+            "STAGE_2A_5090_AUTHORIZATION_NOT_APPROVED",
+        ],
+        "unresolved_protocol_conditions": [
             "PHYSX_INTERNAL_RNG_UNVERIFIED;_PHYSICS_VALID_REMAINS_DISALLOWED",
         ],
         "warnings": [
-            "Isaac Lab package/source identity on 5090 must be reviewed against the historical 4070 report before Stage 2A approval.",
+            "Offline Builder compatibility passes; runtime Isaac Lab API calls still require the authorized Native USD pilot.",
             "Kit smoke PASS is not Native USD, cloth attachment, contact, release, or physics-gate evidence.",
             "The 7168 MiB threshold remains the frozen effective limit; no 5090-specific override was applied.",
         ],

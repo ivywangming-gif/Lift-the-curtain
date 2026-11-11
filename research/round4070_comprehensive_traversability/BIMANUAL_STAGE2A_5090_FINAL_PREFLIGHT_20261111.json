@@ -1,0 +1,3055 @@
+{
+  "schema": "round4070-g.bimanual.stage2a.5090-adapter.v1",
+  "adapter_id": "STAGE2A_5090",
+  "audit_time_local": "2026-11-11T17:49:47.124335+08:00",
+  "host": {
+    "os_release": {
+      "PRETTY_NAME": "Ubuntu 24.04.4 LTS",
+      "NAME": "Ubuntu",
+      "VERSION_ID": "24.04",
+      "VERSION": "24.04.4 LTS (Noble Numbat)",
+      "VERSION_CODENAME": "noble",
+      "ID": "ubuntu",
+      "ID_LIKE": "debian",
+      "HOME_URL": "https://www.ubuntu.com/",
+      "SUPPORT_URL": "https://help.ubuntu.com/",
+      "BUG_REPORT_URL": "https://bugs.launchpad.net/ubuntu/",
+      "PRIVACY_POLICY_URL": "https://www.ubuntu.com/legal/terms-and-policies/privacy-policy",
+      "UBUNTU_CODENAME": "noble",
+      "LOGO": "ubuntu-logo"
+    },
+    "platform": "Linux-6.8.0-139-generic-x86_64-with-glibc2.39",
+    "kernel": "6.8.0-139-generic",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "cpu_count": 32,
+    "memory": {
+      "command": [
+        "free",
+        "-b"
+      ],
+      "returncode": 0,
+      "stdout": "               total        used        free      shared  buff/cache   available\nMem:     49597898752 12049170432   955940864   263835648 37382914048 37548728320\nSwap:     8589930496  1893990400  6695940096\n",
+      "stderr": ""
+    },
+    "disk_root": {
+      "path": "/home/ivy/curtein/round4070-g-5090",
+      "total_bytes": 1966736678912,
+      "used_bytes": 359386624000,
+      "free_bytes": 1507369803776
+    }
+  },
+  "git": {
+    "head": "d68aeca95a36b840ecd4e08d3f85cca55bec50aa",
+    "branch": "codex/round4070-g-5090",
+    "dirty": true,
+    "status_lines": [
+      " M research/round4070_comprehensive_traversability/BIMANUAL_STAGE2A_5090_HANDOFF_20261111_ZH.md",
+      " M scripts/round4070_g/audit_stage2a_5090.py",
+      "?? research/round4070_comprehensive_traversability/BIMANUAL_STAGE2A_5090_AUTHORIZATION_20261111.json",
+      "?? research/round4070_comprehensive_traversability/BIMANUAL_STAGE2A_5090_DOOR_CONTRACT_20261111.json",
+      "?? research/round4070_comprehensive_traversability/BIMANUAL_STAGE2A_5090_EXECUTION_PLAN_20261111.json",
+      "?? research/round4070_comprehensive_traversability/BIMANUAL_STAGE2A_5090_FINAL_PREFLIGHT_20261111.json",
+      "?? scripts/round4070_g/bimanual_stage2_kit_physics_worker_5090.py",
+      "?? scripts/round4070_g/bimanual_video_capture_5090.py",
+      "?? scripts/round4070_g/run_bimanual_kit_physics_only_5090.py",
+      "?? scripts/round4070_g/test_bimanual_video_capture_5090.py",
+      "?? scripts/round4070_g/test_stage2a_5090_execution.py"
+    ],
+    "origin_url": "https://github.com/ivywangming-gif/Lift-the-curtain.git",
+    "upstream_ref": "origin/codex/round4070-g-comprehensive-traversability",
+    "github_target_branch": "codex/round4070-g-comprehensive-traversability",
+    "github_target_ref": "origin/codex/round4070-g-comprehensive-traversability",
+    "github_target_head": "6d5dc91289caebd57cab22131ada7afedc19110f",
+    "handoff_commit": "6d5dc91289caebd57cab22131ada7afedc19110f",
+    "head_is_handoff_commit": false,
+    "head_matches_local_target_ref": false
+  },
+  "gpu": {
+    "query": {
+      "command": [
+        "nvidia-smi",
+        "--query-gpu=name,driver_version,memory.total,memory.used,compute_cap,uuid",
+        "--format=csv,noheader,nounits"
+      ],
+      "returncode": 0,
+      "stdout": "NVIDIA GeForce RTX 5090, 580.65.06, 32607, 539, 12.0, GPU-cc557a66-bbec-fe30-2f27-b9666d9d5f5b\n",
+      "stderr": ""
+    },
+    "compute_processes": [
+      "3803, /usr/libexec/gnome-remote-desktop-daemon, 504 MiB"
+    ]
+  },
+  "vulkan": {
+    "returncode": 0,
+    "selected_lines": [
+      "VK_LAYER_NV_optimus         NVIDIA Optimus layer         1.4.312  version 1",
+      "VK_LAYER_NV_present         NVIDIA GR2608 layer          1.4.312  version 1",
+      "GPU0:",
+      "apiVersion         = 1.4.318",
+      "driverVersion      = 25.2.8",
+      "deviceType         = PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU",
+      "deviceName         = AMD Ryzen 9 9950X 16-Core Processor (RADV RAPHAEL_MENDOCINO)",
+      "GPU1:",
+      "apiVersion         = 1.4.312",
+      "driverVersion      = 580.65.6.0",
+      "deviceType         = PHYSICAL_DEVICE_TYPE_DISCRETE_GPU",
+      "deviceName         = NVIDIA GeForce RTX 5090",
+      "driverID           = DRIVER_ID_NVIDIA_PROPRIETARY",
+      "driverName         = NVIDIA",
+      "GPU2:",
+      "apiVersion         = 1.4.318",
+      "driverVersion      = 25.2.8",
+      "deviceName         = llvmpipe (LLVM 20.1.2, 256 bits)"
+    ],
+    "stderr_tail": ""
+  },
+  "runtime": {
+    "python_probe": {
+      "executable": "/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python3.11",
+      "returncode": 0,
+      "probe": {
+        "executable": "/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python3.11",
+        "isaaclab_module": "/home/ivy/robotics/falcon-g1-access-push/third_party/IsaacLab/source/isaaclab/isaaclab/__init__.py",
+        "isaaclab_source_git": {
+          "describe": "v2.3.1",
+          "head": "5c2ec81cb17532d32f7922dd7fcaae40d123b71a",
+          "root": "/home/ivy/robotics/falcon-g1-access-push/third_party/IsaacLab"
+        },
+        "packages": {
+          "isaaclab": "0.48.0",
+          "isaacsim": "5.1.0.0",
+          "numpy": "1.26.0",
+          "psutil": "5.9.8",
+          "torch": "2.7.0+cu128",
+          "warp": null
+        },
+        "python_version": "3.11.15 (main, Jun 11 2026, 15:20:16) [GCC 14.3.0]",
+        "torch": {
+          "capability": [
+            12,
+            0
+          ],
+          "cuda_available": true,
+          "cuda_runtime": "12.8",
+          "device_count": 1,
+          "device_name": "NVIDIA GeForce RTX 5090",
+          "total_memory_bytes": 33668988928,
+          "version": "2.7.0+cu128"
+        }
+      },
+      "stderr_tail": ""
+    },
+    "historical_4070_environment_report": {
+      "schema": "round4070-g.bimanual.physics_environment.v1",
+      "collected_by": "scripts/round4070_g/prepare_bimanual_dynamic_scenes.py",
+      "python": {
+        "executable": "C:\\conda_envs\\isaaclab\\python.exe",
+        "version": "3.11.15"
+      },
+      "windows": {
+        "release": "10",
+        "version": "10.0.26200",
+        "system": "Windows",
+        "ProductName": "Windows 10 Enterprise",
+        "DisplayVersion": "25H2",
+        "CurrentBuild": "26200",
+        "UBR": 9711
+      },
+      "packages": {
+        "isaac_sim": "5.1.0.0",
+        "isaac_lab": "0.54.4",
+        "torch": "2.7.0+cu128",
+        "torchvision": "0.22.0+cu128",
+        "warp": "1.14.0"
+      },
+      "torch_cuda": {
+        "installed": true,
+        "version": "2.7.0+cu128",
+        "cuda_runtime": "12.8",
+        "cuda_available": true,
+        "device_count": 1,
+        "device_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+        "compute_capability": [
+          8,
+          9
+        ],
+        "total_memory_bytes": 8585216000,
+        "total_memory_gib": 7.996
+      },
+      "nvidia_smi": "NVIDIA GeForce RTX 4070 Laptop GPU, 8188 MiB, 610.60",
+      "nvidia_smi_full": "Mon Nov  9 17:08:22 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 610.60                 KMD Version: 610.60        CUDA UMD Version: 13.3     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 4070 ...  WDDM  |   00000000:01:00.0 Off |                  N/A |\n| N/A   37C    P8              2W /  138W |     151MiB /   8188MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+",
+      "physx_extension": {
+        "extensions": [
+          {
+            "path": "C:\\conda_envs\\isaaclab\\Lib\\site-packages\\isaacsim\\extscache\\omni.physics.physx-107.3.26+107.3.3.wx64.r.cp311.u353",
+            "extension_toml": "C:\\conda_envs\\isaaclab\\Lib\\site-packages\\isaacsim\\extscache\\omni.physics.physx-107.3.26+107.3.3.wx64.r.cp311.u353\\config\\extension.toml",
+            "version": "107.3.26",
+            "description": "Physics PhysX Backend.",
+            "config_has_physx5_description": false
+          },
+          {
+            "path": "C:\\conda_envs\\isaaclab\\Lib\\site-packages\\isaacsim\\extscache\\omni.physx-107.3.26+107.3.3.wx64.r.cp311.u353",
+            "extension_toml": "C:\\conda_envs\\isaaclab\\Lib\\site-packages\\isaacsim\\extscache\\omni.physx-107.3.26+107.3.3.wx64.r.cp311.u353\\config\\extension.toml",
+            "version": "107.3.26",
+            "description": "PhysX 5 integration code.",
+            "config_has_physx5_description": true
+          }
+        ],
+        "selected_version": "107.3.26",
+        "backend_version": "107.3.26"
+      },
+      "native_api_evidence": {
+        "surface_deformable_source_path": "scripts\\round4070_fixed_probe_benchmark\\structural_curtain_asset.py",
+        "runtime_scene_builder_path": "scripts\\round4070_g\\physics_scene_builder.py",
+        "surface_deformable_api_present_in_installed_source": true,
+        "surface_deformable_api": "AVAILABLE_BY_INSTALLED_SOURCE_AND_EXTENSION",
+        "g1_and_surface_share_backend": "ARCHITECTURALLY_SUPPORTED_NOT_RUNTIME_CERTIFIED",
+        "runtime_validation": "NOT_RUN_PAUSED",
+        "kit_launch_performed": false,
+        "environment_upgrade_performed": false
+      },
+      "native_hand_collider": {
+        "certification_file": "research/round4070_comprehensive_traversability/NATIVE_HAND_COLLIDER_CERTIFICATION_V6.json",
+        "status": "BINDING_CHAIN_VERIFIED_CONTACT_PLANES_PENDING",
+        "formal_exact_native_collider_certified": false,
+        "formal_collision_admission": false
+      },
+      "compatibility_judgement": {
+        "rtx_4070_memory_is_sufficient_for_staged_offline_and_single_scene_validation": true,
+        "rtx_4070_memory_is_not_evidence_that_56_scenes_can_run_concurrently": true,
+        "same_physx_backend_for_g1_and_cloth": "POSSIBLE_IN_ONE_KIT_STAGE; CONTACT_RELIABILITY_REQUIRES_PHYSICS_ONLY_VALIDATION",
+        "decision": "OFFLINE_BUILDER_COMPATIBLE; PHYSICS_RUNTIME_NOT_ADMITTED"
+      }
+    },
+    "compatibility_observation": {
+      "isaac_sim_target": "5.1.0.0",
+      "physx_target": "107.3.26",
+      "isaac_lab_historical_report": "0.54.4",
+      "isaac_lab_5090_probe": "0.48.0",
+      "isaac_lab_5090_probe_is_recorded_separately": true,
+      "isaac_sim_6_upgrade_attempted": false,
+      "isaaclab_api_audit": {
+        "installed_source_root": "/home/ivy/robotics/falcon-g1-access-push/third_party/IsaacLab",
+        "installed_version": "0.48.0",
+        "historical_4070_version": "0.54.4",
+        "historical_0.54.4_source_tree_available_on_5090": false,
+        "worker_isaaclab_symbols": {
+          "from isaaclab.app import AppLauncher": true,
+          "from isaaclab.assets import RigidObject, RigidObjectCfg": true,
+          "from isaaclab.sim import SimulationCfg, SimulationContext": true
+        },
+        "source_evidence": {
+          "simulation_cfg": {
+            "path": "/home/ivy/robotics/falcon-g1-access-push/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_cfg.py",
+            "present": true,
+            "sha256": "2eb266559b6b2d4531908239c9c0cb8e2f0d9b973ef704077a26f34a46ec18dd",
+            "symbols_present": {
+              "class SimulationCfg": true,
+              "dt:": true,
+              "render_interval:": true,
+              "device:": true,
+              "physx:": true
+            }
+          },
+          "rigid_object_cfg": {
+            "path": "/home/ivy/robotics/falcon-g1-access-push/third_party/IsaacLab/source/isaaclab/isaaclab/assets/rigid_object/rigid_object_cfg.py",
+            "present": true,
+            "sha256": "2ab274e40935652f564f90ac45a39c7345d1f61c8463923aef8e311fd04c75b6",
+            "symbols_present": {
+              "class RigidObjectCfg": true,
+              "class_type": true,
+              "init_state": true
+            }
+          },
+          "app_launcher": {
+            "path": "/home/ivy/robotics/falcon-g1-access-push/third_party/IsaacLab/source/isaaclab/isaaclab/app/app_launcher.py",
+            "present": true,
+            "sha256": "9a0dfe41e34e43828fe29f4c578e71e9e036ec292c80973f8e88193906867ddd",
+            "symbols_present": {
+              "class AppLauncher": true,
+              "def add_app_launcher_args": true,
+              "def __init__": true
+            }
+          }
+        },
+        "offline_builder_uses_isaaclab_at_import": false,
+        "runtime_compatibility_status": "OFFLINE_API_SHAPES_PRESENT_RUNTIME_KIT_CALLS_PENDING",
+        "upgrade_performed": false
+      },
+      "offline_builder_compatibility": {
+        "status": "PASS",
+        "scene_count": 56,
+        "builder_ready_count": 53,
+        "not_built_count": 3,
+        "committed_plan_differences": [],
+        "kit_imported": false,
+        "plans_written": false
+      }
+    }
+  },
+  "frozen_bundle": {
+    "adapter_script_path": "scripts/round4070_g/audit_stage2a_5090.py",
+    "adapter_script_sha256": "beb80c0f4a57a96d809ebcd3b872abdb87ca4a4490279fa91e5dab9087d683fe",
+    "plan_path": "research/round4070_comprehensive_traversability/BIMANUAL_STAGE2_KIT_PHYSICS_PLAN_20261109.json",
+    "plan_sha256": "839c3cfbc88996884888f1df3b466a5b9e173ea04790b604303f36dd25e8295a",
+    "plan_status": "PENDING_INDEPENDENT_AUTHORIZATION",
+    "checkpoint_path": "research/round4070_comprehensive_traversability/BIMANUAL_STAGE2_KIT_PHYSICS_CHECKPOINT_20261109.json",
+    "checkpoint_sha256": "dd2d556aabde0695afc682ec45662b72b91024b6e97616f098b6b8401e6962c8",
+    "runner_path": "scripts/round4070_g/run_bimanual_kit_physics_only.py",
+    "runner_sha256": "fe0273adf7417a585ea252871abf3fdd3e6a55063ee26dd5f9416cdd8668381a",
+    "worker_path": "scripts/round4070_g/bimanual_stage2_kit_physics_worker.py",
+    "worker_sha256": "611caef19fe9dc299f81c556c7fd56bd0e10865be85e29bf327092bd32b7d99a",
+    "source_hashes": {
+      "scene_matrix": {
+        "path": "research/round4070_comprehensive_traversability/BIMANUAL_V1_SCENE_MATRIX.csv",
+        "expected_sha256": "626b90808cc96439bbfd772e15011104e40d3af064cda7b1bdece5eb57286f83",
+        "actual_sha256": "b8a0f63460f97190923b75a4f4a3600f617f1f827fb657609102664b82d5edd6",
+        "match": false
+      },
+      "readiness_csv": {
+        "path": "research/round4070_comprehensive_traversability/BIMANUAL_DYNAMIC_SCENE_READINESS.csv",
+        "expected_sha256": "7a965394ae16974e66925210e7b5f6d55b3d7b052d3173762e53261af5d88140",
+        "actual_sha256": "83b5a1396064eaec2ffbc43c3510eb5626f93afaa6543a24cf8a172cdc774eb5",
+        "match": false
+      },
+      "environment_report": {
+        "path": "research/round4070_comprehensive_traversability/BIMANUAL_PHYSICS_ENVIRONMENT_COMPATIBILITY.json",
+        "expected_sha256": "3391e6a1421ecb1a39b5442c5cec80863f0f5cfdec0eae8ec3c50fbab6e0fd03",
+        "actual_sha256": "324582251c4d54379475d74f5e75ade0f65adcbc49d3e435fb12f9827b7c6189",
+        "match": false
+      },
+      "dynamic_scene_builder": {
+        "path": "scripts/round4070_g/bimanual_dynamic_scene_builder.py",
+        "expected_sha256": "4adfe8d63c9da1e6d8bed4cd2d4bf2f9b87affed66a9e8dfdca922876266e3d6",
+        "actual_sha256": "4adfe8d63c9da1e6d8bed4cd2d4bf2f9b87affed66a9e8dfdca922876266e3d6",
+        "match": true
+      },
+      "runtime_scene_builder": {
+        "path": "scripts/round4070_g/physics_scene_builder.py",
+        "expected_sha256": "9668f88a7e129eda1ba2d1760eabe8fcab36b372e270963b0279184161fd029b",
+        "actual_sha256": "9668f88a7e129eda1ba2d1760eabe8fcab36b372e270963b0279184161fd029b",
+        "match": true
+      },
+      "physics_gate": {
+        "path": "scripts/round4070_g/physics_gate.py",
+        "expected_sha256": "6a530c5ac53a87e4d11d85f83028da67eea2f26fe6d46dc73a34821d0cd9f64e",
+        "actual_sha256": "6a530c5ac53a87e4d11d85f83028da67eea2f26fe6d46dc73a34821d0cd9f64e",
+        "match": true
+      },
+      "door_acceptance_contract": {
+        "path": "research/round4070_comprehensive_traversability/BIMANUAL_STAGE2_DOOR_ACCEPTANCE_CONTRACT_20261109.json",
+        "expected_sha256": "82bc040348c3935eadff5001989d3989d25bce5c0a66ca608f98f34d82d2e094",
+        "actual_sha256": "82bc040348c3935eadff5001989d3989d25bce5c0a66ca608f98f34d82d2e094",
+        "match": true
+      },
+      "v6_executor": {
+        "path": "scripts/round4070_g/g1_action_executor_v6.py",
+        "expected_sha256": "19cdd05d776bb0ada9eba5b83643bb47343c1c7adae7c2ab20cc8dc6b67a9eba",
+        "actual_sha256": "19cdd05d776bb0ada9eba5b83643bb47343c1c7adae7c2ab20cc8dc6b67a9eba",
+        "match": true
+      },
+      "v6_adapter": {
+        "path": "scripts/round4070_g/g1_trial_v6.py",
+        "expected_sha256": "3e643e5cc72891246a302007d8420dc9df1130524eeac85fcd53840ebbbf0c75",
+        "actual_sha256": "3e643e5cc72891246a302007d8420dc9df1130524eeac85fcd53840ebbbf0c75",
+        "match": true
+      },
+      "v6_protocol": {
+        "path": "research/round4070_comprehensive_traversability/g1_execution_protocol_v6.json",
+        "expected_sha256": "d02311b6d552b70a07dbfebe4712446a2b5646811fffb50302e295cdb1c2411e",
+        "actual_sha256": "d291081334f74e6d83e456f22b1e6f0d65ddb98d7d16ae3a551f2d27ed13fe05",
+        "match": false
+      },
+      "e1_fixed": {
+        "path": "scripts/round4070_g/if_else_baseline.py",
+        "expected_sha256": "7c264b68f74df161e3d317ed858acba0f91daef888da9c25f7600414d62fefb2",
+        "actual_sha256": "7c264b68f74df161e3d317ed858acba0f91daef888da9c25f7600414d62fefb2",
+        "match": true
+      },
+      "falcon_contract": {
+        "path": "lift_curtain/control/falcon_contract.py",
+        "expected_sha256": "ee26c2086e135782ff7dff4a8c5ef2b9a8cbde6a39ba055e02aca9d22e273d26",
+        "actual_sha256": "ee26c2086e135782ff7dff4a8c5ef2b9a8cbde6a39ba055e02aca9d22e273d26",
+        "match": true
+      },
+      "offline_supervisor": {
+        "path": "scripts/round4070_g/run_bimanual_kit_physics_only.py",
+        "expected_sha256": "fe0273adf7417a585ea252871abf3fdd3e6a55063ee26dd5f9416cdd8668381a",
+        "actual_sha256": "fe0273adf7417a585ea252871abf3fdd3e6a55063ee26dd5f9416cdd8668381a",
+        "match": true
+      },
+      "native_worker": {
+        "path": "scripts/round4070_g/bimanual_stage2_kit_physics_worker.py",
+        "expected_sha256": "611caef19fe9dc299f81c556c7fd56bd0e10865be85e29bf327092bd32b7d99a",
+        "actual_sha256": "611caef19fe9dc299f81c556c7fd56bd0e10865be85e29bf327092bd32b7d99a",
+        "match": true
+      },
+      "offline_supervisor_tests": {
+        "path": "scripts/round4070_g/test_bimanual_stage2_runner.py",
+        "expected_sha256": "059d9ebf709697ccce2eead88d48b8a818a7b2e6683d3e6ddbecbcb2b35ab362",
+        "actual_sha256": "059d9ebf709697ccce2eead88d48b8a818a7b2e6683d3e6ddbecbcb2b35ab362",
+        "match": true
+      },
+      "native_worker_tests": {
+        "path": "scripts/round4070_g/test_bimanual_stage2_worker.py",
+        "expected_sha256": "b9bd1448ff056f7c356e55bc3421aa1dcab0a318e60024aefee8cb9293d91fb1",
+        "actual_sha256": "b9bd1448ff056f7c356e55bc3421aa1dcab0a318e60024aefee8cb9293d91fb1",
+        "match": true
+      }
+    },
+    "protected_inputs": {
+      "pause_flag": {
+        "path": "outputs/round4070_comprehensive_traversability/PAUSE.flag",
+        "expected_sha256": "3231de7b0f0c282178d2b92fb44b0b37ec57b16364e07cd873ccfe8fafffc5ae",
+        "actual_sha256": null,
+        "present": false,
+        "match": false
+      },
+      "pause_g1_flag": {
+        "path": "outputs/round4070_comprehensive_traversability/PAUSE_G1.flag",
+        "expected_sha256": "b44cceffe2c948e9f13bbf10c1c1a63adf6d76629cf5cd8dcd774720fa8b6f4f",
+        "actual_sha256": null,
+        "present": false,
+        "match": false
+      },
+      "v5_manifest": {
+        "path": "outputs/round4070_comprehensive_traversability/campaign_manifest_v5.json",
+        "expected_sha256": "c311a6aa876bf5bae011148c3df5b6e87d986f16e6197bdb52bb67cfa828b200",
+        "actual_sha256": "c311a6aa876bf5bae011148c3df5b6e87d986f16e6197bdb52bb67cfa828b200",
+        "present": true,
+        "match": true,
+        "tracked_source_path": "research/round4070_comprehensive_traversability/campaign_manifest_v5.json",
+        "tracked_source_sha256": "c311a6aa876bf5bae011148c3df5b6e87d986f16e6197bdb52bb67cfa828b200",
+        "destination_matches_tracked_source": true
+      },
+      "falcon_onnx": {
+        "path": "/home/ivy/curtein/round4070-g-5090/external_inputs/falcon/g1_29dof.onnx",
+        "expected_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+        "actual_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+        "present": true,
+        "match": true
+      }
+    },
+    "approval": {
+      "present": true,
+      "status": "PENDING_OWNER_AND_INDEPENDENT_REVIEWER_SIGNATURES",
+      "template_sha256": "813c2e62943c21b6b6a3d40fa09f17ac092b5a9fed284a889bed07d0083b54b1",
+      "plan_sha256": "b59133f5481a4fe9516cee93a027f664f9ce07ac24a34e0cf2c0173da95f7eb4",
+      "runner_sha256": "fe0273adf7417a585ea252871abf3fdd3e6a55063ee26dd5f9416cdd8668381a",
+      "worker_sha256": "611caef19fe9dc299f81c556c7fd56bd0e10865be85e29bf327092bd32b7d99a",
+      "evidence": {
+        "project_owner": {
+          "status": "PENDING",
+          "evidence_path": null,
+          "evidence_present": false,
+          "evidence_sha256": null,
+          "declared_evidence_sha256": null
+        },
+        "independent_safety_reviewer": {
+          "status": "PENDING",
+          "evidence_path": null,
+          "evidence_present": false,
+          "evidence_sha256": null,
+          "declared_evidence_sha256": null
+        }
+      }
+    },
+    "approval_bindings": {
+      "plan_matches_current_plan": false,
+      "runner_matches_current_runner": true,
+      "worker_matches_current_worker": true
+    },
+    "scene_binding_audit": {
+      "path_separator_normalization_is_audit_only": true,
+      "rows": [
+        {
+          "scene_id": "BI_A01_BASIC_CLOTH",
+          "plan_path": "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_A01_BASIC_CLOTH.json",
+          "present": true,
+          "expected_matrix_sha256": "0d1efd8f45944e7674eaafdda889f0c698b5a60ae2eb1e3beb35595a7beb3e60",
+          "embedded_plan_sha256": "d86a31e413832e11baa6c1250e46e41b31b0f6062c8b5efd0a4394208954d1fe",
+          "actual_sha256": "ed4fd42f59c1e9e9ef2a49e9b878b0c13d3610337dbd2bd5d78a2a46a6f46ac7",
+          "matrix_plan_hash_match": false,
+          "embedded_plan_hash_match": false,
+          "source_scene_asset": "research\\round4070_comprehensive_traversability\\bimanual_v1_assets\\scene_specs\\BI_A01_BASIC_CLOTH.json",
+          "normalized_source_scene_asset_for_audit": "research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs/BI_A01_BASIC_CLOTH.json",
+          "source_scene_asset_present": true
+        },
+        {
+          "scene_id": "BI_C_THREE_MISSING_TOP_LEFT",
+          "plan_path": "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_THREE_MISSING_TOP_LEFT.json",
+          "present": true,
+          "expected_matrix_sha256": "2efce4d414d05add8356310e3eec3fe0c71715954dfd13ca5b51fa0a83757042",
+          "embedded_plan_sha256": "9da7e9afaf4cb63b2147f5c6f91a4bb86dd3999de1600cc9eec056be472fc77c",
+          "actual_sha256": "03fdc3235659634e21efd24772168a54d3ede0eafb7f5cf3babe6d14d9299518",
+          "matrix_plan_hash_match": false,
+          "embedded_plan_hash_match": false,
+          "source_scene_asset": "research\\round4070_comprehensive_traversability\\bimanual_v1_assets\\scene_specs\\BI_C_THREE_MISSING_TOP_LEFT.json",
+          "normalized_source_scene_asset_for_audit": "research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs/BI_C_THREE_MISSING_TOP_LEFT.json",
+          "source_scene_asset_present": true
+        },
+        {
+          "scene_id": "BI_C_FOUR_CORNERS",
+          "plan_path": "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_FOUR_CORNERS.json",
+          "present": true,
+          "expected_matrix_sha256": "c5bb78d99b937cfe331a3a148d1238c01e81567f894954e3d1abc89c4832ab68",
+          "embedded_plan_sha256": "7ce7affe7e6cdf6f9af83754f3ebc3bcc6b4171c1984cd1266bbaf890f986d9c",
+          "actual_sha256": "bc0798b9dde51c54bc93cfef16b2c59cc7233b4358cbb7abe2082298315105be",
+          "matrix_plan_hash_match": false,
+          "embedded_plan_hash_match": false,
+          "source_scene_asset": "research\\round4070_comprehensive_traversability\\bimanual_v1_assets\\scene_specs\\BI_C_FOUR_CORNERS.json",
+          "normalized_source_scene_asset_for_audit": "research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs/BI_C_FOUR_CORNERS.json",
+          "source_scene_asset_present": true
+        },
+        {
+          "scene_id": "BI_B_WALL_04CM",
+          "plan_path": "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_B_WALL_04CM.json",
+          "present": true,
+          "expected_matrix_sha256": "71a2fd496e5d609be9499586f6c35d40e98704a7d5ad2cb12bf1efbc4ec7498d",
+          "embedded_plan_sha256": "5782338fc8d9524bea3f3f3ab0f5fe08f62f25df86d6e6b62965ebb087fa59e9",
+          "actual_sha256": "4c9351c3807e42843a7b2ccee75a2c02cd5b84356f1a734b6bec1e2b168bfb90",
+          "matrix_plan_hash_match": false,
+          "embedded_plan_hash_match": false,
+          "source_scene_asset": "research\\round4070_comprehensive_traversability\\bimanual_v1_assets\\scene_specs\\BI_B_WALL_04CM.json",
+          "normalized_source_scene_asset_for_audit": "research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs/BI_B_WALL_04CM.json",
+          "source_scene_asset_present": true
+        },
+        {
+          "scene_id": "BI_G_DOOR_ORDINARY",
+          "plan_path": "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_G_DOOR_ORDINARY.json",
+          "present": true,
+          "expected_matrix_sha256": "d96eb4e1fc43268e5dd0a65cbaaf9e5ada01e5820f107a52071ca24cefb4f9ae",
+          "embedded_plan_sha256": "ea89f46e4f1c12476dd71c465ef8e27ea6b57d5ce198c066a02ec826989b0365",
+          "actual_sha256": "91bb410a141be7aa84a4f390da5cadf9bedad79aae7a0d569120858f6aab03f1",
+          "matrix_plan_hash_match": false,
+          "embedded_plan_hash_match": false,
+          "source_scene_asset": "research\\round4070_comprehensive_traversability\\bimanual_v1_assets\\scene_specs\\BI_G_DOOR_ORDINARY.json",
+          "normalized_source_scene_asset_for_audit": "research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs/BI_G_DOOR_ORDINARY.json",
+          "source_scene_asset_present": true
+        },
+        {
+          "scene_id": "BI_E_OPEN_MESH_PROXY",
+          "plan_path": "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_OPEN_MESH_PROXY.json",
+          "present": true,
+          "expected_matrix_sha256": "b9cd6340b239212c332cb346baf3b5e46d89d9a24f1b1cbdfd4d106dc3b7a520",
+          "embedded_plan_sha256": "c5b64b30db016f8e9fecfc6c8dcc08e238a7f830109374c6581071f6c84e5b4f",
+          "actual_sha256": "704a36fff84a25a07bcfeeb1bd5c5a39e370cbcc63959e65b0b4dd05b165a8de",
+          "matrix_plan_hash_match": false,
+          "embedded_plan_hash_match": false,
+          "source_scene_asset": "research\\round4070_comprehensive_traversability\\bimanual_v1_assets\\scene_specs\\BI_E_OPEN_MESH_PROXY.json",
+          "normalized_source_scene_asset_for_audit": "research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs/BI_E_OPEN_MESH_PROXY.json",
+          "source_scene_asset_present": true
+        },
+        {
+          "scene_id": "BI_E_PVC_INDEPENDENT_PROXY",
+          "plan_path": "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_PVC_INDEPENDENT_PROXY.json",
+          "present": true,
+          "expected_matrix_sha256": "e3ebffe6c6459f57a54ec9a2cbfc9d7c0abacb0f7bd30e7f6ebcf2968671c341",
+          "embedded_plan_sha256": "b52b0137bd61457b4223722e8e6e8eccdf8b3917f1de8d4a3e6f8bc06d98e8b4",
+          "actual_sha256": "88839e3d1df1f0e42bcbcd721bfc04040ed8edb24ac4a3c39143a6fc45cc18cd",
+          "matrix_plan_hash_match": false,
+          "embedded_plan_hash_match": false,
+          "source_scene_asset": "research\\round4070_comprehensive_traversability\\bimanual_v1_assets\\scene_specs\\BI_E_PVC_INDEPENDENT_PROXY.json",
+          "normalized_source_scene_asset_for_audit": "research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs/BI_E_PVC_INDEPENDENT_PROXY.json",
+          "source_scene_asset_present": true
+        },
+        {
+          "scene_id": "BI_E_PVC_OVERLAP_PROXY",
+          "plan_path": "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_PVC_OVERLAP_PROXY.json",
+          "present": true,
+          "expected_matrix_sha256": "02fa52999e73b437115f697179815501859867cc70b1d95c5f58190b9029bd95",
+          "embedded_plan_sha256": "543ddf638d3b6dbb99fb4aa67d3ff67dbd69ef9759b33a822661d4d372b79395",
+          "actual_sha256": "2ebb5f74442fb8b727b62f9cf97ac9b9f5dfb77dfba55ad4aa04dcefee0717ba",
+          "matrix_plan_hash_match": false,
+          "embedded_plan_hash_match": false,
+          "source_scene_asset": "research\\round4070_comprehensive_traversability\\bimanual_v1_assets\\scene_specs\\BI_E_PVC_OVERLAP_PROXY.json",
+          "normalized_source_scene_asset_for_audit": "research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs/BI_E_PVC_OVERLAP_PROXY.json",
+          "source_scene_asset_present": true
+        }
+      ],
+      "matrix_plan_hash_mismatch_scene_ids": [
+        "BI_A01_BASIC_CLOTH",
+        "BI_C_THREE_MISSING_TOP_LEFT",
+        "BI_C_FOUR_CORNERS",
+        "BI_B_WALL_04CM",
+        "BI_G_DOOR_ORDINARY",
+        "BI_E_OPEN_MESH_PROXY",
+        "BI_E_PVC_INDEPENDENT_PROXY",
+        "BI_E_PVC_OVERLAP_PROXY"
+      ],
+      "embedded_plan_hash_mismatch_scene_ids": [
+        "BI_A01_BASIC_CLOTH",
+        "BI_C_THREE_MISSING_TOP_LEFT",
+        "BI_C_FOUR_CORNERS",
+        "BI_B_WALL_04CM",
+        "BI_G_DOOR_ORDINARY",
+        "BI_E_OPEN_MESH_PROXY",
+        "BI_E_PVC_INDEPENDENT_PROXY",
+        "BI_E_PVC_OVERLAP_PROXY"
+      ],
+      "door_contract": {
+        "contract_sha256": "82bc040348c3935eadff5001989d3989d25bce5c0a66ca608f98f34d82d2e094",
+        "scene_asset_declared_sha256": "4a4e1caeb28574dc9d396c4501578170abedc69fab6bad78203647f209d21b9f",
+        "scene_asset_actual_sha256": "aac5d48214ab39a029b4bec2b74500011ee2c5a92ff98dc5104eb6a73cfc17ac",
+        "scene_asset_hash_match": false,
+        "scene_plan_declared_sha256": "d96eb4e1fc43268e5dd0a65cbaaf9e5ada01e5820f107a52071ca24cefb4f9ae",
+        "scene_plan_actual_sha256": "91bb410a141be7aa84a4f390da5cadf9bedad79aae7a0d569120858f6aab03f1",
+        "scene_plan_hash_match": false
+      }
+    }
+  },
+  "adapter_bundle": {
+    "adapter_id": "STAGE2A_5090",
+    "plan_path": "research/round4070_comprehensive_traversability/BIMANUAL_STAGE2A_5090_EXECUTION_PLAN_20261111.json",
+    "plan_sha256": "07bd87b6f567e194f466dac7def638a1130f41397d0926f7c38fc37a923d3f81",
+    "plan_status": "PENDING_INDEPENDENT_AUTHORIZATION",
+    "runner_path": "scripts/round4070_g/run_bimanual_kit_physics_only_5090.py",
+    "runner_sha256": "568a75c12b7e5b62406a98bc1700749c50c87c27185297d2fdd6605d6e7ee51d",
+    "worker_path": "scripts/round4070_g/bimanual_stage2_kit_physics_worker_5090.py",
+    "worker_sha256": "10cdff7ec16f9b5aa29647058de55620f823d1f89eda5f84e6c0949d27531fd8",
+    "door_contract_path": "research/round4070_comprehensive_traversability/BIMANUAL_STAGE2A_5090_DOOR_CONTRACT_20261111.json",
+    "door_contract_sha256": "bf313f63f6a612fa03966e0f573f06f463a0a5665cea58cdbbed810a482359f3",
+    "source_hashes": {
+      "scene_matrix": {
+        "path": "research/round4070_comprehensive_traversability/BIMANUAL_V1_SCENE_MATRIX.csv",
+        "expected_sha256": "b8a0f63460f97190923b75a4f4a3600f617f1f827fb657609102664b82d5edd6",
+        "actual_sha256": "b8a0f63460f97190923b75a4f4a3600f617f1f827fb657609102664b82d5edd6",
+        "match": true
+      },
+      "readiness_csv": {
+        "path": "research/round4070_comprehensive_traversability/BIMANUAL_DYNAMIC_SCENE_READINESS.csv",
+        "expected_sha256": "83b5a1396064eaec2ffbc43c3510eb5626f93afaa6543a24cf8a172cdc774eb5",
+        "actual_sha256": "83b5a1396064eaec2ffbc43c3510eb5626f93afaa6543a24cf8a172cdc774eb5",
+        "match": true
+      },
+      "environment_report": {
+        "path": "research/round4070_comprehensive_traversability/BIMANUAL_PHYSICS_ENVIRONMENT_COMPATIBILITY.json",
+        "expected_sha256": "324582251c4d54379475d74f5e75ade0f65adcbc49d3e435fb12f9827b7c6189",
+        "actual_sha256": "324582251c4d54379475d74f5e75ade0f65adcbc49d3e435fb12f9827b7c6189",
+        "match": true
+      },
+      "dynamic_scene_builder": {
+        "path": "scripts/round4070_g/bimanual_dynamic_scene_builder.py",
+        "expected_sha256": "4adfe8d63c9da1e6d8bed4cd2d4bf2f9b87affed66a9e8dfdca922876266e3d6",
+        "actual_sha256": "4adfe8d63c9da1e6d8bed4cd2d4bf2f9b87affed66a9e8dfdca922876266e3d6",
+        "match": true
+      },
+      "runtime_scene_builder": {
+        "path": "scripts/round4070_g/physics_scene_builder.py",
+        "expected_sha256": "9668f88a7e129eda1ba2d1760eabe8fcab36b372e270963b0279184161fd029b",
+        "actual_sha256": "9668f88a7e129eda1ba2d1760eabe8fcab36b372e270963b0279184161fd029b",
+        "match": true
+      },
+      "physics_gate": {
+        "path": "scripts/round4070_g/physics_gate.py",
+        "expected_sha256": "6a530c5ac53a87e4d11d85f83028da67eea2f26fe6d46dc73a34821d0cd9f64e",
+        "actual_sha256": "6a530c5ac53a87e4d11d85f83028da67eea2f26fe6d46dc73a34821d0cd9f64e",
+        "match": true
+      },
+      "door_acceptance_contract": {
+        "path": "research/round4070_comprehensive_traversability/BIMANUAL_STAGE2A_5090_DOOR_CONTRACT_20261111.json",
+        "expected_sha256": "bf313f63f6a612fa03966e0f573f06f463a0a5665cea58cdbbed810a482359f3",
+        "actual_sha256": "bf313f63f6a612fa03966e0f573f06f463a0a5665cea58cdbbed810a482359f3",
+        "match": true
+      },
+      "v6_executor": {
+        "path": "scripts/round4070_g/g1_action_executor_v6.py",
+        "expected_sha256": "19cdd05d776bb0ada9eba5b83643bb47343c1c7adae7c2ab20cc8dc6b67a9eba",
+        "actual_sha256": "19cdd05d776bb0ada9eba5b83643bb47343c1c7adae7c2ab20cc8dc6b67a9eba",
+        "match": true
+      },
+      "v6_adapter": {
+        "path": "scripts/round4070_g/g1_trial_v6.py",
+        "expected_sha256": "3e643e5cc72891246a302007d8420dc9df1130524eeac85fcd53840ebbbf0c75",
+        "actual_sha256": "3e643e5cc72891246a302007d8420dc9df1130524eeac85fcd53840ebbbf0c75",
+        "match": true
+      },
+      "v6_protocol": {
+        "path": "research/round4070_comprehensive_traversability/g1_execution_protocol_v6.json",
+        "expected_sha256": "d291081334f74e6d83e456f22b1e6f0d65ddb98d7d16ae3a551f2d27ed13fe05",
+        "actual_sha256": "d291081334f74e6d83e456f22b1e6f0d65ddb98d7d16ae3a551f2d27ed13fe05",
+        "match": true
+      },
+      "e1_fixed": {
+        "path": "scripts/round4070_g/if_else_baseline.py",
+        "expected_sha256": "7c264b68f74df161e3d317ed858acba0f91daef888da9c25f7600414d62fefb2",
+        "actual_sha256": "7c264b68f74df161e3d317ed858acba0f91daef888da9c25f7600414d62fefb2",
+        "match": true
+      },
+      "falcon_contract": {
+        "path": "lift_curtain/control/falcon_contract.py",
+        "expected_sha256": "ee26c2086e135782ff7dff4a8c5ef2b9a8cbde6a39ba055e02aca9d22e273d26",
+        "actual_sha256": "ee26c2086e135782ff7dff4a8c5ef2b9a8cbde6a39ba055e02aca9d22e273d26",
+        "match": true
+      },
+      "offline_supervisor": {
+        "path": "scripts/round4070_g/run_bimanual_kit_physics_only_5090.py",
+        "expected_sha256": "568a75c12b7e5b62406a98bc1700749c50c87c27185297d2fdd6605d6e7ee51d",
+        "actual_sha256": "568a75c12b7e5b62406a98bc1700749c50c87c27185297d2fdd6605d6e7ee51d",
+        "match": true
+      },
+      "native_worker": {
+        "path": "scripts/round4070_g/bimanual_stage2_kit_physics_worker_5090.py",
+        "expected_sha256": "10cdff7ec16f9b5aa29647058de55620f823d1f89eda5f84e6c0949d27531fd8",
+        "actual_sha256": "10cdff7ec16f9b5aa29647058de55620f823d1f89eda5f84e6c0949d27531fd8",
+        "match": true
+      },
+      "offline_supervisor_tests": {
+        "path": "scripts/round4070_g/test_bimanual_stage2_runner.py",
+        "expected_sha256": "059d9ebf709697ccce2eead88d48b8a818a7b2e6683d3e6ddbecbcb2b35ab362",
+        "actual_sha256": "059d9ebf709697ccce2eead88d48b8a818a7b2e6683d3e6ddbecbcb2b35ab362",
+        "match": true
+      },
+      "native_worker_tests": {
+        "path": "scripts/round4070_g/test_bimanual_stage2_worker.py",
+        "expected_sha256": "b9bd1448ff056f7c356e55bc3421aa1dcab0a318e60024aefee8cb9293d91fb1",
+        "actual_sha256": "b9bd1448ff056f7c356e55bc3421aa1dcab0a318e60024aefee8cb9293d91fb1",
+        "match": true
+      }
+    },
+    "approval": {
+      "present": true,
+      "status": "PENDING_OWNER_AND_INDEPENDENT_REVIEWER_SIGNATURES",
+      "template_sha256": "6d45d22e3f20e21eeb4ae79eefda97be1cddcd2aa85a8508b42e95a35a362c1f",
+      "plan_sha256": "07bd87b6f567e194f466dac7def638a1130f41397d0926f7c38fc37a923d3f81",
+      "runner_sha256": "568a75c12b7e5b62406a98bc1700749c50c87c27185297d2fdd6605d6e7ee51d",
+      "worker_sha256": "10cdff7ec16f9b5aa29647058de55620f823d1f89eda5f84e6c0949d27531fd8",
+      "evidence": {
+        "project_owner": {
+          "status": "PENDING",
+          "evidence_path": null,
+          "evidence_present": false,
+          "evidence_sha256": null,
+          "declared_evidence_sha256": null
+        },
+        "independent_safety_reviewer": {
+          "status": "PENDING",
+          "evidence_path": null,
+          "evidence_present": false,
+          "evidence_sha256": null,
+          "declared_evidence_sha256": null
+        }
+      }
+    },
+    "approval_bindings": {
+      "plan_matches_current_plan": true,
+      "runner_matches_current_runner": true,
+      "worker_matches_current_worker": true
+    },
+    "scene_binding_audit": {
+      "path_separator_normalization_is_audit_only": true,
+      "rows": [
+        {
+          "scene_id": "BI_A01_BASIC_CLOTH",
+          "plan_path": "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_A01_BASIC_CLOTH.json",
+          "present": true,
+          "expected_matrix_sha256": "ed4fd42f59c1e9e9ef2a49e9b878b0c13d3610337dbd2bd5d78a2a46a6f46ac7",
+          "embedded_plan_sha256": "d86a31e413832e11baa6c1250e46e41b31b0f6062c8b5efd0a4394208954d1fe",
+          "actual_sha256": "ed4fd42f59c1e9e9ef2a49e9b878b0c13d3610337dbd2bd5d78a2a46a6f46ac7",
+          "matrix_plan_hash_match": true,
+          "embedded_plan_hash_match": false,
+          "source_scene_asset": "research\\round4070_comprehensive_traversability\\bimanual_v1_assets\\scene_specs\\BI_A01_BASIC_CLOTH.json",
+          "normalized_source_scene_asset_for_audit": "research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs/BI_A01_BASIC_CLOTH.json",
+          "source_scene_asset_present": true
+        },
+        {
+          "scene_id": "BI_C_THREE_MISSING_TOP_LEFT",
+          "plan_path": "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_THREE_MISSING_TOP_LEFT.json",
+          "present": true,
+          "expected_matrix_sha256": "03fdc3235659634e21efd24772168a54d3ede0eafb7f5cf3babe6d14d9299518",
+          "embedded_plan_sha256": "9da7e9afaf4cb63b2147f5c6f91a4bb86dd3999de1600cc9eec056be472fc77c",
+          "actual_sha256": "03fdc3235659634e21efd24772168a54d3ede0eafb7f5cf3babe6d14d9299518",
+          "matrix_plan_hash_match": true,
+          "embedded_plan_hash_match": false,
+          "source_scene_asset": "research\\round4070_comprehensive_traversability\\bimanual_v1_assets\\scene_specs\\BI_C_THREE_MISSING_TOP_LEFT.json",
+          "normalized_source_scene_asset_for_audit": "research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs/BI_C_THREE_MISSING_TOP_LEFT.json",
+          "source_scene_asset_present": true
+        },
+        {
+          "scene_id": "BI_C_FOUR_CORNERS",
+          "plan_path": "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_FOUR_CORNERS.json",
+          "present": true,
+          "expected_matrix_sha256": "bc0798b9dde51c54bc93cfef16b2c59cc7233b4358cbb7abe2082298315105be",
+          "embedded_plan_sha256": "7ce7affe7e6cdf6f9af83754f3ebc3bcc6b4171c1984cd1266bbaf890f986d9c",
+          "actual_sha256": "bc0798b9dde51c54bc93cfef16b2c59cc7233b4358cbb7abe2082298315105be",
+          "matrix_plan_hash_match": true,
+          "embedded_plan_hash_match": false,
+          "source_scene_asset": "research\\round4070_comprehensive_traversability\\bimanual_v1_assets\\scene_specs\\BI_C_FOUR_CORNERS.json",
+          "normalized_source_scene_asset_for_audit": "research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs/BI_C_FOUR_CORNERS.json",
+          "source_scene_asset_present": true
+        },
+        {
+          "scene_id": "BI_B_WALL_04CM",
+          "plan_path": "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_B_WALL_04CM.json",
+          "present": true,
+          "expected_matrix_sha256": "4c9351c3807e42843a7b2ccee75a2c02cd5b84356f1a734b6bec1e2b168bfb90",
+          "embedded_plan_sha256": "5782338fc8d9524bea3f3f3ab0f5fe08f62f25df86d6e6b62965ebb087fa59e9",
+          "actual_sha256": "4c9351c3807e42843a7b2ccee75a2c02cd5b84356f1a734b6bec1e2b168bfb90",
+          "matrix_plan_hash_match": true,
+          "embedded_plan_hash_match": false,
+          "source_scene_asset": "research\\round4070_comprehensive_traversability\\bimanual_v1_assets\\scene_specs\\BI_B_WALL_04CM.json",
+          "normalized_source_scene_asset_for_audit": "research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs/BI_B_WALL_04CM.json",
+          "source_scene_asset_present": true
+        },
+        {
+          "scene_id": "BI_G_DOOR_ORDINARY",
+          "plan_path": "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_G_DOOR_ORDINARY.json",
+          "present": true,
+          "expected_matrix_sha256": "91bb410a141be7aa84a4f390da5cadf9bedad79aae7a0d569120858f6aab03f1",
+          "embedded_plan_sha256": "ea89f46e4f1c12476dd71c465ef8e27ea6b57d5ce198c066a02ec826989b0365",
+          "actual_sha256": "91bb410a141be7aa84a4f390da5cadf9bedad79aae7a0d569120858f6aab03f1",
+          "matrix_plan_hash_match": true,
+          "embedded_plan_hash_match": false,
+          "source_scene_asset": "research\\round4070_comprehensive_traversability\\bimanual_v1_assets\\scene_specs\\BI_G_DOOR_ORDINARY.json",
+          "normalized_source_scene_asset_for_audit": "research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs/BI_G_DOOR_ORDINARY.json",
+          "source_scene_asset_present": true
+        },
+        {
+          "scene_id": "BI_E_OPEN_MESH_PROXY",
+          "plan_path": "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_OPEN_MESH_PROXY.json",
+          "present": true,
+          "expected_matrix_sha256": "704a36fff84a25a07bcfeeb1bd5c5a39e370cbcc63959e65b0b4dd05b165a8de",
+          "embedded_plan_sha256": "c5b64b30db016f8e9fecfc6c8dcc08e238a7f830109374c6581071f6c84e5b4f",
+          "actual_sha256": "704a36fff84a25a07bcfeeb1bd5c5a39e370cbcc63959e65b0b4dd05b165a8de",
+          "matrix_plan_hash_match": true,
+          "embedded_plan_hash_match": false,
+          "source_scene_asset": "research\\round4070_comprehensive_traversability\\bimanual_v1_assets\\scene_specs\\BI_E_OPEN_MESH_PROXY.json",
+          "normalized_source_scene_asset_for_audit": "research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs/BI_E_OPEN_MESH_PROXY.json",
+          "source_scene_asset_present": true
+        },
+        {
+          "scene_id": "BI_E_PVC_INDEPENDENT_PROXY",
+          "plan_path": "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_PVC_INDEPENDENT_PROXY.json",
+          "present": true,
+          "expected_matrix_sha256": "88839e3d1df1f0e42bcbcd721bfc04040ed8edb24ac4a3c39143a6fc45cc18cd",
+          "embedded_plan_sha256": "b52b0137bd61457b4223722e8e6e8eccdf8b3917f1de8d4a3e6f8bc06d98e8b4",
+          "actual_sha256": "88839e3d1df1f0e42bcbcd721bfc04040ed8edb24ac4a3c39143a6fc45cc18cd",
+          "matrix_plan_hash_match": true,
+          "embedded_plan_hash_match": false,
+          "source_scene_asset": "research\\round4070_comprehensive_traversability\\bimanual_v1_assets\\scene_specs\\BI_E_PVC_INDEPENDENT_PROXY.json",
+          "normalized_source_scene_asset_for_audit": "research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs/BI_E_PVC_INDEPENDENT_PROXY.json",
+          "source_scene_asset_present": true
+        },
+        {
+          "scene_id": "BI_E_PVC_OVERLAP_PROXY",
+          "plan_path": "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_PVC_OVERLAP_PROXY.json",
+          "present": true,
+          "expected_matrix_sha256": "2ebb5f74442fb8b727b62f9cf97ac9b9f5dfb77dfba55ad4aa04dcefee0717ba",
+          "embedded_plan_sha256": "543ddf638d3b6dbb99fb4aa67d3ff67dbd69ef9759b33a822661d4d372b79395",
+          "actual_sha256": "2ebb5f74442fb8b727b62f9cf97ac9b9f5dfb77dfba55ad4aa04dcefee0717ba",
+          "matrix_plan_hash_match": true,
+          "embedded_plan_hash_match": false,
+          "source_scene_asset": "research\\round4070_comprehensive_traversability\\bimanual_v1_assets\\scene_specs\\BI_E_PVC_OVERLAP_PROXY.json",
+          "normalized_source_scene_asset_for_audit": "research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs/BI_E_PVC_OVERLAP_PROXY.json",
+          "source_scene_asset_present": true
+        }
+      ],
+      "matrix_plan_hash_mismatch_scene_ids": [],
+      "embedded_plan_hash_mismatch_scene_ids": [
+        "BI_A01_BASIC_CLOTH",
+        "BI_C_THREE_MISSING_TOP_LEFT",
+        "BI_C_FOUR_CORNERS",
+        "BI_B_WALL_04CM",
+        "BI_G_DOOR_ORDINARY",
+        "BI_E_OPEN_MESH_PROXY",
+        "BI_E_PVC_INDEPENDENT_PROXY",
+        "BI_E_PVC_OVERLAP_PROXY"
+      ],
+      "door_contract": {
+        "contract_sha256": "bf313f63f6a612fa03966e0f573f06f463a0a5665cea58cdbbed810a482359f3",
+        "scene_asset_declared_sha256": "aac5d48214ab39a029b4bec2b74500011ee2c5a92ff98dc5104eb6a73cfc17ac",
+        "scene_asset_actual_sha256": "aac5d48214ab39a029b4bec2b74500011ee2c5a92ff98dc5104eb6a73cfc17ac",
+        "scene_asset_hash_match": true,
+        "scene_plan_declared_sha256": "91bb410a141be7aa84a4f390da5cadf9bedad79aae7a0d569120858f6aab03f1",
+        "scene_plan_actual_sha256": "91bb410a141be7aa84a4f390da5cadf9bedad79aae7a0d569120858f6aab03f1",
+        "scene_plan_hash_match": true
+      }
+    },
+    "pilot_gate": {
+      "required_before_full_queue": true,
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "seed": 4070701,
+      "command_flag": "--pilot-only",
+      "required_checks": [
+        "finite",
+        "node_speed_bounded",
+        "neighbor_stretch",
+        "fixed_or_support_drift",
+        "nodes_below_ground",
+        "sampled_interior_penetrations",
+        "contact_demonstrated",
+        "release_clear",
+        "initial_hanging_stable",
+        "late_node_speed",
+        "reset_reproducible",
+        "duration_completed"
+      ],
+      "allowed_failure_category": "SEED_CONTROL_UNVERIFIED",
+      "does_not_grant_physics_valid": true,
+      "review_boundary": "pause_after_pilot_and_review_native_usd_physx_evidence_before_remaining_23_runs"
+    },
+    "resource_limit_mib": 7168
+  },
+  "diagnostic_video_capture": {
+    "module_path": "scripts/round4070_g/bimanual_video_capture_5090.py",
+    "module_sha256": "4afb2a0f0baa654539c5de6237da156af56d8ed7e66a9729103071a19cc23e3e",
+    "authorization_status": "PENDING_EXPLICIT_OPT_IN",
+    "scope": {
+      "status": "REQUIRES_SEPARATE_OPT_IN_WITHIN_THE_SAME_AUTHORIZATION_RECORD",
+      "max_duration_seconds": 5,
+      "fps": 30,
+      "views": [
+        "front",
+        "side",
+        "hand_closeup"
+      ],
+      "render_only": true,
+      "simulation_step_called": false,
+      "physics_evaluation_data": false,
+      "separate_from_headless_physics_runs": true
+    },
+    "real_kit_capture_performed": false,
+    "offline_encoder_self_test": "PASS",
+    "separate_from_physics_evaluation": true
+  },
+  "hash_reconciliation": {
+    "frozen_source_hashes_are_unchanged": true,
+    "sources": {
+      "scene_matrix": {
+        "path": "research/round4070_comprehensive_traversability/BIMANUAL_V1_SCENE_MATRIX.csv",
+        "frozen_4070_sha256": "626b90808cc96439bbfd772e15011104e40d3af064cda7b1bdece5eb57286f83",
+        "5090_raw_sha256": "b8a0f63460f97190923b75a4f4a3600f617f1f827fb657609102664b82d5edd6",
+        "lf_restored_to_crlf_sha256": "626b90808cc96439bbfd772e15011104e40d3af064cda7b1bdece5eb57286f83",
+        "crlf_exact_match": true,
+        "adapter_bound_sha256": "b8a0f63460f97190923b75a4f4a3600f617f1f827fb657609102664b82d5edd6",
+        "adapter_raw_match": true,
+        "semantic_or_code_diff_found": false
+      },
+      "readiness_csv": {
+        "path": "research/round4070_comprehensive_traversability/BIMANUAL_DYNAMIC_SCENE_READINESS.csv",
+        "frozen_4070_sha256": "7a965394ae16974e66925210e7b5f6d55b3d7b052d3173762e53261af5d88140",
+        "5090_raw_sha256": "83b5a1396064eaec2ffbc43c3510eb5626f93afaa6543a24cf8a172cdc774eb5",
+        "lf_restored_to_crlf_sha256": "7a965394ae16974e66925210e7b5f6d55b3d7b052d3173762e53261af5d88140",
+        "crlf_exact_match": true,
+        "adapter_bound_sha256": "83b5a1396064eaec2ffbc43c3510eb5626f93afaa6543a24cf8a172cdc774eb5",
+        "adapter_raw_match": true,
+        "semantic_or_code_diff_found": false
+      },
+      "environment_report": {
+        "path": "research/round4070_comprehensive_traversability/BIMANUAL_PHYSICS_ENVIRONMENT_COMPATIBILITY.json",
+        "frozen_4070_sha256": "3391e6a1421ecb1a39b5442c5cec80863f0f5cfdec0eae8ec3c50fbab6e0fd03",
+        "5090_raw_sha256": "324582251c4d54379475d74f5e75ade0f65adcbc49d3e435fb12f9827b7c6189",
+        "lf_restored_to_crlf_sha256": "3391e6a1421ecb1a39b5442c5cec80863f0f5cfdec0eae8ec3c50fbab6e0fd03",
+        "crlf_exact_match": true,
+        "adapter_bound_sha256": "324582251c4d54379475d74f5e75ade0f65adcbc49d3e435fb12f9827b7c6189",
+        "adapter_raw_match": true,
+        "semantic_or_code_diff_found": false
+      },
+      "v6_protocol": {
+        "path": "research/round4070_comprehensive_traversability/g1_execution_protocol_v6.json",
+        "frozen_4070_sha256": "d02311b6d552b70a07dbfebe4712446a2b5646811fffb50302e295cdb1c2411e",
+        "5090_raw_sha256": "d291081334f74e6d83e456f22b1e6f0d65ddb98d7d16ae3a551f2d27ed13fe05",
+        "lf_restored_to_crlf_sha256": "d02311b6d552b70a07dbfebe4712446a2b5646811fffb50302e295cdb1c2411e",
+        "crlf_exact_match": true,
+        "adapter_bound_sha256": "d291081334f74e6d83e456f22b1e6f0d65ddb98d7d16ae3a551f2d27ed13fe05",
+        "adapter_raw_match": true,
+        "semantic_or_code_diff_found": false
+      }
+    },
+    "scene_plans": {
+      "BI_A01_BASIC_CLOTH": {
+        "path": "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_A01_BASIC_CLOTH.json",
+        "frozen_4070_sha256": "0d1efd8f45944e7674eaafdda889f0c698b5a60ae2eb1e3beb35595a7beb3e60",
+        "5090_raw_sha256": "ed4fd42f59c1e9e9ef2a49e9b878b0c13d3610337dbd2bd5d78a2a46a6f46ac7",
+        "lf_restored_to_crlf_sha256": "0d1efd8f45944e7674eaafdda889f0c698b5a60ae2eb1e3beb35595a7beb3e60",
+        "crlf_exact_match": true,
+        "adapter_bound_sha256": "ed4fd42f59c1e9e9ef2a49e9b878b0c13d3610337dbd2bd5d78a2a46a6f46ac7",
+        "adapter_raw_match": true,
+        "source_scene_asset_resolves_after_separator_normalization": true
+      },
+      "BI_C_THREE_MISSING_TOP_LEFT": {
+        "path": "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_THREE_MISSING_TOP_LEFT.json",
+        "frozen_4070_sha256": "2efce4d414d05add8356310e3eec3fe0c71715954dfd13ca5b51fa0a83757042",
+        "5090_raw_sha256": "03fdc3235659634e21efd24772168a54d3ede0eafb7f5cf3babe6d14d9299518",
+        "lf_restored_to_crlf_sha256": "2efce4d414d05add8356310e3eec3fe0c71715954dfd13ca5b51fa0a83757042",
+        "crlf_exact_match": true,
+        "adapter_bound_sha256": "03fdc3235659634e21efd24772168a54d3ede0eafb7f5cf3babe6d14d9299518",
+        "adapter_raw_match": true,
+        "source_scene_asset_resolves_after_separator_normalization": true
+      },
+      "BI_C_FOUR_CORNERS": {
+        "path": "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_FOUR_CORNERS.json",
+        "frozen_4070_sha256": "c5bb78d99b937cfe331a3a148d1238c01e81567f894954e3d1abc89c4832ab68",
+        "5090_raw_sha256": "bc0798b9dde51c54bc93cfef16b2c59cc7233b4358cbb7abe2082298315105be",
+        "lf_restored_to_crlf_sha256": "c5bb78d99b937cfe331a3a148d1238c01e81567f894954e3d1abc89c4832ab68",
+        "crlf_exact_match": true,
+        "adapter_bound_sha256": "bc0798b9dde51c54bc93cfef16b2c59cc7233b4358cbb7abe2082298315105be",
+        "adapter_raw_match": true,
+        "source_scene_asset_resolves_after_separator_normalization": true
+      },
+      "BI_B_WALL_04CM": {
+        "path": "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_B_WALL_04CM.json",
+        "frozen_4070_sha256": "71a2fd496e5d609be9499586f6c35d40e98704a7d5ad2cb12bf1efbc4ec7498d",
+        "5090_raw_sha256": "4c9351c3807e42843a7b2ccee75a2c02cd5b84356f1a734b6bec1e2b168bfb90",
+        "lf_restored_to_crlf_sha256": "71a2fd496e5d609be9499586f6c35d40e98704a7d5ad2cb12bf1efbc4ec7498d",
+        "crlf_exact_match": true,
+        "adapter_bound_sha256": "4c9351c3807e42843a7b2ccee75a2c02cd5b84356f1a734b6bec1e2b168bfb90",
+        "adapter_raw_match": true,
+        "source_scene_asset_resolves_after_separator_normalization": true
+      },
+      "BI_G_DOOR_ORDINARY": {
+        "path": "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_G_DOOR_ORDINARY.json",
+        "frozen_4070_sha256": "d96eb4e1fc43268e5dd0a65cbaaf9e5ada01e5820f107a52071ca24cefb4f9ae",
+        "5090_raw_sha256": "91bb410a141be7aa84a4f390da5cadf9bedad79aae7a0d569120858f6aab03f1",
+        "lf_restored_to_crlf_sha256": "d96eb4e1fc43268e5dd0a65cbaaf9e5ada01e5820f107a52071ca24cefb4f9ae",
+        "crlf_exact_match": true,
+        "adapter_bound_sha256": "91bb410a141be7aa84a4f390da5cadf9bedad79aae7a0d569120858f6aab03f1",
+        "adapter_raw_match": true,
+        "source_scene_asset_resolves_after_separator_normalization": true
+      },
+      "BI_E_OPEN_MESH_PROXY": {
+        "path": "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_OPEN_MESH_PROXY.json",
+        "frozen_4070_sha256": "b9cd6340b239212c332cb346baf3b5e46d89d9a24f1b1cbdfd4d106dc3b7a520",
+        "5090_raw_sha256": "704a36fff84a25a07bcfeeb1bd5c5a39e370cbcc63959e65b0b4dd05b165a8de",
+        "lf_restored_to_crlf_sha256": "b9cd6340b239212c332cb346baf3b5e46d89d9a24f1b1cbdfd4d106dc3b7a520",
+        "crlf_exact_match": true,
+        "adapter_bound_sha256": "704a36fff84a25a07bcfeeb1bd5c5a39e370cbcc63959e65b0b4dd05b165a8de",
+        "adapter_raw_match": true,
+        "source_scene_asset_resolves_after_separator_normalization": true
+      },
+      "BI_E_PVC_INDEPENDENT_PROXY": {
+        "path": "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_PVC_INDEPENDENT_PROXY.json",
+        "frozen_4070_sha256": "e3ebffe6c6459f57a54ec9a2cbfc9d7c0abacb0f7bd30e7f6ebcf2968671c341",
+        "5090_raw_sha256": "88839e3d1df1f0e42bcbcd721bfc04040ed8edb24ac4a3c39143a6fc45cc18cd",
+        "lf_restored_to_crlf_sha256": "e3ebffe6c6459f57a54ec9a2cbfc9d7c0abacb0f7bd30e7f6ebcf2968671c341",
+        "crlf_exact_match": true,
+        "adapter_bound_sha256": "88839e3d1df1f0e42bcbcd721bfc04040ed8edb24ac4a3c39143a6fc45cc18cd",
+        "adapter_raw_match": true,
+        "source_scene_asset_resolves_after_separator_normalization": true
+      },
+      "BI_E_PVC_OVERLAP_PROXY": {
+        "path": "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_PVC_OVERLAP_PROXY.json",
+        "frozen_4070_sha256": "02fa52999e73b437115f697179815501859867cc70b1d95c5f58190b9029bd95",
+        "5090_raw_sha256": "2ebb5f74442fb8b727b62f9cf97ac9b9f5dfb77dfba55ad4aa04dcefee0717ba",
+        "lf_restored_to_crlf_sha256": "02fa52999e73b437115f697179815501859867cc70b1d95c5f58190b9029bd95",
+        "crlf_exact_match": true,
+        "adapter_bound_sha256": "2ebb5f74442fb8b727b62f9cf97ac9b9f5dfb77dfba55ad4aa04dcefee0717ba",
+        "adapter_raw_match": true,
+        "source_scene_asset_resolves_after_separator_normalization": true
+      }
+    },
+    "door": {
+      "old_contract_sha256": "82bc040348c3935eadff5001989d3989d25bce5c0a66ca608f98f34d82d2e094",
+      "old_contract_crlf_restored_sha256": "f41e93f8087e0f66650028a68b78d279a9abc3752b6d0ab06c732c5be10ae9af",
+      "old_contract_bound_by_frozen_plan": "82bc040348c3935eadff5001989d3989d25bce5c0a66ca608f98f34d82d2e094",
+      "old_contract_crlf_exact_match": false,
+      "asset_raw_sha256": "aac5d48214ab39a029b4bec2b74500011ee2c5a92ff98dc5104eb6a73cfc17ac",
+      "asset_crlf_restored_sha256": "4a4e1caeb28574dc9d396c4501578170abedc69fab6bad78203647f209d21b9f",
+      "asset_declared_by_old_contract": "4a4e1caeb28574dc9d396c4501578170abedc69fab6bad78203647f209d21b9f",
+      "asset_declared_by_new_contract": "aac5d48214ab39a029b4bec2b74500011ee2c5a92ff98dc5104eb6a73cfc17ac",
+      "asset_new_contract_raw_match": true,
+      "plan_raw_sha256": "91bb410a141be7aa84a4f390da5cadf9bedad79aae7a0d569120858f6aab03f1",
+      "plan_crlf_restored_sha256": "d96eb4e1fc43268e5dd0a65cbaaf9e5ada01e5820f107a52071ca24cefb4f9ae",
+      "plan_declared_by_old_contract": "d96eb4e1fc43268e5dd0a65cbaaf9e5ada01e5820f107a52071ca24cefb4f9ae",
+      "plan_declared_by_new_contract": "91bb410a141be7aa84a4f390da5cadf9bedad79aae7a0d569120858f6aab03f1",
+      "plan_new_contract_raw_match": true,
+      "new_contract_sha256": "bf313f63f6a612fa03966e0f573f06f463a0a5665cea58cdbbed810a482359f3",
+      "new_contract_bound_by_adapter_plan": "bf313f63f6a612fa03966e0f573f06f463a0a5665cea58cdbbed810a482359f3"
+    },
+    "approval_plan_binding": {
+      "frozen_approval_declared_plan_sha256": "b59133f5481a4fe9516cee93a027f664f9ce07ac24a34e0cf2c0173da95f7eb4",
+      "frozen_plan_raw_sha256": "839c3cfbc88996884888f1df3b466a5b9e173ea04790b604303f36dd25e8295a",
+      "frozen_plan_crlf_restored_sha256": "b59133f5481a4fe9516cee93a027f664f9ce07ac24a34e0cf2c0173da95f7eb4",
+      "frozen_approval_matches_crlf_restored_plan": true,
+      "adapter_approval_declared_plan_sha256": "07bd87b6f567e194f466dac7def638a1130f41397d0926f7c38fc37a923d3f81",
+      "adapter_plan_raw_sha256": "07bd87b6f567e194f466dac7def638a1130f41397d0926f7c38fc37a923d3f81",
+      "adapter_approval_matches_raw_plan": true
+    },
+    "interpretation": {
+      "legacy_mismatches_are_line_ending_or_path_contract_differences": true,
+      "frozen_v5_v6_evidence_rewritten": false,
+      "adapter_binds_current_linux_bytes": true,
+      "old_frozen_files_modified": false
+    }
+  },
+  "migration": {
+    "manifest": {
+      "source": "research/round4070_comprehensive_traversability/campaign_manifest_v5.json",
+      "destination": "outputs/round4070_comprehensive_traversability/campaign_manifest_v5.json",
+      "expected_sha256": "c311a6aa876bf5bae011148c3df5b6e87d986f16e6197bdb52bb67cfa828b200",
+      "source_sha256": "c311a6aa876bf5bae011148c3df5b6e87d986f16e6197bdb52bb67cfa828b200",
+      "destination_sha256": "c311a6aa876bf5bae011148c3df5b6e87d986f16e6197bdb52bb67cfa828b200",
+      "byte_identical_to_tracked_source": true
+    },
+    "falcon_onnx": {
+      "source": "/home/ivy/curtein/round4070-g-5090/external_inputs/falcon/g1_29dof.onnx",
+      "destination": "external_inputs/falcon/g1_29dof.onnx",
+      "expected_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+      "actual_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+      "match": true,
+      "raw_checkpoint_committed": false
+    },
+    "pause_files": {
+      "pause_flag": {
+        "status": "MISSING_REQUIRES_SECURE_TRANSFER",
+        "expected_sha256": "3231de7b0f0c282178d2b92fb44b0b37ec57b16364e07cd873ccfe8fafffc5ae"
+      },
+      "pause_g1_flag": {
+        "status": "MISSING_REQUIRES_SECURE_TRANSFER",
+        "expected_sha256": "b44cceffe2c948e9f13bbf10c1c1a63adf6d76629cf5cd8dcd774720fa8b6f4f"
+      }
+    },
+    "signed_security_evidence": {
+      "status": "MISSING_OR_UNREFERENCED",
+      "approval_template_is_not_evidence": true
+    },
+    "inventory": {
+      "search_scope": {
+        "source_worktree": "/home/ivy/curtein/round4070-g-5090",
+        "checked_external_falcon_source": "/home/ivy/curtein/round4070-g-5090/external_inputs/falcon/g1_29dof.onnx",
+        "selected_falcon_transfer_source": "/home/ivy/robotics/runtime_inputs/g1_29dof.onnx",
+        "raw_search_roots": [
+          "outputs/round4070_comprehensive_traversability",
+          "external_inputs"
+        ],
+        "arbitrary_checkpoints_outside_these_roots_excluded": true
+      },
+      "items": [
+        {
+          "id": "v5_manifest",
+          "category": "frozen_manifest",
+          "source_path": "research/round4070_comprehensive_traversability/campaign_manifest_v5.json",
+          "destination_path": "outputs/round4070_comprehensive_traversability/campaign_manifest_v5.json",
+          "source_present": true,
+          "source_sha256": "c311a6aa876bf5bae011148c3df5b6e87d986f16e6197bdb52bb67cfa828b200",
+          "destination_present": true,
+          "destination_sha256": "c311a6aa876bf5bae011148c3df5b6e87d986f16e6197bdb52bb67cfa828b200",
+          "expected_sha256": "c311a6aa876bf5bae011148c3df5b6e87d986f16e6197bdb52bb67cfa828b200",
+          "expected_hash_match": true,
+          "required_for": [
+            "Stage 2A",
+            "future G1",
+            "learning provenance"
+          ],
+          "transfer_policy": "exact byte copy; never regenerate or reset",
+          "status": "MIGRATED_EXACT",
+          "note": ""
+        },
+        {
+          "id": "falcon_onnx",
+          "category": "model_input",
+          "source_path": "/home/ivy/robotics/runtime_inputs/g1_29dof.onnx",
+          "destination_path": "external_inputs/falcon/g1_29dof.onnx",
+          "source_present": true,
+          "source_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+          "destination_present": true,
+          "destination_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+          "expected_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+          "expected_hash_match": true,
+          "required_for": [
+            "future G1",
+            "future learning only after admission"
+          ],
+          "transfer_policy": "exact byte copy; do not substitute another checkpoint",
+          "status": "MIGRATED_EXACT",
+          "note": ""
+        },
+        {
+          "id": "g1_action_contract",
+          "category": "frozen_runtime_artifact",
+          "source_path": "research/round4070_comprehensive_traversability/g1_action_contract_v2.json",
+          "destination_path": "outputs/round4070_comprehensive_traversability/g1_action_contract_v2.json",
+          "source_present": true,
+          "source_sha256": "c4182e3ec33f0e7c60b9074c1f37bdef3e0dc22e5c86b28d6d43c4679ec01329",
+          "destination_present": true,
+          "destination_sha256": "c4182e3ec33f0e7c60b9074c1f37bdef3e0dc22e5c86b28d6d43c4679ec01329",
+          "expected_sha256": "c4182e3ec33f0e7c60b9074c1f37bdef3e0dc22e5c86b28d6d43c4679ec01329",
+          "expected_hash_match": true,
+          "required_for": [
+            "future G1 admission",
+            "future learning provenance"
+          ],
+          "transfer_policy": "exact byte copy; copied from tracked frozen source",
+          "status": "MIGRATED_EXACT",
+          "note": "Presence of the summary artifact does not recreate any missing raw witness files it references."
+        },
+        {
+          "id": "g1_reset_randomization",
+          "category": "frozen_runtime_artifact",
+          "source_path": "research/round4070_comprehensive_traversability/g1_reset_randomization_v1.json",
+          "destination_path": "outputs/round4070_comprehensive_traversability/g1_reset_randomization_v1.json",
+          "source_present": true,
+          "source_sha256": "ece03e333aaebe83d4072e27c1b64eecee6494ef3d91f49c3cf55ba3e2a373ec",
+          "destination_present": true,
+          "destination_sha256": "ece03e333aaebe83d4072e27c1b64eecee6494ef3d91f49c3cf55ba3e2a373ec",
+          "expected_sha256": "ece03e333aaebe83d4072e27c1b64eecee6494ef3d91f49c3cf55ba3e2a373ec",
+          "expected_hash_match": true,
+          "required_for": [
+            "future G1 admission",
+            "future learning provenance"
+          ],
+          "transfer_policy": "exact byte copy; copied from tracked frozen source",
+          "status": "MIGRATED_EXACT",
+          "note": "Presence of the summary artifact does not recreate any missing raw witness files it references."
+        },
+        {
+          "id": "g1_native_collision_library",
+          "category": "frozen_runtime_artifact",
+          "source_path": "research/round4070_comprehensive_traversability/g1_native_collision_library_v3.json",
+          "destination_path": "outputs/round4070_comprehensive_traversability/g1_native_collision_library_v3.json",
+          "source_present": true,
+          "source_sha256": "03dfddb9dd026ef461130372fc1d59bc499deb7ada4314bdc2b793f8d0067fa8",
+          "destination_present": true,
+          "destination_sha256": "03dfddb9dd026ef461130372fc1d59bc499deb7ada4314bdc2b793f8d0067fa8",
+          "expected_sha256": "03dfddb9dd026ef461130372fc1d59bc499deb7ada4314bdc2b793f8d0067fa8",
+          "expected_hash_match": true,
+          "required_for": [
+            "future G1 admission",
+            "future learning provenance"
+          ],
+          "transfer_policy": "exact byte copy; copied from tracked frozen source",
+          "status": "MIGRATED_EXACT",
+          "note": "Presence of the summary artifact does not recreate any missing raw witness files it references."
+        },
+        {
+          "id": "g1_native_geometry_validation",
+          "category": "frozen_runtime_artifact",
+          "source_path": "research/round4070_comprehensive_traversability/g1_native_geometry_validation_v2.json",
+          "destination_path": "outputs/round4070_comprehensive_traversability/g1_native_geometry_validation_v2.json",
+          "source_present": true,
+          "source_sha256": "a276297dd4f5d3e37312aeb37b074e2e7e69b435495bc5749db7a7a578ee4782",
+          "destination_present": true,
+          "destination_sha256": "a276297dd4f5d3e37312aeb37b074e2e7e69b435495bc5749db7a7a578ee4782",
+          "expected_sha256": "a276297dd4f5d3e37312aeb37b074e2e7e69b435495bc5749db7a7a578ee4782",
+          "expected_hash_match": true,
+          "required_for": [
+            "future G1 admission",
+            "future learning provenance"
+          ],
+          "transfer_policy": "exact byte copy; copied from tracked frozen source",
+          "status": "MIGRATED_EXACT",
+          "note": "Presence of the summary artifact does not recreate any missing raw witness files it references."
+        },
+        {
+          "id": "stage2a_plan",
+          "category": "tracked_contract_or_index",
+          "source_path": "research/round4070_comprehensive_traversability/BIMANUAL_STAGE2_KIT_PHYSICS_PLAN_20261109.json",
+          "destination_path": null,
+          "source_present": true,
+          "source_sha256": "839c3cfbc88996884888f1df3b466a5b9e173ea04790b604303f36dd25e8295a",
+          "destination_present": false,
+          "destination_sha256": null,
+          "expected_sha256": null,
+          "expected_hash_match": false,
+          "required_for": [
+            "Stage 2A scope"
+          ],
+          "transfer_policy": "retain Git source; do not infer raw output presence",
+          "status": "TRACKED_SOURCE_PRESENT",
+          "note": ""
+        },
+        {
+          "id": "stage2a_approval_template",
+          "category": "tracked_contract_or_index",
+          "source_path": "research/round4070_comprehensive_traversability/BIMANUAL_STAGE2_KIT_PHYSICS_APPROVAL_TEMPLATE_20261109.json",
+          "destination_path": null,
+          "source_present": true,
+          "source_sha256": "813c2e62943c21b6b6a3d40fa09f17ac092b5a9fed284a889bed07d0083b54b1",
+          "destination_present": false,
+          "destination_sha256": null,
+          "expected_sha256": null,
+          "expected_hash_match": false,
+          "required_for": [
+            "Stage 2A authorization"
+          ],
+          "transfer_policy": "retain Git source; do not infer raw output presence",
+          "status": "TRACKED_SOURCE_PRESENT",
+          "note": ""
+        },
+        {
+          "id": "stage2a_auth_request",
+          "category": "tracked_contract_or_index",
+          "source_path": "research/round4070_comprehensive_traversability/BIMANUAL_STAGE2_KIT_PHYSICS_AUTH_REQUEST_20261109.md",
+          "destination_path": null,
+          "source_present": true,
+          "source_sha256": "149390c68fe1a2942c23b9970d8918ca9cfb4697e3aa08c3eef1b4996464275b",
+          "destination_present": false,
+          "destination_sha256": null,
+          "expected_sha256": null,
+          "expected_hash_match": false,
+          "required_for": [
+            "Stage 2A authorization"
+          ],
+          "transfer_policy": "retain Git source; do not infer raw output presence",
+          "status": "TRACKED_SOURCE_PRESENT",
+          "note": ""
+        },
+        {
+          "id": "stage2a_checkpoint",
+          "category": "tracked_contract_or_index",
+          "source_path": "research/round4070_comprehensive_traversability/BIMANUAL_STAGE2_KIT_PHYSICS_CHECKPOINT_20261109.json",
+          "destination_path": null,
+          "source_present": true,
+          "source_sha256": "dd2d556aabde0695afc682ec45662b72b91024b6e97616f098b6b8401e6962c8",
+          "destination_present": false,
+          "destination_sha256": null,
+          "expected_sha256": null,
+          "expected_hash_match": false,
+          "required_for": [
+            "Stage 2A recovery"
+          ],
+          "transfer_policy": "retain Git source; do not infer raw output presence",
+          "status": "TRACKED_SOURCE_PRESENT",
+          "note": ""
+        },
+        {
+          "id": "door_acceptance_contract",
+          "category": "tracked_contract_or_index",
+          "source_path": "research/round4070_comprehensive_traversability/BIMANUAL_STAGE2_DOOR_ACCEPTANCE_CONTRACT_20261109.json",
+          "destination_path": null,
+          "source_present": true,
+          "source_sha256": "82bc040348c3935eadff5001989d3989d25bce5c0a66ca608f98f34d82d2e094",
+          "destination_present": false,
+          "destination_sha256": null,
+          "expected_sha256": null,
+          "expected_hash_match": false,
+          "required_for": [
+            "Stage 2A door gate"
+          ],
+          "transfer_policy": "retain Git source; do not infer raw output presence",
+          "status": "TRACKED_SOURCE_PRESENT",
+          "note": ""
+        },
+        {
+          "id": "v6_execution_protocol",
+          "category": "tracked_contract_or_index",
+          "source_path": "research/round4070_comprehensive_traversability/g1_execution_protocol_v6.json",
+          "destination_path": null,
+          "source_present": true,
+          "source_sha256": "d291081334f74e6d83e456f22b1e6f0d65ddb98d7d16ae3a551f2d27ed13fe05",
+          "destination_present": false,
+          "destination_sha256": null,
+          "expected_sha256": null,
+          "expected_hash_match": false,
+          "required_for": [
+            "Stage 2B safety boundary"
+          ],
+          "transfer_policy": "retain Git source; do not infer raw output presence",
+          "status": "TRACKED_SOURCE_PRESENT",
+          "note": ""
+        },
+        {
+          "id": "stage2b_safety_preparation",
+          "category": "tracked_contract_or_index",
+          "source_path": "research/round4070_comprehensive_traversability/BIMANUAL_STAGE2B_V6_SAFETY_PREPARATION_20261109.md",
+          "destination_path": null,
+          "source_present": true,
+          "source_sha256": "57885309f0379942e5233bb7c68e3baa7f4deb337c3e68b09d486d3301e1a92f",
+          "destination_present": false,
+          "destination_sha256": null,
+          "expected_sha256": null,
+          "expected_hash_match": false,
+          "required_for": [
+            "Stage 2B safety boundary"
+          ],
+          "transfer_policy": "retain Git source; do not infer raw output presence",
+          "status": "TRACKED_SOURCE_PRESENT",
+          "note": ""
+        },
+        {
+          "id": "bimanual_probe_protocol",
+          "category": "tracked_contract_or_index",
+          "source_path": "research/round4070_comprehensive_traversability/BIMANUAL_PROBE_V1.json",
+          "destination_path": null,
+          "source_present": true,
+          "source_sha256": "e2cc3c1e1dbca163b94d8a5e9b7196cd6991b58b14ff598f0a8a8c2c14bda9e9",
+          "destination_present": false,
+          "destination_sha256": null,
+          "expected_sha256": null,
+          "expected_hash_match": false,
+          "required_for": [
+            "future bimanual episode contract"
+          ],
+          "transfer_policy": "retain Git source; do not infer raw output presence",
+          "status": "TRACKED_SOURCE_PRESENT",
+          "note": ""
+        },
+        {
+          "id": "current_campaign_pointer",
+          "category": "tracked_contract_or_index",
+          "source_path": "research/round4070_comprehensive_traversability/CURRENT_CAMPAIGN.json",
+          "destination_path": null,
+          "source_present": true,
+          "source_sha256": "195c9e8a6ad34e289943badb088ea227cdfef056a222f29cc6661e6e083ee49d",
+          "destination_present": false,
+          "destination_sha256": null,
+          "expected_sha256": null,
+          "expected_hash_match": false,
+          "required_for": [
+            "future campaign restore"
+          ],
+          "transfer_policy": "retain Git source; do not infer raw output presence",
+          "status": "TRACKED_SOURCE_PRESENT",
+          "note": ""
+        },
+        {
+          "id": "g1_launch_ledger",
+          "category": "tracked_contract_or_index",
+          "source_path": "research/round4070_comprehensive_traversability/G1_LAUNCH_LEDGER.json",
+          "destination_path": null,
+          "source_present": true,
+          "source_sha256": "c9b4368f54d5d9f42c4fe7fc649f2ccdbaab28ef1877062962e7385f6629211d",
+          "destination_present": false,
+          "destination_sha256": null,
+          "expected_sha256": null,
+          "expected_hash_match": false,
+          "required_for": [
+            "budget and raw launch index"
+          ],
+          "transfer_policy": "retain Git source; do not infer raw output presence",
+          "status": "TRACKED_SOURCE_PRESENT",
+          "note": ""
+        },
+        {
+          "id": "data_split_manifest",
+          "category": "tracked_contract_or_index",
+          "source_path": "research/round4070_comprehensive_traversability/DATA_SPLIT_MANIFEST.csv",
+          "destination_path": null,
+          "source_present": true,
+          "source_sha256": "f2c499f224c743e28ea92fd50768dff87d620d66f61c1ebde8896312ddde6e22",
+          "destination_present": false,
+          "destination_sha256": null,
+          "expected_sha256": null,
+          "expected_hash_match": false,
+          "required_for": [
+            "future learning split"
+          ],
+          "transfer_policy": "retain Git source; do not infer raw output presence",
+          "status": "TRACKED_SOURCE_PRESENT",
+          "note": ""
+        },
+        {
+          "id": "domain_randomization_manifest",
+          "category": "tracked_contract_or_index",
+          "source_path": "research/round4070_comprehensive_traversability/DOMAIN_RANDOMIZATION_MANIFEST.csv",
+          "destination_path": null,
+          "source_present": true,
+          "source_sha256": "d4ca268c6a6deacfc1866791173c202bf6d14598870bf3448fce449569f466ad",
+          "destination_present": false,
+          "destination_sha256": null,
+          "expected_sha256": null,
+          "expected_hash_match": false,
+          "required_for": [
+            "future DR queue"
+          ],
+          "transfer_policy": "retain Git source; do not infer raw output presence",
+          "status": "TRACKED_SOURCE_PRESENT",
+          "note": ""
+        },
+        {
+          "id": "domain_randomization_spec",
+          "category": "tracked_contract_or_index",
+          "source_path": "research/round4070_comprehensive_traversability/DOMAIN_RANDOMIZATION_SPEC.md",
+          "destination_path": null,
+          "source_present": true,
+          "source_sha256": "1dbebfbc879edac2ac816668ae201bf6e14289d35960ac046bf88b567c26f1a6",
+          "destination_present": false,
+          "destination_sha256": null,
+          "expected_sha256": null,
+          "expected_hash_match": false,
+          "required_for": [
+            "future DR queue"
+          ],
+          "transfer_policy": "retain Git source; do not infer raw output presence",
+          "status": "TRACKED_SOURCE_PRESENT",
+          "note": ""
+        },
+        {
+          "id": "progress_checkpoint",
+          "category": "tracked_contract_or_index",
+          "source_path": "research/round4070_comprehensive_traversability/PROGRESS_CHECKPOINT.json",
+          "destination_path": null,
+          "source_present": true,
+          "source_sha256": "1fb3491903f09456fec18c3dd2c4eaedad847475a43172f7d36e1d200554d751",
+          "destination_present": false,
+          "destination_sha256": null,
+          "expected_sha256": null,
+          "expected_hash_match": false,
+          "required_for": [
+            "historical progress ledger"
+          ],
+          "transfer_policy": "retain Git source; do not infer raw output presence",
+          "status": "TRACKED_SOURCE_PRESENT",
+          "note": ""
+        },
+        {
+          "id": "bimanual_progress_checkpoint",
+          "category": "tracked_contract_or_index",
+          "source_path": "research/round4070_comprehensive_traversability/BIMANUAL_PROGRESS_CHECKPOINT.json",
+          "destination_path": null,
+          "source_present": true,
+          "source_sha256": "c51dce93807caef19bffe9a211ebb4b2553927719b884997cbcf06e0c8ab3d1f",
+          "destination_present": false,
+          "destination_sha256": null,
+          "expected_sha256": null,
+          "expected_hash_match": false,
+          "required_for": [
+            "bimanual progress ledger"
+          ],
+          "transfer_policy": "retain Git source; do not infer raw output presence",
+          "status": "TRACKED_SOURCE_PRESENT",
+          "note": ""
+        },
+        {
+          "id": "trial_progress_ledger",
+          "category": "tracked_contract_or_index",
+          "source_path": "research/round4070_comprehensive_traversability/TRIAL_PROGRESS_LEDGER.csv",
+          "destination_path": null,
+          "source_present": true,
+          "source_sha256": "89254984958f680a21612b25b6111c3c03a9f77f585461bb3a36482834d281c4",
+          "destination_present": false,
+          "destination_sha256": null,
+          "expected_sha256": null,
+          "expected_hash_match": false,
+          "required_for": [
+            "historical episode index"
+          ],
+          "transfer_policy": "retain Git source; do not infer raw output presence",
+          "status": "TRACKED_SOURCE_PRESENT",
+          "note": ""
+        },
+        {
+          "id": "pause_flag",
+          "category": "protected_safety_input",
+          "source_path": null,
+          "destination_path": "outputs/round4070_comprehensive_traversability/PAUSE.flag",
+          "source_present": false,
+          "source_sha256": null,
+          "destination_present": false,
+          "destination_sha256": null,
+          "expected_sha256": "3231de7b0f0c282178d2b92fb44b0b37ec57b16364e07cd873ccfe8fafffc5ae",
+          "expected_hash_match": false,
+          "required_for": [
+            "Stage 2A and global safety hold"
+          ],
+          "transfer_policy": "secure transfer only; never create or edit locally",
+          "status": "MISSING_REQUIRES_TRANSFER",
+          "note": ""
+        },
+        {
+          "id": "pause_g1_flag",
+          "category": "protected_safety_input",
+          "source_path": null,
+          "destination_path": "outputs/round4070_comprehensive_traversability/PAUSE_G1.flag",
+          "source_present": false,
+          "source_sha256": null,
+          "destination_present": false,
+          "destination_sha256": null,
+          "expected_sha256": "b44cceffe2c948e9f13bbf10c1c1a63adf6d76629cf5cd8dcd774720fa8b6f4f",
+          "expected_hash_match": false,
+          "required_for": [
+            "Stage 2B and formal G1 safety hold"
+          ],
+          "transfer_policy": "secure transfer only; never create or edit locally",
+          "status": "MISSING_REQUIRES_TRANSFER",
+          "note": ""
+        }
+      ],
+      "approval_evidence": {
+        "project_owner": {
+          "status": "PENDING",
+          "evidence_path": null,
+          "evidence_present": false,
+          "evidence_sha256": null,
+          "declared_evidence_sha256": null
+        },
+        "independent_safety_reviewer": {
+          "status": "PENDING",
+          "evidence_path": null,
+          "evidence_present": false,
+          "evidence_sha256": null,
+          "declared_evidence_sha256": null
+        }
+      },
+      "referenced_raw_data": {
+        "historical_g1_launch_files": {
+          "declared_count": 21,
+          "present_count": 0,
+          "missing_count": 21,
+          "hash_mismatch_count": 0,
+          "missing_sample": [
+            "outputs/round4070_comprehensive_traversability/trials/G_A01_left_coverage_00_nominal_s70000/attempt01/campaign_launch.json",
+            "outputs/round4070_comprehensive_traversability/trials/G_A01_right_coverage_00_nominal_s70000/attempt01/campaign_launch.json",
+            "outputs/round4070_comprehensive_traversability/trials/G_A02_left_coverage_00_nominal_s70100/attempt01/campaign_launch.json",
+            "outputs/round4070_comprehensive_traversability/trials/G_A02_right_coverage_00_nominal_s70100/attempt01/campaign_launch.json",
+            "outputs/round4070_comprehensive_traversability/trials/G_C01_left_coverage_00_nominal_s71900/attempt01/campaign_launch.json",
+            "outputs/round4070_comprehensive_traversability/trials/G_C01_left_coverage_00_nominal_s71900_rng1_act2/attempt01/campaign_launch.json",
+            "outputs/round4070_comprehensive_traversability/trials/G_C01_right_coverage_00_nominal_s71900/attempt01/campaign_launch.json",
+            "outputs/round4070_comprehensive_traversability/trials/G_C01_right_coverage_00_nominal_s71900_rng1_act2/attempt01/campaign_launch.json",
+            "outputs/round4070_comprehensive_traversability/trials/G_D01_left_coverage_00_nominal_s72700/attempt01/campaign_launch.json",
+            "outputs/round4070_comprehensive_traversability/trials/G_D01_left_coverage_00_nominal_s72700_rng1_act2/attempt01/campaign_launch.json",
+            "outputs/round4070_comprehensive_traversability/trials/G_D01_right_coverage_00_nominal_s72700/attempt01/campaign_launch.json",
+            "outputs/round4070_comprehensive_traversability/trials/G_D01_right_coverage_00_nominal_s72700_rng1_act2/attempt01/campaign_launch.json",
+            "outputs/round4070_comprehensive_traversability/trials/G_D03_left_coverage_00_nominal_s72900_rng1_act2/attempt01/campaign_launch.json",
+            "outputs/round4070_comprehensive_traversability/trials/G_D03_left_coverage_01_nominal_s72901_rng1_act2/attempt01/campaign_launch.json",
+            "outputs/round4070_comprehensive_traversability/trials/G_D03_right_coverage_00_nominal_s72900_rng1_act2/attempt01/campaign_launch.json",
+            "outputs/round4070_comprehensive_traversability/trials/G_D03_right_coverage_01_nominal_s72901_rng1_act2/attempt01/campaign_launch.json",
+            "outputs/round4070_comprehensive_traversability/trials/G_EMPTY_left_empty_control_00_nominal_s74800/attempt01/campaign_launch.json",
+            "outputs/round4070_comprehensive_traversability/trials/G_EMPTY_left_empty_control_00_nominal_s74800_rng1_act2/attempt01/campaign_launch.json",
+            "outputs/round4070_comprehensive_traversability/trials/G_EMPTY_left_empty_control_00_nominal_s74800_rng1_act2/attempt02/campaign_launch.json",
+            "outputs/round4070_comprehensive_traversability/trials/G_EMPTY_right_empty_control_00_nominal_s74800/attempt01/campaign_launch.json"
+          ],
+          "hash_mismatch_sample": [],
+          "required_for": [
+            "budget accounting",
+            "historical provenance"
+          ],
+          "rows": [
+            {
+              "path": "outputs/round4070_comprehensive_traversability/trials/G_A01_left_coverage_00_nominal_s70000/attempt01/campaign_launch.json",
+              "present": false,
+              "expected_sha256": "bd4d1984ea4d78068636c64ca3b12fffea2d0a0751942cafe985346443fdfd30",
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "raw_launch_index",
+              "required_for": [
+                "budget accounting",
+                "historical provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/trials/G_A01_right_coverage_00_nominal_s70000/attempt01/campaign_launch.json",
+              "present": false,
+              "expected_sha256": "d4139cdaa770d910a9b869fb0f330f8bbf630a1c3c2b184d36e720669bc4395e",
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "raw_launch_index",
+              "required_for": [
+                "budget accounting",
+                "historical provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/trials/G_A02_left_coverage_00_nominal_s70100/attempt01/campaign_launch.json",
+              "present": false,
+              "expected_sha256": "a63171349aa5284d49eab06c629ff039bf2f9d1d93100fe19218b212cf6249f6",
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "raw_launch_index",
+              "required_for": [
+                "budget accounting",
+                "historical provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/trials/G_A02_right_coverage_00_nominal_s70100/attempt01/campaign_launch.json",
+              "present": false,
+              "expected_sha256": "a93bf1576e73b8f7b37fbe21af25b57a092185a075e4988f08079f6ec0d0b98e",
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "raw_launch_index",
+              "required_for": [
+                "budget accounting",
+                "historical provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/trials/G_C01_left_coverage_00_nominal_s71900/attempt01/campaign_launch.json",
+              "present": false,
+              "expected_sha256": "d011f7635a5e0dfeeccf96d6236497da4f12f668e5cca8d0d9d03c6a466d2886",
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "raw_launch_index",
+              "required_for": [
+                "budget accounting",
+                "historical provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/trials/G_C01_left_coverage_00_nominal_s71900_rng1_act2/attempt01/campaign_launch.json",
+              "present": false,
+              "expected_sha256": "483036174df07ed148b3b4b5a21898fd58a183553cf3df6caf5fff5c00aee963",
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "raw_launch_index",
+              "required_for": [
+                "budget accounting",
+                "historical provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/trials/G_C01_right_coverage_00_nominal_s71900/attempt01/campaign_launch.json",
+              "present": false,
+              "expected_sha256": "7a02e74b4aab9798bb665d8ddce9ee429d08620d0255792a41dd7f18888a22b3",
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "raw_launch_index",
+              "required_for": [
+                "budget accounting",
+                "historical provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/trials/G_C01_right_coverage_00_nominal_s71900_rng1_act2/attempt01/campaign_launch.json",
+              "present": false,
+              "expected_sha256": "5dc67376546db4cf1744d919418133b5e0f7982acd2c2583da2b601e64b9f8b7",
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "raw_launch_index",
+              "required_for": [
+                "budget accounting",
+                "historical provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/trials/G_D01_left_coverage_00_nominal_s72700/attempt01/campaign_launch.json",
+              "present": false,
+              "expected_sha256": "166c5d53855934d871ef9a09855f07cda7998a62512da9c3893026ff307a8c53",
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "raw_launch_index",
+              "required_for": [
+                "budget accounting",
+                "historical provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/trials/G_D01_left_coverage_00_nominal_s72700_rng1_act2/attempt01/campaign_launch.json",
+              "present": false,
+              "expected_sha256": "6563b9fedf299ce7583ef7dd214fbac5b189aadd9d1b88eaf762a40c34f9b02a",
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "raw_launch_index",
+              "required_for": [
+                "budget accounting",
+                "historical provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/trials/G_D01_right_coverage_00_nominal_s72700/attempt01/campaign_launch.json",
+              "present": false,
+              "expected_sha256": "7b895478a4153e09d6ac0f4e1de2086bfc854ac1c2a4f70b2091d7484131c76c",
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "raw_launch_index",
+              "required_for": [
+                "budget accounting",
+                "historical provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/trials/G_D01_right_coverage_00_nominal_s72700_rng1_act2/attempt01/campaign_launch.json",
+              "present": false,
+              "expected_sha256": "ee6d5cb1ad51132feb6d52ffb0f0e9faade0157c0e566b9479499446be9ad977",
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "raw_launch_index",
+              "required_for": [
+                "budget accounting",
+                "historical provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/trials/G_D03_left_coverage_00_nominal_s72900_rng1_act2/attempt01/campaign_launch.json",
+              "present": false,
+              "expected_sha256": "45aa53f4a860f751a6e180106b2d203bddb16a742f8839e62ad6a2169e8c5206",
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "raw_launch_index",
+              "required_for": [
+                "budget accounting",
+                "historical provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/trials/G_D03_left_coverage_01_nominal_s72901_rng1_act2/attempt01/campaign_launch.json",
+              "present": false,
+              "expected_sha256": "809c1366183c1600f3769f85b56311b8f2d013300e0da3082d258c011ff7226e",
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "raw_launch_index",
+              "required_for": [
+                "budget accounting",
+                "historical provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/trials/G_D03_right_coverage_00_nominal_s72900_rng1_act2/attempt01/campaign_launch.json",
+              "present": false,
+              "expected_sha256": "aae85b3de961afd25959b41adaac971d436ab7ed803cbf2f63e737683b2f2bd4",
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "raw_launch_index",
+              "required_for": [
+                "budget accounting",
+                "historical provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/trials/G_D03_right_coverage_01_nominal_s72901_rng1_act2/attempt01/campaign_launch.json",
+              "present": false,
+              "expected_sha256": "45c20d38c76f0f55978465f2edae6bb3327eab381481e987ebe244454001b527",
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "raw_launch_index",
+              "required_for": [
+                "budget accounting",
+                "historical provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/trials/G_EMPTY_left_empty_control_00_nominal_s74800/attempt01/campaign_launch.json",
+              "present": false,
+              "expected_sha256": "cd5303ec4da89e323a39e02d4ad625ee70e6fba223629600a67e6b8b2a9c94dd",
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "raw_launch_index",
+              "required_for": [
+                "budget accounting",
+                "historical provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/trials/G_EMPTY_left_empty_control_00_nominal_s74800_rng1_act2/attempt01/campaign_launch.json",
+              "present": false,
+              "expected_sha256": "07a49d96788176ca00502b8119f4922284a1f30686ec42587aa88aaf5893a686",
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "raw_launch_index",
+              "required_for": [
+                "budget accounting",
+                "historical provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/trials/G_EMPTY_left_empty_control_00_nominal_s74800_rng1_act2/attempt02/campaign_launch.json",
+              "present": false,
+              "expected_sha256": "25633b627a5475a7f9882357ea8ac10aa72268878a73e0c6bb4f02e6ffa74154",
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "raw_launch_index",
+              "required_for": [
+                "budget accounting",
+                "historical provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/trials/G_EMPTY_right_empty_control_00_nominal_s74800/attempt01/campaign_launch.json",
+              "present": false,
+              "expected_sha256": "a5241fe5d7be34dc1e3a0a127e115fb0f7cb91b0a448949c5891472ddcd5849f",
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "raw_launch_index",
+              "required_for": [
+                "budget accounting",
+                "historical provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/trials/G_EMPTY_right_empty_control_00_nominal_s74800_rng1_act2/attempt01/campaign_launch.json",
+              "present": false,
+              "expected_sha256": "ed586c7fe60c94f35cadb8bef4994e69965f5d4a12b22fad3d4fc3c55539302a",
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "raw_launch_index",
+              "required_for": [
+                "budget accounting",
+                "historical provenance"
+              ]
+            }
+          ]
+        },
+        "historical_episode_npz": {
+          "declared_count": 4,
+          "present_count": 0,
+          "missing_count": 4,
+          "hash_mismatch_count": 0,
+          "missing_sample": [
+            "outputs/round4070_comprehensive_traversability/dataset/episodes/G_A01_left_coverage_00_nominal_s70000__attempt01.npz",
+            "outputs/round4070_comprehensive_traversability/dataset/episodes/G_A01_right_coverage_00_nominal_s70000__attempt01.npz",
+            "outputs/round4070_comprehensive_traversability/dataset/episodes/G_EMPTY_left_empty_control_00_nominal_s74800__attempt01.npz",
+            "outputs/round4070_comprehensive_traversability/dataset/episodes/G_EMPTY_right_empty_control_00_nominal_s74800__attempt01.npz"
+          ],
+          "hash_mismatch_sample": [],
+          "required_for": [
+            "historical diagnostics only; not new G1 training"
+          ],
+          "rows": [
+            {
+              "path": "outputs/round4070_comprehensive_traversability/dataset/episodes/G_A01_left_coverage_00_nominal_s70000__attempt01.npz",
+              "present": false,
+              "expected_sha256": "a90b98256f20a526b8eb6425e5fcae2aa20004be42b39e83844f7e419e4c33b1",
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "raw_episode_history",
+              "required_for": [
+                "historical diagnostics only; not new G1 training"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/dataset/episodes/G_A01_right_coverage_00_nominal_s70000__attempt01.npz",
+              "present": false,
+              "expected_sha256": "d7d0101ef809ff140b96203a1bc3d1d04a36d0e9c8fa9ab53f365e45e4041f4e",
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "raw_episode_history",
+              "required_for": [
+                "historical diagnostics only; not new G1 training"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/dataset/episodes/G_EMPTY_left_empty_control_00_nominal_s74800__attempt01.npz",
+              "present": false,
+              "expected_sha256": "27d304824638577eccd8c364daed1acb1e5029f24510c8dd3104e69357ebf702",
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "raw_episode_history",
+              "required_for": [
+                "historical diagnostics only; not new G1 training"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/dataset/episodes/G_EMPTY_right_empty_control_00_nominal_s74800__attempt01.npz",
+              "present": false,
+              "expected_sha256": "4544271d21bdec45fd53bb9efa7e1088b35c9f9c621c531e8521140b5920da52",
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "raw_episode_history",
+              "required_for": [
+                "historical diagnostics only; not new G1 training"
+              ]
+            }
+          ]
+        },
+        "legacy_learning_checkpoints": {
+          "declared_count": 65,
+          "present_count": 0,
+          "missing_count": 65,
+          "hash_mismatch_count": 0,
+          "missing_sample": [
+            "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/A_Orderless_GRU_Control/40700/checkpoint.pt",
+            "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/A_Orderless_GRU_Control/40701/checkpoint.pt",
+            "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/A_Orderless_GRU_Control/40702/checkpoint.pt",
+            "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/A_Orderless_GRU_Control/40703/checkpoint.pt",
+            "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/A_Orderless_GRU_Control/40704/checkpoint.pt",
+            "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B1_GRU/40700/checkpoint.pt",
+            "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B1_GRU/40701/checkpoint.pt",
+            "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B1_GRU/40702/checkpoint.pt",
+            "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B1_GRU/40703/checkpoint.pt",
+            "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B1_GRU/40704/checkpoint.pt",
+            "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B2_TS2Vec_FineTune/40700/checkpoint.pt",
+            "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B2_TS2Vec_FineTune/40701/checkpoint.pt",
+            "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B2_TS2Vec_FineTune/40702/checkpoint.pt",
+            "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B2_TS2Vec_FineTune/40703/checkpoint.pt",
+            "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B2_TS2Vec_FineTune/40704/checkpoint.pt",
+            "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B2_TS2Vec_FrozenLinear/40700/checkpoint.pt",
+            "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B2_TS2Vec_FrozenLinear/40701/checkpoint.pt",
+            "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B2_TS2Vec_FrozenLinear/40702/checkpoint.pt",
+            "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B2_TS2Vec_FrozenLinear/40703/checkpoint.pt",
+            "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B2_TS2Vec_FrozenLinear/40704/checkpoint.pt"
+          ],
+          "hash_mismatch_sample": [],
+          "required_for": [
+            "audit only; not copied without provenance"
+          ],
+          "rows": [
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/A_Orderless_GRU_Control/40700/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/A_Orderless_GRU_Control/40701/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/A_Orderless_GRU_Control/40702/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/A_Orderless_GRU_Control/40703/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/A_Orderless_GRU_Control/40704/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B1_GRU/40700/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B1_GRU/40701/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B1_GRU/40702/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B1_GRU/40703/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B1_GRU/40704/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B2_TS2Vec_FineTune/40700/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B2_TS2Vec_FineTune/40701/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B2_TS2Vec_FineTune/40702/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B2_TS2Vec_FineTune/40703/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B2_TS2Vec_FineTune/40704/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B2_TS2Vec_FrozenLinear/40700/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B2_TS2Vec_FrozenLinear/40701/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B2_TS2Vec_FrozenLinear/40702/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B2_TS2Vec_FrozenLinear/40703/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B2_TS2Vec_FrozenLinear/40704/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B3_GRU_TS2Vec/40700/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B3_GRU_TS2Vec/40701/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B3_GRU_TS2Vec/40702/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B3_GRU_TS2Vec/40703/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B3_GRU_TS2Vec/40704/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B4_OrdinarySupCon/40700/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B4_OrdinarySupCon/40701/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B4_OrdinarySupCon/40702/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B4_OrdinarySupCon/40703/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_left_to_right/B4_OrdinarySupCon/40704/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/A_Orderless_GRU_Control/40700/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/A_Orderless_GRU_Control/40701/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/A_Orderless_GRU_Control/40702/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/A_Orderless_GRU_Control/40703/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/A_Orderless_GRU_Control/40704/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B1_GRU/40700/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B1_GRU/40701/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B1_GRU/40702/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B1_GRU/40703/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B1_GRU/40704/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B2_TS2Vec_FineTune/40700/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B2_TS2Vec_FineTune/40701/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B2_TS2Vec_FineTune/40702/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B2_TS2Vec_FineTune/40703/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B2_TS2Vec_FineTune/40704/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B2_TS2Vec_FrozenLinear/40700/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B2_TS2Vec_FrozenLinear/40701/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B2_TS2Vec_FrozenLinear/40702/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B2_TS2Vec_FrozenLinear/40703/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B2_TS2Vec_FrozenLinear/40704/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B3_GRU_TS2Vec/40700/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B3_GRU_TS2Vec/40701/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B3_GRU_TS2Vec/40702/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B3_GRU_TS2Vec/40703/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B3_GRU_TS2Vec/40704/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B4_MatchedSupCon/40700/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B4_MatchedSupCon/40701/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B4_MatchedSupCon/40702/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B4_MatchedSupCon/40703/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B4_MatchedSupCon/40704/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B4_OrdinarySupCon/40700/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B4_OrdinarySupCon/40701/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B4_OrdinarySupCon/40702/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B4_OrdinarySupCon/40703/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            },
+            {
+              "path": "outputs/round4070_comprehensive_traversability/exploratory_gru_ts2vec_20261109_5e3c3fba_v3/fits/split4_right_to_left/B4_OrdinarySupCon/40704/checkpoint.pt",
+              "present": false,
+              "expected_sha256": null,
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "legacy_learning_checkpoint",
+              "required_for": [
+                "audit only; not copied without provenance"
+              ]
+            }
+          ]
+        },
+        "v6_safety_evidence": {
+          "declared_count": 2,
+          "present_count": 0,
+          "missing_count": 2,
+          "hash_mismatch_count": 0,
+          "missing_sample": [
+            "research/round4070_comprehensive_traversability/NATIVE_HAND_COLLIDER_CERTIFICATION_V6.json",
+            "research/round4070_comprehensive_traversability/V6_ACTION_REPLAY.json"
+          ],
+          "hash_mismatch_sample": [],
+          "required_for": [
+            "separate Stage 2B approval"
+          ],
+          "rows": [
+            {
+              "path": "research/round4070_comprehensive_traversability/NATIVE_HAND_COLLIDER_CERTIFICATION_V6.json",
+              "present": false,
+              "expected_sha256": "f3595da3771d83668891898b9a0943b81b8ab2f0828d2f5fafb4aae3df879c14",
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "stage2b_safety_evidence",
+              "required_for": [
+                "separate Stage 2B approval"
+              ]
+            },
+            {
+              "path": "research/round4070_comprehensive_traversability/V6_ACTION_REPLAY.json",
+              "present": false,
+              "expected_sha256": "49181a0d2e41c4e640782b62d9840bb63d9ddb84a5cbf21f7458522df7f17368",
+              "actual_sha256": null,
+              "hash_match": false,
+              "category": "stage2b_safety_evidence",
+              "required_for": [
+                "separate Stage 2B approval"
+              ]
+            }
+          ]
+        }
+      },
+      "runtime_directories": {
+        "configs_v5": {
+          "path": "outputs/round4070_comprehensive_traversability/configs_v5",
+          "present": false
+        },
+        "plans_v5": {
+          "path": "outputs/round4070_comprehensive_traversability/plans_v5",
+          "present": false
+        },
+        "trials": {
+          "path": "outputs/round4070_comprehensive_traversability/trials",
+          "present": false
+        },
+        "dataset": {
+          "path": "outputs/round4070_comprehensive_traversability/dataset",
+          "present": false
+        },
+        "physics_diagnostics": {
+          "path": "outputs/round4070_comprehensive_traversability/physics_diagnostics",
+          "present": false
+        }
+      },
+      "frozen_artifact_path_audit": {
+        "g1_action_contract_v2.json": {
+          "path": "outputs/round4070_comprehensive_traversability/g1_action_contract_v2.json",
+          "present": true,
+          "windows_path_string_count": 0,
+          "samples": [],
+          "is_historical_metadata_only": true,
+          "must_not_be_rewritten_in_place": true
+        },
+        "g1_reset_randomization_v1.json": {
+          "path": "outputs/round4070_comprehensive_traversability/g1_reset_randomization_v1.json",
+          "present": true,
+          "windows_path_string_count": 0,
+          "samples": [],
+          "is_historical_metadata_only": true,
+          "must_not_be_rewritten_in_place": true
+        },
+        "g1_native_collision_library_v3.json": {
+          "path": "outputs/round4070_comprehensive_traversability/g1_native_collision_library_v3.json",
+          "present": true,
+          "windows_path_string_count": 7,
+          "samples": [
+            "C:\\\\Robotics\\\\Lift-the-curtain\\\\assets\\\\generated\\\\configuration\\\\g1_29dof_falcon_rubberhand_sensor.usd",
+            "C:\\\\Robotics\\\\Lift-the-curtain\\\\assets\\\\generated\\\\configuration\\\\g1_29dof_falcon_rubberhand_robot.usd",
+            "C:\\\\Robotics\\\\Lift-the-curtain\\\\assets\\\\generated\\\\g1_29dof_falcon_rubberhand.usd",
+            "C:\\\\Robotics\\\\Lift-the-curtain\\\\assets\\\\generated\\\\configuration\\\\g1_29dof_falcon_rubberhand_physics.usd",
+            "C:\\\\Robotics\\\\Lift-the-curtain\\\\assets\\\\generated\\\\configuration\\\\g1_29dof_falcon_rubberhand_base.usd",
+            "c:\\\\conda_envs\\\\isaaclab\\\\lib\\\\site-packages\\\\isaacsim\\\\extscache\\\\omni.physx-107.3.26+107.3.3.wx64.r.cp311.u353\\\\omni\\\\physx\\\\bindings\\\\_physx.cp311-win_amd64.pyd",
+            "c:\\\\conda_envs\\\\isaaclab\\\\lib\\\\site-packages\\\\isaacsim\\\\extscache\\\\omni.physx-107.3.26+107.3.3.wx64.r.cp311.u353\\\\omni"
+          ],
+          "is_historical_metadata_only": true,
+          "must_not_be_rewritten_in_place": true
+        },
+        "g1_native_geometry_validation_v2.json": {
+          "path": "outputs/round4070_comprehensive_traversability/g1_native_geometry_validation_v2.json",
+          "present": true,
+          "windows_path_string_count": 7,
+          "samples": [
+            "C:\\\\Robotics\\\\Lift-the-curtain\\\\assets\\\\generated\\\\configuration\\\\g1_29dof_falcon_rubberhand_sensor.usd",
+            "C:\\\\Robotics\\\\Lift-the-curtain\\\\assets\\\\generated\\\\configuration\\\\g1_29dof_falcon_rubberhand_robot.usd",
+            "C:\\\\Robotics\\\\Lift-the-curtain\\\\assets\\\\generated\\\\g1_29dof_falcon_rubberhand.usd",
+            "C:\\\\Robotics\\\\Lift-the-curtain\\\\assets\\\\generated\\\\configuration\\\\g1_29dof_falcon_rubberhand_physics.usd",
+            "C:\\\\Robotics\\\\Lift-the-curtain\\\\assets\\\\generated\\\\configuration\\\\g1_29dof_falcon_rubberhand_base.usd",
+            "c:\\\\conda_envs\\\\isaaclab\\\\lib\\\\site-packages\\\\isaacsim\\\\extscache\\\\omni.physx-107.3.26+107.3.3.wx64.r.cp311.u353\\\\omni\\\\physx\\\\bindings\\\\_physx.cp311-win_amd64.pyd",
+            "c:\\\\conda_envs\\\\isaaclab\\\\lib\\\\site-packages\\\\isaacsim\\\\extscache\\\\omni.physx-107.3.26+107.3.3.wx64.r.cp311.u353\\\\omni"
+          ],
+          "is_historical_metadata_only": true,
+          "must_not_be_rewritten_in_place": true
+        }
+      },
+      "tracked_checkpoint_files": [
+        {
+          "path": "research/round4070_comprehensive_traversability/BIMANUAL_STAGE2_KIT_PHYSICS_CHECKPOINT_20261109.json",
+          "present": true,
+          "sha256": "dd2d556aabde0695afc682ec45662b72b91024b6e97616f098b6b8401e6962c8"
+        },
+        {
+          "path": "research/round4070_comprehensive_traversability/PROGRESS_CHECKPOINT.json",
+          "present": true,
+          "sha256": "1fb3491903f09456fec18c3dd2c4eaedad847475a43172f7d36e1d200554d751"
+        },
+        {
+          "path": "research/round4070_comprehensive_traversability/BIMANUAL_PROGRESS_CHECKPOINT.json",
+          "present": true,
+          "sha256": "c51dce93807caef19bffe9a211ebb4b2553927719b884997cbcf06e0c8ab3d1f"
+        },
+        {
+          "path": "research/round4070_comprehensive_traversability/SOURCE_BUDGET_CHECKPOINT_VALIDATION.json",
+          "present": true,
+          "sha256": "1bd595de93156e24a57ef57bd0e3ba7d1606e56d472d56b83f79b8eb3ce7e933"
+        },
+        {
+          "path": "research/round4070_comprehensive_traversability/DURABLE_RECOVERY_VALIDATION.json",
+          "present": true,
+          "sha256": "1578d7449a69e2a342cd225b6250c1833024ad5e87d2f13e0f89b58090b96c28"
+        }
+      ],
+      "campaign_bound_model_checkpoint_candidates": [],
+      "summary": {
+        "item_status_counts": {
+          "MIGRATED_EXACT": 6,
+          "TRACKED_SOURCE_PRESENT": 16,
+          "MISSING_REQUIRES_TRANSFER": 2
+        },
+        "exact_migrations": 6,
+        "raw_launch_files_missing": 21,
+        "episode_histories_missing": 4,
+        "legacy_learning_checkpoints_missing": 65,
+        "v6_safety_evidence_missing": 2,
+        "campaign_bound_model_checkpoint_candidates": 0
+      },
+      "interpretation": {
+        "tracked_metadata_is_not_raw_evidence": true,
+        "historical_raw_trials_deferred": true,
+        "unbound_model_checkpoints_must_not_be_substituted": true,
+        "missing_pause_or_signed_evidence_must_not_be_recreated": true,
+        "future_g1_requires_new_5090_episodes": true,
+        "frozen_windows_paths_are_historical_metadata_not_linux_runtime_paths": true,
+        "frozen_artifact_rewrite_requires_rehash_and_reapproval": true
+      }
+    }
+  },
+  "adapter": {
+    "execution_python": "/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python3.11",
+    "cuda_visible_devices": "0",
+    "single_gpu": "cuda:0",
+    "runner_uses_sys_executable_for_worker": true,
+    "frozen_4070_gpu_stop_threshold_mib": 7168,
+    "runner_literal_threshold_occurrences": 4,
+    "effective_threshold_mib": 7168,
+    "threshold_override_applied": false,
+    "threshold_override_requires_new_approval": true,
+    "output_root_unchanged": "outputs/round4070_comprehensive_traversability/physics_diagnostics/bimanual_v1_kit_physics_stage2_20261109",
+    "old_plan_modified": false,
+    "old_runner_modified": false,
+    "old_worker_modified": false,
+    "adapter_plan_sha256": "07bd87b6f567e194f466dac7def638a1130f41397d0926f7c38fc37a923d3f81",
+    "adapter_runner_sha256": "568a75c12b7e5b62406a98bc1700749c50c87c27185297d2fdd6605d6e7ee51d",
+    "adapter_worker_sha256": "10cdff7ec16f9b5aa29647058de55620f823d1f89eda5f84e6c0949d27531fd8",
+    "video_capture_module": "scripts/round4070_g/bimanual_video_capture_5090.py",
+    "video_capture_is_separate_from_physics": true,
+    "new_physical_data_owner": "RTX 5090 only",
+    "training_owner": "RTX 5090 only; serialize after Isaac data collection"
+  },
+  "smoke_probe": {
+    "supplied": true,
+    "root": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/5090_environment_smoke",
+    "summary_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/5090_environment_smoke/empty_headless/summary.json",
+    "summary_present": true,
+    "console_present": true,
+    "summary": {
+      "time_local": "2026-11-11T13:29:04.094267+08:00",
+      "mode": "empty_headless",
+      "headless": true,
+      "num_envs": 1,
+      "enable_cameras": false,
+      "camera_count": 0,
+      "experience": "/home/ivy/miniconda3/envs/falcon_isaaclab/lib/python3.11/site-packages/isaacsim/apps/isaacsim.exp.base.python.kit",
+      "official_empty_source": "<ISAACLAB_ROOT>/scripts/tutorials/00_sim/create_empty.py",
+      "official_camera_source": "<ISAACLAB_ROOT>/scripts/tutorials/04_sensors/run_usd_camera.py",
+      "hypothesis": "A minimal official AppLauncher + SimulationContext path isolates renderer startup from G1, cloth, mapping, and camera allocation.",
+      "exact_question": "Does the app reach script body and step a bounded empty stage, before any camera is constructed?",
+      "changed_variable": "minimal empty scene instead of task scene",
+      "acceptance": "launcher returned, simulation reset and all bounded steps completed",
+      "status": "PASS",
+      "steps_completed": 5,
+      "app_launcher_returned": true
+    },
+    "kit_markers": [
+      "ROUND6_STARTUP_STAGE=APP_LAUNCHER_RETURNED",
+      "ROUND6_STARTUP_STAGE=SIMULATION_CONTEXT_CREATED",
+      "ROUND6_STARTUP_STAGE=SIMULATION_RESET_COMPLETED",
+      "ROUND6_STARTUP_STAGE=BOUNDED_STEPS_COMPLETED"
+    ],
+    "physx_extension_versions": [
+      "107.3.26"
+    ],
+    "isaac_sim_extension_versions": [
+      "5.1.0"
+    ],
+    "gpu_mentions": [
+      "| 0   | NVIDIA GeForce RTX 5090          | Yes: 0 |     | 32607   MB | 10de      | 0          |",
+      "\"cuda:0\"   : \"NVIDIA GeForce RTX 5090\" (31 GiB, sm_120, mempool enabled)"
+    ],
+    "status": "PASS"
+  },
+  "physx_reproducibility": {
+    "local_source_evidence": {
+      "isaaclab_reproducibility_doc": {
+        "path": "/home/ivy/robotics/falcon-g1-access-push/third_party/IsaacLab/docs/source/features/reproducibility.rst",
+        "present": true,
+        "sha256": "c2b3b9f5e1c0f42fffbda2b05109cf9917a5826da8e527541dbe53df4bebc61f",
+        "matching_lines": [
+          {
+            "line": 4,
+            "text": "Given the same hardware and Isaac Sim (and consequently PhysX) version, the simulation produces"
+          },
+          {
+            "line": 7,
+            "text": "At present, PhysX does not guarantee determinism for any scene with non-rigid bodies, such as cloth"
+          },
+          {
+            "line": 11,
+            "text": "results across different runs. This is achieved by using the same random seed for the"
+          },
+          {
+            "line": 12,
+            "text": "simulation environment and the physics engine. At construction of the environment, the random seed"
+          },
+          {
+            "line": 14,
+            "text": "random seed for both the CPU and GPU globally across different libraries, including PyTorch and"
+          },
+          {
+            "line": 18,
+            "text": "command line argument is used to set the random seed for the environment. This ensures that the"
+          }
+        ]
+      },
+      "simulation_cfg": {
+        "path": "/home/ivy/robotics/falcon-g1-access-push/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_cfg.py",
+        "present": true,
+        "sha256": "2eb266559b6b2d4531908239c9c0cb8e2f0d9b973ef704077a26f34a46ec18dd",
+        "matching_lines": [
+          {
+            "line": 102,
+            "text": "enable_enhanced_determinism: bool = False"
+          }
+        ]
+      },
+      "simulation_context": {
+        "path": "/home/ivy/robotics/falcon-g1-access-push/third_party/IsaacLab/source/isaaclab/isaaclab/sim/simulation_context.py",
+        "present": true,
+        "sha256": "340450726276d321c48b57de35f846c5a231c30a358b4922b5b7dbb8d42ec80e",
+        "matching_lines": [
+          {
+            "line": 789,
+            "text": "physx_scene_api.CreateEnableEnhancedDeterminismAttr(self.cfg.physx.enable_enhanced_determinism)"
+          }
+        ]
+      },
+      "manager_env_seed": {
+        "path": "/home/ivy/robotics/falcon-g1-access-push/third_party/IsaacLab/source/isaaclab/isaaclab/envs/manager_based_env.py",
+        "present": true,
+        "sha256": "a7d694e20e190678410330e24c365381a80d4f538debcced696d2c8e05cb940e",
+        "matching_lines": [
+          {
+            "line": 480,
+            "text": "def seed(seed: int = -1) -> int:"
+          },
+          {
+            "line": 497,
+            "text": "return torch_utils.set_seed(seed)"
+          }
+        ]
+      },
+      "isaacsim_torch_set_seed": {
+        "path": "/home/ivy/miniconda3/envs/falcon_isaaclab/lib/python3.11/site-packages/isaacsim/exts/isaacsim.core.utils/isaacsim/core/utils/torch/maths.py",
+        "present": true,
+        "sha256": "10b109bc8f3c0fe2cf69cf0bd6d89b9a977fc37042ab9a339ec4f206f99f6eac",
+        "matching_lines": [
+          {
+            "line": 109,
+            "text": "def set_seed(seed, torch_deterministic=False):"
+          },
+          {
+            "line": 122,
+            "text": "torch.cuda.manual_seed_all(seed)"
+          },
+          {
+            "line": 123,
+            "text": "wp.rand_init(seed)"
+          }
+        ]
+      }
+    },
+    "worker_sets_python_numpy_torch_seeds": true,
+    "worker_controls_physx_internal_rng": false,
+    "worker_records_physx_rng_as_unverified": true,
+    "worker_explicitly_enables_enhanced_determinism": false,
+    "official_references": [
+      {
+        "title": "NVIDIA PhysX API: Determinism",
+        "url": "https://nvidia-omniverse.github.io/PhysX/physx/5.4.1/docs/API.html#determinism"
+      },
+      {
+        "title": "NVIDIA PhysX: Enhanced Determinism",
+        "url": "https://nvidia-omniverse.github.io/PhysX/physx/5.4.1/docs/RigidBodyDynamics.html#enhanced-determinism"
+      },
+      {
+        "title": "Isaac Lab: Reproducibility and Determinism",
+        "url": "https://isaac-sim.github.io/IsaacLab/v2.0.2/source/features/reproducibility.html"
+      }
+    ],
+    "protocol_interpretation": {
+      "current_three_values": "reproducible initial-condition perturbations and isolated repetitions",
+      "physx_internal_rng_independence_claim": false,
+      "formal_physics_valid_allowed_under_old_plan": false,
+      "recommended_evidence": [
+        "fixed scene/asset/USD hashes",
+        "fixed solver and time-step parameters",
+        "complete hardware/driver/Isaac/PhysX environment record",
+        "initial-state perturbation signatures",
+        "cross-run stability and threshold-margin statistics",
+        "explicit non-rigid numerical non-determinism disclosure"
+      ]
+    }
+  },
+  "stage2b_and_learning": {
+    "pause_flag_required": true,
+    "pause_g1_flag_required": true,
+    "v6_formal_g1_status": "NO_GO_FOR_FORMAL_G1_COLLECTION",
+    "stage2b_authorized": false,
+    "native_hand_collider_certified": false,
+    "stop_retract_verified": false,
+    "bimanual_episode_collection_started": false,
+    "training_started": false,
+    "e1_gru_ts2vec_matched_supcon_status": "NOT_STARTED_ON_5090"
+  },
+  "decision": {
+    "environment_smoke": "PASS",
+    "exact_input_migration": "PARTIAL",
+    "stage2a_execution_ready": false,
+    "adapter_status": "BLOCKED_PENDING_PROTECTED_EVIDENCE_AND_SIGNED_AUTHORIZATION",
+    "blockers": [
+      "MISSING_PROTECTED_INPUT:pause_flag",
+      "MISSING_PROTECTED_INPUT:pause_g1_flag",
+      "MISSING_APPROVAL_EVIDENCE:project_owner",
+      "MISSING_APPROVAL_EVIDENCE:independent_safety_reviewer",
+      "STAGE_2A_5090_AUTHORIZATION_NOT_APPROVED"
+    ],
+    "unresolved_protocol_conditions": [
+      "PHYSX_INTERNAL_RNG_UNVERIFIED;_PHYSICS_VALID_REMAINS_DISALLOWED"
+    ],
+    "warnings": [
+      "Offline Builder compatibility passes; runtime Isaac Lab API calls still require the authorized Native USD pilot.",
+      "Kit smoke PASS is not Native USD, cloth attachment, contact, release, or physics-gate evidence.",
+      "The 7168 MiB threshold remains the frozen effective limit; no 5090-specific override was applied."
+    ]
+  }
+}
