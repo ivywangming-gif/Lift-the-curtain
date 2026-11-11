@@ -466,6 +466,21 @@ def _collect_learning_checkpoint_references(root: Path) -> dict[str, str | None]
     return references
 
 
+def _windows_path_evidence(path: Path, root: Path) -> dict[str, Any]:
+    if not path.is_file():
+        return {"path": _display_path(path, root), "present": False, "windows_path_string_count": 0, "samples": []}
+    text = path.read_text(encoding="utf-8", errors="replace")
+    matches = re.findall(r"[A-Za-z]:\\\\[^\"\n]+", text)
+    return {
+        "path": _display_path(path, root),
+        "present": True,
+        "windows_path_string_count": len(matches),
+        "samples": matches[:10],
+        "is_historical_metadata_only": True,
+        "must_not_be_rewritten_in_place": True,
+    }
+
+
 def migration_inventory(root: Path, plan: dict[str, Any], falcon_path: Path) -> dict[str, Any]:
     """Inventory exact transfers and distinguish source metadata from raw evidence."""
     v5_path = root / "research/round4070_comprehensive_traversability/campaign_manifest_v5.json"
@@ -630,6 +645,20 @@ def migration_inventory(root: Path, plan: dict[str, Any], falcon_path: Path) -> 
         path = output_root / name
         output_dirs[name] = {"path": _display_path(path, root), "present": path.is_dir()}
 
+    frozen_artifact_path_audit = {}
+    for filename in (
+        "g1_action_contract_v2.json",
+        "g1_reset_randomization_v1.json",
+        "g1_native_collision_library_v3.json",
+        "g1_native_geometry_validation_v2.json",
+    ):
+        destination = output_root / filename
+        source = root / "research/round4070_comprehensive_traversability" / filename
+        frozen_artifact_path_audit[filename] = _windows_path_evidence(
+            destination if destination.is_file() else source,
+            root,
+        )
+
     checkpoint_paths = [
         root / "research/round4070_comprehensive_traversability/BIMANUAL_STAGE2_KIT_PHYSICS_CHECKPOINT_20261109.json",
         root / "research/round4070_comprehensive_traversability/PROGRESS_CHECKPOINT.json",
@@ -664,6 +693,7 @@ def migration_inventory(root: Path, plan: dict[str, Any], falcon_path: Path) -> 
         "approval_evidence": approval_roles,
         "referenced_raw_data": referenced,
         "runtime_directories": output_dirs,
+        "frozen_artifact_path_audit": frozen_artifact_path_audit,
         "tracked_checkpoint_files": checkpoint_inventory,
         "campaign_bound_model_checkpoint_candidates": model_candidates,
         "summary": {
@@ -681,6 +711,8 @@ def migration_inventory(root: Path, plan: dict[str, Any], falcon_path: Path) -> 
             "unbound_model_checkpoints_must_not_be_substituted": True,
             "missing_pause_or_signed_evidence_must_not_be_recreated": True,
             "future_g1_requires_new_5090_episodes": True,
+            "frozen_windows_paths_are_historical_metadata_not_linux_runtime_paths": True,
+            "frozen_artifact_rewrite_requires_rehash_and_reapproval": True,
         },
     }
 

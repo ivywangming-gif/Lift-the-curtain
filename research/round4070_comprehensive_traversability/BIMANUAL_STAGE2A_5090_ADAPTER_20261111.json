@@ -1,7 +1,7 @@
 {
   "schema": "round4070-g.bimanual.stage2a.5090-adapter.v1",
   "adapter_id": "STAGE2A_5090",
-  "audit_time_local": "2026-11-11T14:37:55.357100+08:00",
+  "audit_time_local": "2026-11-11T14:53:20.454797+08:00",
   "host": {
     "os_release": {
       "PRETTY_NAME": "Ubuntu 24.04.4 LTS",
@@ -29,25 +29,23 @@
         "-b"
       ],
       "returncode": 0,
-      "stdout": "               total        used        free      shared  buff/cache   available\nMem:     49597898752 11887341568  3181105152   264994816 35324432384 37710557184\nSwap:     8589930496  1893990400  6695940096\n",
+      "stdout": "               total        used        free      shared  buff/cache   available\nMem:     49597898752 11854024704  3211255808   262692864 35325169664 37743874048\nSwap:     8589930496  1893990400  6695940096\n",
       "stderr": ""
     },
     "disk_root": {
       "path": "/home/ivy/curtein/round4070-g-5090",
       "total_bytes": 1966736678912,
-      "used_bytes": 359371657216,
-      "free_bytes": 1507384770560
+      "used_bytes": 359372738560,
+      "free_bytes": 1507383689216
     }
   },
   "git": {
-    "head": "6d5dc91289caebd57cab22131ada7afedc19110f",
+    "head": "0c2c5c10dfacf4a58cdff9c3aa3306c8ec6b2bb5",
     "branch": "codex/round4070-g-5090",
     "dirty": true,
     "status_lines": [
-      "?? research/round4070_comprehensive_traversability/BIMANUAL_STAGE2A_5090_ADAPTER_20261111.json",
-      "?? research/round4070_comprehensive_traversability/BIMANUAL_STAGE2A_5090_HANDOFF_20261111_ZH.md",
-      "?? scripts/round4070_g/audit_stage2a_5090.py",
-      "?? scripts/round4070_g/test_stage2a_5090_adapter.py"
+      " M research/round4070_comprehensive_traversability/BIMANUAL_STAGE2A_5090_HANDOFF_20261111_ZH.md",
+      " M scripts/round4070_g/audit_stage2a_5090.py"
     ],
     "origin_url": "https://github.com/ivywangming-gif/Lift-the-curtain.git",
     "upstream_ref": "origin/codex/round4070-g-comprehensive-traversability",
@@ -55,8 +53,8 @@
     "github_target_ref": "origin/codex/round4070-g-comprehensive-traversability",
     "github_target_head": "6d5dc91289caebd57cab22131ada7afedc19110f",
     "handoff_commit": "6d5dc91289caebd57cab22131ada7afedc19110f",
-    "head_is_handoff_commit": true,
-    "head_matches_local_target_ref": true
+    "head_is_handoff_commit": false,
+    "head_matches_local_target_ref": false
   },
   "gpu": {
     "query": {
@@ -226,7 +224,7 @@
   },
   "frozen_bundle": {
     "adapter_script_path": "scripts/round4070_g/audit_stage2a_5090.py",
-    "adapter_script_sha256": "ca6be64e06b3a54cafd74e45388268aca473c6d62f5ad1613e9ee0585be110a7",
+    "adapter_script_sha256": "b5062ac2b8e7f6cb2c1f4455d268fd7d2bb8da46f25c447a70e6a08dad55ab34",
     "plan_path": "research/round4070_comprehensive_traversability/BIMANUAL_STAGE2_KIT_PHYSICS_PLAN_20261109.json",
     "plan_sha256": "839c3cfbc88996884888f1df3b466a5b9e173ea04790b604303f36dd25e8295a",
     "plan_status": "PENDING_INDEPENDENT_AUTHORIZATION",
@@ -2194,6 +2192,56 @@
           "present": false
         }
       },
+      "frozen_artifact_path_audit": {
+        "g1_action_contract_v2.json": {
+          "path": "outputs/round4070_comprehensive_traversability/g1_action_contract_v2.json",
+          "present": true,
+          "windows_path_string_count": 0,
+          "samples": [],
+          "is_historical_metadata_only": true,
+          "must_not_be_rewritten_in_place": true
+        },
+        "g1_reset_randomization_v1.json": {
+          "path": "outputs/round4070_comprehensive_traversability/g1_reset_randomization_v1.json",
+          "present": true,
+          "windows_path_string_count": 0,
+          "samples": [],
+          "is_historical_metadata_only": true,
+          "must_not_be_rewritten_in_place": true
+        },
+        "g1_native_collision_library_v3.json": {
+          "path": "outputs/round4070_comprehensive_traversability/g1_native_collision_library_v3.json",
+          "present": true,
+          "windows_path_string_count": 7,
+          "samples": [
+            "C:\\\\Robotics\\\\Lift-the-curtain\\\\assets\\\\generated\\\\configuration\\\\g1_29dof_falcon_rubberhand_sensor.usd",
+            "C:\\\\Robotics\\\\Lift-the-curtain\\\\assets\\\\generated\\\\configuration\\\\g1_29dof_falcon_rubberhand_robot.usd",
+            "C:\\\\Robotics\\\\Lift-the-curtain\\\\assets\\\\generated\\\\g1_29dof_falcon_rubberhand.usd",
+            "C:\\\\Robotics\\\\Lift-the-curtain\\\\assets\\\\generated\\\\configuration\\\\g1_29dof_falcon_rubberhand_physics.usd",
+            "C:\\\\Robotics\\\\Lift-the-curtain\\\\assets\\\\generated\\\\configuration\\\\g1_29dof_falcon_rubberhand_base.usd",
+            "c:\\\\conda_envs\\\\isaaclab\\\\lib\\\\site-packages\\\\isaacsim\\\\extscache\\\\omni.physx-107.3.26+107.3.3.wx64.r.cp311.u353\\\\omni\\\\physx\\\\bindings\\\\_physx.cp311-win_amd64.pyd",
+            "c:\\\\conda_envs\\\\isaaclab\\\\lib\\\\site-packages\\\\isaacsim\\\\extscache\\\\omni.physx-107.3.26+107.3.3.wx64.r.cp311.u353\\\\omni"
+          ],
+          "is_historical_metadata_only": true,
+          "must_not_be_rewritten_in_place": true
+        },
+        "g1_native_geometry_validation_v2.json": {
+          "path": "outputs/round4070_comprehensive_traversability/g1_native_geometry_validation_v2.json",
+          "present": true,
+          "windows_path_string_count": 7,
+          "samples": [
+            "C:\\\\Robotics\\\\Lift-the-curtain\\\\assets\\\\generated\\\\configuration\\\\g1_29dof_falcon_rubberhand_sensor.usd",
+            "C:\\\\Robotics\\\\Lift-the-curtain\\\\assets\\\\generated\\\\configuration\\\\g1_29dof_falcon_rubberhand_robot.usd",
+            "C:\\\\Robotics\\\\Lift-the-curtain\\\\assets\\\\generated\\\\g1_29dof_falcon_rubberhand.usd",
+            "C:\\\\Robotics\\\\Lift-the-curtain\\\\assets\\\\generated\\\\configuration\\\\g1_29dof_falcon_rubberhand_physics.usd",
+            "C:\\\\Robotics\\\\Lift-the-curtain\\\\assets\\\\generated\\\\configuration\\\\g1_29dof_falcon_rubberhand_base.usd",
+            "c:\\\\conda_envs\\\\isaaclab\\\\lib\\\\site-packages\\\\isaacsim\\\\extscache\\\\omni.physx-107.3.26+107.3.3.wx64.r.cp311.u353\\\\omni\\\\physx\\\\bindings\\\\_physx.cp311-win_amd64.pyd",
+            "c:\\\\conda_envs\\\\isaaclab\\\\lib\\\\site-packages\\\\isaacsim\\\\extscache\\\\omni.physx-107.3.26+107.3.3.wx64.r.cp311.u353\\\\omni"
+          ],
+          "is_historical_metadata_only": true,
+          "must_not_be_rewritten_in_place": true
+        }
+      },
       "tracked_checkpoint_files": [
         {
           "path": "research/round4070_comprehensive_traversability/BIMANUAL_STAGE2_KIT_PHYSICS_CHECKPOINT_20261109.json",
@@ -2240,7 +2288,9 @@
         "historical_raw_trials_deferred": true,
         "unbound_model_checkpoints_must_not_be_substituted": true,
         "missing_pause_or_signed_evidence_must_not_be_recreated": true,
-        "future_g1_requires_new_5090_episodes": true
+        "future_g1_requires_new_5090_episodes": true,
+        "frozen_windows_paths_are_historical_metadata_not_linux_runtime_paths": true,
+        "frozen_artifact_rewrite_requires_rehash_and_reapproval": true
       }
     }
   },

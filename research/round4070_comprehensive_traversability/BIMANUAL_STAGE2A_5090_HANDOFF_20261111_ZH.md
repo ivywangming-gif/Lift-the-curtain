@@ -69,6 +69,8 @@ Vulkan 枚举中 AMD 集成 GPU 排在 NVIDIA 之前，但 Kit 实际选择并�
 | `outputs/round4070_comprehensive_traversability/g1_native_collision_library_v3.json` | `03dfddb9dd026ef461130372fc1d59bc499deb7ada4314bdc2b793f8d0067fa8` |
 | `outputs/round4070_comprehensive_traversability/g1_native_geometry_validation_v2.json` | `a276297dd4f5d3e37312aeb37b074e2e7e69b435495bc5749db7a7a578ee4782` |
 
+这四个冻结证据文件内部仍保留 Windows `C:\Robotics\...` USD 路径和 Win PhysX module provenance。它们是历史证据 metadata，不是已认证的 Linux runtime asset；5090 后续 G1 必须通过独立 machine-adapter/config 解析，不能原地改写这些文件。任何改写都要重新计算 hash 并重新审批。
+
 ONNX 未加入 Git。旧 Windows 绝对路径未写入新配置；目标路径是独立的 5090 本地路径。
 
 以下输入在 5090 工作区未发现，未创建替代物：
