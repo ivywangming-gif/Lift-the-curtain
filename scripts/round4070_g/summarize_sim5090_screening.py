@@ -56,7 +56,7 @@ def summarize(run, cohort_path):
     if not results:
         return None
     screening, per_scene, ablations, ood, risk, group_risk = [], [], [], [], [], []
-    errors,scene_choices = [],[]
+    errors,scene_choices,numerical_results = [],[],[]
     for result in results:
         identity = {k:result[k] for k in ('method','view','seed','status','raw_result_path','raw_result_sha256')}
         with np.load((ROOT/result['raw_result_path']).with_name('predictions.npz'), allow_pickle=False) as artifact:
@@ -70,8 +70,20 @@ def summarize(run, cohort_path):
                 if decisions[i,j]>=0 and decisions[i,j]!=labels[i,j]:
                     errors.append(dict(identity,run_id=e['run_id'],physical_configuration=e['group'],
                         scene_id=e['scene_id'],target=target,truth=int(labels[i,j]),
+                        numerical_variant=e.get('numerical_variant','LEGACY_SOLVER_ORDER'),
                         decision=int(decisions[i,j]),probability=float(probabilities[i,j]),
                         error='FALSE_PASS' if decisions[i,j]==1 else 'FALSE_REJECT'))
+        if cohort.get('numerical_variant_counts'):
+            from train_sim5090_screening_v2 import metrics
+            variants = sorted({cohort['episodes'][i]['numerical_variant'] for i in test_ids})
+            for variant in variants:
+                ids = [i for i in test_ids if cohort['episodes'][i]['numerical_variant']==variant]
+                for j,target in enumerate(('left','right','overall')):
+                    m = metrics(labels[ids,j],probabilities[ids,j],decisions[ids,j])
+                    if result['method']=='M0':
+                        m.update(brier='',ece='')
+                    numerical_results.append(dict(identity,numerical_variant=variant,target=target,
+                        configurations=len({cohort['episodes'][i]['group'] for i in ids}),**m))
         for sid in sorted({cohort['episodes'][i]['scene_id'] for i in test_ids}):
             ids = [i for i in test_ids if cohort['episodes'][i]['scene_id']==sid and labels[i,0]!=labels[i,1]]
             chosen = [i for i in ids if decisions[i,int(np.argmax(probabilities[i,:2]))]==1]
@@ -126,6 +138,7 @@ def summarize(run, cohort_path):
         csv_report(name, rows)
     csv_report('METHOD_ERROR_CASES.csv',errors)
     csv_report('PER_SCENE_SIDE_CHOICE.csv',scene_choices)
+    csv_report('PER_NUMERICAL_VARIANT_RESULTS.csv',numerical_results)
     aggregates = []
     for method in ('M0','M1','M2','M3','M4','M5','M6'):
         selected = [r for r in results if r['method']==method and r['view']==PRIMARY]
@@ -173,6 +186,7 @@ def summarize(run, cohort_path):
         cohort_path=str(cohort_path.relative_to(ROOT)),cohort_sha256=sha(cohort_path),
         training_manifest_path=str(manifest_path.relative_to(ROOT)),training_manifest_sha256=sha(manifest_path),
         episodes=len(cohort['episodes']),role_counts=cohort['role_counts'],
+        numerical_variant_counts=cohort.get('numerical_variant_counts'),
         primary_view=PRIMARY,method_initialization_summary=aggregates,
         evaluated_model_jobs=len(results),methods_trained=len({r['method'] for r in results if r['method']!='M0'}),
         evaluated_jobs_by_view=dict(Counter(r['view'] for r in results)),

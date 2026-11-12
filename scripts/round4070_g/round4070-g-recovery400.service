@@ -7,7 +7,7 @@ WorkingDirectory=/home/ivy/curtein/round4070-g-5090
 Environment=OPENBLAS_NUM_THREADS=1
 Environment=OMP_NUM_THREADS=1
 Environment=MKL_NUM_THREADS=1
-ExecStart=/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u scripts/round4070_g/run_sim5090_recovery400.py --manifest-version 4
+ExecStart=/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u scripts/round4070_g/run_sim5090_recovery400.py --manifest-version 5
 ExecStopPost=/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u scripts/round4070_g/finalize_sim5090_service.py
 StandardOutput=append:/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/logs/recovery400_service.log
 StandardError=inherit

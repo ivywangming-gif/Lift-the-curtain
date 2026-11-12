@@ -37,6 +37,8 @@ def stats():
 
 
 def build_plan():
+    if PLAN.name=='recovery400_manifest_v5.json':
+        return solver_order_plan()
     if PLAN.name=='recovery400_manifest_v4.json':
         return balanced_plan()
     if PLAN.name=='recovery400_manifest_v3.json':
@@ -200,6 +202,61 @@ def balanced_plan():
     return plan
 
 
+def solver_order_plan():
+    parent = OUT/'recovery400_manifest_v4.json'
+    plan = read(parent)
+    replay = [('confirm195_wall',7),('confirm215_wall',6),('confirm305_wall',3)]
+    additions = []
+    def job(profile,seed,pilot=False):
+        fixture = PROFILES[profile]
+        config = 'solverorder_'+profile
+        plan['new_profile_roles'][config] = fixture['role']
+        return dict(config=config,seed=seed,run_id=f'paired_{config}_s{seed}_order1',
+            scene_id=fixture['scene_id'],plane=fixture['plane'],
+            entry='sim5090_g1_solver_order_v1.py',budget='RECOVERY400_INCREMENT_V1',
+            extra=['--recovery-profile',profile],technical_replay=pilot)
+    for profile,seed in replay:
+        original = OUT/'g1'/f'paired_{profile}_s{seed}_recovery1'
+        summary = read(original/'summary.json')
+        if summary.get('followup_hard_stop')!='FOLLOWUP_JOINT_VELOCITY_LIMIT':
+            raise ValueError('Solver replay requires the original recorded velocity failure')
+        additions.append(job(profile,seed,True))
+    profiles = [f'confirm{d}_{condition}' for d in (195,215,235,265,285,305,315)
+        for condition in ('wall','open')]
+    profiles += ['mirror175_left','mirror200_left','mirror225_left','mirror225_right','mirror275_left']
+    for seed in range(11,31):
+        for profile in profiles:
+            additions.append(job(profile,seed))
+    plan['jobs'] = additions+plan['jobs']
+    plan.update(id='SIM5090_RECOVERY400_V5',parent_manifest_sha256=sha(parent),
+        technical_pilot_run_ids=[j['run_id'] for j in additions if j['technical_replay']],
+        extension_reason='All existing hidden-wall configurations were quarantined after UNKNOWN '
+            'or actual joint-velocity stops. Replay three recorded velocity failures with the '
+            'PhysX107.3 supported contact-last solver order, then admit this numerical variant '
+            'only after all three pass unchanged full physical audits. Old failures remain invalid.',
+        scheduling_policy='First complete the three technical replays; require all three valid '
+            'before further solver-order jobs. Prioritize eligible hidden walls until BLOCKED120, '
+            'then collect paired open/wall and mirrored fixtures in the existing matrix.',
+        incremental_budget_changed=False,
+        physical_group_policy='Solver order is not an independent physical configuration. '
+            'Identical geometry/material remains in the same group and reserved split.',
+        numerical_variant='SIM5090_ARTICULATION_CONTACT_LAST_V1',
+        technical_evidence={f'paired_{p}_s{s}_recovery1':sha(OUT/'g1'/f'paired_{p}_s{s}_recovery1'/'summary.json')
+            for p,s in replay})
+    write(PLAN,plan)
+    write(REPORT/'RECOVERY400_SOLVER_ORDER_V5.json',dict(id=plan['id'],
+        parent_manifest_sha256=plan['parent_manifest_sha256'],manifest_sha256=sha(PLAN),
+        extension_reason=plan['extension_reason'],scheduling_policy=plan['scheduling_policy'],
+        physical_group_policy=plan['physical_group_policy'],unchanged_limits=plan['limits'],
+        incremental_budget_changed=False,added_jobs=len(additions),
+        technical_pilot_run_ids=plan['technical_pilot_run_ids'],technical_evidence=plan['technical_evidence'],
+        runtime_support='Installed omni.physx.bundle107.3.26 changelog: flag introduced107.3.24; '
+            'installed IsaacLab PhysxCfg exposes solve_articulation_contact_last.',
+        documentation='https://docs.omniverse.nvidia.com/kit/docs/omni_physics/107.3/'
+            'dev_guide/guides/articulation_stability_guide.html#articulation-solver-order'))
+    return plan
+
+
 def budget_used(plan):
     counts = Counter()
     for path in (OUT/'logs').glob('paired_*_launch.json'):
@@ -265,7 +322,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--collect-only',action='store_true')
     parser.add_argument('--prepare-only',action='store_true')
-    parser.add_argument('--manifest-version',type=int,choices=(1,2,3,4),default=1)
+    parser.add_argument('--manifest-version',type=int,choices=(1,2,3,4,5),default=1)
     args = parser.parse_args()
     PLAN = OUT/f'recovery400_manifest_v{args.manifest_version}.json'
     STATE = OUT/f'recovery400_state_v{args.manifest_version}.json'
@@ -290,6 +347,8 @@ def main():
     if args.manifest_version>=3:
         pinned_names += ['sim5090_g1_rigid_recovery_v2.py','sim5090_rigid_recovery_profiles_v2.py',
             'audit_sim5090_rigid_recovery_v2.py']
+    if args.manifest_version>=5:
+        pinned_names += ['sim5090_g1_solver_order_v1.py','audit_sim5090_solver_order_v1.py']
     pinned = {n:sha(HERE/n) for n in pinned_names}
     archive = OUT/'queue_sources'/(sha(__file__)+'.py')
     if not archive.exists():
@@ -329,7 +388,10 @@ def main():
     pending_jobs = list(plan['jobs'])
     while pending_jobs:
         job_index = 0
-        if args.manifest_version>=4 and stats()['overall'].get('BLOCKED',0)<plan['target_each_overall_class']:
+        pilots = plan.get('technical_pilot_run_ids',[])
+        pilot_pending = any(n not in state['completed'] for n in pilots)
+        if (args.manifest_version>=4 and not pilot_pending
+                and stats()['overall'].get('BLOCKED',0)<plan['target_each_overall_class']):
             used = budget_used(plan)
             job_index = next((i for i,j in enumerate(pending_jobs) if j['config'].endswith('_wall')
                 and j['run_id'] not in state['completed'] and j['config'] not in state['quarantined']
@@ -345,6 +407,11 @@ def main():
         if name in state['completed']:
             continue
         root = OUT/'g1'/name
+        if (job['entry']=='sim5090_g1_solver_order_v1.py' and not job.get('technical_replay')
+                and not all(state['completed'].get(n,{}).get('fully_labeled') for n in pilots)):
+            state['completed'][name] = dict(status='DEFERRED_SOLVER_REPAIR_NOT_VALIDATED',
+                reason='All three actual replay runs must pass unchanged physics gates')
+            continue
         if not root.exists() and (job.get('collection_control_only') or c in state.get('deferred',{})):
             state['completed'][name] = dict(status='DEFERRED_OBSERVABILITY_CONTROL'
                 if args.manifest_version>=4 else 'DEFERRED_NO_CONTACT_CONTROL',
@@ -395,7 +462,8 @@ def main():
                         and not (root/'episode_labels_paired_v1.json').exists()):
                     with (OUT/'logs'/(name+'_independent_audits.log')).open('a') as log:
                         rigid = root/'recovery_rigid_v1.json'
-                        auditor = ('audit_sim5090_rigid_recovery_v2.py' if rigid.exists() and
+                        auditor = ('audit_sim5090_solver_order_v1.py' if (root/'solver_order_variant_v1.json').exists() else
+                            'audit_sim5090_rigid_recovery_v2.py' if rigid.exists() and
                             read(rigid)['id']=='SIM5090_FINITE_RIGID_RECOVERY_V2' else
                             'audit_sim5090_rigid_recovery_v1.py' if rigid.exists() else 'audit_sim5090_recovery_v1.py')
                         audited = subprocess.run([sys.executable,'-u',str(HERE/auditor),

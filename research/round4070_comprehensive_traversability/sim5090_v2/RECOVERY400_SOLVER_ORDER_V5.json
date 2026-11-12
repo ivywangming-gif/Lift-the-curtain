@@ -1,0 +1,27 @@
+{
+  "id": "SIM5090_RECOVERY400_V5",
+  "parent_manifest_sha256": "ab988ef33282b0dd94d6b437a11b44cb1466971659890b9f1171b8155e56d93c",
+  "manifest_sha256": "c6031820c5212c18449f72a8bb94975651188b031be62c0079998c1a8e6051d9",
+  "extension_reason": "All existing hidden-wall configurations were quarantined after UNKNOWN or actual joint-velocity stops. Replay three recorded velocity failures with the PhysX107.3 supported contact-last solver order, then admit this numerical variant only after all three pass unchanged full physical audits. Old failures remain invalid.",
+  "scheduling_policy": "First complete the three technical replays; require all three valid before further solver-order jobs. Prioritize eligible hidden walls until BLOCKED120, then collect paired open/wall and mirrored fixtures in the existing matrix.",
+  "physical_group_policy": "Solver order is not an independent physical configuration. Identical geometry/material remains in the same group and reserved split.",
+  "unchanged_limits": {
+    "PARAMETER_DR_BUDGET_V1": 400,
+    "PARAMETER_DR_BUDGET_V2": 80,
+    "RECOVERY400_INCREMENT_V1": 400
+  },
+  "incremental_budget_changed": false,
+  "added_jobs": 383,
+  "technical_pilot_run_ids": [
+    "paired_solverorder_confirm195_wall_s7_order1",
+    "paired_solverorder_confirm215_wall_s6_order1",
+    "paired_solverorder_confirm305_wall_s3_order1"
+  ],
+  "technical_evidence": {
+    "paired_confirm195_wall_s7_recovery1": "6fa0ce995ccb820be0bd97d67fdd4c58aa053034b66d5457674995957bcec4d0",
+    "paired_confirm215_wall_s6_recovery1": "ce8bceb9ebdf398023a335ee58c8678b12a3960bbd14de278fd1c626bd6c8efe",
+    "paired_confirm305_wall_s3_recovery1": "971c92dd32fd1e1f95f89e59a8e37b658e9e0e6f36b1173955872a388f719a5d"
+  },
+  "runtime_support": "Installed omni.physx.bundle107.3.26 changelog: flag introduced107.3.24; installed IsaacLab PhysxCfg exposes solve_articulation_contact_last.",
+  "documentation": "https://docs.omniverse.nvidia.com/kit/docs/omni_physics/107.3/dev_guide/guides/articulation_stability_guide.html#articulation-solver-order"
+}
