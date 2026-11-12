@@ -280,6 +280,7 @@
     "M6"
   ],
   "statistical_winner_established": false,
+  "observability_audit": null,
   "selection_split": "test",
   "ranking_scope": "Descriptive test primary-view coverage at each calibration-chosen operating point, requiring all five seeds and all three targets to satisfy empirical test false-pass/reject <=5%; no population risk guarantee. Selection uses this exploratory test and needs new independent confirmation.",
   "limitations": [
@@ -287,10 +288,11 @@
     "Abstentions count against coverage-aware balanced accuracy.",
     "M0 scores are fixed three-valued decisions; Brier/ECE are not reported as probability calibration.",
     "Left-then-right action order and unexposed solver caches limit causal interpretation of side differences.",
+    "Physical configuration separation does not guarantee new causal-history tensors. Identical inputs with conflicting labels and cross-split input equivalence are reported separately; no contact truth is added and no difficult label is removed.",
     "Perfect observed predictions can produce a degenerate bootstrap interval; this does not establish zero population risk. Configuration class counts and assumption-dependent binomial bounds are reported separately in CONFIGURATION_RISK_LIMITS.csv.",
     "No asymmetric test outcomes means left/right choice cannot be assessed."
   ],
-  "source_sha256": "3d248bda82cad170475542e8b0b1bcdd8fd996bbd95b6abec49ddb7da598df38",
+  "source_sha256": "37b3289306f3fe29ccad88160f57c14526f15370b7cd97ed0d700f4e8b072263",
   "raw_results": [
     {
       "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/exploratory01/M0_left_only_0/result.json",

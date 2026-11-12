@@ -102,3 +102,148 @@ The inherited mesh:v2 and pleat/stretch:tracev2 quarantines were corrected using
 their existing six complete audited repetitions each. Old crashed versions stay
 invalid; any new failure in a repaired namespace quarantines it again. Historical
 raw files, frozen probe/FALCON/E1 and old cohort01 are unchanged.
+
+## Continued execution and observed information limit
+
+At 2026-11-12T05:18:14Z the live checkpoint contains 165 complete episodes,
+61 physical configurations, overall P/B 114/51 and 18 asymmetric episodes.
+This is 27 additional complete episodes since the 138-episode baseline, still
+235 below the collection target. The complete labels cover 15 nonempty scene
+IDs and the EMPTY reference. Configuration count is not scene-matrix coverage.
+No new 400-cohort training has run; the earlier 155 jobs use the old cohort121.
+
+The far finite A02 fixtures exposed a reproducible information limitation:
+their seed=1 causal probe histories were byte-identical although the subsequent
+legal left/right actions gave opposite labels. Physical validity and label
+validity are retained; these are no-contact controls, not evidence that the
+frozen history can distinguish sides. The 162-episode audit found six conflicting
+history cells containing 40 episodes. It changes neither labels nor inputs.
+Different histories likewise do not, by themselves, prove useful information.
+
+Manifest V3 preserves V1/V2, inherits their completed records and quarantines,
+and adds 120 closer A02 alternatives under the same incremental 400-start ledger.
+The original DR400/DR80 counters are not reset. Further far rigid repetitions
+are deferred explicitly. New static planes 0.376--0.381 m are actual geometry
+changes; the probe, FALCON, STOP/retract, observation cutoff, followups and
+acceptance checks are unchanged. Roles were reserved before model inference.
+The V3 raw manifest SHA256 is
+`33d42f2954196b10be87ebd9bd840e30e5b08a00c01d3da8a952cf8141cd9ac4`.
+
+`paired_nearboard376_right_s1_rigidrecovery2` actually completed Kit/PhysX,
+native hand contact, coordinated STOP, verified bilateral return and both legal
+actions. Independent labels are left PASSABLE, right BLOCKED. Its raw process
+took 108.86 seconds. The native sensor logged 251 contact/proximity records;
+three exceeded the frozen 0.05 N force threshold. First positive force was at
+step2410, whereas the common history ended at step2400, about 50 ms earlier.
+Therefore this run does not establish direct contact force inside the frozen
+model window. Contact truth remains diagnostic-only. The separately saved
+observability audit records exact-history conflicts and native rigid-contact
+timing without claiming that absent rigid-force records imply absent cloth or
+proprioceptive information. No cutoff is moved to improve results.
+
+The corresponding left fixtures at 0.376 and 0.377 m retained left UNKNOWN and
+right PASSABLE; they are excluded from complete supervised counts and isolated
+from further collection. Contact refusal is not converted to BLOCKED. Other
+independent profiles continue. New no-contact controls defer their repetitions.
+
+Thirty closed new native stages, including the first four closer fixtures, were
+reopened in `outputs/round4070_comprehensive_traversability/sim5090_v2/`
+`recovery_native_reopen04.json`; geometry bounds and all39 robot bodies were
+checked. Readback SHA256 is
+`21f5e018a96cbc9b37a254978857645405971aa8760d79f29a3f96dcc50e0295`.
+This attribute check is separate from physical acceptance; resolver/visual
+warnings remain in the readback log.
+
+The graceful V2 stop also produced an immutable raw index covering 32,046 files
+and 68,715,574,444 logical bytes through that closed checkpoint:
+`raw_evidence_recovery_20261112T050222Z.json`, SHA256
+`206e96e2dfcbb708cba4a0da1ff0a10295c87c1ebb85c514ccca542011d56811`.
+All indexed bytes were reverified, including 1,691 historical V1 files with
+zero changes. Later V3 runs retain their individual outcome/history/source
+hashes; the service stop hook will append another full index. Raw files stay
+outside Git.
+
+Current service execution uses V3. It continues actual collection and only then
+freezes the enlarged group split, audits observability and runs the existing
+155 M0--M6/view/initialization combinations. Validation selects candidates at
+Calibration-chosen thresholds; new Test configurations remain confirmation.
+
+```bash
+systemctl --user status round4070-g-recovery400.service --no-pager
+systemctl --user start round4070-g-recovery400.service
+```
+
+The exact direct resume command, when the service is inactive, is:
+
+```bash
+env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u \
+  scripts/round4070_g/run_sim5090_recovery400.py --manifest-version 3
+```
+
+Earlier sections are dated milestones. The live checkpoint and V3 raw state
+hold subsequent actual counts, source hashes, active jobs and remaining work.
+
+## V4 negative priority and training compatibility
+
+The V3 geometry check reached 170 complete episodes, 66 configurations,
+P/B119/51 and 23 asymmetric episodes. Closer rigid fixtures also produced
+identical histories before some post-cutoff contacts. V4 therefore retains all
+rigid labels/controls but defers their unlaunched repetitions, and prioritizes
+eligible existing hidden-wall tasks until BLOCKED reaches120. It then resumes
+the existing order. No jobs or startup budget are added by V4. Its manifest
+SHA256 is `ab988ef33282b0dd94d6b437a11b44cb1466971659890b9f1171b8155e56d93c`.
+The latest execution entry is now:
+
+```bash
+env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u \
+  scripts/round4070_g/run_sim5090_recovery400.py --manifest-version 4
+```
+
+Another actual compatibility check found two complete histories of401 samples
+among171 complete exports; the others had400. Both lengths satisfy the frozen
+200Hz, at-most2s observation contract. The original training entry requires
+equal lengths and would fail on this cohort. It is retained unchanged.
+`train_sim5090_screening_v2.py` preserves every real sample and the original
+M0--M6 architectures, budgets, seeds and views. GRU uses packed actual lengths;
+the unchanged CNN runs on each actual length before output padding, so GroupNorm
+never sees padding. Pooling, contrastive candidates, predictions and time
+permutations use actual lengths. E1 continues using original unpadded arrays.
+Equal-length loss and CNN outputs match the original implementation. Seven
+focused length/observation checks pass, including padding invariance and finite
+gradients; all171 actual exports loaded with their original sample counts and
+all five views excluded padded samples. No new model fit is claimed by this check.
+
+The read-only audit of old cohort121 found six test episodes whose exact history
+tensors also occur in development splits. This does not change the frozen old
+results or labels, but narrows their interpretation. The new frozen cohort audit
+will explicitly report cross-split tensor equivalence in addition to physical
+configuration separation. Ambiguous or previously seen histories are not
+silently dropped or moved between roles to improve scores.
+
+After the training compatibility repair, V4 resumed actual Kit collection at
+172 complete episodes, 66 physical configurations, P/B119/53 and23 asymmetric
+episodes. `paired_confirm235_wall_s2_recovery1` was launched by the live user
+service after the completed `confirm195` and `confirm215` seed2 runs each added
+a fully audited both-BLOCKED episode. Pinned sources were rechecked after resume.
+No new400-cohort model result exists. Remaining gaps at this checkpoint are
+228 complete episodes, one PASSABLE and67 BLOCKED to the class minima.
+
+The closed172 checkpoint raw index is
+`raw_evidence_recovery_20261112T054023Z.json`, SHA256
+`e7ff85f52e732b9070ec35ff29f194a9958bfbda2803cef27eee2a02e1b22f04`:
+34,139 files, 69,933,736,936 logical bytes, all reverified, with the1691 historical
+V1 files unchanged. The later observability snapshot records172 episodes,
+133 distinct float32 legal-history tensors and44 episodes in six conflicting
+history cells. These are empirical ambiguity diagnostics, not population-risk
+estimates. Rigid-contact timing reports eight episodes whose first positive
+probe force occurs after the frozen cutoff; deformable feedback is not measured
+by that rigid contact counter.
+
+Implementation commit `d723c97` preserves the original trainer and frozen physical
+sources. The new trainer source SHA256 is
+`a8ca596d3e58cacab78e3f1de08343b03194e08e7f4ab51b1402d171d9fa9c00`.
+The service remains a user service without boot enablement/linger; after host
+reboot or logout, start the same service to resume its real remaining queue.
+No Git push was performed.

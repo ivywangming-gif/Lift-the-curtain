@@ -1,10 +1,10 @@
 {
   "schema": "round4070-g.sim5090.progress.v2",
-  "generated_utc": "2026-11-12T04:33:09Z",
+  "generated_utc": "2026-11-12T05:42:58Z",
   "completion": "IN_PROGRESS_NOT_COMPLETE",
   "phase": "RECOVERY400_ACTUAL_COLLECTION",
-  "g1_new_launches": 264,
-  "g1_new_recorded_control_steps": 1234840,
+  "g1_new_launches": 298,
+  "g1_new_recorded_control_steps": 1391680,
   "physics_only_launches": 135,
   "physics_only_pass_runs": 96,
   "physics_scene_status_counts": {
@@ -53,43 +53,43 @@
   ],
   "measured_nominal_D_PROBE_m": 0.1,
   "measured_probe_contract_sha256": "ca1c327b92903446a958954a216fe48a60ac3e5a5c87665df07fa5ead57166aa",
-  "fully_labeled_bimanual_episodes": 152,
-  "fully_labeled_physical_configurations": 50,
+  "fully_labeled_bimanual_episodes": 172,
+  "fully_labeled_physical_configurations": 66,
   "fully_labeled_overall_counts": {
-    "PASSABLE": 103,
-    "BLOCKED": 49
+    "PASSABLE": 119,
+    "BLOCKED": 53
   },
   "fully_labeled_matrix_category_counts": {
-    "A_CONTROL": 64,
-    "B_HIDDEN_WALL": 21,
+    "A_CONTROL": 80,
+    "B_HIDDEN_WALL": 34,
     "E_MATERIAL_STRUCTURE": 28,
     "D_PHYSICAL_PARAMETER": 30
   },
   "fully_labeled_overall_class_configurations": {
-    "PASSABLE": 30,
-    "BLOCKED": 13
+    "PASSABLE": 46,
+    "BLOCKED": 20
   },
-  "formal_valid_labeled_bimanual_episodes": 152,
+  "formal_valid_labeled_bimanual_episodes": 172,
   "formal_screening_cohort_ready": false,
   "train_physical_configurations": 10,
   "test_physical_configurations": 4,
   "formal_episode_count_scope": "Technically valid three-target episodes, not a claim of 400-episode statistical sufficiency; partial candidate supervision separate",
-  "eligible_candidate_supervised_bilateral_episodes": 179,
+  "eligible_candidate_supervised_bilateral_episodes": 214,
   "eligible_candidate_label_counts": {
-    "BLOCKED": 110,
-    "PASSABLE": 212
+    "BLOCKED": 154,
+    "PASSABLE": 232
   },
-  "eligible_candidate_physical_configurations": 56,
-  "prospective_candidate_episodes": 177,
+  "eligible_candidate_physical_configurations": 84,
+  "prospective_candidate_episodes": 212,
   "exploratory_target": 120,
   "formal_screening_target": 400,
   "desired_target": 600,
   "methods_trained": 6,
   "ppo_runs": 0,
   "method_recommendation": null,
-  "actual_followup_action_launches": 373,
-  "actual_followup_physics_steps": 1143391,
-  "independently_validated_pilot_candidate_outcomes": 323,
+  "actual_followup_action_launches": 442,
+  "actual_followup_physics_steps": 1332648,
+  "independently_validated_pilot_candidate_outcomes": 387,
   "partial_label_pilot_exports": 19,
   "partial_label_pilot_physical_configurations": 8,
   "partial_label_candidate_counts": {
@@ -108,7 +108,7 @@
     "gpu_mib": 5063.0,
     "process_rss_mib": 5481.4765625
   },
-  "raw_v2_size_bytes": 63198787106,
+  "raw_v2_size_bytes": 69971429141,
   "videos": [
     {
       "run_id": "light_followup_v35_a2",
@@ -291,22 +291,22 @@
       "physics_steps_called": 0
     }
   ],
-  "paired_exports": 160,
-  "paired_actual_probe_launches": 177,
+  "paired_exports": 195,
+  "paired_actual_probe_launches": 211,
   "paired_native_process_exits_with_code": {
-    "1": 73,
-    "0": 96,
+    "1": 99,
+    "0": 105,
     "-11": 2
   },
-  "paired_recorded_child_exits": 171,
-  "paired_closed_runs": 175,
+  "paired_recorded_child_exits": 206,
+  "paired_closed_runs": 210,
   "paired_overall_label_counts": {
-    "LABEL_UNKNOWN": 14,
-    "PASSABLE": 106,
-    "BLOCKED": 40
+    "LABEL_UNKNOWN": 16,
+    "PASSABLE": 126,
+    "BLOCKED": 53
   },
-  "paired_physical_configurations": 56,
-  "paired_candidate_side_disagreement": 7,
+  "paired_physical_configurations": 84,
+  "paired_candidate_side_disagreement": 23,
   "pilot_scope": "Single-candidate histories retain the opposite UNKNOWN mask. Shared-probe episodes use actual explicit-state branches and count once, never twice; unexposed solver state is not serialized.",
   "blocking_technical_gaps": [
     "More independent physical configurations/families and class-balanced candidate labels are needed",
@@ -314,7 +314,7 @@
     "Cloth contact-force identity and continuous-time penetration remain unverified; current geometry evidence is discrete 200 Hz"
   ],
   "administrative_approvals_required": false,
-  "resume_command": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u scripts/round4070_g/run_sim5090_recovery400.py --manifest-version 2",
+  "resume_command": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u scripts/round4070_g/run_sim5090_recovery400.py --manifest-version 4",
   "freeze_exploratory_cohort_command": "/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python scripts/round4070_g/freeze_sim5090_cohort.py --name exploratory_cohort01",
   "screening_resume_command": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u scripts/round4070_g/train_sim5090_screening.py --cohort outputs/round4070_comprehensive_traversability/sim5090_v2/exploratory_cohort01.json --run outputs/round4070_comprehensive_traversability/sim5090_v2/screening/exploratory01",
   "depth_sweep_resume_command": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u scripts/round4070_g/run_sim5090_probe_sweep.py",
@@ -1195,34 +1195,34 @@
     ]
   },
   "collection_target_gaps": {
-    "complete_episodes_to_400": 248,
+    "complete_episodes_to_400": 228,
     "overall_episodes_to_120_per_class": {
-      "PASSABLE": 17,
-      "BLOCKED": 71
+      "PASSABLE": 1,
+      "BLOCKED": 67
     },
     "independent_configurations_to_15_per_class": {
       "PASSABLE": 0,
-      "BLOCKED": 2
+      "BLOCKED": 0
     },
     "matrix_categories_to_five": 1,
     "caveat": "Matrix categories describe the existing matrix; geometric family coverage and asymmetric candidate labels still require inspection. Meeting numerical targets does not prove statistical power."
   },
   "previous_138_stop_reason": "Finite seed=1 queues exhausted; 400 was only a stop ceiling. Budgets were not exhausted. Individual physical failures were quarantined.",
   "recovery400": {
-    "raw_state_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/recovery400_state_v2.json",
-    "raw_state_sha256": "4cc227e7bfd740a722e5c14953fa2b4b86a69ff59b88af3536167666ad0b0f0c",
+    "raw_state_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/recovery400_state_v4.json",
+    "raw_state_sha256": "bb541101d051f8671988cfb2d5db8231afb931820c2384897289fc1f4c54ffea",
     "status": "RUNNING",
-    "active": "paired_dr07_wall_s2_dr1",
+    "active": "paired_confirm235_wall_s2_recovery1",
     "actual": {
-      "complete": 152,
+      "complete": 172,
       "overall": {
-        "PASSABLE": 103,
-        "BLOCKED": 49
+        "PASSABLE": 119,
+        "BLOCKED": 53
       },
-      "configurations": 50,
-      "asymmetric": 7
+      "configurations": 66,
+      "asymmetric": 23
     },
-    "remaining_jobs": 829,
+    "remaining_jobs": 924,
     "quarantined": {
       "wall02": "FOLLOWUP_JOINT_VELOCITY_LIMIT",
       "wall08": "FOLLOWUP_JOINT_VELOCITY_LIMIT",
@@ -1252,23 +1252,65 @@
       "mirror200_right": "AUDIT_OR_EXPORT_FAILED",
       "mirror225_right": "FOLLOWUP_JOINT_VELOCITY_LIMIT",
       "mirror275_left": "FOLLOWUP_JOINT_VELOCITY_LIMIT",
-      "confirm185_wall": "Candidate UNKNOWN"
+      "confirm185_wall": "Candidate UNKNOWN",
+      "dr08_wall": "FOLLOWUP_JOINT_VELOCITY_LIMIT",
+      "finiteboard460_left": "Candidate UNKNOWN",
+      "nearboard376_left": "Candidate UNKNOWN",
+      "nearboard377_left": "Candidate UNKNOWN",
+      "nearboard380_left": "Candidate UNKNOWN"
     },
+    "deferred": {},
     "budget_used": {
-      "RECOVERY400_INCREMENT_V1": 17,
-      "PARAMETER_DR_BUDGET_V1": 24,
-      "PARAMETER_DR_BUDGET_V2": 4
+      "RECOVERY400_INCREMENT_V1": 39,
+      "PARAMETER_DR_BUDGET_V1": 26,
+      "PARAMETER_DR_BUDGET_V2": 5
     }
   },
   "old_external16_scope": "Already used for method selection; development evidence, not blind test",
   "screening400_evaluated_jobs": 0,
+  "screening400_cohort_ready": false,
+  "probe_observability": {
+    "schema": "round4070-g.sim5090.observability.v1",
+    "episodes": 167,
+    "distinct_model_history_tensors": 130,
+    "conflicting_history_cells": 6,
+    "episodes_in_conflicting_history_cells": 42,
+    "deterministic_full_coverage_bounds": {
+      "left": {
+        "maximum_correct_at_full_coverage": 154,
+        "episodes": 167,
+        "empirical_accuracy_ceiling": 0.9221556886227545
+      },
+      "right": {
+        "maximum_correct_at_full_coverage": 157,
+        "episodes": 167,
+        "empirical_accuracy_ceiling": 0.9401197604790419
+      },
+      "overall": {
+        "maximum_correct_at_full_coverage": 158,
+        "episodes": 167,
+        "empirical_accuracy_ceiling": 0.9461077844311377
+      }
+    },
+    "test_history_novelty_status": "NOT_YET_FROZEN",
+    "episodes_with_recorded_native_force_in_history": 0,
+    "episodes_with_first_native_probe_force_after_cutoff": 6,
+    "contact_timing_scope": "Diagnostic rigid native contact records only; this does not measure all deformable interactions. Zero rigid-force records do not imply zero cloth or proprioceptive information. Contact truth never enters model inputs. The frozen common cutoff is retained, including its exclusion of STOP/retract samples.",
+    "cohort_sha256": null,
+    "source_sha256": "16d74fa96f530c4a6247d99c6f7f0439820527a6eaf130e9fd26206d9f34c962",
+    "scope": "Float32 neural histories before train-only normalization/clipping, with invalid values masked, validity masks and ordered feature contracts. Equal hashes imply equal inputs for the same view; clipping can collapse additional distinct histories. no scene, outcome, contact truth or followup input is added. Labels are not changed. Ceilings describe this empirical multiset for deterministic full-coverage decisions, not population risk or an assertion that different histories are informative. Abstention can avoid errors at reduced coverage. Equal histories across configurations are not evidence of independent proprioceptive information or bilateral benefit. Configuration-disjoint test results are not automatically novel-history results; shared input histories across roles are listed without moving or excluding episodes.",
+    "identical_history_cells_across_splits": 0,
+    "test_episodes_with_history_seen_in_development": 0,
+    "raw_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/probe_observability_20261112T0522Z.json",
+    "raw_sha256": "f440191c7870c06fdadae8ccbee7e8ddc2d332542dbabc0ab420d8b2c4acbc03"
+  },
   "recovery_native_readback": {
-    "raw_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/recovery_native_reopen02.json",
-    "sha256": "3cffc5ed1dc955dfc32ecb01f43f496ede5c424ddebc13406a7197cc3cb6403f",
+    "raw_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/recovery_native_reopen04.json",
+    "sha256": "21f5e018a96cbc9b37a254978857645405971aa8760d79f29a3f96dcc50e0295",
     "source_sha256": "71f49829bcd5c66a943eedf842761c910d8f264fd3af7634d2a5e3a0e4561277",
-    "runs_reopened": 9,
+    "runs_reopened": 30,
     "scope": "CPU USD attribute readback, not a physics acceptance or portable full asset reconstruction. CPU resolver may not resolve remote Ground or three pre-existing sensor visual references. Actual physics labels and all failed branches remain unchanged."
   },
-  "aggregate_fields_last_rebuilt_utc": "2026-11-12T03:51:48Z",
+  "aggregate_fields_last_rebuilt_utc": "2026-11-12T05:41:21Z",
   "live_update_scope": "Current complete labels, groups, queue and launch budgets. Other aggregate fields retain aggregate_fields_last_rebuilt_utc until the full reporter runs."
 }

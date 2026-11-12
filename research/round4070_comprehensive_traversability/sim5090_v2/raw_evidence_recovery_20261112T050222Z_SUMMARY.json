@@ -1,0 +1,13 @@
+{
+  "schema": "round4070-g.sim5090.raw-index.v2",
+  "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/raw_evidence_recovery_20261112T050222Z.json",
+  "indexer_sha256": "37ef270bf486df2e78c58b7dbdc56461e5f5c7f243deca64e63733771f198493",
+  "sha256": "206e96e2dfcbb708cba4a0da1ff0a10295c87c1ebb85c514ccca542011d56811",
+  "files": 32046,
+  "bytes": 68715574444,
+  "reverified_all": true,
+  "historical_v1_index_sha256": "76f85d1f6b2f525b0e8dd191f7dffda78c4e05643f806a7965c22b4a4a918df1",
+  "historical_v1_files_verified": 1691,
+  "historical_v1_changed": 0,
+  "scope": "Immutable run folders and launch records at this checkpoint; mutable queue state and aggregate logs excluded. Large raw trials, ONNX, NPZ and MP4 stay outside Git; no historical file recreated."
+}

@@ -1,0 +1,1589 @@
+{
+  "id": "SIM5090_RECOVERY400_V3",
+  "parent_manifest_sha256": "791436b9504040243af8060bf31a3e7b9b3080d2b234512fd65d1e6af18b6eaf",
+  "manifest_sha256": "33d42f2954196b10be87ebd9bd840e30e5b08a00c01d3da8a952cf8141cd9ac4",
+  "extension_reason": "Far A02 mirrors produced byte-identical frozen probe histories with opposite side labels and no probe hand contact. Preserve them as valid no-contact controls, defer further far repetitions, test closer geometry without changing the probe.",
+  "observability_scope": "Physical labels remain unchanged. Identical causal histories with different labels cannot establish side-choice information. No-contact closer fixtures also defer repetitions rather than being called physically invalid.",
+  "incremental_budget_changed": false,
+  "unchanged_limits": {
+    "PARAMETER_DR_BUDGET_V1": 400,
+    "PARAMETER_DR_BUDGET_V2": 80,
+    "RECOVERY400_INCREMENT_V1": 400
+  },
+  "added_jobs": [
+    {
+      "config": "nearboard376_right",
+      "seed": 1,
+      "run_id": "paired_nearboard376_right_s1_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.376",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard376_right"
+      ]
+    },
+    {
+      "config": "nearboard376_left",
+      "seed": 1,
+      "run_id": "paired_nearboard376_left_s1_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.376",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard376_left"
+      ]
+    },
+    {
+      "config": "nearboard377_right",
+      "seed": 1,
+      "run_id": "paired_nearboard377_right_s1_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.377",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard377_right"
+      ]
+    },
+    {
+      "config": "nearboard377_left",
+      "seed": 1,
+      "run_id": "paired_nearboard377_left_s1_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.377",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard377_left"
+      ]
+    },
+    {
+      "config": "nearboard378_right",
+      "seed": 1,
+      "run_id": "paired_nearboard378_right_s1_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.378",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard378_right"
+      ]
+    },
+    {
+      "config": "nearboard378_left",
+      "seed": 1,
+      "run_id": "paired_nearboard378_left_s1_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.378",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard378_left"
+      ]
+    },
+    {
+      "config": "nearboard379_right",
+      "seed": 1,
+      "run_id": "paired_nearboard379_right_s1_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.379",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard379_right"
+      ]
+    },
+    {
+      "config": "nearboard379_left",
+      "seed": 1,
+      "run_id": "paired_nearboard379_left_s1_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.379",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard379_left"
+      ]
+    },
+    {
+      "config": "nearboard380_right",
+      "seed": 1,
+      "run_id": "paired_nearboard380_right_s1_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.380",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard380_right"
+      ]
+    },
+    {
+      "config": "nearboard380_left",
+      "seed": 1,
+      "run_id": "paired_nearboard380_left_s1_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.380",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard380_left"
+      ]
+    },
+    {
+      "config": "nearboard381_right",
+      "seed": 1,
+      "run_id": "paired_nearboard381_right_s1_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.381",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard381_right"
+      ]
+    },
+    {
+      "config": "nearboard381_left",
+      "seed": 1,
+      "run_id": "paired_nearboard381_left_s1_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.381",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard381_left"
+      ]
+    },
+    {
+      "config": "nearboard376_right",
+      "seed": 2,
+      "run_id": "paired_nearboard376_right_s2_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.376",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard376_right"
+      ]
+    },
+    {
+      "config": "nearboard376_left",
+      "seed": 2,
+      "run_id": "paired_nearboard376_left_s2_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.376",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard376_left"
+      ]
+    },
+    {
+      "config": "nearboard377_right",
+      "seed": 2,
+      "run_id": "paired_nearboard377_right_s2_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.377",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard377_right"
+      ]
+    },
+    {
+      "config": "nearboard377_left",
+      "seed": 2,
+      "run_id": "paired_nearboard377_left_s2_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.377",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard377_left"
+      ]
+    },
+    {
+      "config": "nearboard378_right",
+      "seed": 2,
+      "run_id": "paired_nearboard378_right_s2_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.378",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard378_right"
+      ]
+    },
+    {
+      "config": "nearboard378_left",
+      "seed": 2,
+      "run_id": "paired_nearboard378_left_s2_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.378",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard378_left"
+      ]
+    },
+    {
+      "config": "nearboard379_right",
+      "seed": 2,
+      "run_id": "paired_nearboard379_right_s2_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.379",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard379_right"
+      ]
+    },
+    {
+      "config": "nearboard379_left",
+      "seed": 2,
+      "run_id": "paired_nearboard379_left_s2_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.379",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard379_left"
+      ]
+    },
+    {
+      "config": "nearboard380_right",
+      "seed": 2,
+      "run_id": "paired_nearboard380_right_s2_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.380",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard380_right"
+      ]
+    },
+    {
+      "config": "nearboard380_left",
+      "seed": 2,
+      "run_id": "paired_nearboard380_left_s2_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.380",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard380_left"
+      ]
+    },
+    {
+      "config": "nearboard381_right",
+      "seed": 2,
+      "run_id": "paired_nearboard381_right_s2_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.381",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard381_right"
+      ]
+    },
+    {
+      "config": "nearboard381_left",
+      "seed": 2,
+      "run_id": "paired_nearboard381_left_s2_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.381",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard381_left"
+      ]
+    },
+    {
+      "config": "nearboard376_right",
+      "seed": 3,
+      "run_id": "paired_nearboard376_right_s3_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.376",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard376_right"
+      ]
+    },
+    {
+      "config": "nearboard376_left",
+      "seed": 3,
+      "run_id": "paired_nearboard376_left_s3_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.376",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard376_left"
+      ]
+    },
+    {
+      "config": "nearboard377_right",
+      "seed": 3,
+      "run_id": "paired_nearboard377_right_s3_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.377",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard377_right"
+      ]
+    },
+    {
+      "config": "nearboard377_left",
+      "seed": 3,
+      "run_id": "paired_nearboard377_left_s3_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.377",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard377_left"
+      ]
+    },
+    {
+      "config": "nearboard378_right",
+      "seed": 3,
+      "run_id": "paired_nearboard378_right_s3_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.378",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard378_right"
+      ]
+    },
+    {
+      "config": "nearboard378_left",
+      "seed": 3,
+      "run_id": "paired_nearboard378_left_s3_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.378",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard378_left"
+      ]
+    },
+    {
+      "config": "nearboard379_right",
+      "seed": 3,
+      "run_id": "paired_nearboard379_right_s3_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.379",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard379_right"
+      ]
+    },
+    {
+      "config": "nearboard379_left",
+      "seed": 3,
+      "run_id": "paired_nearboard379_left_s3_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.379",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard379_left"
+      ]
+    },
+    {
+      "config": "nearboard380_right",
+      "seed": 3,
+      "run_id": "paired_nearboard380_right_s3_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.380",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard380_right"
+      ]
+    },
+    {
+      "config": "nearboard380_left",
+      "seed": 3,
+      "run_id": "paired_nearboard380_left_s3_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.380",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard380_left"
+      ]
+    },
+    {
+      "config": "nearboard381_right",
+      "seed": 3,
+      "run_id": "paired_nearboard381_right_s3_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.381",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard381_right"
+      ]
+    },
+    {
+      "config": "nearboard381_left",
+      "seed": 3,
+      "run_id": "paired_nearboard381_left_s3_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.381",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard381_left"
+      ]
+    },
+    {
+      "config": "nearboard376_right",
+      "seed": 4,
+      "run_id": "paired_nearboard376_right_s4_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.376",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard376_right"
+      ]
+    },
+    {
+      "config": "nearboard376_left",
+      "seed": 4,
+      "run_id": "paired_nearboard376_left_s4_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.376",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard376_left"
+      ]
+    },
+    {
+      "config": "nearboard377_right",
+      "seed": 4,
+      "run_id": "paired_nearboard377_right_s4_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.377",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard377_right"
+      ]
+    },
+    {
+      "config": "nearboard377_left",
+      "seed": 4,
+      "run_id": "paired_nearboard377_left_s4_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.377",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard377_left"
+      ]
+    },
+    {
+      "config": "nearboard378_right",
+      "seed": 4,
+      "run_id": "paired_nearboard378_right_s4_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.378",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard378_right"
+      ]
+    },
+    {
+      "config": "nearboard378_left",
+      "seed": 4,
+      "run_id": "paired_nearboard378_left_s4_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.378",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard378_left"
+      ]
+    },
+    {
+      "config": "nearboard379_right",
+      "seed": 4,
+      "run_id": "paired_nearboard379_right_s4_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.379",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard379_right"
+      ]
+    },
+    {
+      "config": "nearboard379_left",
+      "seed": 4,
+      "run_id": "paired_nearboard379_left_s4_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.379",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard379_left"
+      ]
+    },
+    {
+      "config": "nearboard380_right",
+      "seed": 4,
+      "run_id": "paired_nearboard380_right_s4_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.380",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard380_right"
+      ]
+    },
+    {
+      "config": "nearboard380_left",
+      "seed": 4,
+      "run_id": "paired_nearboard380_left_s4_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.380",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard380_left"
+      ]
+    },
+    {
+      "config": "nearboard381_right",
+      "seed": 4,
+      "run_id": "paired_nearboard381_right_s4_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.381",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard381_right"
+      ]
+    },
+    {
+      "config": "nearboard381_left",
+      "seed": 4,
+      "run_id": "paired_nearboard381_left_s4_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.381",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard381_left"
+      ]
+    },
+    {
+      "config": "nearboard376_right",
+      "seed": 5,
+      "run_id": "paired_nearboard376_right_s5_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.376",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard376_right"
+      ]
+    },
+    {
+      "config": "nearboard376_left",
+      "seed": 5,
+      "run_id": "paired_nearboard376_left_s5_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.376",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard376_left"
+      ]
+    },
+    {
+      "config": "nearboard377_right",
+      "seed": 5,
+      "run_id": "paired_nearboard377_right_s5_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.377",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard377_right"
+      ]
+    },
+    {
+      "config": "nearboard377_left",
+      "seed": 5,
+      "run_id": "paired_nearboard377_left_s5_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.377",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard377_left"
+      ]
+    },
+    {
+      "config": "nearboard378_right",
+      "seed": 5,
+      "run_id": "paired_nearboard378_right_s5_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.378",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard378_right"
+      ]
+    },
+    {
+      "config": "nearboard378_left",
+      "seed": 5,
+      "run_id": "paired_nearboard378_left_s5_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.378",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard378_left"
+      ]
+    },
+    {
+      "config": "nearboard379_right",
+      "seed": 5,
+      "run_id": "paired_nearboard379_right_s5_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.379",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard379_right"
+      ]
+    },
+    {
+      "config": "nearboard379_left",
+      "seed": 5,
+      "run_id": "paired_nearboard379_left_s5_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.379",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard379_left"
+      ]
+    },
+    {
+      "config": "nearboard380_right",
+      "seed": 5,
+      "run_id": "paired_nearboard380_right_s5_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.380",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard380_right"
+      ]
+    },
+    {
+      "config": "nearboard380_left",
+      "seed": 5,
+      "run_id": "paired_nearboard380_left_s5_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.380",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard380_left"
+      ]
+    },
+    {
+      "config": "nearboard381_right",
+      "seed": 5,
+      "run_id": "paired_nearboard381_right_s5_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.381",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard381_right"
+      ]
+    },
+    {
+      "config": "nearboard381_left",
+      "seed": 5,
+      "run_id": "paired_nearboard381_left_s5_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.381",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard381_left"
+      ]
+    },
+    {
+      "config": "nearboard376_right",
+      "seed": 6,
+      "run_id": "paired_nearboard376_right_s6_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.376",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard376_right"
+      ]
+    },
+    {
+      "config": "nearboard376_left",
+      "seed": 6,
+      "run_id": "paired_nearboard376_left_s6_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.376",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard376_left"
+      ]
+    },
+    {
+      "config": "nearboard377_right",
+      "seed": 6,
+      "run_id": "paired_nearboard377_right_s6_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.377",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard377_right"
+      ]
+    },
+    {
+      "config": "nearboard377_left",
+      "seed": 6,
+      "run_id": "paired_nearboard377_left_s6_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.377",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard377_left"
+      ]
+    },
+    {
+      "config": "nearboard378_right",
+      "seed": 6,
+      "run_id": "paired_nearboard378_right_s6_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.378",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard378_right"
+      ]
+    },
+    {
+      "config": "nearboard378_left",
+      "seed": 6,
+      "run_id": "paired_nearboard378_left_s6_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.378",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard378_left"
+      ]
+    },
+    {
+      "config": "nearboard379_right",
+      "seed": 6,
+      "run_id": "paired_nearboard379_right_s6_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.379",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard379_right"
+      ]
+    },
+    {
+      "config": "nearboard379_left",
+      "seed": 6,
+      "run_id": "paired_nearboard379_left_s6_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.379",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard379_left"
+      ]
+    },
+    {
+      "config": "nearboard380_right",
+      "seed": 6,
+      "run_id": "paired_nearboard380_right_s6_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.380",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard380_right"
+      ]
+    },
+    {
+      "config": "nearboard380_left",
+      "seed": 6,
+      "run_id": "paired_nearboard380_left_s6_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.380",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard380_left"
+      ]
+    },
+    {
+      "config": "nearboard381_right",
+      "seed": 6,
+      "run_id": "paired_nearboard381_right_s6_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.381",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard381_right"
+      ]
+    },
+    {
+      "config": "nearboard381_left",
+      "seed": 6,
+      "run_id": "paired_nearboard381_left_s6_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.381",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard381_left"
+      ]
+    },
+    {
+      "config": "nearboard376_right",
+      "seed": 7,
+      "run_id": "paired_nearboard376_right_s7_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.376",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard376_right"
+      ]
+    },
+    {
+      "config": "nearboard376_left",
+      "seed": 7,
+      "run_id": "paired_nearboard376_left_s7_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.376",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard376_left"
+      ]
+    },
+    {
+      "config": "nearboard377_right",
+      "seed": 7,
+      "run_id": "paired_nearboard377_right_s7_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.377",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard377_right"
+      ]
+    },
+    {
+      "config": "nearboard377_left",
+      "seed": 7,
+      "run_id": "paired_nearboard377_left_s7_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.377",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard377_left"
+      ]
+    },
+    {
+      "config": "nearboard378_right",
+      "seed": 7,
+      "run_id": "paired_nearboard378_right_s7_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.378",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard378_right"
+      ]
+    },
+    {
+      "config": "nearboard378_left",
+      "seed": 7,
+      "run_id": "paired_nearboard378_left_s7_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.378",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard378_left"
+      ]
+    },
+    {
+      "config": "nearboard379_right",
+      "seed": 7,
+      "run_id": "paired_nearboard379_right_s7_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.379",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard379_right"
+      ]
+    },
+    {
+      "config": "nearboard379_left",
+      "seed": 7,
+      "run_id": "paired_nearboard379_left_s7_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.379",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard379_left"
+      ]
+    },
+    {
+      "config": "nearboard380_right",
+      "seed": 7,
+      "run_id": "paired_nearboard380_right_s7_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.380",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard380_right"
+      ]
+    },
+    {
+      "config": "nearboard380_left",
+      "seed": 7,
+      "run_id": "paired_nearboard380_left_s7_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.380",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard380_left"
+      ]
+    },
+    {
+      "config": "nearboard381_right",
+      "seed": 7,
+      "run_id": "paired_nearboard381_right_s7_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.381",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard381_right"
+      ]
+    },
+    {
+      "config": "nearboard381_left",
+      "seed": 7,
+      "run_id": "paired_nearboard381_left_s7_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.381",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard381_left"
+      ]
+    },
+    {
+      "config": "nearboard376_right",
+      "seed": 8,
+      "run_id": "paired_nearboard376_right_s8_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.376",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard376_right"
+      ]
+    },
+    {
+      "config": "nearboard376_left",
+      "seed": 8,
+      "run_id": "paired_nearboard376_left_s8_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.376",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard376_left"
+      ]
+    },
+    {
+      "config": "nearboard377_right",
+      "seed": 8,
+      "run_id": "paired_nearboard377_right_s8_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.377",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard377_right"
+      ]
+    },
+    {
+      "config": "nearboard377_left",
+      "seed": 8,
+      "run_id": "paired_nearboard377_left_s8_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.377",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard377_left"
+      ]
+    },
+    {
+      "config": "nearboard378_right",
+      "seed": 8,
+      "run_id": "paired_nearboard378_right_s8_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.378",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard378_right"
+      ]
+    },
+    {
+      "config": "nearboard378_left",
+      "seed": 8,
+      "run_id": "paired_nearboard378_left_s8_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.378",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard378_left"
+      ]
+    },
+    {
+      "config": "nearboard379_right",
+      "seed": 8,
+      "run_id": "paired_nearboard379_right_s8_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.379",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard379_right"
+      ]
+    },
+    {
+      "config": "nearboard379_left",
+      "seed": 8,
+      "run_id": "paired_nearboard379_left_s8_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.379",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard379_left"
+      ]
+    },
+    {
+      "config": "nearboard380_right",
+      "seed": 8,
+      "run_id": "paired_nearboard380_right_s8_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.380",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard380_right"
+      ]
+    },
+    {
+      "config": "nearboard380_left",
+      "seed": 8,
+      "run_id": "paired_nearboard380_left_s8_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.380",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard380_left"
+      ]
+    },
+    {
+      "config": "nearboard381_right",
+      "seed": 8,
+      "run_id": "paired_nearboard381_right_s8_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.381",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard381_right"
+      ]
+    },
+    {
+      "config": "nearboard381_left",
+      "seed": 8,
+      "run_id": "paired_nearboard381_left_s8_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.381",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard381_left"
+      ]
+    },
+    {
+      "config": "nearboard376_right",
+      "seed": 9,
+      "run_id": "paired_nearboard376_right_s9_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.376",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard376_right"
+      ]
+    },
+    {
+      "config": "nearboard376_left",
+      "seed": 9,
+      "run_id": "paired_nearboard376_left_s9_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.376",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard376_left"
+      ]
+    },
+    {
+      "config": "nearboard377_right",
+      "seed": 9,
+      "run_id": "paired_nearboard377_right_s9_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.377",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard377_right"
+      ]
+    },
+    {
+      "config": "nearboard377_left",
+      "seed": 9,
+      "run_id": "paired_nearboard377_left_s9_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.377",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard377_left"
+      ]
+    },
+    {
+      "config": "nearboard378_right",
+      "seed": 9,
+      "run_id": "paired_nearboard378_right_s9_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.378",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard378_right"
+      ]
+    },
+    {
+      "config": "nearboard378_left",
+      "seed": 9,
+      "run_id": "paired_nearboard378_left_s9_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.378",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard378_left"
+      ]
+    },
+    {
+      "config": "nearboard379_right",
+      "seed": 9,
+      "run_id": "paired_nearboard379_right_s9_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.379",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard379_right"
+      ]
+    },
+    {
+      "config": "nearboard379_left",
+      "seed": 9,
+      "run_id": "paired_nearboard379_left_s9_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.379",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard379_left"
+      ]
+    },
+    {
+      "config": "nearboard380_right",
+      "seed": 9,
+      "run_id": "paired_nearboard380_right_s9_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.380",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard380_right"
+      ]
+    },
+    {
+      "config": "nearboard380_left",
+      "seed": 9,
+      "run_id": "paired_nearboard380_left_s9_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.380",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard380_left"
+      ]
+    },
+    {
+      "config": "nearboard381_right",
+      "seed": 9,
+      "run_id": "paired_nearboard381_right_s9_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.381",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard381_right"
+      ]
+    },
+    {
+      "config": "nearboard381_left",
+      "seed": 9,
+      "run_id": "paired_nearboard381_left_s9_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.381",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard381_left"
+      ]
+    },
+    {
+      "config": "nearboard376_right",
+      "seed": 10,
+      "run_id": "paired_nearboard376_right_s10_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.376",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard376_right"
+      ]
+    },
+    {
+      "config": "nearboard376_left",
+      "seed": 10,
+      "run_id": "paired_nearboard376_left_s10_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.376",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard376_left"
+      ]
+    },
+    {
+      "config": "nearboard377_right",
+      "seed": 10,
+      "run_id": "paired_nearboard377_right_s10_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.377",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard377_right"
+      ]
+    },
+    {
+      "config": "nearboard377_left",
+      "seed": 10,
+      "run_id": "paired_nearboard377_left_s10_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.377",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard377_left"
+      ]
+    },
+    {
+      "config": "nearboard378_right",
+      "seed": 10,
+      "run_id": "paired_nearboard378_right_s10_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.378",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard378_right"
+      ]
+    },
+    {
+      "config": "nearboard378_left",
+      "seed": 10,
+      "run_id": "paired_nearboard378_left_s10_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.378",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard378_left"
+      ]
+    },
+    {
+      "config": "nearboard379_right",
+      "seed": 10,
+      "run_id": "paired_nearboard379_right_s10_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.379",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard379_right"
+      ]
+    },
+    {
+      "config": "nearboard379_left",
+      "seed": 10,
+      "run_id": "paired_nearboard379_left_s10_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.379",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard379_left"
+      ]
+    },
+    {
+      "config": "nearboard380_right",
+      "seed": 10,
+      "run_id": "paired_nearboard380_right_s10_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.380",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard380_right"
+      ]
+    },
+    {
+      "config": "nearboard380_left",
+      "seed": 10,
+      "run_id": "paired_nearboard380_left_s10_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.380",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard380_left"
+      ]
+    },
+    {
+      "config": "nearboard381_right",
+      "seed": 10,
+      "run_id": "paired_nearboard381_right_s10_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.381",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard381_right"
+      ]
+    },
+    {
+      "config": "nearboard381_left",
+      "seed": 10,
+      "run_id": "paired_nearboard381_left_s10_rigidrecovery2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.381",
+      "entry": "sim5090_g1_rigid_recovery_v2.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "nearboard381_left"
+      ]
+    }
+  ],
+  "new_profile_roles": {
+    "nearboard376_right": "train",
+    "nearboard376_left": "train",
+    "nearboard377_right": "validation",
+    "nearboard377_left": "validation",
+    "nearboard378_right": "test",
+    "nearboard378_left": "test",
+    "nearboard379_right": "calibration",
+    "nearboard379_left": "calibration",
+    "nearboard380_right": "test",
+    "nearboard380_left": "test",
+    "nearboard381_right": "train",
+    "nearboard381_left": "train"
+  }
+}

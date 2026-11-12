@@ -1,0 +1,16 @@
+{
+  "id": "SIM5090_RECOVERY400_V4",
+  "parent_manifest_sha256": "33d42f2954196b10be87ebd9bd840e30e5b08a00c01d3da8a952cf8141cd9ac4",
+  "manifest_sha256": "ab988ef33282b0dd94d6b437a11b44cb1466971659890b9f1171b8155e56d93c",
+  "extension_reason": "Prioritize the actual BLOCKED deficit using existing healthy hidden-wall tasks. Preserve rigid controls and stop repeating their ambiguous histories.",
+  "scheduling_policy": "While BLOCKED<120 choose an eligible existing *_wall job; then resume the original order. Quarantines, completed raw runs, budgets and all physics gates apply.",
+  "incremental_budget_changed": false,
+  "unchanged_limits": {
+    "PARAMETER_DR_BUDGET_V1": 400,
+    "PARAMETER_DR_BUDGET_V2": 80,
+    "RECOVERY400_INCREMENT_V1": 400
+  },
+  "added_jobs": 0,
+  "rigid_queue_entries_marked_control": 280,
+  "unlaunched_rigid_entries_deferred_at_prepare": 258
+}
