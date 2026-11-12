@@ -1,24 +1,24 @@
 {
   "schema": "round4070-g.sim5090.observability.v1",
-  "episodes": 172,
-  "distinct_model_history_tensors": 133,
+  "episodes": 235,
+  "distinct_model_history_tensors": 196,
   "conflicting_history_cells": 6,
   "episodes_in_conflicting_history_cells": 44,
   "deterministic_full_coverage_bounds": {
     "left": {
-      "maximum_correct_at_full_coverage": 159,
-      "episodes": 172,
-      "empirical_accuracy_ceiling": 0.9244186046511628
+      "maximum_correct_at_full_coverage": 222,
+      "episodes": 235,
+      "empirical_accuracy_ceiling": 0.9446808510638298
     },
     "right": {
-      "maximum_correct_at_full_coverage": 162,
-      "episodes": 172,
-      "empirical_accuracy_ceiling": 0.9418604651162791
+      "maximum_correct_at_full_coverage": 225,
+      "episodes": 235,
+      "empirical_accuracy_ceiling": 0.9574468085106383
     },
     "overall": {
-      "maximum_correct_at_full_coverage": 163,
-      "episodes": 172,
-      "empirical_accuracy_ceiling": 0.9476744186046512
+      "maximum_correct_at_full_coverage": 226,
+      "episodes": 235,
+      "empirical_accuracy_ceiling": 0.9617021276595744
     }
   },
   "test_history_novelty_status": "NOT_YET_FROZEN",
@@ -30,6 +30,6 @@
   "scope": "Float32 neural histories before train-only normalization/clipping, with invalid values masked, validity masks and ordered feature contracts. Equal hashes imply equal inputs for the same view; clipping can collapse additional distinct histories. no scene, outcome, contact truth or followup input is added. Labels are not changed. Ceilings describe this empirical multiset for deterministic full-coverage decisions, not population risk or an assertion that different histories are informative. Abstention can avoid errors at reduced coverage. Equal histories across configurations are not evidence of independent proprioceptive information or bilateral benefit. Configuration-disjoint test results are not automatically novel-history results; shared input histories across roles are listed without moving or excluding episodes.",
   "identical_history_cells_across_splits": 0,
   "test_episodes_with_history_seen_in_development": 0,
-  "raw_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/probe_observability_checkpoint172.json",
-  "raw_sha256": "2242000528cfaf771e9f606f61104239eb0e9791156f148797b6689595980f29"
+  "raw_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/probe_observability_checkpoint235_orderpilot1.json",
+  "raw_sha256": "713d51f0cf2df1fe33c4c8bae15c8334f916c14d65a171f847d0e4cbc1ef427c"
 }

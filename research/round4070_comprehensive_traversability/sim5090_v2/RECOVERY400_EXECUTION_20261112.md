@@ -340,3 +340,13 @@ are met, and then runs the existing155 M0--M6/view/initialization jobs serially
 with Kit. The actual current run and counts are in `PROGRESS_CHECKPOINT.json`
 and `recovery400_state_v6.json`. Historical manifests, raw failures and V5/V6
 safety evidence are retained; no Git push or administrative signature is needed.
+
+V6 has now actually completed `paired_solverorder_confirm195_wall_s11_order1`
+with both BLOCKED, a complete export, no hard stop and no audit failure. The
+live checkpoint reached237 complete episodes,153 PASSABLE /84 BLOCKED,
+73 physical configurations and25 asymmetric episodes; the next actual Kit run
+is `paired_solverorder_confirm235_wall_s11_order1`. The195 numerical condition
+has two of its three required qualification runs, not bulk admission yet.
+Remaining minimum gaps at this milestone are163 complete episodes and36 BLOCKED.
+Implementation commits are `55ddaf2` and `ea685d6`; new400-cohort training
+remains0/155. Live service execution continues beyond this dated snapshot.
