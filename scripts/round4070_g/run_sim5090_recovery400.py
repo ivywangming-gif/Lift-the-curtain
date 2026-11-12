@@ -203,6 +203,23 @@ def main():
     for path in list(OUT.glob('*_state.json'))+list(OUT.glob('recovery400_state_v*.json')):
         for config,reason in read(path).get('quarantined',{}).items():
             state['quarantined'].setdefault(config,reason)
+    # These repairs already passed six actual repetitions under distinct source
+    # namespaces. An older crashed worker must not quarantine the repaired one.
+    resolved_versions = {'mesh':'v2','pleat_gentle':'tracev2','stretch_high':'tracev2'}
+    for config,version in resolved_versions.items():
+        raw = list((OUT/'g1').glob(f'paired_{config}_s*_{version}'))
+        evidence = [read(OUT/'paired_dataset_v1'/r.name/'metadata.json')
+            for r in raw if (OUT/'paired_dataset_v1'/r.name/'metadata.json').exists()]
+        if len(raw)>=6 and len(evidence)==len(raw) and all(
+                r['fully_labeled_left_right_overall'] for r in evidence):
+            state['quarantined'].pop(config,None)
+            state.setdefault('versioned_quarantine_resolution',{})[config] = dict(
+                version=version,actual_complete_runs=[r['run_id'] for r in evidence],
+                scope='Previously validated repair only; any new failure quarantines this version again')
+            for job in plan['jobs']:
+                record = state['completed'].get(job['run_id'],{})
+                if job['config']==config and record.get('status')=='QUARANTINED_CONFIGURATION':
+                    state['completed'].pop(job['run_id'])
     for job in plan['jobs']:
         name,c = job['run_id'],job['config']
         if STOPPING:
