@@ -1,0 +1,153 @@
+{
+  "raw_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/native_parameter_reopen01.json",
+  "sha256": "6c12f7fa74665b0059b4c1c1e5f7262e3c367072f9ff80e1b5df0cf5d15583fa",
+  "runs_verified": 24,
+  "scope": "Canonical USD reopened without Kit stepping; actual material binding, parameters, attachment indices, robot bodies and physics scene verified. This is not a dynamics validity claim. The standalone CPU USD resolver cannot compose the remote Ground reference or three sensor visual references. Ground composition and fully portable scene reconstruction are not verified here; actual Kit/PhysX and replay evidence remain separate. The legacy mesh material relationship resolves despite a missing applied MaterialBindingAPI schema warning; no archived USD is rewritten.",
+  "source_sha256": "3095dd82978e7c16b94fd0c7d2289699bc63310d7c5c9ce2ce8ab94afdf85cc3",
+  "native_stages": [
+    {
+      "run_id": "paired_dr01_open_s1_dr1",
+      "usd_sha256": "98ae59ee11d2decff8e7ae58501153438872320be04b0e4f3184ba20fb189adc",
+      "constraints_verified": 1,
+      "robot_bodies_verified": 39
+    },
+    {
+      "run_id": "paired_dr01_wall_s1_dr1",
+      "usd_sha256": "507e6a6f83f05473f1793b1e93cb4f40969c34c46278ddae64903b3ae18911e3",
+      "constraints_verified": 1,
+      "robot_bodies_verified": 39
+    },
+    {
+      "run_id": "paired_dr02_open_s1_dr1",
+      "usd_sha256": "45bb2e812a2252835ca8a042a5c3e23d7e2a84a656fd6adeb53721ef284dec01",
+      "constraints_verified": 1,
+      "robot_bodies_verified": 39
+    },
+    {
+      "run_id": "paired_dr02_wall_s1_dr1",
+      "usd_sha256": "343b16b81c819b792f94350c919f23e23782beac8fc262d07ea316faa5974329",
+      "constraints_verified": 1,
+      "robot_bodies_verified": 39
+    },
+    {
+      "run_id": "paired_dr03_open_s1_dr1",
+      "usd_sha256": "07472e51e058bf0bfd5045c7d9e63902070d54f5f7671cff23f6841f8fb9d231",
+      "constraints_verified": 1,
+      "robot_bodies_verified": 39
+    },
+    {
+      "run_id": "paired_dr03_wall_s1_dr1",
+      "usd_sha256": "a12d71328cee40aeb9ccb3e47a06a00d9cc6f8d5b4d6e1c7d2cd5602051ef1a5",
+      "constraints_verified": 1,
+      "robot_bodies_verified": 39
+    },
+    {
+      "run_id": "paired_dr04_open_s1_dr1",
+      "usd_sha256": "b940bf3f27d52e090ad8c87c27adb630775967fcf2cf93c5223276502453ec91",
+      "constraints_verified": 1,
+      "robot_bodies_verified": 39
+    },
+    {
+      "run_id": "paired_dr04_wall_s1_dr1",
+      "usd_sha256": "63c7bc38ceae360b1e55a2cfda7f9b9508402b8d376ba976b49764dc63079802",
+      "constraints_verified": 1,
+      "robot_bodies_verified": 39
+    },
+    {
+      "run_id": "paired_dr05_open_s1_dr1",
+      "usd_sha256": "6f64a837605a49fd6e03f1956883bac420bc436bd1e4265d42a350136038a1ee",
+      "constraints_verified": 1,
+      "robot_bodies_verified": 39
+    },
+    {
+      "run_id": "paired_dr05_wall_s1_dr1",
+      "usd_sha256": "8944723b6a69f6757e7d7cd164e212f0aa26ec24139dec3a51099499de7b476b",
+      "constraints_verified": 1,
+      "robot_bodies_verified": 39
+    },
+    {
+      "run_id": "paired_dr06_open_s1_dr1",
+      "usd_sha256": "08fb89de4c96e4918ce4e6c399f3a4fc39d31485f21b79adcaa0a20f4293d029",
+      "constraints_verified": 1,
+      "robot_bodies_verified": 39
+    },
+    {
+      "run_id": "paired_dr06_wall_s1_dr1",
+      "usd_sha256": "6a67b0b97a105accb8e9033a76bea1de772b2ca0c62883527a5df14b6a4168bd",
+      "constraints_verified": 1,
+      "robot_bodies_verified": 39
+    },
+    {
+      "run_id": "paired_dr07_open_s1_dr1",
+      "usd_sha256": "47ea9a2ced0ebcb4a54e0d75fb0b4e3842dae303ac8c78834842e22e5de919a2",
+      "constraints_verified": 1,
+      "robot_bodies_verified": 39
+    },
+    {
+      "run_id": "paired_dr07_wall_s1_dr1",
+      "usd_sha256": "dc7e66011f3043bcda4e3e3eda2932884cf2757fcd98defaf7809a8f6942e59b",
+      "constraints_verified": 1,
+      "robot_bodies_verified": 39
+    },
+    {
+      "run_id": "paired_dr08_open_s1_dr1",
+      "usd_sha256": "74e7cbe6e0465892be89c3585aeeec3f61fddd6e909eb8461fb07bb1108e02a6",
+      "constraints_verified": 1,
+      "robot_bodies_verified": 39
+    },
+    {
+      "run_id": "paired_dr08_wall_s1_dr1",
+      "usd_sha256": "17cc8e37e912d0ee14c8a7443f6d310e7295064e513a7c78936cddf7b1c88dc4",
+      "constraints_verified": 1,
+      "robot_bodies_verified": 39
+    },
+    {
+      "run_id": "paired_dr09_open_s1_dr1",
+      "usd_sha256": "e496e6f2a3d7a68b0c1a8fdbf24ebceafd523d4b4618eea0d1266ef771f96a91",
+      "constraints_verified": 1,
+      "robot_bodies_verified": 39
+    },
+    {
+      "run_id": "paired_dr09_wall_s1_dr1",
+      "usd_sha256": "316c11a5da040391b55da8774d2d2279b8f13ed8bff68f4ab1a8fc8b76ca76ae",
+      "constraints_verified": 1,
+      "robot_bodies_verified": 39
+    },
+    {
+      "run_id": "paired_dr10_open_s1_dr1",
+      "usd_sha256": "fe6ed7bde08067bbf023421b56df4c2c21b60f8592282280c6610e05258b7256",
+      "constraints_verified": 1,
+      "robot_bodies_verified": 39
+    },
+    {
+      "run_id": "paired_dr10_wall_s1_dr1",
+      "usd_sha256": "67e9474d7324bbd582164bdee41f9125a6b24e94166219f08c2bb9db2e38c4c7",
+      "constraints_verified": 1,
+      "robot_bodies_verified": 39
+    },
+    {
+      "run_id": "paired_dr11_open_s1_dr2",
+      "usd_sha256": "935fa81f9423e0060708e98d3526d78e1e209bc7b5a7ec01e8c02a7bcdc55e87",
+      "constraints_verified": 1,
+      "robot_bodies_verified": 39
+    },
+    {
+      "run_id": "paired_dr11_wall_s1_dr2",
+      "usd_sha256": "ac102dbf71213c49833195f15e04407774118851f5b15a14a4876606df5704b0",
+      "constraints_verified": 1,
+      "robot_bodies_verified": 39
+    },
+    {
+      "run_id": "paired_dr12_open_s1_dr2",
+      "usd_sha256": "bd605e0f86bf9afea2c81e812e1886ce537c2b2d4f06ca1b9664b9828927485b",
+      "constraints_verified": 1,
+      "robot_bodies_verified": 39
+    },
+    {
+      "run_id": "paired_dr12_wall_s1_dr2",
+      "usd_sha256": "fea11b19cd2b1cd699297a9fa5f76cda449843b65a90f97c8909416cd1f0bcb2",
+      "constraints_verified": 1,
+      "robot_bodies_verified": 39
+    }
+  ]
+}

@@ -23,6 +23,7 @@ def main():
     paths += list(OUT.glob('e1_adapter_diagnostic*.json'))
     paths += list(OUT.glob('candidate_supervision_index*.json'))
     paths += list(OUT.glob('*_cohort*.json'))
+    paths += list(OUT.glob('native_parameter_reopen*.json'))
     rows = [dict(path=p.relative_to(ROOT).as_posix(),bytes=p.stat().st_size,sha256=sha(p))
         for p in sorted(set(paths))]
     write(dest,rows)

@@ -12,8 +12,10 @@ import time
 
 from run_sim5090_paired_queue import SCENES, HERE, OUT, USD_ROOT
 from sim5090_parameter_profiles_v1 import PROFILES
+from sim5090_parameter_profiles_v2 import PROFILES as PROFILES_V2
 from run_sim5090_v1 import ROOT, read, sha, write
 
+PROFILES = dict(PROFILES,**PROFILES_V2)
 SCENES = dict(SCENES,**{name:(p['scene_id'],p['plane']) for name,p in PROFILES.items()})
 
 def supervised_count():
@@ -70,7 +72,7 @@ def main():
     parser.add_argument('--scene-version',nargs='*',default=['mesh:v2'])
     parser.add_argument('--queue-name',default='paired_pipeline01')
     parser.add_argument('--entry',choices=('sim5090_g1_paired.py','sim5090_g1_paired_fatal_trace_v2.py',
-        'sim5090_g1_lateral_wall_v3.py','sim5090_g1_parameter_dr_v1.py'),
+        'sim5090_g1_lateral_wall_v3.py','sim5090_g1_parameter_dr_v1.py','sim5090_g1_parameter_dr_v2.py'),
         default='sim5090_g1_paired_fatal_trace_v2.py')
     parser.add_argument('--stop-at-complete',type=int,default=120)
     parser.add_argument('--max-jobs',type=int,default=0)
@@ -79,10 +81,15 @@ def main():
         raise ValueError('Lateral configurations require their versioned DR entry')
     if args.entry=='sim5090_g1_lateral_wall_v3.py' and not all(c.startswith('lateral') for c in args.scenes):
         raise ValueError('Keep the lateral DR queue separate from the ordinary queue')
-    if any(c in PROFILES for c in args.scenes) != (args.entry=='sim5090_g1_parameter_dr_v1.py'):
+    parameter_entry = args.entry in ('sim5090_g1_parameter_dr_v1.py','sim5090_g1_parameter_dr_v2.py')
+    if any(c in PROFILES for c in args.scenes) != parameter_entry:
         raise ValueError('Physical parameter profiles require their separate DR entry')
-    if args.entry=='sim5090_g1_parameter_dr_v1.py' and not all(c in PROFILES for c in args.scenes):
+    if parameter_entry and not all(c in PROFILES for c in args.scenes):
         raise ValueError('Keep physical parameter DR separate from ordinary configurations')
+    if parameter_entry:
+        profiles = PROFILES_V2 if args.entry.endswith('_v2.py') else {k:v for k,v in PROFILES.items() if k not in PROFILES_V2}
+        if not all(c in profiles for c in args.scenes):
+            raise ValueError('Parameter profile version differs from the selected entry')
     versions = dict(value.split(':',1) for value in args.scene_version)
     if (Path(args.queue_name).name!=args.queue_name or any(c not in SCENES or not v or Path(v).name!=v
             for c,v in versions.items())):
@@ -99,8 +106,8 @@ def main():
     if args.entry=='sim5090_g1_lateral_wall_v3.py':
         names += ('sim5090_g1_paired_fatal_trace_v2.py','audit_sim5090_lateral_outcome_v3.py',
             'audit_sim5090_lateral_run_v3.py')
-    if args.entry=='sim5090_g1_parameter_dr_v1.py':
-        names += ('sim5090_parameter_profiles_v1.py','sim5090_g1_paired_fatal_trace_v2.py',
+    if parameter_entry:
+        names += ('sim5090_parameter_profiles_v1.py','sim5090_parameter_profiles_v2.py','sim5090_g1_paired_fatal_trace_v2.py',
             'bimanual_dynamic_scene_builder.py','physics_scene_builder.py')
     pinned = {n:sha(HERE/n) for n in names}
     runner_sha = sha(__file__)

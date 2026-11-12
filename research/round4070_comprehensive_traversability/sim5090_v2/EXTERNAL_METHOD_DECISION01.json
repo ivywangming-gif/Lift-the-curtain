@@ -1,0 +1,20 @@
+{
+  "evaluation": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/external01",
+  "evaluation_summary_sha256": "3eaa1a185d18ec279736fdedfe747232d0d68d20c1729ddafc8f636a79d77327",
+  "provisional_learning_candidates": [
+    "M2",
+    "M6"
+  ],
+  "all_five_initializations_within_empirical_risk_cap": [
+    "M2",
+    "M5",
+    "M6"
+  ],
+  "target_scope": [
+    "left",
+    "right",
+    "overall"
+  ],
+  "rule": "Post-exploratory screening: retain methods with full coverage and <=5% empirical false-pass/reject in all three targets of all five frozen fits, then prefer fewer parameters and less auxiliary-loss/pair-metadata machinery (no auxiliary loss, ordinary SupCon, then physically matched SupCon). Not a preregistered statistical winner or a population risk guarantee.",
+  "statistical_winner_established": false
+}

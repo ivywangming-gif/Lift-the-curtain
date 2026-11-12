@@ -168,6 +168,50 @@ def main():
     eligibility = read(eligibility_path) if eligibility_path else {}
     eligible = {e['run_id']:e for e in eligibility.get('episodes',[])}
     paired_exports = [dict(read(p),metadata_sha256=sha(p)) for p in (OUT/'paired_dataset_v1').glob('*/metadata.json')]
+    complete_exports = [e for e in paired_exports if e['fully_labeled_left_right_overall']]
+    category_counts = Counter(read(OUT/'g1'/e['run_id']/'effective_scene.json')['asset']['category']
+        for e in complete_exports)
+    exported_by_run = {e['run_id']:e for e in paired_exports}
+    cohort_path = OUT/'exploratory_cohort01.json'
+    original_groups = set(read(cohort_path)['group_roles']) if cohort_path.exists() else set()
+    dr_rows = []
+    for path in sorted((OUT/'g1').glob('*/parameter_dr_v*.json')):
+        root = path.parent
+        if not (root/'summary.json').exists():
+            continue
+        profile,summary = read(path),read(root/'summary.json')
+        label_path = root/'episode_labels_paired_v1.json'
+        label = read(label_path) if label_path.exists() else {}
+        exported = exported_by_run.get(root.name,{})
+        samples = [r for name in ('resource_telemetry.json',
+            'candidate_branches/left/followup_resources.json',
+            'candidate_branches/right/followup_resources.json')
+            if (root/name).exists() for r in read(root/name)]
+        row = dict(run_id=root.name,profile=profile['profile'],
+            scene_id=profile['physical_parameters']['scene_id'],
+            initial_condition_seed=read(root/'run_config.json').get('seed'),
+            **profile['physical_parameters']['physics'],
+            worker_status=summary['status'],hard_stop=summary.get('hard_stop') or summary.get('followup_hard_stop'),
+            native_usd_path=str((root/'g1_safety_scene.usd').relative_to(ROOT)),
+            native_usd_sha256=sha(root/'g1_safety_scene.usd'),
+            physical_configuration_group=exported.get('physical_configuration_group',''),
+            new_to_frozen_cohort=(exported['physical_configuration_group'] not in original_groups)
+                if exported else 'UNRESOLVED',
+            fully_labeled=exported.get('fully_labeled_left_right_overall',False),
+            observed_gpu_peak_mib=max((r['gpu_mib'] for r in samples),default=0),
+            observed_process_rss_peak_mib=max((r['rss_mib'] for r in samples),default=0),
+            parameter_record_sha256=sha(path))
+        for side in ('left','right','overall'):
+            row[side+'_label'] = label.get('labels',{}).get(side,'LABEL_UNKNOWN')
+        for side in ('left','right'):
+            detail = label.get('details',{}).get(side,{})
+            row[side+'_audit_reason'] = detail.get('reason','')
+            row[side+'_failed_checks'] = json.dumps(detail.get('failed_checks',{}),sort_keys=True)
+            result = root/'candidate_branches'/side/'followup_result.json'
+            row[side+'_followup_stop'] = read(result).get('hard_stop') if result.exists() else 'NOT_RUN'
+        dr_rows.append(row)
+    if dr_rows:
+        csv_report('PARAMETER_DR_STATUS.csv',dr_rows)
     for e in paired_exports:
         eligible[e['run_id']] = dict(e,supervision_mask=e['label_validity'])
     eligible_by_scene = defaultdict(list)
@@ -267,6 +311,11 @@ def main():
         measured_nominal_D_PROBE_m=read(frozen_probe_path)['nominal_depth_m'] if frozen_probe_path.exists() else None,
         measured_probe_contract_sha256=sha(frozen_probe_path) if frozen_probe_path.exists() else None,
         fully_labeled_bimanual_episodes=sum(e['fully_labeled_left_right_overall'] for e in paired_exports),
+        fully_labeled_physical_configurations=len({e['physical_configuration_group'] for e in complete_exports}),
+        fully_labeled_overall_counts=dict(Counter(e['labels']['overall'] for e in complete_exports)),
+        fully_labeled_matrix_category_counts=dict(category_counts),
+        fully_labeled_overall_class_configurations={label:len({e['physical_configuration_group']
+            for e in complete_exports if e['labels']['overall']==label}) for label in ('PASSABLE','BLOCKED')},
         formal_valid_labeled_bimanual_episodes=sum(e['fully_labeled_left_right_overall'] for e in paired_exports),
         formal_screening_cohort_ready=False,train_physical_configurations=0,test_physical_configurations=0,
         formal_episode_count_scope='Technically valid three-target episodes, not a claim of 400-episode statistical sufficiency; partial candidate supervision separate',
@@ -336,7 +385,7 @@ def main():
     if cohort_path.exists():
         cohort = read(cohort_path)
         role_counts = cohort['role_counts']
-        status.update(formal_screening_cohort_ready=True,
+        status.update(exploratory_screening_cohort_ready=True,
             train_physical_configurations=role_counts['train']['configurations'],
             test_physical_configurations=role_counts['test']['configurations'],
             frozen_exploratory_cohort_sha256=sha(cohort_path),
@@ -356,27 +405,135 @@ def main():
     if (OUT/'paired_parameter_dr01_state.json').exists():
         import shlex
         from sim5090_parameter_profiles_v1 import PROFILES
-        command = ['env','OPENBLAS_NUM_THREADS=1','OMP_NUM_THREADS=1','MKL_NUM_THREADS=1',
-            '/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python','-u',
-            'scripts/round4070_g/run_sim5090_paired_pipeline.py','--queue-name','paired_parameter_dr01',
-            '--entry','sim5090_g1_parameter_dr_v1.py','--scenes',*PROFILES,
-            '--seeds',*[str(i) for i in range(1,21)],'--scene-version',
-            *[name+':dr1' for name in PROFILES],'--stop-at-complete','400']
-        status.update(phase='PARAMETER_DR_AND_EXTERNAL_VALIDATION',resume_command=shlex.join(command),
-            parameter_dr_budget='research/round4070_comprehensive_traversability/sim5090_v2/PARAMETER_DR_BUDGET_V1.json')
+        from sim5090_parameter_profiles_v2 import PROFILES as PROFILES_V2
+        commands = {}
+        for index,profiles in ((1,PROFILES),(2,PROFILES_V2)):
+            queue_name = f'paired_parameter_dr{index:02d}'
+            command = ['env','OPENBLAS_NUM_THREADS=1','OMP_NUM_THREADS=1','MKL_NUM_THREADS=1',
+                '/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python','-u',
+                'scripts/round4070_g/run_sim5090_paired_pipeline.py','--queue-name',queue_name,
+                '--entry',f'sim5090_g1_parameter_dr_v{index}.py','--scenes',*profiles,
+                '--seeds',*[str(i) for i in range(1,21)],'--scene-version',
+                *[f'{name}:dr{index}' for name in profiles],'--stop-at-complete','400']
+            commands[queue_name] = shlex.join(command)
+        status.update(phase='PARAMETER_DR_AND_EXTERNAL_VALIDATION',
+            resume_command=commands['paired_parameter_dr01'],parameter_dr_resume_commands=commands,
+            resume_execution='Run these GPU queues serially. Existing completed runs are revalidated; '
+                'failed profiles remain quarantined. Do not start training or replay concurrently.',
+            parameter_dr_budgets=[f'research/round4070_comprehensive_traversability/sim5090_v2/PARAMETER_DR_BUDGET_V{i}.json'
+                for i in (1,2)])
     external = []
     external_rows = []
+    external_scene_rows = []
+    external_errors = []
+    latest_external_decision = None
     for path in sorted((OUT/'screening').glob('external*/summary.json')):
         result = read(path)
         external.append(dict(path=str(path.relative_to(ROOT)),sha256=sha(path),
             episodes=result['episode_count'],configurations=result['physical_configurations'],
             evaluated_jobs=result['evaluated_jobs'],fitting_and_threshold_changes=False))
         for row in result['results']:
-            external_rows.extend(dict(evaluation=str(path.parent.relative_to(ROOT)),
-                method=row['method'],seed=row['seed'],**m) for m in row['metrics'])
+            if sha(ROOT/row['result_path'])!=row['result_sha256']:
+                raise ValueError('External result bytes changed')
+            common = dict(evaluation=str(path.parent.relative_to(ROOT)),method=row['method'],seed=row['seed'])
+            for metric in row['metrics']:
+                external_rows.append(dict(common,**metric))
+            details = read(ROOT/row['result_path'])
+            prediction_path = (ROOT/row['result_path']).with_name('predictions.npz')
+            if sha(prediction_path)!=details['predictions_sha256']:
+                raise ValueError('External predictions changed')
+            with np.load(prediction_path,allow_pickle=False) as predictions:
+                labels = predictions['labels']
+                decisions = np.asarray(details['decisions'])
+                for i,j in np.argwhere((decisions>=0)&(labels>=0)&(decisions!=labels)):
+                    external_errors.append(dict(common,run_id=str(predictions['run_ids'][i]),
+                        target=('left','right','overall')[j],truth=int(labels[i,j]),decision=int(decisions[i,j]),
+                        score=float(predictions['probabilities'][i,j]),
+                        error='FALSE_PASS' if decisions[i,j]==1 else 'FALSE_REJECT'))
+            external_scene_rows.extend(dict(common,**m) for m in details['per_scene'])
+        if result['results']:
+            lines = [f'\n\n## 冻结模型的新增配置评价：{path.parent.name}\n',
+                f'新增 {result["episode_count"]} 条完整 episode、{result["physical_configurations"]} 个物理配置，'
+                f'执行 {result["evaluated_jobs"]} 项原模型评价。未重新拟合、未更改原校准阈值；'
+                '与原 cohort 相同的配置已排除。参数为探索筛选后主动选择，不能称为确认性随机 OOD 测试。\n']
+            grouped = defaultdict(list)
+            for row in external_rows:
+                if row['evaluation']==str(path.parent.relative_to(ROOT)) and row['target']=='overall':
+                    grouped[row['method']].append(row)
+            for method,rows in sorted(grouped.items()):
+                keys = ('tp','tn','fp','fn','uncertain')
+                counts = [dict(zip(keys,values)) for values in sorted({tuple(r[k] for k in keys) for r in rows})]
+                lines.append(f'- {method}：覆盖率均值 {np.mean([r["coverage"] for r in rows]):.4f}；'
+                    f'逐初始化计数的不同取值 {counts}（完整记录见 CSV）。\n')
+            lines.append('\n上述五个初始化共享同一批新 episode，不能合并为五倍独立物理证据。'
+                '技术失败或 UNKNOWN 条件未进入该完整标签评价，结果只适用于通过审计的条件。\n')
+            all_targets = defaultdict(list)
+            for row in external_rows:
+                if row['evaluation']==str(path.parent.relative_to(ROOT)):
+                    all_targets[row['method']].append(row)
+            eligible = [method for method,rows in all_targets.items() if method!='M0' and len(rows)==15
+                and all(r['false_pass'] is not None and r['false_reject'] is not None
+                    and r['false_pass']<=.05 and r['false_reject']<=.05 and r['coverage']==1. for r in rows)]
+            complexity = {'M1':0,'M2':0,'M3':1,'M4':3,'M5':2,'M6':1}
+            parameters = {r['method']:r['parameter_count'] for r in model_status['method_initialization_summary']}
+            ordered = sorted(eligible,key=lambda method:(parameters[method],complexity[method],method))
+            latest_external_decision = dict(evaluation=str(path.parent.relative_to(ROOT)),
+                evaluation_summary_sha256=sha(path),provisional_learning_candidates=ordered[:2],
+                all_five_initializations_within_empirical_risk_cap=eligible,
+                target_scope=['left','right','overall'],
+                rule='Post-exploratory screening: retain methods with full coverage and <=5% empirical '
+                    'false-pass/reject in all three targets of all five frozen fits, then prefer fewer '
+                    'parameters and less auxiliary-loss/pair-metadata machinery (no auxiliary loss, ordinary '
+                    'SupCon, then physically matched SupCon). Not a preregistered statistical winner '
+                    'or a population risk guarantee.',
+                statistical_winner_established=False)
+            lines.append(f'\n新增配置后的探索候选调整为 {ordered[:2]}：优先较少参数，其次较少附加损失。'
+                '筛选同时检查左、右、整体三个目标和全部五个初始化；相同 CNN 下优先无附加损失，'
+                '其次 Ordinary SupCon，再次需要物理配对元数据的 Matched SupCon。备选仅用于后续对照，'
+                '没有证明 SupCon 优于 M2。'
+                '这是观察新探索结果后的工程取舍，不是统计显著排名。M0 固定工作点未满足相同低误放行条件，'
+                '不能把工作点的计数差异写成已完成相同总体风险的公平优越性证明。\n')
+            neural_errors = [r for r in external_errors if r['evaluation']==str(path.parent.relative_to(ROOT)) and r['method']!='M0']
+            lines.append('\n学习方法的实际误判见 EXTERNAL_ERROR_CASES.csv；同一物理配置上的不同初始化错误不算多个独立配置。\n')
+            for method,seed,run_id in sorted({(r['method'],r['seed'],r['run_id']) for r in neural_errors}):
+                targets = [r['target'] for r in neural_errors if (r['method'],r['seed'],r['run_id'])==(method,seed,run_id)]
+                lines.append(f'- {method} / {seed} / {run_id}：{targets}。\n')
+            with (DEST/'METHOD_SCREENING_DECISION_ZH.md').open('a') as stream:
+                stream.write('\n'.join(lines))
     status['external_configuration_evaluations'] = external
+    if latest_external_decision:
+        write(DEST/'EXTERNAL_METHOD_DECISION01.json',latest_external_decision)
+        status['initial_cohort_provisional_learning_candidates'] = status.get('provisional_learning_candidates')
+        status['provisional_learning_candidates'] = latest_external_decision['provisional_learning_candidates']
+        status['external_method_decision'] = latest_external_decision
+    reopen_path = OUT/'native_parameter_reopen01.json'
+    if reopen_path.exists():
+        reopened = read(reopen_path)
+        reopen_summary = dict(raw_path=str(reopen_path.relative_to(ROOT)),sha256=sha(reopen_path),
+            runs_verified=reopened['runs_verified'],scope=reopened['scope'],
+            source_sha256=reopened['source_sha256'],
+            native_stages=[dict(run_id=r['run_id'],usd_sha256=r['usd_sha256'],
+                constraints_verified=r['constraints_verified'],robot_bodies_verified=r['robot_bodies_verified'])
+                for r in reopened['runs']])
+        write(DEST/'NATIVE_PARAMETER_REOPEN_SUMMARY.json',reopen_summary)
+        status['native_parameter_reopen_evidence'] = reopen_summary
+    status['collection_target_gaps'] = dict(
+        complete_episodes_to_400=max(0,400-len(complete_exports)),
+        overall_episodes_to_120_per_class={label:max(0,120-status['fully_labeled_overall_counts'].get(label,0))
+            for label in ('PASSABLE','BLOCKED')},
+        independent_configurations_to_15_per_class={label:max(0,15-count)
+            for label,count in status['fully_labeled_overall_class_configurations'].items()},
+        matrix_categories_to_five=max(0,5-len(category_counts)),
+        caveat='Matrix categories describe the existing matrix; geometric family coverage and asymmetric '
+            'candidate labels still require inspection. Meeting numerical targets does not prove statistical power.')
     if external_rows:
+        for row in external_rows+external_scene_rows:
+            if row['method']=='M0':
+                row['brier'],row['ece'] = '',''
         csv_report('EXTERNAL_CONFIGURATION_RESULTS.csv',external_rows)
+        csv_report('EXTERNAL_PER_SCENE_RESULTS.csv',external_scene_rows)
+        csv_report('EXTERNAL_ERROR_CASES.csv',external_errors,
+            ['evaluation','method','seed','run_id','target','truth','decision','score','error'])
     write(DEST/'PROGRESS_CHECKPOINT.json',status)
     print(json.dumps({k:status[k] for k in ('g1_new_launches','g1_new_recorded_control_steps','physics_scene_status_counts','stable_free_space_depth_candidates')}))
 

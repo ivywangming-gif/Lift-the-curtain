@@ -1,0 +1,23 @@
+{
+  "id": "SIM5090_PARAMETER_DR_BUDGET_V2",
+  "owner_authorization": "Existing instruction to continue actual pure-software DR and bilateral collection on RTX 5090; no additional signature gate.",
+  "previous_budget": "PARAMETER_DR_BUDGET_V1.json",
+  "reason": "Six of the first twenty DR fixtures lack complete labels. Add two intermediate densities with actual open/wall controls; labels remain unknown before execution and independent auditing.",
+  "baseline_complete_episodes": 135,
+  "baseline_physical_configurations": 36,
+  "entry": "scripts/round4070_g/sim5090_g1_parameter_dr_v2.py",
+  "profiles_source": "scripts/round4070_g/sim5090_parameter_profiles_v2.py",
+  "new_physical_fixtures": 4,
+  "initial_diversity_test_seeds": [1],
+  "maximum_additional_kit_launches_if_repeated": 80,
+  "maximum_initial_condition_seeds_per_fixture": 20,
+  "shared_stop_at_total_complete_episodes": 400,
+  "gpu_concurrency": 1,
+  "cpu_audit_concurrency": 2,
+  "maximum_gpu_mib": 24576,
+  "maximum_process_rss_mib": 36864,
+  "minimum_available_ram_mib": 4096,
+  "kit_timeout_seconds": 600,
+  "controls_observation_and_technical_limits": "Unchanged frozen probe, followup, E1, input window and independent outcome audit. Quarantine individual failed profiles; stop globally on resource violation.",
+  "historical_ledgers_and_evidence": "Append-only new starts. V1 DR, V5/V6 pauses, original start counters and frozen exploratory cohort remain unchanged."
+}
