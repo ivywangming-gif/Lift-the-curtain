@@ -14,7 +14,8 @@ OUT = ROOT/'outputs/round4070_comprehensive_traversability/sim5090_v2'
 def main():
     env = dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1')
     stamp = time.strftime('%Y%m%dT%H%M%SZ',time.gmtime())
-    state_path = OUT/'recovery400_state_v2.json'
+    state_path = max(OUT.glob('recovery400_state_v*.json'),
+        key=lambda p:int(p.stem.rsplit('_v',1)[1]))
     snapshot = read(state_path)
     snapshot.update(service_result=os.environ.get('SERVICE_RESULT'),
         process_exit_code=os.environ.get('EXIT_CODE'),process_exit_status=os.environ.get('EXIT_STATUS'),

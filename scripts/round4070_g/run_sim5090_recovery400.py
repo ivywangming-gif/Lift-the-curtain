@@ -37,6 +37,10 @@ def stats():
 
 
 def build_plan():
+    if PLAN.name=='recovery400_manifest_v4.json':
+        return balanced_plan()
+    if PLAN.name=='recovery400_manifest_v3.json':
+        return closer_plan()
     if PLAN.name=='recovery400_manifest_v2.json':
         return extend_plan()
     jobs = []
@@ -131,6 +135,71 @@ def extend_plan():
     return plan
 
 
+def closer_plan():
+    from sim5090_rigid_recovery_profiles_v2 import PROFILES as near
+    parent = OUT/'recovery400_manifest_v2.json'
+    plan = read(parent)
+    additions = []
+    for seed in range(1,11):
+        for name,p in near.items():
+            additions.append(dict(config=name,seed=seed,run_id=f'paired_{name}_s{seed}_rigidrecovery2',
+                scene_id=p['scene_id'],plane=p['plane'],entry='sim5090_g1_rigid_recovery_v2.py',
+                budget='RECOVERY400_INCREMENT_V1',extra=['--recovery-profile',name]))
+    for job in plan['jobs']:
+        if job['config'].startswith('finiteboard') and job['seed']>1:
+            job['collection_control_only'] = True
+    plan['jobs'] += additions
+    plan['new_profile_roles'].update({n:p['role'] for n,p in near.items()})
+    def order(job):
+        name = job['config']
+        is_near = name in near
+        round_seed = job['seed'] if name in PROFILES or name.startswith(('finiteboard','nearboard')) else job['seed']-1
+        priority = (0 if is_near else 1 if name.endswith('_wall') or name.startswith('board') else 2)
+        return (0 if is_near and job['seed']==1 else 1,round_seed,priority,
+            name.rsplit('_',1)[0],name.endswith('_left'),job['run_id'])
+    plan['jobs'].sort(key=order)
+    plan.update(id='SIM5090_RECOVERY400_V3',parent_manifest_sha256=sha(parent),
+        extension_reason='Far A02 mirrors produced byte-identical frozen probe histories with '
+            'opposite side labels and no probe hand contact. Preserve them as valid no-contact '
+            'controls, defer further far repetitions, test closer geometry without changing the probe.',
+        incremental_budget_changed=False,
+        observability_scope='Physical labels remain unchanged. Identical causal histories with '
+            'different labels cannot establish side-choice information. No-contact closer fixtures '
+            'also defer repetitions rather than being called physically invalid.')
+    write(PLAN,plan)
+    write(REPORT/'RECOVERY400_QUEUE_EXTENSION_V3.json',dict(id=plan['id'],
+        parent_manifest_sha256=plan['parent_manifest_sha256'],manifest_sha256=sha(PLAN),
+        extension_reason=plan['extension_reason'],observability_scope=plan['observability_scope'],
+        incremental_budget_changed=False,unchanged_limits=plan['limits'],
+        added_jobs=additions,new_profile_roles={n:p['role'] for n,p in near.items()}))
+    return plan
+
+
+def balanced_plan():
+    parent = OUT/'recovery400_manifest_v3.json'
+    plan = read(parent)
+    for job in plan['jobs']:
+        if job['config'].startswith(('finiteboard','nearboard','board')):
+            job.update(collection_control_only=True,
+                collection_defer_reason='Preserve existing rigid controls; exact-history conflicts '
+                    'and post-cutoff contact do not justify further repetitions for information gain')
+    plan.update(id='SIM5090_RECOVERY400_V4',parent_manifest_sha256=sha(parent),
+        extension_reason='Prioritize the actual BLOCKED deficit using existing healthy hidden-wall '
+            'tasks. Preserve rigid controls and stop repeating their ambiguous histories.',
+        scheduling_policy='While BLOCKED<120 choose an eligible existing *_wall job; then resume '
+            'the original order. Quarantines, completed raw runs, budgets and all physics gates apply.',
+        incremental_budget_changed=False)
+    write(PLAN,plan)
+    write(REPORT/'RECOVERY400_QUEUE_PRIORITY_V4.json',dict(id=plan['id'],
+        parent_manifest_sha256=plan['parent_manifest_sha256'],manifest_sha256=sha(PLAN),
+        extension_reason=plan['extension_reason'],scheduling_policy=plan['scheduling_policy'],
+        incremental_budget_changed=False,unchanged_limits=plan['limits'],added_jobs=0,
+        rigid_queue_entries_marked_control=sum(j.get('collection_control_only',False) for j in plan['jobs']),
+        unlaunched_rigid_entries_deferred_at_prepare=sum(j.get('collection_control_only',False)
+            and not (OUT/'g1'/j['run_id']).exists() for j in plan['jobs'])))
+    return plan
+
+
 def budget_used(plan):
     counts = Counter()
     for path in (OUT/'logs').glob('paired_*_launch.json'):
@@ -175,12 +244,12 @@ def live_progress(state):
         paired_candidate_side_disagreement=actual['asymmetric'],
         recovery400=dict(raw_state_path=str(STATE.relative_to(ROOT)),raw_state_sha256=sha(STATE),
             status=state['status'],active=state['active'],actual=actual,remaining_jobs=len(state['remaining']),
-            quarantined=state['quarantined'],budget_used=state['budget_used']),
+            quarantined=state['quarantined'],deferred=state.get('deferred',{}),budget_used=state['budget_used']),
         live_update_scope='Current complete labels, groups, queue and launch budgets. Other aggregate '
             'fields retain aggregate_fields_last_rebuilt_utc until the full reporter runs.',
         resume_command='env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 '
             +sys.executable+' -u scripts/round4070_g/run_sim5090_recovery400.py --manifest-version '
-            +('2' if PLAN.name.endswith('v2.json') else '1'),
+            +PLAN.stem.rsplit('_v',1)[1],
         screening400_evaluated_jobs=sum(1 for p in (OUT/'screening/screening400_v1').glob('*/result.json')
             if read(p).get('status')=='EXPLORATORY_EVALUATED'))
     progress['collection_target_gaps']['complete_episodes_to_400'] = max(0,400-actual['complete'])
@@ -196,7 +265,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--collect-only',action='store_true')
     parser.add_argument('--prepare-only',action='store_true')
-    parser.add_argument('--manifest-version',type=int,choices=(1,2),default=1)
+    parser.add_argument('--manifest-version',type=int,choices=(1,2,3,4),default=1)
     args = parser.parse_args()
     PLAN = OUT/f'recovery400_manifest_v{args.manifest_version}.json'
     STATE = OUT/f'recovery400_state_v{args.manifest_version}.json'
@@ -206,7 +275,8 @@ def main():
         return
     lock = (OUT/'recovery400_supervisor.lock').open('a+')
     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-    state = read(STATE) if STATE.exists() else dict(completed={},quarantined={})
+    state = (read(STATE) if STATE.exists() else read(OUT/f'recovery400_state_v{args.manifest_version-1}.json')
+        if args.manifest_version>=3 else dict(completed={},quarantined={}))
     env = dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1')
     offline = dict(env,PYTHONPATH=str(pipeline.USD_ROOT)+':'+str(HERE)+':'+str(ROOT),
         LD_LIBRARY_PATH=str(Path(sys.prefix)/'lib')+':'+str(pipeline.USD_ROOT/'bin'))
@@ -214,9 +284,12 @@ def main():
         'run_sim5090_recovery400.py','run_sim5090_paired_pipeline.py','sim5090_g1_recovery_v1.py',
         'sim5090_recovery_profiles_v1.py','audit_sim5090_recovery_v1.py','sim5090_g1_lateral_wall_v3.py',
         'audit_sim5090_lateral_run_v3.py','audit_sim5090_lateral_outcome_v3.py','if_else_baseline.py'})
-    if args.manifest_version==2:
+    if args.manifest_version>=2:
         pinned_names += ['sim5090_g1_rigid_recovery_v1.py','sim5090_rigid_recovery_profiles_v1.py',
             'audit_sim5090_rigid_recovery_v1.py']
+    if args.manifest_version>=3:
+        pinned_names += ['sim5090_g1_rigid_recovery_v2.py','sim5090_rigid_recovery_profiles_v2.py',
+            'audit_sim5090_rigid_recovery_v2.py']
     pinned = {n:sha(HERE/n) for n in pinned_names}
     archive = OUT/'queue_sources'/(sha(__file__)+'.py')
     if not archive.exists():
@@ -253,7 +326,16 @@ def main():
                 record = state['completed'].get(job['run_id'],{})
                 if job['config']==config and record.get('status')=='QUARANTINED_CONFIGURATION':
                     state['completed'].pop(job['run_id'])
-    for job in plan['jobs']:
+    pending_jobs = list(plan['jobs'])
+    while pending_jobs:
+        job_index = 0
+        if args.manifest_version>=4 and stats()['overall'].get('BLOCKED',0)<plan['target_each_overall_class']:
+            used = budget_used(plan)
+            job_index = next((i for i,j in enumerate(pending_jobs) if j['config'].endswith('_wall')
+                and j['run_id'] not in state['completed'] and j['config'] not in state['quarantined']
+                and j['config'] not in state.get('deferred',{}) and not j.get('collection_control_only')
+                and used.get(j['budget'],0)<plan['limits'][j['budget']]),0)
+        job = pending_jobs.pop(job_index)
         name,c = job['run_id'],job['config']
         if STOPPING:
             break
@@ -263,6 +345,12 @@ def main():
         if name in state['completed']:
             continue
         root = OUT/'g1'/name
+        if not root.exists() and (job.get('collection_control_only') or c in state.get('deferred',{})):
+            state['completed'][name] = dict(status='DEFERRED_OBSERVABILITY_CONTROL'
+                if args.manifest_version>=4 else 'DEFERRED_NO_CONTACT_CONTROL',
+                reason=state.get('deferred',{}).get(c,job.get('collection_defer_reason',
+                    'Existing far fixtures have identical causal histories; preserve controls without further repeats')))
+            continue
         if c in state['quarantined']:
             state['completed'][name] = dict(status='QUARANTINED_CONFIGURATION',reason=state['quarantined'][c])
             continue
@@ -279,7 +367,8 @@ def main():
                 '--seed',str(job['seed']),'--followup-side','left']+job['extra']
             checkpoint('RUNNING',name)
             write(OUT/'logs'/(name+'_launch.json'),dict(command=command,source_sha256=pinned,
-                recovery_budget=job['budget'],recovery_manifest_sha256=sha(PLAN)))
+                recovery_budget=job['budget'],recovery_manifest_sha256=sha(PLAN),
+                scheduling_policy=plan.get('scheduling_policy')))
             print('RECOVERY_KIT_LAUNCH',name,current,flush=True)
             with (OUT/'logs'/(name+'.log')).open('x') as log:
                 start = time.time()
@@ -305,8 +394,10 @@ def main():
                 if ((root/'recovery_fixture_v1.json').exists() and (root/'paired_execution.json').exists()
                         and not (root/'episode_labels_paired_v1.json').exists()):
                     with (OUT/'logs'/(name+'_independent_audits.log')).open('a') as log:
-                        auditor = ('audit_sim5090_rigid_recovery_v1.py' if (root/'recovery_rigid_v1.json').exists()
-                            else 'audit_sim5090_recovery_v1.py')
+                        rigid = root/'recovery_rigid_v1.json'
+                        auditor = ('audit_sim5090_rigid_recovery_v2.py' if rigid.exists() and
+                            read(rigid)['id']=='SIM5090_FINITE_RIGID_RECOVERY_V2' else
+                            'audit_sim5090_rigid_recovery_v1.py' if rigid.exists() else 'audit_sim5090_recovery_v1.py')
                         audited = subprocess.run([sys.executable,'-u',str(HERE/auditor),
                             '--run',str(root)],cwd=ROOT,env=offline,stdout=log,stderr=subprocess.STDOUT,timeout=300)
                     if audited.returncode:
@@ -319,6 +410,10 @@ def main():
         state['completed'][name] = record
         if record.get('hard_stop') or record.get('audit_failure') or not record.get('fully_labeled'):
             state['quarantined'][c] = record.get('hard_stop') or record.get('audit_failure') or 'Candidate UNKNOWN'
+        elif c.startswith('nearboard'):
+            probe = read(root/'summary.json')
+            if not (probe['native_tensor_hand_contact_samples'] or probe['mechanical_hand_contact_samples']):
+                state.setdefault('deferred',{})[c] = 'Physics-valid no-hand-contact control; no further repetitions'
         print('RECOVERY_RESULT',name,record,stats(),flush=True)
         checkpoint('COLLECTING')
         if record.get('hard_stop')=='GLOBAL_RESOURCE_LIMIT':
@@ -334,7 +429,11 @@ def main():
         commands = []
         if not cohort.exists():
             commands.append([sys.executable,str(HERE/'freeze_sim5090_recovery400.py'),'--manifest',str(PLAN)])
-        commands.extend(([sys.executable,'-u',str(HERE/'train_sim5090_screening.py'),'--cohort',str(cohort),
+        if not (OUT/'screening400_observability_v1.json').exists():
+            commands.append([sys.executable,str(HERE/'audit_sim5090_observability.py'),
+                '--cohort',str(cohort),'--name','screening400_observability_v1'])
+        trainer = 'train_sim5090_screening_v2.py' if args.manifest_version>=4 else 'train_sim5090_screening.py'
+        commands.extend(([sys.executable,'-u',str(HERE/trainer),'--cohort',str(cohort),
             '--run',str(OUT/'screening/screening400_v1')],
             [sys.executable,str(HERE/'summarize_sim5090_screening.py'),'--run',str(OUT/'screening/screening400_v1'),
                 '--cohort',str(cohort)]))

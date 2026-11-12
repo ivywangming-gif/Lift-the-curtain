@@ -25,7 +25,7 @@ def main():
     paths += list(OUT.glob('*_cohort*.json'))
     paths += list(OUT.glob('native_parameter_reopen*.json'))
     for pattern in ('recovery400_manifest_v*.json','recovery_native_reopen*.json',
-            'recovery400_service_exit_*.json'):
+            'recovery400_service_exit_*.json','*observability*.json'):
         paths += list(OUT.glob(pattern))
     rows = [dict(path=p.relative_to(ROOT).as_posix(),bytes=p.stat().st_size,sha256=sha(p))
         for p in sorted(set(paths))]

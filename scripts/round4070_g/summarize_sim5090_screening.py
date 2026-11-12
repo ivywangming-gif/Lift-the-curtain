@@ -28,6 +28,10 @@ def summarize(run, cohort_path):
     manifest_path = run/'training_manifest.json'
     manifest, cohort = read(manifest_path), read(cohort_path)
     selection_split = ('validation' if cohort.get('formal_400_episode_target_met') else 'test')
+    observability_path = cohort_path.with_name('screening400_observability_v1.json')
+    observability = read(observability_path) if cohort.get('formal_400_episode_target_met') and observability_path.exists() else None
+    if observability and observability['cohort_sha256']!=sha(cohort_path):
+        raise ValueError('Observability audit uses a different cohort')
     if sha(cohort_path) != manifest['cohort_sha256']:
         raise ValueError('Screening cohort hash mismatch')
     results = []
@@ -175,6 +179,11 @@ def summarize(run, cohort_path):
         asymmetric_test_episodes=asymmetric,
         provisional_learning_candidates=provisional,primary_metric_tied_top_methods=tied,
         statistical_winner_established=False,
+        observability_audit=dict(path=str(observability_path.relative_to(ROOT)),sha256=sha(observability_path),
+            conflicting_history_cells=observability['conflicting_history_cells'],
+            episodes_in_conflicting_history_cells=observability['episodes_in_conflicting_history_cells'],
+            test_episodes_with_history_seen_in_development=len(observability['test_episodes_with_history_seen_in_development']),
+            deterministic_full_coverage_bounds=observability['deterministic_full_coverage_bounds']) if observability else None,
         selection_split=selection_split,
         ranking_scope='Descriptive '+selection_split+' primary-view coverage at each calibration-chosen operating point, '
             'requiring all five seeds and all three targets to satisfy empirical '+selection_split+
@@ -186,6 +195,9 @@ def summarize(run, cohort_path):
             'Abstentions count against coverage-aware balanced accuracy.',
             'M0 scores are fixed three-valued decisions; Brier/ECE are not reported as probability calibration.',
             'Left-then-right action order and unexposed solver caches limit causal interpretation of side differences.',
+            'Physical configuration separation does not guarantee new causal-history tensors. '
+                'Identical inputs with conflicting labels and cross-split input equivalence are '
+                'reported separately; no contact truth is added and no difficult label is removed.',
             'Perfect observed predictions can produce a degenerate bootstrap interval; this does not establish '
                 'zero population risk. Configuration class counts and assumption-dependent binomial bounds '
                 'are reported separately in CONFIGURATION_RISK_LIMITS.csv.',

@@ -75,6 +75,9 @@ def main():
             'Initial condition repeats are not new physical configurations or internal PhysX RNG seeds.',
             'Fixed left-then-right branch order and unserialized solver caches remain limitations.',
             'Only successful independent physical audits qualify; failed reserved fixtures remain excluded.',
+            'Physics-valid no-contact controls can have identical legal histories with different '
+                'outcomes. The separate observability audit records empirical ambiguity and rigid '
+                'contact timing; neither labels nor the frozen cutoff are changed to improve scores.',
             'Old external16 and old test results already informed method selection.'])
     write(target,result)
     write(ROOT/'research/round4070_comprehensive_traversability/sim5090_v2/SCREENING400_COHORT_V1.json',

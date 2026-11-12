@@ -534,9 +534,9 @@ def main():
         csv_report('EXTERNAL_PER_SCENE_RESULTS.csv',external_scene_rows)
         csv_report('EXTERNAL_ERROR_CASES.csv',external_errors,
             ['evaluation','method','seed','run_id','target','truth','decision','score','error'])
-    recovery_path = OUT/'recovery400_state_v1.json'
-    if (OUT/'recovery400_state_v2.json').exists():
-        recovery_path = OUT/'recovery400_state_v2.json'
+    recovery_states = list(OUT.glob('recovery400_state_v*.json'))
+    recovery_path = (max(recovery_states,key=lambda p:int(p.stem.rsplit('_v',1)[1]))
+        if recovery_states else OUT/'recovery400_state_v1.json')
     if recovery_path.exists():
         recovery = read(recovery_path)
         status.update(phase='RECOVERY400_ACTUAL_COLLECTION',
@@ -545,12 +545,13 @@ def main():
             recovery400=dict(raw_state_path=str(recovery_path.relative_to(ROOT)),
                 raw_state_sha256=sha(recovery_path),status=recovery['status'],active=recovery['active'],
                 actual=recovery['actual'],remaining_jobs=len(recovery['remaining']),
-                quarantined=recovery['quarantined'],budget_used=recovery['budget_used']),
+                quarantined=recovery['quarantined'],deferred=recovery.get('deferred',{}),
+                budget_used=recovery['budget_used']),
             old_external16_scope='Already used for method selection; development evidence, not blind test',
             resume_command='env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 '
                 '/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u '
                 'scripts/round4070_g/run_sim5090_recovery400.py --manifest-version '
-                +('2' if recovery_path.name.endswith('v2.json') else '1'),
+                +recovery_path.stem.rsplit('_v',1)[1],
             resume_execution='Resume the immutable recovery manifest. Existing raw episodes are never '
                 'relaunched. Carry forward all quarantines; train only after >=400 complete, P/B >=120 '
                 'each and reserved new test configurations pass actual physics.',
@@ -559,6 +560,9 @@ def main():
         new_cohort,new_run = OUT/'screening400_cohort_v1.json',OUT/'screening/screening400_v1'
         status['screening400_cohort_ready'] = new_cohort.exists()
         status['formal_screening_cohort_ready'] = new_cohort.exists()
+        observability = DEST/'PROBE_OBSERVABILITY_ACTUAL.json'
+        if observability.exists():
+            status['probe_observability'] = read(observability)
         if (new_run/'training_manifest.json').exists():
             from summarize_sim5090_screening import summarize
             model_status = summarize(new_run,new_cohort)
