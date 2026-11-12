@@ -1,0 +1,3115 @@
+{
+  "schema": "round4070-g.sim5090.cohort.v1",
+  "episodes": [
+    {
+      "run_id": "paired_bend_high_s1_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "06c28e20b26959fa82ca4ed1bc2689d5673e1902059114dfdaf826f23620bda6",
+      "scene_id": "BI_D_BEND_HIGH",
+      "seed": 1,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_bend_high_s1_v1/metadata.json",
+      "metadata_sha256": "2d088b5b4bc4ae291429de4ed72759be44daa92b428a4e9569ad262532856b5e",
+      "observations_sha256": "1e4bd2e8e2533408cd8752f3c4e916c3d8a9a96b90bb7f6e7461fe1573f1253e",
+      "nuisance_match_key": "e8852204825dbc3a29332bd66fdb7fb6b3764435293564ac0749b8418d3c5f7e",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_bend_high_s2_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "06c28e20b26959fa82ca4ed1bc2689d5673e1902059114dfdaf826f23620bda6",
+      "scene_id": "BI_D_BEND_HIGH",
+      "seed": 2,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_bend_high_s2_v1/metadata.json",
+      "metadata_sha256": "4f5605142bc38b0b1841f3321d5056e16089309ff3f50927c1dc39897eebc127",
+      "observations_sha256": "4ecbbb718ae39cc70bd3261522706e114674ba6e07131c4c84c49eea6dc2d6f5",
+      "nuisance_match_key": "e8852204825dbc3a29332bd66fdb7fb6b3764435293564ac0749b8418d3c5f7e",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_bend_high_s3_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "06c28e20b26959fa82ca4ed1bc2689d5673e1902059114dfdaf826f23620bda6",
+      "scene_id": "BI_D_BEND_HIGH",
+      "seed": 3,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_bend_high_s3_v1/metadata.json",
+      "metadata_sha256": "9bee1da98e6dba33c1fda4716e09779710d975a18648b28104c4d73bf782a7ba",
+      "observations_sha256": "3fdd5a3776607d9029070a47d84c1ea46eebdfdd91c008c5ebba03457775d64e",
+      "nuisance_match_key": "e8852204825dbc3a29332bd66fdb7fb6b3764435293564ac0749b8418d3c5f7e",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_bend_high_s4_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "06c28e20b26959fa82ca4ed1bc2689d5673e1902059114dfdaf826f23620bda6",
+      "scene_id": "BI_D_BEND_HIGH",
+      "seed": 4,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_bend_high_s4_v1/metadata.json",
+      "metadata_sha256": "4e7c69756fdc736dbb5f14f12131165bb75caa06ca7ee9e4a9141a5baa22a15a",
+      "observations_sha256": "0ee2fd58e08152bfc6d1eaf66354126dfec24c05372ddd102aba2678e2cd188c",
+      "nuisance_match_key": "e8852204825dbc3a29332bd66fdb7fb6b3764435293564ac0749b8418d3c5f7e",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_bend_high_s5_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "06c28e20b26959fa82ca4ed1bc2689d5673e1902059114dfdaf826f23620bda6",
+      "scene_id": "BI_D_BEND_HIGH",
+      "seed": 5,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_bend_high_s5_v1/metadata.json",
+      "metadata_sha256": "465a18bf42049aaab9d8511228b5f32207f18d9039c68a50f524aab42603c0e9",
+      "observations_sha256": "bf574e86335341f18166396b42ebcd48c42e99bc3fa41ec800fa69c6cfb45e8c",
+      "nuisance_match_key": "e8852204825dbc3a29332bd66fdb7fb6b3764435293564ac0749b8418d3c5f7e",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_bend_high_s6_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "06c28e20b26959fa82ca4ed1bc2689d5673e1902059114dfdaf826f23620bda6",
+      "scene_id": "BI_D_BEND_HIGH",
+      "seed": 6,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_bend_high_s6_v1/metadata.json",
+      "metadata_sha256": "32b9a1ae5fb00b01ff1892993a113d89e1ce04522d93a7d3df06afc64e1cea95",
+      "observations_sha256": "6198d344784941a5a5185a206e35540f6f934c0d7ec1e7e699df43b4b268802a",
+      "nuisance_match_key": "e8852204825dbc3a29332bd66fdb7fb6b3764435293564ac0749b8418d3c5f7e",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_board_s1_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "ec1ddd416c15d7d025978d073680e38c675f139f7a350be2f3b16472d0cb1252",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "seed": 1,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_board_s1_v1/metadata.json",
+      "metadata_sha256": "5d6bca07758a480d6aee70b7186ed03220e7068a0ccc8c42d01dc01a8e6129f5",
+      "observations_sha256": "9ad2f4decfbaabe896455aa92db4bd3c136ebbd60976bc19f6d8cc866989e034",
+      "nuisance_match_key": "d02fc8714ba31d9c8a0cd602da3b722ac35963595437c38ac20109eec686b084",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_board_s2_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "ec1ddd416c15d7d025978d073680e38c675f139f7a350be2f3b16472d0cb1252",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "seed": 2,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_board_s2_v1/metadata.json",
+      "metadata_sha256": "e72f507085fa4e6c4310f4bd7b0fe49749427837ecc108b65d8fa1decada6f3e",
+      "observations_sha256": "b447d3a4b85582fbfa0ab0842615cb92ff8daddcfb1804068382e27bae30f4a2",
+      "nuisance_match_key": "d02fc8714ba31d9c8a0cd602da3b722ac35963595437c38ac20109eec686b084",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_board_s3_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "ec1ddd416c15d7d025978d073680e38c675f139f7a350be2f3b16472d0cb1252",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "seed": 3,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_board_s3_v1/metadata.json",
+      "metadata_sha256": "1d57650397e6032fa0eec5672d8f41453764959c3c4bd1533e5b4cbe5a974001",
+      "observations_sha256": "11009ea24927ccf67734666d8d26ee61f434e44effd5574ea688a3bc5c9630d9",
+      "nuisance_match_key": "d02fc8714ba31d9c8a0cd602da3b722ac35963595437c38ac20109eec686b084",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_board_s4_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "ec1ddd416c15d7d025978d073680e38c675f139f7a350be2f3b16472d0cb1252",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "seed": 4,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_board_s4_v1/metadata.json",
+      "metadata_sha256": "876c915a5a11d5215e90b09333e544978954aa5d505b41cc30b5c14efc335c4b",
+      "observations_sha256": "731075bb724ff390cfadca85cd8333f4d8495170b0712a94709d8296b7e1eea8",
+      "nuisance_match_key": "d02fc8714ba31d9c8a0cd602da3b722ac35963595437c38ac20109eec686b084",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_board_s5_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "ec1ddd416c15d7d025978d073680e38c675f139f7a350be2f3b16472d0cb1252",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "seed": 5,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_board_s5_v1/metadata.json",
+      "metadata_sha256": "a9beea382ab92967947e2745be0014a385503d90808215c4bc8135c658ad52ac",
+      "observations_sha256": "96c41406daa6e9b35c1035b44c17f8a981f8dc76c8eb9289fe2c42d00e3561ed",
+      "nuisance_match_key": "d02fc8714ba31d9c8a0cd602da3b722ac35963595437c38ac20109eec686b084",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_board_s6_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "ec1ddd416c15d7d025978d073680e38c675f139f7a350be2f3b16472d0cb1252",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "seed": 6,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_board_s6_v1/metadata.json",
+      "metadata_sha256": "7faae476e7d0be46ee3bde17a046e3d245d4769ed309ce26cdd2ef6e44db36e0",
+      "observations_sha256": "5df52228ccf274d3e7939ba0ad874b07dd47ec08e1bbe4e0cb63e46f8df8cee7",
+      "nuisance_match_key": "d02fc8714ba31d9c8a0cd602da3b722ac35963595437c38ac20109eec686b084",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_board_x44_s1_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "31d3f61c1850fa16eb39303dfaad3ea7a5d76cfc0ff6e73f44d95cb38b07c069",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "seed": 1,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_board_x44_s1_v1/metadata.json",
+      "metadata_sha256": "2b4e1c769714732c0f2bfff2e406f4d08326357404f6c1d9ee9fb54c7a842245",
+      "observations_sha256": "9ad2f4decfbaabe896455aa92db4bd3c136ebbd60976bc19f6d8cc866989e034",
+      "nuisance_match_key": "d02fc8714ba31d9c8a0cd602da3b722ac35963595437c38ac20109eec686b084",
+      "split": "test"
+    },
+    {
+      "run_id": "paired_board_x44_s2_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "31d3f61c1850fa16eb39303dfaad3ea7a5d76cfc0ff6e73f44d95cb38b07c069",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "seed": 2,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_board_x44_s2_v1/metadata.json",
+      "metadata_sha256": "e038e5b4aa82a8798f6e97baed62218cef7ea76a31a673d0e84f2091e0d10278",
+      "observations_sha256": "b447d3a4b85582fbfa0ab0842615cb92ff8daddcfb1804068382e27bae30f4a2",
+      "nuisance_match_key": "d02fc8714ba31d9c8a0cd602da3b722ac35963595437c38ac20109eec686b084",
+      "split": "test"
+    },
+    {
+      "run_id": "paired_board_x44_s3_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "31d3f61c1850fa16eb39303dfaad3ea7a5d76cfc0ff6e73f44d95cb38b07c069",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "seed": 3,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_board_x44_s3_v1/metadata.json",
+      "metadata_sha256": "9ec850238fde91f0c60e9888c17ff05ea494e628a7cec45047665a8e1f56bea4",
+      "observations_sha256": "11009ea24927ccf67734666d8d26ee61f434e44effd5574ea688a3bc5c9630d9",
+      "nuisance_match_key": "d02fc8714ba31d9c8a0cd602da3b722ac35963595437c38ac20109eec686b084",
+      "split": "test"
+    },
+    {
+      "run_id": "paired_board_x44_s4_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "31d3f61c1850fa16eb39303dfaad3ea7a5d76cfc0ff6e73f44d95cb38b07c069",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "seed": 4,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_board_x44_s4_v1/metadata.json",
+      "metadata_sha256": "5cf701c5cfdc4981a28d6b5e7ca592113a3d0663c8accfaab2f9a7327952056b",
+      "observations_sha256": "731075bb724ff390cfadca85cd8333f4d8495170b0712a94709d8296b7e1eea8",
+      "nuisance_match_key": "d02fc8714ba31d9c8a0cd602da3b722ac35963595437c38ac20109eec686b084",
+      "split": "test"
+    },
+    {
+      "run_id": "paired_board_x44_s5_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "31d3f61c1850fa16eb39303dfaad3ea7a5d76cfc0ff6e73f44d95cb38b07c069",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "seed": 5,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_board_x44_s5_v1/metadata.json",
+      "metadata_sha256": "95feaaa495f46fbbc77b659f96e4575a2788c980c8b92e38fe29e24f9874c8c7",
+      "observations_sha256": "96c41406daa6e9b35c1035b44c17f8a981f8dc76c8eb9289fe2c42d00e3561ed",
+      "nuisance_match_key": "d02fc8714ba31d9c8a0cd602da3b722ac35963595437c38ac20109eec686b084",
+      "split": "test"
+    },
+    {
+      "run_id": "paired_board_x44_s6_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "31d3f61c1850fa16eb39303dfaad3ea7a5d76cfc0ff6e73f44d95cb38b07c069",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "seed": 6,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_board_x44_s6_v1/metadata.json",
+      "metadata_sha256": "bc17041e687565b8c606cf72952d0eb5e93e8af15b76ed4e65815d447c89ed3b",
+      "observations_sha256": "5df52228ccf274d3e7939ba0ad874b07dd47ec08e1bbe4e0cb63e46f8df8cee7",
+      "nuisance_match_key": "d02fc8714ba31d9c8a0cd602da3b722ac35963595437c38ac20109eec686b084",
+      "split": "test"
+    },
+    {
+      "run_id": "paired_board_x46_s1_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "6ac2e6eb98a5138eb1b4166df179c69dc6670e10581c7755895a11bddbea888b",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "seed": 1,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_board_x46_s1_v1/metadata.json",
+      "metadata_sha256": "de3160fbd3ddc1b306a39298e39f16d1a80a03ad71adba1c6188252901b5e8e1",
+      "observations_sha256": "9ad2f4decfbaabe896455aa92db4bd3c136ebbd60976bc19f6d8cc866989e034",
+      "nuisance_match_key": "d02fc8714ba31d9c8a0cd602da3b722ac35963595437c38ac20109eec686b084",
+      "split": "validation"
+    },
+    {
+      "run_id": "paired_board_x46_s2_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "6ac2e6eb98a5138eb1b4166df179c69dc6670e10581c7755895a11bddbea888b",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "seed": 2,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_board_x46_s2_v1/metadata.json",
+      "metadata_sha256": "9b715913e728b3c779df91f480f3fc92d57d23d6dfb60b06a19cc602a63daf10",
+      "observations_sha256": "b447d3a4b85582fbfa0ab0842615cb92ff8daddcfb1804068382e27bae30f4a2",
+      "nuisance_match_key": "d02fc8714ba31d9c8a0cd602da3b722ac35963595437c38ac20109eec686b084",
+      "split": "validation"
+    },
+    {
+      "run_id": "paired_board_x46_s3_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "6ac2e6eb98a5138eb1b4166df179c69dc6670e10581c7755895a11bddbea888b",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "seed": 3,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_board_x46_s3_v1/metadata.json",
+      "metadata_sha256": "6289cee403bac54600aefee5863aab5e88561eb91b827339c62e76966017967f",
+      "observations_sha256": "11009ea24927ccf67734666d8d26ee61f434e44effd5574ea688a3bc5c9630d9",
+      "nuisance_match_key": "d02fc8714ba31d9c8a0cd602da3b722ac35963595437c38ac20109eec686b084",
+      "split": "validation"
+    },
+    {
+      "run_id": "paired_board_x46_s4_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "6ac2e6eb98a5138eb1b4166df179c69dc6670e10581c7755895a11bddbea888b",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "seed": 4,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_board_x46_s4_v1/metadata.json",
+      "metadata_sha256": "61d3854d5d75ff429e301fa78431b158fab4782fc9c14a8a27c690968e7e3488",
+      "observations_sha256": "731075bb724ff390cfadca85cd8333f4d8495170b0712a94709d8296b7e1eea8",
+      "nuisance_match_key": "d02fc8714ba31d9c8a0cd602da3b722ac35963595437c38ac20109eec686b084",
+      "split": "validation"
+    },
+    {
+      "run_id": "paired_board_x46_s5_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "6ac2e6eb98a5138eb1b4166df179c69dc6670e10581c7755895a11bddbea888b",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "seed": 5,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_board_x46_s5_v1/metadata.json",
+      "metadata_sha256": "feba38a54f9afa763655f4be1036a418660ee390b02d8a037858208a42ef7a05",
+      "observations_sha256": "96c41406daa6e9b35c1035b44c17f8a981f8dc76c8eb9289fe2c42d00e3561ed",
+      "nuisance_match_key": "d02fc8714ba31d9c8a0cd602da3b722ac35963595437c38ac20109eec686b084",
+      "split": "validation"
+    },
+    {
+      "run_id": "paired_board_x46_s6_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "6ac2e6eb98a5138eb1b4166df179c69dc6670e10581c7755895a11bddbea888b",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "seed": 6,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_board_x46_s6_v1/metadata.json",
+      "metadata_sha256": "23b827f0bcef7629e85265c8368b0d269288c86a5af3f7c0afd8d251626943be",
+      "observations_sha256": "5df52228ccf274d3e7939ba0ad874b07dd47ec08e1bbe4e0cb63e46f8df8cee7",
+      "nuisance_match_key": "d02fc8714ba31d9c8a0cd602da3b722ac35963595437c38ac20109eec686b084",
+      "split": "validation"
+    },
+    {
+      "run_id": "paired_board_x48_s1_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "697448198c651e3f60f26396aa904f8dfc08239a4e22f046d7d020492a7a2638",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "seed": 1,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_board_x48_s1_v1/metadata.json",
+      "metadata_sha256": "70fcce76d014331cd5a89022808c883212bb18c2792d45137fed3025d12f1fad",
+      "observations_sha256": "9ad2f4decfbaabe896455aa92db4bd3c136ebbd60976bc19f6d8cc866989e034",
+      "nuisance_match_key": "d02fc8714ba31d9c8a0cd602da3b722ac35963595437c38ac20109eec686b084",
+      "split": "calibration"
+    },
+    {
+      "run_id": "paired_board_x48_s2_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "697448198c651e3f60f26396aa904f8dfc08239a4e22f046d7d020492a7a2638",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "seed": 2,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_board_x48_s2_v1/metadata.json",
+      "metadata_sha256": "93f0b77878cf1adf5cfb4da6c8b44ab33bf071f6cf9670fbde56360639cf31a3",
+      "observations_sha256": "b447d3a4b85582fbfa0ab0842615cb92ff8daddcfb1804068382e27bae30f4a2",
+      "nuisance_match_key": "d02fc8714ba31d9c8a0cd602da3b722ac35963595437c38ac20109eec686b084",
+      "split": "calibration"
+    },
+    {
+      "run_id": "paired_board_x48_s3_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "697448198c651e3f60f26396aa904f8dfc08239a4e22f046d7d020492a7a2638",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "seed": 3,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_board_x48_s3_v1/metadata.json",
+      "metadata_sha256": "68604e07a3cffa46b9869e10c2266f31127e9687f4d0b91ae3c0d25bc2df3319",
+      "observations_sha256": "11009ea24927ccf67734666d8d26ee61f434e44effd5574ea688a3bc5c9630d9",
+      "nuisance_match_key": "d02fc8714ba31d9c8a0cd602da3b722ac35963595437c38ac20109eec686b084",
+      "split": "calibration"
+    },
+    {
+      "run_id": "paired_board_x48_s4_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "697448198c651e3f60f26396aa904f8dfc08239a4e22f046d7d020492a7a2638",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "seed": 4,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_board_x48_s4_v1/metadata.json",
+      "metadata_sha256": "5865c4d8c3f01a1610f8a3ea439cd803cad4c09e65906b2edac10a21a7e2693a",
+      "observations_sha256": "731075bb724ff390cfadca85cd8333f4d8495170b0712a94709d8296b7e1eea8",
+      "nuisance_match_key": "d02fc8714ba31d9c8a0cd602da3b722ac35963595437c38ac20109eec686b084",
+      "split": "calibration"
+    },
+    {
+      "run_id": "paired_board_x48_s5_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "697448198c651e3f60f26396aa904f8dfc08239a4e22f046d7d020492a7a2638",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "seed": 5,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_board_x48_s5_v1/metadata.json",
+      "metadata_sha256": "2e839c620ff9975380a6c59e6f292e795036f2b583bc7ef6084ca7b941317176",
+      "observations_sha256": "96c41406daa6e9b35c1035b44c17f8a981f8dc76c8eb9289fe2c42d00e3561ed",
+      "nuisance_match_key": "d02fc8714ba31d9c8a0cd602da3b722ac35963595437c38ac20109eec686b084",
+      "split": "calibration"
+    },
+    {
+      "run_id": "paired_board_x48_s6_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "697448198c651e3f60f26396aa904f8dfc08239a4e22f046d7d020492a7a2638",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "seed": 6,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_board_x48_s6_v1/metadata.json",
+      "metadata_sha256": "a4ed488adda8d9e084c884c618962006807deb51f16a6f1e7b8868a5188a2fb3",
+      "observations_sha256": "5df52228ccf274d3e7939ba0ad874b07dd47ec08e1bbe4e0cb63e46f8df8cee7",
+      "nuisance_match_key": "d02fc8714ba31d9c8a0cd602da3b722ac35963595437c38ac20109eec686b084",
+      "split": "calibration"
+    },
+    {
+      "run_id": "paired_center_open_s1_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "0c52de89cba8b024f0aeeabf6eb2ea137e99514d72a0c37bd310930598e58e40",
+      "scene_id": "BI_E_DOUBLE_CENTER_OPENING",
+      "seed": 1,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_center_open_s1_v1/metadata.json",
+      "metadata_sha256": "7ef0388b67dbe9955de37ac51ce03497cab66ae466b23a552c1b611347e98fbc",
+      "observations_sha256": "8e6fe1120e903e37e19894049823653672150342429bd4173aa5d2679dc241b7",
+      "nuisance_match_key": "8e9985add430cbe2e11d2d965cc16214efa095e8995289e2a99912f80254b257",
+      "split": "calibration"
+    },
+    {
+      "run_id": "paired_center_open_s2_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "0c52de89cba8b024f0aeeabf6eb2ea137e99514d72a0c37bd310930598e58e40",
+      "scene_id": "BI_E_DOUBLE_CENTER_OPENING",
+      "seed": 2,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_center_open_s2_v1/metadata.json",
+      "metadata_sha256": "deb3091a47086a8d2061b944ac3944f1d2798fc734a8e15bd91c43cfd7bc16c6",
+      "observations_sha256": "61c76b721c91603dcb3d1199d6e72c32b6d9d0a964eae1f29df91fc56d1a3136",
+      "nuisance_match_key": "8e9985add430cbe2e11d2d965cc16214efa095e8995289e2a99912f80254b257",
+      "split": "calibration"
+    },
+    {
+      "run_id": "paired_center_open_s3_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "0c52de89cba8b024f0aeeabf6eb2ea137e99514d72a0c37bd310930598e58e40",
+      "scene_id": "BI_E_DOUBLE_CENTER_OPENING",
+      "seed": 3,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_center_open_s3_v1/metadata.json",
+      "metadata_sha256": "e480789b91faf9a78f545633b7ade7f1141610cd2cc532a90b79a51ca5a23803",
+      "observations_sha256": "6bbc45abece632c66070a835867e06d3ccc93461328ce4596866f24510c4e7d3",
+      "nuisance_match_key": "8e9985add430cbe2e11d2d965cc16214efa095e8995289e2a99912f80254b257",
+      "split": "calibration"
+    },
+    {
+      "run_id": "paired_center_open_s4_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "0c52de89cba8b024f0aeeabf6eb2ea137e99514d72a0c37bd310930598e58e40",
+      "scene_id": "BI_E_DOUBLE_CENTER_OPENING",
+      "seed": 4,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_center_open_s4_v1/metadata.json",
+      "metadata_sha256": "1b080c97e398ad5234f0acbf030f21819a395cbc0d1f8f7189f3e38da21696a8",
+      "observations_sha256": "9e6aa3b0c6fe86cf285e303889367da96e95a61cd595a3c013aa3ff6528df5b5",
+      "nuisance_match_key": "8e9985add430cbe2e11d2d965cc16214efa095e8995289e2a99912f80254b257",
+      "split": "calibration"
+    },
+    {
+      "run_id": "paired_center_open_s5_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "0c52de89cba8b024f0aeeabf6eb2ea137e99514d72a0c37bd310930598e58e40",
+      "scene_id": "BI_E_DOUBLE_CENTER_OPENING",
+      "seed": 5,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_center_open_s5_v1/metadata.json",
+      "metadata_sha256": "9e86e3b74b9479875a824550fa8a330f1fd646c9473f0f766aa9d84c5cbf5c09",
+      "observations_sha256": "d348373d653586cf89cf40c96e3e9be6a3be32966137bb323c685c554e5c5e65",
+      "nuisance_match_key": "8e9985add430cbe2e11d2d965cc16214efa095e8995289e2a99912f80254b257",
+      "split": "calibration"
+    },
+    {
+      "run_id": "paired_center_open_s6_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "0c52de89cba8b024f0aeeabf6eb2ea137e99514d72a0c37bd310930598e58e40",
+      "scene_id": "BI_E_DOUBLE_CENTER_OPENING",
+      "seed": 6,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_center_open_s6_v1/metadata.json",
+      "metadata_sha256": "fcafd03c35619fde3ba04eaa4acf6dbdeb7ebaf6781852211ca1d8e19d9d5ee7",
+      "observations_sha256": "0088f6697c5d4cab18d32891e9a89bdbb699fe14db54577def7178640f4569d3",
+      "nuisance_match_key": "8e9985add430cbe2e11d2d965cc16214efa095e8995289e2a99912f80254b257",
+      "split": "calibration"
+    },
+    {
+      "run_id": "paired_damping_high_s1_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "ff9dfcc955bf41c25742dc40cc9945b7c25c9e160222192b35d731eaa530ffab",
+      "scene_id": "BI_D_DAMPING_HIGH",
+      "seed": 1,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_damping_high_s1_v1/metadata.json",
+      "metadata_sha256": "23915f5d95cd4da5b023c3ba4e80bd31f5935f6dbcf6725e0f9aeade1f96582e",
+      "observations_sha256": "0f3a7bb486539454ba62cd171201278a530b28237f49a9de56b2457adb692286",
+      "nuisance_match_key": "4b8695e769107b7f72be832ba3e19de0789fd5eecf8be001ebf11781d072181f",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_damping_high_s2_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "ff9dfcc955bf41c25742dc40cc9945b7c25c9e160222192b35d731eaa530ffab",
+      "scene_id": "BI_D_DAMPING_HIGH",
+      "seed": 2,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_damping_high_s2_v1/metadata.json",
+      "metadata_sha256": "31dcd4ebdac876616c572a964e238283a68f9a260567b3e0789c2207a42b578c",
+      "observations_sha256": "c9e2eefbc46a8cf2549cd441f0be093233710a68cc7022d283476c2ba54faefe",
+      "nuisance_match_key": "4b8695e769107b7f72be832ba3e19de0789fd5eecf8be001ebf11781d072181f",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_damping_high_s3_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "ff9dfcc955bf41c25742dc40cc9945b7c25c9e160222192b35d731eaa530ffab",
+      "scene_id": "BI_D_DAMPING_HIGH",
+      "seed": 3,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_damping_high_s3_v1/metadata.json",
+      "metadata_sha256": "89a6af8dfb14e5f7b8e787555d5280f0fe90306eba6da27727eb9a33aabae164",
+      "observations_sha256": "a426549811003cbd001c12bd44786d02c82a78aab4d911b69716cf173257ef21",
+      "nuisance_match_key": "4b8695e769107b7f72be832ba3e19de0789fd5eecf8be001ebf11781d072181f",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_damping_high_s4_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "ff9dfcc955bf41c25742dc40cc9945b7c25c9e160222192b35d731eaa530ffab",
+      "scene_id": "BI_D_DAMPING_HIGH",
+      "seed": 4,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_damping_high_s4_v1/metadata.json",
+      "metadata_sha256": "a9634ff0f515c2a2e4d54f77fd4f25e70a7b4afeb75b6048e49fc1c8e8839cd3",
+      "observations_sha256": "d825610781874a8fcb5e0528c170c27747ac8f4dc6db5cbceb0a0d9a93719c2e",
+      "nuisance_match_key": "4b8695e769107b7f72be832ba3e19de0789fd5eecf8be001ebf11781d072181f",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_damping_high_s5_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "ff9dfcc955bf41c25742dc40cc9945b7c25c9e160222192b35d731eaa530ffab",
+      "scene_id": "BI_D_DAMPING_HIGH",
+      "seed": 5,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_damping_high_s5_v1/metadata.json",
+      "metadata_sha256": "235bac914fcced48c9e5dedd44279de9cabfed54a6af67bc00fdc0a639275daf",
+      "observations_sha256": "2425c39a17ce4d2b157cc79627935c68acec61d1b585a74db9572716b82304e1",
+      "nuisance_match_key": "4b8695e769107b7f72be832ba3e19de0789fd5eecf8be001ebf11781d072181f",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_damping_high_s6_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "ff9dfcc955bf41c25742dc40cc9945b7c25c9e160222192b35d731eaa530ffab",
+      "scene_id": "BI_D_DAMPING_HIGH",
+      "seed": 6,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_damping_high_s6_v1/metadata.json",
+      "metadata_sha256": "bd7aece290c486c133371eebd288a0c2747474e1de0d5b23505e9a04a0308f1e",
+      "observations_sha256": "8b59e6d7b3fe0b26611a8d063e80512a45dc32a76ab9728201150147a2584a52",
+      "nuisance_match_key": "4b8695e769107b7f72be832ba3e19de0789fd5eecf8be001ebf11781d072181f",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_free_s1_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "561714489165be06b5c6c2496adfd264a4701d5fdc42bb8202a2581eef659dfb",
+      "scene_id": "BI_A03_EMPTY_CONTROL",
+      "seed": 1,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_free_s1_v1/metadata.json",
+      "metadata_sha256": "8310e3214eeff358d9994208214a0b722a3b83efe99a137ae8d9ba1a7429c343",
+      "observations_sha256": "9ad2f4decfbaabe896455aa92db4bd3c136ebbd60976bc19f6d8cc866989e034",
+      "nuisance_match_key": "1c4defd7370b234953faed8353c82c3eb73beb2ba4d08d11a3069f9fb78d3b1f",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_free_s2_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "561714489165be06b5c6c2496adfd264a4701d5fdc42bb8202a2581eef659dfb",
+      "scene_id": "BI_A03_EMPTY_CONTROL",
+      "seed": 2,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_free_s2_v1/metadata.json",
+      "metadata_sha256": "4fa2d22d2bec786b8a4047bb8fed2a51c3609716626ba88f81fd4b2f6c127564",
+      "observations_sha256": "b447d3a4b85582fbfa0ab0842615cb92ff8daddcfb1804068382e27bae30f4a2",
+      "nuisance_match_key": "1c4defd7370b234953faed8353c82c3eb73beb2ba4d08d11a3069f9fb78d3b1f",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_free_s3_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "561714489165be06b5c6c2496adfd264a4701d5fdc42bb8202a2581eef659dfb",
+      "scene_id": "BI_A03_EMPTY_CONTROL",
+      "seed": 3,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_free_s3_v1/metadata.json",
+      "metadata_sha256": "ea4e2900a6b38e44adc1b13a2d0efb79eba3fe3513203d700b0160abc278ec67",
+      "observations_sha256": "11009ea24927ccf67734666d8d26ee61f434e44effd5574ea688a3bc5c9630d9",
+      "nuisance_match_key": "1c4defd7370b234953faed8353c82c3eb73beb2ba4d08d11a3069f9fb78d3b1f",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_free_s4_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "561714489165be06b5c6c2496adfd264a4701d5fdc42bb8202a2581eef659dfb",
+      "scene_id": "BI_A03_EMPTY_CONTROL",
+      "seed": 4,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_free_s4_v1/metadata.json",
+      "metadata_sha256": "81a1e21988b249c2388e23bbfd0c8901abfcd40553f03549f5b06290bae0e113",
+      "observations_sha256": "731075bb724ff390cfadca85cd8333f4d8495170b0712a94709d8296b7e1eea8",
+      "nuisance_match_key": "1c4defd7370b234953faed8353c82c3eb73beb2ba4d08d11a3069f9fb78d3b1f",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_free_s5_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "561714489165be06b5c6c2496adfd264a4701d5fdc42bb8202a2581eef659dfb",
+      "scene_id": "BI_A03_EMPTY_CONTROL",
+      "seed": 5,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_free_s5_v1/metadata.json",
+      "metadata_sha256": "2008638bd760d91e8222953049c43a9dafe7467c1f6985999ba058d7639b4001",
+      "observations_sha256": "96c41406daa6e9b35c1035b44c17f8a981f8dc76c8eb9289fe2c42d00e3561ed",
+      "nuisance_match_key": "1c4defd7370b234953faed8353c82c3eb73beb2ba4d08d11a3069f9fb78d3b1f",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_free_s6_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "561714489165be06b5c6c2496adfd264a4701d5fdc42bb8202a2581eef659dfb",
+      "scene_id": "BI_A03_EMPTY_CONTROL",
+      "seed": 6,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_free_s6_v1/metadata.json",
+      "metadata_sha256": "10151060aef3a12af17965b5b78ddebbefc51bcf0851dd7957593fd8bc3e16f5",
+      "observations_sha256": "5df52228ccf274d3e7939ba0ad874b07dd47ec08e1bbe4e0cb63e46f8df8cee7",
+      "nuisance_match_key": "1c4defd7370b234953faed8353c82c3eb73beb2ba4d08d11a3069f9fb78d3b1f",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_friction_high_s1_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "62fc9560e4ec08c92447c7e293e2229dd8f411dc727cfd1b60d4fb1e023e23c9",
+      "scene_id": "BI_D_FRICTION_HIGH",
+      "seed": 1,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_friction_high_s1_v1/metadata.json",
+      "metadata_sha256": "58f212574ced5fa59bbcd87a7c0a1fe8655fdd3b822756ade86b4ff22ef89d0f",
+      "observations_sha256": "3f120cd1ba88bea48b7bdff0d0a5444e607219ac8c080b7765b976718544b80d",
+      "nuisance_match_key": "2ae4e8991152b0f894db9a832e61362dda12d22a3997eaa54de9aeab721dcd78",
+      "split": "validation"
+    },
+    {
+      "run_id": "paired_friction_high_s2_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "62fc9560e4ec08c92447c7e293e2229dd8f411dc727cfd1b60d4fb1e023e23c9",
+      "scene_id": "BI_D_FRICTION_HIGH",
+      "seed": 2,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_friction_high_s2_v1/metadata.json",
+      "metadata_sha256": "bb6b5e58473598d1191a3589c06c8f9133daca8bc5cb07d25d677496da9cd69d",
+      "observations_sha256": "42f65bba24dfe597592c3368a25ed6994af9c706401d92b47cd5864d8a1ff7bc",
+      "nuisance_match_key": "2ae4e8991152b0f894db9a832e61362dda12d22a3997eaa54de9aeab721dcd78",
+      "split": "validation"
+    },
+    {
+      "run_id": "paired_friction_high_s3_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "62fc9560e4ec08c92447c7e293e2229dd8f411dc727cfd1b60d4fb1e023e23c9",
+      "scene_id": "BI_D_FRICTION_HIGH",
+      "seed": 3,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_friction_high_s3_v1/metadata.json",
+      "metadata_sha256": "95f8b25c60d7dca0740c9f87217fe7cd906b72be0b1c7250243ebfa019ce05b3",
+      "observations_sha256": "43d461bfac47621591244907c4123d574e7bcc689bbefaacc1ddfb5a797815c4",
+      "nuisance_match_key": "2ae4e8991152b0f894db9a832e61362dda12d22a3997eaa54de9aeab721dcd78",
+      "split": "validation"
+    },
+    {
+      "run_id": "paired_friction_high_s4_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "62fc9560e4ec08c92447c7e293e2229dd8f411dc727cfd1b60d4fb1e023e23c9",
+      "scene_id": "BI_D_FRICTION_HIGH",
+      "seed": 4,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_friction_high_s4_v1/metadata.json",
+      "metadata_sha256": "67040ed047a9b6e51ec9382f322dddf49de3dde55e0bb61a3a75780bbb17d809",
+      "observations_sha256": "bb33fba7c44b582258e68837396e0c6dd6e0d786cf59646ae34295ecb8815445",
+      "nuisance_match_key": "2ae4e8991152b0f894db9a832e61362dda12d22a3997eaa54de9aeab721dcd78",
+      "split": "validation"
+    },
+    {
+      "run_id": "paired_friction_high_s5_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "62fc9560e4ec08c92447c7e293e2229dd8f411dc727cfd1b60d4fb1e023e23c9",
+      "scene_id": "BI_D_FRICTION_HIGH",
+      "seed": 5,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_friction_high_s5_v1/metadata.json",
+      "metadata_sha256": "554761cc910232d11b20d121eb3b3487ee095b10ee23ad639b976bdc3fb872b1",
+      "observations_sha256": "54ecb11ed8117a71da03f5e3b5e7eaf7889ce359d774c86786f97a9e4036a483",
+      "nuisance_match_key": "2ae4e8991152b0f894db9a832e61362dda12d22a3997eaa54de9aeab721dcd78",
+      "split": "validation"
+    },
+    {
+      "run_id": "paired_friction_high_s6_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "62fc9560e4ec08c92447c7e293e2229dd8f411dc727cfd1b60d4fb1e023e23c9",
+      "scene_id": "BI_D_FRICTION_HIGH",
+      "seed": 6,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_friction_high_s6_v1/metadata.json",
+      "metadata_sha256": "c29ebfe9f8ec0f0398ddd8123fba019753644ffbaa36a1175efaa24d2dd4adfc",
+      "observations_sha256": "60a9cbb33460f59d486a5099d215e6c5ffb95eff885187e461703701439fa0a3",
+      "nuisance_match_key": "2ae4e8991152b0f894db9a832e61362dda12d22a3997eaa54de9aeab721dcd78",
+      "split": "validation"
+    },
+    {
+      "run_id": "paired_lateral06_left_s1_certv3",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "47078887b40ec708ba337f96a368911f2b2413809cca75b8093ae2128b830a9b",
+      "scene_id": "BI_B_WALL_06CM",
+      "seed": 1,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_lateral06_left_s1_certv3/metadata.json",
+      "metadata_sha256": "c5c7d7cc8d7567d863dda8ead4966c4021db944dc1621f59cc19191167c0b08b",
+      "observations_sha256": "e7b5a53cfac4614d1b988cde7cd928f66e3c40fe7a29d19d36f27ead5b906aab",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_lateral06_left_s2_certv3",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "47078887b40ec708ba337f96a368911f2b2413809cca75b8093ae2128b830a9b",
+      "scene_id": "BI_B_WALL_06CM",
+      "seed": 2,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_lateral06_left_s2_certv3/metadata.json",
+      "metadata_sha256": "87fa13767aa1d4bee8141bfa92eed14d38390df6966a4235a630caf9b57edce8",
+      "observations_sha256": "5cecd80cbc53b397628a1b4e5da0b6e45ca2fc8f7ba6dd25192f5bcaaa5fc87a",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_lateral08_left_s1_certv3",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "87cb12648a020b92ef8584df2d095f021e393176f9ba022f9a747db852364111",
+      "scene_id": "BI_B_WALL_08CM",
+      "seed": 1,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_lateral08_left_s1_certv3/metadata.json",
+      "metadata_sha256": "b02af50b4487afe041e1226bcf724e834c3ae6d62f3477f11e21b8fa3d3d2dc4",
+      "observations_sha256": "637e766710aedc2d466222834d37614914f7ef11e305d90a8c1987627f085888",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "validation"
+    },
+    {
+      "run_id": "paired_left_open_s1_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "ae6fa7facc1d85a67a6d49b4def26ed4ef2ed86b60ff62f60da220bc3bf8463d",
+      "scene_id": "BI_E_LEFT_OPEN",
+      "seed": 1,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_left_open_s1_v1/metadata.json",
+      "metadata_sha256": "97fed1f63439b94a99d3b049aac15d08af3e8df8a2875ed4af7403dec86692f5",
+      "observations_sha256": "128c4d7f7846263507362324046189807dc7398d113f89d8f65da3bb0a46a87e",
+      "nuisance_match_key": "b722c946ee5c7cb18909bf37d24930f40799de7918d18cfe3ca2e70cabdb787c",
+      "split": "validation"
+    },
+    {
+      "run_id": "paired_left_open_s2_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "ae6fa7facc1d85a67a6d49b4def26ed4ef2ed86b60ff62f60da220bc3bf8463d",
+      "scene_id": "BI_E_LEFT_OPEN",
+      "seed": 2,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_left_open_s2_v1/metadata.json",
+      "metadata_sha256": "68ae70bc7b0767746acbfbb35d947cb1e959e6ec5f8b6ec9416e7776b711ea71",
+      "observations_sha256": "80dd2f1d8072ef02cfbd7bb5da8be60b6202edfcebca86b0d0e032907ac4fd86",
+      "nuisance_match_key": "b722c946ee5c7cb18909bf37d24930f40799de7918d18cfe3ca2e70cabdb787c",
+      "split": "validation"
+    },
+    {
+      "run_id": "paired_left_open_s3_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "ae6fa7facc1d85a67a6d49b4def26ed4ef2ed86b60ff62f60da220bc3bf8463d",
+      "scene_id": "BI_E_LEFT_OPEN",
+      "seed": 3,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_left_open_s3_v1/metadata.json",
+      "metadata_sha256": "75d248ab31c9ccfe394734670158bf5e4e0469e6165bf4fa74226a568333c821",
+      "observations_sha256": "aa397e44f1c13c94f56172a342bb28c0c3b12bc1784e03c0ddbeec1ad6dbbcec",
+      "nuisance_match_key": "b722c946ee5c7cb18909bf37d24930f40799de7918d18cfe3ca2e70cabdb787c",
+      "split": "validation"
+    },
+    {
+      "run_id": "paired_left_open_s4_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "ae6fa7facc1d85a67a6d49b4def26ed4ef2ed86b60ff62f60da220bc3bf8463d",
+      "scene_id": "BI_E_LEFT_OPEN",
+      "seed": 4,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_left_open_s4_v1/metadata.json",
+      "metadata_sha256": "5120c8188dd559a4e4861b6a9cb1541f9bcfbffcc024746661b6fa173bd34aca",
+      "observations_sha256": "f9192e0c902ec5f6693129eae1ae5a478983e56c89fe40bd8d9ab71573e3d816",
+      "nuisance_match_key": "b722c946ee5c7cb18909bf37d24930f40799de7918d18cfe3ca2e70cabdb787c",
+      "split": "validation"
+    },
+    {
+      "run_id": "paired_left_open_s5_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "ae6fa7facc1d85a67a6d49b4def26ed4ef2ed86b60ff62f60da220bc3bf8463d",
+      "scene_id": "BI_E_LEFT_OPEN",
+      "seed": 5,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_left_open_s5_v1/metadata.json",
+      "metadata_sha256": "53965adb5b4c08c4bc94ee49b5a492982ad0916c2e89adfe4789e9fbc5df02cf",
+      "observations_sha256": "6ad6c52902d9a43c6c8d4afcc9de82ebb5fdd6f2c8977bae51a14be5fba513fc",
+      "nuisance_match_key": "b722c946ee5c7cb18909bf37d24930f40799de7918d18cfe3ca2e70cabdb787c",
+      "split": "validation"
+    },
+    {
+      "run_id": "paired_light_s1_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "e3a2d63c2fafc79708b20d61e59330eabb7327041fc55c044a66285dd2285689",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "seed": 1,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_light_s1_v1/metadata.json",
+      "metadata_sha256": "5f9698f077c9db0237682bd00d4fc918d062c9299a389878d562b9b1115e1cb6",
+      "observations_sha256": "642678840fad2a50b537386cd32f796c52732cb43fa8d48461dcf8e45e19553a",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_light_s2_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "e3a2d63c2fafc79708b20d61e59330eabb7327041fc55c044a66285dd2285689",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "seed": 2,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_light_s2_v1/metadata.json",
+      "metadata_sha256": "01b3d88b406e09f39cf7b2374a5d3ac1f91135f800ef7f0388de24c2a37518e3",
+      "observations_sha256": "9957d5169155ad180446553bcca395607e31b49c53ee2b539c1934fb1b497615",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_light_s3_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "e3a2d63c2fafc79708b20d61e59330eabb7327041fc55c044a66285dd2285689",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "seed": 3,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_light_s3_v1/metadata.json",
+      "metadata_sha256": "82112f6e51defedc58ed2a6f731792961be635a5c6e0f06e266f0bd7349ce1d9",
+      "observations_sha256": "aa0e7507cda5357d4f2ca9e5a763096eeced1409e63d8f1088267b55622e726c",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_light_s4_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "e3a2d63c2fafc79708b20d61e59330eabb7327041fc55c044a66285dd2285689",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "seed": 4,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_light_s4_v1/metadata.json",
+      "metadata_sha256": "906deab36f289b39c2c288d2519081bfb07aa21ac18f1590fb44fcbc8fd649e0",
+      "observations_sha256": "ef55b36c6a2ddfcd807c0753f6bf5c858dfcc4d4c63329a9283ed8915a3c52d2",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_light_s5_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "e3a2d63c2fafc79708b20d61e59330eabb7327041fc55c044a66285dd2285689",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "seed": 5,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_light_s5_v1/metadata.json",
+      "metadata_sha256": "eab4d7c574bd80e11af7d4e0258044a03f4efe16c40f8c5a60002591bb9527bf",
+      "observations_sha256": "b0ac27a3a525d128c28db486d824b159a62c974f72f724ed91167ffefa846c2b",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_light_s6_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "e3a2d63c2fafc79708b20d61e59330eabb7327041fc55c044a66285dd2285689",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "seed": 6,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_light_s6_v1/metadata.json",
+      "metadata_sha256": "920b6c8d611ba454fcf1b4c72b64e0b5930223bf93784edfefb23310098ce1e7",
+      "observations_sha256": "e40f84c701cf2d02198ce1723b35ac7103ed2d6166273fa80f8b92a1a6f7e57b",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_light_x40_s1_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "ad1bc182393f60ac4c6d344e10ef60cd1ba36c5f9ddf5de7805e9428b2565679",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "seed": 1,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_light_x40_s1_v1/metadata.json",
+      "metadata_sha256": "5e1ed56d0ee75ad79830aba78b2bb424200aa1b97adbcde1823ea435a7b3a815",
+      "observations_sha256": "c65d15508ee8f0f7673c4ffefe4fb20b5f60fa3b9d28dbee4a66cab489b09f19",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "validation"
+    },
+    {
+      "run_id": "paired_light_x40_s2_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "ad1bc182393f60ac4c6d344e10ef60cd1ba36c5f9ddf5de7805e9428b2565679",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "seed": 2,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_light_x40_s2_v1/metadata.json",
+      "metadata_sha256": "f7f4e32e073cba101874f3638eedeb0442ec316ff427beffb8ea5b3cf391cf83",
+      "observations_sha256": "915b44e71d8720a5cc1e86f654108542aeb7648b5a60b99d3307af9faf34c6ca",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "validation"
+    },
+    {
+      "run_id": "paired_light_x40_s3_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "ad1bc182393f60ac4c6d344e10ef60cd1ba36c5f9ddf5de7805e9428b2565679",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "seed": 3,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_light_x40_s3_v1/metadata.json",
+      "metadata_sha256": "fd7ad01a4efd8e7dfe45449fb763c1d17b9d677077916c3e4a4dc4edadeb52b2",
+      "observations_sha256": "358e4b9aff7a95f36c6e3418dbe512b2741bafd9e679227927070db53bdf8e8f",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "validation"
+    },
+    {
+      "run_id": "paired_light_x40_s4_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "ad1bc182393f60ac4c6d344e10ef60cd1ba36c5f9ddf5de7805e9428b2565679",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "seed": 4,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_light_x40_s4_v1/metadata.json",
+      "metadata_sha256": "85d822007c243aa3a72ca8e460757bff0d9d7b4ddd50246730417d8534ee387c",
+      "observations_sha256": "1b8dc7b97c6c18757391ef00ccfc5f852f4eb7e7f67f9d48bce34493877afb32",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "validation"
+    },
+    {
+      "run_id": "paired_light_x40_s5_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "ad1bc182393f60ac4c6d344e10ef60cd1ba36c5f9ddf5de7805e9428b2565679",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "seed": 5,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_light_x40_s5_v1/metadata.json",
+      "metadata_sha256": "f301b82f792a733cdfada937cd4625a84a9ebdbd80176a48754b80f6afbd9fed",
+      "observations_sha256": "4c0c0a12c9b08a382a0f8cefdc5d55b4e6dc9a611b9670856d2ca04dbbe01e06",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "validation"
+    },
+    {
+      "run_id": "paired_light_x40_s6_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "ad1bc182393f60ac4c6d344e10ef60cd1ba36c5f9ddf5de7805e9428b2565679",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "seed": 6,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_light_x40_s6_v1/metadata.json",
+      "metadata_sha256": "e32c1279b3ea4576bd78141c30039621efe112fff09821d67eb8d622f1123990",
+      "observations_sha256": "b501467aee845df228e22d40710018c7d190b6645909170fbaa9fd4980e9b464",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "validation"
+    },
+    {
+      "run_id": "paired_light_x42_s1_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "e22e020fc67775f3302af0411bdb4dcfd995f0359a5ed92c1950886e838d3f75",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "seed": 1,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_light_x42_s1_v1/metadata.json",
+      "metadata_sha256": "08f9c7b63ebb4440a1f65f77080aabb1dbb49723b345d448732bda250a3af335",
+      "observations_sha256": "a04a4db47752cb9836d7df8a53a4e3d6f86a6bddd52a2ab0ae7112f2f481059c",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_light_x42_s2_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "e22e020fc67775f3302af0411bdb4dcfd995f0359a5ed92c1950886e838d3f75",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "seed": 2,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_light_x42_s2_v1/metadata.json",
+      "metadata_sha256": "8b5f1eaf2e0246f0e3314e2c63eb3db23603abaf0d2db037eae6d7670a671ea0",
+      "observations_sha256": "bae11c2e842225deca7e110cccf382a65bf6193301afe1f45e100c7d576ef6d6",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_light_x42_s3_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "e22e020fc67775f3302af0411bdb4dcfd995f0359a5ed92c1950886e838d3f75",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "seed": 3,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_light_x42_s3_v1/metadata.json",
+      "metadata_sha256": "2a57e09beef0033190db2ff3a43d94a29e311e6e2ea2201325c770696ff3c753",
+      "observations_sha256": "c75001b5ea603eae53efce30d3b6fe1c4814dae2a7dc6539c2e4fe1450a41f19",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_light_x42_s4_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "e22e020fc67775f3302af0411bdb4dcfd995f0359a5ed92c1950886e838d3f75",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "seed": 4,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_light_x42_s4_v1/metadata.json",
+      "metadata_sha256": "98b584799f8e72c5c4245107a0e7ccd93a430c80f06e93076062aada5a328bae",
+      "observations_sha256": "5e4e94276115656f1e3729b55d8dcdb6e6328812bf0a503a4a7a5f6b9b2b7882",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_light_x42_s5_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "e22e020fc67775f3302af0411bdb4dcfd995f0359a5ed92c1950886e838d3f75",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "seed": 5,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_light_x42_s5_v1/metadata.json",
+      "metadata_sha256": "fa7ecf79c2b9e601a8db68c5082ebeb8575818397c457b6fafc5cc84b7dbfea8",
+      "observations_sha256": "9028fc9ec25af9b24a9add8dc2db779ded8ca4b22b52e402ab7fc1874f319360",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_light_x42_s6_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "e22e020fc67775f3302af0411bdb4dcfd995f0359a5ed92c1950886e838d3f75",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "seed": 6,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_light_x42_s6_v1/metadata.json",
+      "metadata_sha256": "0bc99dd56de282d73732aa8aceb7c928d97d04e0186e0ab5a2dcfc0bb52ed873",
+      "observations_sha256": "22b52e9940ab0c059c770c94e56c674abb884a94e72fba16f4df86f05d542c03",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_light_x44_s1_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "4b3db09d6bc6868dc2da7c04b3430c5f5386ef8b085daef37373cfadbae8b37e",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "seed": 1,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_light_x44_s1_v1/metadata.json",
+      "metadata_sha256": "0489dad96a934e3548d8cb9e787cc873e0e93a1eb66ae2d6efacacdddd05ff6a",
+      "observations_sha256": "ade6ab4bb4d756cf6609f3beda8d6650e7b31d8c469f368eea654d8bb7a3a2c0",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "test"
+    },
+    {
+      "run_id": "paired_light_x44_s2_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "4b3db09d6bc6868dc2da7c04b3430c5f5386ef8b085daef37373cfadbae8b37e",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "seed": 2,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_light_x44_s2_v1/metadata.json",
+      "metadata_sha256": "4cd00942fdc743e46d97969f173be5ebb0e1818ea1514d011b0a370d8bbf0ca6",
+      "observations_sha256": "6638ea7f9b2fe4fbf946839062388f589be9b909fa28f466175dd6c2b0e9fc48",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "test"
+    },
+    {
+      "run_id": "paired_light_x44_s3_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "4b3db09d6bc6868dc2da7c04b3430c5f5386ef8b085daef37373cfadbae8b37e",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "seed": 3,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_light_x44_s3_v1/metadata.json",
+      "metadata_sha256": "041c4122bdf1e456474247b23e675d122a4e10c677264392d7052700cf1a619a",
+      "observations_sha256": "6a28d88c012bbd7cc2c8eb3a4d7707cd585c2da08ee7773cb19b5add6804a2cb",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "test"
+    },
+    {
+      "run_id": "paired_light_x44_s4_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "4b3db09d6bc6868dc2da7c04b3430c5f5386ef8b085daef37373cfadbae8b37e",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "seed": 4,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_light_x44_s4_v1/metadata.json",
+      "metadata_sha256": "b970dae8bcd612d5f27112d7c81f083c567e96b1e68e637963d66f5be5772b48",
+      "observations_sha256": "3c06094e5b15b36d62254bfcee00bb9e64ee0d0b61ecabb33bc1edafb9bb8897",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "test"
+    },
+    {
+      "run_id": "paired_mesh_s1_v2",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "a1c202041ba52edd13ad04cf890b47baa9a690ab521a7d779ae93f1d5a9fd041",
+      "scene_id": "BI_E_OPEN_MESH_PROXY",
+      "seed": 1,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_mesh_s1_v2/metadata.json",
+      "metadata_sha256": "ee3b382c33cf785e0093c16039cb24bdb04069a25064993a8d3d5c6e31f432d9",
+      "observations_sha256": "9726f9de5b35849fc663526c0b868922c49353afdfb4531f8e0f215f469d54ca",
+      "nuisance_match_key": "1741d56cdd72dce5badf4d6b172a2cb58519afab3e82be691ba1986b8951fc80",
+      "split": "test"
+    },
+    {
+      "run_id": "paired_mesh_s2_v2",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "a1c202041ba52edd13ad04cf890b47baa9a690ab521a7d779ae93f1d5a9fd041",
+      "scene_id": "BI_E_OPEN_MESH_PROXY",
+      "seed": 2,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_mesh_s2_v2/metadata.json",
+      "metadata_sha256": "d9de3cf99905b733569839e4fe226477c7f2c4c59dddb2de7b9d33ab1a907be1",
+      "observations_sha256": "a34f3e35b1b40216e4906f12c3614c8174f4f6015350bb9db4f689444334a26a",
+      "nuisance_match_key": "1741d56cdd72dce5badf4d6b172a2cb58519afab3e82be691ba1986b8951fc80",
+      "split": "test"
+    },
+    {
+      "run_id": "paired_mesh_s3_v2",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "a1c202041ba52edd13ad04cf890b47baa9a690ab521a7d779ae93f1d5a9fd041",
+      "scene_id": "BI_E_OPEN_MESH_PROXY",
+      "seed": 3,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_mesh_s3_v2/metadata.json",
+      "metadata_sha256": "df793a1cc2f773b9c24e8d7358033aaa020c3d4b772cef4ce5c4d2f2e85ad7e3",
+      "observations_sha256": "257382bfc82fd20de85c7b7e656a6efd20f182528a2c01a0c66150bf596f419a",
+      "nuisance_match_key": "1741d56cdd72dce5badf4d6b172a2cb58519afab3e82be691ba1986b8951fc80",
+      "split": "test"
+    },
+    {
+      "run_id": "paired_mesh_s4_v2",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "a1c202041ba52edd13ad04cf890b47baa9a690ab521a7d779ae93f1d5a9fd041",
+      "scene_id": "BI_E_OPEN_MESH_PROXY",
+      "seed": 4,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_mesh_s4_v2/metadata.json",
+      "metadata_sha256": "724cb014d14f798bfe194b5c71cb454d9052585e51feee68b6a2e00176bd7e21",
+      "observations_sha256": "24f785ddc02c71317268927973d7c5d965f5e043850e06e1ae09143a1f80cd48",
+      "nuisance_match_key": "1741d56cdd72dce5badf4d6b172a2cb58519afab3e82be691ba1986b8951fc80",
+      "split": "test"
+    },
+    {
+      "run_id": "paired_mesh_s5_v2",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "a1c202041ba52edd13ad04cf890b47baa9a690ab521a7d779ae93f1d5a9fd041",
+      "scene_id": "BI_E_OPEN_MESH_PROXY",
+      "seed": 5,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_mesh_s5_v2/metadata.json",
+      "metadata_sha256": "24ddd2d19db7df05f670976c62b2a1c214b0c92d010fe0bbdd588e73e66f34d2",
+      "observations_sha256": "ce6ff6ffede0515524818e0b6e2d6d33cb516818e47ea63134740162e3636af0",
+      "nuisance_match_key": "1741d56cdd72dce5badf4d6b172a2cb58519afab3e82be691ba1986b8951fc80",
+      "split": "test"
+    },
+    {
+      "run_id": "paired_mesh_s6_v2",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "a1c202041ba52edd13ad04cf890b47baa9a690ab521a7d779ae93f1d5a9fd041",
+      "scene_id": "BI_E_OPEN_MESH_PROXY",
+      "seed": 6,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_mesh_s6_v2/metadata.json",
+      "metadata_sha256": "54cb98da5f2d58dc45ce9c416621e602ad02b0826011434e4d1d42a50205e43a",
+      "observations_sha256": "71ede08b117845cbd7ebd58d5e7a95aa291eebcf7cd7b80c6257144adf6a2755",
+      "nuisance_match_key": "1741d56cdd72dce5badf4d6b172a2cb58519afab3e82be691ba1986b8951fc80",
+      "split": "test"
+    },
+    {
+      "run_id": "paired_pleat_gentle_s1_tracev2",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "d11efcda07bac1dd434bd035683d7214a91ad067536a2d8188d2b4c97c14f944",
+      "scene_id": "BI_D_PLEAT_GENTLE",
+      "seed": 1,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_pleat_gentle_s1_tracev2/metadata.json",
+      "metadata_sha256": "d10764721dc341c3cbc428ddbc685c53cc735a9b1ac949f93bb208eb2341796e",
+      "observations_sha256": "c71aaad7c395f0aa070122ebca8efcce368f5c7423d493eb80ee066e3217c0e9",
+      "nuisance_match_key": "9316165d7f6b09c7eb6e72188ae2d847ffe326a11580a8114c6b97c40dcfdeec",
+      "split": "calibration"
+    },
+    {
+      "run_id": "paired_pleat_gentle_s2_tracev2",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "d11efcda07bac1dd434bd035683d7214a91ad067536a2d8188d2b4c97c14f944",
+      "scene_id": "BI_D_PLEAT_GENTLE",
+      "seed": 2,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_pleat_gentle_s2_tracev2/metadata.json",
+      "metadata_sha256": "d98f2727ea7f07b05693b51c421e38c7af46444c10a969a16e80a5a4e7b66c2c",
+      "observations_sha256": "f95de2bc3459bca77acb5f7081145f68761a1cd61be4c9689480787cf5db047c",
+      "nuisance_match_key": "9316165d7f6b09c7eb6e72188ae2d847ffe326a11580a8114c6b97c40dcfdeec",
+      "split": "calibration"
+    },
+    {
+      "run_id": "paired_pleat_gentle_s3_tracev2",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "d11efcda07bac1dd434bd035683d7214a91ad067536a2d8188d2b4c97c14f944",
+      "scene_id": "BI_D_PLEAT_GENTLE",
+      "seed": 3,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_pleat_gentle_s3_tracev2/metadata.json",
+      "metadata_sha256": "c9c0af8eed3f7481ba676fb1811fd5b4b710c540cb61122e4223f9f83320f8a3",
+      "observations_sha256": "0dd0542116355dc2e2010524208580cfc46dd05bc8045d9baae2a983b7a9f270",
+      "nuisance_match_key": "9316165d7f6b09c7eb6e72188ae2d847ffe326a11580a8114c6b97c40dcfdeec",
+      "split": "calibration"
+    },
+    {
+      "run_id": "paired_pleat_gentle_s4_tracev2",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "d11efcda07bac1dd434bd035683d7214a91ad067536a2d8188d2b4c97c14f944",
+      "scene_id": "BI_D_PLEAT_GENTLE",
+      "seed": 4,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_pleat_gentle_s4_tracev2/metadata.json",
+      "metadata_sha256": "087f4fb63af6d8ce7c077e1b39a7d3df0c676605a14f4117cde6192baec228dc",
+      "observations_sha256": "6717f52eab7aee1a3d7bdfd8b868e207337bf94ce967e813e64ddaa4aaa401fe",
+      "nuisance_match_key": "9316165d7f6b09c7eb6e72188ae2d847ffe326a11580a8114c6b97c40dcfdeec",
+      "split": "calibration"
+    },
+    {
+      "run_id": "paired_pleat_gentle_s5_tracev2",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "d11efcda07bac1dd434bd035683d7214a91ad067536a2d8188d2b4c97c14f944",
+      "scene_id": "BI_D_PLEAT_GENTLE",
+      "seed": 5,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_pleat_gentle_s5_tracev2/metadata.json",
+      "metadata_sha256": "af840ec8c157e54694ff6a781749e870caf0d3a1a8a71af9e42ae820b14881c9",
+      "observations_sha256": "c320450580d723229cd429ed0330cf4e5866f740abd50e6d0e52cd44926223e3",
+      "nuisance_match_key": "9316165d7f6b09c7eb6e72188ae2d847ffe326a11580a8114c6b97c40dcfdeec",
+      "split": "calibration"
+    },
+    {
+      "run_id": "paired_pleat_gentle_s6_tracev2",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "d11efcda07bac1dd434bd035683d7214a91ad067536a2d8188d2b4c97c14f944",
+      "scene_id": "BI_D_PLEAT_GENTLE",
+      "seed": 6,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_pleat_gentle_s6_tracev2/metadata.json",
+      "metadata_sha256": "10f92ea0ee3f197b576b734c6084dbd299e5031ded1d307c0b1a264f6534c741",
+      "observations_sha256": "f76f286b5efe87b454fd594871120dd38a085bccd100db6224806f12afb797cd",
+      "nuisance_match_key": "9316165d7f6b09c7eb6e72188ae2d847ffe326a11580a8114c6b97c40dcfdeec",
+      "split": "calibration"
+    },
+    {
+      "run_id": "paired_pvc_rest_s1_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "53f1e54f16dc0d61a427463fbd24e0f9d727fb598a23bb0176922902a579cec4",
+      "scene_id": "BI_E_PVC_INDEPENDENT_PROXY",
+      "seed": 1,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_pvc_rest_s1_v1/metadata.json",
+      "metadata_sha256": "bdc9ce2b8265a5608c9e4131f4f22c70dd04279541cfd7fb2f77c26b34c4fbd9",
+      "observations_sha256": "7200cdbb7954217b803070ec44ae63c1fff71b24fe7c52876183ff0c6ef27932",
+      "nuisance_match_key": "b5cad1dbd096c0c963c7b985060cf255c0f8efa83e42e9ce0bb6db915423eb80",
+      "split": "calibration"
+    },
+    {
+      "run_id": "paired_pvc_rest_s2_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "53f1e54f16dc0d61a427463fbd24e0f9d727fb598a23bb0176922902a579cec4",
+      "scene_id": "BI_E_PVC_INDEPENDENT_PROXY",
+      "seed": 2,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_pvc_rest_s2_v1/metadata.json",
+      "metadata_sha256": "a8cfbd8dacfa5c6256ca6f36f4b9872b13cd22aa8aff03ea90098b154e82c29f",
+      "observations_sha256": "34bb834056cdd665ba8e2944cbce120e6c3445bed023e575cab7b4220d53d159",
+      "nuisance_match_key": "b5cad1dbd096c0c963c7b985060cf255c0f8efa83e42e9ce0bb6db915423eb80",
+      "split": "calibration"
+    },
+    {
+      "run_id": "paired_pvc_rest_s3_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "53f1e54f16dc0d61a427463fbd24e0f9d727fb598a23bb0176922902a579cec4",
+      "scene_id": "BI_E_PVC_INDEPENDENT_PROXY",
+      "seed": 3,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_pvc_rest_s3_v1/metadata.json",
+      "metadata_sha256": "753ac7beb090746cb4c8d6fcbd95a40d88e894633dc5b67131f537e6fc5587b0",
+      "observations_sha256": "b53c687f4fed08dd59a01c89644e5906b422a1730411b48ab17b759d591a269c",
+      "nuisance_match_key": "b5cad1dbd096c0c963c7b985060cf255c0f8efa83e42e9ce0bb6db915423eb80",
+      "split": "calibration"
+    },
+    {
+      "run_id": "paired_pvc_rest_s4_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "53f1e54f16dc0d61a427463fbd24e0f9d727fb598a23bb0176922902a579cec4",
+      "scene_id": "BI_E_PVC_INDEPENDENT_PROXY",
+      "seed": 4,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_pvc_rest_s4_v1/metadata.json",
+      "metadata_sha256": "173be72c54b7821a7ac75fb188befabce879570c34de2761327dd49fa4b185c4",
+      "observations_sha256": "5136aa90981cf656456933550f20744ed43241ee72cf14fae5899a583ca8122a",
+      "nuisance_match_key": "b5cad1dbd096c0c963c7b985060cf255c0f8efa83e42e9ce0bb6db915423eb80",
+      "split": "calibration"
+    },
+    {
+      "run_id": "paired_pvc_rest_s5_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "53f1e54f16dc0d61a427463fbd24e0f9d727fb598a23bb0176922902a579cec4",
+      "scene_id": "BI_E_PVC_INDEPENDENT_PROXY",
+      "seed": 5,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_pvc_rest_s5_v1/metadata.json",
+      "metadata_sha256": "759285463e72d9cdc27f4811807dba0da083b294d8fd059b43d358636a804296",
+      "observations_sha256": "2964a34a53d185858221cf89f38767f7af5864bee3160e1f83fb436cb759419b",
+      "nuisance_match_key": "b5cad1dbd096c0c963c7b985060cf255c0f8efa83e42e9ce0bb6db915423eb80",
+      "split": "calibration"
+    },
+    {
+      "run_id": "paired_pvc_rest_s6_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "53f1e54f16dc0d61a427463fbd24e0f9d727fb598a23bb0176922902a579cec4",
+      "scene_id": "BI_E_PVC_INDEPENDENT_PROXY",
+      "seed": 6,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_pvc_rest_s6_v1/metadata.json",
+      "metadata_sha256": "485ca17a11bdb8bc4c65850a41563ec944925eb4fbe03125279769bd88146431",
+      "observations_sha256": "2024b9a3c92260fbe740ab57995a267eb347bcab65a877084439595786fbc3bd",
+      "nuisance_match_key": "b5cad1dbd096c0c963c7b985060cf255c0f8efa83e42e9ce0bb6db915423eb80",
+      "split": "calibration"
+    },
+    {
+      "run_id": "paired_right_open_s1_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "0975cd587837e83fdb9229faa8829100ebf29fc7199071e9568e465d8cca9e85",
+      "scene_id": "BI_E_RIGHT_OPEN",
+      "seed": 1,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_right_open_s1_v1/metadata.json",
+      "metadata_sha256": "9cdcaef0f4e5dd4978b3f8365c1cdd5b5e4a44856a45a3ea6503d593f9402de0",
+      "observations_sha256": "80b93c63e93a8a88e418cb2a6af70fde80d0174f69b31f4c040418cc049f6d83",
+      "nuisance_match_key": "4bf84fc212cb4f736a54b09f4430267bf656c5943f2908f9d5240cdcee7afb11",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_right_open_s2_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "0975cd587837e83fdb9229faa8829100ebf29fc7199071e9568e465d8cca9e85",
+      "scene_id": "BI_E_RIGHT_OPEN",
+      "seed": 2,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_right_open_s2_v1/metadata.json",
+      "metadata_sha256": "a83250fb8c53f90bcb69bd545d3ddec0bede3ec0d834ee1fb279275edc88d81f",
+      "observations_sha256": "44d71fcab241724f8bff2b51495035f88b0c0739eac3a2e3e6c402251cd2fa0b",
+      "nuisance_match_key": "4bf84fc212cb4f736a54b09f4430267bf656c5943f2908f9d5240cdcee7afb11",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_right_open_s3_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "0975cd587837e83fdb9229faa8829100ebf29fc7199071e9568e465d8cca9e85",
+      "scene_id": "BI_E_RIGHT_OPEN",
+      "seed": 3,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_right_open_s3_v1/metadata.json",
+      "metadata_sha256": "482ac6543af5c933e7488649b8265fd7a3900bd7fedb4c9ff22951089998378b",
+      "observations_sha256": "ad2d4206161b34a001202cb972d650a901db4978d10b256f9a73e21bce50ad21",
+      "nuisance_match_key": "4bf84fc212cb4f736a54b09f4430267bf656c5943f2908f9d5240cdcee7afb11",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_right_open_s4_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "0975cd587837e83fdb9229faa8829100ebf29fc7199071e9568e465d8cca9e85",
+      "scene_id": "BI_E_RIGHT_OPEN",
+      "seed": 4,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_right_open_s4_v1/metadata.json",
+      "metadata_sha256": "e7ea6eb78494ab2f5068f89c84b525ebd89ab8bd045352c6dd348847b6becf68",
+      "observations_sha256": "dc19cad786853aede8475824a965e5eaa906943c42510f79c10c313fa3d31ca7",
+      "nuisance_match_key": "4bf84fc212cb4f736a54b09f4430267bf656c5943f2908f9d5240cdcee7afb11",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_right_open_s5_v1",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "0975cd587837e83fdb9229faa8829100ebf29fc7199071e9568e465d8cca9e85",
+      "scene_id": "BI_E_RIGHT_OPEN",
+      "seed": 5,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_right_open_s5_v1/metadata.json",
+      "metadata_sha256": "b19ab35c89293307f006b3f7d0ccd09b3de865bd6857752c3b160b906e23c91d",
+      "observations_sha256": "8a2ec4aff7e405c9a4c832b8fc54464111a59498e52fd90336dafcb536161608",
+      "nuisance_match_key": "4bf84fc212cb4f736a54b09f4430267bf656c5943f2908f9d5240cdcee7afb11",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_stretch_high_s1_tracev2",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "9d734e00dc173484fdfb4ee318f41835478d48ac11d7adb40130a10a0d1186bc",
+      "scene_id": "BI_D_STRETCH_HIGH",
+      "seed": 1,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_stretch_high_s1_tracev2/metadata.json",
+      "metadata_sha256": "003783535f74b4ff8a199129416c6a6ddd555286acac8c4411ca74a8873fc4e2",
+      "observations_sha256": "742bec2327232b29cabbc3eb4e21ac0ac017d1707251e73f82e92cf5683c6240",
+      "nuisance_match_key": "06154fdf447fe84ee29c314fefefa9e40cd8e6d9d5cfb1546ef6e6d404a6c8c8",
+      "split": "test"
+    },
+    {
+      "run_id": "paired_stretch_high_s2_tracev2",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "9d734e00dc173484fdfb4ee318f41835478d48ac11d7adb40130a10a0d1186bc",
+      "scene_id": "BI_D_STRETCH_HIGH",
+      "seed": 2,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_stretch_high_s2_tracev2/metadata.json",
+      "metadata_sha256": "90dd131422286ebc4e96673840592628e573ade66d766a990a1914d3051eda40",
+      "observations_sha256": "dcd271fcfb9af0231bd2a2252412042e65a8be20b73efe51ff8071d3ec818a2d",
+      "nuisance_match_key": "06154fdf447fe84ee29c314fefefa9e40cd8e6d9d5cfb1546ef6e6d404a6c8c8",
+      "split": "test"
+    },
+    {
+      "run_id": "paired_stretch_high_s3_tracev2",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "9d734e00dc173484fdfb4ee318f41835478d48ac11d7adb40130a10a0d1186bc",
+      "scene_id": "BI_D_STRETCH_HIGH",
+      "seed": 3,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_stretch_high_s3_tracev2/metadata.json",
+      "metadata_sha256": "75dd0e0b1213ef998b88bf458cb285a90c9dd66eaa1e2e96923cd1e10ea7d40f",
+      "observations_sha256": "41ce80b177baddf9d2d458356edc35b6654e1a4156f60e3ee20625fa9e25fc3d",
+      "nuisance_match_key": "06154fdf447fe84ee29c314fefefa9e40cd8e6d9d5cfb1546ef6e6d404a6c8c8",
+      "split": "test"
+    },
+    {
+      "run_id": "paired_stretch_high_s4_tracev2",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "9d734e00dc173484fdfb4ee318f41835478d48ac11d7adb40130a10a0d1186bc",
+      "scene_id": "BI_D_STRETCH_HIGH",
+      "seed": 4,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_stretch_high_s4_tracev2/metadata.json",
+      "metadata_sha256": "764785d1e5d8e40f17d31c355e90eba51a821a6db057e7f4b04704794c94303c",
+      "observations_sha256": "3167d8181d840ac991c2539cd41bdc809181ecf78e952eaa945486b99ec12d36",
+      "nuisance_match_key": "06154fdf447fe84ee29c314fefefa9e40cd8e6d9d5cfb1546ef6e6d404a6c8c8",
+      "split": "test"
+    },
+    {
+      "run_id": "paired_stretch_high_s5_tracev2",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "9d734e00dc173484fdfb4ee318f41835478d48ac11d7adb40130a10a0d1186bc",
+      "scene_id": "BI_D_STRETCH_HIGH",
+      "seed": 5,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_stretch_high_s5_tracev2/metadata.json",
+      "metadata_sha256": "ca91d74b021f89957c42a75ae60f5c95345b6c252e643a4b7bc5c52efdad9a69",
+      "observations_sha256": "503f8d876ecf6abbc7a1d0f1338399681d64d288b822227045037f0bf0d50183",
+      "nuisance_match_key": "06154fdf447fe84ee29c314fefefa9e40cd8e6d9d5cfb1546ef6e6d404a6c8c8",
+      "split": "test"
+    },
+    {
+      "run_id": "paired_stretch_high_s6_tracev2",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "group": "9d734e00dc173484fdfb4ee318f41835478d48ac11d7adb40130a10a0d1186bc",
+      "scene_id": "BI_D_STRETCH_HIGH",
+      "seed": 6,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_stretch_high_s6_tracev2/metadata.json",
+      "metadata_sha256": "d85316d26b6b0e7a6e548ecd711b5ed94c38cb310938efb381b6a875888a9b7e",
+      "observations_sha256": "658cc638c955088cdede8711759160c8940fc612b4eaf4878cc324a852e2d7df",
+      "nuisance_match_key": "06154fdf447fe84ee29c314fefefa9e40cd8e6d9d5cfb1546ef6e6d404a6c8c8",
+      "split": "test"
+    },
+    {
+      "run_id": "paired_wall04_s1_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "7e4d9b06218eaf03956307c8315bfa8bbbd41a06661fb3c53b59b8162cbc2292",
+      "scene_id": "BI_B_WALL_04CM",
+      "seed": 1,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_wall04_s1_v1/metadata.json",
+      "metadata_sha256": "46f4825fbc7d9cbfa0337bee445e1f54325a1860c2ca61f657ff5fe610363b53",
+      "observations_sha256": "16af1a2f116918f9625e0fb3f10ce957e4e96b9dbae5ab0436af007d304e402e",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_wall04_s2_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "7e4d9b06218eaf03956307c8315bfa8bbbd41a06661fb3c53b59b8162cbc2292",
+      "scene_id": "BI_B_WALL_04CM",
+      "seed": 2,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_wall04_s2_v1/metadata.json",
+      "metadata_sha256": "bfcb555ffedca4df76ddbfad9cba64fcc380a2aaf8667173dd48c0f7bddbd611",
+      "observations_sha256": "140a726e2123bee182b0fa1388111087d1279cfdcfbbd83be108252dc1859077",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_wall04_s3_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "7e4d9b06218eaf03956307c8315bfa8bbbd41a06661fb3c53b59b8162cbc2292",
+      "scene_id": "BI_B_WALL_04CM",
+      "seed": 3,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_wall04_s3_v1/metadata.json",
+      "metadata_sha256": "39064893219f19662b90e3c84b658942bf2dd88628a40b1a1978bc27107036ec",
+      "observations_sha256": "afe239068c8d44d7af73b7a02e6abfb86f8687e2780686f058425d7ac406e9af",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_wall04_s4_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "7e4d9b06218eaf03956307c8315bfa8bbbd41a06661fb3c53b59b8162cbc2292",
+      "scene_id": "BI_B_WALL_04CM",
+      "seed": 4,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_wall04_s4_v1/metadata.json",
+      "metadata_sha256": "2aca86e2b264eefc2d3cdab71a74d7b6c5ef906bca86bc75940cc8ceb21f64ba",
+      "observations_sha256": "7f52c0b0cda1767f54059441ad7b9a57bbefce6d7a7b46b06e96ca3b5b4ad41c",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_wall04_s5_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "7e4d9b06218eaf03956307c8315bfa8bbbd41a06661fb3c53b59b8162cbc2292",
+      "scene_id": "BI_B_WALL_04CM",
+      "seed": 5,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_wall04_s5_v1/metadata.json",
+      "metadata_sha256": "7367657cf0bed193c53a680de02856bc8653781351ed86a811f53c5a464766bb",
+      "observations_sha256": "478cef3fcedf671d6c4c589845fb3ec3286eef03dad2fef7e080daf51a3270c5",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_wall04_s6_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "7e4d9b06218eaf03956307c8315bfa8bbbd41a06661fb3c53b59b8162cbc2292",
+      "scene_id": "BI_B_WALL_04CM",
+      "seed": 6,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_wall04_s6_v1/metadata.json",
+      "metadata_sha256": "cef12d2ffacea72cf16474c35cf006400d54ab035db4804e943307910ff138b4",
+      "observations_sha256": "25168277d025cf5e806708866939acc41612567940371ed86975c3002477895f",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_wall06_s1_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "d439c3c1bd83cfaeae95fd6a79b1beb0856bdb2cb2efc897d679225237c94ed1",
+      "scene_id": "BI_B_WALL_06CM",
+      "seed": 1,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_wall06_s1_v1/metadata.json",
+      "metadata_sha256": "8343a412fb5f1f846421e10372ce7537c03e15c0ced4b3548bdb382fe666e7f6",
+      "observations_sha256": "c0f1af90c79a26bcdef322f922c2f094d1609fc37877f587c3d1f2406c4b4013",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "train"
+    },
+    {
+      "run_id": "paired_wall06_s2_v1",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "group": "d439c3c1bd83cfaeae95fd6a79b1beb0856bdb2cb2efc897d679225237c94ed1",
+      "scene_id": "BI_B_WALL_06CM",
+      "seed": 2,
+      "metadata_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/paired_dataset_v1/paired_wall06_s2_v1/metadata.json",
+      "metadata_sha256": "bce958527cb2e2293ea4f2921006e495428343ab3f6f46c6a1620b5094149a08",
+      "observations_sha256": "3726e877042e08599aa65c22aa436096cd7435048d1503eefef6abb10b525593",
+      "nuisance_match_key": "c84e02af3e27f52050ecc6ed9e754d052763279c6b5f167ab5b8300a8a6fb299",
+      "split": "train"
+    }
+  ],
+  "group_roles": {
+    "4b3db09d6bc6868dc2da7c04b3430c5f5386ef8b085daef37373cfadbae8b37e": "test",
+    "a1c202041ba52edd13ad04cf890b47baa9a690ab521a7d779ae93f1d5a9fd041": "test",
+    "9d734e00dc173484fdfb4ee318f41835478d48ac11d7adb40130a10a0d1186bc": "test",
+    "0c52de89cba8b024f0aeeabf6eb2ea137e99514d72a0c37bd310930598e58e40": "calibration",
+    "d11efcda07bac1dd434bd035683d7214a91ad067536a2d8188d2b4c97c14f944": "calibration",
+    "53f1e54f16dc0d61a427463fbd24e0f9d727fb598a23bb0176922902a579cec4": "calibration",
+    "62fc9560e4ec08c92447c7e293e2229dd8f411dc727cfd1b60d4fb1e023e23c9": "validation",
+    "ae6fa7facc1d85a67a6d49b4def26ed4ef2ed86b60ff62f60da220bc3bf8463d": "validation",
+    "ad1bc182393f60ac4c6d344e10ef60cd1ba36c5f9ddf5de7805e9428b2565679": "validation",
+    "561714489165be06b5c6c2496adfd264a4701d5fdc42bb8202a2581eef659dfb": "train",
+    "ff9dfcc955bf41c25742dc40cc9945b7c25c9e160222192b35d731eaa530ffab": "train",
+    "e3a2d63c2fafc79708b20d61e59330eabb7327041fc55c044a66285dd2285689": "train",
+    "06c28e20b26959fa82ca4ed1bc2689d5673e1902059114dfdaf826f23620bda6": "train",
+    "e22e020fc67775f3302af0411bdb4dcfd995f0359a5ed92c1950886e838d3f75": "train",
+    "0975cd587837e83fdb9229faa8829100ebf29fc7199071e9568e465d8cca9e85": "train",
+    "31d3f61c1850fa16eb39303dfaad3ea7a5d76cfc0ff6e73f44d95cb38b07c069": "test",
+    "697448198c651e3f60f26396aa904f8dfc08239a4e22f046d7d020492a7a2638": "calibration",
+    "6ac2e6eb98a5138eb1b4166df179c69dc6670e10581c7755895a11bddbea888b": "validation",
+    "d439c3c1bd83cfaeae95fd6a79b1beb0856bdb2cb2efc897d679225237c94ed1": "train",
+    "ec1ddd416c15d7d025978d073680e38c675f139f7a350be2f3b16472d0cb1252": "train",
+    "7e4d9b06218eaf03956307c8315bfa8bbbd41a06661fb3c53b59b8162cbc2292": "train",
+    "87cb12648a020b92ef8584df2d095f021e393176f9ba022f9a747db852364111": "validation",
+    "47078887b40ec708ba337f96a368911f2b2413809cca75b8093ae2128b830a9b": "train"
+  },
+  "role_counts": {
+    "train": {
+      "episodes": 51,
+      "configurations": 10
+    },
+    "validation": {
+      "episodes": 24,
+      "configurations": 5
+    },
+    "calibration": {
+      "episodes": 24,
+      "configurations": 4
+    },
+    "test": {
+      "episodes": 22,
+      "configurations": 4
+    }
+  },
+  "matched_pairs": [
+    {
+      "a": "paired_lateral06_left_s1_certv3",
+      "b": "paired_light_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s1_certv3",
+      "b": "paired_light_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s1_certv3",
+      "b": "paired_light_s3_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s1_certv3",
+      "b": "paired_light_s4_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s1_certv3",
+      "b": "paired_light_s5_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s1_certv3",
+      "b": "paired_light_s6_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s1_certv3",
+      "b": "paired_light_x42_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s1_certv3",
+      "b": "paired_light_x42_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s1_certv3",
+      "b": "paired_light_x42_s3_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s1_certv3",
+      "b": "paired_light_x42_s4_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s1_certv3",
+      "b": "paired_light_x42_s5_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s1_certv3",
+      "b": "paired_light_x42_s6_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s1_certv3",
+      "b": "paired_wall04_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s1_certv3",
+      "b": "paired_wall04_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s1_certv3",
+      "b": "paired_wall04_s3_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s1_certv3",
+      "b": "paired_wall04_s4_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s1_certv3",
+      "b": "paired_wall04_s5_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s1_certv3",
+      "b": "paired_wall04_s6_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s1_certv3",
+      "b": "paired_wall06_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s1_certv3",
+      "b": "paired_wall06_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s2_certv3",
+      "b": "paired_light_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s2_certv3",
+      "b": "paired_light_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s2_certv3",
+      "b": "paired_light_s3_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s2_certv3",
+      "b": "paired_light_s4_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s2_certv3",
+      "b": "paired_light_s5_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s2_certv3",
+      "b": "paired_light_s6_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s2_certv3",
+      "b": "paired_light_x42_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s2_certv3",
+      "b": "paired_light_x42_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s2_certv3",
+      "b": "paired_light_x42_s3_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s2_certv3",
+      "b": "paired_light_x42_s4_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s2_certv3",
+      "b": "paired_light_x42_s5_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s2_certv3",
+      "b": "paired_light_x42_s6_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s2_certv3",
+      "b": "paired_wall04_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s2_certv3",
+      "b": "paired_wall04_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s2_certv3",
+      "b": "paired_wall04_s3_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s2_certv3",
+      "b": "paired_wall04_s4_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s2_certv3",
+      "b": "paired_wall04_s5_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s2_certv3",
+      "b": "paired_wall04_s6_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s2_certv3",
+      "b": "paired_wall06_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_lateral06_left_s2_certv3",
+      "b": "paired_wall06_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s1_v1",
+      "b": "paired_light_x42_s1_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s1_v1",
+      "b": "paired_light_x42_s2_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s1_v1",
+      "b": "paired_light_x42_s3_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s1_v1",
+      "b": "paired_light_x42_s4_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s1_v1",
+      "b": "paired_light_x42_s5_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s1_v1",
+      "b": "paired_light_x42_s6_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s1_v1",
+      "b": "paired_wall04_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s1_v1",
+      "b": "paired_wall04_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s1_v1",
+      "b": "paired_wall04_s3_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s1_v1",
+      "b": "paired_wall04_s4_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s1_v1",
+      "b": "paired_wall04_s5_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s1_v1",
+      "b": "paired_wall04_s6_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s1_v1",
+      "b": "paired_wall06_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s1_v1",
+      "b": "paired_wall06_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s2_v1",
+      "b": "paired_light_x42_s1_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s2_v1",
+      "b": "paired_light_x42_s2_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s2_v1",
+      "b": "paired_light_x42_s3_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s2_v1",
+      "b": "paired_light_x42_s4_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s2_v1",
+      "b": "paired_light_x42_s5_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s2_v1",
+      "b": "paired_light_x42_s6_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s2_v1",
+      "b": "paired_wall04_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s2_v1",
+      "b": "paired_wall04_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s2_v1",
+      "b": "paired_wall04_s3_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s2_v1",
+      "b": "paired_wall04_s4_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s2_v1",
+      "b": "paired_wall04_s5_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s2_v1",
+      "b": "paired_wall04_s6_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s2_v1",
+      "b": "paired_wall06_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s2_v1",
+      "b": "paired_wall06_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s3_v1",
+      "b": "paired_light_x42_s1_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s3_v1",
+      "b": "paired_light_x42_s2_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s3_v1",
+      "b": "paired_light_x42_s3_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s3_v1",
+      "b": "paired_light_x42_s4_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s3_v1",
+      "b": "paired_light_x42_s5_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s3_v1",
+      "b": "paired_light_x42_s6_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s3_v1",
+      "b": "paired_wall04_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s3_v1",
+      "b": "paired_wall04_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s3_v1",
+      "b": "paired_wall04_s3_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s3_v1",
+      "b": "paired_wall04_s4_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s3_v1",
+      "b": "paired_wall04_s5_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s3_v1",
+      "b": "paired_wall04_s6_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s3_v1",
+      "b": "paired_wall06_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s3_v1",
+      "b": "paired_wall06_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s4_v1",
+      "b": "paired_light_x42_s1_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s4_v1",
+      "b": "paired_light_x42_s2_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s4_v1",
+      "b": "paired_light_x42_s3_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s4_v1",
+      "b": "paired_light_x42_s4_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s4_v1",
+      "b": "paired_light_x42_s5_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s4_v1",
+      "b": "paired_light_x42_s6_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s4_v1",
+      "b": "paired_wall04_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s4_v1",
+      "b": "paired_wall04_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s4_v1",
+      "b": "paired_wall04_s3_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s4_v1",
+      "b": "paired_wall04_s4_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s4_v1",
+      "b": "paired_wall04_s5_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s4_v1",
+      "b": "paired_wall04_s6_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s4_v1",
+      "b": "paired_wall06_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s4_v1",
+      "b": "paired_wall06_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s5_v1",
+      "b": "paired_light_x42_s1_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s5_v1",
+      "b": "paired_light_x42_s2_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s5_v1",
+      "b": "paired_light_x42_s3_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s5_v1",
+      "b": "paired_light_x42_s4_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s5_v1",
+      "b": "paired_light_x42_s5_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s5_v1",
+      "b": "paired_light_x42_s6_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s5_v1",
+      "b": "paired_wall04_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s5_v1",
+      "b": "paired_wall04_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s5_v1",
+      "b": "paired_wall04_s3_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s5_v1",
+      "b": "paired_wall04_s4_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s5_v1",
+      "b": "paired_wall04_s5_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s5_v1",
+      "b": "paired_wall04_s6_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s5_v1",
+      "b": "paired_wall06_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s5_v1",
+      "b": "paired_wall06_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s6_v1",
+      "b": "paired_light_x42_s1_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s6_v1",
+      "b": "paired_light_x42_s2_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s6_v1",
+      "b": "paired_light_x42_s3_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s6_v1",
+      "b": "paired_light_x42_s4_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s6_v1",
+      "b": "paired_light_x42_s5_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s6_v1",
+      "b": "paired_light_x42_s6_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s6_v1",
+      "b": "paired_wall04_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s6_v1",
+      "b": "paired_wall04_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s6_v1",
+      "b": "paired_wall04_s3_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s6_v1",
+      "b": "paired_wall04_s4_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s6_v1",
+      "b": "paired_wall04_s5_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s6_v1",
+      "b": "paired_wall04_s6_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s6_v1",
+      "b": "paired_wall06_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_s6_v1",
+      "b": "paired_wall06_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s1_v1",
+      "b": "paired_wall04_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s1_v1",
+      "b": "paired_wall04_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s1_v1",
+      "b": "paired_wall04_s3_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s1_v1",
+      "b": "paired_wall04_s4_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s1_v1",
+      "b": "paired_wall04_s5_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s1_v1",
+      "b": "paired_wall04_s6_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s1_v1",
+      "b": "paired_wall06_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s1_v1",
+      "b": "paired_wall06_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s2_v1",
+      "b": "paired_wall04_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s2_v1",
+      "b": "paired_wall04_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s2_v1",
+      "b": "paired_wall04_s3_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s2_v1",
+      "b": "paired_wall04_s4_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s2_v1",
+      "b": "paired_wall04_s5_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s2_v1",
+      "b": "paired_wall04_s6_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s2_v1",
+      "b": "paired_wall06_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s2_v1",
+      "b": "paired_wall06_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s3_v1",
+      "b": "paired_wall04_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s3_v1",
+      "b": "paired_wall04_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s3_v1",
+      "b": "paired_wall04_s3_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s3_v1",
+      "b": "paired_wall04_s4_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s3_v1",
+      "b": "paired_wall04_s5_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s3_v1",
+      "b": "paired_wall04_s6_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s3_v1",
+      "b": "paired_wall06_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s3_v1",
+      "b": "paired_wall06_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s4_v1",
+      "b": "paired_wall04_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s4_v1",
+      "b": "paired_wall04_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s4_v1",
+      "b": "paired_wall04_s3_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s4_v1",
+      "b": "paired_wall04_s4_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s4_v1",
+      "b": "paired_wall04_s5_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s4_v1",
+      "b": "paired_wall04_s6_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s4_v1",
+      "b": "paired_wall06_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s4_v1",
+      "b": "paired_wall06_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s5_v1",
+      "b": "paired_wall04_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s5_v1",
+      "b": "paired_wall04_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s5_v1",
+      "b": "paired_wall04_s3_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s5_v1",
+      "b": "paired_wall04_s4_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s5_v1",
+      "b": "paired_wall04_s5_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s5_v1",
+      "b": "paired_wall04_s6_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s5_v1",
+      "b": "paired_wall06_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s5_v1",
+      "b": "paired_wall06_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s6_v1",
+      "b": "paired_wall04_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s6_v1",
+      "b": "paired_wall04_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s6_v1",
+      "b": "paired_wall04_s3_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s6_v1",
+      "b": "paired_wall04_s4_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s6_v1",
+      "b": "paired_wall04_s5_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s6_v1",
+      "b": "paired_wall04_s6_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s6_v1",
+      "b": "paired_wall06_s1_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_light_x42_s6_v1",
+      "b": "paired_wall06_s2_v1",
+      "kind": "hard_negative",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_wall04_s1_v1",
+      "b": "paired_wall06_s1_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_wall04_s1_v1",
+      "b": "paired_wall06_s2_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_wall04_s2_v1",
+      "b": "paired_wall06_s1_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_wall04_s2_v1",
+      "b": "paired_wall06_s2_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_wall04_s3_v1",
+      "b": "paired_wall06_s1_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_wall04_s3_v1",
+      "b": "paired_wall06_s2_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_wall04_s4_v1",
+      "b": "paired_wall06_s1_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_wall04_s4_v1",
+      "b": "paired_wall06_s2_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_wall04_s5_v1",
+      "b": "paired_wall06_s1_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_wall04_s5_v1",
+      "b": "paired_wall06_s2_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_wall04_s6_v1",
+      "b": "paired_wall06_s1_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    },
+    {
+      "a": "paired_wall04_s6_v1",
+      "b": "paired_wall06_s2_v1",
+      "kind": "cross_configuration_positive",
+      "evidence": "Both actual candidate branches audited; equal geometry (except approach distance), surface dynamics, topology and sheet layout; differing wall presence/gap or approach distance. Training labels only; physical metadata never enters deployed tensors."
+    }
+  ],
+  "matched_pair_counts": {
+    "hard_negative": 136,
+    "cross_configuration_positive": 48
+  },
+  "training_seeds": [
+    40700,
+    40701,
+    40702,
+    40703,
+    40704
+  ],
+  "observation_contract": "SIM5090_BI_OBSERVATION_V1",
+  "group_contract": "SIM5090_PHYSICAL_FIELDS_ONLY_V1",
+  "split_rule": "Fixed SHA256(5090:canonical_group) ordering within label-pattern strata; approximately 20% of configurations each to test/calibration/validation, remaining train (at least one configuration in each role). Each split must separately contain both classes for left/right/overall. Strata with fewer than four groups use first byte of SHA256(5090:rare:canonical_group) modulo four roles; their groups remain intact. EMPTY reference configuration forced into train.",
+  "status": "EXPLORATORY_ONLY",
+  "formal_400_episode_target_met": false,
+  "source_sha256": "5a844e50abf9953756005ef21589195ab0256ecaf8df248a640542b214c09928",
+  "limitations": [
+    "A small number of held-out configurations cannot support strong OOD conclusions.",
+    "Initial-condition seeds are not independent physical configurations or PhysX internal RNG seeds.",
+    "Candidate actions execute left then right after verified explicit-state restoration; unexposed solver caches are not restored, so action-order effects are not ruled out.",
+    "Symmetric candidate outcomes cannot establish left-versus-right information advantage."
+  ],
+  "raw_cohort_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/exploratory_cohort01.json",
+  "raw_cohort_sha256": "40947111c4d7f7089b98371e1ba81a7dc11cc79845434b48c3a623a63b6904cc"
+}

@@ -270,9 +270,12 @@ def evaluate(y,p,roles,episodes,thresholds):
         if score is not None:
             boot.append(score)
     uncertainty = dict(test_configurations=len(groups),unit='whole physical configuration',bootstrap_replicates=500,
+        valid_two_class_bootstrap_replicates=len(boot),
         balanced_accuracy_95pct=np.quantile(boot,[.025,.975]).tolist() if boot and len(groups)>=4 else None,
         interval_status='EXPLORATORY' if len(groups)>=4 else 'INSUFFICIENT_INDEPENDENT_TEST_GROUPS',
-        scope='Exploratory configuration bootstrap; very few independent test groups limit interpretation.')
+        scope='Exploratory configuration bootstrap conditional on resamples containing both classes; '
+            'single-class resamples have undefined balanced accuracy and are omitted. '
+            'Very few independent test groups limit interpretation.')
     risk = []
     for radius in np.linspace(0,.5,11):
         dd = np.where(p[ids,2]>=.5+radius,1,np.where(p[ids,2]<.5-radius,0,-1))

@@ -11,8 +11,10 @@ import sys
 import time
 
 from run_sim5090_paired_queue import SCENES, HERE, OUT, USD_ROOT
+from sim5090_parameter_profiles_v1 import PROFILES
 from run_sim5090_v1 import ROOT, read, sha, write
 
+SCENES = dict(SCENES,**{name:(p['scene_id'],p['plane']) for name,p in PROFILES.items()})
 
 def supervised_count():
     total = 0
@@ -63,12 +65,12 @@ def finalize(name, env):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--scenes',nargs='+',choices=tuple(SCENES),default=[c for c in SCENES
-        if c not in ('pvc','heavy') and not c.startswith('lateral')])
+        if c not in ('pvc','heavy') and not c.startswith('lateral') and c not in PROFILES])
     parser.add_argument('--seeds',nargs='+',type=int,default=list(range(1,21)))
     parser.add_argument('--scene-version',nargs='*',default=['mesh:v2'])
     parser.add_argument('--queue-name',default='paired_pipeline01')
     parser.add_argument('--entry',choices=('sim5090_g1_paired.py','sim5090_g1_paired_fatal_trace_v2.py',
-        'sim5090_g1_lateral_wall_v3.py'),
+        'sim5090_g1_lateral_wall_v3.py','sim5090_g1_parameter_dr_v1.py'),
         default='sim5090_g1_paired_fatal_trace_v2.py')
     parser.add_argument('--stop-at-complete',type=int,default=120)
     parser.add_argument('--max-jobs',type=int,default=0)
@@ -77,6 +79,10 @@ def main():
         raise ValueError('Lateral configurations require their versioned DR entry')
     if args.entry=='sim5090_g1_lateral_wall_v3.py' and not all(c.startswith('lateral') for c in args.scenes):
         raise ValueError('Keep the lateral DR queue separate from the ordinary queue')
+    if any(c in PROFILES for c in args.scenes) != (args.entry=='sim5090_g1_parameter_dr_v1.py'):
+        raise ValueError('Physical parameter profiles require their separate DR entry')
+    if args.entry=='sim5090_g1_parameter_dr_v1.py' and not all(c in PROFILES for c in args.scenes):
+        raise ValueError('Keep physical parameter DR separate from ordinary configurations')
     versions = dict(value.split(':',1) for value in args.scene_version)
     if (Path(args.queue_name).name!=args.queue_name or any(c not in SCENES or not v or Path(v).name!=v
             for c,v in versions.items())):
@@ -93,6 +99,9 @@ def main():
     if args.entry=='sim5090_g1_lateral_wall_v3.py':
         names += ('sim5090_g1_paired_fatal_trace_v2.py','audit_sim5090_lateral_outcome_v3.py',
             'audit_sim5090_lateral_run_v3.py')
+    if args.entry=='sim5090_g1_parameter_dr_v1.py':
+        names += ('sim5090_parameter_profiles_v1.py','sim5090_g1_paired_fatal_trace_v2.py',
+            'bimanual_dynamic_scene_builder.py','physics_scene_builder.py')
     pinned = {n:sha(HERE/n) for n in names}
     runner_sha = sha(__file__)
     archive = OUT/'queue_sources'/(runner_sha+'.py')
@@ -167,6 +176,8 @@ def main():
                     command.append('--zero-initial-cloth-velocity')
                 if c.startswith('lateral'):
                     command.extend(('--wall-lateral-side',c.rsplit('_',1)[1]))
+                if c in PROFILES:
+                    command.extend(('--parameter-profile',c))
                 write(OUT/'logs'/(name+'_launch.json'),dict(command=command,source_sha256=pinned,runner_sha256=runner_sha))
                 print('PIPELINE_KIT_LAUNCH',name,flush=True)
                 timed_out,started,started_utc = False,time.monotonic(),time.time()

@@ -1,0 +1,32 @@
+{
+  "id": "SIM5090_PARAMETER_DR_BUDGET_V1",
+  "authorization": "Owner request to continue pure software simulation, physical Domain Randomization and 400-600 valid bilateral episodes on RTX 5090; no new administrative signatures required.",
+  "baseline": {
+    "frozen_exploratory_cohort": "exploratory_cohort01",
+    "complete_bilateral_episodes": 121,
+    "independent_physical_configurations": 23,
+    "overall_passable_episodes": 89,
+    "overall_blocked_episodes": 32
+  },
+  "new_scope": {
+    "profiles_source": "scripts/round4070_g/sim5090_parameter_profiles_v1.py",
+    "distinct_physical_profiles": 20,
+    "paired_open_wall_parameter_combinations": 10,
+    "initial_condition_seeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+    "maximum_new_kit_launches": 400,
+    "stop_at_total_complete_episodes": 400,
+    "initial_native_pilot": "dr01_open followed by dr01_wall; only actual independently audited runs admit later repetitions",
+    "controls_observation_cutoff_and_outcome_verifiers": "Unchanged frozen bilateral probe and followup; every candidate outcome still requires actual independent physics evidence",
+    "failure_policy": "Quarantine the affected physical profile on any technical failure or incomplete labels; global resource failures stop the queue"
+  },
+  "resource_limits": {
+    "gpu_process_concurrency": 1,
+    "cpu_audit_concurrency": 2,
+    "maximum_gpu_mib": 24576,
+    "maximum_process_rss_mib": 36864,
+    "minimum_available_ram_mib": 4096,
+    "kit_timeout_seconds": 600
+  },
+  "statistical_scope": "Prospective collection after exploratory screening; not an untouched confirmatory test of a method selected using cohort01. Frozen cohort01 and its results remain unchanged. Initial-condition repeats are not new physical configurations.",
+  "historical_v5_v6_ledgers_and_pauses": "Retained unchanged; this budget does not reset or alter historical starts."
+}

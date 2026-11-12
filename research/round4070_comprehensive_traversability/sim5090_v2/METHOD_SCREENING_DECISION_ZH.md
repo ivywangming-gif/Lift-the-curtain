@@ -1,7 +1,24 @@
-# 方法筛选实际状态
+# 方法筛选实际结果
 
-本轮尚未完成。左右和整体三目标均完整的双手标签为 79，训练和测试配置为 0，M0–M6 正式比较未运行，不能排名，也不能判断双手优于单手。M6 固定为与 M5 相同的 CNN 编码器。
+状态：EXPLORATORY_EVALUATED。共同 cohort 有 121 条真实双手 episode；分组为 {'train': {'episodes': 51, 'configurations': 10}, 'validation': {'episodes': 24, 'configurations': 5}, 'calibration': {'episodes': 24, 'configurations': 4}, 'test': {'episodes': 22, 'configurations': 4}}。已完成 155 个方法、视图和初始化组合。原始 TP/TN/FP/FN 按每个训练初始化分别报告，未把五次训练重复计为五倍独立样本。
 
-已执行 217 次独立后续动作，其中 186 条候选结果通过独立审计。单候选试运行只标注实际执行的候选侧，另一侧保留 UNKNOWN。共享探测版本执行两侧实际分支，完整审计后成为一条三目标数据。已导出 19 条带标签有效性掩码的双手试运行历史。其中 106 条已依据技术证据获得候选目标监督资格，不需要额外行政签名；它们不等于完整三目标基准，尚未分配到训练或测试组。UNKNOWN 不作为 BLOCKED。120/400/600 是待完成目标，不是已经采得的数据。
+- M0：完成 1 个初始化；测试覆盖率均值 1.0，False-pass 1.0，False-reject 0.0，coverage-aware BA 0.5。
+- M1：完成 5 个初始化；测试覆盖率均值 1.0，False-pass 0.0，False-reject 0.0，coverage-aware BA 1.0。
+- M2：完成 5 个初始化；测试覆盖率均值 1.0，False-pass 0.0，False-reject 0.0，coverage-aware BA 1.0。
+- M3：完成 5 个初始化；测试覆盖率均值 1.0，False-pass 0.0，False-reject 0.0，coverage-aware BA 1.0。
+- M4：完成 5 个初始化；测试覆盖率均值 1.0，False-pass 0.0，False-reject 0.0，coverage-aware BA 1.0。
+- M5：完成 5 个初始化；测试覆盖率均值 1.0，False-pass 0.0，False-reject 0.0，coverage-aware BA 1.0。
+- M6：完成 5 个初始化；测试覆盖率均值 1.0，False-pass 0.0，False-reject 0.0，coverage-aware BA 1.0。
 
-STOP 下沉根因及同条件修复效果见上级目录 PROBE_DROP_ROOT_CAUSE.md；候选深度、撤回、effort proxy 和身体漂移的实际数值见 STABLE_PROBE_DEPTH.csv。没有启动 PPO，没有更改冻结 FALCON 或 E1。E1 双手适配器已在真实试运行历史上执行接口诊断，不计为正式模型筛选；当前 E1 原始诊断计数为 {'tp': 10, 'tn': 0, 'fp': 9, 'fn': 0, 'uncertain': 0}。统一观测窗口为探测开始后第 5 秒或提前 STOP 前截至的最多 2 秒真实历史，所有方法共用；原始完整探测历史另行保留，不能额外提供给学习模型。
+最多两个探索候选：['M1', 'M3']。主视图指标并列的方法为 ['M1', 'M3', 'M4', 'M2', 'M5', 'M6']；候选列表按预设覆盖率、BA、参数量顺序截取，不表示自监督或 Matched SupCon 已证明额外收益。测试中的左右结果不对称 episode 为 0；为零时不能评价左右位置选择。单手与双手消融见 SINGLE_VS_BIMANUAL_ABLATION.csv；未完成视图不能推断优势。这是探索筛选，尚未建立有统计依据的最终优胜方法；训练 seed 不代表新的物理配置。400–600 条、类别和独立配置覆盖目标仍须单独核对。
+
+单手与时序消融的实际测试均值（仍为同一批测试 episode）：
+
+- M1：Left only 覆盖率 0.9909；Right only 覆盖率 1.0000；Left+Right 覆盖率 1.0000；Left+Right+Body 覆盖率 1.0000；Time-order permutation 覆盖率 1.0000；
+- M2：Left only 覆盖率 0.9364；Right only 覆盖率 0.9455；Left+Right 覆盖率 1.0000；Left+Right+Body 覆盖率 1.0000；Time-order permutation 覆盖率 1.0000；
+- M3：Left only 覆盖率 1.0000；Right only 覆盖率 1.0000；Left+Right 覆盖率 1.0000；Left+Right+Body 覆盖率 1.0000；Time-order permutation 覆盖率 1.0000；
+- M4：Left only 覆盖率 1.0000；Right only 覆盖率 1.0000；Left+Right 覆盖率 1.0000；Left+Right+Body 覆盖率 1.0000；Time-order permutation 覆盖率 1.0000；
+- M5：Left only 覆盖率 0.8182；Right only 覆盖率 0.9455；Left+Right 覆盖率 1.0000；Left+Right+Body 覆盖率 1.0000；Time-order permutation 覆盖率 1.0000；
+- M6：Left only 覆盖率 0.8091；Right only 覆盖率 0.9455；Left+Right 覆盖率 1.0000；Left+Right+Body 覆盖率 1.0000；Time-order permutation 覆盖率 1.0000；
+
+打乱时间顺序后仍正确，不能证明模型依赖时序结构；单手与双手在少量对称测试配置上的接近结果，不能证明双手信息优势。配置级风险样本数及假设独立同分布时的精确二项上界见 CONFIGURATION_RISK_LIMITS.csv；零错误或退化到 [1,1] 的 bootstrap 区间不代表总体零风险。

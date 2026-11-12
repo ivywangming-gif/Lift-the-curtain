@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from scipy.stats import beta
 
 from run_sim5090_v1 import ROOT, read, sha, write
 
@@ -49,9 +50,29 @@ def summarize(run, cohort_path):
         results.append(result)
     if not results:
         return None
-    screening, per_scene, ablations, ood, risk = [], [], [], [], []
+    screening, per_scene, ablations, ood, risk, group_risk = [], [], [], [], [], []
     for result in results:
         identity = {k:result[k] for k in ('method','view','seed','status','raw_result_path','raw_result_sha256')}
+        with np.load((ROOT/result['raw_result_path']).with_name('predictions.npz'), allow_pickle=False) as artifact:
+            labels = artifact['labels']
+        decisions = np.asarray(result['decisions'])
+        test_ids = [i for i,e in enumerate(cohort['episodes']) if e['split']=='test']
+        for target_index,target in enumerate(('left','right','overall')):
+            for label,error_name,wrong in ((0,'false_pass',1),(1,'false_reject',0)):
+                by_group = {}
+                for i in test_ids:
+                    if labels[i,target_index]==label:
+                        group = cohort['episodes'][i]['group']
+                        by_group[group] = by_group.get(group,False) or bool(decisions[i,target_index]==wrong)
+                n,k = len(by_group),sum(by_group.values())
+                upper = float(beta.ppf(.95,k+1,n-k)) if k<n else 1. if n else None
+                group_risk.append(dict(identity,target=target,error=error_name,
+                    configurations_with_class=n,configurations_with_any_error=k,
+                    one_sided_95pct_upper_under_iid_configuration_assumption=upper,
+                    scope='Any observed error per physical configuration at the calibration-chosen point. '
+                        'Exact binomial upper bound assumes independent identically sampled configurations; '
+                        'these purposive simulation fixtures do not establish a population risk guarantee. '
+                        'Abstention reduces coverage and is not an error. Never pool model seeds.'))
         costs = {k:result[k] for k in ('parameter_count','algorithm_training_seconds',
             'end_to_end_inference_ms_per_episode')}
         for metric in result['metrics']:
@@ -71,6 +92,7 @@ def summarize(run, cohort_path):
         ood.append(dict(identity, train_configurations=cohort['role_counts']['train']['configurations'],
             test_configurations=cohort['role_counts']['test']['configurations'],
             interval_status=uncertainty['interval_status'],
+            valid_two_class_bootstrap_replicates=uncertainty['valid_two_class_bootstrap_replicates'],
             balanced_accuracy_95pct=json.dumps(uncertainty['balanced_accuracy_95pct']),
             scope='Whole-configuration held-out exploratory test; not a claim of held-out-family generalization',
             **{k:v for k,v in result['choice'].items() if k!='reason'}))
@@ -78,7 +100,8 @@ def summarize(run, cohort_path):
             for point in result['risk_coverage'])
     for name, rows in (('BIMANUAL_MODEL_SCREENING.csv',screening),
             ('PER_SCENE_MODEL_RESULTS.csv',per_scene),('SINGLE_VS_BIMANUAL_ABLATION.csv',ablations),
-            ('OOD_SCREENING_RESULTS.csv',ood),('RISK_COVERAGE_RESULTS.csv',risk)):
+            ('OOD_SCREENING_RESULTS.csv',ood),('RISK_COVERAGE_RESULTS.csv',risk),
+            ('CONFIGURATION_RISK_LIMITS.csv',group_risk)):
         csv_report(name, rows)
     aggregates = []
     for method in ('M0','M1','M2','M3','M4','M5','M6'):
@@ -104,6 +127,9 @@ def summarize(run, cohort_path):
         and r['all_seeds_empirical_test_risk_within_5pct'] and r['coverage_mean']>0]
     ordered = sorted(eligible,key=lambda r:(-r['coverage_mean'],-r['balanced_accuracy_mean'],r['parameter_count']))
     provisional = [r['method'] for r in ordered[:2]] if all_complete else []
+    tied = [r['method'] for r in ordered if ordered and
+        (r['coverage_mean'],r['balanced_accuracy_mean']) ==
+        (ordered[0]['coverage_mean'],ordered[0]['balanced_accuracy_mean'])] if all_complete else []
     test_ids = [e for e in cohort['episodes'] if e['split']=='test']
     asymmetric = sum(e['labels']['left']!=e['labels']['right'] for e in test_ids)
     summary = dict(status='EXPLORATORY_EVALUATED' if all_complete else 'PARTIAL_ACTUAL_MODEL_RESULTS',
@@ -114,7 +140,8 @@ def summarize(run, cohort_path):
         evaluated_model_jobs=len(results),methods_trained=len({r['method'] for r in results if r['method']!='M0'}),
         evaluated_jobs_by_view=dict(Counter(r['view'] for r in results)),
         asymmetric_test_episodes=asymmetric,
-        provisional_learning_candidates=provisional,statistical_winner_established=False,
+        provisional_learning_candidates=provisional,primary_metric_tied_top_methods=tied,
+        statistical_winner_established=False,
         ranking_scope='Descriptive primary-view coverage at each calibration-chosen operating point, '
             'requiring all five seeds to satisfy empirical test false-pass/reject <=5%; no population risk guarantee. '
             'Selection uses this exploratory test and needs new independent confirmation.',
@@ -122,6 +149,9 @@ def summarize(run, cohort_path):
             'Abstentions count against coverage-aware balanced accuracy.',
             'M0 scores are fixed three-valued decisions; Brier/ECE are not reported as probability calibration.',
             'Left-then-right action order and unexposed solver caches limit causal interpretation of side differences.',
+            'Perfect observed predictions can produce a degenerate bootstrap interval; this does not establish '
+                'zero population risk. Configuration class counts and assumption-dependent binomial bounds '
+                'are reported separately in CONFIGURATION_RISK_LIMITS.csv.',
             'No asymmetric test outcomes means left/right choice cannot be assessed.'],
         source_sha256=sha(__file__),
         raw_results=[dict(path=r['raw_result_path'],sha256=r['raw_result_sha256']) for r in results])
@@ -134,10 +164,27 @@ def summarize(run, cohort_path):
             f'测试覆盖率均值 {row["coverage_mean"]}，False-pass {row["false_pass_mean"]}，'
             f'False-reject {row["false_reject_mean"]}，coverage-aware BA {row["balanced_accuracy_mean"]}。\n')
     text += (f'\n最多两个探索候选：{provisional if provisional else "尚无满足完整比较和经验风险条件的选择"}。'
+        f'主视图指标并列的方法为 {tied}；候选列表按预设覆盖率、BA、参数量顺序截取，'
+        '不表示自监督或 Matched SupCon 已证明额外收益。'
         f'测试中的左右结果不对称 episode 为 {asymmetric}；为零时不能评价左右位置选择。'
         '单手与双手消融见 SINGLE_VS_BIMANUAL_ABLATION.csv；未完成视图不能推断优势。'
         '这是探索筛选，尚未建立有统计依据的最终优胜方法；训练 seed 不代表新的物理配置。'
         '400–600 条、类别和独立配置覆盖目标仍须单独核对。\n')
+    text += '\n单手与时序消融的实际测试均值（仍为同一批测试 episode）：\n\n'
+    for method in ('M1','M2','M3','M4','M5','M6'):
+        text += '- '+method+'：'
+        for view in ('Left only','Right only','Left+Right','Left+Right+Body','Time-order permutation'):
+            selected = [r for r in results if r['method']==method and r['view']==view]
+            metric = [next(m for m in r['metrics'] if m['split']=='test' and m['target']=='overall') for r in selected]
+            if len(metric)==len(cohort['training_seeds']):
+                text += f'{view} 覆盖率 {np.mean([m["coverage"] for m in metric]):.4f}；'
+            else:
+                text += f'{view} 未完成；'
+        text += '\n'
+    text += ('\n打乱时间顺序后仍正确，不能证明模型依赖时序结构；'
+        '单手与双手在少量对称测试配置上的接近结果，不能证明双手信息优势。'
+        '配置级风险样本数及假设独立同分布时的精确二项上界见 CONFIGURATION_RISK_LIMITS.csv；'
+        '零错误或退化到 [1,1] 的 bootstrap 区间不代表总体零风险。\n')
     (DEST/'METHOD_SCREENING_DECISION_ZH.md').write_text(text)
     return summary
 

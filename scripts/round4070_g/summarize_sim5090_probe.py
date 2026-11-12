@@ -312,7 +312,8 @@ def main():
         depth_sweep_resume_command='env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u scripts/round4070_g/run_sim5090_probe_sweep.py',
         queue_state=queue,candidate_queue_state=candidate,
         additional_candidate_queues={p.stem:queue_snapshot(p) for p in OUT.glob('candidate_diversity*_state.json')},
-        paired_collection_queues={p.stem:queue_snapshot(p) for pattern in ('paired_collection*_state.json','paired_pipeline*_state.json')
+        paired_collection_queues={p.stem:queue_snapshot(p) for pattern in (
+            'paired_collection*_state.json','paired_pipeline*_state.json','paired_parameter*_state.json')
             for p in OUT.glob(pattern)})
     write(DEST/'PROGRESS_CHECKPOINT.json',status)
     (DEST/'METHOD_SCREENING_DECISION_ZH.md').write_text(
@@ -352,6 +353,30 @@ def main():
                 exploratory_model_status=model_status['status'],
                 provisional_learning_candidates=model_status['provisional_learning_candidates'],
                 statistical_winner_established=False)
+    if (OUT/'paired_parameter_dr01_state.json').exists():
+        import shlex
+        from sim5090_parameter_profiles_v1 import PROFILES
+        command = ['env','OPENBLAS_NUM_THREADS=1','OMP_NUM_THREADS=1','MKL_NUM_THREADS=1',
+            '/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python','-u',
+            'scripts/round4070_g/run_sim5090_paired_pipeline.py','--queue-name','paired_parameter_dr01',
+            '--entry','sim5090_g1_parameter_dr_v1.py','--scenes',*PROFILES,
+            '--seeds',*[str(i) for i in range(1,21)],'--scene-version',
+            *[name+':dr1' for name in PROFILES],'--stop-at-complete','400']
+        status.update(phase='PARAMETER_DR_AND_EXTERNAL_VALIDATION',resume_command=shlex.join(command),
+            parameter_dr_budget='research/round4070_comprehensive_traversability/sim5090_v2/PARAMETER_DR_BUDGET_V1.json')
+    external = []
+    external_rows = []
+    for path in sorted((OUT/'screening').glob('external*/summary.json')):
+        result = read(path)
+        external.append(dict(path=str(path.relative_to(ROOT)),sha256=sha(path),
+            episodes=result['episode_count'],configurations=result['physical_configurations'],
+            evaluated_jobs=result['evaluated_jobs'],fitting_and_threshold_changes=False))
+        for row in result['results']:
+            external_rows.extend(dict(evaluation=str(path.parent.relative_to(ROOT)),
+                method=row['method'],seed=row['seed'],**m) for m in row['metrics'])
+    status['external_configuration_evaluations'] = external
+    if external_rows:
+        csv_report('EXTERNAL_CONFIGURATION_RESULTS.csv',external_rows)
     write(DEST/'PROGRESS_CHECKPOINT.json',status)
     print(json.dumps({k:status[k] for k in ('g1_new_launches','g1_new_recorded_control_steps','physics_scene_status_counts','stable_free_space_depth_candidates')}))
 
