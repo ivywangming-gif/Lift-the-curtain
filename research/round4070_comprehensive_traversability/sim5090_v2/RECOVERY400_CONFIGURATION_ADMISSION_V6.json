@@ -1,0 +1,112 @@
+{
+  "id": "SIM5090_RECOVERY400_V6",
+  "parent_manifest_sha256": "c6031820c5212c18449f72a8bb94975651188b031be62c0079998c1a8e6051d9",
+  "manifest_sha256": "dea2a692db3d5c60133d569b5985ee6d947e9169b81015685fca8adbd21310a3",
+  "extension_reason": "The three solver replays passed native velocity limits. Two obtained complete BLOCKED labels; confirm215 right remained UNKNOWN at two unresolved outer-envelope cloth states. Preserve and quarantine that configuration. Replace the global cross-fixture gate with three full-audited distinct initial conditions per configuration before bulk repeats.",
+  "scheduling_policy": "Each numerical configuration has three predetermined qualification runs. Bulk repeats require all three complete exports, no hard stop and no audit failure. Any failed configuration is isolated; independent configurations continue. Prioritize eligible hidden walls until BLOCKED120, then the existing queue order.",
+  "acceptance_scope": "Qualification episodes retain only their own independently verified labels. No UNKNOWN is converted, no failed configuration is cleared, and no new physical configuration is counted merely because its solver order differs. All old raw files and manifests are preserved.",
+  "configuration_admission_run_ids": {
+    "solverorder_confirm195_open": [
+      "paired_solverorder_confirm195_open_s11_order1",
+      "paired_solverorder_confirm195_open_s12_order1",
+      "paired_solverorder_confirm195_open_s13_order1"
+    ],
+    "solverorder_confirm195_wall": [
+      "paired_solverorder_confirm195_wall_s7_order1",
+      "paired_solverorder_confirm195_wall_s11_order1",
+      "paired_solverorder_confirm195_wall_s12_order1"
+    ],
+    "solverorder_confirm215_open": [
+      "paired_solverorder_confirm215_open_s11_order1",
+      "paired_solverorder_confirm215_open_s12_order1",
+      "paired_solverorder_confirm215_open_s13_order1"
+    ],
+    "solverorder_confirm215_wall": [
+      "paired_solverorder_confirm215_wall_s6_order1",
+      "paired_solverorder_confirm215_wall_s11_order1",
+      "paired_solverorder_confirm215_wall_s12_order1"
+    ],
+    "solverorder_confirm235_open": [
+      "paired_solverorder_confirm235_open_s11_order1",
+      "paired_solverorder_confirm235_open_s12_order1",
+      "paired_solverorder_confirm235_open_s13_order1"
+    ],
+    "solverorder_confirm235_wall": [
+      "paired_solverorder_confirm235_wall_s11_order1",
+      "paired_solverorder_confirm235_wall_s12_order1",
+      "paired_solverorder_confirm235_wall_s13_order1"
+    ],
+    "solverorder_confirm265_open": [
+      "paired_solverorder_confirm265_open_s11_order1",
+      "paired_solverorder_confirm265_open_s12_order1",
+      "paired_solverorder_confirm265_open_s13_order1"
+    ],
+    "solverorder_confirm265_wall": [
+      "paired_solverorder_confirm265_wall_s11_order1",
+      "paired_solverorder_confirm265_wall_s12_order1",
+      "paired_solverorder_confirm265_wall_s13_order1"
+    ],
+    "solverorder_confirm285_open": [
+      "paired_solverorder_confirm285_open_s11_order1",
+      "paired_solverorder_confirm285_open_s12_order1",
+      "paired_solverorder_confirm285_open_s13_order1"
+    ],
+    "solverorder_confirm285_wall": [
+      "paired_solverorder_confirm285_wall_s11_order1",
+      "paired_solverorder_confirm285_wall_s12_order1",
+      "paired_solverorder_confirm285_wall_s13_order1"
+    ],
+    "solverorder_confirm305_open": [
+      "paired_solverorder_confirm305_open_s11_order1",
+      "paired_solverorder_confirm305_open_s12_order1",
+      "paired_solverorder_confirm305_open_s13_order1"
+    ],
+    "solverorder_confirm305_wall": [
+      "paired_solverorder_confirm305_wall_s3_order1",
+      "paired_solverorder_confirm305_wall_s11_order1",
+      "paired_solverorder_confirm305_wall_s12_order1"
+    ],
+    "solverorder_confirm315_open": [
+      "paired_solverorder_confirm315_open_s11_order1",
+      "paired_solverorder_confirm315_open_s12_order1",
+      "paired_solverorder_confirm315_open_s13_order1"
+    ],
+    "solverorder_confirm315_wall": [
+      "paired_solverorder_confirm315_wall_s11_order1",
+      "paired_solverorder_confirm315_wall_s12_order1",
+      "paired_solverorder_confirm315_wall_s13_order1"
+    ],
+    "solverorder_mirror175_left": [
+      "paired_solverorder_mirror175_left_s11_order1",
+      "paired_solverorder_mirror175_left_s12_order1",
+      "paired_solverorder_mirror175_left_s13_order1"
+    ],
+    "solverorder_mirror200_left": [
+      "paired_solverorder_mirror200_left_s11_order1",
+      "paired_solverorder_mirror200_left_s12_order1",
+      "paired_solverorder_mirror200_left_s13_order1"
+    ],
+    "solverorder_mirror225_left": [
+      "paired_solverorder_mirror225_left_s11_order1",
+      "paired_solverorder_mirror225_left_s12_order1",
+      "paired_solverorder_mirror225_left_s13_order1"
+    ],
+    "solverorder_mirror225_right": [
+      "paired_solverorder_mirror225_right_s11_order1",
+      "paired_solverorder_mirror225_right_s12_order1",
+      "paired_solverorder_mirror225_right_s13_order1"
+    ],
+    "solverorder_mirror275_left": [
+      "paired_solverorder_mirror275_left_s11_order1",
+      "paired_solverorder_mirror275_left_s12_order1",
+      "paired_solverorder_mirror275_left_s13_order1"
+    ]
+  },
+  "incremental_budget_changed": false,
+  "unchanged_limits": {
+    "PARAMETER_DR_BUDGET_V1": 400,
+    "PARAMETER_DR_BUDGET_V2": 80,
+    "RECOVERY400_INCREMENT_V1": 400
+  },
+  "added_jobs": 0
+}

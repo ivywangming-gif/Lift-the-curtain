@@ -247,3 +247,96 @@ sources. The new trainer source SHA256 is
 The service remains a user service without boot enablement/linger; after host
 reboot or logout, start the same service to resume its real remaining queue.
 No Git push was performed.
+
+## Closed236 checkpoint and actual ankle-velocity replays
+
+Continued V4 collection reached234 complete supervised episodes:153 PASSABLE,
+81 BLOCKED,73 physical configurations and25 asymmetric episodes. All eligible
+hidden-wall profiles had by then been quarantined after UNKNOWN or actual
+followup joint-velocity stops. Continuing only the remaining positive jobs
+could not satisfy the BLOCKED minimum. This was a technical/qualification
+shortfall, not launch-budget exhaustion or research completion.
+
+Thirteen newly recorded velocity failures all involved the right ankle roll
+joint. The preceding sample was below1rad/s, followed by a one-step spike above
+the frozen37rad/s limit plus its0.01rad/s audit tolerance. Old failed runs stay
+invalid. No velocity, torque, position, penetration or stability limit changed.
+
+The installed PhysX107.3.26 bundle documents the contact-last scene option added
+in107.3.24, and the installed IsaacLab exposes it. NVIDIA's107.3
+[solver-order documentation](https://docs.omniverse.nvidia.com/kit/docs/omni_physics/107.3/dev_guide/guides/articulation_stability_guide.html#articulation-solver-order)
+states that this order enforces maximum joint velocity last. The independent
+`sim5090_g1_solver_order_v1.py` entry tested this single numerical change with
+the exact existing probe, FALCON, STOP/retract, followup,200Hz clock and8/4
+robot solver iterations. The Native USD flag and source bytes are audited.
+
+Three actual paired replays of previously failed initial conditions completed:
+
+| Original physical fixture and IC seed | New independently audited outcome |
+| --- | --- |
+| confirm195_wall,7 | Both BLOCKED; complete export |
+| confirm215_wall,6 | Left BLOCKED, right UNKNOWN; excluded from complete count |
+| confirm305_wall,3 | Both BLOCKED; complete export |
+
+All six new branches completed4200 followup physics steps without a technical
+hard stop and stayed inside the frozen native joint-velocity limits. The195
+replay still approached37.00051rad/s: passing the existing gate does not prove
+smooth ankle motion or universal stability. The215 right-branch cloth audit
+could not exclude penetration at two outer-envelope states, steps827/828. It
+does not prove actual penetration and cannot certify clearance; that numerical
+configuration remains quarantined. No UNKNOWN became BLOCKED.
+
+The closed checkpoint is236 complete episodes,153 PASSABLE /83 BLOCKED,
+73 physical configurations,53 with PASSABLE and20 with BLOCKED outcomes.
+There are25 asymmetric episodes:13 left-BLOCKED/right-PASSABLE and12 opposite.
+Valid episodes cover18 matrix scene IDs including EMPTY,17 obstacle conditions,
+across existing A/B/C/D/E families. These counts do not imply that all56 scenes
+or every initial condition are stable. Relative to the requested138 baseline,
+98 additional complete episodes have actually been collected. The remaining
+minimum gaps here are164 complete episodes and37 BLOCKED.
+
+The V5 manifest preserves the three replays and their global gate. V6 records
+the observed failure and replaces the global cross-fixture gate with three
+predetermined distinct initial conditions per numerical configuration before
+bulk repeats. All three must have complete exports, no hard stop and no audit
+failure. Failed configurations stay isolated; independent configurations can
+continue. V6 adds zero jobs and zero budget beyond the V5 alternatives. The
+original400/80 DR ledgers and400-start recovery ledger remain unreset.
+
+Solver order is recorded per episode and never creates a new independent
+physical group. The195 replay was checked to have exactly the same physical
+group as its original fixture. The400-cohort freezer retains those whole-group
+roles and restricts matched pairs to the same numerical variant. Its report
+also stratifies test errors by numerical variant; neither variant metadata nor
+contact truth enters deployed histories. Ten focused admission, history-length
+and observation checks pass. New400-cohort fits are still0; the earlier155
+results belong to the old121-episode study.
+
+The235-episode read-only observability snapshot is
+`probe_observability_checkpoint235_orderpilot1.json`, SHA256
+`713d51f0cf2df1fe33c4c8bae15c8334f916c14d65a171f847d0e4cbc1ef427c`.
+It contains196 distinct float32 causal-history tensors and44 episodes in six
+conflicting cells. Ambiguous controls remain in the dataset. This diagnostic
+does not establish that every distinct history is informative.
+
+The closed236 raw index is `raw_evidence_recovery_20261112T104249Z.json`, SHA256
+`3cd57367087fb26fffe5e612e6cb2602dd073e3285b6edc52314ee71c48a7789`:
+47,659 files and104,644,789,377 logical bytes reverified. All1,691 historical
+V1 files remain byte-identical. Later live runs retain their own source,
+configuration, native-geometry, history and outcome hashes until the next
+append-only closed checkpoint index.
+
+The latest direct resume entry is now:
+
+```bash
+env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u \
+  scripts/round4070_g/run_sim5090_recovery400.py --manifest-version 6
+```
+
+Use the existing user service to avoid duplicate supervisors. It collects real
+episodes first, freezes the common physical-group cohort only when the targets
+are met, and then runs the existing155 M0--M6/view/initialization jobs serially
+with Kit. The actual current run and counts are in `PROGRESS_CHECKPOINT.json`
+and `recovery400_state_v6.json`. Historical manifests, raw failures and V5/V6
+safety evidence are retained; no Git push or administrative signature is needed.

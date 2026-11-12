@@ -37,6 +37,8 @@ def stats():
 
 
 def build_plan():
+    if PLAN.name=='recovery400_manifest_v6.json':
+        return configuration_admission_plan()
     if PLAN.name=='recovery400_manifest_v5.json':
         return solver_order_plan()
     if PLAN.name=='recovery400_manifest_v4.json':
@@ -257,6 +259,49 @@ def solver_order_plan():
     return plan
 
 
+def configuration_admission_plan():
+    parent = OUT/'recovery400_manifest_v5.json'
+    plan = read(parent)
+    numerical = [j for j in plan['jobs'] if j['entry']=='sim5090_g1_solver_order_v1.py']
+    admission = {}
+    for config in sorted({j['config'] for j in numerical}):
+        candidates = sorted((j for j in numerical if j['config']==config),
+            key=lambda j:(not j.get('technical_replay',False),j['seed']))
+        admission[config] = [j['run_id'] for j in candidates[:3]]
+    for job in numerical:
+        job['technical_admission'] = job['run_id'] in admission[job['config']]
+    plan.update(id='SIM5090_RECOVERY400_V6',parent_manifest_sha256=sha(parent),
+        technical_pilot_run_ids=[],configuration_admission_run_ids=admission,
+        extension_reason='The three solver replays passed native velocity limits. Two obtained '
+            'complete BLOCKED labels; confirm215 right remained UNKNOWN at two unresolved outer-envelope '
+            'cloth states. Preserve and quarantine that configuration. Replace the global cross-fixture '
+            'gate with three full-audited distinct initial conditions per configuration before bulk repeats.',
+        scheduling_policy='Each numerical configuration has three predetermined qualification runs. '
+            'Bulk repeats require all three complete exports, no hard stop and no audit failure. '
+            'Any failed configuration is isolated; independent configurations continue. Prioritize '
+            'eligible hidden walls until BLOCKED120, then the existing queue order.',
+        acceptance_scope='Qualification episodes retain only their own independently verified labels. '
+            'No UNKNOWN is converted, no failed configuration is cleared, and no new physical configuration '
+            'is counted merely because its solver order differs. All old raw files and manifests are preserved.',
+        incremental_budget_changed=False)
+    write(PLAN,plan)
+    write(REPORT/'RECOVERY400_CONFIGURATION_ADMISSION_V6.json',dict(id=plan['id'],
+        parent_manifest_sha256=plan['parent_manifest_sha256'],manifest_sha256=sha(PLAN),
+        extension_reason=plan['extension_reason'],scheduling_policy=plan['scheduling_policy'],
+        acceptance_scope=plan['acceptance_scope'],configuration_admission_run_ids=admission,
+        incremental_budget_changed=False,unchanged_limits=plan['limits'],added_jobs=0))
+    return plan
+
+
+def numerical_job_admitted(job,state,plan):
+    admission = plan.get('configuration_admission_run_ids',{}).get(job['config'])
+    if admission is None or job['run_id'] in admission:
+        return True
+    records = [state['completed'].get(name,{}) for name in admission]
+    return all(r.get('fully_labeled') and r.get('exported') and not r.get('hard_stop')
+        and not r.get('audit_failure') for r in records)
+
+
 def budget_used(plan):
     counts = Counter()
     for path in (OUT/'logs').glob('paired_*_launch.json'):
@@ -322,7 +367,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--collect-only',action='store_true')
     parser.add_argument('--prepare-only',action='store_true')
-    parser.add_argument('--manifest-version',type=int,choices=(1,2,3,4,5),default=1)
+    parser.add_argument('--manifest-version',type=int,choices=(1,2,3,4,5,6),default=1)
     args = parser.parse_args()
     PLAN = OUT/f'recovery400_manifest_v{args.manifest_version}.json'
     STATE = OUT/f'recovery400_state_v{args.manifest_version}.json'
@@ -396,6 +441,7 @@ def main():
             job_index = next((i for i,j in enumerate(pending_jobs) if j['config'].endswith('_wall')
                 and j['run_id'] not in state['completed'] and j['config'] not in state['quarantined']
                 and j['config'] not in state.get('deferred',{}) and not j.get('collection_control_only')
+                and numerical_job_admitted(j,state,plan)
                 and used.get(j['budget'],0)<plan['limits'][j['budget']]),0)
         job = pending_jobs.pop(job_index)
         name,c = job['run_id'],job['config']
@@ -407,10 +453,14 @@ def main():
         if name in state['completed']:
             continue
         root = OUT/'g1'/name
-        if (job['entry']=='sim5090_g1_solver_order_v1.py' and not job.get('technical_replay')
+        if (args.manifest_version==5 and job['entry']=='sim5090_g1_solver_order_v1.py' and not job.get('technical_replay')
                 and not all(state['completed'].get(n,{}).get('fully_labeled') for n in pilots)):
             state['completed'][name] = dict(status='DEFERRED_SOLVER_REPAIR_NOT_VALIDATED',
                 reason='All three actual replay runs must pass unchanged physics gates')
+            continue
+        if not numerical_job_admitted(job,state,plan):
+            state['completed'][name] = dict(status='DEFERRED_CONFIGURATION_NOT_QUALIFIED',
+                reason='Three full-audited distinct initial conditions are required before bulk repeats')
             continue
         if not root.exists() and (job.get('collection_control_only') or c in state.get('deferred',{})):
             state['completed'][name] = dict(status='DEFERRED_OBSERVABILITY_CONTROL'
