@@ -534,6 +534,35 @@ def main():
         csv_report('EXTERNAL_PER_SCENE_RESULTS.csv',external_scene_rows)
         csv_report('EXTERNAL_ERROR_CASES.csv',external_errors,
             ['evaluation','method','seed','run_id','target','truth','decision','score','error'])
+    recovery_path = OUT/'recovery400_state_v1.json'
+    if recovery_path.exists():
+        recovery = read(recovery_path)
+        status.update(phase='RECOVERY400_ACTUAL_COLLECTION',
+            previous_138_stop_reason='Finite seed=1 queues exhausted; 400 was only a stop ceiling. '
+                'Budgets were not exhausted. Individual physical failures were quarantined.',
+            recovery400=dict(raw_state_path=str(recovery_path.relative_to(ROOT)),
+                raw_state_sha256=sha(recovery_path),status=recovery['status'],active=recovery['active'],
+                actual=recovery['actual'],remaining_jobs=len(recovery['remaining']),
+                quarantined=recovery['quarantined'],budget_used=recovery['budget_used']),
+            old_external16_scope='Already used for method selection; development evidence, not blind test',
+            resume_command='env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 '
+                '/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u '
+                'scripts/round4070_g/run_sim5090_recovery400.py',
+            resume_execution='Resume the immutable recovery manifest. Existing raw episodes are never '
+                'relaunched. Carry forward all quarantines; train only after >=400 complete, P/B >=120 '
+                'each and reserved new test configurations pass actual physics.',
+            screening400_evaluated_jobs=sum(1 for p in (OUT/'screening/screening400_v1').glob('*/result.json')
+                if read(p).get('status')=='EXPLORATORY_EVALUATED'))
+        new_cohort,new_run = OUT/'screening400_cohort_v1.json',OUT/'screening/screening400_v1'
+        if (new_run/'training_manifest.json').exists():
+            from summarize_sim5090_screening import summarize
+            model_status = summarize(new_run,new_cohort)
+            if model_status:
+                status.update(phase='RECOVERY400_MODEL_SCREENING',screening400_model_status=model_status,
+                    train_physical_configurations=model_status['role_counts']['train']['configurations'],
+                    test_physical_configurations=model_status['role_counts']['test']['configurations'],
+                    evaluated_model_jobs=model_status['evaluated_model_jobs'],
+                    provisional_learning_candidates=model_status['provisional_learning_candidates'])
     write(DEST/'PROGRESS_CHECKPOINT.json',status)
     print(json.dumps({k:status[k] for k in ('g1_new_launches','g1_new_recorded_control_steps','physics_scene_status_counts','stable_free_space_depth_candidates')}))
 

@@ -1,0 +1,246 @@
+"""Continue real collection across finite queues, then train the frozen M0-M6 suite."""
+import argparse
+from collections import Counter
+import fcntl
+import json
+import os
+from pathlib import Path
+import shutil
+import signal
+import subprocess
+import sys
+import time
+
+import run_sim5090_paired_pipeline as pipeline
+from run_sim5090_v1 import ROOT,read,sha,write
+from sim5090_recovery_profiles_v1 import PROFILES
+
+HERE,OUT = pipeline.HERE,pipeline.OUT
+REPORT = ROOT/'research/round4070_comprehensive_traversability/sim5090_v2'
+PLAN = OUT/'recovery400_manifest_v1.json'
+STATE = OUT/'recovery400_state_v1.json'
+STOPPING = False
+
+
+def stats():
+    rows = []
+    for path in (OUT/'paired_dataset_v1').glob('*/metadata.json'):
+        try:
+            row = read(path)
+        except (OSError,json.JSONDecodeError):
+            continue
+        if row['fully_labeled_left_right_overall']:
+            rows.append(row)
+    return dict(complete=len(rows),overall=dict(Counter(r['labels']['overall'] for r in rows)),
+        configurations=len({r['physical_configuration_group'] for r in rows}),
+        asymmetric=sum(r['labels']['left']!=r['labels']['right'] for r in rows))
+
+
+def build_plan():
+    jobs = []
+    def add(config,seed,version,entry,budget,extra=None,scene=None,plane=None):
+        sid,x = pipeline.SCENES.get(config,(scene,plane))
+        jobs.append(dict(config=config,seed=seed,run_id=f'paired_{config}_s{seed}_{version}',
+            scene_id=sid,plane=x,entry=entry,budget=budget,extra=extra or []))
+    # Admit new physical fixtures once before scheduling any repetitions.
+    ordered = sorted(PROFILES,key=lambda n:(PROFILES[n]['kind']!='lateral',
+        PROFILES[n]['scene_id'].startswith('BI_C_') is False,n))
+    for seed in range(1,11):
+        for name in ordered:
+            p = PROFILES[name]
+            add(name,seed,'recovery1','sim5090_g1_recovery_v1.py','RECOVERY400_INCREMENT_V1',
+                ['--recovery-profile',name],p['scene_id'],p['plane'])
+    # Existing physical profiles consume their original, unreset budgets.
+    for seed in range(2,21):
+        for name in ('dr01_wall','dr03_wall','dr04_wall','dr05_wall','dr07_wall','dr08_wall',
+                'dr01_open','dr03_open','dr04_open','dr05_open','dr06_open','dr07_open','dr08_open','dr09_open'):
+            add(name,seed,'dr1','sim5090_g1_parameter_dr_v1.py','PARAMETER_DR_BUDGET_V1',
+                ['--parameter-profile',name])
+        for name in ('dr12_wall','dr11_open','dr12_open'):
+            add(name,seed,'dr2','sim5090_g1_parameter_dr_v2.py','PARAMETER_DR_BUDGET_V2',
+                ['--parameter-profile',name])
+    # Existing validated scene families; extra starts have their own new ledger.
+    for seed in range(7,17):
+        for name in ('board','board_x44','board_x46','board_x48','light','mesh','pvc_rest',
+                'pleat_gentle','stretch_high','center_open','left_open','right_open'):
+            version = 'v2' if name=='mesh' else 'tracev2' if name in ('pleat_gentle','stretch_high') else 'v1'
+            extra = ['--zero-initial-cloth-velocity'] if name=='pvc_rest' else []
+            add(name,seed,version,'sim5090_g1_paired_fatal_trace_v2.py','RECOVERY400_INCREMENT_V1',extra)
+    # Round robin: negative repeats, new asymmetric/test fixtures, positive repeats.
+    priority = lambda j:(j['seed'] if j['config'] in PROFILES else j['seed']-1,
+        0 if PROFILES.get(j['config'],{}).get('kind')=='lateral' else
+        1 if j['config'].endswith('_wall') or j['config'].startswith('board') else
+        2 if j['config'] in PROFILES else 3,j['run_id'])
+    jobs.sort(key=priority)
+    observed = sorted({read(p)['physical_configuration_group'] for p in
+        (OUT/'paired_dataset_v1').glob('*/metadata.json')})
+    plan = dict(id='SIM5090_RECOVERY400_V1',owner_authorization='Latest owner instruction: continue '
+        'actual pure-software collection to at least 400 complete episodes, version incremental '
+        'budget as needed, then retrain M0-M6. No administrative signature gate.',
+        baseline=stats(),baseline_observed_groups=observed,
+        historical_external16='Already inspected for method selection; never called blind again',
+        target_complete=400,target_each_overall_class=120,
+        new_profile_roles={n:p['role'] for n,p in PROFILES.items()},
+        limits=dict(PARAMETER_DR_BUDGET_V1=400,PARAMETER_DR_BUDGET_V2=80,RECOVERY400_INCREMENT_V1=400),
+        resource_limits=dict(gpu_concurrency=1,cpu_audit_concurrency=1,gpu_mib=24576,
+            rss_mib=36864,minimum_available_ram_mib=4096,kit_timeout_seconds=600),
+        jobs=jobs,unchanged=['100 mm bilateral probe','FALCON','STOP/retract','V3.5 candidate actions',
+            'all joint and physics gates','E1','common causal observations','old V5/V6 evidence'])
+    write(PLAN,plan)
+    write(REPORT/'RECOVERY400_INCREMENT_V1.json',dict(plan,manifest_sha256=sha(PLAN)))
+    return plan
+
+
+def budget_used(plan):
+    counts = Counter()
+    for path in (OUT/'logs').glob('paired_*_launch.json'):
+        d = read(path)
+        cmd = d.get('command',[])
+        if not cmd:
+            continue
+        if 'sim5090_g1_parameter_dr_v1.py' in ' '.join(cmd):
+            counts['PARAMETER_DR_BUDGET_V1'] += 1
+        elif 'sim5090_g1_parameter_dr_v2.py' in ' '.join(cmd):
+            counts['PARAMETER_DR_BUDGET_V2'] += 1
+        elif d.get('recovery_budget')=='RECOVERY400_INCREMENT_V1':
+            counts['RECOVERY400_INCREMENT_V1'] += 1
+    return dict(counts)
+
+
+def collection_ready(plan):
+    current = stats()
+    if current['complete']<400 or any(current['overall'].get(k,0)<120 for k in ('PASSABLE','BLOCKED')):
+        return False
+    reserved = {j['run_id'] for j in plan['jobs']
+        if plan['new_profile_roles'].get(j['config'])=='test'}
+    rows = [read(p) for p in (OUT/'paired_dataset_v1').glob('*/metadata.json') if p.parent.name in reserved]
+    rows = [r for r in rows if r['fully_labeled_left_right_overall']]
+    return (len({r['physical_configuration_group'] for r in rows})>=8 and
+        all({r['labels'][k] for r in rows}=={'PASSABLE','BLOCKED'} for k in ('left','right','overall')))
+
+
+def main():
+    global STOPPING
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--collect-only',action='store_true')
+    parser.add_argument('--prepare-only',action='store_true')
+    args = parser.parse_args()
+    plan = read(PLAN) if PLAN.exists() else build_plan()
+    if args.prepare_only:
+        print('RECOVERY_PLAN',plan['baseline'],len(plan['jobs']),flush=True)
+        return
+    lock = (OUT/'recovery400_supervisor.lock').open('a+')
+    fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    state = read(STATE) if STATE.exists() else dict(completed={},quarantined={})
+    env = dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1')
+    offline = dict(env,PYTHONPATH=str(pipeline.USD_ROOT)+':'+str(HERE)+':'+str(ROOT),
+        LD_LIBRARY_PATH=str(Path(sys.prefix)/'lib')+':'+str(pipeline.USD_ROOT/'bin'))
+    pinned_names = sorted(set(read(OUT/'paired_parameter_dr02_state.json')['source_sha256'])|{
+        'run_sim5090_recovery400.py','run_sim5090_paired_pipeline.py','sim5090_g1_recovery_v1.py',
+        'sim5090_recovery_profiles_v1.py','audit_sim5090_recovery_v1.py','sim5090_g1_lateral_wall_v3.py',
+        'audit_sim5090_lateral_run_v3.py','audit_sim5090_lateral_outcome_v3.py','if_else_baseline.py'})
+    pinned = {n:sha(HERE/n) for n in pinned_names}
+    archive = OUT/'queue_sources'/(sha(__file__)+'.py')
+    if not archive.exists():
+        shutil.copyfile(__file__,archive)
+    def stop(*_):
+        global STOPPING
+        STOPPING = True
+    signal.signal(signal.SIGTERM,stop)
+    signal.signal(signal.SIGINT,stop)
+    def checkpoint(status,active=None):
+        state.update(status=status,active=active,actual=stats(),budget_used=budget_used(plan),
+            manifest_sha256=sha(PLAN),source_sha256=pinned,updated_utc_s=time.time(),
+            remaining=[j['run_id'] for j in plan['jobs'] if j['run_id'] not in state['completed']])
+        write(STATE,state)
+    # Import earlier quarantines rather than resetting them on resume.
+    for path in OUT.glob('*_state.json'):
+        for config,reason in read(path).get('quarantined',{}).items():
+            state['quarantined'].setdefault(config,reason)
+    for job in plan['jobs']:
+        name,c = job['run_id'],job['config']
+        if STOPPING:
+            break
+        current = stats()
+        if collection_ready(plan):
+            break
+        if name in state['completed']:
+            continue
+        root = OUT/'g1'/name
+        if c in state['quarantined']:
+            state['completed'][name] = dict(status='QUARANTINED_CONFIGURATION',reason=state['quarantined'][c])
+            continue
+        if pinned!={n:sha(HERE/n) for n in pinned_names}:
+            checkpoint('PINNED_SOURCE_CHANGED')
+            raise RuntimeError('Pinned source changed; inspect before a versioned resume')
+        if not root.exists():
+            if budget_used(plan).get(job['budget'],0)>=plan['limits'][job['budget']]:
+                state['completed'][name] = dict(status='BUDGET_EXHAUSTED',budget=job['budget'])
+                continue
+            command = [sys.executable,'-u',str(HERE/job['entry']),'--run-root',str(root),
+                '--scene-id',job['scene_id'],'--scene-plane-x',job['plane'],'--probe-mode','cartesian',
+                '--probe-depth','.10','--probe-rise-ratio','.8','--effort-monitor','pd-proxy',
+                '--seed',str(job['seed']),'--followup-side','left']+job['extra']
+            checkpoint('RUNNING',name)
+            write(OUT/'logs'/(name+'_launch.json'),dict(command=command,source_sha256=pinned,
+                recovery_budget=job['budget'],recovery_manifest_sha256=sha(PLAN)))
+            print('RECOVERY_KIT_LAUNCH',name,current,flush=True)
+            with (OUT/'logs'/(name+'.log')).open('x') as log:
+                start = time.time()
+                child = subprocess.Popen(command,cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+                timed_out = False
+                try:
+                    child.wait(timeout=600)
+                except subprocess.TimeoutExpired:
+                    timed_out = True
+                    os.killpg(child.pid,signal.SIGTERM)
+                    try:
+                        child.wait(timeout=20)
+                    except subprocess.TimeoutExpired:
+                        os.killpg(child.pid,signal.SIGKILL)
+                        child.wait()
+            if root.exists():
+                write(root/'child_exit.json',dict(returncode=child.returncode,timed_out=timed_out,
+                    started_utc_s=start,ended_utc_s=time.time(),wall_seconds=time.time()-start,runner_sha256=sha(__file__)))
+        if not (root/'summary.json').exists():
+            record = dict(status='INCOMPLETE_RAW_RETAINED',fully_labeled=False)
+        else:
+            try:
+                if ((root/'recovery_fixture_v1.json').exists() and (root/'paired_execution.json').exists()
+                        and not (root/'episode_labels_paired_v1.json').exists()):
+                    with (OUT/'logs'/(name+'_independent_audits.log')).open('a') as log:
+                        audited = subprocess.run([sys.executable,'-u',str(HERE/'audit_sim5090_recovery_v1.py'),
+                            '--run',str(root)],cwd=ROOT,env=offline,stdout=log,stderr=subprocess.STDOUT,timeout=300)
+                    if audited.returncode:
+                        raise RuntimeError('Recovery fixture independent audit failed')
+                record = pipeline.finalize(name,offline)
+            except (OSError,ValueError,RuntimeError,subprocess.TimeoutExpired) as exc:
+                record = dict(status='INDEPENDENT_AUDIT_ERROR',audit_failure=repr(exc),fully_labeled=False)
+        state['completed'][name] = record
+        if record.get('hard_stop') or record.get('audit_failure') or not record.get('fully_labeled'):
+            state['quarantined'][c] = record.get('hard_stop') or record.get('audit_failure') or 'Candidate UNKNOWN'
+        print('RECOVERY_RESULT',name,record,stats(),flush=True)
+        checkpoint('COLLECTING')
+        if record.get('hard_stop')=='GLOBAL_RESOURCE_LIMIT':
+            STOPPING = True
+            break
+    current = stats()
+    ready = collection_ready(plan)
+    checkpoint('COLLECTION_TARGET_REACHED' if ready else 'CHECKPOINT_NOT_COMPLETE' if STOPPING else 'QUEUE_EXHAUSTED_NOT_COMPLETE')
+    if ready and not STOPPING and not args.collect_only:
+        cohort = OUT/'screening400_cohort_v1.json'
+        commands = []
+        if not cohort.exists():
+            commands.append([sys.executable,str(HERE/'freeze_sim5090_recovery400.py')])
+        commands.extend(([sys.executable,'-u',str(HERE/'train_sim5090_screening.py'),'--cohort',str(cohort),
+            '--run',str(OUT/'screening/screening400_v1')],
+            [sys.executable,str(HERE/'summarize_sim5090_screening.py'),'--run',str(OUT/'screening/screening400_v1'),
+                '--cohort',str(cohort)]))
+        for command in commands:
+            checkpoint('TRAINING_OR_SUMMARIZING')
+            subprocess.run(command,cwd=ROOT,env=env,check=True)
+        checkpoint('COLLECTION_AND_TRAINING_FINISHED')
+
+
+if __name__=='__main__':
+    main()

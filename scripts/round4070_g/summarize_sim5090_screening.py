@@ -51,12 +51,28 @@ def summarize(run, cohort_path):
     if not results:
         return None
     screening, per_scene, ablations, ood, risk, group_risk = [], [], [], [], [], []
+    errors,scene_choices = [],[]
     for result in results:
         identity = {k:result[k] for k in ('method','view','seed','status','raw_result_path','raw_result_sha256')}
         with np.load((ROOT/result['raw_result_path']).with_name('predictions.npz'), allow_pickle=False) as artifact:
             labels = artifact['labels']
+            probabilities = artifact['probabilities']
         decisions = np.asarray(result['decisions'])
         test_ids = [i for i,e in enumerate(cohort['episodes']) if e['split']=='test']
+        for i in test_ids:
+            e = cohort['episodes'][i]
+            for j,target in enumerate(('left','right','overall')):
+                if decisions[i,j]>=0 and decisions[i,j]!=labels[i,j]:
+                    errors.append(dict(identity,run_id=e['run_id'],physical_configuration=e['group'],
+                        scene_id=e['scene_id'],target=target,truth=int(labels[i,j]),
+                        decision=int(decisions[i,j]),probability=float(probabilities[i,j]),
+                        error='FALSE_PASS' if decisions[i,j]==1 else 'FALSE_REJECT'))
+        for sid in sorted({cohort['episodes'][i]['scene_id'] for i in test_ids}):
+            ids = [i for i in test_ids if cohort['episodes'][i]['scene_id']==sid and labels[i,0]!=labels[i,1]]
+            chosen = [i for i in ids if decisions[i,int(np.argmax(probabilities[i,:2]))]==1]
+            correct = sum(labels[i,int(np.argmax(probabilities[i,:2]))]==1 for i in chosen)
+            scene_choices.append(dict(identity,scene_id=sid,asymmetric_episodes=len(ids),
+                covered=len(chosen),correct=int(correct),accuracy=correct/len(chosen) if chosen else None))
         for target_index,target in enumerate(('left','right','overall')):
             for label,error_name,wrong in ((0,'false_pass',1),(1,'false_reject',0)):
                 by_group = {}
@@ -103,6 +119,8 @@ def summarize(run, cohort_path):
             ('OOD_SCREENING_RESULTS.csv',ood),('RISK_COVERAGE_RESULTS.csv',risk),
             ('CONFIGURATION_RISK_LIMITS.csv',group_risk)):
         csv_report(name, rows)
+    csv_report('METHOD_ERROR_CASES.csv',errors)
+    csv_report('PER_SCENE_SIDE_CHOICE.csv',scene_choices)
     aggregates = []
     for method in ('M0','M1','M2','M3','M4','M5','M6'):
         selected = [r for r in results if r['method']==method and r['view']==PRIMARY]
@@ -119,12 +137,16 @@ def summarize(run, cohort_path):
         row['all_seeds_empirical_test_risk_within_5pct'] = bool(complete and all(
             m['false_pass'] is not None and m['false_reject'] is not None
             and m['false_pass']<=.05 and m['false_reject']<=.05 for m in metric))
+        row['all_targets_all_seeds_empirical_risk_within_5pct'] = bool(complete and all(
+            m['false_pass'] is not None and m['false_reject'] is not None and
+            m['false_pass']<=.05 and m['false_reject']<=.05
+            for r in selected for m in r['metrics'] if m['split']=='test'))
         row['parameter_count'] = selected[0]['parameter_count'] if selected else None
         aggregates.append(row)
     csv_report('METHOD_INITIALIZATION_SUMMARY.csv',aggregates)
     all_complete = all(r['complete_requested_initializations'] for r in aggregates)
     eligible = [r for r in aggregates if r['method']!='M0'
-        and r['all_seeds_empirical_test_risk_within_5pct'] and r['coverage_mean']>0]
+        and r['all_targets_all_seeds_empirical_risk_within_5pct'] and r['coverage_mean']>0]
     ordered = sorted(eligible,key=lambda r:(-r['coverage_mean'],-r['balanced_accuracy_mean'],r['parameter_count']))
     provisional = [r['method'] for r in ordered[:2]] if all_complete else []
     tied = [r['method'] for r in ordered if ordered and
@@ -143,7 +165,7 @@ def summarize(run, cohort_path):
         provisional_learning_candidates=provisional,primary_metric_tied_top_methods=tied,
         statistical_winner_established=False,
         ranking_scope='Descriptive primary-view coverage at each calibration-chosen operating point, '
-            'requiring all five seeds to satisfy empirical test false-pass/reject <=5%; no population risk guarantee. '
+            'requiring all five seeds and all three targets to satisfy empirical test false-pass/reject <=5%; no population risk guarantee. '
             'Selection uses this exploratory test and needs new independent confirmation.',
         limitations=['Training seeds are repeated fits on the same test episodes, not new physical samples.',
             'Abstentions count against coverage-aware balanced accuracy.',
