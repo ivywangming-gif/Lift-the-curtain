@@ -1,16 +1,21 @@
 """Freeze a larger cohort with genuinely new test configurations reserved in advance."""
 from collections import Counter,defaultdict
+import argparse
 import hashlib
+from pathlib import Path
 
 from freeze_sim5090_cohort import episodes,ROLES,OUT
 from run_sim5090_v1 import ROOT,read,sha,write
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--manifest',type=Path,default=OUT/'recovery400_manifest_v1.json')
+    args = parser.parse_args()
     target = OUT/'screening400_cohort_v1.json'
     if target.exists():
         raise FileExistsError('Never replace a frozen cohort')
-    plan_path = OUT/'recovery400_manifest_v1.json'
+    plan_path = args.manifest.resolve()
     plan = read(plan_path)
     rows = episodes()
     if len(rows)<400 or any(sum(r['labels']['overall']==label for r in rows)<120
@@ -21,8 +26,8 @@ def main():
     roles = {}
     for row in rows:
         group = row['group']
-        config = read(ROOT/read(ROOT/row['metadata_path'])['raw_run']/'recovery_fixture_v1.json') if (
-            ROOT/read(ROOT/row['metadata_path'])['raw_run']/'recovery_fixture_v1.json').exists() else None
+        fixture_path = ROOT/read(ROOT/row['metadata_path'])['raw_run']/'recovery_fixture_v1.json'
+        config = read(fixture_path) if fixture_path.exists() else None
         if config:
             role = plan['new_profile_roles'][config['profile']]
             if role=='test' and group in observed:

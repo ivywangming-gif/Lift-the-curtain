@@ -535,6 +535,8 @@ def main():
         csv_report('EXTERNAL_ERROR_CASES.csv',external_errors,
             ['evaluation','method','seed','run_id','target','truth','decision','score','error'])
     recovery_path = OUT/'recovery400_state_v1.json'
+    if (OUT/'recovery400_state_v2.json').exists():
+        recovery_path = OUT/'recovery400_state_v2.json'
     if recovery_path.exists():
         recovery = read(recovery_path)
         status.update(phase='RECOVERY400_ACTUAL_COLLECTION',
@@ -547,7 +549,8 @@ def main():
             old_external16_scope='Already used for method selection; development evidence, not blind test',
             resume_command='env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 '
                 '/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u '
-                'scripts/round4070_g/run_sim5090_recovery400.py',
+                'scripts/round4070_g/run_sim5090_recovery400.py --manifest-version '
+                +('2' if recovery_path.name.endswith('v2.json') else '1'),
             resume_execution='Resume the immutable recovery manifest. Existing raw episodes are never '
                 'relaunched. Carry forward all quarantines; train only after >=400 complete, P/B >=120 '
                 'each and reserved new test configurations pass actual physics.',
@@ -563,6 +566,12 @@ def main():
                     test_physical_configurations=model_status['role_counts']['test']['configurations'],
                     evaluated_model_jobs=model_status['evaluated_model_jobs'],
                     provisional_learning_candidates=model_status['provisional_learning_candidates'])
+        reopened = sorted(OUT.glob('recovery_native_reopen*.json'))
+        if reopened:
+            evidence = read(reopened[-1])
+            status['recovery_native_readback'] = dict(raw_path=str(reopened[-1].relative_to(ROOT)),
+                sha256=sha(reopened[-1]),source_sha256=evidence['source_sha256'],
+                runs_reopened=evidence['runs_reopened'],scope=evidence['scope'])
     write(DEST/'PROGRESS_CHECKPOINT.json',status)
     print(json.dumps({k:status[k] for k in ('g1_new_launches','g1_new_recorded_control_steps','physics_scene_status_counts','stable_free_space_depth_candidates')}))
 

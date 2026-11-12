@@ -27,6 +27,7 @@ def csv_report(name, rows):
 def summarize(run, cohort_path):
     manifest_path = run/'training_manifest.json'
     manifest, cohort = read(manifest_path), read(cohort_path)
+    selection_split = ('validation' if cohort.get('formal_400_episode_target_met') else 'test')
     if sha(cohort_path) != manifest['cohort_sha256']:
         raise ValueError('Screening cohort hash mismatch')
     results = []
@@ -141,17 +142,27 @@ def summarize(run, cohort_path):
             m['false_pass'] is not None and m['false_reject'] is not None and
             m['false_pass']<=.05 and m['false_reject']<=.05
             for r in selected for m in r['metrics'] if m['split']=='test'))
+        selection = [m for r in selected for m in r['metrics'] if m['split']==selection_split]
+        selection_overall = [m for m in selection if m['target']=='overall']
+        row['selection_split'] = selection_split
+        row['all_targets_all_seeds_selection_risk_within_5pct'] = bool(complete and all(
+            m['false_pass'] is not None and m['false_reject'] is not None and
+            m['false_pass']<=.05 and m['false_reject']<=.05 for m in selection))
+        for key in ('coverage','balanced_accuracy'):
+            values = [m[key] for m in selection_overall if m[key] is not None]
+            row['selection_'+key+'_mean'] = float(np.mean(values)) if values else None
         row['parameter_count'] = selected[0]['parameter_count'] if selected else None
         aggregates.append(row)
     csv_report('METHOD_INITIALIZATION_SUMMARY.csv',aggregates)
     all_complete = all(r['complete_requested_initializations'] for r in aggregates)
     eligible = [r for r in aggregates if r['method']!='M0'
-        and r['all_targets_all_seeds_empirical_risk_within_5pct'] and r['coverage_mean']>0]
-    ordered = sorted(eligible,key=lambda r:(-r['coverage_mean'],-r['balanced_accuracy_mean'],r['parameter_count']))
+        and r['all_targets_all_seeds_selection_risk_within_5pct'] and r['selection_coverage_mean']>0]
+    ordered = sorted(eligible,key=lambda r:(-r['selection_coverage_mean'],
+        -r['selection_balanced_accuracy_mean'],r['parameter_count']))
     provisional = [r['method'] for r in ordered[:2]] if all_complete else []
     tied = [r['method'] for r in ordered if ordered and
-        (r['coverage_mean'],r['balanced_accuracy_mean']) ==
-        (ordered[0]['coverage_mean'],ordered[0]['balanced_accuracy_mean'])] if all_complete else []
+        (r['selection_coverage_mean'],r['selection_balanced_accuracy_mean']) ==
+        (ordered[0]['selection_coverage_mean'],ordered[0]['selection_balanced_accuracy_mean'])] if all_complete else []
     test_ids = [e for e in cohort['episodes'] if e['split']=='test']
     asymmetric = sum(e['labels']['left']!=e['labels']['right'] for e in test_ids)
     summary = dict(status='EXPLORATORY_EVALUATED' if all_complete else 'PARTIAL_ACTUAL_MODEL_RESULTS',
@@ -164,9 +175,13 @@ def summarize(run, cohort_path):
         asymmetric_test_episodes=asymmetric,
         provisional_learning_candidates=provisional,primary_metric_tied_top_methods=tied,
         statistical_winner_established=False,
-        ranking_scope='Descriptive primary-view coverage at each calibration-chosen operating point, '
-            'requiring all five seeds and all three targets to satisfy empirical test false-pass/reject <=5%; no population risk guarantee. '
-            'Selection uses this exploratory test and needs new independent confirmation.',
+        selection_split=selection_split,
+        ranking_scope='Descriptive '+selection_split+' primary-view coverage at each calibration-chosen operating point, '
+            'requiring all five seeds and all three targets to satisfy empirical '+selection_split+
+            ' false-pass/reject <=5%; no population risk guarantee. '
+            +('Candidate selection uses validation only; reserved new test is confirmation only. '
+                'No test thresholds or candidate selection.' if selection_split=='validation' else
+                'Selection uses this exploratory test and needs new independent confirmation.'),
         limitations=['Training seeds are repeated fits on the same test episodes, not new physical samples.',
             'Abstentions count against coverage-aware balanced accuracy.',
             'M0 scores are fixed three-valued decisions; Brier/ECE are not reported as probability calibration.',
@@ -186,7 +201,7 @@ def summarize(run, cohort_path):
             f'测试覆盖率均值 {row["coverage_mean"]}，False-pass {row["false_pass_mean"]}，'
             f'False-reject {row["false_reject_mean"]}，coverage-aware BA {row["balanced_accuracy_mean"]}。\n')
     text += (f'\n最多两个探索候选：{provisional if provisional else "尚无满足完整比较和经验风险条件的选择"}。'
-        f'主视图指标并列的方法为 {tied}；候选列表按预设覆盖率、BA、参数量顺序截取，'
+        f'候选选择仅依据 {selection_split}，按其覆盖率、BA、参数量顺序截取；并列方法为 {tied}，'
         '不表示自监督或 Matched SupCon 已证明额外收益。'
         f'测试中的左右结果不对称 episode 为 {asymmetric}；为零时不能评价左右位置选择。'
         '单手与双手消融见 SINGLE_VS_BIMANUAL_ABLATION.csv；未完成视图不能推断优势。'

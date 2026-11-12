@@ -1,0 +1,1589 @@
+{
+  "id": "SIM5090_RECOVERY400_V2",
+  "parent_manifest_sha256": "cd93b9a86bdcc6284afe3044e4ae569af8cce8075e007955f3a1439ddf3caf95",
+  "manifest_sha256": "791436b9504040243af8060bf31a3e7b9b3080d2b234512fd65d1e6af18b6eaf",
+  "extension_reason": "Actual curtain mirror failures: add finite A02 left/right rigid controls. Only new physical geometry changes; no probe, STOP/retract, followup or acceptance changes.",
+  "incremental_budget_changed": false,
+  "unchanged_limits": {
+    "PARAMETER_DR_BUDGET_V1": 400,
+    "PARAMETER_DR_BUDGET_V2": 80,
+    "RECOVERY400_INCREMENT_V1": 400
+  },
+  "new_profile_roles": {
+    "finiteboard410_right": "train",
+    "finiteboard410_left": "train",
+    "finiteboard420_right": "validation",
+    "finiteboard420_left": "validation",
+    "finiteboard430_right": "test",
+    "finiteboard430_left": "test",
+    "finiteboard440_right": "train",
+    "finiteboard440_left": "train",
+    "finiteboard460_right": "calibration",
+    "finiteboard460_left": "calibration",
+    "finiteboard480_right": "test",
+    "finiteboard480_left": "test"
+  },
+  "method_selection": "Validation at calibration-chosen thresholds only. Reserved new test configurations are used for confirmation, not thresholds or candidate selection.",
+  "added_jobs": [
+    {
+      "config": "finiteboard410_right",
+      "seed": 1,
+      "run_id": "paired_finiteboard410_right_s1_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.410",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard410_right"
+      ]
+    },
+    {
+      "config": "finiteboard410_left",
+      "seed": 1,
+      "run_id": "paired_finiteboard410_left_s1_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.410",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard410_left"
+      ]
+    },
+    {
+      "config": "finiteboard420_right",
+      "seed": 1,
+      "run_id": "paired_finiteboard420_right_s1_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.420",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard420_right"
+      ]
+    },
+    {
+      "config": "finiteboard420_left",
+      "seed": 1,
+      "run_id": "paired_finiteboard420_left_s1_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.420",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard420_left"
+      ]
+    },
+    {
+      "config": "finiteboard430_right",
+      "seed": 1,
+      "run_id": "paired_finiteboard430_right_s1_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.430",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard430_right"
+      ]
+    },
+    {
+      "config": "finiteboard430_left",
+      "seed": 1,
+      "run_id": "paired_finiteboard430_left_s1_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.430",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard430_left"
+      ]
+    },
+    {
+      "config": "finiteboard440_right",
+      "seed": 1,
+      "run_id": "paired_finiteboard440_right_s1_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.440",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard440_right"
+      ]
+    },
+    {
+      "config": "finiteboard440_left",
+      "seed": 1,
+      "run_id": "paired_finiteboard440_left_s1_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.440",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard440_left"
+      ]
+    },
+    {
+      "config": "finiteboard460_right",
+      "seed": 1,
+      "run_id": "paired_finiteboard460_right_s1_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.460",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard460_right"
+      ]
+    },
+    {
+      "config": "finiteboard460_left",
+      "seed": 1,
+      "run_id": "paired_finiteboard460_left_s1_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.460",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard460_left"
+      ]
+    },
+    {
+      "config": "finiteboard480_right",
+      "seed": 1,
+      "run_id": "paired_finiteboard480_right_s1_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.480",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard480_right"
+      ]
+    },
+    {
+      "config": "finiteboard480_left",
+      "seed": 1,
+      "run_id": "paired_finiteboard480_left_s1_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.480",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard480_left"
+      ]
+    },
+    {
+      "config": "finiteboard410_right",
+      "seed": 2,
+      "run_id": "paired_finiteboard410_right_s2_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.410",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard410_right"
+      ]
+    },
+    {
+      "config": "finiteboard410_left",
+      "seed": 2,
+      "run_id": "paired_finiteboard410_left_s2_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.410",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard410_left"
+      ]
+    },
+    {
+      "config": "finiteboard420_right",
+      "seed": 2,
+      "run_id": "paired_finiteboard420_right_s2_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.420",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard420_right"
+      ]
+    },
+    {
+      "config": "finiteboard420_left",
+      "seed": 2,
+      "run_id": "paired_finiteboard420_left_s2_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.420",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard420_left"
+      ]
+    },
+    {
+      "config": "finiteboard430_right",
+      "seed": 2,
+      "run_id": "paired_finiteboard430_right_s2_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.430",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard430_right"
+      ]
+    },
+    {
+      "config": "finiteboard430_left",
+      "seed": 2,
+      "run_id": "paired_finiteboard430_left_s2_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.430",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard430_left"
+      ]
+    },
+    {
+      "config": "finiteboard440_right",
+      "seed": 2,
+      "run_id": "paired_finiteboard440_right_s2_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.440",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard440_right"
+      ]
+    },
+    {
+      "config": "finiteboard440_left",
+      "seed": 2,
+      "run_id": "paired_finiteboard440_left_s2_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.440",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard440_left"
+      ]
+    },
+    {
+      "config": "finiteboard460_right",
+      "seed": 2,
+      "run_id": "paired_finiteboard460_right_s2_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.460",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard460_right"
+      ]
+    },
+    {
+      "config": "finiteboard460_left",
+      "seed": 2,
+      "run_id": "paired_finiteboard460_left_s2_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.460",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard460_left"
+      ]
+    },
+    {
+      "config": "finiteboard480_right",
+      "seed": 2,
+      "run_id": "paired_finiteboard480_right_s2_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.480",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard480_right"
+      ]
+    },
+    {
+      "config": "finiteboard480_left",
+      "seed": 2,
+      "run_id": "paired_finiteboard480_left_s2_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.480",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard480_left"
+      ]
+    },
+    {
+      "config": "finiteboard410_right",
+      "seed": 3,
+      "run_id": "paired_finiteboard410_right_s3_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.410",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard410_right"
+      ]
+    },
+    {
+      "config": "finiteboard410_left",
+      "seed": 3,
+      "run_id": "paired_finiteboard410_left_s3_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.410",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard410_left"
+      ]
+    },
+    {
+      "config": "finiteboard420_right",
+      "seed": 3,
+      "run_id": "paired_finiteboard420_right_s3_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.420",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard420_right"
+      ]
+    },
+    {
+      "config": "finiteboard420_left",
+      "seed": 3,
+      "run_id": "paired_finiteboard420_left_s3_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.420",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard420_left"
+      ]
+    },
+    {
+      "config": "finiteboard430_right",
+      "seed": 3,
+      "run_id": "paired_finiteboard430_right_s3_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.430",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard430_right"
+      ]
+    },
+    {
+      "config": "finiteboard430_left",
+      "seed": 3,
+      "run_id": "paired_finiteboard430_left_s3_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.430",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard430_left"
+      ]
+    },
+    {
+      "config": "finiteboard440_right",
+      "seed": 3,
+      "run_id": "paired_finiteboard440_right_s3_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.440",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard440_right"
+      ]
+    },
+    {
+      "config": "finiteboard440_left",
+      "seed": 3,
+      "run_id": "paired_finiteboard440_left_s3_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.440",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard440_left"
+      ]
+    },
+    {
+      "config": "finiteboard460_right",
+      "seed": 3,
+      "run_id": "paired_finiteboard460_right_s3_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.460",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard460_right"
+      ]
+    },
+    {
+      "config": "finiteboard460_left",
+      "seed": 3,
+      "run_id": "paired_finiteboard460_left_s3_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.460",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard460_left"
+      ]
+    },
+    {
+      "config": "finiteboard480_right",
+      "seed": 3,
+      "run_id": "paired_finiteboard480_right_s3_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.480",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard480_right"
+      ]
+    },
+    {
+      "config": "finiteboard480_left",
+      "seed": 3,
+      "run_id": "paired_finiteboard480_left_s3_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.480",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard480_left"
+      ]
+    },
+    {
+      "config": "finiteboard410_right",
+      "seed": 4,
+      "run_id": "paired_finiteboard410_right_s4_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.410",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard410_right"
+      ]
+    },
+    {
+      "config": "finiteboard410_left",
+      "seed": 4,
+      "run_id": "paired_finiteboard410_left_s4_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.410",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard410_left"
+      ]
+    },
+    {
+      "config": "finiteboard420_right",
+      "seed": 4,
+      "run_id": "paired_finiteboard420_right_s4_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.420",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard420_right"
+      ]
+    },
+    {
+      "config": "finiteboard420_left",
+      "seed": 4,
+      "run_id": "paired_finiteboard420_left_s4_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.420",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard420_left"
+      ]
+    },
+    {
+      "config": "finiteboard430_right",
+      "seed": 4,
+      "run_id": "paired_finiteboard430_right_s4_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.430",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard430_right"
+      ]
+    },
+    {
+      "config": "finiteboard430_left",
+      "seed": 4,
+      "run_id": "paired_finiteboard430_left_s4_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.430",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard430_left"
+      ]
+    },
+    {
+      "config": "finiteboard440_right",
+      "seed": 4,
+      "run_id": "paired_finiteboard440_right_s4_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.440",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard440_right"
+      ]
+    },
+    {
+      "config": "finiteboard440_left",
+      "seed": 4,
+      "run_id": "paired_finiteboard440_left_s4_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.440",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard440_left"
+      ]
+    },
+    {
+      "config": "finiteboard460_right",
+      "seed": 4,
+      "run_id": "paired_finiteboard460_right_s4_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.460",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard460_right"
+      ]
+    },
+    {
+      "config": "finiteboard460_left",
+      "seed": 4,
+      "run_id": "paired_finiteboard460_left_s4_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.460",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard460_left"
+      ]
+    },
+    {
+      "config": "finiteboard480_right",
+      "seed": 4,
+      "run_id": "paired_finiteboard480_right_s4_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.480",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard480_right"
+      ]
+    },
+    {
+      "config": "finiteboard480_left",
+      "seed": 4,
+      "run_id": "paired_finiteboard480_left_s4_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.480",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard480_left"
+      ]
+    },
+    {
+      "config": "finiteboard410_right",
+      "seed": 5,
+      "run_id": "paired_finiteboard410_right_s5_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.410",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard410_right"
+      ]
+    },
+    {
+      "config": "finiteboard410_left",
+      "seed": 5,
+      "run_id": "paired_finiteboard410_left_s5_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.410",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard410_left"
+      ]
+    },
+    {
+      "config": "finiteboard420_right",
+      "seed": 5,
+      "run_id": "paired_finiteboard420_right_s5_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.420",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard420_right"
+      ]
+    },
+    {
+      "config": "finiteboard420_left",
+      "seed": 5,
+      "run_id": "paired_finiteboard420_left_s5_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.420",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard420_left"
+      ]
+    },
+    {
+      "config": "finiteboard430_right",
+      "seed": 5,
+      "run_id": "paired_finiteboard430_right_s5_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.430",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard430_right"
+      ]
+    },
+    {
+      "config": "finiteboard430_left",
+      "seed": 5,
+      "run_id": "paired_finiteboard430_left_s5_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.430",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard430_left"
+      ]
+    },
+    {
+      "config": "finiteboard440_right",
+      "seed": 5,
+      "run_id": "paired_finiteboard440_right_s5_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.440",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard440_right"
+      ]
+    },
+    {
+      "config": "finiteboard440_left",
+      "seed": 5,
+      "run_id": "paired_finiteboard440_left_s5_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.440",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard440_left"
+      ]
+    },
+    {
+      "config": "finiteboard460_right",
+      "seed": 5,
+      "run_id": "paired_finiteboard460_right_s5_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.460",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard460_right"
+      ]
+    },
+    {
+      "config": "finiteboard460_left",
+      "seed": 5,
+      "run_id": "paired_finiteboard460_left_s5_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.460",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard460_left"
+      ]
+    },
+    {
+      "config": "finiteboard480_right",
+      "seed": 5,
+      "run_id": "paired_finiteboard480_right_s5_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.480",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard480_right"
+      ]
+    },
+    {
+      "config": "finiteboard480_left",
+      "seed": 5,
+      "run_id": "paired_finiteboard480_left_s5_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.480",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard480_left"
+      ]
+    },
+    {
+      "config": "finiteboard410_right",
+      "seed": 6,
+      "run_id": "paired_finiteboard410_right_s6_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.410",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard410_right"
+      ]
+    },
+    {
+      "config": "finiteboard410_left",
+      "seed": 6,
+      "run_id": "paired_finiteboard410_left_s6_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.410",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard410_left"
+      ]
+    },
+    {
+      "config": "finiteboard420_right",
+      "seed": 6,
+      "run_id": "paired_finiteboard420_right_s6_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.420",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard420_right"
+      ]
+    },
+    {
+      "config": "finiteboard420_left",
+      "seed": 6,
+      "run_id": "paired_finiteboard420_left_s6_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.420",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard420_left"
+      ]
+    },
+    {
+      "config": "finiteboard430_right",
+      "seed": 6,
+      "run_id": "paired_finiteboard430_right_s6_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.430",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard430_right"
+      ]
+    },
+    {
+      "config": "finiteboard430_left",
+      "seed": 6,
+      "run_id": "paired_finiteboard430_left_s6_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.430",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard430_left"
+      ]
+    },
+    {
+      "config": "finiteboard440_right",
+      "seed": 6,
+      "run_id": "paired_finiteboard440_right_s6_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.440",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard440_right"
+      ]
+    },
+    {
+      "config": "finiteboard440_left",
+      "seed": 6,
+      "run_id": "paired_finiteboard440_left_s6_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.440",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard440_left"
+      ]
+    },
+    {
+      "config": "finiteboard460_right",
+      "seed": 6,
+      "run_id": "paired_finiteboard460_right_s6_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.460",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard460_right"
+      ]
+    },
+    {
+      "config": "finiteboard460_left",
+      "seed": 6,
+      "run_id": "paired_finiteboard460_left_s6_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.460",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard460_left"
+      ]
+    },
+    {
+      "config": "finiteboard480_right",
+      "seed": 6,
+      "run_id": "paired_finiteboard480_right_s6_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.480",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard480_right"
+      ]
+    },
+    {
+      "config": "finiteboard480_left",
+      "seed": 6,
+      "run_id": "paired_finiteboard480_left_s6_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.480",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard480_left"
+      ]
+    },
+    {
+      "config": "finiteboard410_right",
+      "seed": 7,
+      "run_id": "paired_finiteboard410_right_s7_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.410",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard410_right"
+      ]
+    },
+    {
+      "config": "finiteboard410_left",
+      "seed": 7,
+      "run_id": "paired_finiteboard410_left_s7_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.410",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard410_left"
+      ]
+    },
+    {
+      "config": "finiteboard420_right",
+      "seed": 7,
+      "run_id": "paired_finiteboard420_right_s7_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.420",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard420_right"
+      ]
+    },
+    {
+      "config": "finiteboard420_left",
+      "seed": 7,
+      "run_id": "paired_finiteboard420_left_s7_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.420",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard420_left"
+      ]
+    },
+    {
+      "config": "finiteboard430_right",
+      "seed": 7,
+      "run_id": "paired_finiteboard430_right_s7_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.430",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard430_right"
+      ]
+    },
+    {
+      "config": "finiteboard430_left",
+      "seed": 7,
+      "run_id": "paired_finiteboard430_left_s7_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.430",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard430_left"
+      ]
+    },
+    {
+      "config": "finiteboard440_right",
+      "seed": 7,
+      "run_id": "paired_finiteboard440_right_s7_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.440",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard440_right"
+      ]
+    },
+    {
+      "config": "finiteboard440_left",
+      "seed": 7,
+      "run_id": "paired_finiteboard440_left_s7_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.440",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard440_left"
+      ]
+    },
+    {
+      "config": "finiteboard460_right",
+      "seed": 7,
+      "run_id": "paired_finiteboard460_right_s7_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.460",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard460_right"
+      ]
+    },
+    {
+      "config": "finiteboard460_left",
+      "seed": 7,
+      "run_id": "paired_finiteboard460_left_s7_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.460",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard460_left"
+      ]
+    },
+    {
+      "config": "finiteboard480_right",
+      "seed": 7,
+      "run_id": "paired_finiteboard480_right_s7_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.480",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard480_right"
+      ]
+    },
+    {
+      "config": "finiteboard480_left",
+      "seed": 7,
+      "run_id": "paired_finiteboard480_left_s7_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.480",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard480_left"
+      ]
+    },
+    {
+      "config": "finiteboard410_right",
+      "seed": 8,
+      "run_id": "paired_finiteboard410_right_s8_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.410",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard410_right"
+      ]
+    },
+    {
+      "config": "finiteboard410_left",
+      "seed": 8,
+      "run_id": "paired_finiteboard410_left_s8_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.410",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard410_left"
+      ]
+    },
+    {
+      "config": "finiteboard420_right",
+      "seed": 8,
+      "run_id": "paired_finiteboard420_right_s8_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.420",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard420_right"
+      ]
+    },
+    {
+      "config": "finiteboard420_left",
+      "seed": 8,
+      "run_id": "paired_finiteboard420_left_s8_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.420",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard420_left"
+      ]
+    },
+    {
+      "config": "finiteboard430_right",
+      "seed": 8,
+      "run_id": "paired_finiteboard430_right_s8_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.430",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard430_right"
+      ]
+    },
+    {
+      "config": "finiteboard430_left",
+      "seed": 8,
+      "run_id": "paired_finiteboard430_left_s8_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.430",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard430_left"
+      ]
+    },
+    {
+      "config": "finiteboard440_right",
+      "seed": 8,
+      "run_id": "paired_finiteboard440_right_s8_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.440",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard440_right"
+      ]
+    },
+    {
+      "config": "finiteboard440_left",
+      "seed": 8,
+      "run_id": "paired_finiteboard440_left_s8_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.440",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard440_left"
+      ]
+    },
+    {
+      "config": "finiteboard460_right",
+      "seed": 8,
+      "run_id": "paired_finiteboard460_right_s8_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.460",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard460_right"
+      ]
+    },
+    {
+      "config": "finiteboard460_left",
+      "seed": 8,
+      "run_id": "paired_finiteboard460_left_s8_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.460",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard460_left"
+      ]
+    },
+    {
+      "config": "finiteboard480_right",
+      "seed": 8,
+      "run_id": "paired_finiteboard480_right_s8_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.480",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard480_right"
+      ]
+    },
+    {
+      "config": "finiteboard480_left",
+      "seed": 8,
+      "run_id": "paired_finiteboard480_left_s8_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.480",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard480_left"
+      ]
+    },
+    {
+      "config": "finiteboard410_right",
+      "seed": 9,
+      "run_id": "paired_finiteboard410_right_s9_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.410",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard410_right"
+      ]
+    },
+    {
+      "config": "finiteboard410_left",
+      "seed": 9,
+      "run_id": "paired_finiteboard410_left_s9_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.410",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard410_left"
+      ]
+    },
+    {
+      "config": "finiteboard420_right",
+      "seed": 9,
+      "run_id": "paired_finiteboard420_right_s9_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.420",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard420_right"
+      ]
+    },
+    {
+      "config": "finiteboard420_left",
+      "seed": 9,
+      "run_id": "paired_finiteboard420_left_s9_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.420",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard420_left"
+      ]
+    },
+    {
+      "config": "finiteboard430_right",
+      "seed": 9,
+      "run_id": "paired_finiteboard430_right_s9_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.430",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard430_right"
+      ]
+    },
+    {
+      "config": "finiteboard430_left",
+      "seed": 9,
+      "run_id": "paired_finiteboard430_left_s9_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.430",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard430_left"
+      ]
+    },
+    {
+      "config": "finiteboard440_right",
+      "seed": 9,
+      "run_id": "paired_finiteboard440_right_s9_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.440",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard440_right"
+      ]
+    },
+    {
+      "config": "finiteboard440_left",
+      "seed": 9,
+      "run_id": "paired_finiteboard440_left_s9_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.440",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard440_left"
+      ]
+    },
+    {
+      "config": "finiteboard460_right",
+      "seed": 9,
+      "run_id": "paired_finiteboard460_right_s9_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.460",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard460_right"
+      ]
+    },
+    {
+      "config": "finiteboard460_left",
+      "seed": 9,
+      "run_id": "paired_finiteboard460_left_s9_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.460",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard460_left"
+      ]
+    },
+    {
+      "config": "finiteboard480_right",
+      "seed": 9,
+      "run_id": "paired_finiteboard480_right_s9_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.480",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard480_right"
+      ]
+    },
+    {
+      "config": "finiteboard480_left",
+      "seed": 9,
+      "run_id": "paired_finiteboard480_left_s9_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.480",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard480_left"
+      ]
+    },
+    {
+      "config": "finiteboard410_right",
+      "seed": 10,
+      "run_id": "paired_finiteboard410_right_s10_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.410",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard410_right"
+      ]
+    },
+    {
+      "config": "finiteboard410_left",
+      "seed": 10,
+      "run_id": "paired_finiteboard410_left_s10_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.410",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard410_left"
+      ]
+    },
+    {
+      "config": "finiteboard420_right",
+      "seed": 10,
+      "run_id": "paired_finiteboard420_right_s10_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.420",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard420_right"
+      ]
+    },
+    {
+      "config": "finiteboard420_left",
+      "seed": 10,
+      "run_id": "paired_finiteboard420_left_s10_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.420",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard420_left"
+      ]
+    },
+    {
+      "config": "finiteboard430_right",
+      "seed": 10,
+      "run_id": "paired_finiteboard430_right_s10_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.430",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard430_right"
+      ]
+    },
+    {
+      "config": "finiteboard430_left",
+      "seed": 10,
+      "run_id": "paired_finiteboard430_left_s10_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.430",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard430_left"
+      ]
+    },
+    {
+      "config": "finiteboard440_right",
+      "seed": 10,
+      "run_id": "paired_finiteboard440_right_s10_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.440",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard440_right"
+      ]
+    },
+    {
+      "config": "finiteboard440_left",
+      "seed": 10,
+      "run_id": "paired_finiteboard440_left_s10_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.440",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard440_left"
+      ]
+    },
+    {
+      "config": "finiteboard460_right",
+      "seed": 10,
+      "run_id": "paired_finiteboard460_right_s10_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.460",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard460_right"
+      ]
+    },
+    {
+      "config": "finiteboard460_left",
+      "seed": 10,
+      "run_id": "paired_finiteboard460_left_s10_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.460",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard460_left"
+      ]
+    },
+    {
+      "config": "finiteboard480_right",
+      "seed": 10,
+      "run_id": "paired_finiteboard480_right_s10_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.480",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard480_right"
+      ]
+    },
+    {
+      "config": "finiteboard480_left",
+      "seed": 10,
+      "run_id": "paired_finiteboard480_left_s10_rigidrecovery1",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "plane": "0.480",
+      "entry": "sim5090_g1_rigid_recovery_v1.py",
+      "budget": "RECOVERY400_INCREMENT_V1",
+      "extra": [
+        "--recovery-profile",
+        "finiteboard480_left"
+      ]
+    }
+  ]
+}

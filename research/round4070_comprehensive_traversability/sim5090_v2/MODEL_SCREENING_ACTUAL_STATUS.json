@@ -52,6 +52,10 @@
       "balanced_accuracy_std_training_initializations": 0.0,
       "all_seeds_empirical_test_risk_within_5pct": false,
       "all_targets_all_seeds_empirical_risk_within_5pct": false,
+      "selection_split": "test",
+      "all_targets_all_seeds_selection_risk_within_5pct": false,
+      "selection_coverage_mean": 1.0,
+      "selection_balanced_accuracy_mean": 0.5,
       "parameter_count": 0
     },
     {
@@ -81,6 +85,10 @@
       "balanced_accuracy_std_training_initializations": 0.0,
       "all_seeds_empirical_test_risk_within_5pct": true,
       "all_targets_all_seeds_empirical_risk_within_5pct": true,
+      "selection_split": "test",
+      "all_targets_all_seeds_selection_risk_within_5pct": true,
+      "selection_coverage_mean": 1.0,
+      "selection_balanced_accuracy_mean": 1.0,
       "parameter_count": 32627
     },
     {
@@ -110,6 +118,10 @@
       "balanced_accuracy_std_training_initializations": 0.0,
       "all_seeds_empirical_test_risk_within_5pct": true,
       "all_targets_all_seeds_empirical_risk_within_5pct": true,
+      "selection_split": "test",
+      "all_targets_all_seeds_selection_risk_within_5pct": true,
+      "selection_coverage_mean": 1.0,
+      "selection_balanced_accuracy_mean": 1.0,
       "parameter_count": 89075
     },
     {
@@ -139,6 +151,10 @@
       "balanced_accuracy_std_training_initializations": 0.0,
       "all_seeds_empirical_test_risk_within_5pct": true,
       "all_targets_all_seeds_empirical_risk_within_5pct": true,
+      "selection_split": "test",
+      "all_targets_all_seeds_selection_risk_within_5pct": true,
+      "selection_coverage_mean": 1.0,
+      "selection_balanced_accuracy_mean": 1.0,
       "parameter_count": 32627
     },
     {
@@ -168,6 +184,10 @@
       "balanced_accuracy_std_training_initializations": 0.0,
       "all_seeds_empirical_test_risk_within_5pct": true,
       "all_targets_all_seeds_empirical_risk_within_5pct": true,
+      "selection_split": "test",
+      "all_targets_all_seeds_selection_risk_within_5pct": true,
+      "selection_coverage_mean": 1.0,
+      "selection_balanced_accuracy_mean": 1.0,
       "parameter_count": 32627
     },
     {
@@ -197,6 +217,10 @@
       "balanced_accuracy_std_training_initializations": 0.0,
       "all_seeds_empirical_test_risk_within_5pct": true,
       "all_targets_all_seeds_empirical_risk_within_5pct": true,
+      "selection_split": "test",
+      "all_targets_all_seeds_selection_risk_within_5pct": true,
+      "selection_coverage_mean": 1.0,
+      "selection_balanced_accuracy_mean": 1.0,
       "parameter_count": 89075
     },
     {
@@ -226,6 +250,10 @@
       "balanced_accuracy_std_training_initializations": 0.0,
       "all_seeds_empirical_test_risk_within_5pct": true,
       "all_targets_all_seeds_empirical_risk_within_5pct": true,
+      "selection_split": "test",
+      "all_targets_all_seeds_selection_risk_within_5pct": true,
+      "selection_coverage_mean": 1.0,
+      "selection_balanced_accuracy_mean": 1.0,
       "parameter_count": 89075
     }
   ],
@@ -252,7 +280,8 @@
     "M6"
   ],
   "statistical_winner_established": false,
-  "ranking_scope": "Descriptive primary-view coverage at each calibration-chosen operating point, requiring all five seeds and all three targets to satisfy empirical test false-pass/reject <=5%; no population risk guarantee. Selection uses this exploratory test and needs new independent confirmation.",
+  "selection_split": "test",
+  "ranking_scope": "Descriptive test primary-view coverage at each calibration-chosen operating point, requiring all five seeds and all three targets to satisfy empirical test false-pass/reject <=5%; no population risk guarantee. Selection uses this exploratory test and needs new independent confirmation.",
   "limitations": [
     "Training seeds are repeated fits on the same test episodes, not new physical samples.",
     "Abstentions count against coverage-aware balanced accuracy.",
@@ -261,7 +290,7 @@
     "Perfect observed predictions can produce a degenerate bootstrap interval; this does not establish zero population risk. Configuration class counts and assumption-dependent binomial bounds are reported separately in CONFIGURATION_RISK_LIMITS.csv.",
     "No asymmetric test outcomes means left/right choice cannot be assessed."
   ],
-  "source_sha256": "e00960532e636688e7859b1309809451582c76f1610a19d6ee6060c61e051bdf",
+  "source_sha256": "3d248bda82cad170475542e8b0b1bcdd8fd996bbd95b6abec49ddb7da598df38",
   "raw_results": [
     {
       "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/exploratory01/M0_left_only_0/result.json",

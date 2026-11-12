@@ -1,8 +1,8 @@
-method,view,complete_requested_initializations,evaluated_initializations,test_episodes,test_configurations,tp_mean,tp_std_training_initializations,tn_mean,tn_std_training_initializations,fp_mean,fp_std_training_initializations,fn_mean,fn_std_training_initializations,uncertain_mean,uncertain_std_training_initializations,false_pass_mean,false_pass_std_training_initializations,false_reject_mean,false_reject_std_training_initializations,coverage_mean,coverage_std_training_initializations,balanced_accuracy_mean,balanced_accuracy_std_training_initializations,all_seeds_empirical_test_risk_within_5pct,all_targets_all_seeds_empirical_risk_within_5pct,parameter_count
-M0,Left+Right+Body,True,1,22,4,16.0,0.0,0.0,0.0,6.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.5,0.0,False,False,0
-M1,Left+Right+Body,True,5,22,4,16.0,0.0,6.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,True,True,32627
-M2,Left+Right+Body,True,5,22,4,16.0,0.0,6.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,True,True,89075
-M3,Left+Right+Body,True,5,22,4,16.0,0.0,6.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,True,True,32627
-M4,Left+Right+Body,True,5,22,4,16.0,0.0,6.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,True,True,32627
-M5,Left+Right+Body,True,5,22,4,16.0,0.0,6.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,True,True,89075
-M6,Left+Right+Body,True,5,22,4,16.0,0.0,6.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,True,True,89075
+method,view,complete_requested_initializations,evaluated_initializations,test_episodes,test_configurations,tp_mean,tp_std_training_initializations,tn_mean,tn_std_training_initializations,fp_mean,fp_std_training_initializations,fn_mean,fn_std_training_initializations,uncertain_mean,uncertain_std_training_initializations,false_pass_mean,false_pass_std_training_initializations,false_reject_mean,false_reject_std_training_initializations,coverage_mean,coverage_std_training_initializations,balanced_accuracy_mean,balanced_accuracy_std_training_initializations,all_seeds_empirical_test_risk_within_5pct,all_targets_all_seeds_empirical_risk_within_5pct,selection_split,all_targets_all_seeds_selection_risk_within_5pct,selection_coverage_mean,selection_balanced_accuracy_mean,parameter_count
+M0,Left+Right+Body,True,1,22,4,16.0,0.0,0.0,0.0,6.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.5,0.0,False,False,test,False,1.0,0.5,0
+M1,Left+Right+Body,True,5,22,4,16.0,0.0,6.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,True,True,test,True,1.0,1.0,32627
+M2,Left+Right+Body,True,5,22,4,16.0,0.0,6.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,True,True,test,True,1.0,1.0,89075
+M3,Left+Right+Body,True,5,22,4,16.0,0.0,6.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,True,True,test,True,1.0,1.0,32627
+M4,Left+Right+Body,True,5,22,4,16.0,0.0,6.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,True,True,test,True,1.0,1.0,32627
+M5,Left+Right+Body,True,5,22,4,16.0,0.0,6.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,True,True,test,True,1.0,1.0,89075
+M6,Left+Right+Body,True,5,22,4,16.0,0.0,6.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,True,True,test,True,1.0,1.0,89075

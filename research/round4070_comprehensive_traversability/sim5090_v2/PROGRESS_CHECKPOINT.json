@@ -1,10 +1,10 @@
 {
   "schema": "round4070-g.sim5090.progress.v2",
-  "generated_utc": "2026-11-12T03:25:10Z",
+  "generated_utc": "2026-11-12T03:51:48Z",
   "completion": "IN_PROGRESS_NOT_COMPLETE",
   "phase": "RECOVERY400_ACTUAL_COLLECTION",
-  "g1_new_launches": 257,
-  "g1_new_recorded_control_steps": 1201267,
+  "g1_new_launches": 264,
+  "g1_new_recorded_control_steps": 1234840,
   "physics_only_launches": 135,
   "physics_only_pass_runs": 96,
   "physics_scene_status_counts": {
@@ -53,43 +53,43 @@
   ],
   "measured_nominal_D_PROBE_m": 0.1,
   "measured_probe_contract_sha256": "ca1c327b92903446a958954a216fe48a60ac3e5a5c87665df07fa5ead57166aa",
-  "fully_labeled_bimanual_episodes": 139,
-  "fully_labeled_physical_configurations": 39,
+  "fully_labeled_bimanual_episodes": 143,
+  "fully_labeled_physical_configurations": 43,
   "fully_labeled_overall_counts": {
-    "PASSABLE": 99,
+    "PASSABLE": 103,
     "BLOCKED": 40
   },
   "fully_labeled_matrix_category_counts": {
-    "A_CONTROL": 62,
-    "B_HIDDEN_WALL": 19,
+    "A_CONTROL": 64,
+    "B_HIDDEN_WALL": 21,
     "E_MATERIAL_STRUCTURE": 28,
     "D_PHYSICAL_PARAMETER": 30
   },
   "fully_labeled_overall_class_configurations": {
-    "PASSABLE": 26,
+    "PASSABLE": 30,
     "BLOCKED": 13
   },
-  "formal_valid_labeled_bimanual_episodes": 139,
+  "formal_valid_labeled_bimanual_episodes": 143,
   "formal_screening_cohort_ready": false,
   "train_physical_configurations": 10,
   "test_physical_configurations": 4,
   "formal_episode_count_scope": "Technically valid three-target episodes, not a claim of 400-episode statistical sufficiency; partial candidate supervision separate",
-  "eligible_candidate_supervised_bilateral_episodes": 174,
+  "eligible_candidate_supervised_bilateral_episodes": 179,
   "eligible_candidate_label_counts": {
-    "BLOCKED": 105,
-    "PASSABLE": 208
+    "BLOCKED": 110,
+    "PASSABLE": 212
   },
-  "eligible_candidate_physical_configurations": 51,
-  "prospective_candidate_episodes": 172,
+  "eligible_candidate_physical_configurations": 56,
+  "prospective_candidate_episodes": 177,
   "exploratory_target": 120,
   "formal_screening_target": 400,
   "desired_target": 600,
   "methods_trained": 6,
   "ppo_runs": 0,
   "method_recommendation": null,
-  "actual_followup_action_launches": 358,
-  "actual_followup_physics_steps": 1096731,
-  "independently_validated_pilot_candidate_outcomes": 314,
+  "actual_followup_action_launches": 373,
+  "actual_followup_physics_steps": 1143391,
+  "independently_validated_pilot_candidate_outcomes": 323,
   "partial_label_pilot_exports": 19,
   "partial_label_pilot_physical_configurations": 8,
   "partial_label_candidate_counts": {
@@ -108,7 +108,7 @@
     "gpu_mib": 5063.0,
     "process_rss_mib": 5481.4765625
   },
-  "raw_v2_size_bytes": 61101600865,
+  "raw_v2_size_bytes": 63198787106,
   "videos": [
     {
       "run_id": "light_followup_v35_a2",
@@ -291,22 +291,22 @@
       "physics_steps_called": 0
     }
   ],
-  "paired_exports": 155,
-  "paired_actual_probe_launches": 170,
+  "paired_exports": 160,
+  "paired_actual_probe_launches": 177,
   "paired_native_process_exits_with_code": {
-    "1": 66,
+    "1": 73,
     "0": 96,
     "-11": 2
   },
-  "paired_recorded_child_exits": 164,
-  "paired_closed_runs": 168,
+  "paired_recorded_child_exits": 171,
+  "paired_closed_runs": 175,
   "paired_overall_label_counts": {
-    "LABEL_UNKNOWN": 13,
-    "PASSABLE": 102,
+    "LABEL_UNKNOWN": 14,
+    "PASSABLE": 106,
     "BLOCKED": 40
   },
-  "paired_physical_configurations": 51,
-  "paired_candidate_side_disagreement": 3,
+  "paired_physical_configurations": 56,
+  "paired_candidate_side_disagreement": 7,
   "pilot_scope": "Single-candidate histories retain the opposite UNKNOWN mask. Shared-probe episodes use actual explicit-state branches and count once, never twice; unexposed solver state is not serialized.",
   "blocking_technical_gaps": [
     "More independent physical configurations/families and class-balanced candidate labels are needed",
@@ -314,7 +314,7 @@
     "Cloth contact-force identity and continuous-time penetration remain unverified; current geometry evidence is discrete 200 Hz"
   ],
   "administrative_approvals_required": false,
-  "resume_command": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u scripts/round4070_g/run_sim5090_recovery400.py",
+  "resume_command": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u scripts/round4070_g/run_sim5090_recovery400.py --manifest-version 2",
   "freeze_exploratory_cohort_command": "/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python scripts/round4070_g/freeze_sim5090_cohort.py --name exploratory_cohort01",
   "screening_resume_command": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u scripts/round4070_g/train_sim5090_screening.py --cohort outputs/round4070_comprehensive_traversability/sim5090_v2/exploratory_cohort01.json --run outputs/round4070_comprehensive_traversability/sim5090_v2/screening/exploratory01",
   "depth_sweep_resume_command": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u scripts/round4070_g/run_sim5090_probe_sweep.py",
@@ -1195,9 +1195,9 @@
     ]
   },
   "collection_target_gaps": {
-    "complete_episodes_to_400": 261,
+    "complete_episodes_to_400": 257,
     "overall_episodes_to_120_per_class": {
-      "PASSABLE": 21,
+      "PASSABLE": 17,
       "BLOCKED": 80
     },
     "independent_configurations_to_15_per_class": {
@@ -1209,20 +1209,20 @@
   },
   "previous_138_stop_reason": "Finite seed=1 queues exhausted; 400 was only a stop ceiling. Budgets were not exhausted. Individual physical failures were quarantined.",
   "recovery400": {
-    "raw_state_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/recovery400_state_v1.json",
-    "raw_state_sha256": "218275c76d7d4dfa945e35a2117f6ed2781f8416e86fd5f5807f394b4e2ba429",
+    "raw_state_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/recovery400_state_v2.json",
+    "raw_state_sha256": "885630505dc27e583ef60daa5f02412aafa6266e01f4382b97f89a9eeb5febe3",
     "status": "RUNNING",
-    "active": "paired_mirror200_left_s1_recovery1",
+    "active": "paired_confirm185_wall_s1_recovery1",
     "actual": {
-      "complete": 139,
+      "complete": 143,
       "overall": {
-        "PASSABLE": 99,
+        "PASSABLE": 103,
         "BLOCKED": 40
       },
-      "configurations": 39,
-      "asymmetric": 3
+      "configurations": 43,
+      "asymmetric": 7
     },
-    "remaining_jobs": 721,
+    "remaining_jobs": 841,
     "quarantined": {
       "wall02": "FOLLOWUP_JOINT_VELOCITY_LIMIT",
       "wall08": "FOLLOWUP_JOINT_VELOCITY_LIMIT",
@@ -1251,14 +1251,24 @@
       "light_x44": "FOLLOWUP_JOINT_VELOCITY_LIMIT",
       "dr03_wall": "FOLLOWUP_JOINT_VELOCITY_LIMIT",
       "mirror175_left": "FOLLOWUP_JOINT_VELOCITY_LIMIT",
-      "mirror175_right": "AUDIT_OR_EXPORT_FAILED"
+      "mirror175_right": "AUDIT_OR_EXPORT_FAILED",
+      "mirror200_right": "AUDIT_OR_EXPORT_FAILED",
+      "mirror225_right": "FOLLOWUP_JOINT_VELOCITY_LIMIT",
+      "mirror275_left": "FOLLOWUP_JOINT_VELOCITY_LIMIT"
     },
     "budget_used": {
       "PARAMETER_DR_BUDGET_V1": 22,
       "PARAMETER_DR_BUDGET_V2": 4,
-      "RECOVERY400_INCREMENT_V1": 2
+      "RECOVERY400_INCREMENT_V1": 9
     }
   },
   "old_external16_scope": "Already used for method selection; development evidence, not blind test",
-  "screening400_evaluated_jobs": 0
+  "screening400_evaluated_jobs": 0,
+  "recovery_native_readback": {
+    "raw_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/recovery_native_reopen02.json",
+    "sha256": "3cffc5ed1dc955dfc32ecb01f43f496ede5c424ddebc13406a7197cc3cb6403f",
+    "source_sha256": "71f49829bcd5c66a943eedf842761c910d8f264fd3af7634d2a5e3a0e4561277",
+    "runs_reopened": 9,
+    "scope": "CPU USD attribute readback, not a physics acceptance or portable full asset reconstruction. CPU resolver may not resolve remote Ground or three pre-existing sensor visual references. Actual physics labels and all failed branches remain unchanged."
+  }
 }

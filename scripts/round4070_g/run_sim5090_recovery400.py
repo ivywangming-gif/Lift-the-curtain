@@ -37,6 +37,8 @@ def stats():
 
 
 def build_plan():
+    if PLAN.name=='recovery400_manifest_v2.json':
+        return extend_plan()
     jobs = []
     def add(config,seed,version,entry,budget,extra=None,scene=None,plane=None):
         sid,x = pipeline.SCENES.get(config,(scene,plane))
@@ -91,6 +93,44 @@ def build_plan():
     return plan
 
 
+def extend_plan():
+    from sim5090_rigid_recovery_profiles_v1 import PROFILES as rigid
+    previous_path = OUT/'recovery400_manifest_v1.json'
+    plan = read(previous_path)
+    additions = []
+    for seed in range(1,11):
+        for name,p in rigid.items():
+            additions.append(dict(config=name,seed=seed,run_id=f'paired_{name}_s{seed}_rigidrecovery1',
+                scene_id=p['scene_id'],plane=p['plane'],entry='sim5090_g1_rigid_recovery_v1.py',
+                budget='RECOVERY400_INCREMENT_V1',extra=['--recovery-profile',name]))
+    plan['jobs'] += additions
+    def order(job):
+        c = job['config']
+        seed = job['seed'] if c in PROFILES or c in rigid else job['seed']-1
+        priority = (0 if c.startswith('finiteboard410') else
+            1 if c.endswith('_wall') or c.startswith('board') else
+            2 if c in rigid else 3 if PROFILES.get(c,{}).get('kind')=='lateral' else
+            4 if c in PROFILES else 5)
+        return seed,priority,c.endswith('_left'),job['run_id']
+    plan['jobs'].sort(key=order)
+    plan.update(id='SIM5090_RECOVERY400_V2',parent_manifest_sha256=sha(previous_path),
+        extension_reason='Actual curtain mirror failures: add finite A02 left/right rigid controls. '
+            'Only new physical geometry changes; no probe, STOP/retract, followup or acceptance changes.',
+        incremental_budget_changed=False,
+        allocation_scope='Additional queue alternatives share the same 400-start incremental ledger; '
+            'the original V1/V2 DR limits remain 400/80. Planned alternatives are not actual starts.',
+        method_selection='Validation at calibration-chosen thresholds only. Reserved new test '
+            'configurations are used for confirmation, not thresholds or candidate selection.')
+    plan['new_profile_roles'].update({n:p['role'] for n,p in rigid.items()})
+    write(PLAN,plan)
+    write(REPORT/'RECOVERY400_QUEUE_EXTENSION_V2.json',dict(id=plan['id'],
+        parent_manifest_sha256=plan['parent_manifest_sha256'],manifest_sha256=sha(PLAN),
+        extension_reason=plan['extension_reason'],incremental_budget_changed=False,
+        unchanged_limits=plan['limits'],new_profile_roles={n:p['role'] for n,p in rigid.items()},
+        method_selection=plan['method_selection'],added_jobs=additions))
+    return plan
+
+
 def budget_used(plan):
     counts = Counter()
     for path in (OUT/'logs').glob('paired_*_launch.json'):
@@ -120,11 +160,14 @@ def collection_ready(plan):
 
 
 def main():
-    global STOPPING
+    global STOPPING,PLAN,STATE
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--collect-only',action='store_true')
     parser.add_argument('--prepare-only',action='store_true')
+    parser.add_argument('--manifest-version',type=int,choices=(1,2),default=1)
     args = parser.parse_args()
+    PLAN = OUT/f'recovery400_manifest_v{args.manifest_version}.json'
+    STATE = OUT/f'recovery400_state_v{args.manifest_version}.json'
     plan = read(PLAN) if PLAN.exists() else build_plan()
     if args.prepare_only:
         print('RECOVERY_PLAN',plan['baseline'],len(plan['jobs']),flush=True)
@@ -139,6 +182,9 @@ def main():
         'run_sim5090_recovery400.py','run_sim5090_paired_pipeline.py','sim5090_g1_recovery_v1.py',
         'sim5090_recovery_profiles_v1.py','audit_sim5090_recovery_v1.py','sim5090_g1_lateral_wall_v3.py',
         'audit_sim5090_lateral_run_v3.py','audit_sim5090_lateral_outcome_v3.py','if_else_baseline.py'})
+    if args.manifest_version==2:
+        pinned_names += ['sim5090_g1_rigid_recovery_v1.py','sim5090_rigid_recovery_profiles_v1.py',
+            'audit_sim5090_rigid_recovery_v1.py']
     pinned = {n:sha(HERE/n) for n in pinned_names}
     archive = OUT/'queue_sources'/(sha(__file__)+'.py')
     if not archive.exists():
@@ -154,7 +200,7 @@ def main():
             remaining=[j['run_id'] for j in plan['jobs'] if j['run_id'] not in state['completed']])
         write(STATE,state)
     # Import earlier quarantines rather than resetting them on resume.
-    for path in OUT.glob('*_state.json'):
+    for path in list(OUT.glob('*_state.json'))+list(OUT.glob('recovery400_state_v*.json')):
         for config,reason in read(path).get('quarantined',{}).items():
             state['quarantined'].setdefault(config,reason)
     for job in plan['jobs']:
@@ -209,7 +255,9 @@ def main():
                 if ((root/'recovery_fixture_v1.json').exists() and (root/'paired_execution.json').exists()
                         and not (root/'episode_labels_paired_v1.json').exists()):
                     with (OUT/'logs'/(name+'_independent_audits.log')).open('a') as log:
-                        audited = subprocess.run([sys.executable,'-u',str(HERE/'audit_sim5090_recovery_v1.py'),
+                        auditor = ('audit_sim5090_rigid_recovery_v1.py' if (root/'recovery_rigid_v1.json').exists()
+                            else 'audit_sim5090_recovery_v1.py')
+                        audited = subprocess.run([sys.executable,'-u',str(HERE/auditor),
                             '--run',str(root)],cwd=ROOT,env=offline,stdout=log,stderr=subprocess.STDOUT,timeout=300)
                     if audited.returncode:
                         raise RuntimeError('Recovery fixture independent audit failed')
@@ -231,7 +279,7 @@ def main():
         cohort = OUT/'screening400_cohort_v1.json'
         commands = []
         if not cohort.exists():
-            commands.append([sys.executable,str(HERE/'freeze_sim5090_recovery400.py')])
+            commands.append([sys.executable,str(HERE/'freeze_sim5090_recovery400.py'),'--manifest',str(PLAN)])
         commands.extend(([sys.executable,'-u',str(HERE/'train_sim5090_screening.py'),'--cohort',str(cohort),
             '--run',str(OUT/'screening/screening400_v1')],
             [sys.executable,str(HERE/'summarize_sim5090_screening.py'),'--run',str(OUT/'screening/screening400_v1'),
