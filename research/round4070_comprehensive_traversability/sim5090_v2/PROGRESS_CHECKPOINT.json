@@ -1,6 +1,6 @@
 {
   "schema": "round4070-g.sim5090.progress.v2",
-  "generated_utc": "2026-11-12T04:28:55Z",
+  "generated_utc": "2026-11-12T04:33:09Z",
   "completion": "IN_PROGRESS_NOT_COMPLETE",
   "phase": "RECOVERY400_ACTUAL_COLLECTION",
   "g1_new_launches": 264,
@@ -53,11 +53,11 @@
   ],
   "measured_nominal_D_PROBE_m": 0.1,
   "measured_probe_contract_sha256": "ca1c327b92903446a958954a216fe48a60ac3e5a5c87665df07fa5ead57166aa",
-  "fully_labeled_bimanual_episodes": 151,
+  "fully_labeled_bimanual_episodes": 152,
   "fully_labeled_physical_configurations": 50,
   "fully_labeled_overall_counts": {
     "PASSABLE": 103,
-    "BLOCKED": 48
+    "BLOCKED": 49
   },
   "fully_labeled_matrix_category_counts": {
     "A_CONTROL": 64,
@@ -69,7 +69,7 @@
     "PASSABLE": 30,
     "BLOCKED": 13
   },
-  "formal_valid_labeled_bimanual_episodes": 151,
+  "formal_valid_labeled_bimanual_episodes": 152,
   "formal_screening_cohort_ready": false,
   "train_physical_configurations": 10,
   "test_physical_configurations": 4,
@@ -1195,10 +1195,10 @@
     ]
   },
   "collection_target_gaps": {
-    "complete_episodes_to_400": 249,
+    "complete_episodes_to_400": 248,
     "overall_episodes_to_120_per_class": {
       "PASSABLE": 17,
-      "BLOCKED": 72
+      "BLOCKED": 71
     },
     "independent_configurations_to_15_per_class": {
       "PASSABLE": 0,
@@ -1210,19 +1210,19 @@
   "previous_138_stop_reason": "Finite seed=1 queues exhausted; 400 was only a stop ceiling. Budgets were not exhausted. Individual physical failures were quarantined.",
   "recovery400": {
     "raw_state_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/recovery400_state_v2.json",
-    "raw_state_sha256": "7fa6ffb7acb6671522a24f5092ef8fced5c770b361d047b52d59e389c928918e",
+    "raw_state_sha256": "4cc227e7bfd740a722e5c14953fa2b4b86a69ff59b88af3536167666ad0b0f0c",
     "status": "RUNNING",
-    "active": "paired_dr05_wall_s2_dr1",
+    "active": "paired_dr07_wall_s2_dr1",
     "actual": {
-      "complete": 151,
+      "complete": 152,
       "overall": {
         "PASSABLE": 103,
-        "BLOCKED": 48
+        "BLOCKED": 49
       },
       "configurations": 50,
       "asymmetric": 7
     },
-    "remaining_jobs": 830,
+    "remaining_jobs": 829,
     "quarantined": {
       "wall02": "FOLLOWUP_JOINT_VELOCITY_LIMIT",
       "wall08": "FOLLOWUP_JOINT_VELOCITY_LIMIT",
@@ -1256,7 +1256,7 @@
     },
     "budget_used": {
       "RECOVERY400_INCREMENT_V1": 17,
-      "PARAMETER_DR_BUDGET_V1": 23,
+      "PARAMETER_DR_BUDGET_V1": 24,
       "PARAMETER_DR_BUDGET_V2": 4
     }
   },
