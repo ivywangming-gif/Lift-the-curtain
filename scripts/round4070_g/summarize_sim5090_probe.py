@@ -557,6 +557,8 @@ def main():
             screening400_evaluated_jobs=sum(1 for p in (OUT/'screening/screening400_v1').glob('*/result.json')
                 if read(p).get('status')=='EXPLORATORY_EVALUATED'))
         new_cohort,new_run = OUT/'screening400_cohort_v1.json',OUT/'screening/screening400_v1'
+        status['screening400_cohort_ready'] = new_cohort.exists()
+        status['formal_screening_cohort_ready'] = new_cohort.exists()
         if (new_run/'training_manifest.json').exists():
             from summarize_sim5090_screening import summarize
             model_status = summarize(new_run,new_cohort)
@@ -566,6 +568,9 @@ def main():
                     test_physical_configurations=model_status['role_counts']['test']['configurations'],
                     evaluated_model_jobs=model_status['evaluated_model_jobs'],
                     provisional_learning_candidates=model_status['provisional_learning_candidates'])
+                if recovery['status']=='COLLECTION_AND_TRAINING_FINISHED' and model_status['evaluated_model_jobs']==155:
+                    status.update(completion='SCREENING400_DONE_RESEARCH_IN_PROGRESS',
+                        method_recommendation=model_status['provisional_learning_candidates'])
         reopened = sorted(OUT.glob('recovery_native_reopen*.json'))
         if reopened:
             evidence = read(reopened[-1])

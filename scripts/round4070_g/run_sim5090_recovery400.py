@@ -159,6 +159,38 @@ def collection_ready(plan):
         all({r['labels'][k] for r in rows}=={'PASSABLE','BLOCKED'} for k in ('left','right','overall')))
 
 
+def live_progress(state):
+    path = REPORT/'PROGRESS_CHECKPOINT.json'
+    progress = read(path)
+    progress.setdefault('aggregate_fields_last_rebuilt_utc',progress['generated_utc'])
+    actual = state['actual']
+    progress.update(generated_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),
+        phase='RECOVERY400_MODEL_SCREENING' if state['status']=='TRAINING_OR_SUMMARIZING'
+            else 'RECOVERY400_ACTUAL_COLLECTION',
+        completion='IN_PROGRESS_NOT_COMPLETE',
+        fully_labeled_bimanual_episodes=actual['complete'],
+        formal_valid_labeled_bimanual_episodes=actual['complete'],
+        fully_labeled_physical_configurations=actual['configurations'],
+        fully_labeled_overall_counts=actual['overall'],
+        paired_candidate_side_disagreement=actual['asymmetric'],
+        recovery400=dict(raw_state_path=str(STATE.relative_to(ROOT)),raw_state_sha256=sha(STATE),
+            status=state['status'],active=state['active'],actual=actual,remaining_jobs=len(state['remaining']),
+            quarantined=state['quarantined'],budget_used=state['budget_used']),
+        live_update_scope='Current complete labels, groups, queue and launch budgets. Other aggregate '
+            'fields retain aggregate_fields_last_rebuilt_utc until the full reporter runs.',
+        resume_command='env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 '
+            +sys.executable+' -u scripts/round4070_g/run_sim5090_recovery400.py --manifest-version '
+            +('2' if PLAN.name.endswith('v2.json') else '1'),
+        screening400_evaluated_jobs=sum(1 for p in (OUT/'screening/screening400_v1').glob('*/result.json')
+            if read(p).get('status')=='EXPLORATORY_EVALUATED'))
+    progress['collection_target_gaps']['complete_episodes_to_400'] = max(0,400-actual['complete'])
+    progress['collection_target_gaps']['overall_episodes_to_120_per_class'] = {
+        k:max(0,120-actual['overall'].get(k,0)) for k in ('PASSABLE','BLOCKED')}
+    pending = path.with_suffix('.pending.json')
+    write(pending,progress)
+    pending.replace(path)
+
+
 def main():
     global STOPPING,PLAN,STATE
     parser = argparse.ArgumentParser(description=__doc__)
@@ -199,6 +231,7 @@ def main():
             manifest_sha256=sha(PLAN),source_sha256=pinned,updated_utc_s=time.time(),
             remaining=[j['run_id'] for j in plan['jobs'] if j['run_id'] not in state['completed']])
         write(STATE,state)
+        live_progress(state)
     # Import earlier quarantines rather than resetting them on resume.
     for path in list(OUT.glob('*_state.json'))+list(OUT.glob('recovery400_state_v*.json')):
         for config,reason in read(path).get('quarantined',{}).items():
@@ -280,7 +313,9 @@ def main():
                         raise RuntimeError('Recovery fixture independent audit failed')
                 record = pipeline.finalize(name,offline)
             except (OSError,ValueError,RuntimeError,subprocess.TimeoutExpired) as exc:
-                record = dict(status='INDEPENDENT_AUDIT_ERROR',audit_failure=repr(exc),fully_labeled=False)
+                summary = read(root/'summary.json')
+                record = dict(status='INDEPENDENT_AUDIT_ERROR',audit_failure=repr(exc),fully_labeled=False,
+                    hard_stop=summary.get('hard_stop') or summary.get('followup_hard_stop'))
         state['completed'][name] = record
         if record.get('hard_stop') or record.get('audit_failure') or not record.get('fully_labeled'):
             state['quarantined'][c] = record.get('hard_stop') or record.get('audit_failure') or 'Candidate UNKNOWN'
@@ -292,6 +327,8 @@ def main():
     current = stats()
     ready = collection_ready(plan)
     checkpoint('COLLECTION_TARGET_REACHED' if ready else 'CHECKPOINT_NOT_COMPLETE' if STOPPING else 'QUEUE_EXHAUSTED_NOT_COMPLETE')
+    if not ready and not STOPPING:
+        raise RuntimeError('Finite queue exhausted before the target; evidence and remaining gaps retained')
     if ready and not STOPPING and not args.collect_only:
         cohort = OUT/'screening400_cohort_v1.json'
         commands = []

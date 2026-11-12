@@ -24,6 +24,9 @@ def main():
     paths += list(OUT.glob('candidate_supervision_index*.json'))
     paths += list(OUT.glob('*_cohort*.json'))
     paths += list(OUT.glob('native_parameter_reopen*.json'))
+    for pattern in ('recovery400_manifest_v*.json','recovery_native_reopen*.json',
+            'recovery400_service_exit_*.json'):
+        paths += list(OUT.glob(pattern))
     rows = [dict(path=p.relative_to(ROOT).as_posix(),bytes=p.stat().st_size,sha256=sha(p))
         for p in sorted(set(paths))]
     write(dest,rows)
@@ -37,6 +40,7 @@ def main():
     if old_bad:
         raise RuntimeError('Historical V1 evidence changed: '+str(old_bad[:10]))
     result = dict(schema='round4070-g.sim5090.raw-index.v2',path=str(dest.relative_to(ROOT)),
+        indexer_sha256=sha(__file__),
         sha256=sha(dest),files=len(rows),bytes=sum(r['bytes'] for r in rows),reverified_all=True,
         historical_v1_index_sha256=sha(old),historical_v1_files_verified=len(read(old)),historical_v1_changed=0,
         scope='Immutable run folders and launch records at this checkpoint; mutable queue state and aggregate logs excluded. '

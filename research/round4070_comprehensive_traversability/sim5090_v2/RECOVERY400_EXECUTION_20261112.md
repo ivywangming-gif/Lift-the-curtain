@@ -64,3 +64,41 @@ Existing raw episode directories are never relaunched. On a stop signal the
 supervisor finishes the active physical run and audits, checkpoints the remaining
 queue, and launches nothing further. A queue ending below the target is explicitly
 incomplete, not research completion.
+
+## Live service handover
+
+At handover there are 151 complete episodes, 50 physical configurations, P/B
+103/48 and seven asymmetric episodes. Relative to raw_evidence_checkpoint01,
+20 new physical processes have closed: 13 complete labels (nine BLOCKED, four
+PASSABLE), seven incomplete/invalid outcomes. The 21st new process is active;
+these launch counts exclude revalidation of previously completed directories.
+The baseline138 stop was queue exhaustion, not a global resource or budget stop.
+
+The running user service is `round4070-g-recovery400.service`. It is linked to
+the checked-in service file; it does not require the Codex process to remain open.
+It is not enabled for automatic boot, and this user's linger setting is off.
+Host reboot or logout requires starting it again. It executes the same pinned
+recovery manifest, independently checks every episode, then freezes the enlarged
+cohort and runs all155 M0-M6/view/initialization combinations sequentially.
+The target remains at least400 complete labels, each overall class at least120,
+and at least eight newly reserved valid physical test configurations. No new
+400-episode training has occurred at this handover milestone.
+
+```bash
+systemctl --user status round4070-g-recovery400.service --no-pager
+systemctl --user start round4070-g-recovery400.service
+systemctl --user stop round4070-g-recovery400.service
+```
+
+`start` on the active unit does not launch another copy. `stop` asks the supervisor
+to finish the active physical episode and its audits before stopping. Its stop
+hook runs the full actual-results reporter and writes a new immutable raw SHA256
+index. Runtime output is in `outputs/round4070_comprehensive_traversability/`
+`sim5090_v2/logs/recovery400_service.log`. The checkpoint includes a separate
+timestamp for fields last rebuilt by the full reporter; live counts, groups,
+quarantines, budgets and remaining queue update at each episode boundary.
+
+The inherited mesh:v2 and pleat/stretch:tracev2 quarantines were corrected using
+their existing six complete audited repetitions each. Old crashed versions stay
+invalid; any new failure in a repaired namespace quarantines it again. Historical
+raw files, frozen probe/FALCON/E1 and old cohort01 are unchanged.

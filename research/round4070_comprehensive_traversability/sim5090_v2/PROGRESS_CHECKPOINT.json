@@ -1,6 +1,6 @@
 {
   "schema": "round4070-g.sim5090.progress.v2",
-  "generated_utc": "2026-11-12T03:51:48Z",
+  "generated_utc": "2026-11-12T04:28:55Z",
   "completion": "IN_PROGRESS_NOT_COMPLETE",
   "phase": "RECOVERY400_ACTUAL_COLLECTION",
   "g1_new_launches": 264,
@@ -53,11 +53,11 @@
   ],
   "measured_nominal_D_PROBE_m": 0.1,
   "measured_probe_contract_sha256": "ca1c327b92903446a958954a216fe48a60ac3e5a5c87665df07fa5ead57166aa",
-  "fully_labeled_bimanual_episodes": 143,
-  "fully_labeled_physical_configurations": 43,
+  "fully_labeled_bimanual_episodes": 151,
+  "fully_labeled_physical_configurations": 50,
   "fully_labeled_overall_counts": {
     "PASSABLE": 103,
-    "BLOCKED": 40
+    "BLOCKED": 48
   },
   "fully_labeled_matrix_category_counts": {
     "A_CONTROL": 64,
@@ -69,7 +69,7 @@
     "PASSABLE": 30,
     "BLOCKED": 13
   },
-  "formal_valid_labeled_bimanual_episodes": 143,
+  "formal_valid_labeled_bimanual_episodes": 151,
   "formal_screening_cohort_ready": false,
   "train_physical_configurations": 10,
   "test_physical_configurations": 4,
@@ -1195,10 +1195,10 @@
     ]
   },
   "collection_target_gaps": {
-    "complete_episodes_to_400": 257,
+    "complete_episodes_to_400": 249,
     "overall_episodes_to_120_per_class": {
       "PASSABLE": 17,
-      "BLOCKED": 80
+      "BLOCKED": 72
     },
     "independent_configurations_to_15_per_class": {
       "PASSABLE": 0,
@@ -1210,19 +1210,19 @@
   "previous_138_stop_reason": "Finite seed=1 queues exhausted; 400 was only a stop ceiling. Budgets were not exhausted. Individual physical failures were quarantined.",
   "recovery400": {
     "raw_state_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/recovery400_state_v2.json",
-    "raw_state_sha256": "885630505dc27e583ef60daa5f02412aafa6266e01f4382b97f89a9eeb5febe3",
+    "raw_state_sha256": "7fa6ffb7acb6671522a24f5092ef8fced5c770b361d047b52d59e389c928918e",
     "status": "RUNNING",
-    "active": "paired_confirm185_wall_s1_recovery1",
+    "active": "paired_dr05_wall_s2_dr1",
     "actual": {
-      "complete": 143,
+      "complete": 151,
       "overall": {
         "PASSABLE": 103,
-        "BLOCKED": 40
+        "BLOCKED": 48
       },
-      "configurations": 43,
+      "configurations": 50,
       "asymmetric": 7
     },
-    "remaining_jobs": 841,
+    "remaining_jobs": 830,
     "quarantined": {
       "wall02": "FOLLOWUP_JOINT_VELOCITY_LIMIT",
       "wall08": "FOLLOWUP_JOINT_VELOCITY_LIMIT",
@@ -1237,12 +1237,9 @@
       "dr10_open": "AUDIT_OR_EXPORT_FAILED",
       "dr10_wall": "Candidate UNKNOWN",
       "dr11_wall": "FOLLOWUP_JOINT_VELOCITY_LIMIT",
-      "mesh": "NO_ACTUAL_CANDIDATE_BRANCHES",
       "lateral04_left": "FOLLOWUP_JOINT_VELOCITY_LIMIT",
       "lateral02_left": "AUDIT_OR_EXPORT_FAILED",
       "lateral02_right": "AUDIT_OR_EXPORT_FAILED",
-      "pleat_gentle": "NO_ACTUAL_CANDIDATE_BRANCHES",
-      "stretch_high": "NO_ACTUAL_CANDIDATE_BRANCHES",
       "lateral06_right": "Candidate UNKNOWN",
       "lateral04_right": "AUDIT_OR_EXPORT_FAILED",
       "lateral08_right": "Candidate UNKNOWN",
@@ -1254,12 +1251,13 @@
       "mirror175_right": "AUDIT_OR_EXPORT_FAILED",
       "mirror200_right": "AUDIT_OR_EXPORT_FAILED",
       "mirror225_right": "FOLLOWUP_JOINT_VELOCITY_LIMIT",
-      "mirror275_left": "FOLLOWUP_JOINT_VELOCITY_LIMIT"
+      "mirror275_left": "FOLLOWUP_JOINT_VELOCITY_LIMIT",
+      "confirm185_wall": "Candidate UNKNOWN"
     },
     "budget_used": {
-      "PARAMETER_DR_BUDGET_V1": 22,
-      "PARAMETER_DR_BUDGET_V2": 4,
-      "RECOVERY400_INCREMENT_V1": 9
+      "RECOVERY400_INCREMENT_V1": 17,
+      "PARAMETER_DR_BUDGET_V1": 23,
+      "PARAMETER_DR_BUDGET_V2": 4
     }
   },
   "old_external16_scope": "Already used for method selection; development evidence, not blind test",
@@ -1270,5 +1268,7 @@
     "source_sha256": "71f49829bcd5c66a943eedf842761c910d8f264fd3af7634d2a5e3a0e4561277",
     "runs_reopened": 9,
     "scope": "CPU USD attribute readback, not a physics acceptance or portable full asset reconstruction. CPU resolver may not resolve remote Ground or three pre-existing sensor visual references. Actual physics labels and all failed branches remain unchanged."
-  }
+  },
+  "aggregate_fields_last_rebuilt_utc": "2026-11-12T03:51:48Z",
+  "live_update_scope": "Current complete labels, groups, queue and launch budgets. Other aggregate fields retain aggregate_fields_last_rebuilt_utc until the full reporter runs."
 }
