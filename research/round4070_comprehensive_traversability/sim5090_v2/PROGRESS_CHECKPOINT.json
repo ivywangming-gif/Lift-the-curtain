@@ -1,10 +1,10 @@
 {
   "schema": "round4070-g.sim5090.progress.v2",
-  "generated_utc": "2026-11-12T10:51:19Z",
-  "completion": "IN_PROGRESS_NOT_COMPLETE",
-  "phase": "RECOVERY400_ACTUAL_COLLECTION",
-  "g1_new_launches": 383,
-  "g1_new_recorded_control_steps": 1799765,
+  "generated_utc": "2026-11-12T22:33:04Z",
+  "completion": "SCREENING400_DONE_RESEARCH_IN_PROGRESS",
+  "phase": "RECOVERY400_MODEL_SCREENING",
+  "g1_new_launches": 555,
+  "g1_new_recorded_control_steps": 2625537,
   "physics_only_launches": 135,
   "physics_only_pass_runs": 96,
   "physics_scene_status_counts": {
@@ -53,44 +53,47 @@
   ],
   "measured_nominal_D_PROBE_m": 0.1,
   "measured_probe_contract_sha256": "ca1c327b92903446a958954a216fe48a60ac3e5a5c87665df07fa5ead57166aa",
-  "fully_labeled_bimanual_episodes": 237,
-  "fully_labeled_physical_configurations": 73,
+  "fully_labeled_bimanual_episodes": 400,
+  "fully_labeled_physical_configurations": 74,
   "fully_labeled_overall_counts": {
-    "PASSABLE": 153,
-    "BLOCKED": 84
+    "PASSABLE": 250,
+    "BLOCKED": 150
   },
   "fully_labeled_matrix_category_counts": {
-    "A_CONTROL": 108,
-    "B_HIDDEN_WALL": 66,
+    "A_CONTROL": 172,
+    "B_HIDDEN_WALL": 166,
     "E_MATERIAL_STRUCTURE": 28,
     "D_PHYSICAL_PARAMETER": 30,
     "C_CONSTRAINT_TOPOLOGY": 4
   },
   "fully_labeled_overall_class_configurations": {
-    "PASSABLE": 53,
+    "PASSABLE": 54,
     "BLOCKED": 20
   },
-  "formal_valid_labeled_bimanual_episodes": 237,
-  "formal_screening_cohort_ready": false,
-  "train_physical_configurations": 10,
-  "test_physical_configurations": 4,
+  "formal_valid_labeled_bimanual_episodes": 400,
+  "formal_screening_cohort_ready": true,
+  "train_physical_configurations": 33,
+  "test_physical_configurations": 18,
   "formal_episode_count_scope": "Technically valid three-target episodes, not a claim of 400-episode statistical sufficiency; partial candidate supervision separate",
-  "eligible_candidate_supervised_bilateral_episodes": 295,
+  "eligible_candidate_supervised_bilateral_episodes": 464,
   "eligible_candidate_label_counts": {
-    "BLOCKED": 230,
-    "PASSABLE": 301
+    "BLOCKED": 401,
+    "PASSABLE": 463
   },
-  "eligible_candidate_physical_configurations": 93,
-  "prospective_candidate_episodes": 293,
+  "eligible_candidate_physical_configurations": 94,
+  "prospective_candidate_episodes": 462,
   "exploratory_target": 120,
   "formal_screening_target": 400,
   "desired_target": 600,
   "methods_trained": 6,
   "ppo_runs": 0,
-  "method_recommendation": null,
-  "actual_followup_action_launches": 612,
-  "actual_followup_physics_steps": 1953202,
-  "independently_validated_pilot_candidate_outcomes": 532,
+  "method_recommendation": [
+    "M1",
+    "M3"
+  ],
+  "actual_followup_action_launches": 956,
+  "actual_followup_physics_steps": 3257366,
+  "independently_validated_pilot_candidate_outcomes": 865,
   "partial_label_pilot_exports": 19,
   "partial_label_pilot_physical_configurations": 8,
   "partial_label_candidate_counts": {
@@ -109,7 +112,7 @@
     "gpu_mib": 5063.0,
     "process_rss_mib": 5481.4765625
   },
-  "raw_v2_size_bytes": 104708790042,
+  "raw_v2_size_bytes": 175344980244,
   "videos": [
     {
       "run_id": "light_followup_v35_a2",
@@ -292,22 +295,22 @@
       "physics_steps_called": 0
     }
   ],
-  "paired_exports": 276,
-  "paired_actual_probe_launches": 296,
+  "paired_exports": 445,
+  "paired_actual_probe_launches": 468,
   "paired_native_process_exits_with_code": {
-    "1": 146,
-    "0": 143,
+    "1": 251,
+    "0": 210,
     "-11": 2
   },
-  "paired_recorded_child_exits": 291,
-  "paired_closed_runs": 295,
+  "paired_recorded_child_exits": 463,
+  "paired_closed_runs": 467,
   "paired_overall_label_counts": {
-    "LABEL_UNKNOWN": 30,
-    "PASSABLE": 163,
-    "BLOCKED": 83
+    "LABEL_UNKNOWN": 34,
+    "PASSABLE": 261,
+    "BLOCKED": 150
   },
-  "paired_physical_configurations": 93,
-  "paired_candidate_side_disagreement": 25,
+  "paired_physical_configurations": 94,
+  "paired_candidate_side_disagreement": 58,
   "pilot_scope": "Single-candidate histories retain the opposite UNKNOWN mask. Shared-probe episodes use actual explicit-state branches and count once, never twice; unexposed solver state is not serialized.",
   "blocking_technical_gaps": [
     "More independent physical configurations/families and class-balanced candidate labels are needed",
@@ -995,8 +998,8 @@
   "evaluated_model_jobs": 155,
   "exploratory_model_status": "EXPLORATORY_EVALUATED",
   "provisional_learning_candidates": [
-    "M2",
-    "M6"
+    "M1",
+    "M3"
   ],
   "statistical_winner_established": false,
   "parameter_dr_resume_commands": {
@@ -1196,10 +1199,10 @@
     ]
   },
   "collection_target_gaps": {
-    "complete_episodes_to_400": 163,
+    "complete_episodes_to_400": 0,
     "overall_episodes_to_120_per_class": {
       "PASSABLE": 0,
-      "BLOCKED": 36
+      "BLOCKED": 0
     },
     "independent_configurations_to_15_per_class": {
       "PASSABLE": 0,
@@ -1211,19 +1214,19 @@
   "previous_138_stop_reason": "Finite seed=1 queues exhausted; 400 was only a stop ceiling. Budgets were not exhausted. Individual physical failures were quarantined.",
   "recovery400": {
     "raw_state_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/recovery400_state_v6.json",
-    "raw_state_sha256": "fb8a0be1a9f4f15765aad76355872b75619150381f6e0cf5d175386e345bbf41",
-    "status": "RUNNING",
-    "active": "paired_solverorder_confirm235_wall_s11_order1",
+    "raw_state_sha256": "01156bd2abb0fd088ac1078ed72f399c76b04245c081e7489ba0f353a75ccffd",
+    "status": "COLLECTION_AND_TRAINING_FINISHED",
+    "active": null,
     "actual": {
-      "complete": 237,
+      "complete": 400,
       "overall": {
-        "PASSABLE": 153,
-        "BLOCKED": 84
+        "PASSABLE": 250,
+        "BLOCKED": 150
       },
-      "configurations": 73,
-      "asymmetric": 25
+      "configurations": 74,
+      "asymmetric": 58
     },
-    "remaining_jobs": 1155,
+    "remaining_jobs": 858,
     "quarantined": {
       "wall02": "FOLLOWUP_JOINT_VELOCITY_LIMIT",
       "wall08": "FOLLOWUP_JOINT_VELOCITY_LIMIT",
@@ -1279,52 +1282,1016 @@
       "dr12_open": "Candidate UNKNOWN",
       "mirror275_right": "Candidate UNKNOWN",
       "triangle": "Candidate UNKNOWN",
-      "solverorder_confirm215_wall": "Candidate UNKNOWN"
+      "solverorder_confirm215_wall": "Candidate UNKNOWN",
+      "solverorder_confirm285_wall": "Candidate UNKNOWN",
+      "solverorder_confirm195_wall": "Candidate UNKNOWN",
+      "solverorder_confirm285_open": "AUDIT_OR_EXPORT_FAILED",
+      "solverorder_confirm305_open": "AUDIT_OR_EXPORT_FAILED",
+      "solverorder_confirm315_open": "AUDIT_OR_EXPORT_FAILED",
+      "solverorder_mirror225_right": "Candidate UNKNOWN",
+      "solverorder_mirror275_left": "Candidate UNKNOWN",
+      "solverorder_mirror175_left": "Candidate UNKNOWN"
     },
     "deferred": {},
     "budget_used": {
-      "RECOVERY400_INCREMENT_V1": 89,
+      "RECOVERY400_INCREMENT_V1": 260,
       "PARAMETER_DR_BUDGET_V1": 55,
       "PARAMETER_DR_BUDGET_V2": 12
     }
   },
   "old_external16_scope": "Already used for method selection; development evidence, not blind test",
-  "screening400_evaluated_jobs": 0,
-  "screening400_cohort_ready": false,
+  "screening400_evaluated_jobs": 155,
+  "screening400_cohort_ready": true,
   "probe_observability": {
     "schema": "round4070-g.sim5090.observability.v1",
-    "episodes": 235,
-    "distinct_model_history_tensors": 196,
+    "episodes": 400,
+    "distinct_model_history_tensors": 361,
     "conflicting_history_cells": 6,
     "episodes_in_conflicting_history_cells": 44,
     "deterministic_full_coverage_bounds": {
       "left": {
-        "maximum_correct_at_full_coverage": 222,
-        "episodes": 235,
-        "empirical_accuracy_ceiling": 0.9446808510638298
+        "maximum_correct_at_full_coverage": 387,
+        "episodes": 400,
+        "empirical_accuracy_ceiling": 0.9675
       },
       "right": {
-        "maximum_correct_at_full_coverage": 225,
-        "episodes": 235,
-        "empirical_accuracy_ceiling": 0.9574468085106383
+        "maximum_correct_at_full_coverage": 390,
+        "episodes": 400,
+        "empirical_accuracy_ceiling": 0.975
       },
       "overall": {
-        "maximum_correct_at_full_coverage": 226,
-        "episodes": 235,
-        "empirical_accuracy_ceiling": 0.9617021276595744
+        "maximum_correct_at_full_coverage": 391,
+        "episodes": 400,
+        "empirical_accuracy_ceiling": 0.9775
       }
     },
-    "test_history_novelty_status": "NOT_YET_FROZEN",
+    "test_history_novelty_status": "COHORT_ROLES_AUDITED",
     "episodes_with_recorded_native_force_in_history": 0,
     "episodes_with_first_native_probe_force_after_cutoff": 8,
     "contact_timing_scope": "Diagnostic rigid native contact records only; this does not measure all deformable interactions. Zero rigid-force records do not imply zero cloth or proprioceptive information. Contact truth never enters model inputs. The frozen common cutoff is retained, including its exclusion of STOP/retract samples.",
-    "cohort_sha256": null,
+    "cohort_sha256": "3a5d0bdb1ba1e7f229966a905dae519bb05e8ddded7892169f3b1505d00a59c6",
     "source_sha256": "16d74fa96f530c4a6247d99c6f7f0439820527a6eaf130e9fd26206d9f34c962",
     "scope": "Float32 neural histories before train-only normalization/clipping, with invalid values masked, validity masks and ordered feature contracts. Equal hashes imply equal inputs for the same view; clipping can collapse additional distinct histories. no scene, outcome, contact truth or followup input is added. Labels are not changed. Ceilings describe this empirical multiset for deterministic full-coverage decisions, not population risk or an assertion that different histories are informative. Abstention can avoid errors at reduced coverage. Equal histories across configurations are not evidence of independent proprioceptive information or bilateral benefit. Configuration-disjoint test results are not automatically novel-history results; shared input histories across roles are listed without moving or excluding episodes.",
-    "identical_history_cells_across_splits": 0,
-    "test_episodes_with_history_seen_in_development": 0,
-    "raw_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/probe_observability_checkpoint235_orderpilot1.json",
-    "raw_sha256": "713d51f0cf2df1fe33c4c8bae15c8334f916c14d65a171f847d0e4cbc1ef427c"
+    "identical_history_cells_across_splits": 7,
+    "test_episodes_with_history_seen_in_development": 5,
+    "raw_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening400_observability_v1.json",
+    "raw_sha256": "2913cf42a0f859a91844ec6beabb5548e40f34c0feee2bad77eb4195375c9576"
+  },
+  "screening400_model_status": {
+    "status": "EXPLORATORY_EVALUATED",
+    "cohort_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening400_cohort_v1.json",
+    "cohort_sha256": "3a5d0bdb1ba1e7f229966a905dae519bb05e8ddded7892169f3b1505d00a59c6",
+    "training_manifest_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/training_manifest.json",
+    "training_manifest_sha256": "a45d651236b591a9c4648dbbdd912c0a6f3315d291300a71acd9301d5fd58c53",
+    "episodes": 400,
+    "role_counts": {
+      "train": {
+        "episodes": 115,
+        "configurations": 33
+      },
+      "validation": {
+        "episodes": 62,
+        "configurations": 13
+      },
+      "calibration": {
+        "episodes": 48,
+        "configurations": 10
+      },
+      "test": {
+        "episodes": 175,
+        "configurations": 18
+      }
+    },
+    "numerical_variant_counts": {
+      "train": {
+        "LEGACY_SOLVER_ORDER": 112,
+        "SIM5090_ARTICULATION_CONTACT_LAST_V1": 3
+      },
+      "validation": {
+        "LEGACY_SOLVER_ORDER": 47,
+        "SIM5090_ARTICULATION_CONTACT_LAST_V1": 15
+      },
+      "calibration": {
+        "LEGACY_SOLVER_ORDER": 33,
+        "SIM5090_ARTICULATION_CONTACT_LAST_V1": 15
+      },
+      "test": {
+        "LEGACY_SOLVER_ORDER": 42,
+        "SIM5090_ARTICULATION_CONTACT_LAST_V1": 133
+      }
+    },
+    "primary_view": "Left+Right+Body",
+    "method_initialization_summary": [
+      {
+        "method": "M0",
+        "view": "Left+Right+Body",
+        "complete_requested_initializations": true,
+        "evaluated_initializations": 1,
+        "test_episodes": 175,
+        "test_configurations": 18,
+        "tp_mean": 82.0,
+        "tp_std_training_initializations": 0.0,
+        "tn_mean": 0.0,
+        "tn_std_training_initializations": 0.0,
+        "fp_mean": 93.0,
+        "fp_std_training_initializations": 0.0,
+        "fn_mean": 0.0,
+        "fn_std_training_initializations": 0.0,
+        "uncertain_mean": 0.0,
+        "uncertain_std_training_initializations": 0.0,
+        "false_pass_mean": 1.0,
+        "false_pass_std_training_initializations": 0.0,
+        "false_reject_mean": 0.0,
+        "false_reject_std_training_initializations": 0.0,
+        "coverage_mean": 1.0,
+        "coverage_std_training_initializations": 0.0,
+        "balanced_accuracy_mean": 0.5,
+        "balanced_accuracy_std_training_initializations": 0.0,
+        "all_seeds_empirical_test_risk_within_5pct": false,
+        "all_targets_all_seeds_empirical_risk_within_5pct": false,
+        "selection_split": "validation",
+        "all_targets_all_seeds_selection_risk_within_5pct": false,
+        "selection_coverage_mean": 1.0,
+        "selection_balanced_accuracy_mean": 0.5,
+        "parameter_count": 0
+      },
+      {
+        "method": "M1",
+        "view": "Left+Right+Body",
+        "complete_requested_initializations": true,
+        "evaluated_initializations": 5,
+        "test_episodes": 175,
+        "test_configurations": 18,
+        "tp_mean": 75.8,
+        "tp_std_training_initializations": 0.4,
+        "tn_mean": 93.0,
+        "tn_std_training_initializations": 0.0,
+        "fp_mean": 0.0,
+        "fp_std_training_initializations": 0.0,
+        "fn_mean": 1.2,
+        "fn_std_training_initializations": 0.4,
+        "uncertain_mean": 5.0,
+        "uncertain_std_training_initializations": 0.0,
+        "false_pass_mean": 0.0,
+        "false_pass_std_training_initializations": 0.0,
+        "false_reject_mean": 0.014634146341463414,
+        "false_reject_std_training_initializations": 0.004878048780487805,
+        "coverage_mean": 0.9714285714285713,
+        "coverage_std_training_initializations": 1.1102230246251565e-16,
+        "balanced_accuracy_mean": 0.9621951219512195,
+        "balanced_accuracy_std_training_initializations": 0.0024390243902439046,
+        "all_seeds_empirical_test_risk_within_5pct": true,
+        "all_targets_all_seeds_empirical_risk_within_5pct": true,
+        "selection_split": "validation",
+        "all_targets_all_seeds_selection_risk_within_5pct": true,
+        "selection_coverage_mean": 0.9516129032258064,
+        "selection_balanced_accuracy_mean": 0.9494949494949495,
+        "parameter_count": 32627
+      },
+      {
+        "method": "M2",
+        "view": "Left+Right+Body",
+        "complete_requested_initializations": true,
+        "evaluated_initializations": 5,
+        "test_episodes": 175,
+        "test_configurations": 18,
+        "tp_mean": 75.4,
+        "tp_std_training_initializations": 0.8,
+        "tn_mean": 93.0,
+        "tn_std_training_initializations": 0.0,
+        "fp_mean": 0.0,
+        "fp_std_training_initializations": 0.0,
+        "fn_mean": 2.0,
+        "fn_std_training_initializations": 1.5491933384829668,
+        "uncertain_mean": 4.6,
+        "uncertain_std_training_initializations": 2.33238075793812,
+        "false_pass_mean": 0.0,
+        "false_pass_std_training_initializations": 0.0,
+        "false_reject_mean": 0.024390243902439025,
+        "false_reject_std_training_initializations": 0.018892601688816665,
+        "coverage_mean": 0.9737142857142856,
+        "coverage_std_training_initializations": 0.013327890045360674,
+        "balanced_accuracy_mean": 0.9597560975609755,
+        "balanced_accuracy_std_training_initializations": 0.004878048780487809,
+        "all_seeds_empirical_test_risk_within_5pct": false,
+        "all_targets_all_seeds_empirical_risk_within_5pct": false,
+        "selection_split": "validation",
+        "all_targets_all_seeds_selection_risk_within_5pct": false,
+        "selection_coverage_mean": 0.9580645161290324,
+        "selection_balanced_accuracy_mean": 0.9436868686868687,
+        "parameter_count": 89075
+      },
+      {
+        "method": "M3",
+        "view": "Left+Right+Body",
+        "complete_requested_initializations": true,
+        "evaluated_initializations": 5,
+        "test_episodes": 175,
+        "test_configurations": 18,
+        "tp_mean": 75.8,
+        "tp_std_training_initializations": 0.4,
+        "tn_mean": 93.0,
+        "tn_std_training_initializations": 0.0,
+        "fp_mean": 0.0,
+        "fp_std_training_initializations": 0.0,
+        "fn_mean": 1.2,
+        "fn_std_training_initializations": 0.4,
+        "uncertain_mean": 5.0,
+        "uncertain_std_training_initializations": 0.0,
+        "false_pass_mean": 0.0,
+        "false_pass_std_training_initializations": 0.0,
+        "false_reject_mean": 0.014634146341463414,
+        "false_reject_std_training_initializations": 0.004878048780487805,
+        "coverage_mean": 0.9714285714285713,
+        "coverage_std_training_initializations": 1.1102230246251565e-16,
+        "balanced_accuracy_mean": 0.9621951219512195,
+        "balanced_accuracy_std_training_initializations": 0.0024390243902439046,
+        "all_seeds_empirical_test_risk_within_5pct": true,
+        "all_targets_all_seeds_empirical_risk_within_5pct": true,
+        "selection_split": "validation",
+        "all_targets_all_seeds_selection_risk_within_5pct": true,
+        "selection_coverage_mean": 0.9516129032258064,
+        "selection_balanced_accuracy_mean": 0.9494949494949495,
+        "parameter_count": 32627
+      },
+      {
+        "method": "M4",
+        "view": "Left+Right+Body",
+        "complete_requested_initializations": true,
+        "evaluated_initializations": 5,
+        "test_episodes": 175,
+        "test_configurations": 18,
+        "tp_mean": 75.8,
+        "tp_std_training_initializations": 0.4,
+        "tn_mean": 93.0,
+        "tn_std_training_initializations": 0.0,
+        "fp_mean": 0.0,
+        "fp_std_training_initializations": 0.0,
+        "fn_mean": 1.2,
+        "fn_std_training_initializations": 0.4000000000000001,
+        "uncertain_mean": 5.0,
+        "uncertain_std_training_initializations": 0.0,
+        "false_pass_mean": 0.0,
+        "false_pass_std_training_initializations": 0.0,
+        "false_reject_mean": 0.014634146341463414,
+        "false_reject_std_training_initializations": 0.004878048780487805,
+        "coverage_mean": 0.9714285714285713,
+        "coverage_std_training_initializations": 1.1102230246251565e-16,
+        "balanced_accuracy_mean": 0.9621951219512195,
+        "balanced_accuracy_std_training_initializations": 0.0024390243902439046,
+        "all_seeds_empirical_test_risk_within_5pct": true,
+        "all_targets_all_seeds_empirical_risk_within_5pct": true,
+        "selection_split": "validation",
+        "all_targets_all_seeds_selection_risk_within_5pct": true,
+        "selection_coverage_mean": 0.9516129032258064,
+        "selection_balanced_accuracy_mean": 0.9494949494949495,
+        "parameter_count": 32627
+      },
+      {
+        "method": "M5",
+        "view": "Left+Right+Body",
+        "complete_requested_initializations": true,
+        "evaluated_initializations": 5,
+        "test_episodes": 175,
+        "test_configurations": 18,
+        "tp_mean": 76.2,
+        "tp_std_training_initializations": 0.7483314773547882,
+        "tn_mean": 93.0,
+        "tn_std_training_initializations": 0.0,
+        "fp_mean": 0.0,
+        "fp_std_training_initializations": 0.0,
+        "fn_mean": 0.8,
+        "fn_std_training_initializations": 0.7483314773547883,
+        "uncertain_mean": 5.0,
+        "uncertain_std_training_initializations": 0.0,
+        "false_pass_mean": 0.0,
+        "false_pass_std_training_initializations": 0.0,
+        "false_reject_mean": 0.00975609756097561,
+        "false_reject_std_training_initializations": 0.009125993626277907,
+        "coverage_mean": 0.9714285714285713,
+        "coverage_std_training_initializations": 1.1102230246251565e-16,
+        "balanced_accuracy_mean": 0.9646341463414633,
+        "balanced_accuracy_std_training_initializations": 0.004562996813138957,
+        "all_seeds_empirical_test_risk_within_5pct": true,
+        "all_targets_all_seeds_empirical_risk_within_5pct": true,
+        "selection_split": "validation",
+        "all_targets_all_seeds_selection_risk_within_5pct": false,
+        "selection_coverage_mean": 0.9451612903225808,
+        "selection_balanced_accuracy_mean": 0.9381313131313131,
+        "parameter_count": 89075
+      },
+      {
+        "method": "M6",
+        "view": "Left+Right+Body",
+        "complete_requested_initializations": true,
+        "evaluated_initializations": 5,
+        "test_episodes": 175,
+        "test_configurations": 18,
+        "tp_mean": 76.0,
+        "tp_std_training_initializations": 0.6324555320336759,
+        "tn_mean": 93.0,
+        "tn_std_training_initializations": 0.0,
+        "fp_mean": 0.0,
+        "fp_std_training_initializations": 0.0,
+        "fn_mean": 2.0,
+        "fn_std_training_initializations": 1.5491933384829668,
+        "uncertain_mean": 4.0,
+        "uncertain_std_training_initializations": 2.0,
+        "false_pass_mean": 0.0,
+        "false_pass_std_training_initializations": 0.0,
+        "false_reject_mean": 0.024390243902439025,
+        "false_reject_std_training_initializations": 0.018892601688816665,
+        "coverage_mean": 0.9771428571428571,
+        "coverage_std_training_initializations": 0.011428571428571432,
+        "balanced_accuracy_mean": 0.9634146341463413,
+        "balanced_accuracy_std_training_initializations": 0.0038564361709370514,
+        "all_seeds_empirical_test_risk_within_5pct": false,
+        "all_targets_all_seeds_empirical_risk_within_5pct": false,
+        "selection_split": "validation",
+        "all_targets_all_seeds_selection_risk_within_5pct": false,
+        "selection_coverage_mean": 0.9612903225806452,
+        "selection_balanced_accuracy_mean": 0.9436868686868687,
+        "parameter_count": 89075
+      }
+    ],
+    "evaluated_model_jobs": 155,
+    "methods_trained": 6,
+    "evaluated_jobs_by_view": {
+      "Left only": 31,
+      "Left+Right": 31,
+      "Left+Right+Body": 31,
+      "Right only": 31,
+      "Time-order permutation": 31
+    },
+    "asymmetric_test_episodes": 6,
+    "provisional_learning_candidates": [
+      "M1",
+      "M3"
+    ],
+    "primary_metric_tied_top_methods": [
+      "M1",
+      "M3",
+      "M4"
+    ],
+    "statistical_winner_established": false,
+    "observability_audit": {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening400_observability_v1.json",
+      "sha256": "2913cf42a0f859a91844ec6beabb5548e40f34c0feee2bad77eb4195375c9576",
+      "conflicting_history_cells": 6,
+      "episodes_in_conflicting_history_cells": 44,
+      "test_episodes_with_history_seen_in_development": 5,
+      "deterministic_full_coverage_bounds": {
+        "left": {
+          "maximum_correct_at_full_coverage": 387,
+          "episodes": 400,
+          "empirical_accuracy_ceiling": 0.9675
+        },
+        "right": {
+          "maximum_correct_at_full_coverage": 390,
+          "episodes": 400,
+          "empirical_accuracy_ceiling": 0.975
+        },
+        "overall": {
+          "maximum_correct_at_full_coverage": 391,
+          "episodes": 400,
+          "empirical_accuracy_ceiling": 0.9775
+        }
+      }
+    },
+    "selection_split": "validation",
+    "ranking_scope": "Descriptive validation primary-view coverage at each calibration-chosen operating point, requiring all five seeds and all three targets to satisfy empirical validation false-pass/reject <=5%; no population risk guarantee. Candidate selection uses validation only; reserved new test is confirmation only. No test thresholds or candidate selection.",
+    "limitations": [
+      "Training seeds are repeated fits on the same test episodes, not new physical samples.",
+      "Abstentions count against coverage-aware balanced accuracy.",
+      "M0 scores are fixed three-valued decisions; Brier/ECE are not reported as probability calibration.",
+      "Left-then-right action order and unexposed solver caches limit causal interpretation of side differences.",
+      "Physical configuration separation does not guarantee new causal-history tensors. Identical inputs with conflicting labels and cross-split input equivalence are reported separately; no contact truth is added and no difficult label is removed.",
+      "Perfect observed predictions can produce a degenerate bootstrap interval; this does not establish zero population risk. Configuration class counts and assumption-dependent binomial bounds are reported separately in CONFIGURATION_RISK_LIMITS.csv.",
+      "No asymmetric test outcomes means left/right choice cannot be assessed."
+    ],
+    "source_sha256": "bbe64f5729a400d43e87657a543df518615ab60efc244e5df062c6fcd301130e",
+    "raw_results": [
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M0_left_only_0/result.json",
+        "sha256": "dbb157e402496dd2a0ab2182babfd4b831213da5bab5d9a065fc737e932e2841"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M0_left_right_0/result.json",
+        "sha256": "6b1342ed087f57ccb2561c6fc872f169e6b4fdc1386779e15c14f2438ff4a184"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M0_left_right_body_0/result.json",
+        "sha256": "9d99614328bd682de0857d39863ebdbdb330956ff62f043b65f828e699ca0744"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M0_right_only_0/result.json",
+        "sha256": "ebaf0899fc87ecb342bbfe3b18974145639880c67370d04b21df198f79594d50"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M0_time-order_permutation_0/result.json",
+        "sha256": "6e92a6d42a8a26a5d2186ed80f4f70d3daffaa0d55ba9f722f8b0273e24c0014"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M1_left_only_40700/result.json",
+        "sha256": "13026b2cee8ec736eef3289300ba043f8560febf0997f043563bac15505bcf6f"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M1_left_only_40701/result.json",
+        "sha256": "8462b11bd851d32d70164a24b2bf72fd56ac6a3a4a6e53732eb40fee2f013c33"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M1_left_only_40702/result.json",
+        "sha256": "ace91e19673ecbfe65f91164d3a6a6bde194db0f4bcb3cbf0f1e00a7a7bd1cd1"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M1_left_only_40703/result.json",
+        "sha256": "7666abe36d5b924f4bba1d492ba3eb248bd987684e1b162058051bf5a287e3e3"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M1_left_only_40704/result.json",
+        "sha256": "8033f2135e5d8d3bdf98d977332ec4edf20eec03c3a70ba2a2d3006d9396367a"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M1_left_right_40700/result.json",
+        "sha256": "e831792f8b0f727dc80b516a8f9f847b9a36044bc0956fa905d37a59a0affa5f"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M1_left_right_40701/result.json",
+        "sha256": "f9d84f261012c557c958dbb5d1d89dac18089123198a62a51806a35892453cd2"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M1_left_right_40702/result.json",
+        "sha256": "64ba311eafd8140d1239ed2023f22838468878e4888932759c2bce5709e467d1"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M1_left_right_40703/result.json",
+        "sha256": "f0903fa0a88425d319e16ed4d756369a96b7a2bbca114ceda44a40715d122a82"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M1_left_right_40704/result.json",
+        "sha256": "d43aa3118d396ec12fce5e94cd5eb11b14b61318af34b9b6bc2196f2bcc7a718"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M1_left_right_body_40700/result.json",
+        "sha256": "d71ec47d337d9ce2c56ff08fceb32f34d8c3616b15d9d1bcc8c4b2b866be1e86"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M1_left_right_body_40701/result.json",
+        "sha256": "016062b08058e85a37a196dbeff41afea5f2bcbb62ee720680d98e205c1597eb"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M1_left_right_body_40702/result.json",
+        "sha256": "fce6ff57b8944be2433e099855ba7739d584669ff080ddd39fe805bb36f680a8"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M1_left_right_body_40703/result.json",
+        "sha256": "ef31ca0f09d821d26b9774598f28a06f7812c49b06a4cb33ac8b65a8645a50aa"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M1_left_right_body_40704/result.json",
+        "sha256": "201cc52b6a4f2b6bc20495f54d41a6d2a301f5cd93cd8c2c4a81e10cd9d1ea3a"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M1_right_only_40700/result.json",
+        "sha256": "b97bc67f79e28f4151dc99d058aabb66235b82f7617c249077b1331e53473f09"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M1_right_only_40701/result.json",
+        "sha256": "1c6564b175a9671fd6457a7360be2ca1010bb939a67d635a4d60af6dfc6e636e"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M1_right_only_40702/result.json",
+        "sha256": "498b357288a96ea2c666e1386ffa5de424794809de968d2b893b8dc985a2889e"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M1_right_only_40703/result.json",
+        "sha256": "55f1dfd2093b5f0909d636ca9532ccdc64c5eb6f36137081c2f4a1722187bd09"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M1_right_only_40704/result.json",
+        "sha256": "37b083a2adc8d8af55b707c51705f2b1f6002c70f23610f6feff9dc458261479"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M1_time-order_permutation_40700/result.json",
+        "sha256": "1ce7be4ba5708098b5012db42494c7f4b761fc8a77f1b7493aebe28fb53c34f6"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M1_time-order_permutation_40701/result.json",
+        "sha256": "58b8c846559497dcaf8e82693c75fb92a40f842462d22b7dd6414ef7c461e866"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M1_time-order_permutation_40702/result.json",
+        "sha256": "c75a8c48151087d138ff8bdf573b895a04163c7eab07862f182df70e1ec94515"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M1_time-order_permutation_40703/result.json",
+        "sha256": "36c4c50810573ba149e0e6da152cea674a933bddd803a516151b85f537763453"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M1_time-order_permutation_40704/result.json",
+        "sha256": "6f4973b948e1b6d2487eb36d1d63dd2b920e60d348c38804eedd1e163bd3f8df"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M2_left_only_40700/result.json",
+        "sha256": "7e85f9dd03bde0c06a1ad4301710ca685d3d6a96e08bcfdfef7451ce95be5046"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M2_left_only_40701/result.json",
+        "sha256": "64f7f1303e62c3980bdef6ca67bacf76892f64518d201ce4ea320fc0117dd8fe"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M2_left_only_40702/result.json",
+        "sha256": "50f97fd676d0abd828a5b25a9ffc62f64641f93052e7ee868f9e22020463231c"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M2_left_only_40703/result.json",
+        "sha256": "bfee3be02d366a146dca2981a43836ecdfa5fafca4f6028b8281a7e3e68e5da5"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M2_left_only_40704/result.json",
+        "sha256": "07fda49966aee6a9687f84501dbc0059fce4bdd7b8771d0daead5724b76f0f34"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M2_left_right_40700/result.json",
+        "sha256": "989ace75d97d53a582f1a695f43cdf1f90cd7c91b585c8e2590be7c090598e33"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M2_left_right_40701/result.json",
+        "sha256": "a2b7bb369893fcfaccd877c985b80423b832d45df0f8836353b1f65d9af01be3"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M2_left_right_40702/result.json",
+        "sha256": "05ccfb43c989451a4ff27e66aeed77554d4fd8a116932d4646e7f0dfd2c01f50"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M2_left_right_40703/result.json",
+        "sha256": "be98623fde150ac234b21c2b2ec562146e50a5b20e402ebabad4ded79b720281"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M2_left_right_40704/result.json",
+        "sha256": "1165893a3db9766880abdc1e6404dc67a9595b58dabfc0c9999b2b9c92a5634a"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M2_left_right_body_40700/result.json",
+        "sha256": "8b9fb0b163cd440797bccba00ee76e37fac1b5ad8ba560412fa48fe4bc639a4a"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M2_left_right_body_40701/result.json",
+        "sha256": "0e16b3b5f049eb3e7927020d6dbeba26fec8a842d5493802596700a73d9774e0"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M2_left_right_body_40702/result.json",
+        "sha256": "62bd0be9d0d84ac43ac8a4592048aa2d6c1823263c494419c630ed7a7261a5aa"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M2_left_right_body_40703/result.json",
+        "sha256": "24231bdaccb2b394d36e452988771b54b8ec15616e008019a7198a0fcab51ad1"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M2_left_right_body_40704/result.json",
+        "sha256": "eb39517ea631a7fbf5b375bb465daa51d6c0d1ab0cfc0e6cf7912e985c9df82a"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M2_right_only_40700/result.json",
+        "sha256": "546d97d9d6c3d44146702673d7b96abfa5e860f0e559d05809576ebd2a1cef3c"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M2_right_only_40701/result.json",
+        "sha256": "2249008309fd7d2eeb149db878188a9c55d0ad28c0a675ea8b83eef22d726e99"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M2_right_only_40702/result.json",
+        "sha256": "f878c3b1a7d8d1030d02adf5d599d58fcf5c68657ec78a764face9b0fb586c9e"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M2_right_only_40703/result.json",
+        "sha256": "857f818f6a641887443d3d4f001da482ae8eeb7101f6d484fa866be0e7ac042d"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M2_right_only_40704/result.json",
+        "sha256": "ad22b149faafe5538b6d18561f0989451ad7b8b6c6c326e56f11738dbe29b7bf"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M2_time-order_permutation_40700/result.json",
+        "sha256": "967428671ddfc148d019b3c424670cf2c291fd580b12d1d597b1c9e499df068d"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M2_time-order_permutation_40701/result.json",
+        "sha256": "ebdf92b71c4d8b9df92de48e10de2b4869877026afa1c021ef9c772d001370e7"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M2_time-order_permutation_40702/result.json",
+        "sha256": "cb09303820bd92202d194bb01ba3a655fb63f1abe3f7e53a08fd945fced27243"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M2_time-order_permutation_40703/result.json",
+        "sha256": "6e589b401f1a7074b9a1649b7508d1b817ef4e5547098ec12e32c7eb5629c0e5"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M2_time-order_permutation_40704/result.json",
+        "sha256": "1c6c8f1a67addf81aef525c0cf77bbfd23f7ec349650119064f328058ed45fcd"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M3_left_only_40700/result.json",
+        "sha256": "9cd944a79bf57dda21de5437aa4c5b149be51bea1611985e6a9b2107034a9db8"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M3_left_only_40701/result.json",
+        "sha256": "65283f56fca047ff9c3969427588b679dc4103931997f49e0b0fb7a479ab5499"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M3_left_only_40702/result.json",
+        "sha256": "754fb1e8f9f683e0a85654d77ddaa6e45fe1cfb613ccfb4fdd2ab3aac69c5d73"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M3_left_only_40703/result.json",
+        "sha256": "ec440e2642080ebfe0dc07d8495654e4e9d53670e2f4766655ff4c43a71559a4"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M3_left_only_40704/result.json",
+        "sha256": "f46e46497c67b6caff5eff402dfc4f10d52c3c99e7c39ab88f5771d6229873ec"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M3_left_right_40700/result.json",
+        "sha256": "dd483b5b6aa0c5a00c36145b92fab951ff3845191f77b3cd305357180d4eac50"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M3_left_right_40701/result.json",
+        "sha256": "66061204dc979e7fa91196afc64b0baf2c0f801dc7e0d948432b2d4e4898adaf"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M3_left_right_40702/result.json",
+        "sha256": "3e2ca6447356cff8f4b12405661bf06808709a1a2d20437896506e2f6e06d1ac"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M3_left_right_40703/result.json",
+        "sha256": "fd5c46146f1d5b696019d43d98f2b21b897df6a6e2132330d82c4b592ed6ebba"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M3_left_right_40704/result.json",
+        "sha256": "04da79158a49562bc279169fde18c4b714c249daf1ff6c115b7a34724121cc05"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M3_left_right_body_40700/result.json",
+        "sha256": "46b2b48d375af41fc75bf5d2b0ef5d985ef7fa2d039631e23656a3c1a4ae8efa"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M3_left_right_body_40701/result.json",
+        "sha256": "22426d0cab996acb6eaaefe8f01cb6f02c06785b407245d7e700297615d8e521"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M3_left_right_body_40702/result.json",
+        "sha256": "ebbdf303653bbc52b4416ad587faf3a4df21b4cf0f994f7db3a266012d226c07"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M3_left_right_body_40703/result.json",
+        "sha256": "7e85a2c02f4bcca8cf4e88de2cc2e3b027c8c873db5a80ca476208e457569ce2"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M3_left_right_body_40704/result.json",
+        "sha256": "43e45e8783a1fdc2f79625bf1dfaa3cae99e044ac3ae03ff1c9a49a1e4926fef"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M3_right_only_40700/result.json",
+        "sha256": "c1824f43ac5146b659a8cefca1e5791e026ee5ed22ec740594ff25115c3eb30d"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M3_right_only_40701/result.json",
+        "sha256": "a23c61c97d587d79085c473111799d09345e2836f37e000d06ee20ea89f1b0ea"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M3_right_only_40702/result.json",
+        "sha256": "26f599a8477a2878878f8d79fa52ad2be7b403eeb37a663278c9fd3b6647cfc0"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M3_right_only_40703/result.json",
+        "sha256": "b74a4eb453cd33e90e932fad371eaacb5a27697e211f5fc20e549f2ba17b2a45"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M3_right_only_40704/result.json",
+        "sha256": "ba1a4819ce18a25b8b6c23bbdccf5ca72d706872224a96b595a3d5f190d28649"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M3_time-order_permutation_40700/result.json",
+        "sha256": "56d4d6f5c5b6587998e66bbd96a0a899eca70f91896f11a8fa3a5666f445e81e"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M3_time-order_permutation_40701/result.json",
+        "sha256": "2a87cd3585abc263b7dc66ffc95a4c1f0b23ba4782febdaf7550ce3d78291420"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M3_time-order_permutation_40702/result.json",
+        "sha256": "961d572b934affc82c37256a141c3b83bea4ac92486101b5076531dbaf78d75a"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M3_time-order_permutation_40703/result.json",
+        "sha256": "463807af0011531e372303b7e4ec503b97424c87c7b42e62bdfdaad757d38acc"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M3_time-order_permutation_40704/result.json",
+        "sha256": "c60c964f15620a340ba4aaa4a0bc0be16aa2872d59d7e5926049100ada4ad15e"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M4_left_only_40700/result.json",
+        "sha256": "76e5a4c68eb66aeaed6f130088f1ba000b5aecdda6fb1b32bffba357f48e267b"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M4_left_only_40701/result.json",
+        "sha256": "f6820d0d46fd8ea06ad04f3e649b87d2be5ecc582ee3af94a84e42114cb0d59b"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M4_left_only_40702/result.json",
+        "sha256": "02893b9df25a1dcb9f9d5bd9bdaa28f21f002d9b70af905044b2bebb0179626a"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M4_left_only_40703/result.json",
+        "sha256": "d27d9bc46df7c1eb49d2d880fc64d3b661bb50f27cacceb5acc1dff64b98bc5b"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M4_left_only_40704/result.json",
+        "sha256": "f87fc8476dee884861e77e6d61447c7be674e911ab12d53e6faafb1cf780abeb"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M4_left_right_40700/result.json",
+        "sha256": "0d77253ac5973698041943f5c5b9c2568fee04277db5bdf9b713b8b8bbf0b4f6"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M4_left_right_40701/result.json",
+        "sha256": "fab9b7e89aae3cb471b630e29ab5b886c423d7835aed15d14aad1e658b10bc36"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M4_left_right_40702/result.json",
+        "sha256": "b3b795b67ad29556aa8d30de37d4481f4cab5170913bb4defa54decab16121e1"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M4_left_right_40703/result.json",
+        "sha256": "39293a56b7ace17580477eb7901573591b3d674031df1f864f02b3ee398dcaad"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M4_left_right_40704/result.json",
+        "sha256": "c4521a525ac9e50dcfeb41aa0b73be821bf7964fc933a3ffe09e384a92948150"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M4_left_right_body_40700/result.json",
+        "sha256": "92e5147dd031fb2ac8b39bbdbbde471c0b8a0fa0cc0dd8e6686bf8bb48e507e2"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M4_left_right_body_40701/result.json",
+        "sha256": "08b368bac265786b25e57583dfc95217840d3017c13effef2a508af9414b6b9a"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M4_left_right_body_40702/result.json",
+        "sha256": "519f449ce38b465d5f2b4fd47ed8b48cdb0711f68375660a683d0f3519e817a8"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M4_left_right_body_40703/result.json",
+        "sha256": "08c46b6cc1115172e977f998a678d40fee0c122690ae0f845239e23fcd2ec5e5"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M4_left_right_body_40704/result.json",
+        "sha256": "323d3ade6276cc9b5f672ba2cebad56b6c79a74c18ce29f858337dcbf87a0308"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M4_right_only_40700/result.json",
+        "sha256": "53375a3fa21e85f127d0c9da88b20099281db93cb510d5e069aa7eba0d4f8b5c"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M4_right_only_40701/result.json",
+        "sha256": "148008418b5c54de7f0248005e0835592098668a2d2508052466547af35bf784"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M4_right_only_40702/result.json",
+        "sha256": "2b026f03f752495e210c12fda49a59eb7b32499f3eb90b658f312597b1b645d5"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M4_right_only_40703/result.json",
+        "sha256": "67726957c4dad31d29ef109f67b95c6c2b97ed180106baefd09fb722371681a1"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M4_right_only_40704/result.json",
+        "sha256": "b9c75693dcca8622c6e9d15ec9e8efa885082ca3eea017013c4ee2b6a179b9df"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M4_time-order_permutation_40700/result.json",
+        "sha256": "436f923fdbe4133e66ed900b79333e4072ff674b2c3ebd980a9e8a7544b21ca1"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M4_time-order_permutation_40701/result.json",
+        "sha256": "f40bb88b61702f7fcc071eecea471e9629fffd85656b2ab908a4007d89afa3e4"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M4_time-order_permutation_40702/result.json",
+        "sha256": "82543670f87d323df0f111bee54f9339a16439d66470857cdd27146209a4753a"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M4_time-order_permutation_40703/result.json",
+        "sha256": "d581fa12e339a8d7555ad97af8591590af8a50c02b79d56f80a00f1e6cffaf42"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M4_time-order_permutation_40704/result.json",
+        "sha256": "834a5a947564c2e9474874ec20e7a706195c19dd77792b54a09a426d15be688b"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M5_left_only_40700/result.json",
+        "sha256": "2c8f2deef67672e3f7b8505499a0d3793fc9636b5adafb9fde3560ddbdb6e031"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M5_left_only_40701/result.json",
+        "sha256": "cbf4753d8e29b88af31d5bc70b2b61d1ceba80c74d05996c4bb90f0722532e88"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M5_left_only_40702/result.json",
+        "sha256": "b3f3bfe03acd1e19576c3baf0896a67857ca5869bd32fb67e3783d560b2a9911"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M5_left_only_40703/result.json",
+        "sha256": "38d9d4c3d2fd3f1f7792bfee9b0183c26e813c67d88ab9874a46746e5f9145fd"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M5_left_only_40704/result.json",
+        "sha256": "f36f64cbd97503c9a07117b1025841aff2a3edf1e920cad82673406f3821bb3d"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M5_left_right_40700/result.json",
+        "sha256": "9eacd049f3ab7603ffbc0e5ee3f2bae3b9af9643e79fb9e68f4986615ace846f"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M5_left_right_40701/result.json",
+        "sha256": "27662fc6fc1a52a29f011a33cb6cf0aa295548050c6d1d0186e0960688d05c52"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M5_left_right_40702/result.json",
+        "sha256": "40be39b20192c60ed8ef1771fa8015ada91d4f79db699132e9799e1cd49a7bd0"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M5_left_right_40703/result.json",
+        "sha256": "74df9239aa1ac9960717841fbb96f611c346f06b412cef589bd3a3be5384747b"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M5_left_right_40704/result.json",
+        "sha256": "eda93029715165aa5ca2c67b8b806e0a462ef3608bb86cfe611153eb07bc99e0"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M5_left_right_body_40700/result.json",
+        "sha256": "5be12453361ffaa9d6de95abc39e94cfb7dffcb8633f040a1e27a81429117ab9"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M5_left_right_body_40701/result.json",
+        "sha256": "68aafab4b96a6cb608cf31af83c091e56d83638dc0c6052d98736b34c27c9263"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M5_left_right_body_40702/result.json",
+        "sha256": "5cfc04f0428b20754cf37323e82a31ed019f5961e64c138ce7d9ba218feb3b14"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M5_left_right_body_40703/result.json",
+        "sha256": "c9d33a0fc43b3360e5a0d068a7d98477e263fcb0ad868d8483678efa74871a1f"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M5_left_right_body_40704/result.json",
+        "sha256": "bd5323e5f3f3a819ad9f9444339ace7590fd0355e7fd8d2e918fe43e91f79e7c"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M5_right_only_40700/result.json",
+        "sha256": "9f67fab2a0887db853d8eca596e98c89c9059b3267f208378cb32266e5a28efb"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M5_right_only_40701/result.json",
+        "sha256": "683f0cb0f13bbae55582f0e612a1fd72f3b04c6e25e586c39c5b24d75a3deb64"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M5_right_only_40702/result.json",
+        "sha256": "371cc786617be6c6cc79026d3afea9c795aaf2ed8afc65a34262aeb6c6042d4d"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M5_right_only_40703/result.json",
+        "sha256": "e61614a842a9d77c0c38bfcec6d44834a8032a68795be4b13a72667c1a2f61f3"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M5_right_only_40704/result.json",
+        "sha256": "55afca1d25d6e93e6a2c49d7c6077f545744f77e6b64b711d86e2ae45413758a"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M5_time-order_permutation_40700/result.json",
+        "sha256": "1cfa641176ce075ac83a057c302e2eef5a52bb59891e42d8fcb5f0725c3e90de"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M5_time-order_permutation_40701/result.json",
+        "sha256": "d411f7795b6be843676ac92b89173e108cebfcb8cce35f24c3fe9146e62b2a04"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M5_time-order_permutation_40702/result.json",
+        "sha256": "a7d747dd980997d6df80aec7168176a46fd1c7ba5c61707b834fc5c4f9973e1f"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M5_time-order_permutation_40703/result.json",
+        "sha256": "63817c8b68e015b791c91c9f63d37e20105bde82afaabd3c1383d1c65d7b65cb"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M5_time-order_permutation_40704/result.json",
+        "sha256": "715002f9c887ba967af5bf0f8c5a8cfcba358d2c8c2ea5afe45f2b1a5ae7b348"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M6_left_only_40700/result.json",
+        "sha256": "7d57b56e052e33ba5283630c9c2862f80376db5b749035315aab9339cc25e928"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M6_left_only_40701/result.json",
+        "sha256": "374146b2fdf30837801d96518f721817f8d2bf6105e5c0e753c5438ebb20b621"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M6_left_only_40702/result.json",
+        "sha256": "00e9ec0a21d22bb9c99a1efb53745b39cbd08b6e8906c586c47d5344778ebd0f"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M6_left_only_40703/result.json",
+        "sha256": "9b17e6623a2a18e4e4682cb11c929ba0008e6ee14984edbb0ea8c4936ca3b20d"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M6_left_only_40704/result.json",
+        "sha256": "8ffaac1cc0b63368b059d8ba0c4ce84434784fb2bbd3899a62524ca6c9030769"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M6_left_right_40700/result.json",
+        "sha256": "67e3f5c11962e1889ffcaa02a8771c5f75bf62819e2fbc4f83478bc20e401273"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M6_left_right_40701/result.json",
+        "sha256": "37cf004435a96fa2e359c2f0f9b3c4ebbbe7a5f10ee1fa507924b3b691643e03"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M6_left_right_40702/result.json",
+        "sha256": "5aea0a1b81f1df15d5c2bed51e7cd5f192beead735c2f9b99d74b131228b3b7b"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M6_left_right_40703/result.json",
+        "sha256": "f4982d70eaf142c0cb65f130f821e997903c42954a956af35aea1280928c9996"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M6_left_right_40704/result.json",
+        "sha256": "282fece142a8c40941545308ccf25dc74ba331af0b8f74c476461271482a86ee"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M6_left_right_body_40700/result.json",
+        "sha256": "ecf83b25127c311c1bdc3c8f8987fb4f24cd9584f03bc1a9056c7691258f15dc"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M6_left_right_body_40701/result.json",
+        "sha256": "e58daf78418a4d314b87659af6658e113288c6790a52e94f639b114d4afd78d9"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M6_left_right_body_40702/result.json",
+        "sha256": "0227be83d52fed24f5c7e5cb8995b04051a6a0be2c849004e9092b3b12177b71"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M6_left_right_body_40703/result.json",
+        "sha256": "d6a5155187bffa7ae2d90432c5af2dc2915d6278fb9b0227308afef77dc82bf8"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M6_left_right_body_40704/result.json",
+        "sha256": "1fc878248f116efb536163f29c8658f84c321e814ba78be2d07770ece224116f"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M6_right_only_40700/result.json",
+        "sha256": "2abbde7f810e199169c6f937d5ca12962ee2baea4d62baee0b79850e5efb5e1b"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M6_right_only_40701/result.json",
+        "sha256": "6de822c20de9a37fb7c0a4fbace08819c0eacf9ed6439f633337648675ed2baf"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M6_right_only_40702/result.json",
+        "sha256": "42a1c0e979e6b5e4bb55274a1cdab652b25705fe6a050a3155cd8724b32225d5"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M6_right_only_40703/result.json",
+        "sha256": "87da220fc569b8cd2bb203c4ebe403b20a9fc7238d439b9eea5cfee18b6417fb"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M6_right_only_40704/result.json",
+        "sha256": "1e864b4ec799c6c1708c16ea0f5f3dcf0f98839848889fbbebdd6a89ddf56c76"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M6_time-order_permutation_40700/result.json",
+        "sha256": "6863eac8d847de6dc625a1c1f0bb9d7df4bb456267159e2a6a70752b6c97b48a"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M6_time-order_permutation_40701/result.json",
+        "sha256": "f776164f1e5b3509fe75c82cd1dd055cd4bae55dcc95533b99f22eb47ca9e3f7"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M6_time-order_permutation_40702/result.json",
+        "sha256": "e0c245e9f2a3525ae69c9280b975e06323bee69234801f1e8741e4fba1fb3cd5"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M6_time-order_permutation_40703/result.json",
+        "sha256": "57cf3252537faa6124fb551ffac6af62d1e6ed4a487a0f0671dc88c4a837995e"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening/screening400_v1/M6_time-order_permutation_40704/result.json",
+        "sha256": "93f5c44b59c978951ffab298dd612533e5b8eb91e3f19bbe19c8c148043c23c7"
+      }
+    ]
   },
   "recovery_native_readback": {
     "raw_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/recovery_native_reopen04.json",
@@ -1332,7 +2299,5 @@
     "source_sha256": "71f49829bcd5c66a943eedf842761c910d8f264fd3af7634d2a5e3a0e4561277",
     "runs_reopened": 30,
     "scope": "CPU USD attribute readback, not a physics acceptance or portable full asset reconstruction. CPU resolver may not resolve remote Ground or three pre-existing sensor visual references. Actual physics labels and all failed branches remain unchanged."
-  },
-  "aggregate_fields_last_rebuilt_utc": "2026-11-12T10:44:13Z",
-  "live_update_scope": "Current complete labels, groups, queue and launch budgets. Other aggregate fields retain aggregate_fields_last_rebuilt_utc until the full reporter runs."
+  }
 }

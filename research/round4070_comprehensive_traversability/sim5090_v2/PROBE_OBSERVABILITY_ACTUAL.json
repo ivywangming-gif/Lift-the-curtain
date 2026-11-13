@@ -1,35 +1,35 @@
 {
   "schema": "round4070-g.sim5090.observability.v1",
-  "episodes": 235,
-  "distinct_model_history_tensors": 196,
+  "episodes": 400,
+  "distinct_model_history_tensors": 361,
   "conflicting_history_cells": 6,
   "episodes_in_conflicting_history_cells": 44,
   "deterministic_full_coverage_bounds": {
     "left": {
-      "maximum_correct_at_full_coverage": 222,
-      "episodes": 235,
-      "empirical_accuracy_ceiling": 0.9446808510638298
+      "maximum_correct_at_full_coverage": 387,
+      "episodes": 400,
+      "empirical_accuracy_ceiling": 0.9675
     },
     "right": {
-      "maximum_correct_at_full_coverage": 225,
-      "episodes": 235,
-      "empirical_accuracy_ceiling": 0.9574468085106383
+      "maximum_correct_at_full_coverage": 390,
+      "episodes": 400,
+      "empirical_accuracy_ceiling": 0.975
     },
     "overall": {
-      "maximum_correct_at_full_coverage": 226,
-      "episodes": 235,
-      "empirical_accuracy_ceiling": 0.9617021276595744
+      "maximum_correct_at_full_coverage": 391,
+      "episodes": 400,
+      "empirical_accuracy_ceiling": 0.9775
     }
   },
-  "test_history_novelty_status": "NOT_YET_FROZEN",
+  "test_history_novelty_status": "COHORT_ROLES_AUDITED",
   "episodes_with_recorded_native_force_in_history": 0,
   "episodes_with_first_native_probe_force_after_cutoff": 8,
   "contact_timing_scope": "Diagnostic rigid native contact records only; this does not measure all deformable interactions. Zero rigid-force records do not imply zero cloth or proprioceptive information. Contact truth never enters model inputs. The frozen common cutoff is retained, including its exclusion of STOP/retract samples.",
-  "cohort_sha256": null,
+  "cohort_sha256": "3a5d0bdb1ba1e7f229966a905dae519bb05e8ddded7892169f3b1505d00a59c6",
   "source_sha256": "16d74fa96f530c4a6247d99c6f7f0439820527a6eaf130e9fd26206d9f34c962",
   "scope": "Float32 neural histories before train-only normalization/clipping, with invalid values masked, validity masks and ordered feature contracts. Equal hashes imply equal inputs for the same view; clipping can collapse additional distinct histories. no scene, outcome, contact truth or followup input is added. Labels are not changed. Ceilings describe this empirical multiset for deterministic full-coverage decisions, not population risk or an assertion that different histories are informative. Abstention can avoid errors at reduced coverage. Equal histories across configurations are not evidence of independent proprioceptive information or bilateral benefit. Configuration-disjoint test results are not automatically novel-history results; shared input histories across roles are listed without moving or excluding episodes.",
-  "identical_history_cells_across_splits": 0,
-  "test_episodes_with_history_seen_in_development": 0,
-  "raw_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/probe_observability_checkpoint235_orderpilot1.json",
-  "raw_sha256": "713d51f0cf2df1fe33c4c8bae15c8334f916c14d65a171f847d0e4cbc1ef427c"
+  "identical_history_cells_across_splits": 7,
+  "test_episodes_with_history_seen_in_development": 5,
+  "raw_path": "outputs/round4070_comprehensive_traversability/sim5090_v2/screening400_observability_v1.json",
+  "raw_sha256": "2913cf42a0f859a91844ec6beabb5548e40f34c0feee2bad77eb4195375c9576"
 }
