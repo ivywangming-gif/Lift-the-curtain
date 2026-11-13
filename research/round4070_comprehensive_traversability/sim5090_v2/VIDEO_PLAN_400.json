@@ -1,0 +1,1458 @@
+[
+  {
+    "run_id": "paired_confirm185_open_s1_recovery1",
+    "scene_id": "BI_A01_BASIC_CLOTH",
+    "split": "test",
+    "labels": {
+      "left": "PASSABLE",
+      "right": "PASSABLE",
+      "overall": "PASSABLE"
+    },
+    "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/g1/paired_confirm185_open_s1_recovery1",
+    "output": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/basic_cloth_passable",
+    "reason": "ordinary curtain PASSABLE",
+    "has_usd": true,
+    "has_bilateral": true,
+    "has_cloth": true,
+    "annotation": {
+      "annotated_views": {
+        "front": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/basic_cloth_passable/front_annotated.mp4"
+        },
+        "side": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/basic_cloth_passable/side_annotated.mp4"
+        },
+        "hand_closeup": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/basic_cloth_passable/hand_closeup_annotated.mp4"
+        }
+      },
+      "combined": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/basic_cloth_passable/combined.mp4",
+      "frames": 241,
+      "probe_start_s": 7.0,
+      "stop_retract_s": 15.0,
+      "legal_cutoff_s": 12.0,
+      "label_and_prediction_display_rule": "hidden before min(probe onset + 5s, first coordinated_retract)",
+      "decode_quality": {
+        "front_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/basic_cloth_passable/front_annotated.mp4",
+          "sha256": "8235dcee714711d8eab1a7fd29f2aac37c961400fdafd667dd343995b9fd8cb4",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "side_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/basic_cloth_passable/side_annotated.mp4",
+          "sha256": "21aa1ac134c290480032970fd7c9a8ad710d8a31014971e16ca5452498f6e234",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "hand_closeup_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/basic_cloth_passable/hand_closeup_annotated.mp4",
+          "sha256": "b1046533ece029c8a60886b738d32178b6a510dabc8ace2e4f20639eeaa19a52",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "combined": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/basic_cloth_passable/combined.mp4",
+          "sha256": "844711b5931886365810ca2f9f003e2c3f0d8c7d1a7d3b0cc4de554b207432c6",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            1920,
+            1440
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        }
+      }
+    }
+  },
+  {
+    "run_id": "paired_board_s1_v1",
+    "scene_id": "BI_A02_RIGID_BOARD",
+    "split": "train",
+    "labels": {
+      "left": "BLOCKED",
+      "right": "BLOCKED",
+      "overall": "BLOCKED"
+    },
+    "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/g1/paired_board_s1_v1",
+    "output": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/rigid_board_blocked",
+    "reason": "rigid board BLOCKED and E1 false-pass family",
+    "has_usd": true,
+    "has_bilateral": true,
+    "has_cloth": false,
+    "annotation": {
+      "annotated_views": {
+        "front": {
+          "frames": 215,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/rigid_board_blocked/front_annotated.mp4"
+        },
+        "side": {
+          "frames": 215,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/rigid_board_blocked/side_annotated.mp4"
+        },
+        "hand_closeup": {
+          "frames": 215,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/rigid_board_blocked/hand_closeup_annotated.mp4"
+        }
+      },
+      "combined": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/rigid_board_blocked/combined.mp4",
+      "frames": 215,
+      "probe_start_s": 7.0,
+      "stop_retract_s": 12.41,
+      "legal_cutoff_s": 12.0,
+      "label_and_prediction_display_rule": "hidden before min(probe onset + 5s, first coordinated_retract)",
+      "decode_quality": {
+        "front_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/rigid_board_blocked/front_annotated.mp4",
+          "sha256": "a517d5fb6bbd85ac776a8271f3fe660a4117170f27f778dd4baf4042b527eea2",
+          "frames": 215,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "side_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/rigid_board_blocked/side_annotated.mp4",
+          "sha256": "69a581d4dfc854e3af93143fa74a9293a513baa3636ec26004dc4561b53b2a69",
+          "frames": 215,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "hand_closeup_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/rigid_board_blocked/hand_closeup_annotated.mp4",
+          "sha256": "4d27bdb4aee805e1d9712f2e78f690d82983d9de2e168383ca916ebfe2a5a62c",
+          "frames": 215,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "combined": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/rigid_board_blocked/combined.mp4",
+          "sha256": "465cf8222d00cc0166c76223e320a6a88add2c0398d982120120006b791bcee2",
+          "frames": 215,
+          "fps": 10.0,
+          "dimensions": [
+            1920,
+            1440
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        }
+      }
+    }
+  },
+  {
+    "run_id": "paired_confirm195_wall_s1_recovery1",
+    "scene_id": "BI_B_WALL_04CM",
+    "split": "test",
+    "labels": {
+      "left": "BLOCKED",
+      "right": "BLOCKED",
+      "overall": "BLOCKED"
+    },
+    "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/g1/paired_confirm195_wall_s1_recovery1",
+    "output": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_confirm195_wall_s1_recovery1",
+    "reason": "hidden wall 4 cm BLOCKED; held-out E1 false-pass example",
+    "has_usd": true,
+    "has_bilateral": true,
+    "has_cloth": true,
+    "annotation": {
+      "annotated_views": {
+        "front": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_confirm195_wall_s1_recovery1/front_annotated.mp4"
+        },
+        "side": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_confirm195_wall_s1_recovery1/side_annotated.mp4"
+        },
+        "hand_closeup": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_confirm195_wall_s1_recovery1/hand_closeup_annotated.mp4"
+        }
+      },
+      "combined": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_confirm195_wall_s1_recovery1/combined.mp4",
+      "frames": 241,
+      "probe_start_s": 7.0,
+      "stop_retract_s": 15.0,
+      "legal_cutoff_s": 12.0,
+      "label_and_prediction_display_rule": "hidden before min(probe onset + 5s, first coordinated_retract)",
+      "decode_quality": {
+        "front_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_confirm195_wall_s1_recovery1/front_annotated.mp4",
+          "sha256": "69c4e438e0dbe1c330a1d480fb9cabff4a94b835057888b2c7aa10c827747a3f",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "side_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_confirm195_wall_s1_recovery1/side_annotated.mp4",
+          "sha256": "b8f80cdb68efaf6fcc4f12f6c2fddbc3e5fee1f837e9656b6bc766bd561731a1",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "hand_closeup_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_confirm195_wall_s1_recovery1/hand_closeup_annotated.mp4",
+          "sha256": "ee362455e91c9da29dfa15f00228433eb00bd3f77fdbcc59409cda5cec062e28",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "combined": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_confirm195_wall_s1_recovery1/combined.mp4",
+          "sha256": "094101f5da8cad32fc1fe9de7df7fd841966f820160bff9da62723200a812656",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            1920,
+            1440
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        }
+      }
+    }
+  },
+  {
+    "run_id": "paired_lateral06_left_s1_certv3",
+    "scene_id": "BI_B_WALL_06CM",
+    "split": "train",
+    "labels": {
+      "left": "BLOCKED",
+      "right": "PASSABLE",
+      "overall": "PASSABLE"
+    },
+    "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/g1/paired_lateral06_left_s1_certv3",
+    "output": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_lateral06_left_s1_certv3",
+    "reason": "hidden wall 6 cm, left/right asymmetric",
+    "has_usd": true,
+    "has_bilateral": true,
+    "has_cloth": true,
+    "annotation": {
+      "annotated_views": {
+        "front": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_lateral06_left_s1_certv3/front_annotated.mp4"
+        },
+        "side": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_lateral06_left_s1_certv3/side_annotated.mp4"
+        },
+        "hand_closeup": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_lateral06_left_s1_certv3/hand_closeup_annotated.mp4"
+        }
+      },
+      "combined": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_lateral06_left_s1_certv3/combined.mp4",
+      "frames": 241,
+      "probe_start_s": 7.0,
+      "stop_retract_s": 15.0,
+      "legal_cutoff_s": 12.0,
+      "label_and_prediction_display_rule": "hidden before min(probe onset + 5s, first coordinated_retract)",
+      "decode_quality": {
+        "front_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_lateral06_left_s1_certv3/front_annotated.mp4",
+          "sha256": "aacaccf51d0a660fb654c3b5b839c7cfdf2da6a08c853b981e611fef26ae38f1",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "side_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_lateral06_left_s1_certv3/side_annotated.mp4",
+          "sha256": "9fad1122c6c78ad74f20ff4f00911bc7c3b7273a5cd13e4006687328aa25b4bd",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "hand_closeup_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_lateral06_left_s1_certv3/hand_closeup_annotated.mp4",
+          "sha256": "dd984fd57adb3f428f4aa7bd649b24f96ac6f70a7ab3d2fc2c968cc7ea4c51ad",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "combined": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_lateral06_left_s1_certv3/combined.mp4",
+          "sha256": "6b0d056ed9658b1e5818e8a4e368d65746bd8fd7258df990156abf971dfe7e50",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            1920,
+            1440
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        }
+      }
+    }
+  },
+  {
+    "run_id": "paired_lateral08_left_s1_certv3",
+    "scene_id": "BI_B_WALL_08CM",
+    "split": "validation",
+    "labels": {
+      "left": "BLOCKED",
+      "right": "PASSABLE",
+      "overall": "PASSABLE"
+    },
+    "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/g1/paired_lateral08_left_s1_certv3",
+    "output": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_lateral08_left_s1_certv3",
+    "reason": "hidden wall 8 cm, left/right asymmetric",
+    "has_usd": true,
+    "has_bilateral": true,
+    "has_cloth": true,
+    "annotation": {
+      "annotated_views": {
+        "front": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_lateral08_left_s1_certv3/front_annotated.mp4"
+        },
+        "side": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_lateral08_left_s1_certv3/side_annotated.mp4"
+        },
+        "hand_closeup": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_lateral08_left_s1_certv3/hand_closeup_annotated.mp4"
+        }
+      },
+      "combined": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_lateral08_left_s1_certv3/combined.mp4",
+      "frames": 241,
+      "probe_start_s": 7.0,
+      "stop_retract_s": 15.0,
+      "legal_cutoff_s": 12.0,
+      "label_and_prediction_display_rule": "hidden before min(probe onset + 5s, first coordinated_retract)",
+      "decode_quality": {
+        "front_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_lateral08_left_s1_certv3/front_annotated.mp4",
+          "sha256": "6848f218c0d725d152a8317cde10110d1af581eb34919a9612b432d1f468f7f2",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "side_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_lateral08_left_s1_certv3/side_annotated.mp4",
+          "sha256": "077171b9fc761f875a01e0940fab6da14077d525b528021d2d5fb0d3f6fd42cc",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "hand_closeup_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_lateral08_left_s1_certv3/hand_closeup_annotated.mp4",
+          "sha256": "64112ed9de4a07a1816abf060eec3d85fec99124b84de9194c36f880b8968b46",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "combined": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_lateral08_left_s1_certv3/combined.mp4",
+          "sha256": "069fa4d94178640244a5b6ebf02079d9f625756a2953b11e1e31cc22fa5731bf",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            1920,
+            1440
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        }
+      }
+    }
+  },
+  {
+    "run_id": "paired_edge_left_s1_recovery1",
+    "scene_id": "BI_C_LEFT_EDGE_FIXED",
+    "split": "train",
+    "labels": {
+      "left": "PASSABLE",
+      "right": "PASSABLE",
+      "overall": "PASSABLE"
+    },
+    "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/g1/paired_edge_left_s1_recovery1",
+    "output": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_edge_left_s1_recovery1",
+    "reason": "left-edge fixed curtain",
+    "has_usd": true,
+    "has_bilateral": true,
+    "has_cloth": true,
+    "annotation": {
+      "annotated_views": {
+        "front": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_edge_left_s1_recovery1/front_annotated.mp4"
+        },
+        "side": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_edge_left_s1_recovery1/side_annotated.mp4"
+        },
+        "hand_closeup": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_edge_left_s1_recovery1/hand_closeup_annotated.mp4"
+        }
+      },
+      "combined": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_edge_left_s1_recovery1/combined.mp4",
+      "frames": 241,
+      "probe_start_s": 7.0,
+      "stop_retract_s": 15.0,
+      "legal_cutoff_s": 12.0,
+      "label_and_prediction_display_rule": "hidden before min(probe onset + 5s, first coordinated_retract)",
+      "decode_quality": {
+        "front_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_edge_left_s1_recovery1/front_annotated.mp4",
+          "sha256": "05a73808319f4e53d9a61db161bed0e6c3bc065e4615ebf769064757d67e8cf3",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "side_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_edge_left_s1_recovery1/side_annotated.mp4",
+          "sha256": "fbf5be46e330dc8e487eeb093553b545854ce821cae06ecc3c948254ca2e1c73",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "hand_closeup_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_edge_left_s1_recovery1/hand_closeup_annotated.mp4",
+          "sha256": "82e0e52d13b201a88ba131d74299bd3e343c322c97b14fcd0efd85fc8963d11b",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "combined": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_edge_left_s1_recovery1/combined.mp4",
+          "sha256": "316c2a35a970c98d869f98a14e9384205b7c9004edbd3b9a599ec44ad6a96b12",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            1920,
+            1440
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        }
+      }
+    }
+  },
+  {
+    "run_id": "paired_edge_right_s1_recovery1",
+    "scene_id": "BI_C_RIGHT_EDGE_FIXED",
+    "split": "train",
+    "labels": {
+      "left": "PASSABLE",
+      "right": "PASSABLE",
+      "overall": "PASSABLE"
+    },
+    "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/g1/paired_edge_right_s1_recovery1",
+    "output": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_edge_right_s1_recovery1",
+    "reason": "right-edge fixed curtain",
+    "has_usd": true,
+    "has_bilateral": true,
+    "has_cloth": true,
+    "annotation": {
+      "annotated_views": {
+        "front": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_edge_right_s1_recovery1/front_annotated.mp4"
+        },
+        "side": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_edge_right_s1_recovery1/side_annotated.mp4"
+        },
+        "hand_closeup": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_edge_right_s1_recovery1/hand_closeup_annotated.mp4"
+        }
+      },
+      "combined": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_edge_right_s1_recovery1/combined.mp4",
+      "frames": 241,
+      "probe_start_s": 7.0,
+      "stop_retract_s": 15.0,
+      "legal_cutoff_s": 12.0,
+      "label_and_prediction_display_rule": "hidden before min(probe onset + 5s, first coordinated_retract)",
+      "decode_quality": {
+        "front_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_edge_right_s1_recovery1/front_annotated.mp4",
+          "sha256": "a9da938e6a5904f98b02396bf170ea5501a43b629665b5532408e87ddfa7d87b",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "side_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_edge_right_s1_recovery1/side_annotated.mp4",
+          "sha256": "ed43745029127a9bb3f3b75a0be81939d3575b048ffba9a407126838a77c43ef",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "hand_closeup_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_edge_right_s1_recovery1/hand_closeup_annotated.mp4",
+          "sha256": "cf79e887d91cecd6d39021e3033da5b1bbcd7719c6d9e2469cb99431f6996723",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "combined": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_edge_right_s1_recovery1/combined.mp4",
+          "sha256": "85b97a22c73e846c5e8060555408e95d510473473efc22c0a566e52999c73ab4",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            1920,
+            1440
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        }
+      }
+    }
+  },
+  {
+    "run_id": "paired_bend_high_s1_v1",
+    "scene_id": "BI_D_BEND_HIGH",
+    "split": "train",
+    "labels": {
+      "left": "PASSABLE",
+      "right": "PASSABLE",
+      "overall": "PASSABLE"
+    },
+    "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/g1/paired_bend_high_s1_v1",
+    "output": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_bend_high_s1_v1",
+    "reason": "weight/shape randomized family: bend high",
+    "has_usd": true,
+    "has_bilateral": true,
+    "has_cloth": true,
+    "annotation": {
+      "annotated_views": {
+        "front": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_bend_high_s1_v1/front_annotated.mp4"
+        },
+        "side": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_bend_high_s1_v1/side_annotated.mp4"
+        },
+        "hand_closeup": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_bend_high_s1_v1/hand_closeup_annotated.mp4"
+        }
+      },
+      "combined": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_bend_high_s1_v1/combined.mp4",
+      "frames": 241,
+      "probe_start_s": 7.0,
+      "stop_retract_s": 15.0,
+      "legal_cutoff_s": 12.0,
+      "label_and_prediction_display_rule": "hidden before min(probe onset + 5s, first coordinated_retract)",
+      "decode_quality": {
+        "front_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_bend_high_s1_v1/front_annotated.mp4",
+          "sha256": "b78ffe83f2371d5068d14d893a9655a2161a1c5bad3bc9916bdcbd20ac4f2891",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "side_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_bend_high_s1_v1/side_annotated.mp4",
+          "sha256": "be947a2239a7bc6245b6299494cfdbbeeb185af4610f912a544b762285af3d6f",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "hand_closeup_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_bend_high_s1_v1/hand_closeup_annotated.mp4",
+          "sha256": "6abb73db41b9372a8fe6f8434d1d9abdef8d12950bf8beafaf99063beaab61fd",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "combined": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_bend_high_s1_v1/combined.mp4",
+          "sha256": "7c19adfddd6f77341dd3f5a0830dbc8853c06f6f372542e3360b8192518efe04",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            1920,
+            1440
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        }
+      }
+    }
+  },
+  {
+    "run_id": "paired_damping_high_s1_v1",
+    "scene_id": "BI_D_DAMPING_HIGH",
+    "split": "train",
+    "labels": {
+      "left": "PASSABLE",
+      "right": "PASSABLE",
+      "overall": "PASSABLE"
+    },
+    "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/g1/paired_damping_high_s1_v1",
+    "output": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_damping_high_s1_v1",
+    "reason": "weight/shape randomized family: damping high",
+    "has_usd": true,
+    "has_bilateral": true,
+    "has_cloth": true,
+    "annotation": {
+      "annotated_views": {
+        "front": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_damping_high_s1_v1/front_annotated.mp4"
+        },
+        "side": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_damping_high_s1_v1/side_annotated.mp4"
+        },
+        "hand_closeup": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_damping_high_s1_v1/hand_closeup_annotated.mp4"
+        }
+      },
+      "combined": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_damping_high_s1_v1/combined.mp4",
+      "frames": 241,
+      "probe_start_s": 7.0,
+      "stop_retract_s": 15.0,
+      "legal_cutoff_s": 12.0,
+      "label_and_prediction_display_rule": "hidden before min(probe onset + 5s, first coordinated_retract)",
+      "decode_quality": {
+        "front_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_damping_high_s1_v1/front_annotated.mp4",
+          "sha256": "e170d43f32ebd526eb4b1a15a5c6e41d0404abea74de02b3801eeb01a1431e4b",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "side_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_damping_high_s1_v1/side_annotated.mp4",
+          "sha256": "b34362bacfbb642386b87dfe05efb793315d961aefad28e6de01b3fa97eefeab",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "hand_closeup_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_damping_high_s1_v1/hand_closeup_annotated.mp4",
+          "sha256": "f645e33ae4700797694cc21b767a5521df63453d57da3cbc5b02ab0056f4ca89",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "combined": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_damping_high_s1_v1/combined.mp4",
+          "sha256": "b3d1e01ea37eea091d10af86ccce2974a66a614bb39b6868517052522edb9ec0",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            1920,
+            1440
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        }
+      }
+    }
+  },
+  {
+    "run_id": "paired_friction_high_s1_v1",
+    "scene_id": "BI_D_FRICTION_HIGH",
+    "split": "validation",
+    "labels": {
+      "left": "PASSABLE",
+      "right": "PASSABLE",
+      "overall": "PASSABLE"
+    },
+    "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/g1/paired_friction_high_s1_v1",
+    "output": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_friction_high_s1_v1",
+    "reason": "weight/shape randomized family: friction high",
+    "has_usd": true,
+    "has_bilateral": true,
+    "has_cloth": true,
+    "annotation": {
+      "annotated_views": {
+        "front": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_friction_high_s1_v1/front_annotated.mp4"
+        },
+        "side": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_friction_high_s1_v1/side_annotated.mp4"
+        },
+        "hand_closeup": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_friction_high_s1_v1/hand_closeup_annotated.mp4"
+        }
+      },
+      "combined": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_friction_high_s1_v1/combined.mp4",
+      "frames": 241,
+      "probe_start_s": 7.0,
+      "stop_retract_s": 15.0,
+      "legal_cutoff_s": 12.0,
+      "label_and_prediction_display_rule": "hidden before min(probe onset + 5s, first coordinated_retract)",
+      "decode_quality": {
+        "front_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_friction_high_s1_v1/front_annotated.mp4",
+          "sha256": "4f955fedb7bf47433ec36c8dea82c275f69c5e519f8a1f2f2756840adf9206b9",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "side_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_friction_high_s1_v1/side_annotated.mp4",
+          "sha256": "709213cb6caab6427604311d5fa46ecd0ec6204d4fbc7be8b1da5cef37da7bc1",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "hand_closeup_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_friction_high_s1_v1/hand_closeup_annotated.mp4",
+          "sha256": "7bfbda93cdf4d761affed54cdaba1182517dddc27cfdd29c90fc8e8a980a8c70",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "combined": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_friction_high_s1_v1/combined.mp4",
+          "sha256": "1863c2407ba531ca6274794c63428989690360f397b535651fd4b1a19bd92443",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            1920,
+            1440
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        }
+      }
+    }
+  },
+  {
+    "run_id": "paired_stretch_high_s1_tracev2",
+    "scene_id": "BI_D_STRETCH_HIGH",
+    "split": "train",
+    "labels": {
+      "left": "PASSABLE",
+      "right": "PASSABLE",
+      "overall": "PASSABLE"
+    },
+    "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/g1/paired_stretch_high_s1_tracev2",
+    "output": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_stretch_high_s1_tracev2",
+    "reason": "weight/shape randomized family: stretch high",
+    "has_usd": true,
+    "has_bilateral": true,
+    "has_cloth": true,
+    "annotation": {
+      "annotated_views": {
+        "front": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_stretch_high_s1_tracev2/front_annotated.mp4"
+        },
+        "side": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_stretch_high_s1_tracev2/side_annotated.mp4"
+        },
+        "hand_closeup": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_stretch_high_s1_tracev2/hand_closeup_annotated.mp4"
+        }
+      },
+      "combined": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_stretch_high_s1_tracev2/combined.mp4",
+      "frames": 241,
+      "probe_start_s": 7.0,
+      "stop_retract_s": 15.0,
+      "legal_cutoff_s": 12.0,
+      "label_and_prediction_display_rule": "hidden before min(probe onset + 5s, first coordinated_retract)",
+      "decode_quality": {
+        "front_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_stretch_high_s1_tracev2/front_annotated.mp4",
+          "sha256": "840de2219bf10496daa97cfc8c63385502177b3763a6e7d038a877d9628048d1",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "side_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_stretch_high_s1_tracev2/side_annotated.mp4",
+          "sha256": "2612d73872cffd99ef55b66cd9b20b10c7e7d3c561f1280b845429ad7603d4e1",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "hand_closeup_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_stretch_high_s1_tracev2/hand_closeup_annotated.mp4",
+          "sha256": "3a7a61e10a3ecefb8ea7464dcc2ccb88f81b26650d62bfb511c59a682f2d5cf1",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "combined": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_stretch_high_s1_tracev2/combined.mp4",
+          "sha256": "633cfb27acb52a9d23f84cedd5226f91ed50370b2c593c2ea656b88e4edc1a98",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            1920,
+            1440
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        }
+      }
+    }
+  },
+  {
+    "run_id": "paired_mesh_s1_v2",
+    "scene_id": "BI_E_OPEN_MESH_PROXY",
+    "split": "train",
+    "labels": {
+      "left": "PASSABLE",
+      "right": "PASSABLE",
+      "overall": "PASSABLE"
+    },
+    "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/g1/paired_mesh_s1_v2",
+    "output": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_mesh_s1_v2",
+    "reason": "mesh proxy",
+    "has_usd": true,
+    "has_bilateral": true,
+    "has_cloth": true,
+    "annotation": {
+      "annotated_views": {
+        "front": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_mesh_s1_v2/front_annotated.mp4"
+        },
+        "side": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_mesh_s1_v2/side_annotated.mp4"
+        },
+        "hand_closeup": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_mesh_s1_v2/hand_closeup_annotated.mp4"
+        }
+      },
+      "combined": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_mesh_s1_v2/combined.mp4",
+      "frames": 241,
+      "probe_start_s": 7.0,
+      "stop_retract_s": 15.0,
+      "legal_cutoff_s": 12.0,
+      "label_and_prediction_display_rule": "hidden before min(probe onset + 5s, first coordinated_retract)",
+      "decode_quality": {
+        "front_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_mesh_s1_v2/front_annotated.mp4",
+          "sha256": "eb34a1f4964291776c297f3cacfec4c783b20f31a767957703d154da4515f97d",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "side_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_mesh_s1_v2/side_annotated.mp4",
+          "sha256": "eca47fddb35e429e8f98005b4388b8772ff91b2f9e6512142ff208544a358f9d",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "hand_closeup_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_mesh_s1_v2/hand_closeup_annotated.mp4",
+          "sha256": "765bd32683b2e4c4d94d91ddd80a3a1053f24ede11e7bc4d7fee48be93559d4f",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "combined": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_mesh_s1_v2/combined.mp4",
+          "sha256": "02e6bc6fba9bd461bfc56a7c895185e6c906ceed02d7082b55a5041deb6395b8",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            1920,
+            1440
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        }
+      }
+    }
+  },
+  {
+    "run_id": "paired_pvc_rest_s1_v1",
+    "scene_id": "BI_E_PVC_INDEPENDENT_PROXY",
+    "split": "calibration",
+    "labels": {
+      "left": "PASSABLE",
+      "right": "PASSABLE",
+      "overall": "PASSABLE"
+    },
+    "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/g1/paired_pvc_rest_s1_v1",
+    "output": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_pvc_rest_s1_v1",
+    "reason": "PVC proxy",
+    "has_usd": true,
+    "has_bilateral": true,
+    "has_cloth": true,
+    "annotation": {
+      "annotated_views": {
+        "front": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_pvc_rest_s1_v1/front_annotated.mp4"
+        },
+        "side": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_pvc_rest_s1_v1/side_annotated.mp4"
+        },
+        "hand_closeup": {
+          "frames": 241,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_pvc_rest_s1_v1/hand_closeup_annotated.mp4"
+        }
+      },
+      "combined": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_pvc_rest_s1_v1/combined.mp4",
+      "frames": 241,
+      "probe_start_s": 7.0,
+      "stop_retract_s": 15.0,
+      "legal_cutoff_s": 12.0,
+      "label_and_prediction_display_rule": "hidden before min(probe onset + 5s, first coordinated_retract)",
+      "decode_quality": {
+        "front_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_pvc_rest_s1_v1/front_annotated.mp4",
+          "sha256": "d1ac7c35904970f0e888eaa3825eea81234a81ee9a30109d999bbd6b9cbde9e2",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "side_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_pvc_rest_s1_v1/side_annotated.mp4",
+          "sha256": "16d1a6b95f58714c7753cbc21b4299b1d1506a0b76b23bb5b568e5f034db9378",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "hand_closeup_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_pvc_rest_s1_v1/hand_closeup_annotated.mp4",
+          "sha256": "001d726d99f1d6eed146ac4cc9aa57b7d064db202ef2e564a9ed3bd74b199dc0",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "combined": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_pvc_rest_s1_v1/combined.mp4",
+          "sha256": "1f2d362afa64ffeb812ea45d5086c8e88d14779c3e8fdc266b1d5cdd19a61fa6",
+          "frames": 241,
+          "fps": 10.0,
+          "dimensions": [
+            1920,
+            1440
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        }
+      }
+    }
+  },
+  {
+    "run_id": "paired_nearboard378_left_s1_rigidrecovery2",
+    "scene_id": "BI_A02_RIGID_BOARD",
+    "split": "test",
+    "labels": {
+      "left": "BLOCKED",
+      "right": "PASSABLE",
+      "overall": "PASSABLE"
+    },
+    "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/g1/paired_nearboard378_left_s1_rigidrecovery2",
+    "output": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_nearboard378_left_s1_rigidrecovery2",
+    "reason": "M1 test false-reject and asymmetric result",
+    "has_usd": true,
+    "has_bilateral": true,
+    "has_cloth": false,
+    "annotation": {
+      "annotated_views": {
+        "front": {
+          "frames": 200,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_nearboard378_left_s1_rigidrecovery2/front_annotated.mp4"
+        },
+        "side": {
+          "frames": 200,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_nearboard378_left_s1_rigidrecovery2/side_annotated.mp4"
+        },
+        "hand_closeup": {
+          "frames": 200,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_nearboard378_left_s1_rigidrecovery2/hand_closeup_annotated.mp4"
+        }
+      },
+      "combined": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_nearboard378_left_s1_rigidrecovery2/combined.mp4",
+      "frames": 200,
+      "probe_start_s": 7.0,
+      "stop_retract_s": 10.93,
+      "legal_cutoff_s": 10.93,
+      "label_and_prediction_display_rule": "hidden before min(probe onset + 5s, first coordinated_retract)",
+      "decode_quality": {
+        "front_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_nearboard378_left_s1_rigidrecovery2/front_annotated.mp4",
+          "sha256": "b4806b500d2deab19e118be5403549f7889bee0a58ff10985ed4ba3beadbfbf8",
+          "frames": 200,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "side_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_nearboard378_left_s1_rigidrecovery2/side_annotated.mp4",
+          "sha256": "aba913bb5e8fb2ae43f487c12e5fb7b31afcdf228fbd5b8de8b9e603e7002bc0",
+          "frames": 200,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "hand_closeup_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_nearboard378_left_s1_rigidrecovery2/hand_closeup_annotated.mp4",
+          "sha256": "41ae3509e84eda21327b7d6dc185b2b09519ebde34f229d001107f007b4b3433",
+          "frames": 200,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "combined": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_nearboard378_left_s1_rigidrecovery2/combined.mp4",
+          "sha256": "7ba8aaf0d3e435f205e60bcb1375f125836d4f703efd535797ccd0f880a1825a",
+          "frames": 200,
+          "fps": 10.0,
+          "dimensions": [
+            1920,
+            1440
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        }
+      }
+    }
+  },
+  {
+    "run_id": "paired_finiteboard430_left_s1_rigidrecovery1",
+    "scene_id": "BI_A02_RIGID_BOARD",
+    "split": "test",
+    "labels": {
+      "left": "BLOCKED",
+      "right": "PASSABLE",
+      "overall": "PASSABLE"
+    },
+    "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/g1/paired_finiteboard430_left_s1_rigidrecovery1",
+    "output": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_finiteboard430_left_s1_rigidrecovery1",
+    "reason": "asymmetric left candidate",
+    "has_usd": true,
+    "has_bilateral": true,
+    "has_cloth": false,
+    "annotation": {
+      "annotated_views": {
+        "front": {
+          "frames": 240,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_finiteboard430_left_s1_rigidrecovery1/front_annotated.mp4"
+        },
+        "side": {
+          "frames": 240,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_finiteboard430_left_s1_rigidrecovery1/side_annotated.mp4"
+        },
+        "hand_closeup": {
+          "frames": 240,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_finiteboard430_left_s1_rigidrecovery1/hand_closeup_annotated.mp4"
+        }
+      },
+      "combined": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_finiteboard430_left_s1_rigidrecovery1/combined.mp4",
+      "frames": 240,
+      "probe_start_s": 7.0,
+      "stop_retract_s": 14.915000000000001,
+      "legal_cutoff_s": 12.0,
+      "label_and_prediction_display_rule": "hidden before min(probe onset + 5s, first coordinated_retract)",
+      "decode_quality": {
+        "front_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_finiteboard430_left_s1_rigidrecovery1/front_annotated.mp4",
+          "sha256": "05f54ac221217321d228a1632c1041c581ca7cb88bf46dfed8d95df06e51f17d",
+          "frames": 240,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "side_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_finiteboard430_left_s1_rigidrecovery1/side_annotated.mp4",
+          "sha256": "a12738c8aae3fa8e7713827f88c7b8574d5e6fce5ba3f1fbf6aa6c6c8a610e4f",
+          "frames": 240,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "hand_closeup_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_finiteboard430_left_s1_rigidrecovery1/hand_closeup_annotated.mp4",
+          "sha256": "01ce7abe06c395ba8254399721914dbe8c71e65cc9caa99b8633463d70562d49",
+          "frames": 240,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "combined": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_finiteboard430_left_s1_rigidrecovery1/combined.mp4",
+          "sha256": "d06d7b3ed8639ed7b40cbe990d43d8e818c3c35ff403cbfab32b5edd04c2a924",
+          "frames": 240,
+          "fps": 10.0,
+          "dimensions": [
+            1920,
+            1440
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        }
+      }
+    }
+  },
+  {
+    "run_id": "paired_finiteboard430_right_s1_rigidrecovery1",
+    "scene_id": "BI_A02_RIGID_BOARD",
+    "split": "test",
+    "labels": {
+      "left": "PASSABLE",
+      "right": "BLOCKED",
+      "overall": "PASSABLE"
+    },
+    "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/g1/paired_finiteboard430_right_s1_rigidrecovery1",
+    "output": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_finiteboard430_right_s1_rigidrecovery1",
+    "reason": "asymmetric right candidate",
+    "has_usd": true,
+    "has_bilateral": true,
+    "has_cloth": false,
+    "annotation": {
+      "annotated_views": {
+        "front": {
+          "frames": 240,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_finiteboard430_right_s1_rigidrecovery1/front_annotated.mp4"
+        },
+        "side": {
+          "frames": 240,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_finiteboard430_right_s1_rigidrecovery1/side_annotated.mp4"
+        },
+        "hand_closeup": {
+          "frames": 240,
+          "fps": 10.0,
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_finiteboard430_right_s1_rigidrecovery1/hand_closeup_annotated.mp4"
+        }
+      },
+      "combined": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_finiteboard430_right_s1_rigidrecovery1/combined.mp4",
+      "frames": 240,
+      "probe_start_s": 7.0,
+      "stop_retract_s": 14.915000000000001,
+      "legal_cutoff_s": 12.0,
+      "label_and_prediction_display_rule": "hidden before min(probe onset + 5s, first coordinated_retract)",
+      "decode_quality": {
+        "front_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_finiteboard430_right_s1_rigidrecovery1/front_annotated.mp4",
+          "sha256": "791fd0859e8d5291d139e3f582b80df10bd735ef16a74bde3873c82686bc496e",
+          "frames": 240,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "side_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_finiteboard430_right_s1_rigidrecovery1/side_annotated.mp4",
+          "sha256": "8c6ca59940f3e2a3675127032a6361cbf7ee9927d809bc722e5658c6a3086076",
+          "frames": 240,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "hand_closeup_annotated": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_finiteboard430_right_s1_rigidrecovery1/hand_closeup_annotated.mp4",
+          "sha256": "542bbb3e17d72ebd6e59495c758064223a9e1196c2f76ca3fb8df61d0ad7397a",
+          "frames": 240,
+          "fps": 10.0,
+          "dimensions": [
+            960,
+            720
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        },
+        "combined": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/videos/mechanism400_v1/paired_finiteboard430_right_s1_rigidrecovery1/combined.mp4",
+          "sha256": "c4c3c6bb60e398ae062c7b18616a1c113dbaa21759bad694e35eb87090643f51",
+          "frames": 240,
+          "fps": 10.0,
+          "dimensions": [
+            1920,
+            1440
+          ],
+          "black_frames": 0,
+          "pass_decode": true
+        }
+      }
+    }
+  }
+]

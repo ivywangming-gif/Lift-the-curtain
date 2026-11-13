@@ -1,0 +1,77 @@
+{
+  "label_provenance": {
+    "episodes": 400,
+    "verified_source_label_sha256_count": 400,
+    "verified_source_files": {
+      "episode_labels_paired_v1.json": 400
+    },
+    "failures": [],
+    "status": "PASS"
+  },
+  "m0_recompute_match": {
+    "compared_decisions": 1200,
+    "mismatches": [],
+    "status": "PASS",
+    "semantics": "frozen E1 native RESPONSIVE/BLOCKED/UNCERTAIN mapped to saved PASSABLE/BLOCKED/UNCERTAIN predictions"
+  },
+  "unique_model_checkpoints": true,
+  "checkpoint_count": 30,
+  "method_prediction_differences": [
+    {
+      "method_a": "M1",
+      "method_b": "M3",
+      "probability_max_abs_difference": 0.2256333827972412,
+      "probability_mean_abs_difference": 0.03677796944975853,
+      "probability_entries_different": 1200,
+      "episode_decisions_different": 4,
+      "test_probability_max_abs_difference": 0.2256333827972412,
+      "test_probability_mean_abs_difference": 0.03327907249331474,
+      "test_episode_decisions_different": 0,
+      "checkpoint_hashes_different": true
+    },
+    {
+      "method_a": "M3",
+      "method_b": "M4",
+      "probability_max_abs_difference": 0.09513920545578003,
+      "probability_mean_abs_difference": 0.017252612859010696,
+      "probability_entries_different": 1200,
+      "episode_decisions_different": 3,
+      "test_probability_max_abs_difference": 0.09475090354681015,
+      "test_probability_mean_abs_difference": 0.02056695893406868,
+      "test_episode_decisions_different": 0,
+      "checkpoint_hashes_different": true
+    },
+    {
+      "method_a": "M2",
+      "method_b": "M5",
+      "probability_max_abs_difference": 0.5048998594284058,
+      "probability_mean_abs_difference": 0.02370394580066204,
+      "probability_entries_different": 1200,
+      "episode_decisions_different": 104,
+      "test_probability_max_abs_difference": 0.46927332878112793,
+      "test_probability_mean_abs_difference": 0.013918734155595303,
+      "test_episode_decisions_different": 25,
+      "checkpoint_hashes_different": true
+    },
+    {
+      "method_a": "M5",
+      "method_b": "M6",
+      "probability_max_abs_difference": 0.5469499826431274,
+      "probability_mean_abs_difference": 0.031234201043844223,
+      "probability_entries_different": 1200,
+      "episode_decisions_different": 91,
+      "test_probability_max_abs_difference": 0.5029194355010986,
+      "test_probability_mean_abs_difference": 0.017789939418435097,
+      "test_episode_decisions_different": 20,
+      "checkpoint_hashes_different": true
+    }
+  ],
+  "scene_confusion_rows": 93,
+  "method_error_rows": 278,
+  "summary_feature_models": 4,
+  "matched_pair_figures": 8,
+  "asymmetric_rows": 58,
+  "temporal_rows": 124,
+  "feature_ablation_rows": 55,
+  "video_episode_count": 16
+}

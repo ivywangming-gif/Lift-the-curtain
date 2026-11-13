@@ -1,0 +1,27 @@
+{
+  "model_rows": 31,
+  "unique_learned_checkpoints": 30,
+  "videos": {
+    "episodes": 16,
+    "video_files_verified": 128,
+    "source_views": 48,
+    "annotated_views": 48,
+    "combined_and_gallery_copies": 32,
+    "physics_steps_called": 0,
+    "all_hashes_and_decode_checks_pass": true
+  },
+  "scene_coverage": {
+    "scene_rows": 56,
+    "unique_scene_ids": 56,
+    "scenes_with_reliable_replay": 13,
+    "scenes_without_replay": 43,
+    "all_listed_video_paths_exist": true
+  },
+  "matched_opposite_label_pairs_with_configuration_keys": 50,
+  "supplementary_input_ablation_artifacts": {
+    "runs": 10,
+    "unique_checkpoints": 10,
+    "variants": 2,
+    "all_checkpoint_hashes_match": true
+  }
+}

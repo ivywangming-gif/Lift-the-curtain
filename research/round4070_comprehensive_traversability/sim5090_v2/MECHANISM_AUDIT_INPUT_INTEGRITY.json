@@ -1,0 +1,63 @@
+{
+  "schema": "round4070-g.sim5090.mechanism-audit.v1",
+  "cohort_sha256": "3a5d0bdb1ba1e7f229966a905dae519bb05e8ddded7892169f3b1505d00a59c6",
+  "manifest_sha256": "a45d651236b591a9c4648dbbdd912c0a6f3315d291300a71acd9301d5fd58c53",
+  "episode_count": 400,
+  "unique_run_ids": 400,
+  "label_counts": {
+    "PASSABLE": 250,
+    "BLOCKED": 150
+  },
+  "side_label_counts": {
+    "PASSABLE|PASSABLE": 192,
+    "BLOCKED|BLOCKED": 150,
+    "BLOCKED|PASSABLE": 46,
+    "PASSABLE|BLOCKED": 12
+  },
+  "duplicate_run_ids": false,
+  "split_group_counts": {
+    "train": 33,
+    "validation": 13,
+    "calibration": 10,
+    "test": 18
+  },
+  "split_group_overlaps": {
+    "train:validation": 0,
+    "train:calibration": 0,
+    "train:test": 0,
+    "validation:calibration": 0,
+    "validation:test": 0,
+    "calibration:test": 0
+  },
+  "forbidden_feature_names": [],
+  "feature_count": 150,
+  "feature_groups": {
+    "body": 76,
+    "left": 37,
+    "right": 37
+  },
+  "observation_contract": {
+    "contract": {
+      "id": "SIM5090_BI_OBSERVATION_V1",
+      "maximum_history_s": 2.0,
+      "decision_after_probe_onset_s": 5.0,
+      "cutoff": "Last observed probe sample at min(onset + 5s, first coordinated STOP); STOP/retract samples excluded",
+      "history": "At most 2s ending at cutoff, within actual probe; no interpolation or timestamp scaling",
+      "e1_adapter": "Apply unchanged frozen E1 separately to left/right with train-only same-hand EMPTY references; overall RESPONSIVE if either RESPONSIVE, BLOCKED only if both BLOCKED, otherwise UNCERTAIN",
+      "other_models": "Exactly the same observations, validity masks and cutoff as E1",
+      "training_admission": "Not implied by successful export; outcome, physics and configuration split audits remain required",
+      "missing_imu_linear_acceleration": "Zero placeholder with all-zero validity mask; not a measured zero"
+    },
+    "adapter_sha256": "f10c2223b94f6621aaa6ae354d8e9bb2452ea422f9a73e63333b3860ffd5494d",
+    "frozen_e1_sha256": "7c264b68f74df161e3d317ed858acba0f91daef888da9c25f7600414d62fefb2",
+    "threshold_sha256": "7970fff8fafbf17a947585c4dfeee235a6807be88d048d3df17c329c5dd3ddf7",
+    "frozen_utc": "2026-11-11T17:44:05Z",
+    "scope": "Prospective common window for next pilot runs. The two already exported pilot histories are retrospective interface diagnostics, not benchmark results."
+  },
+  "all_metadata_label_valid": true,
+  "all_synchronous": true,
+  "all_observation_cutoff_within_2s": true,
+  "checkpoint_count": 31,
+  "checkpoint_hashes_distinct_by_method_seed": true,
+  "e1_audit_rows": 1200
+}
