@@ -60,7 +60,7 @@ M1/M3/M4 权重哈希独立、预测概率也不同，但 M1/M3 与 M3/M4 在 te
 
 ## 4. GRU 输入与历史
 
-五个初始化的 Left/Right/Left+Right/Body 视图、qdot/effort/tracking-error/hand/body 重训，以及新增的 9 通道 hand L-R FK/速度差分增广见 `FEATURE_GROUP_ABLATION.csv`。冻结 M1 对 q/q_cmd、qdot、effort、hand 和 body 的遮蔽结果见 `FEATURE_GROUP_SENSITIVITY.csv`；逐模型 test 错误见 `FEATURE_GROUP_ABLATION_ERROR_EPISODES.json`，10 个补充诊断 checkpoint 的哈希与配置见 `FEATURE_GROUP_ABLATION_ARTIFACT_AUDIT.csv`；数值、配置级区间和解释见 `GRU_FEATURE_IMPORTANCE.md`。移除 qdot 或增加显式左右差分都没有改变本次五种子 test 离散输出；这不能证明相应信息无物理作用，只表明在已参与筛选的数据上没有观察到边际分类收益。移除 body 未见稳定损失，hand FK/progress 遮蔽的区间与基线重叠。冻结模型没有原生 cross-hand difference channel，因此 F 组的直接冻结遮蔽不适用。
+五个初始化的 Left/Right/Left+Right/Body 视图、qdot/effort/tracking-error/hand/body 重训，以及新增的 9 通道 hand L-R FK/速度差分增广见 `FEATURE_GROUP_ABLATION.csv`。冻结 M1 对 q/q_cmd、qdot、effort、hand 和 body 的遮蔽结果见 `FEATURE_GROUP_SENSITIVITY.csv`；逐模型 test 错误见 `FEATURE_GROUP_ABLATION_ERROR_EPISODES.json`，10 个补充诊断 checkpoint 的哈希与配置见 `FEATURE_GROUP_ABLATION_ARTIFACT_AUDIT.csv`；数值、配置级区间和解释见 `GRU_FEATURE_IMPORTANCE.md`。qdot 遮蔽使用原阈值时 coverage/BA 上升，但同一条 FN 保留；这是分布外遮蔽改变 abstention 分界的敏感性，不是 qdot 的因果作用。移除 qdot 的重新训练与增加显式左右差分均未改变五种子 test 离散输出，且配置级区间重叠，因此没有显示稳定边际分类收益，也不能证明相应信息无物理作用。移除 body 未见稳定损失，hand FK/progress 遮蔽的区间与基线重叠。冻结模型没有原生 cross-hand difference channel，因此 F 组的直接冻结遮蔽不适用。
 
 历史完整度及同步降采样以五个 M1/M2/M5 checkpoint 测试；time permutation 使用原注册结果。
 

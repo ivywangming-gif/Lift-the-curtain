@@ -465,7 +465,7 @@ def write_gru_feature_report():
     write_csv(RESEARCH / "FEATURE_GROUP_SENSITIVITY_SUMMARY.csv", sens_rows)
     figure = [
         "# GRU 输入组与历史机制审计", "",
-        "使用冻结 cohort 的 5 个 M1 初始化；测试单位为 18 个物理配置。每条性能差异是预测依赖/冗余证据，不是物理因果证据。输入 mask 同时清除 validity；去除 tracking error 时令同一关节的 q_cmd=q，避免破坏命令-反馈配对。",
+        "使用冻结 cohort 的 5 个 M1 初始化；测试单位为 18 个物理配置。每条性能差异是预测依赖/冗余证据，不是物理因果证据。输入 mask 同时清除 validity；去除 tracking error 时令同一关节的 q_cmd=q，避免破坏命令-反馈配对。冻结 checkpoint 遮蔽始终保持原校准阈值，不在测试集重新校准；遮蔽会产生分布外输入，覆盖率变化应与误差计数分开解读。",
         "",
         "## 同架构输入重训", "",
         "| Variant | Seeds | BA | Coverage | False-pass | False-reject | Mean config-bootstrap 95% CI |", "|---|---:|---:|---:|---:|---:|---|",
@@ -482,7 +482,7 @@ def write_gru_feature_report():
         figure.append(f"| {row['variant']} | {row['n_initializations']} | {row['mean_balanced_accuracy']:.4f} | {row['mean_coverage']:.4f} | {row['mean_false_pass']:.4f} | {row['mean_false_reject']:.4f} | {ci} |")
     figure += [
         "",
-        "Tracking error、qdot、effort 遮蔽/移除后，本 cohort 测试离散结果变化很小；这只表示当前测试上的预测依赖/冗余，不是传感器因果作用。去掉 hand FK/progress 有轻微变化但配置级区间重叠；移除 body 未见稳定损失。补充的 5-seed qdot 重训和 9 个显式左右手 FK/速度差分通道增广重训见表。由于冻结 M1 原输入没有显式差分通道，F 组不能对原 checkpoint 做对应通道遮蔽；差分增广重训只能检验额外表征是否带来预测收益，不能证明物理因果互补。",
+        "q/q_cmd tracking 与 effort 遮蔽后错误计数变化小。冻结 M1 的 qdot 遮蔽在固定阈值下将 coverage 从 0.971 提至 1.000、BA 从 0.962 提至 0.994，但仍有同一条 FN；这反映遮蔽输入后置信度跨过 abstention band，不能视作 qdot 有害或有益的因果证据。独立五种子 qdot 重训为 BA 0.963（配置区间与全输入重叠），没有显示稳定边际收益。去掉 hand FK/progress 有轻微变化但配置级区间重叠；移除 body 未见稳定损失。补充的 5-seed qdot 重训和 9 个显式左右手 FK/速度差分通道增广重训见表。由于冻结 M1 原输入没有显式差分通道，F 组不能对原 checkpoint 做对应通道遮蔽；差分增广重训只能检验额外表征是否带来预测收益，不能证明物理因果互补。",
         "",
         "输入包含 29 个 q、qdot、q_cmd、effort proxy 以及双手 FK/速度和身体状态；没有场景 ID、材料标签、物理真值或 solver 元数据。去掉整组输入会引入分布变化，结合重训视图与冻结遮蔽一起解释。图见 `FEATURE_IMPORTANCE_FIGURES/feature_group_retraining.png`。",
     ]
