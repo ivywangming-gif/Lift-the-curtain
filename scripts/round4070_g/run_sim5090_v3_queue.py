@@ -46,6 +46,27 @@ def runtime_environment():
     return environment
 
 
+def paired_execution_ready(run_root):
+    summary_path = run_root / "summary.json"
+    execution_path = run_root / "paired_execution.json"
+    if not summary_path.exists() or not execution_path.exists():
+        return False
+    summary = read(summary_path)
+    if summary.get("hard_stop") or not summary.get("retract_return_verified"):
+        return False
+    if (summary.get("status") not in ("MOTION_DIAGNOSTIC_PASS", "OBSTACLE_CONTACT_TEST_INCOMPLETE",
+                                       "FOLLOWUP_TECHNICAL_FAILURE")
+            or "post_retract_stand" not in summary.get("phases", [])):
+        return False
+    if (summary.get("status") == "OBSTACLE_CONTACT_TEST_INCOMPLETE"
+            and summary.get("coordinated_stop_reason") not in ("BLOCKED_OR_HAND_SPEED_STOP", "PROBE_TIME_LIMIT_STOP")):
+        return False
+    branches = read(execution_path).get("branches", {})
+    return (set(branches) == {"left", "right"}
+        and all(branch.get("hard_stop") != "GLOBAL_RESOURCE_LIMIT" for branch in branches.values())
+        and any(not branch.get("hard_stop") and branch.get("settle_completed") for branch in branches.values()))
+
+
 def finalize_paired(run_root, run_id, environment, logs_root):
     labels_path = run_root / "episode_labels_paired_v1.json"
     audit_code = 0
@@ -59,9 +80,7 @@ def finalize_paired(run_root, run_id, environment, logs_root):
     labels = read(labels_path) if labels_path.exists() else {}
     dataset_root = OUT / "dataset_v3" / run_id
     export_code = None
-    if (labels.get("source_hashes")
-            and any(value in ("PASSABLE", "BLOCKED") for value in labels.get("labels", {}).values())
-            and not (dataset_root / "metadata.json").exists()):
+    if labels.get("source_hashes") and not (dataset_root / "metadata.json").exists():
         export_command = [sys.executable, str(HERE / "export_sim5090_v3_episode.py"),
             "--run", str(run_root), "--output", str(dataset_root)]
         export_log = logs_root / f"{run_id}.export.log"
@@ -158,8 +177,7 @@ def main():
                 completed[run_id] = {"run_id": run_id, "status": summary.get("status"),
                     "hard_stop": summary.get("hard_stop"), "formal_episode": False,
                     "resumed_from_existing_summary": True}
-                if (args.mode == "paired" and (run_root / "paired_execution.json").exists()
-                        and summary.get("status") == "MOTION_DIAGNOSTIC_PASS"):
+                if args.mode == "paired" and paired_execution_ready(run_root):
                     completed[run_id].update(finalize_paired(run_root, run_id, environment, logs_root))
                     print("SIM5090_V3_RESUMED_AUDIT", completed[run_id], flush=True)
                 checkpoint("CHECKPOINT", run_id)
@@ -205,7 +223,7 @@ def main():
             "retract_return_verified": summary.get("retract_return_verified", False),
             "native_usd_reopen_status": summary.get("native_usd_reopen_status"),
             "formal_episode": False}
-        if args.mode == "paired" and (run_root / "paired_execution.json").exists() and return_code == 0:
+        if args.mode == "paired" and paired_execution_ready(run_root):
             record.update(finalize_paired(run_root, run_id, environment, logs_root))
         completed[run_id] = record
         print("SIM5090_V3_RESULT", record, flush=True)

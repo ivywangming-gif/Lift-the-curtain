@@ -53,17 +53,42 @@ def _run_evidence(scene_id):
 
 
 def _episodes(scene_id):
-    values = []
+    values = {}
     root = OUT / "dataset_v3"
     for metadata_path in _json_files(root, "metadata.json"):
         metadata = read(metadata_path)
         if metadata.get("scene_id") == scene_id:
-            values.append((metadata_path, metadata))
-    return values
+            values[str(metadata.get("run_id") or metadata_path.parent.name)] = (metadata_path, metadata)
+    for labels_path in sorted((OUT / "raw").glob("*/episode_labels_paired_v1.json")):
+        labels = read(labels_path)
+        if not labels.get("source_hashes"):
+            continue
+        run_id = labels_path.parent.name
+        if run_id in values:
+            continue
+        config_path = labels_path.parent / "run_config.json"
+        effective_path = labels_path.parent / "effective_scene.json"
+        config = read(config_path) if config_path.exists() else {}
+        effective = read(effective_path) if effective_path.exists() else {}
+        physical_id = effective.get("asset", {}).get("scene_config", {}).get("physical_config_id")
+        values[run_id] = (labels_path, {
+            "run_id": run_id,
+            "scene_id": config.get("scene_id"),
+            "labels": labels.get("labels", {}),
+            "independently_audited_labels": True,
+            "outcome_supervision_eligible": False,
+            "training_admitted": False,
+            "physical_configuration_id": physical_id,
+            "split": "UNASSIGNED",
+            "audit_only_raw_record": True,
+        })
+    return [(path, metadata) for path, metadata in values.values()
+        if metadata.get("scene_id") == scene_id]
 
 
 def _video(run_id):
-    candidates = [OUT / "videos_v3_models" / run_id, OUT / "videos_v3_annotated" / run_id]
+    candidates = [OUT / "videos_v3_annotated" / run_id,
+        OUT / "videos_v3_models" / run_id, OUT / "videos_v3" / run_id]
     for folder in candidates:
         quality_path = folder / "video_quality.json"
         if not quality_path.exists():
@@ -88,16 +113,26 @@ def build():
         scene_id = scene["bimanual_scene_id"]
         runs = _run_evidence(scene_id)
         episodes = _episodes(scene_id)
-        valid_episodes = [(path, meta) for path, meta in episodes
-            if meta.get("training_admitted") and meta.get("independently_audited_labels")]
+        audited_episodes = [(path, meta) for path, meta in episodes
+            if meta.get("independently_audited_labels")]
+        eligible_episodes = [(path, meta) for path, meta in audited_episodes
+            if meta.get("outcome_supervision_eligible", meta.get("training_admitted", False))]
+        training_episodes = [(path, meta) for path, meta in audited_episodes
+            if meta.get("training_admitted") and meta.get("split") not in
+                (None, "UNASSIGNED", "UNASSIGNED_CONFIGURATION_GROUP_SPLIT_REQUIRED")]
+        legacy_admission_metadata = [(path, meta) for path, meta in audited_episodes
+            if meta.get("training_admitted") and meta.get("split") in
+                (None, "UNASSIGNED", "UNASSIGNED_CONFIGURATION_GROUP_SPLIT_REQUIRED")]
         counts = {label: 0 for label in ("PASSABLE", "BLOCKED", "UNKNOWN")}
-        for _, metadata in valid_episodes:
+        for _, metadata in audited_episodes:
             label = metadata.get("labels", {}).get("overall", "UNKNOWN")
+            if label == "LABEL_UNKNOWN":
+                label = "UNKNOWN"
             counts[label if label in counts else "UNKNOWN"] += 1
-        configs = {str(meta.get("physical_configuration_id")) for _, meta in valid_episodes
+        configs = {str(meta.get("physical_configuration_id")) for _, meta in audited_episodes
             if meta.get("physical_configuration_id")}
         configs.update(str(run["config"]) for run in runs if run.get("config"))
-        splits = sorted({str(meta.get("split", "UNASSIGNED")) for _, meta in valid_episodes})
+        splits = sorted({str(meta.get("split", "UNASSIGNED")) for _, meta in eligible_episodes})
         front = side = closeup = ""
         has_video = False
         for run in runs:
@@ -125,7 +160,12 @@ def build():
             "physical_interaction_evidence": interaction_status,
             "physics_evidence_detail": evidence,
             "run_count": len(runs),
-            "valid_episode_count": len(valid_episodes),
+            "audited_episode_count": len(audited_episodes),
+            "raw_audit_only_episode_count": sum(bool(meta.get("audit_only_raw_record"))
+                for _, meta in audited_episodes),
+            "valid_episode_count": len(eligible_episodes),
+            "training_admitted_episode_count": len(training_episodes),
+            "legacy_training_admission_metadata_count": len(legacy_admission_metadata),
             "P_count": counts["PASSABLE"],
             "B_count": counts["BLOCKED"],
             "U_count": counts["UNKNOWN"],
@@ -151,12 +191,15 @@ def build():
         "Live index generated from the frozen 56-candidate matrix and local V3 evidence.",
         "A motion diagnostic is not promoted to physics-valid without recorded physical interaction evidence.", "",
         f"Scenes: {len(rows)}; scenes with an independently decode-checked three-view video: {sum(r['has_real_video'] for r in rows)}; "
-        f"scenes with an independently audited labeled episode: {sum(r['valid_episode_count'] > 0 for r in rows)}.", "",
-        "| Scene | Physics status | Episodes P/B/U | Configs | Video |", "|---|---|---:|---:|---|"]
+        f"scenes with audited episodes: {sum(r['audited_episode_count'] > 0 for r in rows)}; "
+        f"scenes with outcome-supervision-eligible episodes: {sum(r['valid_episode_count'] > 0 for r in rows)}.", "",
+        "| Scene | Physics status | Audited P/B/U | Eligible | Configs | Video |",
+        "|---|---|---:|---:|---:|---|"]
     for row in rows:
         link = f"[front]({row['front_video']})" if row["front_video"] else "pending"
         markdown.append(f"| {row['scene_id']} | {row['physics_status']} | "
-            f"{row['valid_episode_count']} ({row['P_count']}/{row['B_count']}/{row['U_count']}) | "
+            f"{row['audited_episode_count']} ({row['P_count']}/{row['B_count']}/{row['U_count']}) | "
+            f"{row['valid_episode_count']} | "
             f"{row['independent_configuration_count']} | {link} |")
     markdown.extend(("", f"Full row-level state: `{CSV_PATH.name}`.",
         f"[Open the local scene gallery]({HTML_PATH.name}).", ""))

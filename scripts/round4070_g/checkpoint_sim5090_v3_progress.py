@@ -36,7 +36,8 @@ def build():
         summary = read(summary_path)
         config = read(run / "run_config.json") if (run / "run_config.json").exists() else {}
         labels_path = run / "episode_labels_paired_v1.json"
-        labels = read(labels_path).get("labels") if labels_path.exists() else None
+        label_audit = read(labels_path) if labels_path.exists() else {}
+        labels = label_audit.get("labels")
         contacts = sum(int(summary.get(key, 0) or 0) for key in (
             "native_body_obstacle_contact_samples", "native_tensor_hand_contact_samples",
             "mechanical_hand_contact_samples", "native_obstacle_contact_count",
@@ -53,6 +54,7 @@ def build():
             "retract_verified": summary.get("retract_return_verified", False),
             "native_usd_reopen": summary.get("native_usd_reopen_status"),
             "labels": labels,
+            "independently_audited_labels": bool(label_audit.get("source_hashes")),
             "raw_sha256": sha(run / "synchronized_bilateral_diagnostic.npz")
                 if (run / "synchronized_bilateral_diagnostic.npz").exists() else None,
         })
@@ -60,17 +62,26 @@ def build():
     episodes = []
     for metadata_path in sorted((OUT / "dataset_v3").glob("*/metadata.json")):
         metadata = read(metadata_path)
+        legacy_training_flag = bool(metadata.get("training_admitted", False))
+        assigned_split = metadata.get("split") not in (
+            None, "UNASSIGNED", "UNASSIGNED_CONFIGURATION_GROUP_SPLIT_REQUIRED")
         episodes.append({
             "run_id": metadata.get("run_id"),
             "scene_id": metadata.get("scene_id"),
             "labels": metadata.get("labels"),
             "independently_audited": metadata.get("independently_audited_labels", False),
-            "training_admitted": metadata.get("training_admitted", False),
+            "outcome_supervision_eligible": metadata.get("outcome_supervision_eligible",
+                metadata.get("training_admitted", False)),
+            "training_admitted": bool(legacy_training_flag and assigned_split),
+            "legacy_training_admission_metadata": legacy_training_flag and not assigned_split,
+            "probe_physics_gate_status": metadata.get("probe_physics_gate_status"),
             "split": metadata.get("split"),
             "physical_configuration_id": metadata.get("physical_configuration_id"),
             "raw_sha256": metadata.get("source_sha256", {}).get("raw_npz"),
         })
-    labels_count = {label: sum(1 for episode in episodes if episode.get("labels", {}).get("overall") == label)
+    audited_runs = [run for run in run_summaries if run.get("independently_audited_labels")]
+    labels_count = {label: sum(1 for run in audited_runs
+        if run.get("labels", {}).get("overall") in (label, "LABEL_UNKNOWN" if label == "UNKNOWN" else label))
         for label in ("PASSABLE", "BLOCKED", "UNKNOWN")}
     represented_scenes = {run["scene_id"] for run in run_summaries if run.get("scene_id")}
     missing_scenes = [scene for scene in ready if scene not in represented_scenes]
@@ -84,11 +95,21 @@ def build():
             "sha256": sha(path)})
 
     video_dirs = []
-    for path in sorted((OUT / "videos_v3_models").glob("*/video_quality.json")):
-        quality = read(path)
-        if quality.get("status") == "PASS":
-            video_dirs.append({"run_id": quality.get("run_id"), "scene_id": quality.get("scene_id"),
-                "path": str(path.parent.relative_to(ROOT)), "sha256": sha(path)})
+    for folder_name in ("videos_v3", "videos_v3_models", "videos_v3_annotated"):
+        for path in sorted((OUT / folder_name).glob("*/video_quality.json")):
+            quality = read(path)
+            if (quality.get("status") == "PASS"
+                    and all((path.parent / f"{view}.mp4").is_file()
+                        for view in ("front", "side", "hand_closeup"))):
+                run_id = quality.get("run_id") or path.parent.name
+                scene_id = quality.get("scene_id")
+                config_path = OUT / "raw" / run_id / "run_config.json"
+                if not scene_id and config_path.exists():
+                    scene_id = read(config_path).get("scene_id")
+                if not scene_id:
+                    continue
+                video_dirs.append({"run_id": run_id, "scene_id": scene_id,
+                    "path": str(path.parent.relative_to(ROOT)), "sha256": sha(path)})
     transfer_runs = []
     for path in sorted((OUT / "prefix_transfer_v2").glob("*/transfer_manifest.json")):
         transfer = read(path)
@@ -96,11 +117,30 @@ def build():
             "prefix_count": transfer.get("sampled_prefix_count"),
             "path": str(path.parent.relative_to(ROOT)), "sha256": sha(path)})
 
-    grid_command = (
+    scene_physics_command = (
         f"PYTHONPATH={USD_LIB} {ISAAC_PYTHON} scripts/round4070_g/run_sim5090_v3_queue.py "
         "--queue-name v3_all53_physics_seed001 --mode physics --seeds 1 "
         "--scene-plane-x .40 --probe-duration-s 12 --probe-time-limit-s 16 --timeout-s 900"
     )
+    next_command = scene_physics_command
+    paired_queues = []
+    for path in (OUT / "queues").glob("v3_paired_broad_seed*/state.json"):
+        state = read(path)
+        try:
+            seed = max(int(value) for value in state.get("seeds", []))
+        except ValueError:
+            continue
+        paired_queues.append((seed, state))
+    if paired_queues:
+        last_seed, last_queue = max(paired_queues, key=lambda item: item[0])
+        next_seed = last_seed + 1
+        queue_name = f"v3_paired_broad_seed{next_seed:03d}"
+        scenes_arg = " ".join(last_queue.get("scenes", []))
+        next_command = (
+            f"PYTHONPATH={USD_LIB} {ISAAC_PYTHON} scripts/round4070_g/run_sim5090_v3_queue.py "
+            f"--queue-name {queue_name} --mode paired --seeds {next_seed} --scenes {scenes_arg} "
+            "--scene-plane-x .40 --probe-duration-s 12 --probe-time-limit-s 16 --timeout-s 1200"
+        )
     checkpoint = {
         "schema": "SIM5090_V3_PROGRESS_CHECKPOINT_V1",
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -119,8 +159,17 @@ def build():
             "reported_primary_physics_steps": sum(run["physics_steps_primary"] for run in run_summaries),
             "runs_with_recorded_native_contact_samples": sum(run["native_contact_samples"] > 0 for run in run_summaries),
             "runs_by_scene": run_summaries},
-        "supervised_data": {"independently_audited_episode_count": len(episodes),
+        "supervised_data": {"independently_audited_episode_count": len(audited_runs),
+            "audited_paired_run_count": len(audited_runs),
+            "exported_dataset_episode_count": len(episodes),
             "P_B_U_overall": labels_count,
+            "outcome_supervision_eligible_episode_count": sum(bool(episode.get("outcome_supervision_eligible",
+                episode.get("training_admitted", False))) for episode in episodes),
+            "split_admitted_training_episode_count": sum(bool(episode.get("training_admitted")) for episode in episodes),
+            "legacy_training_admission_metadata_count": sum(bool(episode.get("legacy_training_admission_metadata"))
+                for episode in episodes),
+            "fully_labeled_episode_count": sum(all(episode.get("labels", {}).get(side) in ("PASSABLE", "BLOCKED")
+                for side in ("left", "right")) for episode in episodes),
             "independent_physical_configuration_count": len({episode["physical_configuration_id"]
                 for episode in episodes if episode.get("physical_configuration_id")}),
             "splits": {split: sum(1 for episode in episodes if episode.get("split") == split)
@@ -133,11 +182,14 @@ def build():
             "coverage_csv": str(CSV_PATH.relative_to(ROOT)), "video_index": str(MD_PATH.relative_to(ROOT)),
             "gallery": str(HTML_PATH.relative_to(ROOT))},
         "queues": queues,
-        "next_exact_resume_command": grid_command,
+        "next_exact_resume_command": next_command,
+        "scene_physics_queue_command": scene_physics_command,
         "physical_gate_notes": [
             "MOTION_DIAGNOSTIC_PASS alone is not physical validity; require recorded native contact or equivalent scene interaction evidence plus verified bounded STOP/retract.",
             "A scene-specific technical failure remains isolated with raw USD, telemetry, and hard-stop reason preserved.",
             "Only paired branch-audited PASSABLE/BLOCKED labels enter the V3 supervised dataset; UNKNOWN is not BLOCKED.",
+            "A safe early STOP can contribute a paired outcome-supervision sample only after verified retract and both independently audited outcome branches; the scene contact gate remains INCOMPLETE.",
+            "Legacy training_admitted flags without an assigned configuration split are metadata only; current split-admitted V3 training episode count remains zero.",
             "V2 transfer scores are display-only and cannot trigger a V3 decision.",
         ],
         "artifacts": {"queue_runner_sha256": sha(ROOT / "scripts/round4070_g/run_sim5090_v3_queue.py"),

@@ -39,8 +39,6 @@ def export(run: Path, target: Path, allow_unlabeled=False):
     config = read(run / "run_config.json")
     if summary.get("schema") != "round4070-g.sim5090.g1-continuous.v3":
         raise ValueError("Run is not a V3 continuous probe")
-    if summary.get("status") != "MOTION_DIAGNOSTIC_PASS" or not summary.get("retract_return_verified"):
-        raise ValueError("Physical motion/retract gate did not pass")
     if summary.get("hard_stop"):
         raise ValueError("Hard-stop episodes are retained raw but are not exported as valid supervision")
     label_path = run / "episode_labels_paired_v1.json"
@@ -52,6 +50,36 @@ def export(run: Path, target: Path, allow_unlabeled=False):
         labels_audited = bool(evidence.get("source_hashes"))
     if not labels_audited and not allow_unlabeled:
         raise ValueError("No independent paired outcome audit; pass --allow-unlabeled for diagnostics only")
+    paired_path = run / "paired_execution.json"
+    paired = read(paired_path) if paired_path.exists() else {}
+    branches = paired.get("branches", {})
+    valid_sides = {side for side in ("left", "right")
+        if not branches.get(side, {}).get("hard_stop")
+        and branches.get(side, {}).get("settle_completed")
+        and labels[side] in ("PASSABLE", "BLOCKED")}
+    failed_sides_are_unknown = all(labels[side] == "LABEL_UNKNOWN" for side in ("left", "right")
+        if branches.get(side, {}).get("hard_stop") or not branches.get(side, {}).get("settle_completed"))
+    safe_stop_supervision = bool(
+        summary.get("status") in ("OBSTACLE_CONTACT_TEST_INCOMPLETE", "FOLLOWUP_TECHNICAL_FAILURE")
+        and not summary.get("hard_stop")
+        and summary.get("retract_return_verified")
+        and "post_retract_stand" in summary.get("phases", [])
+        and set(branches) == {"left", "right"}
+        and all(branch.get("hard_stop") != "GLOBAL_RESOURCE_LIMIT" for branch in branches.values())
+        and valid_sides and failed_sides_are_unknown)
+    if summary.get("status") != "MOTION_DIAGNOSTIC_PASS" and not safe_stop_supervision:
+        raise ValueError("Physical motion gate failed or safe-stop paired outcomes are incomplete")
+    if not summary.get("retract_return_verified"):
+        raise ValueError("Verified bilateral retract is required for V3 supervision")
+    if not safe_stop_supervision:
+        safe_stop_basis = None
+    elif summary.get("status") == "OBSTACLE_CONTACT_TEST_INCOMPLETE":
+        if all(branches.get(side, {}).get("settle_completed") for side in ("left", "right")):
+            safe_stop_basis = "Both paired actions settled and audited after verified retract; obstacle-contact gate remains incomplete"
+        else:
+            safe_stop_basis = "At least one settled branch has an audited outcome; failed or unsettled branch is masked UNKNOWN"
+    else:
+        safe_stop_basis = "Valid branch retained with failed/unknown opposite branch masked; probe and branch failures remain recorded"
     if target.exists():
         raise FileExistsError("V3 export paths are append-only")
 
@@ -127,7 +155,14 @@ def export(run: Path, target: Path, allow_unlabeled=False):
         "seed": config["seed"], "labels": labels,
         "label_validity": {side: labels[side] in ("PASSABLE", "BLOCKED") for side in ("left", "right")},
         "independently_audited_labels": labels_audited,
-        "training_admitted": bool(labels_audited and all(labels[s] in ("PASSABLE", "BLOCKED") for s in ("left", "right"))),
+        "outcome_supervision_eligible": bool(labels_audited and any(labels[s] in ("PASSABLE", "BLOCKED") for s in ("left", "right"))),
+        "training_admitted": False,
+        "training_admission_reason": "Requires a frozen physical-configuration split; this export is append-only supervision input",
+        "probe_physics_gate_status": summary.get("status"),
+        "probe_stop_reason": summary.get("coordinated_stop_reason"),
+        "paired_branch_statuses": {side: {"hard_stop": branches.get(side, {}).get("hard_stop"),
+            "settle_completed": branches.get(side, {}).get("settle_completed")} for side in ("left", "right")},
+        "safe_stop_supervision_basis": safe_stop_basis,
         "contract": CONTRACT, "source_sha256": {"raw_npz": sha(run / "synchronized_bilateral_diagnostic.npz"),
             "steps": sha(run / "steps.json"), "run_config": sha(run / "run_config.json"),
             "summary": sha(run / "summary.json"), "native_usd": sha(run / "g1_safety_scene.usd")},
@@ -137,7 +172,7 @@ def export(run: Path, target: Path, allow_unlabeled=False):
         "maximum_collider_depth_each_hand_m": summary.get("maximum_forward_depth_each_hand_m"),
         "split": "UNASSIGNED_CONFIGURATION_GROUP_SPLIT_REQUIRED",
         "model_inputs_contain_labels_or_scene_identity": False,
-        "scope": "V3 native continuous exploration. A successful probe does not imply passing labels or a calibrated adaptive-stop decision."}
+        "scope": "V3 native continuous exploration. Safe-stop supervision retains the incomplete contact-gate state; a successful probe does not imply passing labels or a calibrated adaptive-stop decision."}
     write(target / "metadata.json", metadata)
     return metadata
 

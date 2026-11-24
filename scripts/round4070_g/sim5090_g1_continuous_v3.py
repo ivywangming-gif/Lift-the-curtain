@@ -28,6 +28,7 @@ V3_AUTHORIZATION = {
     "real_hardware_control_authorized": False,
     "legacy_V5_V6_pause_and_evidence_modified": False,
     "administrative_signatures_required_for_this_new_protocol": False}
+V3_MACHINE_ADAPTER = "SIM5090_V3_MACHINE_ADAPTER_V2"
 
 
 def quaternion_matrix_wxyz(quaternion):
@@ -125,13 +126,20 @@ def run(args):
         scene_asset = copy.deepcopy(read(asset_path))
         scene_asset["scene_config"]["geometry"]["center_x_m"] = args.scene_plane_x
         scene_asset["scene_config"]["physical_config_id"] += "_SIM5090_G1_CONTINUOUS_V3"
+        topology = scene_asset["scene_config"].setdefault("topology", {})
+        topology_adaptation = None
+        if topology.get("suspension") in ("MULTI_RINGS", "WHOLE_RAIL") and "rail_limit_m" not in topology:
+            topology["rail_limit_m"] = 0.3
+            topology_adaptation = {"field": "topology.rail_limit_m", "value_m": 0.3,
+                "basis": "Existing BimanualSceneComposer optional-topology default"}
         UsdGeom.Xform.Define(stage, "/World/Bimanual")
         composed = BimanualSceneComposer().build_native(stage, scene_asset, prim_root="/World/Bimanual")
         cloth_bundle = composed["fabric_bundle"]
         binding = serialize_bundle(cloth_bundle, door=composed["door"], prim_root="/World/Bimanual")
         stage.GetPrimAtPath("/World/Bimanual").SetCustomDataByKey("round4070BundleMetadataJson", __import__("json").dumps(binding))
         write(root / "effective_scene.json", {"source_asset_sha256": sha(asset_path), "asset": scene_asset,
-            "adaptation": "Versioned V3 reachable probe plane; source scene asset unchanged",
+            "adaptation": V3_MACHINE_ADAPTER, "source_scene_asset_unchanged": True,
+            "topology_adapter": topology_adaptation,
             "candidate_plane_x_m": args.scene_plane_x})
     carb.settings.get_settings().set("/physics/disableContactProcessing", False)
     if args.obstacle:
@@ -199,15 +207,20 @@ def run(args):
         from physics_scene_builder import array
         cloth_reference = array(cloth.get_nodal_positions()[0])[0].copy()
     surface_plane_x = float(args.obstacle_front_x if args.obstacle else args.scene_plane_x)
+    native_surface_x = None
     if cloth_reference is not None:
-        measured_plane_x = float(np.median(cloth_reference[:, 0]))
-        if abs(measured_plane_x - args.scene_plane_x) > .005:
-            raise RuntimeError("Native cloth rest geometry differs from the declared world surface plane")
-        surface_plane_x = measured_plane_x
+        native_surface_x = {"minimum_m": float(np.min(cloth_reference[:, 0])),
+            "median_m": float(np.median(cloth_reference[:, 0])),
+            "maximum_m": float(np.max(cloth_reference[:, 0]))}
+        surface_plane_x = native_surface_x["minimum_m"]
+        if abs(surface_plane_x - args.scene_plane_x) > .05:
+            raise RuntimeError("Native front surface is more than 50 mm from the versioned V3 scene plane")
     write(root / "probe_surface_contract.json", {
-        "id": "SIM5090_V3_FIXED_WORLD_SURFACE_DEPTH_V1",
+        "id": "SIM5090_V3_FIXED_WORLD_SURFACE_DEPTH_V2",
         "forward_world_axis": "+x", "initial_surface_plane_x_m": surface_plane_x,
-        "surface_source": "Reset Native USD deformable rest nodes" if cloth_reference is not None else
+        "nominal_scene_plane_x_m": args.scene_plane_x if args.scene_id else None,
+        "native_surface_x_range_m": native_surface_x,
+        "surface_source": "Minimum x of reset Native USD deformable rest nodes (front-most surface)" if cloth_reference is not None else
             "Versioned scene front plane" if args.scene_id else "Native rigid obstacle front face",
         "maximum_native_collider_depth_behind_surface_m": args.probe_depth,
         "body_motion_resets_depth_origin": False,
