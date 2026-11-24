@@ -1,0 +1,222 @@
+"""Resumable SIM5090 V3 Native PhysX and shared-probe queue."""
+import argparse
+import csv
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import time
+
+from run_sim5090_v1 import ROOT, read, sha, write
+
+HERE = Path(__file__).resolve().parent
+OUT = ROOT / "outputs/round4070_comprehensive_traversability/sim5090_v3"
+MATRIX = ROOT / "research/round4070_comprehensive_traversability/BIMANUAL_V1_SCENE_MATRIX.csv"
+OWNER_AUTHORIZATION = {
+    "source": "Project owner request in this session", "date": "2026-11-24",
+    "scope": "SIM5090 V3 Isaac software physics, technically bounded virtual G1 and RTX 5090 research",
+    "virtual_simulation_only": True, "real_hardware_control_authorized": False,
+    "legacy_V5_V6_pause_and_evidence_modified": False,
+    "administrative_signatures_required_for_this_new_protocol": False}
+
+
+def builder_ready_scenes():
+    with MATRIX.open(encoding="utf-8-sig", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    ready = []
+    for row in rows:
+        if row.get("dynamic_builder_status") != "BUILDER_READY":
+            continue
+        scene_id = row["bimanual_scene_id"]
+        asset = ROOT / row["asset_path"].replace("\\", "/")
+        if not asset.is_file():
+            raise FileNotFoundError(f"Builder-ready scene asset missing: {scene_id}: {asset}")
+        ready.append(scene_id)
+    if len(ready) != 53 or len(set(ready)) != 53:
+        raise RuntimeError(f"Expected 53 unique Builder-ready scenes, found {len(ready)}")
+    return ready
+
+
+def runtime_environment():
+    environment = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
+    usd_root = Path(sys.prefix) / "lib/python3.11/site-packages/isaacsim/extscache/omni.usd.libs-1.0.1+69cbf6ad.lx64.r.cp311"
+    environment["PYTHONPATH"] = ":".join((str(usd_root), str(HERE), str(ROOT), environment.get("PYTHONPATH", ""))).rstrip(":")
+    environment["LD_LIBRARY_PATH"] = ":".join((str(Path(sys.prefix) / "lib"), str(usd_root / "bin"), environment.get("LD_LIBRARY_PATH", ""))).rstrip(":")
+    return environment
+
+
+def finalize_paired(run_root, run_id, environment, logs_root):
+    labels_path = run_root / "episode_labels_paired_v1.json"
+    audit_code = 0
+    if not labels_path.exists():
+        audit_command = [sys.executable, str(HERE / "audit_sim5090_v3_paired_run.py"), "--run", str(run_root)]
+        audit_log = logs_root / f"{run_id}.audit.log"
+        with audit_log.open("x") as log:
+            audit = subprocess.run(audit_command, cwd=ROOT, env=environment,
+                stdout=log, stderr=subprocess.STDOUT, timeout=900)
+        audit_code = audit.returncode
+    labels = read(labels_path) if labels_path.exists() else {}
+    dataset_root = OUT / "dataset_v3" / run_id
+    export_code = None
+    if (labels.get("source_hashes")
+            and any(value in ("PASSABLE", "BLOCKED") for value in labels.get("labels", {}).values())
+            and not (dataset_root / "metadata.json").exists()):
+        export_command = [sys.executable, str(HERE / "export_sim5090_v3_episode.py"),
+            "--run", str(run_root), "--output", str(dataset_root)]
+        export_log = logs_root / f"{run_id}.export.log"
+        with export_log.open("x") as log:
+            result = subprocess.run(export_command, cwd=ROOT, env=environment,
+                stdout=log, stderr=subprocess.STDOUT, timeout=300)
+        export_code = result.returncode
+    return {"audit_return_code": audit_code, "labels": labels.get("labels"),
+        "fully_labeled": labels.get("fully_labeled_left_right_overall", False),
+        "independent_outcome_audited": bool(labels.get("source_hashes")),
+        "export_return_code": export_code,
+        "dataset_exported": (dataset_root / "metadata.json").exists()}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--queue-name", default="v3_builder_ready_s1")
+    parser.add_argument("--scenes", nargs="*", default=[])
+    parser.add_argument("--seeds", nargs="+", type=int, default=[1])
+    parser.add_argument("--mode", choices=("physics", "paired"), default="physics")
+    parser.add_argument("--max-jobs", type=int, default=0)
+    parser.add_argument("--scene-plane-x", type=float, default=.40)
+    parser.add_argument("--probe-duration-s", type=float, default=12.)
+    parser.add_argument("--probe-time-limit-s", type=float, default=16.)
+    parser.add_argument("--timeout-s", type=float, default=900.)
+    args = parser.parse_args()
+    if Path(args.queue_name).name != args.queue_name:
+        raise ValueError("Queue name must be a basename")
+    available = builder_ready_scenes()
+    scenes = args.scenes or available
+    if not scenes or any(scene not in available for scene in scenes):
+        raise ValueError("Requested scene is not one of the 53 Builder-ready matrix rows")
+    if args.mode == "paired" and any(scene.startswith(("BI_F_", "BI_G_")) for scene in scenes):
+        raise ValueError("Current explicit-state pairing excludes moving supports and doors")
+
+    source_names = ("sim5090_g1_continuous_v3.py", "sim5090_g1_paired_v3.py",
+        "sim5090_followup.py", "bimanual_dynamic_scene_builder.py", "physics_scene_builder.py",
+        "physics_native_bind.py", "lift_curtain/control/falcon_adapter.py",
+        "lift_curtain/control/falcon_contract.py", "audit_sim5090_paired_run.py",
+        "audit_sim5090_paired_outcome.py", "audit_sim5090_cloth.py",
+        "audit_sim5090_static_cloth.py", "audit_sim5090_v3_paired_run.py",
+        "audit_sim5090_v3_paired_outcome.py", "export_sim5090_v3_episode.py")
+    sources = {name: sha(ROOT / ("scripts/round4070_g/" + name) if name.endswith(".py")
+        and not name.startswith("lift_curtain/") else ROOT / name) for name in source_names}
+    runner_sha = sha(__file__)
+    queue_root = OUT / "queues" / args.queue_name
+    raw_root, logs_root = OUT / "raw", queue_root / "logs"
+    queue_root.mkdir(parents=True, exist_ok=True)
+    raw_root.mkdir(parents=True, exist_ok=True)
+    logs_root.mkdir(parents=True, exist_ok=True)
+    state_path = queue_root / "state.json"
+    prior = read(state_path) if state_path.exists() else {}
+    completed = {row["run_id"]: row for row in prior.get("completed", [])}
+    jobs = [(scene, seed) for seed in args.seeds for scene in scenes]
+    stop_requested = False
+
+    def stop_after_current(*_):
+        nonlocal stop_requested
+        stop_requested = True
+
+    signal.signal(signal.SIGINT, stop_after_current)
+    signal.signal(signal.SIGTERM, stop_after_current)
+
+    def checkpoint(status, active=None):
+        write(state_path, {"schema": "SIM5090_V3_QUEUE_V1", "status": status,
+            "queue_name": args.queue_name, "mode": args.mode, "active": active,
+            "completed": list(completed.values()),
+            "remaining": [f"{scene}_s{seed:04d}" for scene, seed in jobs
+                if f"{scene}_s{seed:04d}" not in completed],
+            "scenes": scenes, "seeds": args.seeds, "scene_plane_x_m": args.scene_plane_x,
+            "source_sha256": sources, "runner_sha256": runner_sha,
+            "owner_authorization": OWNER_AUTHORIZATION,
+            "actual_physics_samples_are_not_formal_labels": True,
+            "formal_dataset_admission": False})
+
+    launched = 0
+    for scene, seed in jobs:
+        run_id = f"{scene}_s{seed:04d}"
+        if run_id in completed:
+            continue
+        if stop_requested or (args.max_jobs and launched >= args.max_jobs):
+            break
+        current_sources = {name: sha(ROOT / ("scripts/round4070_g/" + name)
+            if name.endswith(".py") and not name.startswith("lift_curtain/") else ROOT / name)
+            for name in source_names}
+        if current_sources != sources or sha(__file__) != runner_sha:
+            checkpoint("PINNED_SOURCE_CHANGED", run_id)
+            raise RuntimeError("V3 source changed; checkpoint retained and no new run launched")
+        run_root = raw_root / run_id
+        environment = runtime_environment()
+        if run_root.exists():
+            if (run_root / "summary.json").exists():
+                summary = read(run_root / "summary.json")
+                completed[run_id] = {"run_id": run_id, "status": summary.get("status"),
+                    "hard_stop": summary.get("hard_stop"), "formal_episode": False,
+                    "resumed_from_existing_summary": True}
+                if (args.mode == "paired" and (run_root / "paired_execution.json").exists()
+                        and summary.get("status") == "MOTION_DIAGNOSTIC_PASS"):
+                    completed[run_id].update(finalize_paired(run_root, run_id, environment, logs_root))
+                    print("SIM5090_V3_RESUMED_AUDIT", completed[run_id], flush=True)
+                checkpoint("CHECKPOINT", run_id)
+                continue
+            run_root = raw_root / f"{run_id}_attempt_{int(time.time())}"
+        worker = "sim5090_g1_paired_v3.py" if args.mode == "paired" else "sim5090_g1_continuous_v3.py"
+        command = [sys.executable, "-u", str(HERE / worker), "--run-root", str(run_root),
+            "--scene-id", scene, "--scene-plane-x", str(args.scene_plane_x),
+            "--probe-mode", "cartesian", "--probe-depth", ".10", "--probe-rise-ratio", ".8",
+            "--probe-duration-s", str(args.probe_duration_s), "--probe-time-limit-s", str(args.probe_time_limit_s),
+            "--effort-monitor", "pd-proxy", "--seed", str(seed)]
+        if args.mode == "paired":
+            command.extend(("--followup-side", "left"))
+        launch = {"run_id": run_id, "command": command, "mode": args.mode,
+            "source_sha256": sources, "runner_sha256": runner_sha,
+            "scene_asset_sha256": sha(ROOT / "research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs" / f"{scene}.json")}
+        write(logs_root / f"{run_id}.launch.json", launch)
+        checkpoint("RUNNING", run_id)
+        log_path = logs_root / f"{run_id}.log"
+        started = time.time()
+        with log_path.open("x") as log:
+            child = subprocess.Popen(command, cwd=ROOT, env=environment,
+                stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+            timed_out = False
+            try:
+                return_code = child.wait(timeout=args.timeout_s)
+            except subprocess.TimeoutExpired:
+                timed_out = True
+                os.killpg(child.pid, signal.SIGTERM)
+                try:
+                    return_code = child.wait(timeout=20)
+                except subprocess.TimeoutExpired:
+                    os.killpg(child.pid, signal.SIGKILL)
+                    return_code = child.wait()
+        summary_path = run_root / "summary.json"
+        summary = read(summary_path) if summary_path.exists() else {}
+        record = {"run_id": run_id, "raw_path": str(run_root.relative_to(ROOT)),
+            "mode": args.mode, "return_code": return_code, "timed_out": timed_out,
+            "wall_seconds": time.time() - started, "status": summary.get("status", "NO_SUMMARY"),
+            "hard_stop": summary.get("hard_stop"), "stop_reason": summary.get("coordinated_stop_reason"),
+            "physics_steps": summary.get("actual_physics_steps", 0),
+            "maximum_depth_each_hand_m": summary.get("maximum_forward_depth_each_hand_m"),
+            "retract_return_verified": summary.get("retract_return_verified", False),
+            "native_usd_reopen_status": summary.get("native_usd_reopen_status"),
+            "formal_episode": False}
+        if args.mode == "paired" and (run_root / "paired_execution.json").exists() and return_code == 0:
+            record.update(finalize_paired(run_root, run_id, environment, logs_root))
+        completed[run_id] = record
+        print("SIM5090_V3_RESULT", record, flush=True)
+        checkpoint("CHECKPOINT", run_id)
+        launched += 1
+        if record["hard_stop"] == "GLOBAL_RESOURCE_LIMIT":
+            break
+    final_status = "QUEUE_COMPLETE" if all(f"{scene}_s{seed:04d}" in completed for scene, seed in jobs) else "CHECKPOINT_NOT_COMPLETE"
+    checkpoint(final_status)
+    print("SIM5090_V3_QUEUE_STATE", str(state_path), final_status, flush=True)
+
+
+if __name__ == "__main__":
+    main()

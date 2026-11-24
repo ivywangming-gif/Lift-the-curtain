@@ -1,0 +1,157 @@
+"""Refresh the resumable SIM5090 V3 experiment-state checkpoint."""
+from datetime import datetime, timezone
+from pathlib import Path
+import platform
+import subprocess
+import sys
+
+from run_sim5090_v1 import ROOT, read, sha, write
+from build_sim5090_v3_scene56_video_index import build as build_scene_index, CSV_PATH, HTML_PATH, MD_PATH
+
+OUT = ROOT / "outputs/round4070_comprehensive_traversability/sim5090_v3"
+MATRIX = ROOT / "research/round4070_comprehensive_traversability/BIMANUAL_V1_SCENE_MATRIX.csv"
+ISAAC_PYTHON = "/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python"
+USD_LIB = "/home/ivy/miniconda3/envs/falcon_isaaclab/lib/python3.11/site-packages/isaacsim/extscache/omni.usd.libs-1.0.1+69cbf6ad.lx64.r.cp311"
+
+
+def _candidate_scenes():
+    import csv
+    with MATRIX.open(encoding="utf-8-sig", newline="") as stream:
+        rows = [row for row in csv.DictReader(stream) if row.get("category") != "LEGACY_REFERENCE"]
+    if len(rows) != 56:
+        raise RuntimeError(f"Expected 56 matrix candidates, found {len(rows)}")
+    return rows
+
+
+def _git_value(*args):
+    return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+
+
+def build():
+    scenes = _candidate_scenes()
+    ready = [row["bimanual_scene_id"] for row in scenes if row.get("dynamic_builder_status") == "BUILDER_READY"]
+    run_summaries = []
+    for summary_path in sorted((OUT / "raw").glob("*/summary.json")):
+        run = summary_path.parent
+        summary = read(summary_path)
+        config = read(run / "run_config.json") if (run / "run_config.json").exists() else {}
+        labels_path = run / "episode_labels_paired_v1.json"
+        labels = read(labels_path).get("labels") if labels_path.exists() else None
+        contacts = sum(int(summary.get(key, 0) or 0) for key in (
+            "native_body_obstacle_contact_samples", "native_tensor_hand_contact_samples",
+            "mechanical_hand_contact_samples", "native_obstacle_contact_count",
+            "deformable_contact_report_count"))
+        run_summaries.append({
+            "run_id": run.name,
+            "scene_id": config.get("scene_id"),
+            "mode": config.get("mode", "unknown"),
+            "status": summary.get("status"),
+            "hard_stop": summary.get("hard_stop"),
+            "stop_reason": summary.get("coordinated_stop_reason"),
+            "physics_steps_primary": summary.get("actual_physics_steps", 0),
+            "native_contact_samples": contacts,
+            "retract_verified": summary.get("retract_return_verified", False),
+            "native_usd_reopen": summary.get("native_usd_reopen_status"),
+            "labels": labels,
+            "raw_sha256": sha(run / "synchronized_bilateral_diagnostic.npz")
+                if (run / "synchronized_bilateral_diagnostic.npz").exists() else None,
+        })
+
+    episodes = []
+    for metadata_path in sorted((OUT / "dataset_v3").glob("*/metadata.json")):
+        metadata = read(metadata_path)
+        episodes.append({
+            "run_id": metadata.get("run_id"),
+            "scene_id": metadata.get("scene_id"),
+            "labels": metadata.get("labels"),
+            "independently_audited": metadata.get("independently_audited_labels", False),
+            "training_admitted": metadata.get("training_admitted", False),
+            "split": metadata.get("split"),
+            "physical_configuration_id": metadata.get("physical_configuration_id"),
+            "raw_sha256": metadata.get("source_sha256", {}).get("raw_npz"),
+        })
+    labels_count = {label: sum(1 for episode in episodes if episode.get("labels", {}).get("overall") == label)
+        for label in ("PASSABLE", "BLOCKED", "UNKNOWN")}
+    represented_scenes = {run["scene_id"] for run in run_summaries if run.get("scene_id")}
+    missing_scenes = [scene for scene in ready if scene not in represented_scenes]
+
+    queues = []
+    for path in sorted((OUT / "queues").glob("*/state.json")):
+        state = read(path)
+        queues.append({"queue_name": state.get("queue_name"), "status": state.get("status"),
+            "mode": state.get("mode"), "active": state.get("active"),
+            "remaining": state.get("remaining", []), "path": str(path.relative_to(ROOT)),
+            "sha256": sha(path)})
+
+    video_dirs = []
+    for path in sorted((OUT / "videos_v3_models").glob("*/video_quality.json")):
+        quality = read(path)
+        if quality.get("status") == "PASS":
+            video_dirs.append({"run_id": quality.get("run_id"), "scene_id": quality.get("scene_id"),
+                "path": str(path.parent.relative_to(ROOT)), "sha256": sha(path)})
+    transfer_runs = []
+    for path in sorted((OUT / "prefix_transfer_v2").glob("*/transfer_manifest.json")):
+        transfer = read(path)
+        transfer_runs.append({"run_id": transfer.get("run_id"), "status": transfer.get("status"),
+            "prefix_count": transfer.get("sampled_prefix_count"),
+            "path": str(path.parent.relative_to(ROOT)), "sha256": sha(path)})
+
+    grid_command = (
+        f"PYTHONPATH={USD_LIB} {ISAAC_PYTHON} scripts/round4070_g/run_sim5090_v3_queue.py "
+        "--queue-name v3_all53_physics_seed001 --mode physics --seeds 1 "
+        "--scene-plane-x .40 --probe-duration-s 12 --probe-time-limit-s 16 --timeout-s 900"
+    )
+    checkpoint = {
+        "schema": "SIM5090_V3_PROGRESS_CHECKPOINT_V1",
+        "created_at_utc": datetime.now(timezone.utc).isoformat(),
+        "scope": "SIM5090 V3 only; V2 400-episode cohort, labels, manifests, checkpoints and raw trials remain frozen.",
+        "workspace": str(ROOT),
+        "branch": _git_value("branch", "--show-current"),
+        "head": _git_value("rev-parse", "HEAD"),
+        "isaac_environment": {"python": ISAAC_PYTHON, "platform": platform.platform(),
+            "isaac_version": "Isaac Sim 5.1 / Isaac Lab 0.48.0",
+            "gpu": "NVIDIA GeForce RTX 5090", "physics_dt_s": 0.005, "observation_hz": 200,
+            "probe_depth_max_m": 0.10},
+        "scene_matrix": {"source": str(MATRIX.relative_to(ROOT)), "candidate_count": len(scenes),
+            "builder_ready_count": len(ready), "material_unavailable_count": len(scenes) - len(ready),
+            "scenes_with_actual_runs": len(represented_scenes), "builder_ready_scenes_not_yet_run": missing_scenes},
+        "actual_runs": {"run_count": len(run_summaries),
+            "reported_primary_physics_steps": sum(run["physics_steps_primary"] for run in run_summaries),
+            "runs_with_recorded_native_contact_samples": sum(run["native_contact_samples"] > 0 for run in run_summaries),
+            "runs_by_scene": run_summaries},
+        "supervised_data": {"independently_audited_episode_count": len(episodes),
+            "P_B_U_overall": labels_count,
+            "independent_physical_configuration_count": len({episode["physical_configuration_id"]
+                for episode in episodes if episode.get("physical_configuration_id")}),
+            "splits": {split: sum(1 for episode in episodes if episode.get("split") == split)
+                for split in sorted({str(episode.get("split")) for episode in episodes})},
+            "episodes": episodes,
+            "v3_training_status": "NOT_STARTED: insufficient configuration diversity and no frozen V3 split"},
+        "v2_checkpoint_transfer": {"status": "EXPLORATORY_TRANSFER_ONLY",
+            "runs": transfer_runs, "adaptive_stopping_calibrated": False},
+        "verified_videos": {"scene_count": len({item["scene_id"] for item in video_dirs}), "runs": video_dirs,
+            "coverage_csv": str(CSV_PATH.relative_to(ROOT)), "video_index": str(MD_PATH.relative_to(ROOT)),
+            "gallery": str(HTML_PATH.relative_to(ROOT))},
+        "queues": queues,
+        "next_exact_resume_command": grid_command,
+        "physical_gate_notes": [
+            "MOTION_DIAGNOSTIC_PASS alone is not physical validity; require recorded native contact or equivalent scene interaction evidence plus verified bounded STOP/retract.",
+            "A scene-specific technical failure remains isolated with raw USD, telemetry, and hard-stop reason preserved.",
+            "Only paired branch-audited PASSABLE/BLOCKED labels enter the V3 supervised dataset; UNKNOWN is not BLOCKED.",
+            "V2 transfer scores are display-only and cannot trigger a V3 decision.",
+        ],
+        "artifacts": {"queue_runner_sha256": sha(ROOT / "scripts/round4070_g/run_sim5090_v3_queue.py"),
+            "continuous_worker_sha256": sha(ROOT / "scripts/round4070_g/sim5090_g1_continuous_v3.py"),
+            "paired_worker_sha256": sha(ROOT / "scripts/round4070_g/sim5090_g1_paired_v3.py"),
+            "v2_transfer_sha256": sha(ROOT / "scripts/round4070_g/predict_sim5090_v3_v2_prefix_transfer.py"),
+        },
+    }
+    path = OUT / "PROGRESS_CHECKPOINT.json"
+    write(path, checkpoint)
+    print("SIM5090_V3_CHECKPOINT", path, "runs", len(run_summaries),
+        "episodes", len(episodes), "videos", len(video_dirs), "missing_scenes", len(missing_scenes))
+
+
+if __name__ == "__main__":
+    build_scene_index()
+    build()

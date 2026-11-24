@@ -1,0 +1,190 @@
+"""Build the live 56-candidate SIM5090 V3 physics/data/video coverage index."""
+import csv
+from html import escape
+from pathlib import Path
+
+from run_sim5090_v1 import ROOT, read, write
+
+OUT = ROOT / "outputs/round4070_comprehensive_traversability/sim5090_v3"
+MATRIX = ROOT / "research/round4070_comprehensive_traversability/BIMANUAL_V1_SCENE_MATRIX.csv"
+CSV_PATH = OUT / "SCENE56_COVERAGE_AND_VIDEO_INDEX.csv"
+MD_PATH = OUT / "VIDEO_INDEX.md"
+HTML_PATH = OUT / "SCENE56_VIDEO_GALLERY.html"
+VIEWS = ("front", "side", "hand_closeup")
+
+
+def _json_files(folder: Path, name: str):
+    return sorted(folder.glob("*/" + name)) if folder.is_dir() else []
+
+
+def _run_evidence(scene_id):
+    runs = []
+    for summary_path in sorted((OUT / "raw").glob(scene_id + "_s*/summary.json")):
+        run = summary_path.parent
+        summary = read(summary_path)
+        config = read(run / "run_config.json") if (run / "run_config.json").exists() else {}
+        effective = read(run / "effective_scene.json") if (run / "effective_scene.json").exists() else {}
+        physical = effective.get("asset", {}).get("scene_config", {}).get("physical_config_id")
+        if not physical:
+            physical = config.get("physical_config_id")
+        contact_samples = sum(int(summary.get(key, 0) or 0) for key in (
+            "native_body_obstacle_contact_samples", "native_tensor_hand_contact_samples",
+            "mechanical_hand_contact_samples", "native_obstacle_contact_count",
+            "deformable_contact_report_count"))
+        if summary.get("status") == "MOTION_DIAGNOSTIC_PASS" and contact_samples:
+            interaction = "NATIVE_CONTACT_SAMPLES_RECORDED"
+        elif summary.get("status") == "MOTION_DIAGNOSTIC_PASS":
+            interaction = "MOTION_ONLY_CONTACT_UNVERIFIED"
+        else:
+            interaction = "NO_PHYSICAL_PASS"
+        evidence = "; ".join((
+            "status=" + str(summary.get("status")),
+            "stop=" + str(summary.get("coordinated_stop_reason")),
+            "hard_stop=" + str(summary.get("hard_stop")),
+            "native_usd=" + str(summary.get("native_usd_reopen_status")),
+            "hand_contact_samples=" + str(summary.get("native_tensor_hand_contact_samples", 0)),
+            "body_contact_samples=" + str(summary.get("native_body_obstacle_contact_samples", 0)),
+            "cloth_contact_reports=" + str(summary.get("deformable_contact_report_count", 0)),
+            "retract=" + str(summary.get("retract_return_verified")),
+        ))
+        runs.append({"run_id": run.name, "summary": summary, "config": physical,
+            "interaction": interaction, "evidence": evidence})
+    return runs
+
+
+def _episodes(scene_id):
+    values = []
+    root = OUT / "dataset_v3"
+    for metadata_path in _json_files(root, "metadata.json"):
+        metadata = read(metadata_path)
+        if metadata.get("scene_id") == scene_id:
+            values.append((metadata_path, metadata))
+    return values
+
+
+def _video(run_id):
+    candidates = [OUT / "videos_v3_models" / run_id, OUT / "videos_v3_annotated" / run_id]
+    for folder in candidates:
+        quality_path = folder / "video_quality.json"
+        if not quality_path.exists():
+            continue
+        quality = read(quality_path)
+        if quality.get("status") != "PASS":
+            continue
+        if all((folder / (view + ".mp4")).is_file() for view in VIEWS):
+            return folder, quality
+    return None, None
+
+
+def build():
+    with MATRIX.open(encoding="utf-8-sig", newline="") as stream:
+        candidates = [row for row in csv.DictReader(stream) if row.get("category") != "LEGACY_REFERENCE"]
+    if len(candidates) != 56 or len({row["bimanual_scene_id"] for row in candidates}) != 56:
+        raise RuntimeError(f"Expected 56 unique candidates, found {len(candidates)}")
+
+    rows = []
+    videos = []
+    for scene in candidates:
+        scene_id = scene["bimanual_scene_id"]
+        runs = _run_evidence(scene_id)
+        episodes = _episodes(scene_id)
+        valid_episodes = [(path, meta) for path, meta in episodes
+            if meta.get("training_admitted") and meta.get("independently_audited_labels")]
+        counts = {label: 0 for label in ("PASSABLE", "BLOCKED", "UNKNOWN")}
+        for _, metadata in valid_episodes:
+            label = metadata.get("labels", {}).get("overall", "UNKNOWN")
+            counts[label if label in counts else "UNKNOWN"] += 1
+        configs = {str(meta.get("physical_configuration_id")) for _, meta in valid_episodes
+            if meta.get("physical_configuration_id")}
+        configs.update(str(run["config"]) for run in runs if run.get("config"))
+        splits = sorted({str(meta.get("split", "UNASSIGNED")) for _, meta in valid_episodes})
+        front = side = closeup = ""
+        has_video = False
+        for run in runs:
+            folder, quality = _video(run["run_id"])
+            if folder is None:
+                continue
+            rel = lambda view: str((folder / (view + ".mp4")).relative_to(OUT))
+            front, side, closeup = rel("front"), rel("side"), rel("hand_closeup")
+            has_video = True
+            videos.append({"scene_id": scene_id, "run_id": run["run_id"],
+                "folder": folder, "quality": quality})
+            break
+        if scene.get("dynamic_builder_status") == "BUILDER_READY":
+            physics_status = "; ".join(f"{run['run_id']}={run['summary'].get('status')}" for run in runs) or "NOT_RUN"
+        else:
+            physics_status = "MATERIAL_ASSET_UNAVAILABLE" if scene.get("dynamic_missing_reason") else "NOT_BUILT"
+        interaction_status = "; ".join(f"{run['run_id']}={run['interaction']}" for run in runs) or "NO_RUN_EVIDENCE"
+        evidence = " | ".join(run["evidence"] for run in runs)
+        rows.append({
+            "scene_id": scene_id,
+            "physical_parameter_family": scene.get("category", ""),
+            "condition": scene.get("condition", ""),
+            "builder_status": scene.get("dynamic_builder_status", ""),
+            "physics_status": physics_status,
+            "physical_interaction_evidence": interaction_status,
+            "physics_evidence_detail": evidence,
+            "run_count": len(runs),
+            "valid_episode_count": len(valid_episodes),
+            "P_count": counts["PASSABLE"],
+            "B_count": counts["BLOCKED"],
+            "U_count": counts["UNKNOWN"],
+            "independent_configuration_count": len(configs),
+            "training_splits": ";".join(split for split in splits if split.startswith("train")),
+            "test_splits": ";".join(split for split in splits if split.startswith("test")),
+            "split_status": ";".join(splits) if splits else "NO_LABELED_EPISODES",
+            "has_real_video": has_video,
+            "front_video": front,
+            "side_video": side,
+            "hand_closeup_video": closeup,
+            "missing_reason": scene.get("dynamic_missing_reason", ""),
+        })
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    fields = list(rows[0])
+    with CSV_PATH.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+
+    markdown = ["# SIM5090 V3 Video Index", "",
+        "Live index generated from the frozen 56-candidate matrix and local V3 evidence.",
+        "A motion diagnostic is not promoted to physics-valid without recorded physical interaction evidence.", "",
+        f"Scenes: {len(rows)}; scenes with an independently decode-checked three-view video: {sum(r['has_real_video'] for r in rows)}; "
+        f"scenes with an independently audited labeled episode: {sum(r['valid_episode_count'] > 0 for r in rows)}.", "",
+        "| Scene | Physics status | Episodes P/B/U | Configs | Video |", "|---|---|---:|---:|---|"]
+    for row in rows:
+        link = f"[front]({row['front_video']})" if row["front_video"] else "pending"
+        markdown.append(f"| {row['scene_id']} | {row['physics_status']} | "
+            f"{row['valid_episode_count']} ({row['P_count']}/{row['B_count']}/{row['U_count']}) | "
+            f"{row['independent_configuration_count']} | {link} |")
+    markdown.extend(("", f"Full row-level state: `{CSV_PATH.name}`.",
+        f"[Open the local scene gallery]({HTML_PATH.name}).", ""))
+    MD_PATH.write_text("\n".join(markdown), encoding="utf-8")
+
+    cards = []
+    for row in rows:
+        video = next((item for item in videos if item["scene_id"] == row["scene_id"]), None)
+        if video:
+            folder = video["folder"].relative_to(OUT).as_posix()
+            media = "".join('<video controls preload="metadata" src="' +
+                escape(folder + "/" + view + ".mp4", quote=True) + '"></video>' for view in VIEWS)
+            video_note = "Verified RGB replay; exact sampled source states, no physics steps during rendering."
+        else:
+            media = "<p>No verified video yet.</p>"
+            video_note = ""
+        cards.append(f'<article><h2>{escape(row["scene_id"])}</h2>'
+            f'<p>{escape(row["physical_parameter_family"])}: {escape(row["condition"])}<br>'
+            f'Physics: {escape(row["physics_status"])}<br>'
+            f'Labels P/B/U: {row["P_count"]}/{row["B_count"]}/{row["U_count"]}; '
+            f'configurations: {row["independent_configuration_count"]}<br>{escape(video_note)}</p>'
+            f'<div class="videos">{media}</div></article>')
+    html = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SIM5090 V3 Scene Gallery</title>
+<style>body{font:15px system-ui,sans-serif;margin:24px;background:#f4f6f7;color:#17252b}h1{font-size:24px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}article{background:white;border:1px solid #cbd4d8;padding:14px;border-radius:4px}h2{font-size:17px;margin:0 0 8px}.videos{display:grid;grid-template-columns:1fr;gap:8px}video{width:100%;background:#111}p{line-height:1.45;color:#3c4b52}</style>
+<h1>SIM5090 V3: 56 Scene Coverage and Video</h1><p>Unrun scenes and failed physical gates remain explicit. A builder status or USD load does not imply valid physics.</p><main>""" + "".join(cards) + "</main></html>"
+    HTML_PATH.write_text(html, encoding="utf-8")
+    print(f"SIM5090_V3_SCENE56_INDEX scenes={len(rows)} videos={sum(row['has_real_video'] for row in rows)} episodes={sum(row['valid_episode_count'] for row in rows)}")
+
+
+if __name__ == "__main__":
+    build()
