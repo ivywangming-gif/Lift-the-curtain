@@ -161,6 +161,14 @@ def build():
         transfer_runs.append({"run_id": transfer.get("run_id"), "status": transfer.get("status"),
             "prefix_count": transfer.get("sampled_prefix_count"),
             "path": str(path.parent.relative_to(ROOT)), "sha256": sha(path)})
+    diagnostic_audits = []
+    for path in sorted((OUT / "diagnostics").glob("*.json")):
+        result = read(path)
+        diagnostic_audits.append({"path": str(path.relative_to(ROOT)), "sha256": sha(path),
+            "schema": result.get("schema"), "status": result.get("status"),
+            "sample_count": result.get("sample_count"),
+            "broadphase_candidate_pair_count": result.get("broadphase_candidate_pair_count"),
+            "exact_closed_intersection_count": result.get("exact_closed_intersection_count")})
 
     scene_physics_command = (
         f"PYTHONPATH={USD_LIB} {ISAAC_PYTHON} scripts/round4070_g/run_sim5090_v3_queue.py "
@@ -226,6 +234,7 @@ def build():
             "v3_training_status": "NOT_STARTED: insufficient configuration diversity and no frozen V3 split"},
         "v2_checkpoint_transfer": {"status": "EXPLORATORY_TRANSFER_ONLY",
             "runs": transfer_runs, "adaptive_stopping_calibrated": False},
+        "diagnostic_audits": diagnostic_audits,
         "verified_videos": {"scene_count": len({item["scene_id"] for item in video_dirs}), "runs": video_dirs,
             "coverage_csv": str(CSV_PATH.relative_to(ROOT)), "video_index": str(MD_PATH.relative_to(ROOT)),
             "gallery": str(HTML_PATH.relative_to(ROOT))},
@@ -243,6 +252,7 @@ def build():
         "artifacts": {"queue_runner_sha256": sha(ROOT / "scripts/round4070_g/run_sim5090_v3_queue.py"),
             "continuous_worker_sha256": sha(ROOT / "scripts/round4070_g/sim5090_g1_continuous_v3.py"),
             "paired_worker_sha256": sha(ROOT / "scripts/round4070_g/sim5090_g1_paired_v3.py"),
+            "cloth_contact_geometry_auditor_sha256": sha(ROOT / "scripts/round4070_g/audit_sim5090_v3_contact_geometry.py"),
             "v2_transfer_sha256": sha(ROOT / "scripts/round4070_g/predict_sim5090_v3_v2_prefix_transfer.py"),
         },
     }
