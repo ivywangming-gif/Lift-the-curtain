@@ -30,6 +30,20 @@ def _git_value(*args):
 def build():
     scenes = _candidate_scenes()
     ready = [row["bimanual_scene_id"] for row in scenes if row.get("dynamic_builder_status") == "BUILDER_READY"]
+    queues = []
+    queue_attempts = []
+    for path in sorted((OUT / "queues").glob("*/state.json")):
+        state = read(path)
+        queues.append({"queue_name": state.get("queue_name"), "status": state.get("status"),
+            "mode": state.get("mode"), "active": state.get("active"),
+            "remaining": state.get("remaining", []), "path": str(path.relative_to(ROOT)),
+            "sha256": sha(path)})
+        for attempt in state.get("completed", []):
+            if attempt.get("raw_path"):
+                queue_attempts.append(attempt)
+    attempts_by_run_id = {attempt.get("run_id"): attempt for attempt in queue_attempts
+        if attempt.get("run_id")}
+
     run_summaries = []
     for summary_path in sorted((OUT / "raw").glob("*/summary.json")):
         run = summary_path.parent
@@ -42,14 +56,23 @@ def build():
             "native_body_obstacle_contact_samples", "native_tensor_hand_contact_samples",
             "mechanical_hand_contact_samples", "native_obstacle_contact_count",
             "deformable_contact_report_count"))
+        paired_path = run / "paired_execution.json"
+        paired = read(paired_path) if paired_path.exists() else {}
+        followup_steps = sum(int(branch.get("actual_physics_steps", 0) or 0)
+            for branch in paired.get("branches", {}).values())
+        queue_attempt = attempts_by_run_id.get(run.name, {})
         run_summaries.append({
             "run_id": run.name,
             "scene_id": config.get("scene_id"),
-            "mode": config.get("mode", "unknown"),
+            "mode": queue_attempt.get("mode", config.get("mode", "unknown")),
             "status": summary.get("status"),
+            "process_return_code": queue_attempt.get("return_code"),
+            "timed_out": queue_attempt.get("timed_out", False),
             "hard_stop": summary.get("hard_stop"),
             "stop_reason": summary.get("coordinated_stop_reason"),
             "physics_steps_primary": summary.get("actual_physics_steps", 0),
+            "physics_steps_followup_branches": followup_steps,
+            "physics_steps_reported_total": int(summary.get("actual_physics_steps", 0) or 0) + followup_steps,
             "native_contact_samples": contacts,
             "retract_verified": summary.get("retract_return_verified", False),
             "native_usd_reopen": summary.get("native_usd_reopen_status"),
@@ -57,6 +80,36 @@ def build():
             "independently_audited_labels": bool(label_audit.get("source_hashes")),
             "raw_sha256": sha(run / "synchronized_bilateral_diagnostic.npz")
                 if (run / "synchronized_bilateral_diagnostic.npz").exists() else None,
+        })
+
+    summarized_run_ids = {run["run_id"] for run in run_summaries}
+    for attempt in queue_attempts:
+        run_id = attempt.get("run_id")
+        if not run_id or run_id in summarized_run_ids:
+            continue
+        raw_path = ROOT / attempt["raw_path"]
+        if (raw_path / "summary.json").exists():
+            continue
+        config_path = raw_path / "run_config.json"
+        config = read(config_path) if config_path.exists() else {}
+        run_summaries.append({
+            "run_id": run_id,
+            "scene_id": config.get("scene_id"),
+            "mode": attempt.get("mode", "unknown"),
+            "status": "NATIVE_PROCESS_CRASH" if attempt.get("return_code", 0) < 0 else attempt.get("status", "NO_SUMMARY"),
+            "process_return_code": attempt.get("return_code"),
+            "timed_out": attempt.get("timed_out", False),
+            "hard_stop": attempt.get("hard_stop"),
+            "stop_reason": attempt.get("stop_reason"),
+            "physics_steps_primary": None,
+            "physics_steps_followup_branches": None,
+            "physics_steps_reported_total": None,
+            "native_contact_samples": 0,
+            "retract_verified": False,
+            "native_usd_reopen": attempt.get("native_usd_reopen_status"),
+            "labels": None,
+            "independently_audited_labels": False,
+            "raw_sha256": None,
         })
 
     episodes = []
@@ -85,14 +138,6 @@ def build():
         for label in ("PASSABLE", "BLOCKED", "UNKNOWN")}
     represented_scenes = {run["scene_id"] for run in run_summaries if run.get("scene_id")}
     missing_scenes = [scene for scene in ready if scene not in represented_scenes]
-
-    queues = []
-    for path in sorted((OUT / "queues").glob("*/state.json")):
-        state = read(path)
-        queues.append({"queue_name": state.get("queue_name"), "status": state.get("status"),
-            "mode": state.get("mode"), "active": state.get("active"),
-            "remaining": state.get("remaining", []), "path": str(path.relative_to(ROOT)),
-            "sha256": sha(path)})
 
     video_dirs = []
     for folder_name in ("videos_v3", "videos_v3_models", "videos_v3_annotated"):
@@ -156,7 +201,10 @@ def build():
             "builder_ready_count": len(ready), "material_unavailable_count": len(scenes) - len(ready),
             "scenes_with_actual_runs": len(represented_scenes), "builder_ready_scenes_not_yet_run": missing_scenes},
         "actual_runs": {"run_count": len(run_summaries),
-            "reported_primary_physics_steps": sum(run["physics_steps_primary"] for run in run_summaries),
+            "reported_primary_physics_steps": sum(run.get("physics_steps_primary") or 0 for run in run_summaries),
+            "reported_followup_branch_physics_steps": sum(run.get("physics_steps_followup_branches") or 0 for run in run_summaries),
+            "reported_total_physics_steps": sum(run.get("physics_steps_reported_total") or 0 for run in run_summaries),
+            "runs_with_unknown_physics_step_count": sum(run.get("physics_steps_primary") is None for run in run_summaries),
             "runs_with_recorded_native_contact_samples": sum(run["native_contact_samples"] > 0 for run in run_summaries),
             "runs_by_scene": run_summaries},
         "supervised_data": {"independently_audited_episode_count": len(audited_runs),

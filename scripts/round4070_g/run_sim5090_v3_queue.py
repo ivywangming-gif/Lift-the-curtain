@@ -101,6 +101,13 @@ def main():
     parser.add_argument("--scenes", nargs="*", default=[])
     parser.add_argument("--seeds", nargs="+", type=int, default=[1])
     parser.add_argument("--mode", choices=("physics", "paired"), default="physics")
+    parser.add_argument("--advance-during-probe", action="store_true",
+        help="Use the versioned two-pulse FALCON lower-body/upper-hand tracking smoke profile")
+    parser.add_argument("--advance-speed-mps", type=float, default=.05)
+    parser.add_argument("--advance-max-distance-m", type=float, default=.08)
+    parser.add_argument("--ik-joint-speed-limit-rps", type=float, default=.25)
+    parser.add_argument("--scene-config", type=Path,
+        help="Hash-pinned per-configuration JSON override; requires exactly one original Scene ID")
     parser.add_argument("--max-jobs", type=int, default=0)
     parser.add_argument("--scene-plane-x", type=float, default=.40)
     parser.add_argument("--probe-duration-s", type=float, default=12.)
@@ -113,6 +120,15 @@ def main():
     scenes = args.scenes or available
     if not scenes or any(scene not in available for scene in scenes):
         raise ValueError("Requested scene is not one of the 53 Builder-ready matrix rows")
+    scene_config_path = args.scene_config.resolve() if args.scene_config else None
+    scene_config_sha = None
+    if scene_config_path:
+        if len(scenes) != 1:
+            raise ValueError("A scene-config override is valid only for a one-scene queue")
+        override = read(scene_config_path)
+        if override.get("scene_id") != scenes[0]:
+            raise ValueError("Scene-config override must retain the requested original Scene ID")
+        scene_config_sha = sha(scene_config_path)
     if args.mode == "paired" and any(scene.startswith(("BI_F_", "BI_G_")) for scene in scenes):
         raise ValueError("Current explicit-state pairing excludes moving supports and doors")
 
@@ -125,6 +141,8 @@ def main():
         "audit_sim5090_v3_paired_outcome.py", "export_sim5090_v3_episode.py")
     sources = {name: sha(ROOT / ("scripts/round4070_g/" + name) if name.endswith(".py")
         and not name.startswith("lift_curtain/") else ROOT / name) for name in source_names}
+    if scene_config_path:
+        sources["scene_config:" + str(scene_config_path.relative_to(ROOT))] = scene_config_sha
     runner_sha = sha(__file__)
     queue_root = OUT / "queues" / args.queue_name
     raw_root, logs_root = OUT / "raw", queue_root / "logs"
@@ -135,6 +153,15 @@ def main():
     prior = read(state_path) if state_path.exists() else {}
     completed = {row["run_id"]: row for row in prior.get("completed", [])}
     jobs = [(scene, seed) for seed in args.seeds for scene in scenes]
+
+    def run_id_for(scene, seed):
+        config_suffix = f"_cfg{scene_config_sha[:8]}" if scene_config_sha else ""
+        motion_suffix = (f"_advancev2_s{round(args.advance_speed_mps * 1000):03d}"
+            f"_d{round(args.advance_max_distance_m * 1000):03d}"
+            f"_jv{round(args.ik_joint_speed_limit_rps * 1000):03d}" if args.advance_during_probe else
+            f"_jv{round(args.ik_joint_speed_limit_rps * 1000):03d}")
+        suffix = config_suffix + motion_suffix
+        return f"{scene}_s{seed:04d}{suffix}"
     stop_requested = False
 
     def stop_after_current(*_):
@@ -148,9 +175,15 @@ def main():
         write(state_path, {"schema": "SIM5090_V3_QUEUE_V1", "status": status,
             "queue_name": args.queue_name, "mode": args.mode, "active": active,
             "completed": list(completed.values()),
-            "remaining": [f"{scene}_s{seed:04d}" for scene, seed in jobs
-                if f"{scene}_s{seed:04d}" not in completed],
+            "remaining": [run_id_for(scene, seed) for scene, seed in jobs
+                if run_id_for(scene, seed) not in completed],
             "scenes": scenes, "seeds": args.seeds, "scene_plane_x_m": args.scene_plane_x,
+            "advance_during_probe": args.advance_during_probe,
+            "advance_speed_mps": args.advance_speed_mps,
+            "advance_max_distance_m": args.advance_max_distance_m,
+            "ik_joint_speed_limit_rps": args.ik_joint_speed_limit_rps,
+            "scene_config_path": str(scene_config_path) if scene_config_path else None,
+            "scene_config_sha256": scene_config_sha,
             "source_sha256": sources, "runner_sha256": runner_sha,
             "owner_authorization": OWNER_AUTHORIZATION,
             "actual_physics_samples_are_not_formal_labels": True,
@@ -158,7 +191,7 @@ def main():
 
     launched = 0
     for scene, seed in jobs:
-        run_id = f"{scene}_s{seed:04d}"
+        run_id = run_id_for(scene, seed)
         if run_id in completed:
             continue
         if stop_requested or (args.max_jobs and launched >= args.max_jobs):
@@ -166,6 +199,8 @@ def main():
         current_sources = {name: sha(ROOT / ("scripts/round4070_g/" + name)
             if name.endswith(".py") and not name.startswith("lift_curtain/") else ROOT / name)
             for name in source_names}
+        if scene_config_path:
+            current_sources["scene_config:" + str(scene_config_path.relative_to(ROOT))] = sha(scene_config_path)
         if current_sources != sources or sha(__file__) != runner_sha:
             checkpoint("PINNED_SOURCE_CHANGED", run_id)
             raise RuntimeError("V3 source changed; checkpoint retained and no new run launched")
@@ -189,11 +224,20 @@ def main():
             "--probe-mode", "cartesian", "--probe-depth", ".10", "--probe-rise-ratio", ".8",
             "--probe-duration-s", str(args.probe_duration_s), "--probe-time-limit-s", str(args.probe_time_limit_s),
             "--effort-monitor", "pd-proxy", "--seed", str(seed)]
+        command.extend(("--advance-speed-mps", str(args.advance_speed_mps),
+            "--advance-max-distance-m", str(args.advance_max_distance_m),
+            "--ik-joint-speed-limit-rps", str(args.ik_joint_speed_limit_rps)))
+        if scene_config_path:
+            command.extend(("--scene-config", str(scene_config_path)))
+        if args.advance_during_probe:
+            command.append("--advance-during-probe")
         if args.mode == "paired":
             command.extend(("--followup-side", "left"))
         launch = {"run_id": run_id, "command": command, "mode": args.mode,
             "source_sha256": sources, "runner_sha256": runner_sha,
-            "scene_asset_sha256": sha(ROOT / "research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs" / f"{scene}.json")}
+            "scene_asset_sha256": sha(ROOT / "research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs" / f"{scene}.json"),
+            "scene_config_path": str(scene_config_path) if scene_config_path else None,
+            "scene_config_sha256": scene_config_sha}
         write(logs_root / f"{run_id}.launch.json", launch)
         checkpoint("RUNNING", run_id)
         log_path = logs_root / f"{run_id}.log"
@@ -231,7 +275,7 @@ def main():
         launched += 1
         if record["hard_stop"] == "GLOBAL_RESOURCE_LIMIT":
             break
-    final_status = "QUEUE_COMPLETE" if all(f"{scene}_s{seed:04d}" in completed for scene, seed in jobs) else "CHECKPOINT_NOT_COMPLETE"
+    final_status = "QUEUE_COMPLETE" if all(run_id_for(scene, seed) in completed for scene, seed in jobs) else "CHECKPOINT_NOT_COMPLETE"
     checkpoint(final_status)
     print("SIM5090_V3_QUEUE_STATE", str(state_path), final_status, flush=True)
 
