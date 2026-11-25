@@ -64,6 +64,9 @@ def audit(run: Path, library_path: Path, terminal_bilateral: Path | None = None)
     candidate_count = 0
     exact_closed_intersections = 0
     conservative_overlaps = 0
+    face_separated_pairs = 0
+    pairs_without_face_separator = 0
+    minimum_face_gap_lower_bound_m = float("inf")
     maximum_gap_s = float(np.diff(cloth_steps).max() * 0.005)
     for sample_index, (robot_index, nodes) in enumerate(zip(indices, cloth_positions)):
         if sample_index % 1000 == 0:
@@ -90,6 +93,17 @@ def audit(run: Path, library_path: Path, terminal_bilateral: Path | None = None)
                 candidate_count += 1
                 counts[status] += 1
                 per_body[part["body_name"]][status] += 1
+                if geometry["type"] == "convex" and status == "DISJOINT":
+                    signed = (triangles[triangle_index] @ geometry["planes"][:, :3].T
+                              + geometry["planes"][:, 3])
+                    plane_gaps = signed.min(axis=0)
+                    separating = plane_gaps[plane_gaps > 1e-9]
+                    if len(separating):
+                        face_separated_pairs += 1
+                        minimum_face_gap_lower_bound_m = min(minimum_face_gap_lower_bound_m,
+                                                             float(separating.max()))
+                    else:
+                        pairs_without_face_separator += 1
                 if relation["intersects_closed"]:
                     if part.get("exact_intersection_allowed", True):
                         exact_closed_intersections += 1
@@ -120,6 +134,10 @@ def audit(run: Path, library_path: Path, terminal_bilateral: Path | None = None)
         "candidate_relation_counts": dict(counts),
         "exact_closed_intersection_count": exact_closed_intersections,
         "conservative_envelope_overlap_count": conservative_overlaps,
+        "candidate_pairs_with_face_plane_separation_bound": face_separated_pairs,
+        "candidate_pairs_without_face_plane_separation_bound": pairs_without_face_separator,
+        "minimum_candidate_face_plane_gap_lower_bound_m": (
+            minimum_face_gap_lower_bound_m if face_separated_pairs == candidate_count else None),
         "relation_counts_by_body": {name: dict(value) for name, value in sorted(per_body.items())},
         "source_sha256": {str(path): sha(path) for path in source_paths},
         "native_library_sha256": sha(library_path),

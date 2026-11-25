@@ -31,7 +31,7 @@
 
 随后执行 `BI_A02_RIGID_BOARD_s0020_jv250`：Native USD reopen 成功，4,545 个 5 ms 物理步完成，记录 213 个 Native tensor 手部接触采样及 17 个机械力采样，协调停止原因为 `NATIVE_OBSTACLE_CONTACT_STOP`，双手撤回位置误差分别小于 0.3 mm。它是刚板诊断运行，不是正式 episode。新增的 articulation-root contact-report API 记录 `/World/envs/env_0/Robot/pelvis`、阈值 0，但轮询和回调仍均为零事件；tensor 接触数据存在，因此空事件日志说明报告通道未工作，不能解释成无刚板接触。
 
-对普通布帘 seed19 做了独立只读碰撞几何复核。使用 6,402 个同步 cloth/robot 样本、39 个经过验证的 native 刚体碰撞形状和 1,536 个 cloth triangles，cloth 状态间隔为 5 ms。19,883 个广相候选 triangle-shape pairs 的窄相结果全部是 `DISJOINT`；真实闭集相交为 0，保守包络重叠也为 0。左右手候选分别为 11,947 和 7,936 对。结果见 [几何审计 JSON](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/BI_A01_BASIC_CLOTH_s0019_contact_geometry_v1.json)，可复跑实现见 [audit_sim5090_v3_contact_geometry.py](../../../scripts/round4070_g/audit_sim5090_v3_contact_geometry.py)。这说明在保存的 5 ms 状态上，探测中的手部碰撞体没有与当前布料三角网格相交；它不证明两个采样点间连续无接触，也不能证明碰撞求解器在发生几何相交时的响应。最大 51.8 mm 的“深度”是相对初始固定平面测得，不能当作布料接触深度。当前优先根因从“attachment 已失效”改为“探测几何与变形布面/候选点世界坐标对齐不一致”；尚待通过同帧实际布面与碰撞体测量及有界接触回归验证。
+对普通布帘 seed19 做了独立只读碰撞几何复核。使用 6,402 个同步 cloth/robot 样本、39 个经过验证的 native 刚体碰撞形状和 1,536 个 cloth triangles，cloth 状态间隔为 5 ms。19,883 个广相候选 triangle-shape pairs 的窄相结果全部是 `DISJOINT`；真实闭集相交为 0，保守包络重叠也为 0。左右手候选分别为 11,947 和 7,936 对。每一候选对都存在分离面，最小的候选对分离面间隔下界为 11.526 mm；该数值只约束这些广相候选对，不是全局最短距离。结果见 [几何审计 JSON](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/BI_A01_BASIC_CLOTH_s0019_contact_geometry_v2.json)，可复跑实现见 [audit_sim5090_v3_contact_geometry.py](../../../scripts/round4070_g/audit_sim5090_v3_contact_geometry.py)。这说明在保存的 5 ms 状态上，探测中的手部碰撞体没有与当前布料三角网格相交；它不证明帧间连续无接触，也不能证明碰撞求解器在发生几何相交时的响应。最大 51.8 mm 的“深度”是相对初始固定平面测得，不能当作布料接触深度。当前优先根因从“attachment 已失效”改为“探测几何与变形布面/候选点世界坐标对齐不一致”；尚待通过同帧实际布面与碰撞体测量及有界接触回归验证。
 
 ## 56 场景与视频
 

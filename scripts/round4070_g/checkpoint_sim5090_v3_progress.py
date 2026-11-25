@@ -168,7 +168,9 @@ def build():
             "schema": result.get("schema"), "status": result.get("status"),
             "sample_count": result.get("sample_count"),
             "broadphase_candidate_pair_count": result.get("broadphase_candidate_pair_count"),
-            "exact_closed_intersection_count": result.get("exact_closed_intersection_count")})
+            "exact_closed_intersection_count": result.get("exact_closed_intersection_count"),
+            "minimum_candidate_face_plane_gap_lower_bound_m": result.get(
+                "minimum_candidate_face_plane_gap_lower_bound_m")})
 
     scene_physics_command = (
         f"PYTHONPATH={USD_LIB} {ISAAC_PYTHON} scripts/round4070_g/run_sim5090_v3_queue.py "
