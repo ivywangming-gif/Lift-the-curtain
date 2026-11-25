@@ -31,7 +31,9 @@
 
 随后执行 `BI_A02_RIGID_BOARD_s0020_jv250`：Native USD reopen 成功，4,545 个 5 ms 物理步完成，记录 213 个 Native tensor 手部接触采样及 17 个机械力采样，协调停止原因为 `NATIVE_OBSTACLE_CONTACT_STOP`，双手撤回位置误差分别小于 0.3 mm。它是刚板诊断运行，不是正式 episode。新增的 articulation-root contact-report API 记录 `/World/envs/env_0/Robot/pelvis`、阈值 0，但轮询和回调仍均为零事件；tensor 接触数据存在，因此空事件日志说明报告通道未工作，不能解释成无刚板接触。
 
-对普通布帘 seed19 做了独立只读碰撞几何复核。使用 6,402 个同步 cloth/robot 样本、39 个经过验证的 native 刚体碰撞形状和 1,536 个 cloth triangles，cloth 状态间隔为 5 ms。19,883 个广相候选 triangle-shape pairs 的窄相结果全部是 `DISJOINT`；真实闭集相交为 0，保守包络重叠也为 0。左右手候选分别为 11,947 和 7,936 对。每一候选对都存在分离面，最小的候选对分离面间隔下界为 11.526 mm；该数值只约束这些广相候选对，不是全局最短距离。结果见 [几何审计 JSON](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/BI_A01_BASIC_CLOTH_s0019_contact_geometry_v2.json)，可复跑实现见 [audit_sim5090_v3_contact_geometry.py](../../../scripts/round4070_g/audit_sim5090_v3_contact_geometry.py)。这说明在保存的 5 ms 状态上，探测中的手部碰撞体没有与当前布料三角网格相交；它不证明帧间连续无接触，也不能证明碰撞求解器在发生几何相交时的响应。最大 51.8 mm 的“深度”是相对初始固定平面测得，不能当作布料接触深度。当前优先根因从“attachment 已失效”改为“探测几何与变形布面/候选点世界坐标对齐不一致”；尚待通过同帧实际布面与碰撞体测量及有界接触回归验证。
+对普通布帘 seed19 做了独立只读碰撞几何复核。使用 6,402 个同步 cloth/robot 样本、39 个经过验证的 native 刚体碰撞形状和 1,536 个 cloth triangles，cloth 状态间隔为 5 ms。19,883 个广相候选 triangle-shape pairs 的窄相结果全部是 `DISJOINT`；真实闭集相交为 0，保守包络重叠也为 0。左右手候选分别为 11,947 和 7,936 对。每一候选对都存在分离面，最小的候选对分离面间隔下界为 11.526 mm；该数值只约束这些广相候选对，不是全局最短距离。结果见 [几何审计 JSON](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/BI_A01_BASIC_CLOTH_s0019_contact_geometry_v2.json)，可复跑实现见 [audit_sim5090_v3_contact_geometry.py](../../../scripts/round4070_g/audit_sim5090_v3_contact_geometry.py)。这说明在保存的 5 ms 状态上，探测中的手部碰撞体没有与当前布料三角网格相交；它不证明帧间连续无接触，也不能证明碰撞求解器在发生几何相交时的响应。
+
+此运行的“无接触”有一个已定位的测量根因：深度使用布料 reset 后全局最小 `x=0.388421 m` 作固定参考，并以 hand collider AABB 的最大 `x` 角点作前沿。左手最大读数处，该 AABB 前沿为 `x=0.440247 m`，而核验过的保守 native 碰撞包络的最大 `x` 不超过 `0.412612 m`，AABB 高估至少 27.6 mm；右手分别是 `0.412642 m` 与不超过 `0.391106 m`，高估至少 21.5 mm。两处手旁最近 Y-Z 投影布节点的 X 分别约为 `0.413776 m` 与 `0.411919 m`。因此“越过初始全局平面 51.8 mm”不是局部布面接触深度；固定参考面和 AABB 前沿共同造成虚高。该证据解释 seed19 为什么深度读数增加却仍没有离散几何相交，支持先校准局部变形布面及 collider support，再检查碰撞求解，而不是把 attachment 失效当成已确诊原因。此诊断没有修改动作或原始试验。
 
 ## 56 场景与视频
 
@@ -42,7 +44,7 @@
 ## 研究结论与限制
 
 1. **场景覆盖：** 56 个矩阵项均保留，53 个 Builder-ready 项有尝试记录；完成 Native USD/参数回读不等于完成物理门禁。目前无法声称 53 个场景已验证。
-2. **布料交互：** 四个 LHS 配置和多次普通布帘试验均能生成并重开 Native USD、读回 PhysX 参数并撤回，但手部接触传感器仍为零。seed19 精确离散几何审计在 6,402 个 5 ms 同步状态中发现 19,883 对手/布候选几何全部分离。这使“手没有碰到当前变形布面/坐标对齐不符”成为当前首要待验假设；不能把 attachment 失效写成已确诊原因。刚板上 tensor 手部传感器确实记录到接触；而另一路 `get_contact_report()` / callback 对该刚板回归仍为零事件，root API 诊断未修复这条报告路径。尚无可信 PASSABLE cloth contact episode。
+2. **布料交互：** 四个 LHS 配置和多次普通布帘试验均能生成并重开 Native USD、读回 PhysX 参数并撤回，但手部接触传感器仍为零。seed19 几何审计证明保存状态下无手/布相交；进一步定位到固定初始全局平面加 AABB 最大角点导致接触深度虚高，现有证据优先支持探测几何度量与实际局部布面不一致，而非 attachment 已失效。刚板上 tensor 手部传感器确实记录到接触；而另一路 `get_contact_report()` / callback 对该刚板回归仍为零事件，root API 诊断未修复这条报告路径。校正度量并通过有界接触回归前，尚无可信 PASSABLE cloth contact episode。
 3. **可用标签：** 40 个导出中 32 个达到分支结果监督资格，但物理配置 split 未冻结，故训练准入为 0。UNKNOWN 保留为 UNKNOWN；技术失败和无接触不被转成 BLOCKED。
 4. **算法：** V3 Action-Conditioned Bimanual GRU 尚无训练 checkpoint 或测试指标；当前不能回答双手时序、TS2Vec、SupCon 或序贯停止是否有增益。冻结 V2 E1/学习模型尚未由本报告重新审计，V2 400 条数据未充当 V3 确认集。
 5. **安全与控制：** 刚性刚板上已有 9 次 Native 接触采样和撤回结果；这不证明边探测边 locomotion 的持续上身跟踪安全。已知 cloth attachment/数值失败及速度限制失败均保留并隔离。模型目前未驱动关节命令。
@@ -51,7 +53,7 @@
 
 ## 未完成的先决技术工作
 
-- 统一核对初始探测平面、变形后的 cloth mesh、手部真实 native collider 和左右候选点的世界坐标；随后做小范围接触/停止/撤回回归，分辨“轨迹没碰到”与“几何相交但 PhysX 无响应”。
+- 将固定初始全局平面和 AABB 最大角点深度量替换为同一世界坐标系下的局部变形 cloth surface 与 native collider support 量测，再在原 100 mm 安全上限内做接触/停止/撤回回归；若真实几何相交而无力反馈，再查 collision filtering/PhysX deformable contact。
 - 完成保持探测姿态时的有界下身前进与上身持续跟踪单次物理验证；当前有效结果仅覆盖固定站位探测及分支路线审计。
 - 根因分析两个本轮 SIGSEGV（6 cm 隐藏墙、密集 mesh 代理）和已有高 IK 速度布帘崩溃；场景级失败继续隔离。
 - 在不改变旧 V2/V5/V6 证据的前提下，设计并冻结版本化 V3 配置级 split；只有达到数据准入后才启动 M1–M6 训练和独立校准/测试。
