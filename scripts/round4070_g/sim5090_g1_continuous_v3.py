@@ -202,9 +202,27 @@ def run(args):
                 "impulse_ns": sum(float(np.linalg.norm(np.asarray(c.impulse))) for c in values),
                 "deformable_contact": any(path == actor or actor.startswith(path + "/")
                     for path in cloth_contact_paths for actor in actors)})
-    for prim in Usd.PrimRange(stage.GetPrimAtPath("/World/envs/env_0/Robot"), Usd.TraverseInstanceProxies()):
+    robot_prim = stage.GetPrimAtPath("/World/envs/env_0/Robot")
+    articulation_roots = [prim for prim in Usd.PrimRange(robot_prim, Usd.TraverseInstanceProxies())
+                          if prim.HasAPI(UsdPhysics.ArticulationRootAPI)]
+    if len(articulation_roots) != 1:
+        raise RuntimeError(f"Expected one G1 articulation-root prim, found {len(articulation_roots)}")
+    articulation_root_prim = articulation_roots[0]
+    root_contact_api = PhysxSchema.PhysxContactReportAPI.Apply(articulation_root_prim)
+    root_contact_api.CreateThresholdAttr().Set(0.)
+    body_contact_report_paths = []
+    for prim in Usd.PrimRange(robot_prim, Usd.TraverseInstanceProxies()):
         if prim.HasAPI(UsdPhysics.RigidBodyAPI) and not prim.IsInstanceProxy():
             PhysxSchema.PhysxContactReportAPI.Apply(prim).CreateThresholdAttr(0.)
+            body_contact_report_paths.append(str(prim.GetPath()))
+    write(root / "contact_report_contract.json", {
+        "id": "SIM5090_V3_CONTACT_REPORT_ARTICULATION_ROOT_V1",
+        "reporting_prim": str(articulation_root_prim.GetPath()),
+        "reporting_prim_has_articulation_root_api": articulation_root_prim.HasAPI(UsdPhysics.ArticulationRootAPI),
+        "reporting_prim_threshold": root_contact_api.GetThresholdAttr().Get(),
+        "rigid_body_reporting_paths": body_contact_report_paths,
+        "ingest": "get_contact_report polled after every SimulationContext.step",
+    })
     subscription = get_physx_simulation_interface().subscribe_contact_report_events(on_contact)
     sim.reset()
     if cloth_bundle is not None and cloth_bundle.infos:
@@ -744,7 +762,9 @@ def run(args):
         "advance_during_probe": args.advance_during_probe,
         "advance_speed_mps": args.advance_speed_mps,
         "advance_max_distance_m": args.advance_max_distance_m,
-        "deformable_contact_report_count": sum(c["deformable_contact"] for c in contacts)}
+        "deformable_contact_report_count": sum(c["deformable_contact"] for c in contacts),
+        "native_contact_report_event_count": len(contacts),
+        "native_contact_report_instrumentation": "SIM5090_V3_CONTACT_REPORT_ARTICULATION_ROOT_V1"}
     summary["native_body_count"] = native_inventory["body_count"]
     summary["native_shape_count"] = native_inventory["shape_count"]
     summary["native_body_obstacle_contact_samples"] = len(body_contacts)
