@@ -96,7 +96,7 @@ def build():
             continue
         config_path = raw_path / "run_config.json"
         config = read(config_path) if config_path.exists() else {}
-        raw_chunks = [path for path in (raw_path/'step_chunks').glob('*.npz') if not path.stem.endswith('_cloth')]
+        raw_chunks = [path for path in (raw_path/'step_chunks').glob('*.npz') if not path.stem.endswith(('_cloth', '_scene'))]
         lower_bound = max((int(path.stem.split('_')[-1])+1 for path in raw_chunks), default=0)
         preflight_failed = not config_path.exists()
         return_code = attempt.get('return_code')
@@ -224,7 +224,9 @@ def build():
         parameters = state.get("execution_parameters")
         if not parameters or state.get("motion_profile") != "natural_continuous_v4":
             continue
-        runner = ("run_sim5090_natural_queue.py"
+        runner = ("run_sim5090_recorded_queue_v2.py"
+                  if 'sim5090_g1_natural_recorded_v2.py' in state.get('source_sha256', {}) else
+                  "run_sim5090_natural_queue.py"
                   if "sim5090_g1_continuous_no_asyncdump.py" in state.get("source_sha256", {})
                   else "run_sim5090_v3_queue.py")
         command = [ISAAC_PYTHON, "scripts/round4070_g/" + runner,

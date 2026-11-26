@@ -2757,5 +2757,55 @@
         }
       ]
     }
-  ]
+  ],
+  "recording_revision_v2": {
+    "status": "WAITING_FOR_EXISTING_PHYSICS_AND_SUPERVISION",
+    "actual_new_physics_launches": 0,
+    "actual_new_physics_steps": 0,
+    "unit_regressions_passed": 6,
+    "control_loop_ast_equivalence": true,
+    "not_yet_runtime_verified": true,
+    "files": [
+      {
+        "path": "scripts/round4070_g/continue_sim5090_recording_repair_v2.py",
+        "bytes": 5974,
+        "sha256": "cfb899c1bdc0c128347654eda3b595a3998952a91b5c6e297709a20be530d266"
+      },
+      {
+        "path": "scripts/round4070_g/run_sim5090_recorded_queue_v2.py",
+        "bytes": 25653,
+        "sha256": "9431ee95464ea964fbc9d46d906fa68c8a5fe69202c3c2c98eb974f971d48903"
+      },
+      {
+        "path": "scripts/round4070_g/sim5090_g1_natural_recorded_v2.py",
+        "bytes": 123793,
+        "sha256": "8c392971c3a35249453170478383bce7d4341aa8416bcc0a5cb4644387a389f3"
+      },
+      {
+        "path": "scripts/round4070_g/sim5090_video_replay_recorded_v2.py",
+        "bytes": 27960,
+        "sha256": "44b893e09608393920500f06fa5dcad1db16ac365732310e641eb6b8d949c3df"
+      },
+      {
+        "path": "scripts/round4070_g/sim5090_scene_recording_v2.py",
+        "bytes": 3020,
+        "sha256": "f934ab8294333a326d96897fe238e44a20d774e46cd4e364b011e27295b97590"
+      },
+      {
+        "path": "scripts/round4070_g/test_sim5090_scene_recording_v2.py",
+        "bytes": 3143,
+        "sha256": "e0230289a0ad216140b9c599602a34aec04f2b397e0fb545a8f2d1c2c3831dfb"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_15_same_tick_recording_repair/budget_registration_v2.json",
+        "bytes": 2554,
+        "sha256": "89220c710b7535a58ee275579b5c4f660859afe9386b04cf0d217eca68f0ca5c"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/recording_v2_control_code_audit.json",
+        "bytes": 567,
+        "sha256": "74e09957e29acc1d955f8ba1fc04e1a36fccb5d5f66ad3e91959a9c1a78348af"
+      }
+    ]
+  }
 }

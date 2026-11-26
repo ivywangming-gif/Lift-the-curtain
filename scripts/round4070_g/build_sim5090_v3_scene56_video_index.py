@@ -77,7 +77,7 @@ def _run_evidence(scene_id, attempts):
         if attempt is None:
             continue  # An active run is reported by its live queue checkpoint.
         config = read(config_path)
-        chunks = [path for path in (run / 'step_chunks').glob('*.npz') if not path.stem.endswith('_cloth')]
+        chunks = [path for path in (run / 'step_chunks').glob('*.npz') if not path.stem.endswith(('_cloth', '_scene'))]
         lower_bound = max((int(path.stem.split('_')[-1]) + 1 for path in chunks), default=0)
         return_code = attempt.get('return_code')
         status = 'NATIVE_PROCESS_CRASH' if return_code is not None and return_code < 0 else attempt.get('status', 'NO_SUMMARY')
