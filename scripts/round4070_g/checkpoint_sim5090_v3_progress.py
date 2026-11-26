@@ -268,8 +268,23 @@ def build():
             supervision_states.append(dict(path=str(path.relative_to(ROOT)), sha256=sha(path),
                 status=state['status'], completed_scene_count=len(state.get('completed_scenes', [])),
                 exact_resume_command=state['exact_resume_command']))
-    priority_path = OUT / 'continuations/v4_7_arms_held_priority_window/state.json'
-    priority_window = read(priority_path) if priority_path.exists() else None
+    priority_windows = []
+    for path in sorted((OUT / 'continuations').glob('*priority_window/state.json'),
+                       key=lambda item: item.stat().st_mtime):
+        state = read(path)
+        priority_windows.append(dict(state, path=str(path.relative_to(ROOT)), sha256=sha(path)))
+    priority_window = priority_windows[-1] if priority_windows else None
+    video_continuations = []
+    for path in sorted((OUT / 'continuations').glob('*/state.json'),
+                       key=lambda item: item.stat().st_mtime):
+        state = read(path)
+        if state.get('schema') == 'SIM5090_CAUSAL_REPRESENTATIVE_VIDEO_STATE_V1':
+            video_continuations.append(dict(path=str(path.relative_to(ROOT)), sha256=sha(path),
+                status=state['status'], source_run=state.get('source_run'),
+                completed_video_count=sum(row['result'].get('status') == 'PASS'
+                    for row in state.get('completed', [])),
+                physics_launches=state['physics_launches'], physics_steps=state['physics_steps'],
+                exact_resume_command=state['exact_resume_command']))
     held_path = OUT / 'continuations/v4_7_arms_held_outcomes/state.json'
     if held_path.exists():
         held = read(held_path)
@@ -359,6 +374,8 @@ def build():
         "natural_recovery_orchestrations": orchestrations,
         "natural_supervision_continuations": supervision_states,
         "active_serial_priority_window": priority_window,
+        "serial_priority_window_history": priority_windows,
+        "actual_recorded_video_continuations": video_continuations,
         "resume_note": "Do not duplicate live orchestrators. A paused CPU waiting parent is resumed by the priority-window finally handler; no Kit physics process is paused.",
         "fixed_stance_queues_stopped_by_owner": True,
         "continuation_scope": "Versioned natural motion diagnostics. A completed diagnostic queue does not mean the study is complete; failed motion must be repaired before expanded collection.",

@@ -1,0 +1,600 @@
+{
+  "schema": "SIM5090_NATURAL_EXECUTION_COMPLETED_EVIDENCE_V1",
+  "created_at_utc": "2026-11-26T07:55:42.603342+00:00",
+  "research_complete": false,
+  "new_motion_profile": "natural_continuous_v4 within SIM5090 V3",
+  "scope": "Completed physical evidence only. Different engineering profiles remain distinct; no formal split/training claim.",
+  "actual_controls": {
+    "launches": 2,
+    "reported_physics_steps": 74716,
+    "independent_left_right_launches": 4,
+    "reported_candidate_steps": 18864
+  },
+  "eligible_outcome_candidates": 3,
+  "labels": {
+    "PASSABLE": 1,
+    "BLOCKED": 2,
+    "LABEL_UNKNOWN": 0
+  },
+  "independent_candidate_attempts": 21,
+  "independent_candidate_known_steps": 82838,
+  "independent_candidate_unknown_step_count": 3,
+  "formal_training_count": 0,
+  "cohort": [
+    {
+      "source_run": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_A02_RIGID_BOARD_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "actual_candidate_branches": {
+        "left": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A02_RIGID_BOARD_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_left_src4467ff55_adapter9b3696e1_retry1",
+        "right": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A02_RIGID_BOARD_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_right_src4467ff55_adapter9b3696e1_retry1"
+      },
+      "physical_configuration_group_sha256": "7b8fe80dfba52c871a011c8933e95a55ef7723fc884bc5c55ad24a4e846863ff",
+      "prefix_physics_status": "NO_DEFORMABLE_SURFACE",
+      "diagnostic_history": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_diagnostic_histories/BI_A02_RIGID_BOARD_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2",
+      "fully_labeled_bimanual": true,
+      "outcome_supervision_eligible": true,
+      "training_admitted": false,
+      "split": "UNASSIGNED_CONFIGURATION_GROUP_SPLIT_REQUIRED",
+      "label_evidence_revision": "SIM5090_NATIVE_GLOBAL_WALL_STOP_CERTIFICATE_V1",
+      "new_certificates": {
+        "left": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A02_RIGID_BOARD_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_left_src4467ff55_adapter9b3696e1_retry1/candidate_wall_stop_certificate_v1.json",
+        "right": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A02_RIGID_BOARD_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_right_src4467ff55_adapter9b3696e1_retry1/candidate_wall_stop_certificate_v1.json"
+      }
+    },
+    {
+      "source_run": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_D_DENSITY_HIGH_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2",
+      "scene_id": "BI_D_DENSITY_HIGH",
+      "labels": {
+        "left": "LABEL_UNKNOWN",
+        "right": "LABEL_UNKNOWN",
+        "overall": "LABEL_UNKNOWN"
+      },
+      "actual_candidate_branches": {
+        "left": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_D_DENSITY_HIGH_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_left_held_src71e2ca5d",
+        "right": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_D_DENSITY_HIGH_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_right_held_src71e2ca5d"
+      },
+      "physical_configuration_group_sha256": "90b602f1863f2d93bda3cd40a1452fce14625bd9347d8d6b7c3323495fea0cf2",
+      "prefix_physics_status": "DISCRETE_200HZ_5MM_CLEAR",
+      "diagnostic_history": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_diagnostic_histories/BI_D_DENSITY_HIGH_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2",
+      "fully_labeled_bimanual": false,
+      "outcome_supervision_eligible": false,
+      "training_admitted": false,
+      "split": "UNASSIGNED_CONFIGURATION_GROUP_SPLIT_REQUIRED",
+      "outcome_action_profile_id": "SIM5090_NATURAL_CANDIDATE_ARMS_HELD_V1"
+    },
+    {
+      "source_run": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_B_WALL_08CM_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2",
+      "scene_id": "BI_B_WALL_08CM",
+      "labels": {
+        "left": "BLOCKED",
+        "right": "BLOCKED",
+        "overall": "BLOCKED"
+      },
+      "actual_candidate_branches": {
+        "left": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_B_WALL_08CM_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_left_src4467ff55_adapter9b3696e1_retry1",
+        "right": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_B_WALL_08CM_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_right_src4467ff55"
+      },
+      "physical_configuration_group_sha256": "2b90b695430bb00ba3b993a09f1f1f44ab7344abcd1fbd448830c35fd7cc7bc9",
+      "prefix_physics_status": "DISCRETE_200HZ_5MM_CLEAR",
+      "diagnostic_history": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_diagnostic_histories/BI_B_WALL_08CM_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2",
+      "fully_labeled_bimanual": true,
+      "outcome_supervision_eligible": true,
+      "training_admitted": false,
+      "split": "UNASSIGNED_CONFIGURATION_GROUP_SPLIT_REQUIRED"
+    },
+    {
+      "source_run": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_C_LEFT_EDGE_FIXED_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2",
+      "scene_id": "BI_C_LEFT_EDGE_FIXED",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "LABEL_UNKNOWN",
+        "overall": "PASSABLE"
+      },
+      "actual_candidate_branches": {
+        "left": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_C_LEFT_EDGE_FIXED_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_left_held_src71e2ca5d",
+        "right": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_C_LEFT_EDGE_FIXED_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_right_held_src71e2ca5d"
+      },
+      "physical_configuration_group_sha256": "61634e3eca441b1be77b761c21e206808d465207f68215779255c79c71a174fe",
+      "prefix_physics_status": "DISCRETE_200HZ_5MM_CLEAR",
+      "diagnostic_history": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_diagnostic_histories/BI_C_LEFT_EDGE_FIXED_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2",
+      "fully_labeled_bimanual": false,
+      "outcome_supervision_eligible": false,
+      "training_admitted": false,
+      "split": "UNASSIGNED_CONFIGURATION_GROUP_SPLIT_REQUIRED",
+      "outcome_action_profile_id": "SIM5090_NATURAL_CANDIDATE_ARMS_HELD_V1"
+    },
+    {
+      "source_run": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_A03_EMPTY_CONTROL_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283",
+      "scene_id": "BI_A03_EMPTY_CONTROL",
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "actual_candidate_branches": {
+        "left": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A03_EMPTY_CONTROL_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_left_held_src71e2ca5d",
+        "right": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A03_EMPTY_CONTROL_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_right_held_src71e2ca5d"
+      },
+      "physical_configuration_group_sha256": "80dddfb61a1c1cfcd5ed3ebc013fa7b6d7807bacb1ed8bb2143e6cdf7b2e9abd",
+      "prefix_physics_status": "NO_DEFORMABLE_SURFACE",
+      "diagnostic_history": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_diagnostic_histories/BI_A03_EMPTY_CONTROL_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283",
+      "fully_labeled_bimanual": true,
+      "outcome_supervision_eligible": true,
+      "training_admitted": false,
+      "split": "UNASSIGNED_CONFIGURATION_GROUP_SPLIT_REQUIRED",
+      "outcome_action_profile_id": "SIM5090_NATURAL_CANDIDATE_ARMS_HELD_V1"
+    },
+    {
+      "source_run": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_A01_BASIC_CLOTH_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "labels": {
+        "left": "LABEL_UNKNOWN",
+        "right": "LABEL_UNKNOWN",
+        "overall": "LABEL_UNKNOWN"
+      },
+      "actual_candidate_branches": {
+        "left": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A01_BASIC_CLOTH_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_left_held_src71e2ca5d",
+        "right": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A01_BASIC_CLOTH_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_right_held_src71e2ca5d"
+      },
+      "physical_configuration_group_sha256": "fefb50afe97f677c0ae23ae227ba87909ac54b3d0366e294ca326f9248642dec",
+      "prefix_physics_status": "DISCRETE_200HZ_5MM_CLEAR",
+      "diagnostic_history": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_diagnostic_histories/BI_A01_BASIC_CLOTH_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283",
+      "fully_labeled_bimanual": false,
+      "outcome_supervision_eligible": false,
+      "training_admitted": false,
+      "split": "UNASSIGNED_CONFIGURATION_GROUP_SPLIT_REQUIRED",
+      "outcome_action_profile_id": "SIM5090_NATURAL_CANDIDATE_ARMS_HELD_V1"
+    }
+  ],
+  "completed_time_correct_caption_videos": [
+    {
+      "source_run": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_A01_BASIC_CLOTH_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283",
+      "result": {
+        "status": "PASS",
+        "return_code": 0,
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_A01_BASIC_CLOTH_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_rendere9108d2f",
+        "renderer_sha256": "e9108d2f857543cc08f9651bfc896f2dc436762f0ae06ad390c88de5d0632815",
+        "quality_sha256": "caeaafedf7bebf1bba3a482d01f382239da77e5ecd695c37da46d388d8a67aab"
+      }
+    },
+    {
+      "source_run": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_C_LEFT_EDGE_FIXED_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2",
+      "result": {
+        "status": "PASS",
+        "return_code": 0,
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_C_LEFT_EDGE_FIXED_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_rendere9108d2f",
+        "renderer_sha256": "e9108d2f857543cc08f9651bfc896f2dc436762f0ae06ad390c88de5d0632815",
+        "quality_sha256": "09f49230f3a8676c79d0895f1e30786899fc00db184ce0970568953fa2d60aea"
+      }
+    },
+    {
+      "source_run": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_D_DENSITY_HIGH_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2",
+      "result": {
+        "status": "PASS",
+        "return_code": 0,
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_D_DENSITY_HIGH_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_rendere9108d2f",
+        "renderer_sha256": "e9108d2f857543cc08f9651bfc896f2dc436762f0ae06ad390c88de5d0632815",
+        "quality_sha256": "8744f890896a677ad73a6d37cbadd7f6e7ed864c55994a717822f184b9d8c584"
+      }
+    },
+    {
+      "source_run": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_A02_RIGID_BOARD_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2",
+      "result": {
+        "status": "PASS",
+        "return_code": 0,
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_A02_RIGID_BOARD_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_rendere9108d2f",
+        "renderer_sha256": "e9108d2f857543cc08f9651bfc896f2dc436762f0ae06ad390c88de5d0632815",
+        "quality_sha256": "2c88b8649ad9c57639d1b0bfca72ee653a3cdb02e17f5e93ffc2e153c393df14"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_12_validated_parameter_repair/budget_registration_v1.json",
+      "bytes": 7407,
+      "sha256": "2c9dd9eb6239d32ddcff1136416a072f1437a67c39d4b8eb3a915a5fad01a731"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_13_natural_supervision/budget_registration_v2.json",
+      "bytes": 3590,
+      "sha256": "671bf96597237838e86bd7cd7b4be743c4a14e0267b4a049e55606b2c0d85c99"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_14_causal_representative_videos/budget_registration_v1.json",
+      "bytes": 2310,
+      "sha256": "a27c556b0929046d2fac9f0e8fc9f42f7533dc1310383e93e2a5325088c4074f"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/actual_forward_stance_curtain_interaction_v1.json",
+      "bytes": 1134,
+      "sha256": "95c74c7ab06ff851ba551cdbf9df239dedfdcd8bc1a26d0c404f0e0f65437e0c"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/actual_forward_stance_empty_nearfield_speed_v1.json",
+      "bytes": 873,
+      "sha256": "a226a1cfbbec33df4b93d1fce807d91e48347b31a08f7e1c2ccd0843c19b4700"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/actual_forward_stance_preflight_rejections_v1.json",
+      "bytes": 843,
+      "sha256": "7a3da17b78a6a379adccd919c8dffba877bce5559e026955613dcf80f0080751"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/actual_gdb_watchdog_root_cause_v1.json",
+      "bytes": 4252,
+      "sha256": "efdbfe15c823a2685a2e636eb2f00fc4c770d37be076af0fee9dd2419b69e3eb"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A01_BASIC_CLOTH_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_left_held_src71e2ca5d/candidate_bilateral.npz",
+      "bytes": 9530617,
+      "sha256": "36cc7e82addedd73efc6101a34d9b02707d204e40a37ca14c31e77156f57e923"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A01_BASIC_CLOTH_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_left_held_src71e2ca5d/candidate_outcome_audit.json",
+      "bytes": 2656,
+      "sha256": "218c17bcaa20f9fbc8504199c13008a7c5bc757c766e5ee17bfbfe3d734c5408"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A01_BASIC_CLOTH_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_left_held_src71e2ca5d/execution_config.json",
+      "bytes": 2558,
+      "sha256": "fb4db2d937f22eb070c73d7d4ae9940d88d9094361e821a77dd5e6040987e1c4"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A01_BASIC_CLOTH_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_left_held_src71e2ca5d/summary.json",
+      "bytes": 461,
+      "sha256": "715aed2695778699589676141257b6f9aac8ae3498d9efa3f03b47e329e73c2b"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A01_BASIC_CLOTH_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_right_held_src71e2ca5d/candidate_bilateral.npz",
+      "bytes": 8460915,
+      "sha256": "764c6064093e41850a310a40402b3bb7146f00658e753fc25dd80e5ab46fa429"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A01_BASIC_CLOTH_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_right_held_src71e2ca5d/candidate_outcome_audit.json",
+      "bytes": 2658,
+      "sha256": "faa205ff0ed1fc6c107400cc12f64a9df7b6c3ff37a982c87249286b51bb8c11"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A01_BASIC_CLOTH_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_right_held_src71e2ca5d/execution_config.json",
+      "bytes": 2559,
+      "sha256": "f3716be69f44237d39257807ace241f4418b33fe9176d6d39d454f4921e4d5bd"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A01_BASIC_CLOTH_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_right_held_src71e2ca5d/summary.json",
+      "bytes": 462,
+      "sha256": "109d1f2329d36b6a5da0a214d36b428a003113f1cda8adfe0a046210e5106379"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A02_RIGID_BOARD_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_left_src4467ff55_adapter9b3696e1_retry1/candidate_bilateral.npz",
+      "bytes": 1298861,
+      "sha256": "ffb461301cefa1683e4bcc56abee568e895adca7c2a6ffba64a7e24c52af1cd0"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A02_RIGID_BOARD_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_left_src4467ff55_adapter9b3696e1_retry1/candidate_outcome_audit.json",
+      "bytes": 2923,
+      "sha256": "051f4e2368b7191d598c691d1112e6092cfc01d4c612882a3774353bd3bdc452"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A02_RIGID_BOARD_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_left_src4467ff55_adapter9b3696e1_retry1/candidate_wall_stop_certificate_v1.json",
+      "bytes": 2370,
+      "sha256": "7eeff56160b20a988bd7fee6a6383f04979efa335bec0bcd579c428c40754daa"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A02_RIGID_BOARD_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_left_src4467ff55_adapter9b3696e1_retry1/execution_config.json",
+      "bytes": 2452,
+      "sha256": "cc7ab8e55ddfaa9378793d99edeaec88c8728359e73783afd3ab75e022f3fb1c"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A02_RIGID_BOARD_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_left_src4467ff55_adapter9b3696e1_retry1/summary.json",
+      "bytes": 478,
+      "sha256": "d522808b5e1f86f3121b8d04203e08746ae5419aa932500f75d0276eef05e063"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A02_RIGID_BOARD_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_right_src4467ff55_adapter9b3696e1_retry1/candidate_bilateral.npz",
+      "bytes": 1298861,
+      "sha256": "ffb461301cefa1683e4bcc56abee568e895adca7c2a6ffba64a7e24c52af1cd0"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A02_RIGID_BOARD_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_right_src4467ff55_adapter9b3696e1_retry1/candidate_outcome_audit.json",
+      "bytes": 2925,
+      "sha256": "62162d3c90a90d1da8e69abc1c98287493ccc5051c11d4583d2fb0979e0e6d10"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A02_RIGID_BOARD_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_right_src4467ff55_adapter9b3696e1_retry1/candidate_wall_stop_certificate_v1.json",
+      "bytes": 2370,
+      "sha256": "bfc52acc6cd3a46ab440a039da855d6e6d98d32483d1602898df32b16a53d1d5"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A02_RIGID_BOARD_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_right_src4467ff55_adapter9b3696e1_retry1/execution_config.json",
+      "bytes": 2453,
+      "sha256": "ac49c522528cd68dd931b3b1f3c0b9b19dba521455912724e2a04f5323ed0b1f"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A02_RIGID_BOARD_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_right_src4467ff55_adapter9b3696e1_retry1/summary.json",
+      "bytes": 479,
+      "sha256": "eaa1b017a00bbf1781bd165a5c623816b5198dfb316e1f194459dd9e1f4799e2"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A03_EMPTY_CONTROL_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_left_held_src71e2ca5d/candidate_bilateral.npz",
+      "bytes": 4241466,
+      "sha256": "52a2bec71ed5f66cac853504714abcf054e654679c999c8dd99530701f4bb8e5"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A03_EMPTY_CONTROL_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_left_held_src71e2ca5d/candidate_outcome_audit.json",
+      "bytes": 2263,
+      "sha256": "b6b3d93a8e2eeacbedabf4c3c3c7cba43fb29f65507b25da29025405fe8cb212"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A03_EMPTY_CONTROL_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_left_held_src71e2ca5d/execution_config.json",
+      "bytes": 2560,
+      "sha256": "398246f72950b2c96aaa324fe19a205fbbf074e3ff1db8adf5c52e8a377c41b9"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A03_EMPTY_CONTROL_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_left_held_src71e2ca5d/summary.json",
+      "bytes": 442,
+      "sha256": "55c9accbde2f00927652702795bf04c1ff8cec432240d799a09e677508a866dc"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A03_EMPTY_CONTROL_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_right_held_src71e2ca5d/candidate_bilateral.npz",
+      "bytes": 2891907,
+      "sha256": "d035677581e4944852c2b5fd3c2c81c91e6ef6d4babf0daa58efef4bf03aa9a4"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A03_EMPTY_CONTROL_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_right_held_src71e2ca5d/candidate_outcome_audit.json",
+      "bytes": 2265,
+      "sha256": "c10f32c1bc298c5fba9cef157b668e9990f34652be9571369efcfdccac99526d"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A03_EMPTY_CONTROL_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_right_held_src71e2ca5d/execution_config.json",
+      "bytes": 2561,
+      "sha256": "83480a1a4db5b21c189312bd02fac10162fc10d7fe8be1299f216f1a0c9052ae"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A03_EMPTY_CONTROL_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_right_held_src71e2ca5d/summary.json",
+      "bytes": 443,
+      "sha256": "4e5ed97404558bcf1ca827dd7057c7779bf596f123f475956ca1216e778081cb"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_B_WALL_08CM_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_left_src4467ff55_adapter9b3696e1_retry1/candidate_bilateral.npz",
+      "bytes": 6523990,
+      "sha256": "c5b874ef2fc6f32541755baa4b6a52981703aa1ffd59337dbc327c5ada6063c5"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_B_WALL_08CM_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_left_src4467ff55_adapter9b3696e1_retry1/candidate_outcome_audit.json",
+      "bytes": 3285,
+      "sha256": "9e7c07b6dddc0fc150f46bd63fa6906b2a86e104963a0988d3c0618776610c5e"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_B_WALL_08CM_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_left_src4467ff55_adapter9b3696e1_retry1/execution_config.json",
+      "bytes": 2448,
+      "sha256": "b6bc2de921bffcb255bbd74975100e0d3a769bd2bf7afe2e00df05a2c89a75a2"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_B_WALL_08CM_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_left_src4467ff55_adapter9b3696e1_retry1/summary.json",
+      "bytes": 460,
+      "sha256": "f2c0e52228fc6398d034e7318ea70221bc9ebf27d96c3108594259b2b199f968"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_B_WALL_08CM_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_right_src4467ff55/candidate_bilateral.npz",
+      "bytes": 5007731,
+      "sha256": "8b8a73f298594f263687d3865781e5492c5523a7e28c80221c5276e4a80c893d"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_B_WALL_08CM_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_right_src4467ff55/candidate_outcome_audit.json",
+      "bytes": 3288,
+      "sha256": "611d6dd7cc2faf0a3b4f9ef9089ab23b9a256ed0deb41a82f39807f748b42ff4"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_B_WALL_08CM_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_right_src4467ff55/execution_config.json",
+      "bytes": 2449,
+      "sha256": "06d642166473d2e76f91541d022140e55ab12b7cbbefa2cb72e43b7f6907e11a"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_B_WALL_08CM_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_right_src4467ff55/summary.json",
+      "bytes": 462,
+      "sha256": "1a031b4a11c27df33b705b6c72e21701c1f8215f928163fd96e583bef6cfc1e9"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_C_LEFT_EDGE_FIXED_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_left_held_src71e2ca5d/candidate_bilateral.npz",
+      "bytes": 7197682,
+      "sha256": "fe9150234353a6b381174023471f7deb579bdc1eeb404e7f933904e35f30f23a"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_C_LEFT_EDGE_FIXED_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_left_held_src71e2ca5d/candidate_outcome_audit.json",
+      "bytes": 2647,
+      "sha256": "de7a2744a8d0d184319282247c4ebeb38ae45d174d65b7142d5e282b270ed1e3"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_C_LEFT_EDGE_FIXED_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_left_held_src71e2ca5d/execution_config.json",
+      "bytes": 2560,
+      "sha256": "4c15293e039fc4a7169ded94e53004dc09eeb6026d6106c17aea61394d778ca7"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_C_LEFT_EDGE_FIXED_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_left_held_src71e2ca5d/summary.json",
+      "bytes": 442,
+      "sha256": "6d8f6ebb7c1eff74bf0e0d5bedefdad6f3c6280cf5be50582398b82b23565ad7"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_C_LEFT_EDGE_FIXED_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_right_held_src71e2ca5d/candidate_bilateral.npz",
+      "bytes": 1418540,
+      "sha256": "6e5afca04771de5b889f7753a4a666f5312be883bd42c6594d6d9b41891e84aa"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_C_LEFT_EDGE_FIXED_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_right_held_src71e2ca5d/candidate_outcome_audit.json",
+      "bytes": 2664,
+      "sha256": "4a3ed0ec80076480bc6d1a6885a073a1d86057bc4aeb63cc80d8626b8c6585df"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_C_LEFT_EDGE_FIXED_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_right_held_src71e2ca5d/execution_config.json",
+      "bytes": 2561,
+      "sha256": "94b0922a04db0e517c140e4841f52256448ff5eba9e92cea8b3b41da2fa8f451"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_C_LEFT_EDGE_FIXED_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_right_held_src71e2ca5d/summary.json",
+      "bytes": 447,
+      "sha256": "0a14c7215434b4f8f504b530dbcf7bdb37b87ecbd3d1b5d0fa71292524a8d2a3"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_D_DENSITY_HIGH_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_left_held_src71e2ca5d/candidate_bilateral.npz",
+      "bytes": 7282081,
+      "sha256": "13c05faef3f5ea3b0cfd11c88145d4b074cac3163644f1f2acd316bfe3fded59"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_D_DENSITY_HIGH_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_left_held_src71e2ca5d/candidate_outcome_audit.json",
+      "bytes": 2655,
+      "sha256": "6d55ccef717a9faf77f0cf532805c2fee52c3ccec7ca2870c8421e192ab77ee9"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_D_DENSITY_HIGH_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_left_held_src71e2ca5d/execution_config.json",
+      "bytes": 2557,
+      "sha256": "4f11f42fdeb52d6b38e1252a03f7e86b487118e706ba284cb84ac783901c36b1"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_D_DENSITY_HIGH_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_left_held_src71e2ca5d/summary.json",
+      "bytes": 461,
+      "sha256": "1f3597dcfddf3d99726b22e3cfa9a393b5d48994365a3dc28f989f2059dbee0e"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_D_DENSITY_HIGH_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_right_held_src71e2ca5d/candidate_bilateral.npz",
+      "bytes": 5878551,
+      "sha256": "c2d7edeb315529252e35178185bd647e68c13cc7dc8a300d73ef8d5b7fb9bfb2"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_D_DENSITY_HIGH_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_right_held_src71e2ca5d/candidate_outcome_audit.json",
+      "bytes": 2657,
+      "sha256": "5cc0f46cf645c4a5b89be49df573b6fa6b4aeab3dcb21173a93652d61471359b"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_D_DENSITY_HIGH_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_right_held_src71e2ca5d/execution_config.json",
+      "bytes": 2558,
+      "sha256": "08fca455fa5a81c40fa8ec0a892f447b35b9efa4a735c9c0bf49b19d9064c8c9"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_D_DENSITY_HIGH_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_right_held_src71e2ca5d/summary.json",
+      "bytes": 462,
+      "sha256": "29df6da2ddbdc3a6717ad8ff85a43ffc4bfc444b9eeb236a1eb488a29757918e"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_A01_BASIC_CLOTH_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/effective_scene.json",
+      "bytes": 2685,
+      "sha256": "e20bd14751e8bd39eb04b140599ced5ac9c21fd0e6e118f839b06ec8d5b5ba70"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_A01_BASIC_CLOTH_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/g1_safety_scene.usd",
+      "bytes": 41499,
+      "sha256": "d036281088e6f0bff99279d276971714acca442ee4605557fe92b836b71e12b4"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_A01_BASIC_CLOTH_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/run_config.json",
+      "bytes": 4459,
+      "sha256": "d61556423dd546d40a43197ff0570624f05304bee465e8d78ad7985d1d563a79"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_A01_BASIC_CLOTH_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/summary.json",
+      "bytes": 17603,
+      "sha256": "0871759c56615d6199047a8ac7bb5429209eb5859799fe4c054ecaa3d3bd4c26"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_A01_BASIC_CLOTH_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/synchronized_bilateral_diagnostic.npz",
+      "bytes": 80455705,
+      "sha256": "3bb80bdee710496ae17cfd301ec619ec38b8f642ce6cbbc919aa696e313405dc"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_A03_EMPTY_CONTROL_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/effective_scene.json",
+      "bytes": 2664,
+      "sha256": "8d6bc1d53760b4a6ba21f3fe62dfb4b7fc31105a05111d62c627a8fd7fd2d240"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_A03_EMPTY_CONTROL_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/g1_safety_scene.usd",
+      "bytes": 4906,
+      "sha256": "9794147ae62965ec244aa400e3f8bd755fb8723eb9f386a24f7a42a32aed08b2"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_A03_EMPTY_CONTROL_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/run_config.json",
+      "bytes": 4461,
+      "sha256": "6f1abc570abfc524d7a0fd35b2a1e199079e281f71738481a1e3e20213a3af8a"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_A03_EMPTY_CONTROL_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/summary.json",
+      "bytes": 15284,
+      "sha256": "d62fb2db0b4e8da70c899a6d5a5569553fc2e3f1d338d60ba8a208585e50ac60"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_A03_EMPTY_CONTROL_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/synchronized_bilateral_diagnostic.npz",
+      "bytes": 40129424,
+      "sha256": "08af93cdba1d61020aa3538556db151d7a1b213c0097b7f4874a0b8726fc46f8"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_A01_BASIC_CLOTH_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_rendere9108d2f/video_quality.json",
+      "bytes": 434511,
+      "sha256": "caeaafedf7bebf1bba3a482d01f382239da77e5ecd695c37da46d388d8a67aab"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_A02_RIGID_BOARD_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_rendere9108d2f/video_quality.json",
+      "bytes": 274817,
+      "sha256": "2c88b8649ad9c57639d1b0bfca72ee653a3cdb02e17f5e93ffc2e153c393df14"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_C_LEFT_EDGE_FIXED_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_rendere9108d2f/video_quality.json",
+      "bytes": 235345,
+      "sha256": "09f49230f3a8676c79d0895f1e30786899fc00db184ce0970568953fa2d60aea"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_D_DENSITY_HIGH_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_rendere9108d2f/video_quality.json",
+      "bytes": 398587,
+      "sha256": "8744f890896a677ad73a6d37cbadd7f6e7ed864c55994a717822f184b9d8c584"
+    },
+    {
+      "path": "research/round4070_comprehensive_traversability/BIMANUAL_V1_SCENE_MATRIX.csv",
+      "bytes": 130800,
+      "sha256": "b8a0f63460f97190923b75a4f4a3600f617f1f827fb657609102664b82d5edd6"
+    },
+    {
+      "path": "scripts/round4070_g/audit_sim5090_native_wall_stop_certificate.py",
+      "bytes": 7102,
+      "sha256": "5ac4f5f92994b4b345c39142d174bd9adf7e4ebf68739a648841911ab491ed22"
+    },
+    {
+      "path": "scripts/round4070_g/audit_sim5090_natural_candidate_extended.py",
+      "bytes": 10103,
+      "sha256": "1dfa7645641e9e90a5e80a421bded271061a6417d25fed1cc13780640b92f0da"
+    },
+    {
+      "path": "scripts/round4070_g/export_sim5090_v4_diagnostic_history.py",
+      "bytes": 9089,
+      "sha256": "c75fd684873b949eb6b234c1ad724b59e5c29def41c781e4b51ed78d236f7896"
+    },
+    {
+      "path": "scripts/round4070_g/run_sim5090_natural_queue.py",
+      "bytes": 25157,
+      "sha256": "ce76251cb02285cc1af5475a86d9b7128e30324886d362ad6a16886006a416c9"
+    },
+    {
+      "path": "scripts/round4070_g/sim5090_g1_continuous_no_asyncdump.py",
+      "bytes": 121141,
+      "sha256": "9d500e84ae9a58e6afac0fd275fb224016c91c2de2f9db0c83785065193d004f"
+    },
+    {
+      "path": "scripts/round4070_g/sim5090_natural_candidate_extended.py",
+      "bytes": 24626,
+      "sha256": "71e2ca5d2b63a60be421dae4f8cbf62201bbf1bb8e1860dba18c3a21e44a042c"
+    },
+    {
+      "path": "scripts/round4070_g/sim5090_video_replay_v3.py",
+      "bytes": 25250,
+      "sha256": "e9108d2f857543cc08f9651bfc896f2dc436762f0ae06ad390c88de5d0632815"
+    }
+  ],
+  "prohibited_inferences": [
+    "UNKNOWN is not BLOCKED",
+    "Detour PointGoal is not direct passage",
+    "Repeated source re-rendering is not new physics or a new episode",
+    "No trained probability or learned online decision exists",
+    "Old different-action left and right successes are not composited into a bimanual label"
+  ]
+}

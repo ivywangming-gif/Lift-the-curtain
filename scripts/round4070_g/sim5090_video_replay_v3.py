@@ -15,6 +15,19 @@ from run_sim5090_v1 import AUTHORIZATION, ROOT, read, sha, write
 V3_OUTPUT = ROOT / "outputs/round4070_comprehensive_traversability/sim5090_v3"
 
 
+def evaluation_caption(summary, step, last_step):
+    events = summary.get("motion_phase_events", [])
+    visible = [event for event in events if event.get("control_step", 0) <= step]
+    terminal = [event["control_step"] for event in events
+                if event.get("phase") in ("GOAL_REACHED", "V4_TERMINATED")]
+    terminal_step = min(terminal) if terminal else last_step
+    if step < terminal_step:
+        reason = visible[-1].get("reason", "RECORDED_STATE") if visible else "RECORDED_STATE"
+        return "Outcome pending | no trained V3 model prediction", "Recorded event=" + reason
+    return (f'POSTHOC route={summary.get("path_result", "DIAGNOSTIC")} | label=UNKNOWN',
+            f'POSTHOC final={summary.get("status", "DIAGNOSTIC")} | stop={summary.get("coordinated_stop_reason", "none")}')
+
+
 def capture(args, app):
     import cv2
     import omni.replicator.core as rep
@@ -275,12 +288,13 @@ def capture(args, app):
                     hands = [names.index("left_rubber_hand"), names.index("right_rubber_hand")]
                     positions = snapshots["body_pos"][index, hands]
                     timestamp = float(snapshots["physics_time_s"][index])
+                    evaluation, recorded_event = evaluation_caption(summary, step_id, int(snapshots["step"][-1]))
                     hud = [f'{summary.get("scene_id", "scene")} | t={timestamp:.2f}s | {row.get("phase", "RECORDED_STATE")} ',
                            f'L FK x={positions[0,0]:.3f} y={positions[0,1]:.3f} z={positions[0,2]:.3f} m',
                            f'R FK x={positions[1,0]:.3f} y={positions[1,1]:.3f} z={positions[1,2]:.3f} m',
-                           f'POSTHOC route={summary.get("path_result", "DIAGNOSTIC")} | label=UNKNOWN',
+                           evaluation,
                            f'{source.name}',
-                           f'{summary.get("status", "DIAGNOSTIC")} | stop={summary.get("coordinated_stop_reason", "none")}']
+                           recorded_event]
                     cv2.rectangle(rgb, (12, 8), (1268, 182), (20, 25, 30), -1)
                     for line_no, line in enumerate(hud):
                         cv2.putText(rgb, line, (24, 32+line_no*28), cv2.FONT_HERSHEY_SIMPLEX,
@@ -331,6 +345,8 @@ def capture(args, app):
         "cloth_snapshots_sha256": cloth_sha,
         "cloth_snapshots_unchanged": sha(cloth_path) == cloth_sha if cloth_sha else None,
         "recorded_phase": "candidate_followup" if args.followup else "recorded_source_phases",
+        "annotation_revision": "SIM5090_CAUSAL_DISPLAY_UNTIL_TERMINAL_V1",
+        "future_route_stop_and_final_status_hidden_before_terminal": True,
         "requested_time_range_s": [args.start_time_s, args.end_time_s],
         "actual_source_physics_times_s": snapshots["physics_time_s"][selected].tolist() if args.g1 and "physics_time_s" in snapshots else None,
         "fps": 10, "source_temporal_stride_steps": 20, "resolution": [1280, 720], "physics_steps_called": 0,
@@ -363,7 +379,7 @@ def main():
     Path(args.output).mkdir(parents=True, exist_ok=False)
     import faulthandler
     trace_handle = (Path(args.output) / "python_tracebacks.log").open("w")
-    faulthandler.dump_traceback_later(30, repeat=True, file=trace_handle)
+    faulthandler.enable(file=trace_handle, all_threads=False)
     import cv2
     import fcntl
     from run_sim5090_v1 import OUTPUT
