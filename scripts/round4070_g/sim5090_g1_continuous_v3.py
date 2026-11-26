@@ -234,6 +234,8 @@ def run(args):
     write(root / "rigid_contact_binding.json", {"filter_path": contact_path,
         "source": "Actual enabled CollisionAPI prim, not its Xform parent"})
     has_rigid_obstacle = contact_path is not None
+    if args.motion_profile == "natural_continuous_v4" and args.scene_id and args.scene_id.startswith("BI_G_"):
+        raise RuntimeError("UNBOUND_MOVING_DOOR_COLLIDER_GUARD: isolate this family until its actual contact views are bound")
     hand_sensors = [ContactSensor(ContactSensorCfg(
         prim_path="/World/envs/env_0/Robot/" + side + "_rubber_hand", update_period=0.,
         filter_prim_paths_expr=[contact_path] if has_rigid_obstacle else [],
@@ -508,7 +510,8 @@ def run(args):
     if args.motion_profile == "natural_continuous_v4" and cloth is not None:
         from sim5090_v4_cloth_guard import NativeClothGuard
         online_cloth_guard = NativeClothGuard(root, cloth_bundle)
-    v4_event_log = [{"time_s": 0., "phase": "APPROACH",
+    v4_event_log = [{"time_s": 0., "control_time_s": 0., "control_step": 0,
+                     "physics_time_s": float(sim.current_time), "phase": "APPROACH",
                      "start_distance_m": args.start_distance_m,
                      "estimated_surface_x_m": estimated_surface_x}]
     max_steps = args.max_physics_steps or (36000 if args.motion_profile == "natural_continuous_v4" else 7000)
@@ -528,7 +531,8 @@ def run(args):
         if name == "CONTINUOUS_PROBE_AND_ADVANCE" and v4_phase == "ARMS_EXTENDED":
             arm_command_velocity.fill(0.)
         v4_phase, v4_phase_started = name, now
-        row = {"time_s": float(now), "phase": name}
+        row = {"time_s": float(now), "control_time_s": float(now), "control_step": int(step),
+               "physics_time_s": float(sim.current_time), "phase": name}
         if reason:
             row["reason"] = reason
         v4_event_log.append(row)
@@ -980,12 +984,14 @@ def run(args):
                         elif cloth is not None and all(sum(row["interaction_candidate_each"][side]
                                 for row in cloth_interaction_rows) >= 100 for side in range(2)):
                             v4_path_mode = "BOUNDED_DEFORMABLE_FOLLOWUP"
-                            v4_event_log.append({"time_s": t, "phase": "INDEPENDENT_DIAGNOSTIC_FOLLOWUP",
+                            v4_event_log.append({"time_s": t, "control_time_s": t, "control_step": int(step),
+                                "physics_time_s": float(sim.current_time), "phase": "INDEPENDENT_DIAGNOSTIC_FOLLOWUP",
                                 "reason": "Bilateral local deformation observed; execute guarded follow-up to test outcome, not a PASSABLE declaration"})
                         else:
                             # A deformable scene may be traversed only after physical interaction
                             # and independent follow-up clearance, not by absence of rigid contact.
                             stop_reason = "NOT_CERTIFIED_NO_INTERACTION"
+                            v4_detour_after_retract = True
                             set_v4_phase("SAFETY_RETRACT", t, stop_reason)
                     if v4_phase == "DECISION" and v4_path_mode == "DETOUR":
                         set_v4_phase("DETOUR_LATERAL", t, stop_reason)
@@ -1293,7 +1299,8 @@ def run(args):
     phases = sorted({s["phase"] for s in samples})
     v4_continuous_samples = sum(sample.get("phase") == "CONTINUOUS_PROBE_AND_ADVANCE" for sample in samples)
     v4_valid_stop_reasons = {"NATIVE_RIGID_HAND_CONTACT_STOP", "BOUNDED_NEARFIELD_DEPTH_STOP",
-        "BOUNDED_CONTINUOUS_EXPLORATION_STOP", "BOUNDED_BODY_STANDOFF_CHECK", "FOLLOWUP_PROGRESS_NOT_CERTIFIED"}
+        "BOUNDED_CONTINUOUS_EXPLORATION_STOP", "BOUNDED_BODY_STANDOFF_CHECK", "FOLLOWUP_PROGRESS_NOT_CERTIFIED",
+        "NOT_CERTIFIED_NO_INTERACTION"}
     v4_terminal = (not hard_stop and stop_reason in v4_valid_stop_reasons
         and (v4_continuous_samples >= 20 or v4_rigid_hand_contact)
         and any(event["phase"] == "GOAL_REACHED" for event in v4_event_log)
@@ -1373,6 +1380,8 @@ def run(args):
             summary["maximum_cartesian_hand_progress_during_exploration_each_m"] = None
         summary.update({"motion_profile": V4_MOTION_PROFILE,
             "motion_profile_id": "SIM5090_G1_NATURAL_CONTINUOUS_EXPLORATION_V4",
+            "motion_revision": "NATURAL_V4_2_BUDGETED_CONTINUATION_AND_UNCERTIFIED_BYPASS",
+            "continuous_probe_duration_s": args.continuous_probe_duration_s,
             "motion_phase_events": v4_event_log,
             "motion_terminal_phase": samples[-1]["phase"] if samples else None,
             "path_result": ("DETOUR_POINTGOAL_REACHED" if "DETOUR_RETURN" in phase_times and v4_terminal else
@@ -1383,7 +1392,7 @@ def run(args):
             "actual_surface_x_used_for_safety_only_m": surface_plane_x,
             "approach_start_x_m": float(root_states[0, 0]) if len(root_states) else None,
             "approach_standoff_target_x_m": v4_approach_target_x,
-            "approach_travel_m": (float(root_states[np.argmin(np.abs(np.asarray(arrays["physics_time_s"])-phase_times["STABILIZE"])), 0]-root_states[0, 0])
+            "approach_travel_m": (float(root_states[int(round(phase_times["STABILIZE"]/.005)), 0]-root_states[0, 0])
                 if len(root_states) and "STABILIZE" in phase_times else 0.),
             "hand_reference": "rubber-hand link origin FK in fixed world +X",
             "hand_reference_forward_progress_each_m": ((hand_positions[exploration_indices[-1], :, 0]
@@ -1404,6 +1413,10 @@ def run(args):
             "tangential_warning_recorded_steps": v4_tangential_warning_steps,
             "legal_observation_start_time_s": phase_times.get("ARMS_EXTENDED"),
             "legal_observation_cutoff_time_s": phase_times.get("DECISION"),
+            "event_clock": "time_s/control_time_s = control_step*dt; physics_time_s is actual native clock including startup",
+            "legal_observation_start_control_step": next((event['control_step'] for event in v4_event_log if event['phase']=='ARMS_EXTENDED'), None),
+            "legal_observation_cutoff_exclusive_control_step": next((event['control_step'] for event in v4_event_log if event['phase']=='DECISION'), None),
+            "legal_observation_cutoff_native_physics_time_s": next((event['physics_time_s'] for event in v4_event_log if event['phase']=='DECISION'), None),
             "subsequent_navigation_is_independent_diagnostic_followup": True,
             "partial_reach_continuation_threshold_m": args.partial_reach_continue_error_m,
             "nearfield_sample_count": int(len(exploration_indices)),
@@ -1433,9 +1446,13 @@ def run(args):
         summary["probe_mode"] = "natural_joint_reference_with_bounded_continuous_tracking" if args.v4_arm_reference != "cartesian" else "cartesian_v4"
         phase_array = np.asarray([sample["phase"] for sample in samples[:len(arrays["q"])]])
         retract_ids = np.flatnonzero(phase_array == "SAFETY_RETRACT")
-        terminal_ids = np.flatnonzero(phase_array == "V4_TERMINATED")
+        terminal_ids = np.flatnonzero(np.isin(phase_array, ("V4_TERMINATED", "WITHDRAW_BEFORE_DETOUR")))
         if len(retract_ids) and len(terminal_ids):
-            a, b = int(retract_ids[0]), int(terminal_ids[-1])
+            a = int(retract_ids[0])
+            b = next((int(index) for index in terminal_ids if index > a), None)
+        else:
+            b = None
+        if b is not None:
             hand_history, root_history = np.asarray(arrays["hand_pos"]), np.asarray(arrays["root"])
             local_a = (hand_history[a]-root_history[a, :3]) @ quaternion_matrix_wxyz(root_history[a, 3:])
             local_b = (hand_history[b]-root_history[b, :3]) @ quaternion_matrix_wxyz(root_history[b, 3:])
@@ -1569,7 +1586,7 @@ def main():
     parser.add_argument("--arm-extension-timeout-s", type=float, default=30.)
     parser.add_argument("--continuous-speed-mps", type=float, default=.04)
     parser.add_argument("--continuous-advance-limit-m", type=float, default=.45)
-    parser.add_argument("--continuous-probe-duration-s", type=float, default=12.)
+    parser.add_argument("--continuous-probe-duration-s", type=float, default=24.)
     parser.add_argument("--nearfield-depth-limit-m", type=float, default=.10)
     parser.add_argument("--decision-hold-s", type=float, default=1.)
     parser.add_argument("--arm-retract-duration-s", type=float, default=2.)
@@ -1618,6 +1635,7 @@ def main():
         if (not 3. <= args.start_distance_m <= 6. or not .30 <= args.approach_standoff_m <= 1.15
                 or not 0. < args.approach_speed_mps <= .12 or not 0. <= args.continuous_speed_mps <= .08
                 or not .05 <= args.continuous_advance_limit_m <= .70
+                or not 12. <= args.continuous_probe_duration_s <= 30.
                 or not .02 <= args.nearfield_depth_limit_m <= .10
                 or not 0. < args.pointgoal_speed_mps <= .12 or not 1.5 <= args.pointgoal_behind_m <= 2.5
                 or not .8 <= args.detour_lateral_m <= 2.0 or not .75 <= args.hand_target_height_m <= 1.35
@@ -1671,6 +1689,8 @@ def main():
         "arm_cartesian_speed_limit_mps": V4_ARM_CARTESIAN_SPEED_LIMIT_MPS,
         "partial_reach_continue_error_m": args.partial_reach_continue_error_m,
         "continuous_speed_mps": args.continuous_speed_mps,
+        "continuous_probe_duration_s": args.continuous_probe_duration_s,
+        "motion_revision": "NATURAL_V4_2_BUDGETED_CONTINUATION_AND_UNCERTIFIED_BYPASS" if args.motion_profile == "natural_continuous_v4" else None,
         "continuous_advance_limit_m": args.continuous_advance_limit_m,
         "nearfield_depth_limit_m": args.nearfield_depth_limit_m,
         "pointgoal_behind_m": args.pointgoal_behind_m,

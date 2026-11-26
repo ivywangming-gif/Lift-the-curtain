@@ -28,11 +28,11 @@ def source_matches(primary):
     return sha(RUNNER) == primary["runner_sha256"]
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--after-queue", default="v4_natural_progressstop_representative7")
     parser.add_argument("--queue-name", default="v4_natural_remaining_static_and_cloth49")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     primary_path = OUT / "queues" / args.after_queue / "state.json"
     primary = read(primary_path)
     if primary.get("motion_profile") != "natural_continuous_v4" or primary.get("mode") != "physics":

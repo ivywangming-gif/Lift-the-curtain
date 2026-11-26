@@ -13,6 +13,7 @@
 - [双手接触近景](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_A01_BASIC_CLOTH_s0001_naturalv4_d500_h1050_e035_a120_p120_src5d0f7e8d_execf6ae782b_render5182c510/hand_closeup.mp4)
 - [原始运行摘要](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_A01_BASIC_CLOTH_s0001_naturalv4_d500_h1050_e035_a120_p120_src5d0f7e8d_execf6ae782b/summary.json)
 - [实际动作与导航曲线](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/natural_progressstop_full_video_qa/actual_motion_and_navigation.png)
+- [1080p 三视角合成完整视频](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/natural_progressstop_full_video_qa/actual_cloth_full_system_1080p.mp4)：2214 帧、221.4 秒、10 Hz，无黑帧；第四格为明确事后分析的真实运动曲线，未伪造模型预测。
 
 三视角均为 1280×720、10 Hz、2214 个可解码帧、221.4 秒，H.264；三路黑帧数均为零，文件 SHA256 已保存于视频目录的 `video_quality.json`。这是同一物理运行的同步机器人与布料节点记录回放；渲染不推进物理，无插帧，不冒充 30 Hz 物理观测。已人工查看抬臂、接触和推进帧。正面存在真实布帘遮挡，侧面及近景用于观察双手。没有叠加未计算的模型预测。
 
@@ -59,3 +60,11 @@
 代码按范围本地提交，55 个先前已修改的场景计划 JSON 不纳入本轮提交；不 push。
 
 已启动串行接续进程：当前七项完成且普通布帘、刚板、空场均完成有保护的 PointGoal 后，自动调用同一授权 Runner 执行其余 **42 个非门条件**，每项一次初筛及真实记录视频。预算独立登记上限 2,520,000 个新物理步，每次物理/视频各 900 秒，绝不重置旧账本。四个门条件因实际门碰撞保护尚未绑定而单独保留；三项缺失材料仍缺失。这是场景验证增量，不是 2120 条监督数据的替代。[接续状态及准确恢复命令](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_natural_remaining_static_and_cloth49/state.json)与[预算登记](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_natural_remaining_static_and_cloth49/budget_registration_v1.json)可恢复；控制场景失败、源码变化、全局资源故障或磁盘不足会保存技术阻塞状态，不继续盲目启动。
+
+### 2 cm 条件暴露的下一版动作修订
+
+2 cm 隐藏墙原版本运行完成 21,785 步并生成可解码三视角视频，但 `V4_MOTION_INCOMPLETE`：12 秒连续阶段结束时左/右局部形变候选样本为 2202 / 14，91 条 Native 接触点记录均为零力，不能当作实际受力阻挡。系统撤回，未完成绕行，标签 UNKNOWN。缺口是“未认证分支直接终止”及固定的短计时预算，不是提高关节上限的理由。
+
+后续动作版本 `NATURAL_V4_2_BUDGETED_CONTINUATION_AND_UNCERTIFIED_BYPASS` 已实现：连续计时预算作为 Runner 显式参数登记为 24 秒；空间、关节和资源上限不变；预算后仍无法认证时，撤回、后退、绕行到目标，绝不改为 PASSABLE/BLOCKED。控制/Native 时钟与步号同时记录，首次判断为排他输入边界。门条件在没有实际门碰撞保护时明确停止。当前 8 cm 运行仍使用其已存档旧源码完成；旧队列随后由源码固定检查保存剩余任务，新任务采用独立队列与准确新哈希。前述尚未执行的接续和调试预算保留为未花费，不把等待状态算作物理启动。
+
+该修订尚须真实 2 cm/8 cm 及控制回归，不能仅凭编译通过声称问题已解决。重帘安排一次独立 GDB 复现获取 Native 栈，之后继续其他条件；调试器截获的信号与子进程真实退出状态分别保存。

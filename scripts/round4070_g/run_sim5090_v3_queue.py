@@ -158,6 +158,7 @@ def main():
     parser.add_argument("--hand-target-standoff-m", type=float, default=.025)
     parser.add_argument("--partial-reach-continue-error-m", type=float, default=.10)
     parser.add_argument("--continuous-speed-mps", type=float, default=.04)
+    parser.add_argument("--continuous-probe-duration-s", type=float, default=24.)
     parser.add_argument("--continuous-advance-limit-m", type=float, default=.45)
     parser.add_argument("--pointgoal-speed-mps", type=float, default=.12)
     parser.add_argument("--pointgoal-behind-m", type=float, default=2.)
@@ -273,6 +274,7 @@ def main():
             "hand_target_standoff_m": args.hand_target_standoff_m,
             "partial_reach_continue_error_m": args.partial_reach_continue_error_m,
             "continuous_speed_mps": args.continuous_speed_mps,
+            "continuous_probe_duration_s": args.continuous_probe_duration_s,
             "continuous_advance_limit_m": args.continuous_advance_limit_m,
             "pointgoal_speed_mps": args.pointgoal_speed_mps,
             "pointgoal_behind_m": args.pointgoal_behind_m,
@@ -338,6 +340,7 @@ def main():
                 "--hand-target-standoff-m", str(args.hand_target_standoff_m),
                 "--partial-reach-continue-error-m", str(args.partial_reach_continue_error_m),
                 "--continuous-speed-mps", str(args.continuous_speed_mps),
+                "--continuous-probe-duration-s", str(args.continuous_probe_duration_s),
                 "--continuous-advance-limit-m", str(args.continuous_advance_limit_m),
                 "--pointgoal-speed-mps", str(args.pointgoal_speed_mps),
                 "--pointgoal-behind-m", str(args.pointgoal_behind_m),

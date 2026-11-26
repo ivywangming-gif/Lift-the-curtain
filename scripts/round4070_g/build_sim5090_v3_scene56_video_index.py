@@ -227,20 +227,30 @@ def build():
         video = next((item for item in videos if item["scene_id"] == row["scene_id"]), None)
         if video:
             folder = video["folder"].relative_to(OUT).as_posix()
-            media = "".join('<video controls preload="metadata" src="' +
-                escape(folder + "/" + view + ".mp4", quote=True) + '"></video>' for view in VIEWS)
-            video_note = "Verified RGB replay; exact sampled source states, no physics steps during rendering."
+            labels = {"front": "正面", "side": "侧面", "hand_closeup": "双手接触近景"}
+            media = "".join('<figure><figcaption>' + labels[view] + '</figcaption><video controls preload="metadata" src="' +
+                escape(folder + "/" + view + ".mp4", quote=True) + '"></video></figure>' for view in VIEWS)
+            source_summary = read(OUT / "raw" / video['run_id'] / 'summary.json')
+            natural_video = source_summary.get('schema') == 'round4070-g.sim5090.g1-natural-continuous.v4'
+            video_note = ("自然动作 V4；当前左右通行标签 UNKNOWN。" if natural_video else "旧 V3 诊断；不计为新增自然动作数据。")
+            video_note += " 真实同步状态 RGB 回放，渲染不推进物理、不插帧。"
+            latest_result = (str(source_summary.get('status')) + '; ' + str(source_summary.get('path_result'))
+                             + '; stop=' + str(source_summary.get('coordinated_stop_reason')))
         else:
             media = "<p>No verified video yet.</p>"
             video_note = ""
+            latest_result = "尚无通过解码检查的视频"
         cards.append(f'<article><h2>{escape(row["scene_id"])}</h2>'
             f'<p>{escape(row["physical_parameter_family"])}: {escape(row["condition"])}<br>'
-            f'Physics: {escape(row["physics_status"])}<br>'
-            f'Labels P/B/U: {row["P_count"]}/{row["B_count"]}/{row["U_count"]}; '
-            f'configurations: {row["independent_configuration_count"]}<br>{escape(video_note)}</p>'
-            f'<div class="videos">{media}</div></article>')
+            f'视频来源结果：{escape(latest_result)}<br>'
+            f'新增自然动作 PointGoal 完成：{row["natural_v4_pointgoal_completed_count"]}；'
+            f'正式监督 episode：{row["natural_v4_supervised_valid_episode_count"]}<br>{escape(video_note)}</p>'
+            f'<div class="videos">{media}</div>'
+            f'<details><summary>完整历史与旧 V3 标签</summary><p>{escape(row["physics_status"])}<br>'
+            f'旧结果 P/B/U: {row["P_count"]}/{row["B_count"]}/{row["U_count"]}; '
+            f'configurations: {row["independent_configuration_count"]}</p></details></article>')
     html = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SIM5090 V3 Scene Gallery</title>
-<style>body{font:15px system-ui,sans-serif;margin:24px;background:#f4f6f7;color:#17252b}h1{font-size:24px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}article{background:white;border:1px solid #cbd4d8;padding:14px;border-radius:4px}h2{font-size:17px;margin:0 0 8px}.videos{display:grid;grid-template-columns:1fr;gap:8px}video{width:100%;background:#111}p{line-height:1.45;color:#3c4b52}</style>
+<style>body{font:15px system-ui,sans-serif;margin:24px;background:#f4f6f7;color:#17252b}h1{font-size:24px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;align-items:start}article{background:white;border:1px solid #cbd4d8;padding:14px;border-radius:4px}h2{font-size:17px;margin:0 0 8px}.videos{display:grid;grid-template-columns:1fr;gap:8px}figure{margin:0}figcaption{font-weight:600;margin:4px 0}video{width:100%;background:#111}p{line-height:1.45;color:#3c4b52}details{margin-top:12px;overflow-wrap:anywhere}</style>
 <h1>SIM5090 V3: 56 Scene Coverage and Video</h1><p>Unrun scenes and failed physical gates remain explicit. A builder status or USD load does not imply valid physics.</p><main>""" + "".join(cards) + "</main></html>"
     HTML_PATH.write_text(html, encoding="utf-8")
     print(f"SIM5090_V3_SCENE56_INDEX scenes={len(rows)} videos={sum(row['has_real_video'] for row in rows)} episodes={sum(row['valid_episode_count'] for row in rows)}")
