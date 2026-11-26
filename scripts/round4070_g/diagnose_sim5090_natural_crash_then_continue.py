@@ -55,7 +55,9 @@ def main():
     def state(status, completed=None, **extra):
         write(folder / "state.json", {"queue_name": folder.name, "status": status,
             "mode": "physics", "completed": completed or [], "remaining": [] if completed else [run_id],
-            "budget_sha256": sha(budget), "research_complete": False, **extra})
+            "budget_sha256": sha(budget), "research_complete": False,
+            "exact_resume_command": [sys.executable, str(Path(__file__).resolve()),
+                '--after-queue', args.after_queue, '--coverage-queue-name', args.coverage_queue_name], **extra})
         print("NATIVE_CRASH_DIAGNOSTIC", status, flush=True)
 
     previous_result = folder / "actual_result_v1.json"

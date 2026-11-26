@@ -50,6 +50,13 @@ def main(argv=None):
     scenes = [scene for scene in ready if scene not in primary["scenes"] and scene not in door_quarantine]
     if len(scenes) != 42:
         raise ValueError(f"Expected 42 remaining non-door conditions, got {len(scenes)}")
+    priority = ["BI_B_WALL_04CM", "BI_B_WALL_06CM", "BI_C_RIGHT_EDGE_FIXED",
+        "BI_C_THREE_MISSING_BOTTOM_LEFT", "BI_C_THREE_MISSING_BOTTOM_RIGHT", "BI_C_FOUR_CORNERS",
+        "BI_E_DOUBLE_CENTER_OPENING", "BI_E_LEFT_OPEN", "BI_E_RIGHT_OPEN",
+        "BI_E_PVC_INDEPENDENT_PROXY", "BI_E_PVC_OVERLAP_PROXY", "BI_E_OPEN_MESH_PROXY"]
+    rank = {scene: index for index, scene in enumerate(priority)}
+    original_rank = {scene: index for index, scene in enumerate(scenes)}
+    scenes.sort(key=lambda scene: (rank.get(scene, len(priority)), original_rank[scene]))
     folder = OUT / "continuations" / args.queue_name
     folder.mkdir(parents=True, exist_ok=True)
     snapshot = folder / ("source_" + sha(__file__) + ".py")

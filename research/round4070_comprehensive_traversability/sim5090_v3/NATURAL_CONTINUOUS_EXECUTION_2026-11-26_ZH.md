@@ -57,7 +57,7 @@
 
 [完整 56 场景状态及视频索引](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/SCENE56_COVERAGE_AND_VIDEO_INDEX.csv)、[本机视频画廊](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/SCENE56_VIDEO_GALLERY.html)、[PROGRESS_CHECKPOINT.json](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/PROGRESS_CHECKPOINT.json)持续更新。checkpoint 更新前按 SHA256 归档旧版。`next_exact_resume_command` 保存当前队列完整命令；恢复会跳过已完成物理运行，补缺失视频，不覆盖旧 trial。正在运行时不要重复启动该命令。
 
-代码按范围本地提交，55 个先前已修改的场景计划 JSON 不纳入本轮提交；不 push。
+代码按范围本地提交，已有的场景计划 JSON 本地修改不纳入本轮提交；当前 Git 显示这 56 份计划仅有路径分隔符差异；不 push。
 
 已启动串行接续进程：当前七项完成且普通布帘、刚板、空场均完成有保护的 PointGoal 后，自动调用同一授权 Runner 执行其余 **42 个非门条件**，每项一次初筛及真实记录视频。预算独立登记上限 2,520,000 个新物理步，每次物理/视频各 900 秒，绝不重置旧账本。四个门条件因实际门碰撞保护尚未绑定而单独保留；三项缺失材料仍缺失。这是场景验证增量，不是 2120 条监督数据的替代。[接续状态及准确恢复命令](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_natural_remaining_static_and_cloth49/state.json)与[预算登记](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_natural_remaining_static_and_cloth49/budget_registration_v1.json)可恢复；控制场景失败、源码变化、全局资源故障或磁盘不足会保存技术阻塞状态，不继续盲目启动。
 
