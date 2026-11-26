@@ -31,7 +31,14 @@ def _run_evidence(scene_id):
             "native_body_obstacle_contact_samples", "native_tensor_hand_contact_samples",
             "mechanical_hand_contact_samples", "native_obstacle_contact_count",
             "deformable_contact_report_count"))
-        if summary.get("status") == "MOTION_DIAGNOSTIC_PASS" and contact_samples:
+        natural = summary.get("schema") == "round4070-g.sim5090.g1-natural-continuous.v4"
+        if natural and contact_samples:
+            interaction = "NATIVE_CONTACT_SAMPLES_RECORDED; NOT_A_TRAVERSABILITY_LABEL"
+        elif natural and all(summary.get("cloth_interaction_candidate_samples_each_hand") or [0, 0]):
+            interaction = "LOCAL_DEFORMATION_NEIGHBORHOOD_CANDIDATES; NOT_EXACT_CONTACT_OR_FORCE"
+        elif natural and scene_id == "BI_A03_EMPTY_CONTROL":
+            interaction = "EMPTY_CONTROL; NO_OBSTACLE_CONTACT_EXPECTED"
+        elif summary.get("status") == "MOTION_DIAGNOSTIC_PASS" and contact_samples:
             interaction = "NATIVE_CONTACT_SAMPLES_RECORDED"
         elif summary.get("status") == "MOTION_DIAGNOSTIC_PASS":
             interaction = "MOTION_ONLY_CONTACT_UNVERIFIED"
@@ -166,6 +173,10 @@ def build():
             "physical_interaction_evidence": interaction_status,
             "physics_evidence_detail": evidence,
             "run_count": len(runs),
+            "natural_v4_run_count": sum(run['summary'].get('schema') == 'round4070-g.sim5090.g1-natural-continuous.v4' for run in runs),
+            "natural_v4_pointgoal_completed_count": sum(bool(run['summary'].get('pointgoal_completed')) for run in runs),
+            "natural_v4_supervised_valid_episode_count": sum(int(run['summary'].get('formal_episodes', 0))
+                for run in runs if 'NATURAL' in str(run['summary'].get('motion_profile', ''))),
             "audited_episode_count": len(audited_episodes),
             "raw_audit_only_episode_count": sum(bool(meta.get("audit_only_raw_record"))
                 for _, meta in audited_episodes),

@@ -64,6 +64,8 @@ def build():
         run_summaries.append({
             "run_id": run.name,
             "scene_id": config.get("scene_id"),
+            "motion_profile": config.get("motion_profile"),
+            "isaac_launch_attempted": True,
             "mode": queue_attempt.get("mode", config.get("mode", "unknown")),
             "status": summary.get("status"),
             "process_return_code": queue_attempt.get("return_code"),
@@ -80,10 +82,12 @@ def build():
             "independently_audited_labels": bool(label_audit.get("source_hashes")),
             "raw_sha256": sha(run / "synchronized_bilateral_diagnostic.npz")
                 if (run / "synchronized_bilateral_diagnostic.npz").exists() else None,
+            "natural_pointgoal_completed": bool(summary.get("pointgoal_completed")),
+            "natural_path_result": summary.get("path_result"),
         })
 
     summarized_run_ids = {run["run_id"] for run in run_summaries}
-    for attempt in queue_attempts:
+    for attempt in attempts_by_run_id.values():
         run_id = attempt.get("run_id")
         if not run_id or run_id in summarized_run_ids:
             continue
@@ -92,18 +96,24 @@ def build():
             continue
         config_path = raw_path / "run_config.json"
         config = read(config_path) if config_path.exists() else {}
+        raw_chunks = [path for path in (raw_path/'step_chunks').glob('*.npz') if not path.stem.endswith('_cloth')]
+        lower_bound = max((int(path.stem.split('_')[-1])+1 for path in raw_chunks), default=0)
+        preflight_failed = not config_path.exists()
         run_summaries.append({
             "run_id": run_id,
             "scene_id": config.get("scene_id"),
+            "motion_profile": config.get("motion_profile"),
+            "isaac_launch_attempted": not preflight_failed,
+            "preserved_raw_step_lower_bound": lower_bound,
             "mode": attempt.get("mode", "unknown"),
             "status": "NATIVE_PROCESS_CRASH" if attempt.get("return_code", 0) < 0 else attempt.get("status", "NO_SUMMARY"),
             "process_return_code": attempt.get("return_code"),
             "timed_out": attempt.get("timed_out", False),
             "hard_stop": attempt.get("hard_stop"),
             "stop_reason": attempt.get("stop_reason"),
-            "physics_steps_primary": None,
+            "physics_steps_primary": 0 if preflight_failed else None,
             "physics_steps_followup_branches": None,
-            "physics_steps_reported_total": None,
+            "physics_steps_reported_total": 0 if preflight_failed else None,
             "native_contact_samples": 0,
             "retract_verified": False,
             "native_usd_reopen": attempt.get("native_usd_reopen_status"),
@@ -132,6 +142,8 @@ def build():
             "physical_configuration_id": metadata.get("physical_configuration_id"),
             "raw_sha256": metadata.get("source_sha256", {}).get("raw_npz"),
         })
+    natural_histories = [read(path) for path in sorted(
+        (OUT / 'natural_diagnostic_histories').glob('*/metadata.json'))]
     audited_runs = [run for run in run_summaries if run.get("independently_audited_labels")]
     labels_count = {label: sum(1 for run in audited_runs
         if run.get("labels", {}).get("overall") in (label, "LABEL_UNKNOWN" if label == "UNKNOWN" else label))
@@ -218,12 +230,27 @@ def build():
             "builder_ready_count": len(ready), "material_unavailable_count": len(scenes) - len(ready),
             "scenes_with_actual_runs": len(represented_scenes), "builder_ready_scenes_not_yet_run": missing_scenes},
         "actual_runs": {"run_count": len(run_summaries),
+            "isaac_launch_attempt_count": sum(bool(run.get('isaac_launch_attempted')) for run in run_summaries),
+            "preflight_failures_without_isaac_launch": sum(not run.get('isaac_launch_attempted') for run in run_summaries),
+            "additional_preserved_raw_step_lower_bound_without_summary": sum(run.get('preserved_raw_step_lower_bound', 0) for run in run_summaries),
             "reported_primary_physics_steps": sum(run.get("physics_steps_primary") or 0 for run in run_summaries),
             "reported_followup_branch_physics_steps": sum(run.get("physics_steps_followup_branches") or 0 for run in run_summaries),
             "reported_total_physics_steps": sum(run.get("physics_steps_reported_total") or 0 for run in run_summaries),
             "runs_with_unknown_physics_step_count": sum(run.get("physics_steps_primary") is None for run in run_summaries),
             "runs_with_recorded_native_contact_samples": sum(run["native_contact_samples"] > 0 for run in run_summaries),
             "runs_by_scene": run_summaries},
+        "natural_motion_continuation": {
+            "status": "IN_PROGRESS; do not count fixed-stance exports as new natural-motion episodes",
+            "new_supervised_episode_target": 2120,
+            "new_supervised_episode_count": 0,
+            "new_M0_M6_training_count": 0,
+            "budget_scope": "Separate V4 diagnostic execution configs and queue logs; V5/V6 ledgers remain untouched. Per-run step/wall/video limits are explicit in the active queue.",
+            "raw_run_count": sum('NATURAL' in str(run.get('motion_profile', '')) for run in run_summaries),
+            "pointgoal_completed_count": sum(run.get('natural_pointgoal_completed', False) for run in run_summaries),
+            "causal_diagnostic_history_count": len(natural_histories),
+            "causal_diagnostic_sample_count": sum(item['sample_count'] for item in natural_histories),
+            "diagnostic_histories_are_not_supervised_episodes": True,
+            "formal_collection_admitted": False},
         "supervised_data": {"independently_audited_episode_count": len(audited_runs),
             "audited_paired_run_count": len(audited_runs),
             "exported_dataset_episode_count": len(episodes),
