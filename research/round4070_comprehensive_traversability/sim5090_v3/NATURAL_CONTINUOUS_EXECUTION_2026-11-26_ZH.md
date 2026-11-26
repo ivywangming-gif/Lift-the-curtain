@@ -40,9 +40,13 @@
 
 ## 正在执行与尚未完成
 
-当前队列 `v4_natural_progressstop_representative7` 已完成 **2 / 7 个实际物理运行**。普通布帘的完整三视角视频已通过；刚板已完成 31,452 步，Native USD 重开、441 条 Native 手部接触样本、278 条非零机械力样本，最大手部传感器力约 33.09 N、最大倾角 0.0825 rad，`hard_stop=null`，接触后停止并绕行到 PointGoal。之前阶段转换的力矩故障没有在本次刚板回归中复现，视频正在生成。之后按原队列继续重帘、2 cm / 8 cm 隐藏墙、左边固定布帘、空场。单条件失败隔离；资源问题全局停止。最新状态以 [队列 state.json](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/queues/v4_natural_progressstop_representative7/state.json) 为准，不把剩余任务当成已运行。
+当前队列 `v4_natural_progressstop_representative7` 已完成 **3 / 7 个实际尝试，其中 2 个完整动作成功、1 个崩溃隔离**。普通布帘的完整三视角视频已通过；刚板已完成 31,452 步，Native USD 重开、441 条 Native 手部接触样本、278 条非零机械力样本，最大手部传感器力约 33.09 N、最大倾角 0.0825 rad，`hard_stop=null`，接触后停止并绕行到 PointGoal。之前阶段转换的力矩故障没有在本次刚板回归中复现。刚板[侧面](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_A02_RIGID_BOARD_s0001_naturalv4_d500_h1050_e035_a120_p120_src5d0f7e8d_execf6ae782b_render5182c510/side.mp4)及另两视角各 1573 帧、157.3 秒，三路解码均通过、无黑帧。
 
-本轮新增自然动作的正式监督 episode **0 / 2120**，M0–M6 新训练 **0**。已实际导出首条抬臂至首次判断前的 3700 个 200 Hz 同步样本、196 个合法输入特征，包含 q/qdot/q_cmd、tracking error、effort proxy、左右 FK/速度、身体 IMU、运动及执行命令。只使用可见障碍估计，排除真实平面、隐藏墙、接触真值和所有未来记录。覆写未来数据及禁用真值字段后，输出逐字相同。它是未标注诊断历史，**不能代替独立左右通行结果**。
+重帘子进程返回 -11（SIGSEGV），最后 stdout 记录到仿真 26 秒的远距离接近阶段。已保存至少 5000 个完整原始步，最后一个分块全为有限值、布料节点速度峰值约 0.00142 m/s；最终准确步数未知。Native 日志无可用崩溃栈，Python 60 秒看门狗采样停留在 `sensor_base.py`，它不能作为根因证明。[崩溃证据与原日志 SHA256](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/heavy_approach_crash_src5d0f7e8d/evidence_v1.json)已保存；不生成完整视频或标签。目前继续 2 cm 隐藏墙，随后为 8 cm 墙、左边固定布帘、空场。
+
+队列曾在两次健康运行后以 `CHECKPOINT_NOT_COMPLETE` 收尾；旧日志不包含停止来源，不能确定是启动数限制还是外部停止请求。已按 SHA256 保存该状态，明确恢复剩余五项，未重复两个完成的 episode。单条件失败隔离；资源问题全局停止。最新状态以 [队列 state.json](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/queues/v4_natural_progressstop_representative7/state.json) 为准，不把剩余任务当成已运行。
+
+本轮新增自然动作的正式监督 episode **0 / 2120**，M0–M6 新训练 **0**。已实际导出普通布帘 3700 个、刚板 1165 个抬臂至首次判断前的 200 Hz 同步样本，各有 196 个合法输入特征，包含 q/qdot/q_cmd、tracking error、effort proxy、左右 FK/速度、身体 IMU、运动及执行命令。只使用可见障碍估计，排除真实平面、隐藏墙、接触真值和所有未来记录。覆写未来数据及禁用真值字段后，输出逐字相同。它们是未标注诊断历史，**不能代替独立左右通行结果**。
 
 尚需完成当前代表条件、可运行场景覆盖、连续动作下独立左右后续结果核验，再采集有监督数据及完成统一 M0–M6 比较。旧 V3 的 40 份固定站位导出、32 条结果监督候选、18 个配置均单列，不抵扣新目标。当前没有证据支持选定主方法或备选，也没有经校准的在线学习判断。
 
@@ -53,3 +57,5 @@
 [完整 56 场景状态及视频索引](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/SCENE56_COVERAGE_AND_VIDEO_INDEX.csv)、[本机视频画廊](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/SCENE56_VIDEO_GALLERY.html)、[PROGRESS_CHECKPOINT.json](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/PROGRESS_CHECKPOINT.json)持续更新。checkpoint 更新前按 SHA256 归档旧版。`next_exact_resume_command` 保存当前队列完整命令；恢复会跳过已完成物理运行，补缺失视频，不覆盖旧 trial。正在运行时不要重复启动该命令。
 
 代码按范围本地提交，55 个先前已修改的场景计划 JSON 不纳入本轮提交；不 push。
+
+已启动串行接续进程：当前七项完成且普通布帘、刚板、空场均完成有保护的 PointGoal 后，自动调用同一授权 Runner 执行其余 **42 个非门条件**，每项一次初筛及真实记录视频。预算独立登记上限 2,520,000 个新物理步，每次物理/视频各 900 秒，绝不重置旧账本。四个门条件因实际门碰撞保护尚未绑定而单独保留；三项缺失材料仍缺失。这是场景验证增量，不是 2120 条监督数据的替代。[接续状态及准确恢复命令](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_natural_remaining_static_and_cloth49/state.json)与[预算登记](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_natural_remaining_static_and_cloth49/budget_registration_v1.json)可恢复；控制场景失败、源码变化、全局资源故障或磁盘不足会保存技术阻塞状态，不继续盲目启动。
