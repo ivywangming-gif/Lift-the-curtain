@@ -30,6 +30,27 @@ V3_AUTHORIZATION = {
     "administrative_signatures_required_for_this_new_protocol": False}
 V3_MACHINE_ADAPTER = "SIM5090_V3_MACHINE_ADAPTER_V2"
 V3_ADVANCE_PROFILE = "SIM5090_V3_BIMANUAL_TRACK_AND_ADVANCE_V2"
+V4_MOTION_PROFILE = "SIM5090_G1_NATURAL_CONTINUOUS_EXPLORATION_V4"
+V4_ARM_PREP_LEAD_M = 0.45
+V4_ARM_CARTESIAN_SPEED_LIMIT_MPS = 0.10
+V4_VELOCITY_GUARD = {
+    "id": "SIM5090_V4_WORLD_VELOCITY_GUARD_V2",
+    "normal_world_x_mps": .20,
+    "tangential_world_yz_mps": .35,
+    "resultant_mps": .50,
+    "lateral_body_correction_command_mps": .12,
+    "body_command_resultant_mps": .12,
+    "scope": "New motion diagnostic only; replaces V4 V1's 0.30 m/s resultant gate. "
+             "Forward speed is tightened to 0.20 m/s; tangential and resultant bounds are separately explicit. "
+             "Frozen FALCON joint position, speed and effort caps are unchanged. Not a validation result."}
+V4_AUTHORIZATION = {
+    "source": "Project owner request in this session",
+    "date": "2026-11-26",
+    "scope": "Isaac software-only SIM5090 V4 natural bimanual reach, bounded continuous exploration, and PointGoal diagnostic",
+    "virtual_simulation_only": True,
+    "real_hardware_control_authorized": False,
+    "legacy_V5_V6_pause_and_evidence_modified": False,
+    "administrative_signatures_required_for_this_new_protocol": False}
 
 
 def quaternion_matrix_wxyz(quaternion):
@@ -55,6 +76,43 @@ def collider_forward_offset_world_x(link_quaternion_wxyz, hand_query):
     if not bounds:
         raise RuntimeError("Native hand collider bounds unavailable for world-depth enforcement")
     return max(bounds)
+
+
+def convex_support_world_x(link_position_world, link_quaternion_wxyz, vertices_body_m):
+    """Use verified cooked convex vertices instead of an inflated local AABB."""
+    vertices = np.asarray(vertices_body_m, dtype=float)
+    if vertices.ndim != 2 or vertices.shape[1] != 3 or not len(vertices):
+        raise ValueError("Verified native hand convex vertices are required")
+    rotation = quaternion_matrix_wxyz(link_quaternion_wxyz)
+    return float((vertices @ rotation.T + np.asarray(link_position_world, dtype=float))[:, 0].max())
+
+
+def yaw_from_quaternion_wxyz(quaternion):
+    rotation = quaternion_matrix_wxyz(quaternion)
+    return float(np.arctan2(rotation[1, 0], rotation[0, 0]))
+
+
+def natural_upper_reference(preset):
+    """Symmetric, bent-elbow references in the frozen official arm joint order."""
+    shoulder, roll, elbow = {
+        "natural_chest": (-.95, .20, .45),
+        "natural_high": (-1.10, .20, .45),
+        "natural_bent": (-1.10, .20, .65),
+    }[preset]
+    return np.asarray([shoulder, roll, 0., elbow, 0., 0., 0.,
+                       shoulder, -roll, 0., elbow, 0., 0., 0.], dtype=np.float32)
+
+
+def world_velocity_command(vx_world, vy_world, yaw, speed_limit):
+    """Convert a bounded +X/+Y world target into FALCON's body-frame command."""
+    from lift_curtain.control.falcon_adapter import VelocityCommand
+    c, s = np.cos(yaw), np.sin(yaw)
+    vx, vy = c * vx_world + s * vy_world, -s * vx_world + c * vy_world
+    scale = max(1., float(np.hypot(vx, vy)) / speed_limit)
+    vx, vy = vx / scale, vy / scale
+    wz = float(np.clip(-yaw, -.30, .30))
+    return VelocityCommand(vx=float(vx), vy=float(vy), wz=wz,
+                           walk_mode=bool(abs(vx) + abs(vy) + abs(wz) > 1.e-6))
 
 
 def obstacle_geometry(side):
@@ -102,7 +160,12 @@ def run(args):
                 max_depenetration_velocity=.5),
             articulation_props=sim_utils.ArticulationRootPropertiesCfg(fix_root_link=False,
                 enabled_self_collisions=True, solver_position_iteration_count=8, solver_velocity_iteration_count=4)),
-        init_state=ArticulationCfg.InitialStateCfg(pos=(0., 0., args.initial_root_z),
+        init_state=ArticulationCfg.InitialStateCfg(pos=(
+            float(args.initial_root_x if args.initial_root_x is not None else
+                  args.scene_plane_x + args.surface_estimate_offset_m - args.start_distance_m)
+            if args.motion_profile == "natural_continuous_v4" else 0.,
+            args.initial_root_y if args.motion_profile == "natural_continuous_v4" else 0.,
+            args.initial_root_z),
             joint_pos={n: float(initial_positions[i]) for i, n in enumerate(OFFICIAL_POLICY_JOINT_ORDER)},
             joint_vel={".*": 0.}),
         actuators={n: actuator_cfg(joint_names_expr=[n],
@@ -119,6 +182,7 @@ def run(args):
     cloth_steps = []
     cloth_reference = None
     cloth_rows = []
+    cloth_interaction_rows = []
     if args.scene_id:
         import copy
         from bimanual_dynamic_scene_builder import BimanualSceneComposer
@@ -241,7 +305,8 @@ def run(args):
         if abs(surface_plane_x - args.scene_plane_x) > .05:
             raise RuntimeError("Native front surface is more than 50 mm from the versioned V3 scene plane")
     write(root / "probe_surface_contract.json", {
-        "id": "SIM5090_V3_FIXED_WORLD_SURFACE_DEPTH_V2",
+        "id": ("SIM5090_V4_HAND_LINK_FK_SURFACE_DEPTH_V1" if args.motion_profile == "natural_continuous_v4"
+               else "SIM5090_V3_FIXED_WORLD_SURFACE_DEPTH_V2"),
         "forward_world_axis": "+x", "initial_surface_plane_x_m": surface_plane_x,
         "nominal_scene_plane_x_m": args.scene_plane_x if args.scene_id else None,
         "native_surface_x_range_m": native_surface_x,
@@ -249,8 +314,14 @@ def run(args):
             "Versioned scene front plane" if args.scene_id else "Native rigid obstacle front face",
         "maximum_native_collider_depth_behind_surface_m": args.probe_depth,
         "body_motion_resets_depth_origin": False,
-        "depth_definition": "maximum native hand collider AABB x - initial_surface_plane_x_m",
-        "collider_frontier": "Per-frame transformed native PhysX collider bounds; FK and COM are retained separately"})
+        "depth_definition": ("left/right rubber-hand link-origin FK x minus fixed initial visible-surface x; +X is forward"
+            if args.motion_profile == "natural_continuous_v4" else
+            "maximum native hand collider AABB x - initial_surface_plane_x_m"),
+        "collider_frontier": ("Native PhysX collider query retained for collision audit; AABB is not used for V4 action depth"
+            if args.motion_profile == "natural_continuous_v4" else
+            "Per-frame transformed native PhysX collider bounds; FK and COM are retained separately"),
+        "action_surface_estimate_x_m": args.scene_plane_x + args.surface_estimate_offset_m,
+        "surface_estimate_is_hidden_geometry_independent": True})
     robot.reset()
     robot.update(.005)
     FalconAdapter.validate_articulation(robot)
@@ -381,8 +452,10 @@ def run(args):
     samples = []
     arrays = {k: [] for k in ("q", "qdot", "q_cmd", "drive_effort", "projected_joint_force", "root",
                               "body_pos", "body_quat", "hand_pos", "hand_com_pos", "hand_vel",
+                              "hand_velocity_native", "hand_velocity_relative_base",
                               "hand_depth_from_surface_m", "hand_collider_front_x_world_m",
                               "hand_collider_offset_world_x_m", "hand_relative_root_world_m", "probe_command_world_m",
+                              "hand_reference_x_world_m", "hand_reference_depth_from_surface_m",
                               "body_contact_force", "step",
                               "pd_effort_proxy", "base_ang_vel_b", "base_lin_vel_b", "projected_gravity_b",
                               "base_velocity_command", "physics_time_s")}
@@ -403,7 +476,10 @@ def run(args):
     stop_detail = None
     hard_stop = None
     peak_hand_speed_mps = np.zeros(2, dtype=float)
+    peak_hand_native_speed_mps = np.zeros(2, dtype=float)
+    peak_hand_relative_speed_mps = np.zeros(2, dtype=float)
     peak_arm_tracking_error_rad = 0.0
+    angular_rate_over_limit_steps = 0
     resources = []
     tensor_contacts = []
     body_contacts = []
@@ -412,7 +488,70 @@ def run(args):
     command = VelocityCommand(walk_mode=False)
     actual_command = np.zeros(3, np.float32)
     started = time.monotonic()
-    for step in range(7000):
+    initial_root_y = float(args.initial_root_y)
+    estimated_surface_x = float(args.scene_plane_x + args.surface_estimate_offset_m)
+    v4_phase = "APPROACH"
+    v4_phase_started = 0.
+    v4_approach_target_x = estimated_surface_x - args.approach_standoff_m
+    v4_hand_relative_body = None
+    v4_extended_upper = None
+    v4_probe_root = None
+    v4_rigid_hand_contact = False
+    v4_goal_started = None
+    v4_path_mode = None
+    v4_event_log = [{"time_s": 0., "phase": "APPROACH",
+                     "start_distance_m": args.start_distance_m,
+                     "estimated_surface_x_m": estimated_surface_x}]
+    max_steps = args.max_physics_steps or (36000 if args.motion_profile == "natural_continuous_v4" else 7000)
+
+    def set_v4_phase(name, now, reason=None):
+        nonlocal v4_phase, v4_phase_started, v4_extended_upper
+        if name == "DECISION" and v4_extended_upper is None:
+            v4_extended_upper = upper.copy()
+        if name == "CONTINUOUS_PROBE_AND_ADVANCE" and v4_phase == "ARMS_EXTENDED":
+            arm_command_velocity.fill(0.)
+        v4_phase, v4_phase_started = name, now
+        row = {"time_s": float(now), "phase": name}
+        if reason:
+            row["reason"] = reason
+        v4_event_log.append(row)
+
+    def v4_walk_to(target_xy, current_xy, yaw, speed_limit):
+        delta = np.asarray(target_xy, dtype=float) - np.asarray(current_xy, dtype=float)
+        limits = np.array([speed_limit, V4_VELOCITY_GUARD["lateral_body_correction_command_mps"]])
+        world = np.clip(1.2 * delta, -limits, limits)
+        norm = float(np.linalg.norm(world))
+        total_limit = V4_VELOCITY_GUARD["body_command_resultant_mps"]
+        if norm > total_limit:
+            world *= total_limit / norm
+        return world_velocity_command(world[0], world[1], yaw, total_limit)
+
+    def update_cartesian_arms(target_hands, current_hands, current_upper, step):
+        nonlocal arm_command_velocity
+        jacobians = robot.root_physx_view.get_jacobians()
+        full_jac = jacobians[0, hand_ids].clone()
+        offset = robot.data.body_link_pos_w[0, hand_ids] - robot.data.body_com_pos_w[0, hand_ids]
+        full_jac[:, :3] -= torch.bmm(skew_symmetric_matrix(offset), full_jac[:, 3:])
+        jac = torch.stack([full_jac[h, :3, 6:][:, arm_ids[h]] for h in range(2)])
+        if step % 200 == 0:
+            generalized_velocity = torch.cat((robot.data.root_com_vel_w[0], robot.data.joint_vel[0]))
+            predicted = full_jac[:, :3] @ generalized_velocity
+            measured = robot.data.body_link_lin_vel_w[0, hand_ids]
+            jacobian_audit.append({"step": step,
+                "corrected_link_velocity_residual_mps": torch.linalg.norm(predicted-measured, dim=1).cpu().numpy().tolist()})
+        hand_tensor = torch.as_tensor(current_hands, device=sim.device)
+        cartesian_velocity = np.clip(2. * (target_hands-current_hands),
+                                     -V4_ARM_CARTESIAN_SPEED_LIMIT_MPS,
+                                     V4_ARM_CARTESIAN_SPEED_LIMIT_MPS)
+        ik.set_command(hand_tensor + torch.as_tensor(cartesian_velocity*.02, dtype=torch.float32, device=sim.device),
+                       ee_quat=robot.data.body_quat_w[0, hand_ids])
+        delta = ik.compute(hand_tensor, robot.data.body_quat_w[0, hand_ids], jac,
+                           torch.zeros((2, 7), device=sim.device)).cpu().numpy()
+        requested = np.clip(delta/.02, -args.ik_joint_speed_limit_rps, args.ik_joint_speed_limit_rps)
+        arm_command_velocity += np.clip(requested-arm_command_velocity, -.6*.02, .6*.02)
+        return current_upper + (arm_command_velocity*.02).reshape(-1), float(np.linalg.norm(target_hands-current_hands, axis=1).max())
+
+    for step in range(max_steps):
         immediate_stop_command = False
         t = step * .005
         clock["step"] = step
@@ -428,19 +567,38 @@ def run(args):
             if sample["gpu_mib"] >= 24576 or sample["available_ram_mib"] < 4096 or sample["rss_mib"] >= 36864:
                 hard_stop = "GLOBAL_RESOURCE_LIMIT"
                 break
-            if time.monotonic() - started > 300.:
+            if time.monotonic() - started > (args.wall_time_limit_s if args.motion_profile == "natural_continuous_v4" else 300.):
                 hard_stop = "WALL_TIME_LIMIT"
                 break
         state = adapter.make_state(robot)
+        if args.motion_profile == "natural_continuous_v4" and step % 1000 == 0:
+            print(f"V4_STATE phase={v4_phase} root_x={state.base_pos_w[0]:.3f} root_y={state.base_pos_w[1]:.3f}", flush=True)
         hand_coms = robot.data.body_com_pos_w[0, hand_ids].cpu().numpy().copy()
         hands = robot.data.body_link_pos_w[0, hand_ids].cpu().numpy().copy()
         hand_quaternions = robot.data.body_quat_w[0, hand_ids].cpu().numpy().copy()
-        collider_offsets = np.asarray([collider_forward_offset_world_x(hand_quaternions[i], native_hands[i])
-            for i in range(2)])
+        collider_offsets = (np.zeros(2, dtype=float) if args.motion_profile == "natural_continuous_v4"
+            else np.asarray([collider_forward_offset_world_x(hand_quaternions[i], native_hands[i])
+                for i in range(2)]))
         hand_collider_front_x = hands[:, 0] + collider_offsets
-        hand_surface_depth = hand_collider_front_x - surface_plane_x
+        hand_surface_depth = ((hands[:, 0] if args.motion_profile == "natural_continuous_v4"
+                               else hand_collider_front_x) - surface_plane_x)
         desired = hands.copy()
         velocity = np.zeros((2, 3)) if previous_hands is None else (hands - previous_hands) / .005
+        native_hand_velocity = robot.data.body_link_lin_vel_w[0, hand_ids].cpu().numpy().copy()
+        peak_hand_speed_mps = np.maximum(peak_hand_speed_mps, np.linalg.norm(velocity, axis=1))
+        if args.motion_profile == "natural_continuous_v4":
+            base_rotation = quaternion_matrix_wxyz(state.base_quat_w)
+            base_velocity_world = base_rotation @ state.base_lin_vel_b
+            base_angular_velocity_world = base_rotation @ state.base_ang_vel_b
+            relative_velocity = (native_hand_velocity - base_velocity_world[None, :]
+                - np.cross(np.broadcast_to(base_angular_velocity_world, hands.shape),
+                           hands-state.base_pos_w[None, :]))
+        else:
+            relative_velocity = native_hand_velocity.copy()
+        peak_hand_native_speed_mps = np.maximum(peak_hand_native_speed_mps,
+            np.linalg.norm(native_hand_velocity, axis=1))
+        peak_hand_relative_speed_mps = np.maximum(peak_hand_relative_speed_mps,
+            np.linalg.norm(relative_velocity, axis=1))
         previous_hands = hands.copy()
         q = state.joint_pos[isaac_to_official]
         qdot = state.joint_vel[isaac_to_official]
@@ -459,6 +617,21 @@ def run(args):
             cloth_positions.append(nodes)
             cloth_velocities.append(node_velocity)
             cloth_steps.append(step)
+            if args.motion_profile == "natural_continuous_v4":
+                displacement = np.linalg.norm(nodes-cloth_reference, axis=1)
+                hands_local = []
+                for hand in hands:
+                    distance = np.linalg.norm(nodes-hand[None, :], axis=1)
+                    near = distance <= .08
+                    nearest = int(np.argmin(distance))
+                    hands_local.append({"minimum_node_distance_m": float(distance[nearest]),
+                        "nearest_node_displacement_m": float(displacement[nearest]),
+                        "maximum_displacement_within_80mm_m": float(displacement[near].max(initial=0.)),
+                        "maximum_node_speed_within_80mm_mps": float(
+                            np.linalg.norm(node_velocity[near], axis=1).max(initial=0.))})
+                cloth_interaction_rows.append({"step": step, "hands": hands_local,
+                    "interaction_candidate_each": [h["minimum_node_distance_m"] < .08 and
+                        h["maximum_displacement_within_80mm_m"] > .005 for h in hands_local]})
             if not np.isfinite(nodes).all() or not np.isfinite(node_velocity).all():
                 hard_stop = "NONFINITE_CLOTH_STATE"
             elif row["node_speed_mps"] > 5. or stretch > 4. or max(drift) > .02:
@@ -475,10 +648,38 @@ def run(args):
             hard_stop = "JOINT_ACTUATION_EFFORT_LIMIT"
         elif tilt > .30 or state.base_pos_w[2] < .60 or state.base_pos_w[2] > .95:
             hard_stop = "BASE_STABILITY_LIMIT"
-        elif np.linalg.norm(state.base_pos_w[:2]) > .15:
+        elif args.motion_profile == "natural_continuous_v4" and (
+                abs(state.base_pos_w[1] - initial_root_y) >
+                    (args.detour_lateral_m + .25 if v4_phase in
+                        ("DETOUR_LATERAL", "DETOUR_FORWARD", "DETOUR_RETURN") else .15)
+                or state.base_pos_w[0] > surface_plane_x + 2.5
+                or state.base_pos_w[0] < args.scene_plane_x - args.start_distance_m - .25):
+            hard_stop = "V4_DETOUR_WORKSPACE_LIMIT" if v4_phase in (
+                "DETOUR_LATERAL", "DETOUR_FORWARD", "DETOUR_RETURN") else "V4_CROSS_TRACK_LIMIT"
+        elif args.motion_profile != "natural_continuous_v4" and np.linalg.norm(state.base_pos_w[:2]) > .15:
             hard_stop = "BASE_DRIFT_LIMIT"
+        if (args.motion_profile == "natural_continuous_v4"
+                and v4_phase in ("ARMS_EXTENDED", "CONTINUOUS_PROBE_AND_ADVANCE")
+                and t > 1.0 and np.linalg.norm(state.base_ang_vel_b) > 1.5):
+            angular_rate_over_limit_steps += 1
+        else:
+            angular_rate_over_limit_steps = 0
+        if angular_rate_over_limit_steps >= 10 and stop_reason is None and hard_stop is None:
+            stop_reason = "BASE_ANGULAR_RATE_LIMIT"
+            stop_detail = {"step": step, "phase": v4_phase,
+                "base_angular_speed_rad_s": float(np.linalg.norm(state.base_ang_vel_b)),
+                "limit_rad_s": 1.5, "continuous_duration_s": angular_rate_over_limit_steps * .005}
+            set_v4_phase("DECISION", t, stop_reason)
         recent = [c for c in contacts if c["step"] == step - 1]
         obstacle_contacts = [c for c in recent if contact_path is not None and contact_path in c["actors"]]
+        if args.motion_profile == "natural_continuous_v4":
+            for contact in recent:
+                if not contact.get("deformable_contact"):
+                    continue
+                robot_actors = [actor for actor in contact["actors"] if "/World/envs/env_0/Robot/" in actor]
+                if robot_actors and any(not any(hand in actor for hand in ("left_rubber_hand", "right_rubber_hand"))
+                                        for actor in robot_actors):
+                    hard_stop = "UNEXPECTED_G1_BODY_CLOTH_CONTACT"
         for contact in recent:
             estimated_force = float(contact["impulse_ns"]) / .005
             if contact["deformable_contact"] and estimated_force >= .05:
@@ -523,8 +724,28 @@ def run(args):
                         obstacle_contacts.append({"separation_min_m": separation, "source": "PhysX RigidContactView"})
         if any(c["separation_min_m"] is not None and c["separation_min_m"] < -.005 for c in obstacle_contacts):
             hard_stop = "OBSTACLE_PENETRATION_5MM"
-        if obstacle_contacts and t < 7.:
+        if obstacle_contacts and t < 7. and args.motion_profile != "natural_continuous_v4":
             hard_stop = "UNEXPECTED_CONTACT_BEFORE_PROBE"
+        rigid_hand_contacts = [c for c in obstacle_contacts
+            if c.get("source") != "PhysX deformable contact report"]
+        if args.motion_profile == "natural_continuous_v4" and has_rigid_obstacle and rigid_hand_contacts:
+            v4_rigid_hand_contact = True
+        if (args.motion_profile == "natural_continuous_v4" and not hard_stop and stop_reason is None
+                and v4_phase in ("ARMS_EXTENDED", "CONTINUOUS_PROBE_AND_ADVANCE")
+                and np.max(hand_surface_depth) >= -.05):
+            normal_speed = np.abs(native_hand_velocity[:, 0])
+            tangential_speed = np.linalg.norm(native_hand_velocity[:, 1:], axis=1)
+            resultant_speed = np.linalg.norm(native_hand_velocity, axis=1)
+            if (normal_speed.max() > V4_VELOCITY_GUARD["normal_world_x_mps"]
+                    or tangential_speed.max() > V4_VELOCITY_GUARD["tangential_world_yz_mps"]
+                    or resultant_speed.max() > V4_VELOCITY_GUARD["resultant_mps"]):
+                stop_reason = "HAND_NEARFIELD_SPEED_LIMIT"
+                stop_detail = {"step": step, "time_s": t, "phase": v4_phase,
+                    "normal_world_x_each_mps": normal_speed.tolist(),
+                    "tangential_world_yz_each_mps": tangential_speed.tolist(),
+                    "resultant_each_mps": resultant_speed.tolist(),
+                    "velocity_guard": V4_VELOCITY_GUARD}
+                set_v4_phase("DECISION", t, stop_reason)
         if hard_stop:
             samples.append({"step": step, "time_s": t, "phase": "HARD_STOP", "reason": hard_stop,
                             "tilt_rad": tilt, "base_z_m": float(state.base_pos_w[2])})
@@ -536,7 +757,252 @@ def run(args):
                 "pd_effort_proxy": pd_effort.tolist(),
                 "base_position": state.base_pos_w.tolist()})
             break
-        if t < 3.:
+        if args.motion_profile == "natural_continuous_v4":
+            yaw = yaw_from_quaternion_wxyz(state.base_quat_w)
+            current_xy = state.base_pos_w[:2].copy()
+            command = VelocityCommand(walk_mode=False)
+            if v4_phase == "APPROACH":
+                if state.base_pos_w[0] >= v4_approach_target_x - V4_ARM_PREP_LEAD_M:
+                    set_v4_phase("STABILIZE", t, "APPROACH_ARM_PREPARATION_STANDOFF_REACHED")
+                    command = v4_walk_to((v4_approach_target_x, initial_root_y), current_xy, yaw,
+                                         args.continuous_speed_mps)
+                else:
+                    command = v4_walk_to((v4_approach_target_x, initial_root_y), current_xy, yaw,
+                                         args.approach_speed_mps)
+                upper = np.zeros(14, np.float32)
+                if t > args.approach_timeout_s:
+                    hard_stop = "APPROACH_TIMEOUT"
+            elif v4_phase == "STABILIZE":
+                upper = np.zeros(14, np.float32)
+                command = v4_walk_to((v4_approach_target_x, initial_root_y), current_xy, yaw,
+                                     args.continuous_speed_mps)
+                if t - v4_phase_started >= args.stabilize_duration_s:
+                    initial_hands = hands.copy()
+                    probe_entry_root = state.base_pos_w.copy()
+                    initial_collider_front_x = hand_collider_front_x.copy()
+                    safe_entry_upper = upper.copy()
+                    set_v4_phase("ARMS_EXTENDED", t, "BASE_STABLE_AT_APPROACH_STANDOFF")
+            elif v4_phase == "ARMS_EXTENDED":
+                command = v4_walk_to((v4_approach_target_x, initial_root_y), current_xy, yaw,
+                                     args.continuous_speed_mps)
+                if has_rigid_obstacle and v4_rigid_hand_contact:
+                    set_v4_phase("DECISION", t, "RIGID_HAND_CONTACT_DURING_EXTENSION")
+                    stop_reason = "NATIVE_RIGID_HAND_CONTACT_STOP"
+                    retract_entry_hands = hands.copy()
+                    retract_upper = previous_target[isaac_to_official][15:].copy()
+                    retract_start = t
+                elif args.v4_arm_reference != "cartesian":
+                    # The upper-body reference is independent of exact cloth nodes or hidden walls.
+                    elapsed = t - v4_phase_started
+                    blend = float(np.clip(elapsed / 8., 0., 1.))
+                    blend = blend*blend*(3.-2.*blend)
+                    upper = natural_upper_reference(args.v4_arm_reference) * blend
+                    tracking = float(np.max(np.abs(q[15:] - upper)))
+                    peak_arm_tracking_error_rad = max(peak_arm_tracking_error_rad, tracking)
+                    if tracking > .25:
+                        stop_reason = "ARM_TRACKING_ERROR_LIMIT"
+                        stop_detail = {"step": step, "phase": v4_phase, "error_rad": tracking}
+                        set_v4_phase("DECISION", t, stop_reason)
+                        command = VelocityCommand(walk_mode=False)
+                    elif elapsed >= 8.:
+                        if (np.min(hands[:, 2]) < .90
+                                or np.min(hands[:, 0] - state.base_pos_w[0]) < .25):
+                            stop_reason = "NATURAL_HAND_POSE_NOT_READY"
+                            set_v4_phase("DECISION", t, stop_reason)
+                            command = VelocityCommand(walk_mode=False)
+                        else:
+                            v4_extended_upper = upper.copy()
+                            v4_hand_relative_body = ((hands-state.base_pos_w[None, :])
+                                @ quaternion_matrix_wxyz(state.base_quat_w))
+                            v4_probe_root = state.base_pos_w.copy()
+                            initial_hands = hands.copy()
+                            probe_entry_root = state.base_pos_w.copy()
+                            safe_entry_upper = upper.copy()
+                            set_v4_phase("CONTINUOUS_PROBE_AND_ADVANCE", t,
+                                "NATURAL_BENT_ELBOW_REFERENCE_REACHED")
+                else:
+                    desired = hands.copy()
+                    desired[:, 0] = estimated_surface_x - args.hand_target_standoff_m
+                    desired[:, 2] = args.hand_target_height_m
+                    desired_hand_target = desired.copy()
+                    if step % 4 == 0:
+                        upper, arm_error = update_cartesian_arms(desired, hands, upper, step)
+                        tracking = float(np.max(np.abs(q[15:] - upper)))
+                        peak_arm_tracking_error_rad = max(peak_arm_tracking_error_rad, tracking)
+                        if tracking > .25:
+                            stop_reason = "ARM_TRACKING_ERROR_LIMIT"
+                            stop_detail = {"step": step, "phase": v4_phase, "error_rad": tracking}
+                            set_v4_phase("DECISION", t, stop_reason)
+                            retract_start, retract_upper = t, previous_target[isaac_to_official][15:].copy()
+                            retract_entry_hands = hands.copy()
+                            command = VelocityCommand(walk_mode=False)
+                        elif arm_error <= args.hand_target_tolerance_m:
+                            v4_hand_relative_body = ((hands-state.base_pos_w[None, :3])
+                                @ quaternion_matrix_wxyz(state.base_quat_w))
+                            v4_probe_root = state.base_pos_w.copy()
+                            v4_extended_upper = upper.copy()
+                            initial_hands = hands.copy()
+                            probe_entry_root = state.base_pos_w.copy()
+                            initial_collider_front_x = hand_collider_front_x.copy()
+                            safe_entry_upper = upper.copy()
+                            set_v4_phase("CONTINUOUS_PROBE_AND_ADVANCE", t, "BILATERAL_CARTESIAN_TARGET_REACHED")
+                            command = v4_walk_to((v4_probe_root[0]+args.continuous_advance_limit_m,
+                                                  v4_probe_root[1]), current_xy, yaw,
+                                                 args.continuous_speed_mps)
+                        elif t-v4_phase_started > args.arm_extension_timeout_s:
+                            if arm_error <= args.partial_reach_continue_error_m:
+                                v4_hand_relative_body = ((hands-state.base_pos_w[None, :3])
+                                    @ quaternion_matrix_wxyz(state.base_quat_w))
+                                v4_probe_root = state.base_pos_w.copy()
+                                v4_extended_upper = upper.copy()
+                                initial_hands = hands.copy()
+                                probe_entry_root = state.base_pos_w.copy()
+                                safe_entry_upper = upper.copy()
+                                set_v4_phase("CONTINUOUS_PROBE_AND_ADVANCE", t,
+                                    "BOUNDED_PARTIAL_REACH; CONTINUE WITHOUT AUTOMATIC RETRACT")
+                                command = v4_walk_to((v4_probe_root[0]+args.continuous_advance_limit_m,
+                                                      v4_probe_root[1]), current_xy, yaw,
+                                                     args.continuous_speed_mps)
+                            else:
+                                set_v4_phase("DECISION", t, "ARM_TARGET_UNREACHABLE_WITHIN_BOUNDED_ENVELOPE")
+                                stop_reason = "ARM_TARGET_NOT_REACHED"
+            elif v4_phase == "CONTINUOUS_PROBE_AND_ADVANCE":
+                hand_native_contact = bool(rigid_hand_contacts)
+                if hand_native_contact and has_rigid_obstacle:
+                    v4_rigid_hand_contact = True
+                    set_v4_phase("DECISION", t, "NATIVE_RIGID_HAND_CONTACT")
+                    stop_reason = "NATIVE_RIGID_HAND_CONTACT_STOP"
+                    retract_entry_hands = hands.copy()
+                    retract_upper = previous_target[isaac_to_official][15:].copy()
+                    retract_start = t
+                elif np.max(hand_surface_depth) >= args.nearfield_depth_limit_m:
+                    set_v4_phase("DECISION", t, "FK_NEARFIELD_DEPTH_LIMIT")
+                    stop_reason = "BOUNDED_NEARFIELD_DEPTH_STOP"
+                    retract_entry_hands = hands.copy()
+                    retract_upper = upper.copy()
+                    retract_start = t
+                elif (state.base_pos_w[0] - v4_probe_root[0] >= args.continuous_advance_limit_m
+                      or t-v4_phase_started >= args.continuous_probe_duration_s):
+                    set_v4_phase("DECISION", t, "BOUNDED_CONTINUOUS_EXPLORATION_COMPLETE")
+                    stop_reason = "BOUNDED_CONTINUOUS_EXPLORATION_STOP"
+                    retract_entry_hands = hands.copy()
+                    retract_upper = upper.copy()
+                    retract_start = t
+                elif state.base_pos_w[0] >= estimated_surface_x - .25:
+                    set_v4_phase("DECISION", t, "APPROXIMATE_BODY_STANDOFF_PROTECTION")
+                    stop_reason = "NOT_CERTIFIED_NO_INTERACTION"
+                else:
+                    local = v4_hand_relative_body @ quaternion_matrix_wxyz(state.base_quat_w).T
+                    desired = local + state.base_pos_w[None, :3]
+                    desired[:, 0] = np.minimum(desired[:, 0], estimated_surface_x+args.nearfield_depth_limit_m)
+                    if args.v4_arm_reference != "cartesian":
+                        # Keep a bent-elbow reference and use bounded IK corrections
+                        # for lateral/vertical tracking while FALCON balances and walks.
+                        desired[:, 1] = initial_root_y + np.array([.13, -.13])
+                        desired[:, 2] = args.hand_target_height_m
+                        if step % 4 == 0:
+                            upper, _ = update_cartesian_arms(desired, hands, upper, step)
+                            upper = np.clip(upper, v4_extended_upper-.20, v4_extended_upper+.20)
+                    else:
+                        upper = v4_extended_upper.copy()
+                    desired_hand_target = desired.copy()
+                    # Commands use only the approximate visible obstacle estimate.
+                    forward_remaining = max(0., estimated_surface_x - np.max(hands[:, 0]))
+                    body_speed = args.continuous_speed_mps
+                    command = v4_walk_to((v4_probe_root[0]+args.continuous_advance_limit_m,
+                                          v4_probe_root[1]), current_xy, yaw,
+                                         max(.002, body_speed))
+                    tracking = float(np.max(np.abs(q[15:] - upper)))
+                    hand_speed_each = np.linalg.norm(native_hand_velocity, axis=1)
+                    hand_relative_speed_each = np.linalg.norm(relative_velocity, axis=1)
+                    peak_hand_speed_mps = np.maximum(peak_hand_speed_mps, hand_speed_each)
+                    peak_arm_tracking_error_rad = max(peak_arm_tracking_error_rad, tracking)
+                    peak_hand_relative_speed_mps = np.maximum(peak_hand_relative_speed_mps,
+                        hand_relative_speed_each)
+                    # Relative-base speed is retained for diagnosis.  During FALCON walking,
+                    # omega x lever-arm is not an independent arm-speed limit.
+                    if tracking > .25:
+                        stop_reason = "ARM_TRACKING_ERROR_LIMIT"
+                        stop_detail = {"step": step, "time_s": t, "phase": v4_phase,
+                            "arm_tracking_max_rad": tracking, "hand_speed_each_mps": hand_speed_each.tolist(),
+                            "hand_speed_relative_base_each_mps": hand_relative_speed_each.tolist(),
+                            "velocity_guard": V4_VELOCITY_GUARD}
+                        set_v4_phase("DECISION", t, stop_reason)
+                        retract_start, retract_upper = t, previous_target[isaac_to_official][15:].copy()
+                        retract_entry_hands = hands.copy()
+                        command = VelocityCommand(walk_mode=False)
+            elif v4_phase == "DECISION":
+                upper = v4_extended_upper.copy() if v4_extended_upper is not None else upper.copy()
+                if t-v4_phase_started >= args.decision_hold_s:
+                    if stop_reason in ("HAND_TRANSLATION_SPEED_LIMIT", "HAND_RELATIVE_SPEED_LIMIT",
+                                       "HAND_NEARFIELD_SPEED_LIMIT", "ARM_TRACKING_ERROR_LIMIT",
+                                       "ARM_TARGET_NOT_REACHED", "BASE_ANGULAR_RATE_LIMIT",
+                                       "NATURAL_HAND_POSE_NOT_READY", "NOT_CERTIFIED_NO_INTERACTION"):
+                        set_v4_phase("SAFETY_RETRACT", t, stop_reason)
+                    else:
+                        if v4_rigid_hand_contact:
+                            v4_path_mode = "DETOUR"
+                        elif cloth is None and not has_rigid_obstacle:
+                            v4_path_mode = "PASSAGE_ATTEMPT"
+                        else:
+                            # A deformable scene may be traversed only after physical interaction
+                            # and independent follow-up clearance, not by absence of rigid contact.
+                            stop_reason = "NOT_CERTIFIED_NO_INTERACTION"
+                            set_v4_phase("SAFETY_RETRACT", t, stop_reason)
+                    if v4_phase == "DECISION" and v4_path_mode == "DETOUR":
+                        set_v4_phase("DETOUR_LATERAL", t, stop_reason)
+                    elif v4_phase == "DECISION":
+                        set_v4_phase("PASS_OR_DETOUR", t, "NO_RIGID_HAND_BLOCK_OBSERVED; PHYSICAL PASSAGE ATTEMPT")
+            elif v4_phase == "SAFETY_RETRACT":
+                command = VelocityCommand(walk_mode=False)
+                retract_blend = float(np.clip((t-v4_phase_started)/args.arm_retract_duration_s, 0., 1.))
+                retract_blend = retract_blend*retract_blend*(3.-2.*retract_blend)
+                upper = (v4_extended_upper if v4_extended_upper is not None else upper.copy()) * (1.-retract_blend)
+                if t-v4_phase_started >= args.arm_retract_duration_s:
+                    set_v4_phase("V4_TERMINATED", t, stop_reason)
+            elif v4_phase == "V4_TERMINATED":
+                command = VelocityCommand(walk_mode=False)
+                upper = np.zeros(14, np.float32)
+                if t-v4_phase_started >= .5:
+                    break
+            elif v4_phase in ("PASS_OR_DETOUR", "DETOUR_LATERAL", "DETOUR_FORWARD", "DETOUR_RETURN", "POINTGOAL"):
+                if v4_extended_upper is not None:
+                    retract_blend = float(np.clip((t-v4_phase_started)/args.arm_retract_duration_s, 0., 1.))
+                    retract_blend = retract_blend*retract_blend*(3.-2.*retract_blend)
+                    upper = v4_extended_upper*(1.-retract_blend)
+                goal_x = estimated_surface_x + args.pointgoal_behind_m
+                if v4_phase == "PASS_OR_DETOUR":
+                    if v4_path_mode == "DETOUR":
+                        set_v4_phase("DETOUR_LATERAL", t, "RIGID_HAND_CONTACT; CONTROLLED_BYPASS")
+                    else:
+                        set_v4_phase("POINTGOAL", t, "NO_RIGID_BARRIER_CONTACT")
+                if v4_phase == "DETOUR_LATERAL":
+                    target_y = initial_root_y + args.detour_lateral_m
+                    command = v4_walk_to((state.base_pos_w[0], target_y), current_xy, yaw, args.pointgoal_speed_mps)
+                    if abs(state.base_pos_w[1]-target_y) < .06:
+                        set_v4_phase("DETOUR_FORWARD", t, "LATERAL_CLEARANCE_REACHED")
+                elif v4_phase == "DETOUR_FORWARD":
+                    target_y = initial_root_y + args.detour_lateral_m
+                    command = v4_walk_to((goal_x, target_y), current_xy, yaw, args.pointgoal_speed_mps)
+                    if state.base_pos_w[0] >= goal_x-.08:
+                        set_v4_phase("DETOUR_RETURN", t, "BEHIND_OBSTACLE_POINTGOAL_REACHED")
+                elif v4_phase == "DETOUR_RETURN":
+                    command = v4_walk_to((goal_x, initial_root_y), current_xy, yaw, args.pointgoal_speed_mps)
+                    if abs(state.base_pos_w[1]-initial_root_y) < .06:
+                        set_v4_phase("GOAL_REACHED", t, "DETOUR_POINTGOAL_REACHED")
+                elif v4_phase == "POINTGOAL":
+                    command = v4_walk_to((goal_x, initial_root_y), current_xy, yaw, args.pointgoal_speed_mps)
+                    if abs(state.base_pos_w[0]-goal_x) < .08 and abs(state.base_pos_w[1]-initial_root_y) < .08:
+                        set_v4_phase("GOAL_REACHED", t, "PASSAGE_POINTGOAL_REACHED")
+            elif v4_phase == "GOAL_REACHED":
+                upper = np.zeros(14, np.float32)
+                command = VelocityCommand(walk_mode=False)
+                if v4_goal_started is None:
+                    v4_goal_started = t
+                elif t-v4_goal_started >= 1.:
+                    break
+            phase = v4_phase
+        elif t < 3.:
             phase = "stand"
         elif t < 6.:
             phase = "bilateral_prepose"
@@ -691,7 +1157,8 @@ def run(args):
         robot.write_data_to_sim()
         actual_command[:] = (command.vx, command.vy, command.wz)
         probe_command_world = (desired_hand_target.copy()
-            if t >= 7. and retract_start is None and args.probe_mode == "cartesian"
+            if (args.motion_profile == "natural_continuous_v4" or t >= 7.)
+            and retract_start is None and args.probe_mode == "cartesian"
             and desired_hand_target is not None else hands.copy())
         for key, value in (("q", q), ("qdot", qdot), ("q_cmd", target[isaac_to_official]),
                            ("drive_effort", actual_effort), ("projected_joint_force", projected),
@@ -699,9 +1166,13 @@ def run(args):
                            ("body_pos", robot.data.body_pos_w[0].cpu().numpy()),
                            ("body_quat", robot.data.body_quat_w[0].cpu().numpy()),
                            ("hand_pos", hands), ("hand_com_pos", hand_coms), ("hand_vel", velocity),
+                           ("hand_velocity_native", native_hand_velocity),
+                           ("hand_velocity_relative_base", relative_velocity),
                            ("hand_depth_from_surface_m", hand_surface_depth),
                            ("hand_collider_front_x_world_m", hand_collider_front_x),
                            ("hand_collider_offset_world_x_m", collider_offsets),
+                           ("hand_reference_x_world_m", hands[:, 0]),
+                           ("hand_reference_depth_from_surface_m", hands[:, 0]-surface_plane_x),
                            ("hand_relative_root_world_m", hands - state.base_pos_w[None, :3]),
                            ("probe_command_world_m", probe_command_world),
                            ("body_contact_force", body_contact_force), ("step", np.asarray(step))):
@@ -722,6 +1193,15 @@ def run(args):
         sim.step(render=False)
         on_contact(*get_physx_simulation_interface().get_contact_report())
         robot.update(.005)
+        if args.motion_profile == "natural_continuous_v4" and (step+1) % 1000 == 0:
+            chunk = root / "step_chunks" / f"{step-999:06d}_{step:06d}.npz"
+            chunk.parent.mkdir(exist_ok=True)
+            np.savez_compressed(chunk, **{key: np.asarray(values[-1000:]) for key, values in arrays.items()})
+            write(root / "live_progress.json", {"status": "RUNNING", "completed_recorded_physics_steps": step+1,
+                "simulation_time_s": float(sim.current_time), "phase": phase,
+                "last_chunk": str(chunk.relative_to(root)), "source_snapshot_sha256": sha(
+                    root / "source_snapshot" / Path(__file__).name),
+                "recovery_scope": "Completed raw chunks are retained after a crash; restart uses a new attempt, never a fabricated resumed PhysX state"})
     np.savez_compressed(root / "synchronized_bilateral_diagnostic.npz",
                         **{k: np.asarray(v) for k, v in arrays.items()})
     write(root / "steps.json", samples)
@@ -734,6 +1214,8 @@ def run(args):
         np.savez_compressed(root / "synchronized_cloth_diagnostic.npz", step=np.asarray(cloth_steps),
                             positions=np.asarray(cloth_positions), velocities=np.asarray(cloth_velocities))
         write(root / "cloth_checks.json", cloth_rows)
+        if args.motion_profile == "natural_continuous_v4":
+            write(root / "cloth_hand_interaction_diagnostic.json", cloth_interaction_rows)
         write(root / "episode_labels.json", {"overall": "LABEL_UNKNOWN", "left": "LABEL_UNKNOWN", "right": "LABEL_UNKNOWN",
             "reason": "No independently executed clearance/traversal outcome yet; never inferred from scene name or loading",
             "learning_admitted": False})
@@ -744,20 +1226,35 @@ def run(args):
             cloth=cloth, bundle=cloth_bundle, cloth_reference=cloth_reference,
             body_sensors=body_sensors,rigid_contact_path=contact_path)
     phases = sorted({s["phase"] for s in samples})
-    summary = {"schema": "round4070-g.sim5090.g1-continuous.v3", "owner_authorization": V3_AUTHORIZATION,
-        "status": "MOTION_DIAGNOSTIC_PASS" if not hard_stop and "post_retract_stand" in phases else "TECHNICAL_FAILURE",
+    v4_continuous_samples = sum(sample.get("phase") == "CONTINUOUS_PROBE_AND_ADVANCE" for sample in samples)
+    v4_valid_stop_reasons = {"NATIVE_RIGID_HAND_CONTACT_STOP", "BOUNDED_NEARFIELD_DEPTH_STOP",
+        "BOUNDED_CONTINUOUS_EXPLORATION_STOP"}
+    v4_terminal = (not hard_stop and stop_reason in v4_valid_stop_reasons
+        and v4_continuous_samples >= 20
+        and any(event["phase"] == "GOAL_REACHED" for event in v4_event_log)
+        and any(event["phase"] == "CONTINUOUS_PROBE_AND_ADVANCE" for event in v4_event_log))
+    summary = {"schema": ("round4070-g.sim5090.g1-natural-continuous.v4" if args.motion_profile == "natural_continuous_v4"
+                           else "round4070-g.sim5090.g1-continuous.v3"),
+        "owner_authorization": V4_AUTHORIZATION if args.motion_profile == "natural_continuous_v4" else V3_AUTHORIZATION,
+        "status": (("V4_MOTION_DIAGNOSTIC_PASS" if v4_terminal else "V4_MOTION_INCOMPLETE")
+            if args.motion_profile == "natural_continuous_v4" else
+            "MOTION_DIAGNOSTIC_PASS" if not hard_stop and "post_retract_stand" in phases else "TECHNICAL_FAILURE"),
         "hard_stop": hard_stop, "coordinated_stop_reason": stop_reason,
         "coordinated_stop_detail": stop_detail, "phases": phases,
         "actual_physics_steps": len(arrays["q"]), "physics_dt_s": .005,
         "step_count_scope": "Recorded control-loop physics steps; reset warmup and one explicit initialization step are additional",
         "max_tilt_rad": max(s.get("tilt_rad", 0.) for s in samples),
         "formal_episodes": 0, "formal_collection_admitted": False,
-        "pending_technical_checks": ["Native collider/contact/penetration certification in current asset",
-                                      "Obstacle-triggered STOP and actual bilateral retract verification"],
-        "source_sha256": sha(__file__), "onnx_sha256": sha(onnx), "asset_sha256": sha(asset),
+        "pending_technical_checks": (["Verify deformable interaction against empty control and rigid probe regression",
+            "Independent physical traversability labels before training admission"] if args.motion_profile == "natural_continuous_v4"
+            else ["Native collider/contact/penetration certification in current asset",
+                  "Obstacle-triggered STOP and actual bilateral retract verification"]),
+        "source_sha256": sha(root / "source_snapshot" / Path(__file__).name), "onnx_sha256": sha(onnx), "asset_sha256": sha(asset),
         "native_usd_reopen_status": "REOPENED", "initial_surface_plane_x_m": surface_plane_x,
         "native_physics_parameter_readback_status": (native_parameter_readback or {}).get("status"),
-        "probe_depth_reference": "fixed initial world surface plane to transformed native hand collider frontier; independent of torso motion",
+        "probe_depth_reference": ("measured left/right rubber-hand link-origin FK x minus fixed initial surface x; native collider AABB excluded from V4 command/depth"
+            if args.motion_profile == "natural_continuous_v4" else
+            "fixed initial world surface plane to transformed native hand collider frontier; independent of torso motion"),
         "probe_time_limit_s": args.probe_time_limit_s, "probe_duration_s": args.probe_duration_s,
         "advance_during_probe": args.advance_during_probe,
         "advance_speed_mps": args.advance_speed_mps,
@@ -787,12 +1284,96 @@ def run(args):
     summary["native_tensor_hand_contact_samples"] = len(tensor_contacts)
     summary["mechanical_hand_contact_samples"] = int(sum(bool(c["normal_force_sum_n"] > .05 or np.linalg.norm(c["force_w_n"]) > .05) for c in tensor_contacts))
     summary["peak_hand_translation_speed_each_mps"] = peak_hand_speed_mps.tolist()
+    summary["peak_hand_translation_speed_native_each_mps"] = peak_hand_native_speed_mps.tolist()
+    summary["peak_hand_speed_relative_base_each_mps"] = peak_hand_relative_speed_mps.tolist()
     summary["peak_arm_tracking_error_rad"] = peak_arm_tracking_error_rad
-    if not hard_stop and has_rigid_obstacle and stop_reason != "NATIVE_OBSTACLE_CONTACT_STOP":
+    summary["peak_base_angular_speed_rad_s"] = float(np.linalg.norm(
+        np.asarray(arrays["base_ang_vel_b"]), axis=1).max(initial=0.))
+    if args.motion_profile == "natural_continuous_v4":
+        root_states = np.asarray(arrays["root"])
+        hand_positions = np.asarray(arrays["hand_pos"])
+        phase_times = {event["phase"]: event["time_s"] for event in v4_event_log}
+        step_phases = [sample["phase"] for sample in samples[:len(hand_positions)]]
+        exploration_indices = np.flatnonzero(np.asarray(step_phases) == "CONTINUOUS_PROBE_AND_ADVANCE")
+        hand_depths = np.asarray(arrays["hand_reference_depth_from_surface_m"])
+        if len(exploration_indices):
+            exploration_depth = hand_depths[exploration_indices]
+            exploration_progress = hand_positions[exploration_indices[-1]]-hand_positions[exploration_indices[0]]
+            summary["maximum_forward_depth_each_hand_m"] = exploration_depth.max(axis=0).tolist()
+            summary["maximum_cartesian_hand_progress_during_exploration_each_m"] = exploration_progress[:, 0].tolist()
+        else:
+            summary["maximum_forward_depth_each_hand_m"] = None
+            summary["maximum_cartesian_hand_progress_during_exploration_each_m"] = None
+        summary.update({"motion_profile": V4_MOTION_PROFILE,
+            "motion_profile_id": "SIM5090_G1_NATURAL_CONTINUOUS_EXPLORATION_V4",
+            "motion_phase_events": v4_event_log,
+            "motion_terminal_phase": samples[-1]["phase"] if samples else None,
+            "path_result": ("DETOUR_POINTGOAL_REACHED" if "DETOUR_RETURN" in phase_times and v4_terminal else
+                            "PASSAGE_POINTGOAL_REACHED" if v4_terminal else "NOT_COMPLETED"),
+            "rigid_hand_contact_observed": v4_rigid_hand_contact,
+            "scene_surface_estimate_x_m": estimated_surface_x,
+            "scene_surface_estimate_offset_m": args.surface_estimate_offset_m,
+            "actual_surface_x_used_for_safety_only_m": surface_plane_x,
+            "approach_start_x_m": float(root_states[0, 0]) if len(root_states) else None,
+            "approach_standoff_target_x_m": v4_approach_target_x,
+            "approach_travel_m": (float(root_states[np.argmin(np.abs(np.asarray(arrays["physics_time_s"])-phase_times["STABILIZE"])), 0]-root_states[0, 0])
+                if len(root_states) and "STABILIZE" in phase_times else 0.),
+            "hand_reference": "rubber-hand link origin FK in fixed world +X",
+            "hand_reference_forward_progress_each_m": ((hand_positions[exploration_indices[-1], :, 0]
+                - hand_positions[exploration_indices[0], :, 0]).tolist() if len(exploration_indices) else None),
+            "hand_fk_nearfield_max_depth_each_m": (hand_depths[exploration_indices].max(axis=0).tolist()
+                if len(exploration_indices) else None),
+            "max_hand_fk_x_entire_navigation_m": hand_positions[:, :, 0].max(axis=0).tolist() if len(hand_positions) else None,
+            "root_forward_progress_m": float(root_states[-1, 0]-root_states[0, 0]) if len(root_states) else 0.,
+            "root_lateral_progress_m": float(root_states[-1, 1]-root_states[0, 1]) if len(root_states) else 0.,
+            "pointgoal_target_world_m": [estimated_surface_x+args.pointgoal_behind_m, initial_root_y],
+            "pointgoal_completed": v4_terminal,
+            "exploration_stop_reason": stop_reason,
+            "arm_extension_timeout_s": args.arm_extension_timeout_s,
+            "arm_cartesian_speed_limit_mps": V4_ARM_CARTESIAN_SPEED_LIMIT_MPS,
+            "arm_reference_preset": args.v4_arm_reference,
+            "continuous_hand_tracking": "Bounded 0.20-rad corrections around natural reference, IK command speed cap unchanged; estimated geometry only",
+            "velocity_guard": V4_VELOCITY_GUARD,
+            "partial_reach_continuation_threshold_m": args.partial_reach_continue_error_m,
+            "nearfield_sample_count": int(len(exploration_indices)),
+            "continuous_phase_sample_count": int(v4_continuous_samples),
+            "cloth_interaction_candidate_samples_each_hand": [
+                int(sum(row["interaction_candidate_each"][side] for row in cloth_interaction_rows))
+                for side in range(2)] if cloth_interaction_rows else None,
+            "cloth_nearhand_max_displacement_within_80mm_m_each_hand": [
+                max((row["hands"][side]["maximum_displacement_within_80mm_m"]
+                     for row in cloth_interaction_rows), default=0.)
+                for side in range(2)] if cloth_interaction_rows else None,
+            "formal_episodes": 0, "formal_collection_admitted": False,
+            "traversability_label": "LABEL_UNKNOWN",
+            "body_motion_commands_recorded": True,
+            "action_limits": {"approach_speed_mps": args.approach_speed_mps,
+                "continuous_speed_mps": args.continuous_speed_mps,
+                "pointgoal_speed_mps": args.pointgoal_speed_mps,
+                "ik_joint_speed_limit_rps": args.ik_joint_speed_limit_rps,
+                "nearfield_fk_limit_m": args.nearfield_depth_limit_m,
+                "joint_position_velocity_effort_stability_and_native_penetration_guards": True}})
+    if args.motion_profile != "natural_continuous_v4" and not hard_stop and has_rigid_obstacle and stop_reason != "NATIVE_OBSTACLE_CONTACT_STOP":
         summary["status"] = "OBSTACLE_CONTACT_TEST_INCOMPLETE"
     summary["drive_effort_query_zero_filled"] = not bool(np.any(arrays["drive_effort"]))
     summary["actuator_mode"] = args.actuator_mode
     summary["probe_mode"] = args.probe_mode
+    if args.motion_profile == "natural_continuous_v4":
+        summary["probe_mode"] = "natural_joint_reference_with_bounded_continuous_tracking" if args.v4_arm_reference != "cartesian" else "cartesian_v4"
+        phase_array = np.asarray([sample["phase"] for sample in samples[:len(arrays["q"])]])
+        retract_ids = np.flatnonzero(phase_array == "SAFETY_RETRACT")
+        terminal_ids = np.flatnonzero(phase_array == "V4_TERMINATED")
+        if len(retract_ids) and len(terminal_ids):
+            a, b = int(retract_ids[0]), int(terminal_ids[-1])
+            hand_history, root_history = np.asarray(arrays["hand_pos"]), np.asarray(arrays["root"])
+            local_a = (hand_history[a]-root_history[a, :3]) @ quaternion_matrix_wxyz(root_history[a, 3:])
+            local_b = (hand_history[b]-root_history[b, :3]) @ quaternion_matrix_wxyz(root_history[b, 3:])
+            backward = local_a[:, 0]-local_b[:, 0]
+            tracking_end = float(np.max(np.abs(np.asarray(arrays["q"])[b, 15:]-np.asarray(arrays["q_cmd"])[b, 15:])))
+            summary["v4_actual_retract_body_local_backward_each_m"] = backward.tolist()
+            summary["v4_terminal_upper_tracking_error_rad"] = tracking_end
+            summary["v4_bounded_safety_retract_verified"] = bool(not hard_stop and np.min(backward) >= .05
+                and tracking_end < .15 and np.max(np.abs(np.asarray(arrays["q_cmd"])[b, 15:])) < 1e-5)
     summary["nominal_probe_depth_m"] = args.probe_depth
     summary["initial_condition_seed"] = args.seed
     summary["effort_monitor"] = args.effort_monitor
@@ -827,10 +1408,15 @@ def run(args):
         "penetration_stop_m": .005, "obstacle_contact_stop": "both hands before next physics step",
         "mechanical_contact_force_threshold_n": .05,
         "collection_gate": "Requires actual native obstacle contact, bounded stop and verified retract; no signatures"}
+    if args.motion_profile == "natural_continuous_v4":
+        summary["technical_limits"].update(velocity_guard=V4_VELOCITY_GUARD,
+            nearfield_depth_reference="Hand link FK x minus initial surface x; free-space extension is additional",
+            collection_gate="Deformable interaction uses measured deformation, local native geometry, joint response and no-contact control; callback not required. Independent outcomes and frozen split still required.")
     if arrays["hand_pos"] and initial_hands is not None:
         positions = np.asarray(arrays["hand_pos"])
         depths = np.asarray(arrays["hand_depth_from_surface_m"])
-        summary["maximum_forward_depth_each_hand_m"] = depths[int(7. / .005):].max(0).tolist()
+        if args.motion_profile != "natural_continuous_v4":
+            summary["maximum_forward_depth_each_hand_m"] = depths[int(7. / .005):].max(0).tolist()
         step_phases = [sample["phase"] for sample in samples[:len(positions)]]
         probe_indices = [i for i, phase in enumerate(step_phases)
             if phase == "bilateral_bounded_probe" or phase.startswith("bimanual_probe_advance_")]
@@ -882,6 +1468,7 @@ def run(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-root", required=True)
+    parser.add_argument("--motion-profile", choices=("fixed_probe_v3", "natural_continuous_v4"), default="fixed_probe_v3")
     parser.add_argument("--obstacle", action="store_true")
     parser.add_argument("--obstacle-side", choices=("both", "left", "right"), default="both")
     parser.add_argument("--scene-id")
@@ -894,6 +1481,32 @@ def main():
     parser.add_argument("--zero-initial-cloth-velocity",action="store_true")
     parser.add_argument("--followup-side", choices=("left", "right"))
     parser.add_argument("--initial-root-z", type=float, default=.80)
+    parser.add_argument("--initial-root-x", type=float)
+    parser.add_argument("--initial-root-y", type=float, default=0.)
+    parser.add_argument("--start-distance-m", type=float, default=5.)
+    parser.add_argument("--approach-standoff-m", type=float, default=.35)
+    parser.add_argument("--approach-speed-mps", type=float, default=.12)
+    parser.add_argument("--approach-timeout-s", type=float, default=120.)
+    parser.add_argument("--wall-time-limit-s", type=float, default=480.)
+    parser.add_argument("--stabilize-duration-s", type=float, default=1.)
+    parser.add_argument("--hand-target-height-m", type=float, default=1.05)
+    parser.add_argument("--v4-arm-reference", choices=("cartesian", "natural_chest", "natural_high", "natural_bent"),
+                        default="natural_chest")
+    parser.add_argument("--hand-target-standoff-m", type=float, default=.025)
+    parser.add_argument("--hand-target-tolerance-m", type=float, default=.06)
+    parser.add_argument("--partial-reach-continue-error-m", type=float, default=.10)
+    parser.add_argument("--arm-extension-timeout-s", type=float, default=30.)
+    parser.add_argument("--continuous-speed-mps", type=float, default=.04)
+    parser.add_argument("--continuous-advance-limit-m", type=float, default=.45)
+    parser.add_argument("--continuous-probe-duration-s", type=float, default=12.)
+    parser.add_argument("--nearfield-depth-limit-m", type=float, default=.10)
+    parser.add_argument("--decision-hold-s", type=float, default=1.)
+    parser.add_argument("--arm-retract-duration-s", type=float, default=2.)
+    parser.add_argument("--pointgoal-speed-mps", type=float, default=.12)
+    parser.add_argument("--pointgoal-behind-m", type=float, default=2.)
+    parser.add_argument("--detour-lateral-m", type=float, default=1.40)
+    parser.add_argument("--surface-estimate-offset-m", type=float, default=0.)
+    parser.add_argument("--max-physics-steps", type=int)
     parser.add_argument("--startup-ramp-seconds", type=float, default=0.)
     parser.add_argument("--actuator-mode", choices=("implicit", "explicit"), default="implicit")
     parser.add_argument("--probe-mode", choices=("legacy", "cartesian"), default="cartesian")
@@ -925,10 +1538,22 @@ def main():
         raise ValueError("Startup ramp outside diagnostic envelope")
     if not -.60 <= args.prepose_shoulder <= 0. or not .30 <= args.prepose_elbow <= .80:
         raise ValueError("Prepose outside bounded diagnostic joint envelope")
-    if not 0. <= args.probe_rise_ratio <= 1. or not .12 <= args.scene_plane_x <= .60 or not .12 <= args.obstacle_front_x <= .60:
+    plane_min, plane_max = ((-.5, 20.) if args.motion_profile == "natural_continuous_v4" else (.12, .60))
+    if not 0. <= args.probe_rise_ratio <= 1. or not plane_min <= args.scene_plane_x <= plane_max or not plane_min <= args.obstacle_front_x <= plane_max:
         raise ValueError("Candidate plane or rise outside bounded diagnostic envelope")
     if not 4. <= args.probe_duration_s <= 16. or not args.probe_duration_s <= args.probe_time_limit_s <= 18.:
         raise ValueError("V3 continuous probe timing outside the bounded runtime envelope")
+    if args.motion_profile == "natural_continuous_v4":
+        if (not 3. <= args.start_distance_m <= 6. or not .30 <= args.approach_standoff_m <= 1.15
+                or not 0. < args.approach_speed_mps <= .12 or not 0. <= args.continuous_speed_mps <= .08
+                or not .05 <= args.continuous_advance_limit_m <= .70
+                or not .02 <= args.nearfield_depth_limit_m <= .10
+                or not 0. < args.pointgoal_speed_mps <= .12 or not 1.5 <= args.pointgoal_behind_m <= 2.5
+                or not .8 <= args.detour_lateral_m <= 2.0 or not .75 <= args.hand_target_height_m <= 1.35
+                or abs(args.surface_estimate_offset_m) > .15 or abs(args.initial_root_y) > .25
+                or not 60. <= args.approach_timeout_s <= 150. or not 180. <= args.wall_time_limit_s <= 900.
+                or (args.max_physics_steps is not None and not 4000 <= args.max_physics_steps <= 60000)):
+            raise ValueError("V4 motion parameters exceed the bounded virtual-G1 envelope")
     root = Path(args.run_root)
     root.mkdir(parents=True, exist_ok=False)
     import fcntl
@@ -951,13 +1576,35 @@ def main():
     from run_sim5090_v1 import make_protocol
     center, size = obstacle_geometry(args.obstacle_side)
     center = (args.obstacle_front_x + size[0]/2., *center[1:])
-    write(root / "run_config.json", {"obstacle": args.obstacle, "obstacle_side": args.obstacle_side,
-        "scene_id": args.scene_id, "owner_authorization": V3_AUTHORIZATION,
+    write(root / "run_config.json", {"motion_profile": V4_MOTION_PROFILE if args.motion_profile == "natural_continuous_v4" else "SIM5090_G1_FIXED_PROBE_V3",
+        "obstacle": args.obstacle, "obstacle_side": args.obstacle_side,
+        "scene_id": args.scene_id,
+        "owner_authorization": V4_AUTHORIZATION if args.motion_profile == "natural_continuous_v4" else V3_AUTHORIZATION,
         "scene_config_path": str(Path(args.scene_config).resolve()) if args.scene_config else None,
         "scene_config_sha256": sha(args.scene_config) if args.scene_config else None,
         "zero_initial_cloth_velocity": args.zero_initial_cloth_velocity,
         "followup_side": args.followup_side,
         "initial_root_z_m": args.initial_root_z,
+        "initial_root_xyz_m": [args.initial_root_x if args.initial_root_x is not None else
+            args.scene_plane_x+args.surface_estimate_offset_m-args.start_distance_m, args.initial_root_y, args.initial_root_z],
+        "start_distance_m": args.start_distance_m,
+        "approach_standoff_m": args.approach_standoff_m,
+        "approach_speed_mps": args.approach_speed_mps,
+        "hand_target_height_m": args.hand_target_height_m,
+        "arm_reference_preset": args.v4_arm_reference,
+        "velocity_guard": V4_VELOCITY_GUARD if args.motion_profile == "natural_continuous_v4" else None,
+        "hand_target_standoff_m": args.hand_target_standoff_m,
+        "arm_extension_timeout_s": args.arm_extension_timeout_s,
+        "arm_cartesian_speed_limit_mps": V4_ARM_CARTESIAN_SPEED_LIMIT_MPS,
+        "partial_reach_continue_error_m": args.partial_reach_continue_error_m,
+        "continuous_speed_mps": args.continuous_speed_mps,
+        "continuous_advance_limit_m": args.continuous_advance_limit_m,
+        "nearfield_depth_limit_m": args.nearfield_depth_limit_m,
+        "pointgoal_behind_m": args.pointgoal_behind_m,
+        "pointgoal_speed_mps": args.pointgoal_speed_mps,
+        "detour_lateral_m": args.detour_lateral_m,
+        "surface_estimate_offset_m": args.surface_estimate_offset_m,
+        "max_physics_steps": args.max_physics_steps,
         "startup_ramp_seconds": args.startup_ramp_seconds,
         "actuator_mode": args.actuator_mode,
         "probe_mode": args.probe_mode, "probe_depth_m": args.probe_depth, "seed": args.seed,
@@ -970,7 +1617,7 @@ def main():
         "advance_speed_mps": args.advance_speed_mps,
         "advance_max_distance_m": args.advance_max_distance_m,
         "ik_joint_speed_limit_rps": args.ik_joint_speed_limit_rps,
-        "protocol": V3_ADVANCE_PROFILE if args.advance_during_probe else
+        "protocol": V4_MOTION_PROFILE if args.motion_profile == "natural_continuous_v4" else V3_ADVANCE_PROFILE if args.advance_during_probe else
             "SIM5090_G1_CONTINUOUS_V3 fixed-world-plane continuous probe; common exploration policy; no learned stop until prospective episode-level calibration",
         "obstacle_center_m": center, "obstacle_size_m": size, "obstacle_kinematic": True,
         "environment": make_protocol()["environment"], "source_sha256": {str(s): sha(s) for s in sources}})
@@ -982,7 +1629,7 @@ def main():
     failed = False
     try:
         result = run(args)
-        failed = result["status"] != "MOTION_DIAGNOSTIC_PASS"
+        failed = result["status"] not in ("MOTION_DIAGNOSTIC_PASS", "V4_MOTION_DIAGNOSTIC_PASS")
     except Exception as exc:
         failed = True
         traceback.print_exc()

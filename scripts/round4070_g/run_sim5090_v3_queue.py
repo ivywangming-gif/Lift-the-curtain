@@ -1,6 +1,8 @@
-"""Resumable SIM5090 V3 Native PhysX and shared-probe queue."""
+"""Resumable SIM5090 V3/V4 Native PhysX motion queue."""
 import argparse
 import csv
+import hashlib
+import json
 import os
 from pathlib import Path
 import signal
@@ -14,8 +16,8 @@ HERE = Path(__file__).resolve().parent
 OUT = ROOT / "outputs/round4070_comprehensive_traversability/sim5090_v3"
 MATRIX = ROOT / "research/round4070_comprehensive_traversability/BIMANUAL_V1_SCENE_MATRIX.csv"
 OWNER_AUTHORIZATION = {
-    "source": "Project owner request in this session", "date": "2026-11-24",
-    "scope": "SIM5090 V3 Isaac software physics, technically bounded virtual G1 and RTX 5090 research",
+    "source": "Project owner request in this session", "date": "2026-11-26",
+    "scope": "SIM5090 V3/V4 Isaac software physics, bounded virtual G1 motion and RTX 5090 research",
     "virtual_simulation_only": True, "real_hardware_control_authorized": False,
     "legacy_V5_V6_pause_and_evidence_modified": False,
     "administrative_signatures_required_for_this_new_protocol": False}
@@ -101,6 +103,7 @@ def main():
     parser.add_argument("--scenes", nargs="*", default=[])
     parser.add_argument("--seeds", nargs="+", type=int, default=[1])
     parser.add_argument("--mode", choices=("physics", "paired"), default="physics")
+    parser.add_argument("--motion-profile", choices=("fixed_probe_v3", "natural_continuous_v4"), default="fixed_probe_v3")
     parser.add_argument("--advance-during-probe", action="store_true",
         help="Use the versioned two-pulse FALCON lower-body/upper-hand tracking smoke profile")
     parser.add_argument("--advance-speed-mps", type=float, default=.05)
@@ -112,7 +115,24 @@ def main():
     parser.add_argument("--scene-plane-x", type=float, default=.40)
     parser.add_argument("--probe-duration-s", type=float, default=12.)
     parser.add_argument("--probe-time-limit-s", type=float, default=16.)
-    parser.add_argument("--timeout-s", type=float, default=900.)
+    parser.add_argument("--start-distance-m", type=float, default=5.)
+    parser.add_argument("--approach-standoff-m", type=float, default=.35)
+    parser.add_argument("--approach-speed-mps", type=float, default=.12)
+    parser.add_argument("--approach-timeout-s", type=float, default=120.)
+    parser.add_argument("--wall-time-limit-s", type=float, default=480.)
+    parser.add_argument("--hand-target-height-m", type=float, default=1.05)
+    parser.add_argument("--v4-arm-reference", choices=("cartesian", "natural_chest", "natural_high", "natural_bent"),
+                        default="natural_chest")
+    parser.add_argument("--hand-target-standoff-m", type=float, default=.025)
+    parser.add_argument("--partial-reach-continue-error-m", type=float, default=.10)
+    parser.add_argument("--continuous-speed-mps", type=float, default=.04)
+    parser.add_argument("--continuous-advance-limit-m", type=float, default=.45)
+    parser.add_argument("--pointgoal-speed-mps", type=float, default=.12)
+    parser.add_argument("--pointgoal-behind-m", type=float, default=2.)
+    parser.add_argument("--detour-lateral-m", type=float, default=1.40)
+    parser.add_argument("--surface-estimate-offset-m", type=float, default=0.)
+    parser.add_argument("--max-physics-steps", type=int, default=36000)
+    parser.add_argument("--timeout-s", type=float, default=660.)
     args = parser.parse_args()
     if Path(args.queue_name).name != args.queue_name:
         raise ValueError("Queue name must be a basename")
@@ -131,6 +151,8 @@ def main():
         scene_config_sha = sha(scene_config_path)
     if args.mode == "paired" and any(scene.startswith(("BI_F_", "BI_G_")) for scene in scenes):
         raise ValueError("Current explicit-state pairing excludes moving supports and doors")
+    if args.motion_profile == "natural_continuous_v4" and args.mode != "physics":
+        raise ValueError("V4 first-contact/path verification runs do not create paired training episodes")
 
     source_names = ("sim5090_g1_continuous_v3.py", "sim5090_g1_paired_v3.py",
         "sim5090_followup.py", "bimanual_dynamic_scene_builder.py", "physics_scene_builder.py",
@@ -153,15 +175,26 @@ def main():
     prior = read(state_path) if state_path.exists() else {}
     completed = {row["run_id"]: row for row in prior.get("completed", [])}
     jobs = [(scene, seed) for seed in args.seeds for scene in scenes]
+    execution_parameters = {key: str(value) if isinstance(value, Path) else value
+        for key, value in vars(args).items()
+        if key not in ("queue_name", "scenes", "seeds", "max_jobs", "timeout_s")}
+    execution_parameters_sha256 = hashlib.sha256(json.dumps(execution_parameters,
+        sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
     def run_id_for(scene, seed):
         config_suffix = f"_cfg{scene_config_sha[:8]}" if scene_config_sha else ""
-        motion_suffix = (f"_advancev2_s{round(args.advance_speed_mps * 1000):03d}"
+        motion_suffix = (f"_naturalv4_d{round(args.start_distance_m*100):03d}"
+            f"_h{round(args.hand_target_height_m*1000):04d}_e{round(args.approach_standoff_m*100):03d}"
+            f"_a{round(args.approach_speed_mps*1000):03d}_p{round(args.pointgoal_speed_mps*1000):03d}"
+            if args.motion_profile == "natural_continuous_v4" else
+            f"_advancev2_s{round(args.advance_speed_mps * 1000):03d}"
             f"_d{round(args.advance_max_distance_m * 1000):03d}"
             f"_jv{round(args.ik_joint_speed_limit_rps * 1000):03d}" if args.advance_during_probe else
             f"_jv{round(args.ik_joint_speed_limit_rps * 1000):03d}")
         suffix = config_suffix + motion_suffix
-        return f"{scene}_s{seed:04d}{suffix}"
+        worker_revision = sources["sim5090_g1_continuous_v3.py"][:8]
+        parameter_suffix = f"_exec{execution_parameters_sha256[:8]}" if args.motion_profile == "natural_continuous_v4" else ""
+        return f"{scene}_s{seed:04d}{suffix}_src{worker_revision}{parameter_suffix}"
     stop_requested = False
 
     def stop_after_current(*_):
@@ -172,7 +205,7 @@ def main():
     signal.signal(signal.SIGTERM, stop_after_current)
 
     def checkpoint(status, active=None):
-        write(state_path, {"schema": "SIM5090_V3_QUEUE_V1", "status": status,
+        write(state_path, {"schema": "SIM5090_V4_QUEUE_V1" if args.motion_profile == "natural_continuous_v4" else "SIM5090_V3_QUEUE_V1", "status": status,
             "queue_name": args.queue_name, "mode": args.mode, "active": active,
             "completed": list(completed.values()),
             "remaining": [run_id_for(scene, seed) for scene, seed in jobs
@@ -184,6 +217,25 @@ def main():
             "ik_joint_speed_limit_rps": args.ik_joint_speed_limit_rps,
             "scene_config_path": str(scene_config_path) if scene_config_path else None,
             "scene_config_sha256": scene_config_sha,
+            "motion_profile": args.motion_profile,
+            "start_distance_m": args.start_distance_m,
+            "approach_standoff_m": args.approach_standoff_m,
+            "approach_speed_mps": args.approach_speed_mps,
+            "approach_timeout_s": args.approach_timeout_s,
+            "wall_time_limit_s": args.wall_time_limit_s,
+            "hand_target_height_m": args.hand_target_height_m,
+            "arm_reference_preset": args.v4_arm_reference,
+            "execution_parameters": execution_parameters,
+            "execution_parameters_sha256": execution_parameters_sha256,
+            "hand_target_standoff_m": args.hand_target_standoff_m,
+            "partial_reach_continue_error_m": args.partial_reach_continue_error_m,
+            "continuous_speed_mps": args.continuous_speed_mps,
+            "continuous_advance_limit_m": args.continuous_advance_limit_m,
+            "pointgoal_speed_mps": args.pointgoal_speed_mps,
+            "pointgoal_behind_m": args.pointgoal_behind_m,
+            "detour_lateral_m": args.detour_lateral_m,
+            "surface_estimate_offset_m": args.surface_estimate_offset_m,
+            "max_physics_steps": args.max_physics_steps,
             "source_sha256": sources, "runner_sha256": runner_sha,
             "owner_authorization": OWNER_AUTHORIZATION,
             "actual_physics_samples_are_not_formal_labels": True,
@@ -224,6 +276,24 @@ def main():
             "--probe-mode", "cartesian", "--probe-depth", ".10", "--probe-rise-ratio", ".8",
             "--probe-duration-s", str(args.probe_duration_s), "--probe-time-limit-s", str(args.probe_time_limit_s),
             "--effort-monitor", "pd-proxy", "--seed", str(seed)]
+        if args.motion_profile == "natural_continuous_v4":
+            command.extend(("--motion-profile", "natural_continuous_v4",
+                "--start-distance-m", str(args.start_distance_m),
+                "--approach-standoff-m", str(args.approach_standoff_m),
+                "--approach-speed-mps", str(args.approach_speed_mps),
+                "--approach-timeout-s", str(args.approach_timeout_s),
+                "--wall-time-limit-s", str(args.wall_time_limit_s),
+                "--hand-target-height-m", str(args.hand_target_height_m),
+                "--v4-arm-reference", args.v4_arm_reference,
+                "--hand-target-standoff-m", str(args.hand_target_standoff_m),
+                "--partial-reach-continue-error-m", str(args.partial_reach_continue_error_m),
+                "--continuous-speed-mps", str(args.continuous_speed_mps),
+                "--continuous-advance-limit-m", str(args.continuous_advance_limit_m),
+                "--pointgoal-speed-mps", str(args.pointgoal_speed_mps),
+                "--pointgoal-behind-m", str(args.pointgoal_behind_m),
+                "--detour-lateral-m", str(args.detour_lateral_m),
+                "--surface-estimate-offset-m", str(args.surface_estimate_offset_m),
+                "--max-physics-steps", str(args.max_physics_steps)))
         command.extend(("--advance-speed-mps", str(args.advance_speed_mps),
             "--advance-max-distance-m", str(args.advance_max_distance_m),
             "--ik-joint-speed-limit-rps", str(args.ik_joint_speed_limit_rps)))

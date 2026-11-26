@@ -87,7 +87,12 @@ def _episodes(scene_id):
 
 
 def _video(run_id):
-    candidates = [OUT / "videos_v3_annotated" / run_id,
+    natural = []
+    for quality_path in sorted((OUT / "videos_v4").glob("*/video_quality.json"),
+                               key=lambda path: path.stat().st_mtime, reverse=True):
+        if read(quality_path).get("source_run") == run_id:
+            natural.append(quality_path.parent)
+    candidates = natural + [OUT / "videos_v3_annotated" / run_id,
         OUT / "videos_v3_models" / run_id, OUT / "videos_v3" / run_id]
     for folder in candidates:
         quality_path = folder / "video_quality.json"
@@ -135,7 +140,8 @@ def build():
         splits = sorted({str(meta.get("split", "UNASSIGNED")) for _, meta in eligible_episodes})
         front = side = closeup = ""
         has_video = False
-        for run in runs:
+        for run in sorted(runs, key=lambda item: (OUT / "raw" / item["run_id"] / "summary.json").stat().st_mtime,
+                          reverse=True):
             folder, quality = _video(run["run_id"])
             if folder is None:
                 continue

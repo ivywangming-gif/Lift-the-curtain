@@ -140,13 +140,13 @@ def build():
     missing_scenes = [scene for scene in ready if scene not in represented_scenes]
 
     video_dirs = []
-    for folder_name in ("videos_v3", "videos_v3_models", "videos_v3_annotated"):
+    for folder_name in ("videos_v3", "videos_v3_models", "videos_v3_annotated", "videos_v4"):
         for path in sorted((OUT / folder_name).glob("*/video_quality.json")):
             quality = read(path)
             if (quality.get("status") == "PASS"
                     and all((path.parent / f"{view}.mp4").is_file()
                         for view in ("front", "side", "hand_closeup"))):
-                run_id = quality.get("run_id") or path.parent.name
+                run_id = quality.get("source_run") or quality.get("run_id") or path.parent.name
                 scene_id = quality.get("scene_id")
                 config_path = OUT / "raw" / run_id / "run_config.json"
                 if not scene_id and config_path.exists():
@@ -172,30 +172,35 @@ def build():
             "minimum_candidate_face_plane_gap_lower_bound_m": result.get(
                 "minimum_candidate_face_plane_gap_lower_bound_m")})
 
-    scene_physics_command = (
-        f"PYTHONPATH={USD_LIB} {ISAAC_PYTHON} scripts/round4070_g/run_sim5090_v3_queue.py "
-        "--queue-name v3_all53_physics_seed001 --mode physics --seeds 1 "
-        "--scene-plane-x .40 --probe-duration-s 12 --probe-time-limit-s 16 --timeout-s 900"
+    # The owner stopped the fixed-stance collection workflow. Never advertise a new
+    # fixed PROBE/RETRACT batch as the continuation command for natural exploration.
+    next_command = (
+        f"{ISAAC_PYTHON} scripts/round4070_g/run_sim5090_v3_queue.py "
+        "--queue-name v4_natural_guard2_cloth --motion-profile natural_continuous_v4 "
+        "--v4-arm-reference natural_chest --scenes BI_A01_BASIC_CLOTH --seeds 1 --max-jobs 1 "
+        "--start-distance-m 5 --scene-plane-x 5.4 --approach-standoff-m .35 "
+        "--approach-speed-mps .12 --continuous-speed-mps .08 --pointgoal-speed-mps .12 --timeout-s 660"
     )
-    next_command = scene_physics_command
-    paired_queues = []
-    for path in (OUT / "queues").glob("v3_paired_broad_seed*/state.json"):
-        state = read(path)
-        try:
-            seed = max(int(value) for value in state.get("seeds", []))
-        except ValueError:
+    import shlex
+    for natural_path in sorted((OUT / "queues").glob("v4_*/state.json"),
+                               key=lambda path: path.stat().st_mtime, reverse=True):
+        state = read(natural_path)
+        parameters = state.get("execution_parameters")
+        if not parameters or state.get("motion_profile") != "natural_continuous_v4":
             continue
-        paired_queues.append((seed, state))
-    if paired_queues:
-        last_seed, last_queue = max(paired_queues, key=lambda item: item[0])
-        next_seed = last_seed + 1
-        queue_name = f"v3_paired_broad_seed{next_seed:03d}"
-        scenes_arg = " ".join(last_queue.get("scenes", []))
-        next_command = (
-            f"PYTHONPATH={USD_LIB} {ISAAC_PYTHON} scripts/round4070_g/run_sim5090_v3_queue.py "
-            f"--queue-name {queue_name} --mode paired --seeds {next_seed} --scenes {scenes_arg} "
-            "--scene-plane-x .40 --probe-duration-s 12 --probe-time-limit-s 16 --timeout-s 1200"
-        )
+        command = [ISAAC_PYTHON, "scripts/round4070_g/run_sim5090_v3_queue.py",
+                   "--queue-name", state["queue_name"], "--scenes", *state["scenes"],
+                   "--seeds", *map(str, state["seeds"])]
+        for key, value in parameters.items():
+            if value is None or value is False:
+                continue
+            command.append("--"+key.replace("_", "-"))
+            if value is not True:
+                command.append(str(value))
+        command.extend(("--timeout-s", str(max(660., parameters.get("wall_time_limit_s", 480.)+200.))))
+        next_command = shlex.join(command)
+        break
+    scene_physics_command = None
     checkpoint = {
         "schema": "SIM5090_V3_PROGRESS_CHECKPOINT_V1",
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -242,6 +247,8 @@ def build():
             "gallery": str(HTML_PATH.relative_to(ROOT))},
         "queues": queues,
         "next_exact_resume_command": next_command,
+        "fixed_stance_queues_stopped_by_owner": True,
+        "continuation_scope": "Versioned natural motion diagnostics. A completed diagnostic queue does not mean the study is complete; failed motion must be repaired before expanded collection.",
         "scene_physics_queue_command": scene_physics_command,
         "physical_gate_notes": [
             "MOTION_DIAGNOSTIC_PASS alone is not physical validity; require recorded native contact or equivalent scene interaction evidence plus verified bounded STOP/retract.",
@@ -259,6 +266,12 @@ def build():
         },
     }
     path = OUT / "PROGRESS_CHECKPOINT.json"
+    if path.exists():
+        import shutil
+        archive = OUT / "checkpoint_history" / (sha(path) + ".json")
+        archive.parent.mkdir(exist_ok=True)
+        if not archive.exists():
+            shutil.copyfile(path, archive)
     write(path, checkpoint)
     print("SIM5090_V3_CHECKPOINT", path, "runs", len(run_summaries),
         "episodes", len(episodes), "videos", len(video_dirs), "missing_scenes", len(missing_scenes))

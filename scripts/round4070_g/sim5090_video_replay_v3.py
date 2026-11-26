@@ -1,4 +1,4 @@
-"""Render SIM5090 V3 RGB replay with bounded sampled-pixel quality checks."""
+"""Render recorded SIM5090 V3/V4 states with bounded RGB quality checks."""
 from __future__ import annotations
 
 import argparse
@@ -52,7 +52,7 @@ def capture(args, app):
     if args.g1:
         snapshots_path = source / ("followup_synchronized_bilateral.npz" if args.followup else "synchronized_bilateral_diagnostic.npz")
         with np.load(snapshots_path, allow_pickle=False) as raw:
-            snapshots = {k:raw[k] for k in ('q','step','body_pos','body_quat','physics_time_s') if k in raw.files}
+            snapshots = {k:raw[k] for k in ('q','step','body_pos','body_quat','physics_time_s','root') if k in raw.files}
         names = read(source / "asset_evidence.json")["body_names"]
         def material(name, color, opacity):
             result = UsdShade.Material.Define(stage, "/World/DiagnosticMaterials/" + name)
@@ -65,7 +65,7 @@ def capture(args, app):
             return result
         robot_material = material("Robot", (.25, .31, .35), 1.)
         hand_material = material("Hands", (.9, .3, .08), 1.)
-        cloth_material = material("Cloth", (.1, .65, .8), .20)
+        cloth_material = material("Cloth", (.1, .65, .8), .65)
         wire_material = material("ClothWire", (.02, .45, .7), 1.)
         obstacle_material = material("Obstacle", (.15, .65, .4), .12)
         obstacle_wire_material = material("ObstacleWire", (.05, .5, .18), 1.)
@@ -100,9 +100,22 @@ def capture(args, app):
             xf.ClearXformOpOrder()
             body_transforms.append((prim, xf.AddTransformOp(opSuffix="diagnosticReplay")))
         selected = np.arange(0, len(snapshots["q"]), 20)
-        views = {"front": ((3.2, 0., 1.15), (.35, 0., .72)),
-                 "side": ((.3, -3.2, 1.15), (.3, 0., .72)),
-                 "hand_closeup": ((.95, -.8, 1.12), (.33, 0., .85))}
+        source_times = snapshots["physics_time_s"].reshape(-1)
+        selected = selected[(source_times[selected] >= args.start_time_s)
+            & (source_times[selected] <= args.end_time_s)]
+        if not len(selected):
+            raise ValueError("No exact source samples in requested video time range")
+        if summary.get("motion_profile_id") == "SIM5090_G1_NATURAL_CONTINUOUS_EXPLORATION_V4" and "root" in snapshots:
+            roots = snapshots["root"][:, :3]
+            corridor_center_x = float((roots[:, 0].min()+roots[:, 0].max())/2.)
+            surface_x = float(summary["initial_surface_plane_x_m"])
+            views = {"front": ((surface_x+2.5, -.2, 1.6), (surface_x, 0., 1.0)),
+                     "side": ((corridor_center_x, -3.5, 1.6), (corridor_center_x, 0., 1.0)),
+                     "hand_closeup": ((surface_x-.7, -1.2, 1.65), (surface_x, 0., 1.0))}
+        else:
+            views = {"front": ((3.2, 0., 1.15), (.35, 0., .72)),
+                     "side": ((.3, -3.2, 1.15), (.3, 0., .72)),
+                     "hand_closeup": ((.95, -.8, 1.12), (.33, 0., .85))}
     else:
         binding = __import__("json").loads(stage.GetPrimAtPath("/World/Bimanual").GetCustomDataByKey("round4070BundleMetadataJson"))
         snapshots_path = source / "physics_snapshots.npz"
@@ -124,17 +137,18 @@ def capture(args, app):
     for name, (eye, look) in views.items():
         path = "/World/DiagnosticCamera_" + name
         camera = UsdGeom.Camera.Define(stage, path)
-        camera.CreateFocalLengthAttr(24. if name=='hand_closeup' or not args.g1 else 20.)
+        camera.CreateFocalLengthAttr(18. if name == "side" and args.g1 else
+                                     24. if name == "hand_closeup" or not args.g1 else 20.)
         camera.CreateClippingRangeAttr(Gf.Vec2f(.01, 100.))
         matrix = Gf.Matrix4d().SetLookAt(Gf.Vec3d(*eye), Gf.Vec3d(*look), Gf.Vec3d(0, 0, 1)).GetInverse()
         camera_transform = UsdGeom.Xformable(camera).AddTransformOp()
         camera_transform.Set(matrix)
         camera_transforms[name] = camera_transform
-        product = rep.create.render_product(path, (960, 720))
+        product = rep.create.render_product(path, (1280, 720))
         annotator = rep.AnnotatorRegistry.get_annotator("rgb")
         annotator.attach([product])
         cameras[name] = annotator
-        writer = cv2.VideoWriter(str(out / (name + ".mp4")), cv2.VideoWriter_fourcc(*"mp4v"), 10., (960, 720))
+        writer = cv2.VideoWriter(str(out / (name + ".mp4")), cv2.VideoWriter_fourcc(*"mp4v"), 10., (1280, 720))
         if not writer.isOpened():
             raise RuntimeError("MP4 encoder failed: " + name)
         writers[name] = writer
@@ -154,6 +168,16 @@ def capture(args, app):
             mesh.CreateDisplayColorAttr([(.1, .65, .8)])
             mesh.CreateDoubleSidedAttr(True)
             if args.g1:
+                # Render a visual-only copy of the recorded topology. Experimental
+                # PhysX deformable prims can be invisible to RTX when paused.
+                original = mesh
+                mesh = UsdGeom.Mesh.Define(stage, '/World/DiagnosticClothSurface_'+str(len(mesh_rows)))
+                mesh.CreateFaceVertexCountsAttr(original.GetFaceVertexCountsAttr().Get())
+                mesh.CreateFaceVertexIndicesAttr(original.GetFaceVertexIndicesAttr().Get())
+                mesh.CreateSubdivisionSchemeAttr(UsdGeom.Tokens.none)
+                mesh.CreateDoubleSidedAttr(True)
+                mesh.CreatePurposeAttr(UsdGeom.Tokens.default_)
+                original.MakeInvisible()
                 UsdShade.MaterialBindingAPI.Apply(mesh.GetPrim()).Bind(cloth_material,
                     bindingStrength=UsdShade.Tokens.strongerThanDescendants)
                 faces = np.array(mesh.GetFaceVertexIndicesAttr().Get(), int).reshape(-1, 3)
@@ -167,6 +191,8 @@ def capture(args, app):
             count = len(info["rest_points"])
             mesh_rows.append((mesh, offset, count, inverse))
             offset += count
+    step_rows = read(source / "steps.json") if args.g1 and (source / "steps.json").exists() else []
+    step_by_id = {int(row["step"]): row for row in step_rows}
     for _ in range(10):
         app.update()
     started = time.monotonic()
@@ -207,6 +233,15 @@ def capture(args, app):
                 eye = target+np.asarray([.45,-.75,.30])
                 camera_transforms['hand_closeup'].Set(Gf.Matrix4d().SetLookAt(
                     Gf.Vec3d(*map(float,eye)),Gf.Vec3d(*map(float,target)),Gf.Vec3d(0,0,1)).GetInverse())
+                if summary.get("motion_profile_id") == "SIM5090_G1_NATURAL_CONTINUOUS_EXPLORATION_V4":
+                    base = snapshots['root'][index, :3]
+                    focus = np.asarray([base[0]+.20, base[1], .95])
+                    for view_name, displacement in (("side", (0., -3.5, .60)),
+                                                      ("front", (2.7, -.2, .65))):
+                        view_eye = focus + np.asarray(displacement)
+                        camera_transforms[view_name].Set(Gf.Matrix4d().SetLookAt(
+                            Gf.Vec3d(*map(float,view_eye)), Gf.Vec3d(*map(float,focus)),
+                            Gf.Vec3d(0,0,1)).GetInverse())
             else:
                 probe_translate.Set(Gf.Vec3d(*map(float, poses[index, 1:4])))
                 probe_orient.Set(Gf.Quatf(float(poses[index, 4]), Gf.Vec3f(*map(float, poses[index, 5:8]))))
@@ -219,11 +254,32 @@ def capture(args, app):
                 rgb = annotator.get_data()
                 if rgb is not None and rgb.ndim == 3 and rgb.shape[2] == 4:
                     rgb = rgb[:, :, :3]
-                if rgb is None or rgb.shape != (720, 960, 3) or not np.isfinite(rgb).all():
+                if rgb is None or rgb.shape != (720, 1280, 3) or not np.isfinite(rgb).all():
                     raise RuntimeError(f"Missing RGB frame {name} at source index {index}")
                 rgb = np.asarray(rgb)
                 if rgb.dtype != np.uint8:
                     rgb = np.clip(rgb * (255. if rgb.max() <= 1. else 1.), 0., 255.).astype(np.uint8)
+                rgb = np.ascontiguousarray(rgb).copy()
+                raw_thumbnail = rgb[::8, ::8]
+                if (float(np.mean(np.max(raw_thumbnail, axis=2) <= 2)) > .98
+                        or float(raw_thumbnail.std()) < .5):
+                    raise RuntimeError(f"Black or constant raw RGB {name} at source index {index}")
+                if args.g1:
+                    step_id = int(snapshots["step"][index])
+                    row = step_by_id.get(step_id, {})
+                    hands = [names.index("left_rubber_hand"), names.index("right_rubber_hand")]
+                    positions = snapshots["body_pos"][index, hands]
+                    timestamp = float(snapshots["physics_time_s"][index])
+                    hud = [f'{summary.get("scene_id", "scene")} | t={timestamp:.2f}s | {row.get("phase", "RECORDED_STATE")} ',
+                           f'L FK x={positions[0,0]:.3f} y={positions[0,1]:.3f} z={positions[0,2]:.3f} m',
+                           f'R FK x={positions[1,0]:.3f} y={positions[1,1]:.3f} z={positions[1,2]:.3f} m',
+                           f'POSTHOC route={summary.get("path_result", "DIAGNOSTIC")} | label=UNKNOWN',
+                           f'{source.name}',
+                           f'{summary.get("status", "DIAGNOSTIC")} | stop={summary.get("coordinated_stop_reason", "none")}']
+                    cv2.rectangle(rgb, (12, 8), (1268, 182), (20, 25, 30), -1)
+                    for line_no, line in enumerate(hud):
+                        cv2.putText(rgb, line, (24, 32+line_no*28), cv2.FONT_HERSHEY_SIMPLEX,
+                                    .52 if line_no >= 4 else .65, (255, 255, 255), 1, cv2.LINE_AA)
                 thumbnail = rgb[::8, ::8]
                 black = float(np.mean(np.max(thumbnail, axis=2) <= 2)) > .98
                 if black or float(thumbnail.std()) < .5:
@@ -255,7 +311,7 @@ def capture(args, app):
         stats[name].update(decoded_frames=count, decoded_black_frames=black,
                            pass_decode=count == len(selected) and count > 0 and black == 0,
                            mp4_sha256=sha(out / (name + ".mp4")))
-    report = {"schema": "round4070-g.sim5090.video-replay.v3", "owner_authorization": AUTHORIZATION,
+    report = {"schema": "round4070-g.sim5090.video-replay.v4", "owner_authorization": AUTHORIZATION,
         "status": "PASS" if all(s["pass_decode"] for s in stats.values()) else "FAIL",
         "views": stats, "source_run": source.name, "source_usd_sha256": initial_usd_sha,
         "source_usd_unchanged": sha(usd_path) == initial_usd_sha,
@@ -263,13 +319,14 @@ def capture(args, app):
         "synchronized_cloth_replayed": cloth_snapshots is not None,
         "cloth_snapshots_sha256": cloth_sha,
         "cloth_snapshots_unchanged": sha(cloth_path) == cloth_sha if cloth_sha else None,
-        "recorded_phase": "candidate_followup" if args.followup else "probe_and_retract",
+        "recorded_phase": "candidate_followup" if args.followup else "recorded_source_phases",
+        "requested_time_range_s": [args.start_time_s, args.end_time_s],
         "actual_source_physics_times_s": snapshots["physics_time_s"][selected].tolist() if args.g1 and "physics_time_s" in snapshots else None,
-        "fps": 10, "resolution": [960, 720], "physics_steps_called": 0,
+        "fps": 10, "source_temporal_stride_steps": 20, "resolution": [1280, 720], "physics_steps_called": 0,
         "timeline_time_before": before, "timeline_time_after": timeline.get_current_time(),
         "resource_samples": resources, "source_sha256": sha(__file__),
-        "display_only_adaptations": "G1 gray body, orange hands, translucent cloth plus sampled actual mesh edges, native obstacle bounding-box edges and hand-following closeup camera; all edge overlays have no physics API; saved source USD untouched" if args.g1 else "Probe and cloth diagnostic colors",
-        "scope": "Diagnostic G1 body-pose replay sampled at 10Hz; no new physics/evaluation steps" if args.g1 else "Diagnostic native USD replay of recorded 10Hz snapshots; probe closeup, no G1 hands in this scene. Not a new physics or evaluation run."}
+        "display_only_adaptations": "G1 gray body, orange hands, visual-only triangular surface copy with original topology and recorded world nodes plus sampled actual edges, native obstacle bounding-box edges and hand-following closeup camera; display copies have no physics API; saved source USD untouched" if args.g1 else "Probe and cloth diagnostic colors",
+        "scope": "Recorded G1 body poses and same-tick cloth nodal states sampled at 10Hz; timestamps are source samples with no interpolation and no new physics/evaluation steps" if args.g1 else "Diagnostic native USD replay of recorded 10Hz snapshots; probe closeup, no G1 hands in this scene. Not a new physics or evaluation run."}
     if timeline.get_current_time() != before:
         report["status"] = "FAIL_TIMELINE_ADVANCED"
     write(out / "video_quality.json", report)
@@ -282,6 +339,8 @@ def main():
     parser.add_argument("--output", required=True)
     parser.add_argument("--g1", action="store_true")
     parser.add_argument("--followup", action="store_true")
+    parser.add_argument("--start-time-s", type=float, default=0.)
+    parser.add_argument("--end-time-s", type=float, default=1.e6)
     args = parser.parse_args()
     if args.followup and not args.g1:
         raise ValueError('Follow-up replay requires actual G1 frozen state recordings')

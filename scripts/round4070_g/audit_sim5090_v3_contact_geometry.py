@@ -13,7 +13,8 @@ from collision_geometry import triangle_collider_relation
 from run_sim5090_v1 import sha
 
 
-def audit(run: Path, library_path: Path, terminal_bilateral: Path | None = None) -> dict:
+def audit(run: Path, library_path: Path, terminal_bilateral: Path | None = None,
+          exclude_unmatched_terminal: bool = False) -> dict:
     library = bind_library(run, library_path)
     stage = Usd.Stage.Open(str(run / "g1_safety_scene.usd"))
     binding = json.loads(stage.GetPrimAtPath("/World/Bimanual").GetCustomDataByKey(
@@ -40,6 +41,11 @@ def audit(run: Path, library_path: Path, terminal_bilateral: Path | None = None)
         cloth_positions = data["positions"].copy()
 
     terminal_sha256 = None
+    excluded_cloth_steps = []
+    if (exclude_unmatched_terminal and terminal_bilateral is None
+            and cloth_steps[-1] == robot_steps[-1] + 1):
+        excluded_cloth_steps = [int(cloth_steps[-1])]
+        cloth_steps, cloth_positions = cloth_steps[:-1], cloth_positions[:-1]
     if cloth_steps[-1] == robot_steps[-1] + 1:
         if terminal_bilateral is None:
             raise ValueError("The final cloth sample requires an exact-time terminal robot sample")
@@ -127,6 +133,7 @@ def audit(run: Path, library_path: Path, terminal_bilateral: Path | None = None)
         "physical_contact_claim": False,
         "scope": "Exact/conservative native collider geometry versus recorded cloth triangles at synchronized sampled timestamps; no continuous-time or PhysX-force claim",
         "sample_count": len(cloth_steps),
+        "excluded_unmatched_terminal_cloth_steps": excluded_cloth_steps,
         "sample_interval_max_s": maximum_gap_s,
         "cloth_triangle_count": len(faces),
         "native_collision_shape_count": len(parts),
@@ -150,12 +157,15 @@ def main() -> None:
     parser.add_argument("--run-root", type=Path, required=True)
     parser.add_argument("--library", type=Path, required=True)
     parser.add_argument("--terminal-bilateral", type=Path)
+    parser.add_argument("--exclude-unmatched-terminal", action="store_true",
+                        help="Audit the exact common prefix; report exclusion of one unmatched final cloth sample")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.output.exists():
         raise FileExistsError(f"Append-only audit output already exists: {args.output}")
     result = audit(args.run_root.resolve(), args.library.resolve(),
-                   args.terminal_bilateral.resolve() if args.terminal_bilateral else None)
+                   args.terminal_bilateral.resolve() if args.terminal_bilateral else None,
+                   args.exclude_unmatched_terminal)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({key: result[key] for key in (
