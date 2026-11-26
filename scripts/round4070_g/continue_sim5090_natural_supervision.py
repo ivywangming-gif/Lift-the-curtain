@@ -19,15 +19,15 @@ from audit_sim5090_native_wall_stop_certificate import certify
 
 HERE = Path(__file__).resolve().parent
 OUT = ROOT / 'outputs/round4070_comprehensive_traversability/sim5090_v3'
-SOURCE_QUEUE = 'v4_9_forward_stance_remaining42'
-FOLDER = OUT / 'continuations/v4_10_natural_supervision'
+SOURCE_QUEUE = 'v4_12_forward_stance_remaining42'
+FOLDER = OUT / 'continuations/v4_13_natural_supervision'
 
 
 def main():
     FOLDER.mkdir(parents=True, exist_ok=True)
     lock = (FOLDER/'orchestration.lock').open('a+')
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    parent_budget = OUT/'continuations/v4_9_forward_stance_repair/budget_registration_v1.json'
+    parent_budget = OUT/'continuations/v4_12_validated_parameter_repair/budget_registration_v1.json'
     parent = read(parent_budget)
     scenes = parent['original_scene_scope']
     if len(scenes) != 42 or len(set(scenes)) != 42:
@@ -44,7 +44,7 @@ def main():
         source_queue=SOURCE_QUEUE, scenes=scenes, source_sha256=sources,
         source_motion_increment_sha256=sha(parent_budget), legacy_ledgers_reset=False,
         accounting='84 is the aggregate reservation; per-scene two-branch registrations are suballocations, not additional budget. Actual raw paths are counted once.',
-        transferred_unspent_reservation_sha256=sha(FOLDER/'budget_registration_v1.json'),
+        transferred_unspent_reservation_sha256=sha(OUT/'continuations/v4_10_natural_supervision/budget_registration_v2.json'),
         previous_reservation_actual_launches=0, net_additional_physics_launches=0,
         owner_authorization=parent['owner_authorization'], virtual_simulation_only=True,
         exact_resume_command=resume)

@@ -258,8 +258,16 @@ def build():
         if current_sources and state['status'] not in ('SERIAL_BATCH_RETURNED_RESEARCH_NOT_COMPLETE',
                 'GLOBAL_RESOURCE_STOP', 'PINNED_RECOVERY_SOURCE_CHANGED',
                 'SOURCE_CHANGED', 'EXECUTOR_FAILURE_CHECKPOINT_RETAINED',
+                'EXECUTOR_CONFIGURATION_FAILURE', 'NO_CONTACT_ACTION_REPAIR_REQUIRED',
                 'DIAGNOSTIC_BATCH_FINISHED_SUPERVISION_AND_TRAINING_NOT_COMPLETE'):
             next_command = state['exact_resume_command']
+    supervision_states = []
+    for path in sorted((OUT / 'continuations').glob('*/state.json'), key=lambda item: item.stat().st_mtime):
+        state = read(path)
+        if state.get('schema') == 'SIM5090_NATURAL_SUPERVISION_CONTINUATION_V1':
+            supervision_states.append(dict(path=str(path.relative_to(ROOT)), sha256=sha(path),
+                status=state['status'], completed_scene_count=len(state.get('completed_scenes', [])),
+                exact_resume_command=state['exact_resume_command']))
     priority_path = OUT / 'continuations/v4_7_arms_held_priority_window/state.json'
     priority_window = read(priority_path) if priority_path.exists() else None
     held_path = OUT / 'continuations/v4_7_arms_held_outcomes/state.json'
@@ -349,6 +357,7 @@ def build():
         "queues": queues,
         "next_exact_resume_command": next_command,
         "natural_recovery_orchestrations": orchestrations,
+        "natural_supervision_continuations": supervision_states,
         "active_serial_priority_window": priority_window,
         "resume_note": "Do not duplicate live orchestrators. A paused CPU waiting parent is resumed by the priority-window finally handler; no Kit physics process is paused.",
         "fixed_stance_queues_stopped_by_owner": True,

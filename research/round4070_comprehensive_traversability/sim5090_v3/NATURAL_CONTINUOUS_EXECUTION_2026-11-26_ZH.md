@@ -19,17 +19,27 @@
 
 独立墙测试还修复了一个只读墙证据 adapter 的目录缺失错误：新 adapter `9b3696e1` 在写派生源之前创建父目录，旧源按 SHA256 归档；它不改变碰撞或控制。8 cm 左侧和刚板两侧共三次真实重跑单列登记 52,800 步上限，旧失败启动不删除。
 
-**保持前伸的独立后续动作。** 旧后续动作先收臂，左边固定的左候选因此推进未认证；右候选独立通过全部 Native 身体碰撞体越面与静稳检查。新动作 `SIM5090_NATURAL_CANDIDATE_ARMS_HELD_V1` 在对齐/推进期间保持首次判断时自然上肢参考，只在实际 STOP 或全身碰撞体通过后用原 2 秒平滑过程撤回。先实测左边固定及重帘的左右共四次，最多 70,400 步；不把准备状态算作已运行，不预先赋 P/B。
+**保持前伸后续动作的四次实际结果。** worker `71e2ca5d` 已执行：左边固定左侧 **5391 步、PASSABLE**，所有独立物理检查通过；右侧 **1078 步、LABEL_UNKNOWN**，在候选前进阶段布料节点 200 的速度达到 **5.126 m/s**，触发既定 5 m/s 数值停止，未降低门槛。重帘左右分别 **5482 / 4449 步**，无硬停止、完成 STOP/撤回和静稳，但没有完整通行或完整墙证明，均 UNKNOWN。四次合计 **16,400 个真实物理步**。新左固定结果为 P/U，不计完整双手 episode。旧右侧收臂后通过与新左侧保持前伸通过是不同后续动作版本，不挑选混合成虚构的 P/P episode。
 
-**串行接续与预算。** 新版空场/普通布帘两次回归及视频已完成，四次保持前伸的独立动作已实际启动。由于普通布帘没有接触，原 0.04 m/s / 0.35 m 站位的未执行 42 项不扩量；CPU 等待驱动按显式 handoff 退出，物理/渲染及四项候选不被信号中断。接续新版本 `continue_sim5090_forward_stance.py` 已运行等待当前四项真实结束，随后实测前移 0.20 m 的可见站位（standoff 0.15 m）、身体 0.06 m/s、IK 0.15 rad/s 的空场/普通布帘，再继续原矩阵 42 条。它仍使用同一已修复物理 worker，真实速度/力矩上限不提高；新动作尚未实测通过，不能预告接触成功。CPU 等待父进程由优先窗口短暂停等，物理和渲染子进程从未暂停；窗口的 finally 按 PID 起始标识恢复父进程。新入口登记 44 次/2,640,000 步，其中 42 次/2,520,000 步由原未花费额度转移，仅净增加两次控制回归/120,000 步。四个门仍待实际门碰撞保护，三项真实材料仍缺失。局部失败隔离，资源故障全局停止。
+**0.15 m 参数错误与真实零启动。** 前移 20 cm 的尝试被现有 `approach_standoff >= 0.30 m` 参数检查拒绝。两个控制加 42 个场景请求均在创建 raw 目录/Kit 前退出，**44 个执行请求、0 个 Isaac 启动、0 个物理步**，不是新的场景覆盖。该错误与原队列/日志未删除，见[拒绝证据](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/actual_forward_stance_preflight_rejections_v1.json)。这是执行器配置错误，不是 44 个物理失败场景。
 
-[实际前移站位接续状态及预算](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_9_forward_stance_repair/state.json)、[保持前伸优先窗口](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_7_arms_held_priority_window/state.json)、[最新 checkpoint](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/PROGRESS_CHECKPOINT.json)记录准确剩余队列。主接续恢复命令（活动进程存在时不重复启动）：
+**当前真实接续。** `continue_sim5090_validated_stance.py` 已实际启动 Isaac，使用允许范围内 **0.30 m standoff**（比原版前移 5 cm）、身体连续命令 0.06 m/s、IK 参考变化 0.15 rad/s。物理 worker 仍是已通过长时运行的 `9d500e84`，真实关节/手速/负载/布料限制不提高。空场已保存物理分块，随后运行普通布帘；尚未完成的动作不预告成功。新的执行器遇到启动前配置错误会停止，不再扩展到下一批；普通布帘无有效交互时保存动作修复状态，不把绕行成功当作有效接触。
+
+当前顺序为 **两次真实控制及视频 → 控制场景的独立左右实际后续动作 → 原 42 场景物理初筛及三视角视频 → 各健康、真实交互源的独立左右标签动作**。控制后续最多新增 4 次/70,400 步；主增量总上限 48 次/2,710,400 步，其中 44 次的未花费物理额度来自上述零启动参数拒绝批次，只净增加 4 次。未执行的 42 项原预算仍按 SHA256 转移，旧 V5/V6 账本从未重置。随后 84 个候选分支是同一份汇总预留的子分配，不重复相加；上一监督等待器没有启动任何候选，其额度完整转移。单场景技术失败隔离，资源问题全局停止。
+
+四个门仍需实际门碰撞保护和状态记录；移动支撑缺少完整动态支撑历史时仍明确拒绝伪造回放；三项真实材料缺失保持缺失。[当前主接续](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_12_validated_parameter_repair/state.json)、[后续真实监督接续](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_13_natural_supervision/state.json)、[最新 checkpoint](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/PROGRESS_CHECKPOINT.json)保存实际任务与状态。主接续恢复命令（已有活动进程时不重复启动）：
 
 ```bash
-/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python scripts/round4070_g/continue_sim5090_forward_stance.py
+/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python scripts/round4070_g/continue_sim5090_validated_stance.py
 ```
 
-[实测手部世界系前进与身体补偿曲线](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/actual_natural_motion_body_compensation_v1/world_advance_and_hand_height.png)来自空场、左边固定和重帘的合法前缀：从抬臂到首次判断，世界系手部前进 0.58–0.65 m、身体局部手部前进 0.137–0.161 m，手高升至约 1.05 m。没有用姿态补偿抵消前伸；这不是所选姿态最优或材料可通行的证明。
+后续监督等待器恢复命令：
+
+```bash
+/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python scripts/round4070_g/continue_sim5090_natural_supervision.py
+```
+
+[实测手部世界系前进与身体补偿曲线](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/actual_natural_motion_body_compensation_v1/world_advance_and_hand_height.png)来自空场、左边固定和重帘的合法前缀：从抬臂到首次判断，世界系手部前进 0.58–0.65 m、身体局部手部前进 0.137–0.161 m，手高升至约 1.05 m。这不是所选姿态最优或材料可通行的证明。
 
 共享双手/身体/动作 GRU 只有真实前缀的因果性功能核验，尚未训练。没有新的模型概率、校准 false-pass、NOT_CERTIFIED 率、M0–M6 排名或“主候选/备选”结论。缺少可通过的完整左右标签及独立配置覆盖时，不用技术运行数冒充学习结果。所有原始 trial、冻结 ONNX/E1/V2 和 V5/V6 证据保留，本地 scoped commit，不 push。
 
