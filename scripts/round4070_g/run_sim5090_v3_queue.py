@@ -48,6 +48,38 @@ def runtime_environment():
     return environment
 
 
+def capture_natural_video(run_root, environment, logs_root, wall_limit):
+    if not (run_root/'summary.json').exists() or not (run_root/'synchronized_bilateral_diagnostic.npz').exists():
+        return {"status": "NO_RELIABLE_REPLAY_SOURCE"}
+    renderer = HERE/'sim5090_video_replay_v3.py'
+    target = OUT/'videos_v4'/(run_root.name+'_render'+sha(renderer)[:8])
+    quality_path = target/'video_quality.json'
+    if quality_path.exists():
+        quality = read(quality_path)
+        if (quality.get('status') == 'PASS'
+                and quality.get('source_snapshots_sha256') == sha(run_root/'synchronized_bilateral_diagnostic.npz')
+                and all((target/(view+'.mp4')).is_file() and sha(target/(view+'.mp4')) == stats.get('mp4_sha256')
+                        for view, stats in quality.get('views', {}).items())):
+            return {"status": "PASS", "path": str(target.relative_to(ROOT)), "quality_sha256": sha(quality_path)}
+    if target.exists():
+        target = target.with_name(target.name+'_attempt_'+str(time.time_ns()))
+    target.parent.mkdir(exist_ok=True)
+    command = [sys.executable, '-u', str(renderer), '--source', str(run_root), '--output', str(target),
+               '--g1', '--render-time-limit-s', str(wall_limit)]
+    log_path = logs_root/(target.name+'.video.log')
+    try:
+        with log_path.open('x') as log:
+            result = subprocess.run(command, cwd=ROOT, env=environment, stdout=log, stderr=subprocess.STDOUT,
+                                    timeout=wall_limit+180.)
+        quality_path = target/'video_quality.json'
+        quality = read(quality_path) if quality_path.exists() else {}
+        return {"status": quality.get('status', 'FAILED_WITHOUT_QUALITY'), "return_code": result.returncode,
+                "path": str(target.relative_to(ROOT)), "renderer_sha256": sha(renderer),
+                "quality_sha256": sha(quality_path) if quality_path.exists() else None}
+    except subprocess.TimeoutExpired:
+        return {"status": "RENDER_TIMEOUT", "path": str(target.relative_to(ROOT))}
+
+
 def paired_execution_ready(run_root):
     summary_path = run_root / "summary.json"
     execution_path = run_root / "paired_execution.json"
@@ -133,7 +165,14 @@ def main():
     parser.add_argument("--surface-estimate-offset-m", type=float, default=0.)
     parser.add_argument("--max-physics-steps", type=int, default=36000)
     parser.add_argument("--timeout-s", type=float, default=660.)
+    parser.add_argument("--capture-v4-video", action="store_true",
+                        help="Serial actual-state replay after each V4 diagnostic; no physics steps or labels added")
+    parser.add_argument("--video-wall-limit-s", type=float, default=900.)
     args = parser.parse_args()
+    if args.capture_v4_video and args.motion_profile != 'natural_continuous_v4':
+        raise ValueError('Natural-action capture must explicitly select natural_continuous_v4')
+    if not 60. <= args.video_wall_limit_s <= 900.:
+        raise ValueError('Video budget must remain within 60-900 seconds')
     if Path(args.queue_name).name != args.queue_name:
         raise ValueError("Queue name must be a basename")
     available = builder_ready_scenes()
@@ -169,6 +208,10 @@ def main():
     queue_root = OUT / "queues" / args.queue_name
     raw_root, logs_root = OUT / "raw", queue_root / "logs"
     queue_root.mkdir(parents=True, exist_ok=True)
+    runner_snapshot = queue_root/('runner_'+runner_sha+'.py')
+    if not runner_snapshot.exists():
+        import shutil
+        shutil.copyfile(__file__, runner_snapshot)
     raw_root.mkdir(parents=True, exist_ok=True)
     logs_root.mkdir(parents=True, exist_ok=True)
     state_path = queue_root / "state.json"
@@ -177,7 +220,7 @@ def main():
     jobs = [(scene, seed) for seed in args.seeds for scene in scenes]
     execution_parameters = {key: str(value) if isinstance(value, Path) else value
         for key, value in vars(args).items()
-        if key not in ("queue_name", "scenes", "seeds", "max_jobs", "timeout_s")}
+        if key not in ("queue_name", "scenes", "seeds", "max_jobs", "timeout_s", "capture_v4_video", "video_wall_limit_s")}
     execution_parameters_sha256 = hashlib.sha256(json.dumps(execution_parameters,
         sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
@@ -236,6 +279,8 @@ def main():
             "detour_lateral_m": args.detour_lateral_m,
             "surface_estimate_offset_m": args.surface_estimate_offset_m,
             "max_physics_steps": args.max_physics_steps,
+            "capture_v4_video": args.capture_v4_video,
+            "video_wall_limit_s": args.video_wall_limit_s,
             "source_sha256": sources, "runner_sha256": runner_sha,
             "owner_authorization": OWNER_AUTHORIZATION,
             "actual_physics_samples_are_not_formal_labels": True,
@@ -245,6 +290,11 @@ def main():
     for scene, seed in jobs:
         run_id = run_id_for(scene, seed)
         if run_id in completed:
+            if args.capture_v4_video and args.motion_profile == 'natural_continuous_v4':
+                run_root = ROOT/completed[run_id].get('raw_path', str((raw_root/run_id).relative_to(ROOT)))
+                checkpoint('RENDERING_ACTUAL_STATES', run_id)
+                completed[run_id]['video'] = capture_natural_video(run_root, runtime_environment(), logs_root, args.video_wall_limit_s)
+                checkpoint('CHECKPOINT', run_id)
             continue
         if stop_requested or (args.max_jobs and launched >= args.max_jobs):
             break
@@ -342,6 +392,11 @@ def main():
         completed[run_id] = record
         print("SIM5090_V3_RESULT", record, flush=True)
         checkpoint("CHECKPOINT", run_id)
+        if args.capture_v4_video and args.motion_profile == 'natural_continuous_v4' and record['hard_stop'] != 'GLOBAL_RESOURCE_LIMIT':
+            checkpoint('RENDERING_ACTUAL_STATES', run_id)
+            record['video'] = capture_natural_video(run_root, environment, logs_root, args.video_wall_limit_s)
+            print('SIM5090_V4_VIDEO', run_id, record['video'], flush=True)
+            checkpoint('CHECKPOINT', run_id)
         launched += 1
         if record["hard_stop"] == "GLOBAL_RESOURCE_LIMIT":
             break

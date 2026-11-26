@@ -198,6 +198,8 @@ def build():
             if value is not True:
                 command.append(str(value))
         command.extend(("--timeout-s", str(max(660., parameters.get("wall_time_limit_s", 480.)+200.))))
+        if state.get('capture_v4_video'):
+            command.extend(('--capture-v4-video', '--video-wall-limit-s', str(state['video_wall_limit_s'])))
         next_command = shlex.join(command)
         break
     scene_physics_command = None

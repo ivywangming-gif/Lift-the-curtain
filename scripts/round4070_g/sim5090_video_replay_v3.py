@@ -65,7 +65,7 @@ def capture(args, app):
             return result
         robot_material = material("Robot", (.25, .31, .35), 1.)
         hand_material = material("Hands", (.9, .3, .08), 1.)
-        cloth_material = material("Cloth", (.1, .65, .8), .65)
+        cloth_material = material("Cloth", (.1, .65, .8), 1.)
         wire_material = material("ClothWire", (.02, .45, .7), 1.)
         obstacle_material = material("Obstacle", (.15, .65, .4), .12)
         obstacle_wire_material = material("ObstacleWire", (.05, .5, .18), 1.)
@@ -206,7 +206,7 @@ def capture(args, app):
                           "available_ram_mib": psutil.virtual_memory().available / 1024**2,
                           "rss_mib": psutil.Process().memory_info().rss / 1024**2}
                 resources.append(sample)
-                if sample["gpu_mib"] >= 24576 or sample["available_ram_mib"] < 4096 or sample["rss_mib"] >= 36864 or time.monotonic() - started > 300.:
+                if sample["gpu_mib"] >= 24576 or sample["available_ram_mib"] < 4096 or sample["rss_mib"] >= 36864 or time.monotonic() - started > args.render_time_limit_s:
                     raise RuntimeError("Video resource or time limit")
             if args.g1 and cloth_snapshots is not None:
                 cloth_index = int(np.searchsorted(cloth_snapshots["step"], snapshots["step"][index]))
@@ -230,13 +230,13 @@ def capture(args, app):
                     operation.Set(world * parent.GetInverse())
                 hand_indices = [names.index(side+'_rubber_hand') for side in ('left','right')]
                 target = snapshots['body_pos'][index,hand_indices].mean(axis=0)
-                eye = target+np.asarray([.45,-.75,.30])
+                eye = target+np.asarray([-.45,-.75,.30])
                 camera_transforms['hand_closeup'].Set(Gf.Matrix4d().SetLookAt(
                     Gf.Vec3d(*map(float,eye)),Gf.Vec3d(*map(float,target)),Gf.Vec3d(0,0,1)).GetInverse())
                 if summary.get("motion_profile_id") == "SIM5090_G1_NATURAL_CONTINUOUS_EXPLORATION_V4":
                     base = snapshots['root'][index, :3]
                     focus = np.asarray([base[0]+.20, base[1], .95])
-                    for view_name, displacement in (("side", (0., -3.5, .60)),
+                    for view_name, displacement in (("side", (-.85, -3.5, .60)),
                                                       ("front", (2.7, -.2, .65))):
                         view_eye = focus + np.asarray(displacement)
                         camera_transforms[view_name].Set(Gf.Matrix4d().SetLookAt(
@@ -297,6 +297,12 @@ def capture(args, app):
         for writer in writers.values():
             writer.release()
     for name in cameras:
+        import subprocess
+        encoded = out / (name + '_h264.mp4')
+        subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', str(out/(name+'.mp4')),
+            '-an', '-c:v', 'libx264', '-preset', 'fast', '-crf', '18', '-pix_fmt', 'yuv420p',
+            '-fps_mode', 'passthrough', '-movflags', '+faststart', str(encoded)], check=True, timeout=120)
+        encoded.replace(out/(name+'.mp4'))
         reader = cv2.VideoCapture(str(out / (name + ".mp4")))
         count = 0
         black = 0
@@ -311,7 +317,7 @@ def capture(args, app):
         stats[name].update(decoded_frames=count, decoded_black_frames=black,
                            pass_decode=count == len(selected) and count > 0 and black == 0,
                            mp4_sha256=sha(out / (name + ".mp4")))
-    report = {"schema": "round4070-g.sim5090.video-replay.v4", "owner_authorization": AUTHORIZATION,
+    report = {"schema": "round4070-g.sim5090.video-replay.v4", "owner_authorization": summary.get('owner_authorization', AUTHORIZATION),
         "status": "PASS" if all(s["pass_decode"] for s in stats.values()) else "FAIL",
         "views": stats, "source_run": source.name, "source_usd_sha256": initial_usd_sha,
         "source_usd_unchanged": sha(usd_path) == initial_usd_sha,
@@ -323,8 +329,10 @@ def capture(args, app):
         "requested_time_range_s": [args.start_time_s, args.end_time_s],
         "actual_source_physics_times_s": snapshots["physics_time_s"][selected].tolist() if args.g1 and "physics_time_s" in snapshots else None,
         "fps": 10, "source_temporal_stride_steps": 20, "resolution": [1280, 720], "physics_steps_called": 0,
+        "codec": "H.264/yuv420p, original 10Hz source samples, no interpolation",
+        "render_time_limit_s": args.render_time_limit_s,
         "timeline_time_before": before, "timeline_time_after": timeline.get_current_time(),
-        "resource_samples": resources, "source_sha256": sha(__file__),
+        "resource_samples": resources, "source_sha256": sha(out / Path(__file__).name),
         "display_only_adaptations": "G1 gray body, orange hands, visual-only triangular surface copy with original topology and recorded world nodes plus sampled actual edges, native obstacle bounding-box edges and hand-following closeup camera; display copies have no physics API; saved source USD untouched" if args.g1 else "Probe and cloth diagnostic colors",
         "scope": "Recorded G1 body poses and same-tick cloth nodal states sampled at 10Hz; timestamps are source samples with no interpolation and no new physics/evaluation steps" if args.g1 else "Diagnostic native USD replay of recorded 10Hz snapshots; probe closeup, no G1 hands in this scene. Not a new physics or evaluation run."}
     if timeline.get_current_time() != before:
@@ -341,7 +349,10 @@ def main():
     parser.add_argument("--followup", action="store_true")
     parser.add_argument("--start-time-s", type=float, default=0.)
     parser.add_argument("--end-time-s", type=float, default=1.e6)
+    parser.add_argument("--render-time-limit-s", type=float, default=300.)
     args = parser.parse_args()
+    if not 60. <= args.render_time_limit_s <= 900.:
+        raise ValueError('Render budget outside the separately recorded 60-900 second range')
     if args.followup and not args.g1:
         raise ValueError('Follow-up replay requires actual G1 frozen state recordings')
     Path(args.output).mkdir(parents=True, exist_ok=False)

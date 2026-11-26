@@ -498,10 +498,12 @@ def run(args):
     v4_probe_root = None
     v4_rigid_hand_contact = False
     v4_goal_started = None
+    v4_goal_upper_entry = None
     v4_path_mode = None
     v4_navigation_retract_started = None
     v4_detour_entry_x = None
     v4_tangential_warning_steps = 0
+    v4_detour_after_retract = False
     online_cloth_guard = None
     if args.motion_profile == "natural_continuous_v4" and cloth is not None:
         from sim5090_v4_cloth_guard import NativeClothGuard
@@ -513,12 +515,16 @@ def run(args):
 
     def set_v4_phase(name, now, reason=None):
         nonlocal v4_phase, v4_phase_started, v4_extended_upper
-        nonlocal v4_navigation_retract_started, v4_detour_entry_x
+        nonlocal v4_navigation_retract_started, v4_detour_entry_x, v4_goal_upper_entry
         if name == "DECISION":
             v4_extended_upper = upper.copy()
-        if name in ("DETOUR_LATERAL", "PASS_OR_DETOUR") and v4_phase == "DECISION":
+        if name == "GOAL_REACHED":
+            v4_goal_upper_entry = upper.copy()
+        if name in ("DETOUR_LATERAL", "PASS_OR_DETOUR") and v4_phase in ("DECISION", "WITHDRAW_BEFORE_DETOUR"):
             v4_navigation_retract_started = now
             v4_detour_entry_x = float(state.base_pos_w[0])
+            if v4_phase == "WITHDRAW_BEFORE_DETOUR":
+                v4_extended_upper = upper.copy()
         if name == "CONTINUOUS_PROBE_AND_ADVANCE" and v4_phase == "ARMS_EXTENDED":
             arm_command_velocity.fill(0.)
         v4_phase, v4_phase_started = name, now
@@ -958,7 +964,10 @@ def run(args):
             elif v4_phase == "DECISION":
                 upper = v4_extended_upper.copy() if v4_extended_upper is not None else upper.copy()
                 if t-v4_phase_started >= args.decision_hold_s:
-                    if stop_reason in ("HAND_TRANSLATION_SPEED_LIMIT", "HAND_RELATIVE_SPEED_LIMIT",
+                    if v4_detour_after_retract:
+                        v4_path_mode = "DETOUR"
+                        set_v4_phase("SAFETY_RETRACT", t, stop_reason)
+                    elif stop_reason in ("HAND_TRANSLATION_SPEED_LIMIT", "HAND_RELATIVE_SPEED_LIMIT",
                                        "HAND_NEARFIELD_SPEED_LIMIT", "ARM_TRACKING_ERROR_LIMIT",
                                        "ARM_TARGET_NOT_REACHED", "BASE_ANGULAR_RATE_LIMIT",
                                        "NATURAL_HAND_POSE_NOT_READY", "NOT_CERTIFIED_NO_INTERACTION"):
@@ -988,7 +997,15 @@ def run(args):
                 retract_blend = retract_blend*retract_blend*(3.-2.*retract_blend)
                 upper = (v4_extended_upper if v4_extended_upper is not None else upper.copy()) * (1.-retract_blend)
                 if t-v4_phase_started >= args.arm_retract_duration_s:
-                    set_v4_phase("V4_TERMINATED", t, stop_reason)
+                    set_v4_phase("WITHDRAW_BEFORE_DETOUR" if v4_detour_after_retract else "V4_TERMINATED", t, stop_reason)
+            elif v4_phase == "WITHDRAW_BEFORE_DETOUR":
+                upper = np.zeros(14, np.float32)
+                withdrawal_x = estimated_surface_x - .55
+                command = v4_walk_to((withdrawal_x, initial_root_y), current_xy, yaw, args.continuous_speed_mps)
+                if state.base_pos_w[0] <= withdrawal_x+.03:
+                    set_v4_phase("DETOUR_LATERAL", t, "WITHDRAWN_WITH_HANDS_NEUTRAL; UNCERTIFIED_FOLLOWUP_BYPASS")
+                elif t-v4_phase_started > 12.:
+                    hard_stop = "V4_WITHDRAWAL_TIMEOUT"
             elif v4_phase == "V4_TERMINATED":
                 command = VelocityCommand(walk_mode=False)
                 upper = np.zeros(14, np.float32)
@@ -1002,6 +1019,16 @@ def run(args):
                     retract_blend = retract_blend*retract_blend*(3.-2.*retract_blend)
                     upper = v4_extended_upper*(1.-retract_blend)
                 goal_x = estimated_surface_x + args.pointgoal_behind_m
+                if (v4_phase == "POINTGOAL" and v4_path_mode == "BOUNDED_DEFORMABLE_FOLLOWUP"
+                        and t-v4_phase_started >= 6.):
+                    recent_root = np.asarray(arrays["root"][-1200:])
+                    progress = float(state.base_pos_w[0]-recent_root[0, 0])
+                    if progress < .03 or t-v4_phase_started >= 60.:
+                        stop_reason = "FOLLOWUP_PROGRESS_NOT_CERTIFIED"
+                        v4_detour_after_retract = True
+                        stop_detail = {"step": step, "forward_progress_last_6s_m": progress,
+                            "reason": "Bounded progress stop; not a BLOCKED label. Withdraw and bypass."}
+                        set_v4_phase("DECISION", t, stop_reason)
                 if v4_phase == "PASS_OR_DETOUR":
                     if v4_path_mode == "DETOUR":
                         set_v4_phase("DETOUR_LATERAL", t, "RIGID_HAND_CONTACT; CONTROLLED_BYPASS")
@@ -1026,11 +1053,13 @@ def run(args):
                     if abs(state.base_pos_w[0]-goal_x) < .08 and abs(state.base_pos_w[1]-initial_root_y) < .08:
                         set_v4_phase("GOAL_REACHED", t, "PASSAGE_POINTGOAL_REACHED")
             elif v4_phase == "GOAL_REACHED":
-                upper = np.zeros(14, np.float32)
                 command = VelocityCommand(walk_mode=False)
                 if v4_goal_started is None:
                     v4_goal_started = t
-                elif t-v4_goal_started >= 1.:
+                a = float(np.clip((t-v4_goal_started)/args.arm_retract_duration_s, 0., 1.))
+                a = a*a*(3.-2.*a)
+                upper = v4_goal_upper_entry*(1.-a)
+                if t-v4_goal_started >= args.arm_retract_duration_s+1.:
                     break
             phase = v4_phase
         elif t < 3.:
@@ -1264,7 +1293,7 @@ def run(args):
     phases = sorted({s["phase"] for s in samples})
     v4_continuous_samples = sum(sample.get("phase") == "CONTINUOUS_PROBE_AND_ADVANCE" for sample in samples)
     v4_valid_stop_reasons = {"NATIVE_RIGID_HAND_CONTACT_STOP", "BOUNDED_NEARFIELD_DEPTH_STOP",
-        "BOUNDED_CONTINUOUS_EXPLORATION_STOP", "BOUNDED_BODY_STANDOFF_CHECK"}
+        "BOUNDED_CONTINUOUS_EXPLORATION_STOP", "BOUNDED_BODY_STANDOFF_CHECK", "FOLLOWUP_PROGRESS_NOT_CERTIFIED"}
     v4_terminal = (not hard_stop and stop_reason in v4_valid_stop_reasons
         and (v4_continuous_samples >= 20 or v4_rigid_hand_contact)
         and any(event["phase"] == "GOAL_REACHED" for event in v4_event_log)
@@ -1328,7 +1357,9 @@ def run(args):
     if args.motion_profile == "natural_continuous_v4":
         root_states = np.asarray(arrays["root"])
         hand_positions = np.asarray(arrays["hand_pos"])
-        phase_times = {event["phase"]: event["time_s"] for event in v4_event_log}
+        phase_times = {}
+        for event in v4_event_log:
+            phase_times.setdefault(event["phase"], event["time_s"])
         step_phases = [sample["phase"] for sample in samples[:len(hand_positions)]]
         exploration_indices = np.flatnonzero(np.asarray(step_phases) == "CONTINUOUS_PROBE_AND_ADVANCE")
         hand_depths = np.asarray(arrays["hand_reference_depth_from_surface_m"])
