@@ -13,6 +13,18 @@ HTML_PATH = OUT / "SCENE56_VIDEO_GALLERY.html"
 VIEWS = ("front", "side", "hand_closeup")
 
 
+def merge_natural_outcome(previous, incoming):
+    # A waiting parent may rewrite its old cohort when its child finally exits.
+    # That lifecycle timestamp cannot undo a separately versioned certificate
+    # for exactly the same recorded branches. A different executed action still
+    # has its own branches and follows the normal explicit-version chronology.
+    if (previous and previous.get("new_certificates")
+            and not incoming.get("new_certificates")
+            and previous.get("actual_candidate_branches") == incoming.get("actual_candidate_branches")):
+        return previous
+    return incoming
+
+
 def _json_files(folder: Path, name: str):
     return sorted(folder.glob("*/" + name)) if folder.is_dir() else []
 
@@ -153,7 +165,8 @@ def build():
         state = read(path)
         if state.get("schema") == "SIM5090_NATURAL_OUTCOME_REGRESSION_STATE_V1":
             for row in state.get("cohort", []):
-                natural_outcomes[row["source_run"]] = row
+                key = row["source_run"]
+                natural_outcomes[key] = merge_natural_outcome(natural_outcomes.get(key), row)
 
     rows = []
     videos = []

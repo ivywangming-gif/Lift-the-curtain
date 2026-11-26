@@ -6,7 +6,7 @@ import subprocess
 import sys
 
 from run_sim5090_v1 import ROOT, read, sha, write
-from build_sim5090_v3_scene56_video_index import build as build_scene_index, CSV_PATH, HTML_PATH, MD_PATH
+from build_sim5090_v3_scene56_video_index import build as build_scene_index, CSV_PATH, HTML_PATH, MD_PATH, merge_natural_outcome
 
 OUT = ROOT / "outputs/round4070_comprehensive_traversability/sim5090_v3"
 MATRIX = ROOT / "research/round4070_comprehensive_traversability/BIMANUAL_V1_SCENE_MATRIX.csv"
@@ -158,7 +158,8 @@ def build():
         natural_outcome_states.append(dict(path=str(path.relative_to(ROOT)), sha256=sha(path),
             status=state['status'], exact_resume_command=state['exact_resume_command']))
         for row in state.get('cohort', []):
-            natural_outcome_rows[row['source_run']] = row
+            key = row['source_run']
+            natural_outcome_rows[key] = merge_natural_outcome(natural_outcome_rows.get(key), row)
         for row in state.get('completed', []):
             # Different worker revisions can attempt the same parent/side.
             # Deduplicate resumed records of ONE raw run, never actual launches.
