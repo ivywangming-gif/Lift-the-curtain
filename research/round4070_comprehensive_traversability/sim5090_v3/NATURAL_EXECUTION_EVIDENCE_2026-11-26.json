@@ -1,6 +1,6 @@
 {
   "schema": "SIM5090_NATURAL_EXECUTION_COMPLETED_EVIDENCE_V1",
-  "created_at_utc": "2026-11-26T07:55:42.603342+00:00",
+  "created_at_utc": "2026-11-26T08:02:23.946242+00:00",
   "research_complete": false,
   "new_motion_profile": "natural_continuous_v4 within SIM5090 V3",
   "scope": "Completed physical evidence only. Different engineering profiles remain distinct; no formal split/training claim.",
@@ -191,6 +191,36 @@
         "renderer_sha256": "e9108d2f857543cc08f9651bfc896f2dc436762f0ae06ad390c88de5d0632815",
         "quality_sha256": "2c88b8649ad9c57639d1b0bfca72ee653a3cdb02e17f5e93ffc2e153c393df14"
       }
+    },
+    {
+      "source_run": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_B_WALL_08CM_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2",
+      "result": {
+        "status": "PASS",
+        "return_code": 0,
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_B_WALL_08CM_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_rendere9108d2f",
+        "renderer_sha256": "e9108d2f857543cc08f9651bfc896f2dc436762f0ae06ad390c88de5d0632815",
+        "quality_sha256": "6760487f40d2637c2cd5f53232615ee135a450703a9926d13a3830a8a251e6d6"
+      }
+    },
+    {
+      "source_run": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_B_WALL_02CM_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2",
+      "result": {
+        "status": "PASS",
+        "return_code": 0,
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_B_WALL_02CM_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_rendere9108d2f",
+        "renderer_sha256": "e9108d2f857543cc08f9651bfc896f2dc436762f0ae06ad390c88de5d0632815",
+        "quality_sha256": "139a3592a2cd2dcb598358c09b10967078789a0fc644854752b8e71c6856699c"
+      }
+    },
+    {
+      "source_run": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_A03_EMPTY_CONTROL_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283",
+      "result": {
+        "status": "PASS",
+        "return_code": 0,
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_A03_EMPTY_CONTROL_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_rendere9108d2f",
+        "renderer_sha256": "e9108d2f857543cc08f9651bfc896f2dc436762f0ae06ad390c88de5d0632815",
+        "quality_sha256": "6b8e891b3cc8ea90f98f8ee0eeabfc41b60dd3fb85774e0847962ff178761841"
+      }
     }
   ],
   "files": [
@@ -208,6 +238,11 @@
       "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_14_causal_representative_videos/budget_registration_v1.json",
       "bytes": 2310,
       "sha256": "a27c556b0929046d2fac9f0e8fc9f42f7533dc1310383e93e2a5325088c4074f"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/actual_forward_stance_causal_video_qa/composite_video_quality.json",
+      "bytes": 421,
+      "sha256": "3cb687446729a1509836420d549eb40a27ed4824df2da9a8d04c25dd7b922c7d"
     },
     {
       "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/actual_forward_stance_curtain_interaction_v1.json",
@@ -540,6 +575,21 @@
       "sha256": "2c88b8649ad9c57639d1b0bfca72ee653a3cdb02e17f5e93ffc2e153c393df14"
     },
     {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_A03_EMPTY_CONTROL_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_rendere9108d2f/video_quality.json",
+      "bytes": 216610,
+      "sha256": "6b8e891b3cc8ea90f98f8ee0eeabfc41b60dd3fb85774e0847962ff178761841"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_B_WALL_02CM_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_rendere9108d2f/video_quality.json",
+      "bytes": 207023,
+      "sha256": "139a3592a2cd2dcb598358c09b10967078789a0fc644854752b8e71c6856699c"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_B_WALL_08CM_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_rendere9108d2f/video_quality.json",
+      "bytes": 391189,
+      "sha256": "6760487f40d2637c2cd5f53232615ee135a450703a9926d13a3830a8a251e6d6"
+    },
+    {
       "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_C_LEFT_EDGE_FIXED_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_rendere9108d2f/video_quality.json",
       "bytes": 235345,
       "sha256": "09f49230f3a8676c79d0895f1e30786899fc00db184ce0970568953fa2d60aea"
@@ -596,5 +646,16 @@
     "Repeated source re-rendering is not new physics or a new episode",
     "No trained probability or learned online decision exists",
     "Old different-action left and right successes are not composited into a bimanual label"
-  ]
+  ],
+  "resumption_observation": {
+    "time_utc": "2026-11-26T08:02:23.946242+00:00",
+    "previous_cpu_parent_exit_code": 143,
+    "old_cpu_parent_pid": 1049307,
+    "physics_child_interrupted": false,
+    "not_claiming_signal_sender_known": true,
+    "detached_cpu_resumption_pid": 1109956,
+    "queue": "v4_12_forward_stance_remaining42",
+    "actual_first_scene": "BI_B_WALL_04CM",
+    "completed_prior_physics_repeated": false
+  }
 }
