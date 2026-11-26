@@ -80,3 +80,29 @@
 ```
 
 存在活动接续进程时不要重复启动。新增正式监督标签与 M0–M6 重训仍为零；当前技术阶段不能声称完成了 2120 条采集或算法比较。
+
+### 24 秒版本的实际回归结果
+
+重帘 `BI_D_DENSITY_HIGH` 已完成 **45,674 个真实物理步**，`V4_MOTION_DIAGNOSTIC_PASS`、`hard_stop=null`、Native USD 重开，最终 `DETOUR_POINTGOAL_REACHED`。左右 FK 近场最大深度 80.88 / 82.66 mm，左右世界系探索进展 206.16 / 208.42 mm；接近、胸部屈肘前伸、持续交互、后续进展不足、撤回与绕行均有实际记录。布料在线 Native 保护检查 28,789 个样本，无失败。此次没有复现旧重帘 SIGSEGV；旧故障根因仍未知，不能称为已修复。
+
+- [重帘侧面完整视频](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_D_DENSITY_HIGH_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_render5182c510/side.mp4)
+- [重帘正面完整视频](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_D_DENSITY_HIGH_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_render5182c510/front.mp4)
+- [重帘双手近景](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_D_DENSITY_HIGH_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_render5182c510/hand_closeup.mp4)
+- [重帘 1080p 三视角合集](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/v4_2_heavy_actual_video_qa/actual_heavy_full_system_1080p.mp4)
+- [真实视频抽帧检查](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/v4_2_heavy_actual_video_qa/actual_frames_contact_sheet.jpg)
+
+三视角各 2284 帧、228.4 秒、10 Hz，无黑帧，全部解码通过；1080p 合集同样逐帧解码通过，SHA256 `ba2a3cb87747ef6ab1cf95d3948b682c65df310255ab161cc6e7361690a0f1e3`。第四格为明确事后分析的真实运动曲线。视频没有增加物理帧或伪造学习预测。前视角有实际布帘遮挡，侧面和近景清楚显示接触。
+
+重帘原摘要的撤回判断仍为 false，具体原因是阶段切换步的零目标在下一控制更新才写入，残留目标最大值 0.193 mrad，下一保存步（5 ms 后）为零。[独立精确步号核验](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/v4_2_actual_heavy_retract_v1.json)在不超过一个 20 ms 控制周期的范围内验证两手身体局部后移 146.43 / 137.31 mm、跟踪误差 99.07 mrad，结果 `VERIFIED_BOUNDED_RETRACT`。原始摘要不回写。
+
+2 cm 隐藏墙新版本完成 **23,631 步**后，左手与布料第 746 个三角面触发 `OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN`，5 mm 保守包络核验无法继续确认安全，因此 `NATIVE_CLOTH_ENVELOPE_UNVERIFIED` 停止。它不是实际穿透证明，也不是 BLOCKED 标签；不调大容差掩盖该停止。三视角诊断视频已经完整解码通过；该条件隔离，其余独立条件继续。8 cm 新版本已实际进入绕行，完成结果以队列实时状态为准。
+
+为打通新的监督数据路径，已用同一冻结 ONNX 对普通布帘、刚板、8 cm 旧健康运行、重帘新运行的首次判断前 FALCON 历史分别逐步复算 **5197 / 3618 / 5272 / 5872** 次，全部目标逐字匹配。控制器状态、同一物理步的机器人与布料状态派生保存于 `natural_outcome_states/`。这只是显式状态准备，绝不计作已执行的左右结果；原生求解器 warm start、接触缓存与内部 RNG 未序列化。
+
+当前串行接续更新为：七项代表运行及视频完成后，独立进程分别重开源 USD、恢复并读回显式状态，在原关节与物理保护下执行左右候选后续动作；再继续同一份其余 42 条场景增量。旧等待进程当时尚无物理子任务，仅替换 CPU 等待逻辑，没有中止活动 Isaac。新增左右验证单独登记最多 **12 次、192,000 个物理步**，每次物理最多 500 秒，超时与失败保存为 UNKNOWN，原账本不重置。相关新入口尚须实际恢复和动作测试，不能将编译成功当作物理验证。恢复接续使用：
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python scripts/round4070_g/run_sim5090_natural_outcomes_then_coverage.py --after-queue v4_2_budget24_representatives --queue-name v4_2_independent_candidate_regressions --coverage-queue-name v4_2_natural_remaining_static_and_cloth49
+```
+
+活动进程存在时不重复启动。[串行接续 checkpoint](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_2_independent_candidate_regressions/state.json)保存实际任务和剩余状态。正式新监督 episode 与新 M0–M6 训练仍为零；全部任务尚未完成。

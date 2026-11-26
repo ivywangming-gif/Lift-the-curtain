@@ -144,6 +144,20 @@ def build():
         })
     natural_histories = [read(path) for path in sorted(
         (OUT / 'natural_diagnostic_histories').glob('*/metadata.json'))]
+    natural_outcome_states = []
+    natural_outcome_rows = {}
+    natural_candidate_attempts = {}
+    for path in sorted((OUT/'continuations').glob('*/state.json'), key=lambda path: path.stat().st_mtime):
+        state = read(path)
+        if state.get('schema') != 'SIM5090_NATURAL_OUTCOME_REGRESSION_STATE_V1':
+            continue
+        natural_outcome_states.append(dict(path=str(path.relative_to(ROOT)), sha256=sha(path),
+            status=state['status'], exact_resume_command=state['exact_resume_command']))
+        for row in state.get('cohort', []):
+            natural_outcome_rows[row['source_run']] = row
+        for row in state.get('completed', []):
+            natural_candidate_attempts[row['key']] = row
+    eligible_natural = [row for row in natural_outcome_rows.values() if row.get('outcome_supervision_eligible')]
     audited_runs = [run for run in run_summaries if run.get("independently_audited_labels")]
     labels_count = {label: sum(1 for run in audited_runs
         if run.get("labels", {}).get("overall") in (label, "LABEL_UNKNOWN" if label == "UNKNOWN" else label))
@@ -242,7 +256,7 @@ def build():
         "natural_motion_continuation": {
             "status": "IN_PROGRESS; do not count fixed-stance exports as new natural-motion episodes",
             "new_supervised_episode_target": 2120,
-            "new_supervised_episode_count": 0,
+            "new_supervised_episode_count": len(eligible_natural),
             "new_M0_M6_training_count": 0,
             "budget_scope": "Separate V4 diagnostic execution configs and queue logs; V5/V6 ledgers remain untouched. Per-run step/wall/video limits are explicit in the active queue.",
             "raw_run_count": sum('NATURAL' in str(run.get('motion_profile', '')) for run in run_summaries),
@@ -250,7 +264,19 @@ def build():
             "causal_diagnostic_history_count": len(natural_histories),
             "causal_diagnostic_sample_count": sum(item['sample_count'] for item in natural_histories),
             "diagnostic_histories_are_not_supervised_episodes": True,
-            "formal_collection_admitted": False},
+            "formal_collection_admitted": False,
+            "independent_candidate_execution": {
+                "states": natural_outcome_states,
+                "actual_candidate_attempt_count": len(natural_candidate_attempts),
+                "reported_candidate_physics_steps": sum(row.get('actual_physics_steps') or 0
+                    for row in natural_candidate_attempts.values()),
+                "candidate_attempts_with_unknown_step_count": sum(row.get('actual_physics_steps') is None
+                    for row in natural_candidate_attempts.values()),
+                "paired_outcome_rows": list(natural_outcome_rows.values()),
+                "eligible_configuration_group_count": len({row['physical_configuration_group_sha256']
+                    for row in eligible_natural}),
+                "source_prefix_preparations_are_not_actual_candidate_runs": True,
+                "eligible_labels_do_not_imply_frozen_split_or_completed_training": True}},
         "supervised_data": {"independently_audited_episode_count": len(audited_runs),
             "audited_paired_run_count": len(audited_runs),
             "exported_dataset_episode_count": len(episodes),
