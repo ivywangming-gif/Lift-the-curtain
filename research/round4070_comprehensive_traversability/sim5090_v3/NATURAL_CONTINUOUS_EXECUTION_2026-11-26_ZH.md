@@ -41,9 +41,11 @@
 
 ## 正在执行与尚未完成
 
-当前队列 `v4_natural_progressstop_representative7` 已完成 **3 / 7 个实际尝试，其中 2 个完整动作成功、1 个崩溃隔离**。普通布帘的完整三视角视频已通过；刚板已完成 31,452 步，Native USD 重开、441 条 Native 手部接触样本、278 条非零机械力样本，最大手部传感器力约 33.09 N、最大倾角 0.0825 rad，`hard_stop=null`，接触后停止并绕行到 PointGoal。之前阶段转换的力矩故障没有在本次刚板回归中复现。刚板[侧面](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_A02_RIGID_BOARD_s0001_naturalv4_d500_h1050_e035_a120_p120_src5d0f7e8d_execf6ae782b_render5182c510/side.mp4)及另两视角各 1573 帧、157.3 秒，三路解码均通过、无黑帧。
+队列 `v4_natural_progressstop_representative7` 已完成 **5 / 7 个实际尝试，其中 3 个完整动作成功、1 个未认证撤回、1 个崩溃隔离**，随后为采用已登记的新动作版本保存了剩余任务。已报告准确主循环步数共 **140,240**，另有重帘至少 5000 个保存步，不能将其最终步数写成零。普通布帘的完整三视角视频已通过；刚板已完成 31,452 步，Native USD 重开、441 条 Native 手部接触样本、278 条非零机械力样本，最大手部传感器力约 33.09 N、最大倾角 0.0825 rad，`hard_stop=null`，接触后停止并绕行到 PointGoal。之前阶段转换的力矩故障没有在本次刚板回归中复现。刚板[侧面](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_A02_RIGID_BOARD_s0001_naturalv4_d500_h1050_e035_a120_p120_src5d0f7e8d_execf6ae782b_render5182c510/side.mp4)及另两视角各 1573 帧、157.3 秒，三路解码均通过、无黑帧。
 
-重帘子进程返回 -11（SIGSEGV），最后 stdout 记录到仿真 26 秒的远距离接近阶段。已保存至少 5000 个完整原始步，最后一个分块全为有限值、布料节点速度峰值约 0.00142 m/s；最终准确步数未知。Native 日志无可用崩溃栈，Python 60 秒看门狗采样停留在 `sensor_base.py`，它不能作为根因证明。[崩溃证据与原日志 SHA256](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/heavy_approach_crash_src5d0f7e8d/evidence_v1.json)已保存；不生成完整视频或标签。目前继续 2 cm 隐藏墙，随后为 8 cm 墙、左边固定布帘、空场。
+重帘子进程返回 -11（SIGSEGV），最后 stdout 记录到仿真 26 秒的远距离接近阶段。已保存至少 5000 个完整原始步，最后一个分块全为有限值、布料节点速度峰值约 0.00142 m/s；最终准确步数未知。Native 日志无可用崩溃栈，Python 60 秒看门狗采样停留在 `sensor_base.py`，它不能作为根因证明。[崩溃证据与原日志 SHA256](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/heavy_approach_crash_src5d0f7e8d/evidence_v1.json)已保存；不生成完整视频或标签。
+
+8 cm 隐藏墙随后完成 **42,724 步**，保持双手前伸进行有保护后续动作，进展不足后 STOP、撤回、后退、绕行到 PointGoal，无硬停止。左右形变邻域候选样本 4048 / 4110；176 条 Native 接触点记录均为零力，不能声称手直接撞墙或据此赋 BLOCKED。[侧面视频](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_B_WALL_08CM_s0001_naturalv4_d500_h1050_e035_a120_p120_src5d0f7e8d_execf6ae782b_render5182c510/side.mp4)及另两视角各 2137 帧、213.7 秒，解码通过、无黑帧。
 
 队列曾在两次健康运行后以 `CHECKPOINT_NOT_COMPLETE` 收尾；旧日志不包含停止来源，不能确定是启动数限制还是外部停止请求。已按 SHA256 保存该状态，明确恢复剩余五项，未重复两个完成的 episode。单条件失败隔离；资源问题全局停止。最新状态以 [队列 state.json](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/queues/v4_natural_progressstop_representative7/state.json) 为准，不把剩余任务当成已运行。
 
@@ -68,3 +70,13 @@
 后续动作版本 `NATURAL_V4_2_BUDGETED_CONTINUATION_AND_UNCERTIFIED_BYPASS` 已实现：连续计时预算作为 Runner 显式参数登记为 24 秒；空间、关节和资源上限不变；预算后仍无法认证时，撤回、后退、绕行到目标，绝不改为 PASSABLE/BLOCKED。控制/Native 时钟与步号同时记录，首次判断为排他输入边界。门条件在没有实际门碰撞保护时明确停止。当前 8 cm 运行仍使用其已存档旧源码完成；旧队列随后由源码固定检查保存剩余任务，新任务采用独立队列与准确新哈希。前述尚未执行的接续和调试预算保留为未花费，不把等待状态算作物理启动。
 
 该修订尚须真实 2 cm/8 cm 及控制回归，不能仅凭编译通过声称问题已解决。重帘安排一次独立 GDB 复现获取 Native 栈，之后继续其他条件；调试器截获的信号与子进程真实退出状态分别保存。
+
+新队列 **`v4_2_budget24_representatives` 已实际启动 Isaac**，worker SHA256 `5719ae8c54cf8b5dfb014b4b38dfe2e97280c2b773285e46e9c35c3596b3fc91`，Runner SHA256 `dd056c6b3392b62a42028d09858c04064a5c51d6a3e5b3aae06d48cc4a806103`。预算为独立最多七次、420,000 个物理步，每次物理/视频各 900 秒。[版本切换状态](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_2_handoff/state.json)、[预算及完整执行命令](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_2_handoff/budget_registration_v1.json)、[实际队列](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/queues/v4_2_budget24_representatives/state.json)均可恢复。旧队列 `PINNED_SOURCE_CHANGED` 是明确的版本切换，不是物理失败或签名要求。
+
+新七项完成后串行接续 `v4_2_natural_remaining_static_and_cloth49` 的其余 42 项；优先 4/6 cm 墙、右镜像固定、三角/四角、中开/左右开、PVC 和网状代理。若新重帘再次 SIGSEGV，先执行登记的一次 GDB 隔离复现。未运行的后续步骤不计为完成。单独恢复接续使用：
+
+```bash
+/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python scripts/round4070_g/continue_sim5090_natural_motion_coverage.py --after-queue v4_2_budget24_representatives --queue-name v4_2_natural_remaining_static_and_cloth49
+```
+
+存在活动接续进程时不要重复启动。新增正式监督标签与 M0–M6 重训仍为零；当前技术阶段不能声称完成了 2120 条采集或算法比较。
