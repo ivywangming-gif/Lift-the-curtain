@@ -2,15 +2,19 @@
 
 状态：进行中。原有 56 场景、冻结 FALCON ONNX、E1、V2 的 400 条数据与模型未改动。旧固定站位采集队列已停止；本记录中的 `natural_continuous_v4` 是 V3 内独立版本的动作适配入口，不是新场景矩阵。所有结果来自 RTX 5090 上的 Isaac 虚拟 G1。
 
-## 当前接续快照（2026-11-26 12:26 UTC）
+## 当前接续快照（2026-11-26 13:32 UTC）
 
-`v4_12_forward_stance_remaining42` 仍按原预算和固定源码串行运行。42 项中 **27 项已返回真实物理摘要，第 28 项 `BI_D_HEM_MASS` 正在接近阶段，另有 14 项尚未启动**。`BI_D_DAMPING_HIGH` 已完成 48,393 步并绕行到达目标；双手布料交互邻域候选样本为 6,985 / 8,832，实测 STOP 后双手回撤约 142.8 / 134.9 mm。该运行无硬停止、Native USD 已重开，三视角视频 2,420 帧/视角且零黑帧；不因运动完成或接触样本生成通行标签。
+`v4_12_forward_stance_remaining42` 已完成 **32/42** 次真实主运行，共 **1,224,353 个物理步**。25 项完成诊断动作流程，5 项按物理保护停止，2 项零受控步技术失败；**29 项三视角视频通过完整解码与质量检查**。当前 `BI_E_CLOTH_PROXY` 正在实际连续探索；另有密集 mesh、三种 PVC 变体及五种移动支撑条件继续串行执行。预张紧帘幕最新完成 49,023 步、无硬停止，STOP 后撤回并绕行到达目标。
 
-截至本快照，27 次物理主运行合计 **984,254 步**：20 项为 `V4_MOTION_DIAGNOSTIC_PASS`，5 项按物理保护停止，2 项在零物理步附近技术失败。已有 **25/27** 个运行的视频通过质量检查；两个零步技术失败没有可靠物理回放源。`BI_D_FRICTION_HIGH` 因 `JOINT_VELOCITY_LIMIT` 在 27,122 步停止，双手实际撤回约 140.2 / 130.8 mm，但没有完成 PointGoal。连续 NPZ 只含触发前样本；独立 `hard_stop_state.json` 保存了触发当刻：step 27,122 左踝 roll 39.6376 rad/s，冻结上限 37 rad/s。此前只检查连续数组而误报“触发关节未保存”，现据原始停止文件更正；不改变冻结阈值。该队列新增完整左右结果监督 episode 为 **0**；全局自然双手候选仍为 P=1/B=2，冻结划分及 V3 M0–M6 新训练仍为 **0**。
+三项关节超速的原始 `hard_stop_state.json` 已核实：右下角固定、全边框固定及高摩擦分别为 **左踝 roll 38.9152 / 40.6499 / 39.6376 rad/s**，冻结上限 **37 rad/s**，不是该批次手臂 IK 超速。连续 NPZ 不含拒绝步，而独立停止文件保存触发当刻。此前“触发关节未保存”的说法已据原始文件更正。另两次保护为布料数值/attachment 停止和 4 cm 墙的保守包络无法认证；后者不得解释为确定穿透。阈值均未提高。
 
-该 27 项快照的保护停止包括 3 个 `JOINT_VELOCITY_LIMIT`、1 个 `CLOTH_NUMERICAL_OR_ATTACHMENT_LIMIT`、1 个 `NATIVE_CLOTH_ENVELOPE_UNVERIFIED`；门槛和关节速度上限均未提高。独立 PVC 在 step 0 的节点速度为 6.4217 m/s（上限 5 m/s）、stretch 1.11945、attachment drift 0.175 mm；首先因节点速度停止，再因零样本遥测数组形状错误导致汇总异常。重叠 PVC 则在受控步进前因 Native 表面偏离名义面超过 50 mm 被拒绝，属于不同启动故障，没有可用步进记录。两者均保留为技术失败，不赋阻挡标签，后续需在独立版本修复并单独登记重试。4 cm 隐藏墙的包络事件仍为保守的“无法认证”，不得称为确定穿透或物理通过。
+独立 PVC 在 step 0 的节点速度为 6.4217 m/s（上限 5 m/s），首先被数值保护停止，再因零样本汇总数组形状错误异常；重叠 PVC 则在受控步进前因 Native 表面偏离名义面超过 50 mm 被拒绝。这两个不同故障均保留，不能赋 BLOCKED。Hem-mass 已完成真实运动，但因原记录缺少动态重物/支撑位姿，视频明确失败；不得伪造静态支撑回放。新版同刻记录的实际回归仍未执行。
 
-56 行机器索引当前列出 **32 个**有解码视频的场景和 63 组视频目录；覆盖来自多个自然动作诊断版本，不代表对应场景全部通过物理门禁。最新全局 checkpoint 汇总 232 次运行、2,804,992 个已报告物理步、40 条历史 episode 元数据；自然双手候选仍为 P=1/B=2、V3 新训练为 0。见 [56 场景索引](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/SCENE56_COVERAGE_AND_VIDEO_INDEX.csv)、[进度 checkpoint](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/PROGRESS_CHECKPOINT.json) 和 [自然动作证据清单](NATURAL_EXECUTION_EVIDENCE_2026-11-26.json)。
+已从健康主运行导出 **25 组未标注连续历史 / 152,619 个同步时刻 / 每时刻 196 个合法输入**。前 24 组全部通过未来/禁用真值不变性检查；25 组均使用现有导出器的排他首次 DECISION cutoff。23 组静态源前缀已逐步通过原 **200 Hz / 5 mm** 几何核验；hem-mass 的 FALCON 前缀可以重建，但缺少运动支撑状态，明确排除完整场景复原。这些历史和核验不增加任何监督标签或物理启动。
+
+新增 [12 场景真实三视角合集](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/natural_scene_contact_compilation_v1/actual_12scene_contact_multiview_1080p.mp4)：**1920×1080、180 秒、1800 个可解码帧、10 Hz**。覆盖普通布帘、刚板、2/8 cm 隐藏墙、左右镜像固定、三角/四角、很重帘幕、阻尼、褶皱和开放网状代理。每段均来自同一个 episode 的真实机器人/布料记录，无新物理步、插帧或虚构模型预测；包含受保护失败，不能将视频覆盖当作通行认证。[逐片源哈希及时间索引](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/natural_scene_contact_compilation_v1/manifest.json)和[实际截帧](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/natural_scene_contact_compilation_v1/actual_six_excerpt_contactsheet.jpg)已保存。
+
+56 行索引当前列出 **36 个**有解码视频的场景及 **67 组**视频目录，来自不同诊断动作版本。全局 checkpoint 为 237 个请求记录，其中 190 个 Isaac 启动尝试、47 个启动前拒绝，准确报告的累计物理步为 **3,045,091**；另有 8 个最终步数未知的旧运行，保留完整分块下界，不补造总数。自然双手完整结果监督候选仍为 **3 / 2120，P=1 / B=2**，本 42 项队列尚未完成独立左右结果验证；冻结配置划分及 V3 M0–M6 新训练仍为 **0**。见[56 场景索引](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/SCENE56_COVERAGE_AND_VIDEO_INDEX.csv)、[可恢复 checkpoint](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/PROGRESS_CHECKPOINT.json)和[证据哈希清单](NATURAL_EXECUTION_EVIDENCE_2026-11-26.json)。研究未完成，实际任务继续执行。
 
 ## 动态场景记录修复（已实现，等待实际回归）
 
