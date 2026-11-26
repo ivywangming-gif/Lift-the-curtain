@@ -175,6 +175,8 @@ def build():
         runs = _run_evidence(scene_id, attempts)
         natural_rows = [row for row in natural_outcomes.values() if row.get("scene_id") == scene_id]
         natural_eligible = [row for row in natural_rows if row.get("outcome_supervision_eligible")]
+        natural_runs = [run for run in runs if run['summary'].get('schema') ==
+                        'round4070-g.sim5090.g1-natural-continuous.v4']
         episodes = _episodes(scene_id)
         audited_episodes = [(path, meta) for path, meta in episodes
             if meta.get("independently_audited_labels")]
@@ -198,6 +200,7 @@ def build():
         splits = sorted({str(meta.get("split", "UNASSIGNED")) for _, meta in eligible_episodes})
         front = side = closeup = ""
         has_video = False
+        video_motion_scope = "NO_VERIFIED_VIDEO"
         for run in sorted(runs, key=lambda item: (OUT / "raw" / item["run_id"]).stat().st_mtime,
                           reverse=True):
             folder, quality = _video(run["run_id"])
@@ -206,6 +209,9 @@ def build():
             rel = lambda view: str((folder / (view + ".mp4")).relative_to(OUT))
             front, side, closeup = rel("front"), rel("side"), rel("hand_closeup")
             has_video = True
+            video_motion_scope = ("NATURAL_CONTINUOUS" if run['summary'].get('schema') ==
+                                  'round4070-g.sim5090.g1-natural-continuous.v4' else
+                                  "HISTORICAL_FIXED_STANCE")
             videos.append({"scene_id": scene_id, "run_id": run["run_id"],
                 "folder": folder, "quality": quality})
             break
@@ -225,6 +231,10 @@ def build():
             "physics_evidence_detail": evidence,
             "run_count": len(runs),
             "natural_v4_run_count": sum(run['summary'].get('schema') == 'round4070-g.sim5090.g1-natural-continuous.v4' for run in runs),
+            "natural_v4_physics_status": "; ".join(
+                f"{run['run_id']}={run['summary'].get('status')}; hard_stop={run['summary'].get('hard_stop')}"
+                for run in natural_runs) or ("MATERIAL_ASSET_UNAVAILABLE" if
+                    scene.get("dynamic_builder_status") != "BUILDER_READY" else "NOT_RUN"),
             "natural_v4_pointgoal_completed_count": sum(bool(run['summary'].get('pointgoal_completed')) for run in runs),
             "natural_v4_motion_pass_count": sum(run['summary'].get('status') == 'V4_MOTION_DIAGNOSTIC_PASS'
                 and not run['summary'].get('hard_stop') for run in runs),
@@ -253,6 +263,7 @@ def build():
             "test_splits": ";".join(split for split in splits if split.startswith("test")),
             "split_status": ";".join(splits) if splits else "NO_LABELED_EPISODES",
             "has_real_video": has_video,
+            "video_motion_scope": video_motion_scope,
             "front_video": front,
             "side_video": side,
             "hand_closeup_video": closeup,
@@ -274,16 +285,19 @@ def build():
         f"New natural-motion outcome-eligible episodes: {sum(r['natural_v4_supervised_valid_episode_count'] for r in rows)} / 2120; "
         f"new split-admitted training episodes: {sum(r['natural_v4_training_admitted_episode_count'] for r in rows)}.", "",
         f"Scenes: {len(rows)}; scenes with an independently decode-checked three-view video: {sum(r['has_real_video'] for r in rows)}; "
-        f"scenes with audited episodes: {sum(r['audited_episode_count'] > 0 for r in rows)}; "
-        f"scenes with outcome-supervision-eligible episodes: {sum(r['valid_episode_count'] > 0 for r in rows)}.", "",
-        "| Scene | Physics status | Audited P/B/U | Eligible | Configs | Video |",
+        f"scenes with natural-motion launches: {sum(r['natural_v4_run_count'] > 0 for r in rows)}; "
+        f"scenes with natural-motion outcome-eligible candidates: {sum(r['natural_v4_supervised_valid_episode_count'] > 0 for r in rows)}.", "",
+        "The table below counts natural motion only. Historical fixed-stance counts remain in the CSV and gallery details. "
+        "Outcome-eligible engineering candidates are not a frozen formal training cohort.", "",
+        "| Scene | Natural physics history | Natural P/B/U | Eligible candidates | Config groups | Video |",
         "|---|---|---:|---:|---:|---|"]
     for row in rows:
-        link = f"[front]({row['front_video']})" if row["front_video"] else "pending"
-        markdown.append(f"| {row['scene_id']} | {row['physics_status']} | "
-            f"{row['audited_episode_count']} ({row['P_count']}/{row['B_count']}/{row['U_count']}) | "
-            f"{row['valid_episode_count']} | "
-            f"{row['independent_configuration_count']} | {link} |")
+        view_label = "front" if row['video_motion_scope'] == 'NATURAL_CONTINUOUS' else 'historical front'
+        link = f"[{view_label}]({row['front_video']})" if row["front_video"] else "pending"
+        markdown.append(f"| {row['scene_id']} | {row['natural_v4_physics_status']} | "
+            f"{row['natural_v4_P_count']}/{row['natural_v4_B_count']}/{row['natural_v4_U_count']} | "
+            f"{row['natural_v4_supervised_valid_episode_count']} | "
+            f"{row['natural_v4_eligible_configuration_count']} | {link} |")
     markdown.extend(("", f"Full row-level state: `{CSV_PATH.name}`.",
         f"[Open the local scene gallery]({HTML_PATH.name}).", ""))
     MD_PATH.write_text("\n".join(markdown), encoding="utf-8")
@@ -313,7 +327,8 @@ def build():
             f'<p>{escape(row["physical_parameter_family"])}: {escape(row["condition"])}<br>'
             f'视频来源结果：{escape(latest_result)}<br>'
             f'新增自然动作 PointGoal 完成：{row["natural_v4_pointgoal_completed_count"]}；'
-            f'正式监督 episode：{row["natural_v4_supervised_valid_episode_count"]}<br>{escape(video_note)}</p>'
+            f'完整结果候选：{row["natural_v4_supervised_valid_episode_count"]}；'
+            f'训练准入：{row["natural_v4_training_admitted_episode_count"]}<br>{escape(video_note)}</p>'
             f'<div class="videos">{media}</div>'
             f'<details><summary>完整历史与旧 V3 标签</summary><p>{escape(row["physics_status"])}<br>'
             f'旧结果 P/B/U: {row["P_count"]}/{row["B_count"]}/{row["U_count"]}; '
@@ -322,7 +337,9 @@ def build():
 <style>body{font:15px system-ui,sans-serif;margin:24px;background:#f4f6f7;color:#17252b}h1{font-size:24px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;align-items:start}article{background:white;border:1px solid #cbd4d8;padding:14px;border-radius:4px}h2{font-size:17px;margin:0 0 8px}.videos{display:grid;grid-template-columns:1fr;gap:8px}figure{margin:0}figcaption{font-weight:600;margin:4px 0}video{width:100%;background:#111}p{line-height:1.45;color:#3c4b52}details{margin-top:12px;overflow-wrap:anywhere}</style>
 <h1>SIM5090 V3: 56 Scene Coverage and Video</h1><p>Unrun scenes and failed physical gates remain explicit. A builder status or USD load does not imply valid physics.</p><main>""" + "".join(cards) + "</main></html>"
     HTML_PATH.write_text(html, encoding="utf-8")
-    print(f"SIM5090_V3_SCENE56_INDEX scenes={len(rows)} videos={sum(row['has_real_video'] for row in rows)} episodes={sum(row['valid_episode_count'] for row in rows)}")
+    print(f"SIM5090_V3_SCENE56_INDEX scenes={len(rows)} videos={sum(row['has_real_video'] for row in rows)} "
+          f"natural_outcome_candidates={sum(row['natural_v4_supervised_valid_episode_count'] for row in rows)} "
+          f"historical_fixed_stance_eligible={sum(row['valid_episode_count'] for row in rows)}")
 
 
 if __name__ == "__main__":
