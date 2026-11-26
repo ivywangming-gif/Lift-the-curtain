@@ -881,42 +881,42 @@
   "execution_snapshots": [
     {
       "schema": "SIM5090_NATURAL_QUEUE_EXECUTION_SNAPSHOT_V1",
-      "captured_at_utc": "2026-11-26T13:32:33.235725+00:00",
-      "previous_snapshot_queue_state_sha256": "a44eb734f7cf25740165384684b73676216e154447392273b0aa96a164b66091",
+      "captured_at_utc": "2026-11-26T13:42:13.431116+00:00",
+      "previous_snapshot_queue_state_sha256": "7f9fae53f341a283b779381eeae6c861c48f54dcacb3f3799f29c519ed523506",
       "queue_name": "v4_12_forward_stance_remaining42",
       "queue_status": "RUNNING",
       "queue_state_path": "outputs/round4070_comprehensive_traversability/sim5090_v3/queues/v4_12_forward_stance_remaining42/state.json",
-      "queue_state_sha256": "7f9fae53f341a283b779381eeae6c861c48f54dcacb3f3799f29c519ed523506",
+      "queue_state_sha256": "fa5070a0c6a351b2b814fdba714461c2c065b0779a6492c5f5755f60ba55b611",
       "immutable_queue_state_copy": {
-        "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/queue_remaining42_actual_7f9fae53f341a283b779381eeae6c861c48f54dcacb3f3799f29c519ed523506.json",
-        "sha256": "7f9fae53f341a283b779381eeae6c861c48f54dcacb3f3799f29c519ed523506"
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/queue_remaining42_actual_fa5070a0c6a351b2b814fdba714461c2c065b0779a6492c5f5755f60ba55b611.json",
+        "sha256": "fa5070a0c6a351b2b814fdba714461c2c065b0779a6492c5f5755f60ba55b611"
       },
-      "completed_physics_runs": 32,
-      "active_run_id": "BI_E_CLOTH_PROXY_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283",
-      "remaining_count_including_active": 10,
-      "physics_steps_completed_runs": 1224353,
+      "completed_physics_runs": 33,
+      "active_run_id": "BI_E_DENSE_MESH_PROXY_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283",
+      "remaining_count_including_active": 9,
+      "physics_steps_completed_runs": 1272844,
       "status_counts": {
         "V4_MOTION_INCOMPLETE": 5,
-        "V4_MOTION_DIAGNOSTIC_PASS": 25,
+        "V4_MOTION_DIAGNOSTIC_PASS": 26,
         "TECHNICAL_FAILURE": 2
       },
-      "verified_video_count": 29,
+      "verified_video_count": 30,
       "progress_checkpoint": {
         "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/PROGRESS_CHECKPOINT.json",
-        "sha256": "f7f5478cd7ae51d1d1811115362218642614cf52b6a9e881a5c1194739716264"
+        "sha256": "fb60b775f208991beb2f5d82214442e6805cd1eebff7e31e3d48bd11ced08ec7"
       },
       "scene_index": {
         "SCENE56_COVERAGE_AND_VIDEO_INDEX.csv": {
           "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/SCENE56_COVERAGE_AND_VIDEO_INDEX.csv",
-          "sha256": "e9e96757c6b00c6907179033f40dd25e02d7ab3f965b028818011f077edf019c"
+          "sha256": "b27a37b341818fdb0cfafcfa328978bfd0861375a83ecc2416d1ab63a49f68e8"
         },
         "VIDEO_INDEX.md": {
           "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/VIDEO_INDEX.md",
-          "sha256": "5404e796f147fd0536896f3ae2524ca0777d596bc4b5ec99733afb91c30d4eaa"
+          "sha256": "ac1fbaa92a798998f0afc6d512e2f8e5a7b6758e9f5d85e0a605c1e9774b09c8"
         },
         "SCENE56_VIDEO_GALLERY.html": {
           "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/SCENE56_VIDEO_GALLERY.html",
-          "sha256": "68937d9626aff45f5eaab39e3672f7c1edd89a10cc0d3b97eddb07dabe2488af"
+          "sha256": "5ffb0d557359f31275376168ff83ffd479fd07a2a890010e4a4f220d62992854"
         }
       },
       "new_complete_supervised_episodes_from_this_queue": 0,
@@ -3294,6 +3294,83 @@
               "mp4_sha256": "0624bccc39b4318f15919c31a107a03399f7ab4ed4bae4f690d699fa93ee5eac"
             }
           }
+        },
+        {
+          "run_id": "BI_E_CLOTH_PROXY_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283",
+          "status": "V4_MOTION_DIAGNOSTIC_PASS",
+          "physics_steps": 48491,
+          "hard_stop": null,
+          "pointgoal_completed": true,
+          "files": {
+            "run_config.json": {
+              "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_E_CLOTH_PROXY_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/run_config.json",
+              "sha256": "4bc495569e43f55a3e44e1ba7dbdf74f9424d31c3f55755e78589a1f4d6f7e89"
+            },
+            "summary.json": {
+              "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_E_CLOTH_PROXY_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/summary.json",
+              "sha256": "ec441d5a2b4baf3270e365dd15414680c93dd5b1b5ae1ee4858a4c943055d7ec"
+            },
+            "native_usd_reopen.json": {
+              "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_E_CLOTH_PROXY_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/native_usd_reopen.json",
+              "sha256": "ff245f5df5c33a987206becf0f36e0b736b436cf60800d61f6bc53c12e8c108f"
+            },
+            "online_native_cloth_guard.json": {
+              "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_E_CLOTH_PROXY_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/online_native_cloth_guard.json",
+              "sha256": "856aa130372a05efcde110cca3e70407fe885cdc64e3e363c64ca89842ff5cbd"
+            },
+            "cloth_checks.json": {
+              "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_E_CLOTH_PROXY_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/cloth_checks.json",
+              "sha256": "05a3494572fd71649e82f5c9047e3012eac3243b41ac14f703bdb9a566605107"
+            },
+            "resource_telemetry.json": {
+              "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_E_CLOTH_PROXY_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/resource_telemetry.json",
+              "sha256": "ade25e084e917541f2b5aa1aecd608038c3333b53e58e8d0e4f09a76c7734de2"
+            },
+            "probe_surface_contract.json": {
+              "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_E_CLOTH_PROXY_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/probe_surface_contract.json",
+              "sha256": "1e9bb167c505278e227748a1713d2aa845b09a038e0a6531a3a1608003b1f7be"
+            }
+          },
+          "video": {
+            "status": "PASS",
+            "return_code": 0,
+            "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_E_CLOTH_PROXY_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_rendere9108d2f",
+            "renderer_sha256": "e9108d2f857543cc08f9651bfc896f2dc436762f0ae06ad390c88de5d0632815",
+            "quality_sha256": "5cf116c6bc4a5c23f18430991c3e831b4a5cc31f624d82b7f0a5599f48107b1b"
+          },
+          "video_quality": {
+            "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_E_CLOTH_PROXY_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_rendere9108d2f/video_quality.json",
+            "sha256": "5cf116c6bc4a5c23f18430991c3e831b4a5cc31f624d82b7f0a5599f48107b1b"
+          },
+          "verified_video_views": {
+            "front": {
+              "frames_written": 2425,
+              "black_frames": 0,
+              "minimum_std": 45.233752836933284,
+              "decoded_frames": 2425,
+              "decoded_black_frames": 0,
+              "pass_decode": true,
+              "mp4_sha256": "c2862ce912efddb0f93756d7dd8759bdf164fb0d6b7489eed32403643212e740"
+            },
+            "side": {
+              "frames_written": 2425,
+              "black_frames": 0,
+              "minimum_std": 53.55974529948871,
+              "decoded_frames": 2425,
+              "decoded_black_frames": 0,
+              "pass_decode": true,
+              "mp4_sha256": "93cb39df43fc0be6fcdcba38fb3a5d59550e93729dab904a026f18e01b524253"
+            },
+            "hand_closeup": {
+              "frames_written": 2425,
+              "black_frames": 0,
+              "minimum_std": 50.0911591392626,
+              "decoded_frames": 2425,
+              "decoded_black_frames": 0,
+              "pass_decode": true,
+              "mp4_sha256": "6a05a0f2bc1b7f0e204bb745d007b4b4d51cfc16e868fabbccfda5dd119ae2cf"
+            }
+          }
         }
       ]
     }
@@ -3349,10 +3426,10 @@
     ]
   },
   "completed_causal_history_preparations": {
-    "legal_unlabeled_histories_from_completed_queue": 25,
-    "total_synchronized_samples": 152619,
+    "legal_unlabeled_histories_from_completed_queue": 26,
+    "total_synchronized_samples": 159019,
     "features_per_time": 196,
-    "static_prefixes_independently_200hz_audited": 23,
+    "static_prefixes_independently_200hz_audited": 25,
     "moving_support_restoration_exclusions": 1,
     "actual_added_physics_launches": 0,
     "formal_episodes_added": 0,
@@ -3372,6 +3449,20 @@
       {
         "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/remaining42_prefix_physics_audits_v1.json",
         "sha256": "e31d09fdd9595f01ddd6bac9c1975c77b4da6251714a97516c29ca5360c419cd"
+      }
+    ],
+    "additional_export_observer_snapshot": {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/causal_export_observer_actual_736a07683ff266413c0e823d5bf53b73aafdc0c1fc4fc85d92846562ab599763.json",
+      "sha256": "736a07683ff266413c0e823d5bf53b73aafdc0c1fc4fc85d92846562ab599763"
+    },
+    "additional_static_prefix_audits": [
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_prefix_audits/BI_D_INITIAL_TENSIONED_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/prefix_cloth_audit.json",
+        "sha256": "4513ec49807d75a17798f756341e324028b9d9e73c380bc702be88fdb9eee064"
+      },
+      {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_prefix_audits/BI_E_CLOTH_PROXY_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/prefix_cloth_audit.json",
+        "sha256": "42c01093d45a1e7cf2dec04f9ebac8901244f14789dfefe0994a9b3c42de02ba"
       }
     ]
   },
@@ -3693,5 +3784,9 @@
       "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/natural_scene_contact_compilation_v1/actual_six_excerpt_contactsheet.jpg",
       "sha256": "852885b88fb4cff37ade0c1e043496c70ffc95597a5f444a0f2083620caf9470"
     }
+  },
+  "completed33_sampled_resource_and_stop_audit": {
+    "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/completed33_resource_and_stop_audit_v1.json",
+    "sha256": "28617b51c8da4c1b0f662cf1cf265f9f2856ed88caf2c340aeb42334a925d803"
   }
 }
