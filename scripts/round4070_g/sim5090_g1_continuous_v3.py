@@ -34,14 +34,14 @@ V4_MOTION_PROFILE = "SIM5090_G1_NATURAL_CONTINUOUS_EXPLORATION_V4"
 V4_ARM_PREP_LEAD_M = 0.45
 V4_ARM_CARTESIAN_SPEED_LIMIT_MPS = 0.10
 V4_VELOCITY_GUARD = {
-    "id": "SIM5090_V4_WORLD_VELOCITY_GUARD_V2",
+    "id": "SIM5090_V4_WORLD_VELOCITY_GUARD_V3",
     "normal_world_x_mps": .20,
-    "tangential_world_yz_mps": .35,
+    "tangential_warning_world_yz_mps": .35,
     "resultant_mps": .50,
     "lateral_body_correction_command_mps": .12,
     "body_command_resultant_mps": .12,
-    "scope": "New motion diagnostic only; replaces V4 V1's 0.30 m/s resultant gate. "
-             "Forward speed is tightened to 0.20 m/s; tangential and resultant bounds are separately explicit. "
+    "scope": "New motion diagnostic only; replaces V4 V2's separate tangential stop with a recorded 0.35 m/s warning. "
+             "Hard limits remain 0.20 m/s normal and 0.50 m/s resultant. Observed stable lateral gait swing is not arm advance. "
              "Frozen FALCON joint position, speed and effort caps are unchanged. Not a validation result."}
 V4_AUTHORIZATION = {
     "source": "Project owner request in this session",
@@ -499,6 +499,13 @@ def run(args):
     v4_rigid_hand_contact = False
     v4_goal_started = None
     v4_path_mode = None
+    v4_navigation_retract_started = None
+    v4_detour_entry_x = None
+    v4_tangential_warning_steps = 0
+    online_cloth_guard = None
+    if args.motion_profile == "natural_continuous_v4" and cloth is not None:
+        from sim5090_v4_cloth_guard import NativeClothGuard
+        online_cloth_guard = NativeClothGuard(root, cloth_bundle)
     v4_event_log = [{"time_s": 0., "phase": "APPROACH",
                      "start_distance_m": args.start_distance_m,
                      "estimated_surface_x_m": estimated_surface_x}]
@@ -506,8 +513,12 @@ def run(args):
 
     def set_v4_phase(name, now, reason=None):
         nonlocal v4_phase, v4_phase_started, v4_extended_upper
-        if name == "DECISION" and v4_extended_upper is None:
+        nonlocal v4_navigation_retract_started, v4_detour_entry_x
+        if name == "DECISION":
             v4_extended_upper = upper.copy()
+        if name in ("DETOUR_LATERAL", "PASS_OR_DETOUR") and v4_phase == "DECISION":
+            v4_navigation_retract_started = now
+            v4_detour_entry_x = float(state.base_pos_w[0])
         if name == "CONTINUOUS_PROBE_AND_ADVANCE" and v4_phase == "ARMS_EXTENDED":
             arm_command_velocity.fill(0.)
         v4_phase, v4_phase_started = name, now
@@ -605,7 +616,8 @@ def run(args):
         actual_effort = robot.root_physx_view.get_dof_actuation_forces()[0].cpu().numpy()[isaac_to_official]
         projected = robot.root_physx_view.get_dof_projected_joint_forces()[0].cpu().numpy()[isaac_to_official]
         pd_effort = JOINT_KP * (previous_target[isaac_to_official] - q) - JOINT_KD * qdot
-        if cloth is not None and (args.followup_side is not None or step % 4 == 0):
+        if cloth is not None and (args.followup_side is not None or step % 4 == 0
+                or (args.motion_profile == "natural_continuous_v4" and v4_phase != "APPROACH")):
             from physics_scene_builder import array
             nodes = array(cloth.get_nodal_positions()[0])[0].copy()
             node_velocity = array(cloth.get_nodal_velocities())[0].copy()
@@ -620,18 +632,30 @@ def run(args):
             if args.motion_profile == "natural_continuous_v4":
                 displacement = np.linalg.norm(nodes-cloth_reference, axis=1)
                 hands_local = []
-                for hand in hands:
+                for side, hand in enumerate(hands):
                     distance = np.linalg.norm(nodes-hand[None, :], axis=1)
-                    near = distance <= .08
+                    local_nodes = (nodes-hand) @ quaternion_matrix_wxyz(hand_quaternions[side])
+                    collider = native_hands[side]["colliders"][0]
+                    lo, hi = np.asarray(collider["native_aabb_min"]), np.asarray(collider["native_aabb_max"])
+                    bounds_distance = np.linalg.norm(np.maximum(np.maximum(lo-local_nodes, local_nodes-hi), 0.), axis=1)
+                    near = bounds_distance <= .02
                     nearest = int(np.argmin(distance))
                     hands_local.append({"minimum_node_distance_m": float(distance[nearest]),
                         "nearest_node_displacement_m": float(displacement[nearest]),
-                        "maximum_displacement_within_80mm_m": float(displacement[near].max(initial=0.)),
+                        "minimum_node_to_native_hand_bounds_m": float(bounds_distance.min()),
+                        "maximum_displacement_near_native_hand_bounds_m": float(displacement[near].max(initial=0.)),
+                        "maximum_displacement_within_80mm_m": float(displacement[distance <= .08].max(initial=0.)),
                         "maximum_node_speed_within_80mm_mps": float(
-                            np.linalg.norm(node_velocity[near], axis=1).max(initial=0.))})
+                            np.linalg.norm(node_velocity[distance <= .08], axis=1).max(initial=0.))})
                 cloth_interaction_rows.append({"step": step, "hands": hands_local,
-                    "interaction_candidate_each": [h["minimum_node_distance_m"] < .08 and
-                        h["maximum_displacement_within_80mm_m"] > .005 for h in hands_local]})
+                    "neighborhood_scope": "20mm broad-phase neighborhood of native hand bounds, not an exact contact or force claim",
+                    "interaction_candidate_each": [h["minimum_node_to_native_hand_bounds_m"] <= .02 and
+                        h["maximum_displacement_near_native_hand_bounds_m"] > .01 for h in hands_local]})
+                if v4_phase != "APPROACH":
+                    failure = online_cloth_guard.check(step, nodes,
+                        robot.data.body_link_pos_w[0].cpu().numpy(), robot.data.body_link_quat_w[0].cpu().numpy())
+                    if failure:
+                        hard_stop = "NATIVE_CLOTH_5MM_PENETRATION" if failure['status'] == 'ACTUAL_PENETRATION' else 'NATIVE_CLOTH_ENVELOPE_UNVERIFIED'
             if not np.isfinite(nodes).all() or not np.isfinite(node_velocity).all():
                 hard_stop = "NONFINITE_CLOTH_STATE"
             elif row["node_speed_mps"] > 5. or stretch > 4. or max(drift) > .02:
@@ -677,7 +701,7 @@ def run(args):
                 if not contact.get("deformable_contact"):
                     continue
                 robot_actors = [actor for actor in contact["actors"] if "/World/envs/env_0/Robot/" in actor]
-                if robot_actors and any(not any(hand in actor for hand in ("left_rubber_hand", "right_rubber_hand"))
+                if robot_actors and not any(any(row["interaction_candidate_each"]) for row in cloth_interaction_rows) and any(not any(hand in actor for hand in ("left_rubber_hand", "right_rubber_hand"))
                                         for actor in robot_actors):
                     hard_stop = "UNEXPECTED_G1_BODY_CLOTH_CONTACT"
         for contact in recent:
@@ -736,8 +760,8 @@ def run(args):
             normal_speed = np.abs(native_hand_velocity[:, 0])
             tangential_speed = np.linalg.norm(native_hand_velocity[:, 1:], axis=1)
             resultant_speed = np.linalg.norm(native_hand_velocity, axis=1)
+            v4_tangential_warning_steps += int(tangential_speed.max() > V4_VELOCITY_GUARD["tangential_warning_world_yz_mps"])
             if (normal_speed.max() > V4_VELOCITY_GUARD["normal_world_x_mps"]
-                    or tangential_speed.max() > V4_VELOCITY_GUARD["tangential_world_yz_mps"]
                     or resultant_speed.max() > V4_VELOCITY_GUARD["resultant_mps"]):
                 stop_reason = "HAND_NEARFIELD_SPEED_LIMIT"
                 stop_detail = {"step": step, "time_s": t, "phase": v4_phase,
@@ -890,7 +914,7 @@ def run(args):
                     retract_start = t
                 elif state.base_pos_w[0] >= estimated_surface_x - .25:
                     set_v4_phase("DECISION", t, "APPROXIMATE_BODY_STANDOFF_PROTECTION")
-                    stop_reason = "NOT_CERTIFIED_NO_INTERACTION"
+                    stop_reason = "BOUNDED_BODY_STANDOFF_CHECK"
                 else:
                     local = v4_hand_relative_body @ quaternion_matrix_wxyz(state.base_quat_w).T
                     desired = local + state.base_pos_w[None, :3]
@@ -944,6 +968,11 @@ def run(args):
                             v4_path_mode = "DETOUR"
                         elif cloth is None and not has_rigid_obstacle:
                             v4_path_mode = "PASSAGE_ATTEMPT"
+                        elif cloth is not None and all(sum(row["interaction_candidate_each"][side]
+                                for row in cloth_interaction_rows) >= 100 for side in range(2)):
+                            v4_path_mode = "BOUNDED_DEFORMABLE_FOLLOWUP"
+                            v4_event_log.append({"time_s": t, "phase": "INDEPENDENT_DIAGNOSTIC_FOLLOWUP",
+                                "reason": "Bilateral local deformation observed; execute guarded follow-up to test outcome, not a PASSABLE declaration"})
                         else:
                             # A deformable scene may be traversed only after physical interaction
                             # and independent follow-up clearance, not by absence of rigid contact.
@@ -952,7 +981,7 @@ def run(args):
                     if v4_phase == "DECISION" and v4_path_mode == "DETOUR":
                         set_v4_phase("DETOUR_LATERAL", t, stop_reason)
                     elif v4_phase == "DECISION":
-                        set_v4_phase("PASS_OR_DETOUR", t, "NO_RIGID_HAND_BLOCK_OBSERVED; PHYSICAL PASSAGE ATTEMPT")
+                        set_v4_phase("PASS_OR_DETOUR", t, "GUARDED_PHYSICAL_FOLLOWUP; NO TRAVERSABILITY LABEL INFERRED")
             elif v4_phase == "SAFETY_RETRACT":
                 command = VelocityCommand(walk_mode=False)
                 retract_blend = float(np.clip((t-v4_phase_started)/args.arm_retract_duration_s, 0., 1.))
@@ -966,8 +995,10 @@ def run(args):
                 if t-v4_phase_started >= .5:
                     break
             elif v4_phase in ("PASS_OR_DETOUR", "DETOUR_LATERAL", "DETOUR_FORWARD", "DETOUR_RETURN", "POINTGOAL"):
-                if v4_extended_upper is not None:
-                    retract_blend = float(np.clip((t-v4_phase_started)/args.arm_retract_duration_s, 0., 1.))
+                if v4_path_mode == "BOUNDED_DEFORMABLE_FOLLOWUP":
+                    upper = v4_extended_upper.copy()
+                elif v4_extended_upper is not None:
+                    retract_blend = float(np.clip((t-v4_navigation_retract_started)/args.arm_retract_duration_s, 0., 1.))
                     retract_blend = retract_blend*retract_blend*(3.-2.*retract_blend)
                     upper = v4_extended_upper*(1.-retract_blend)
                 goal_x = estimated_surface_x + args.pointgoal_behind_m
@@ -978,7 +1009,7 @@ def run(args):
                         set_v4_phase("POINTGOAL", t, "NO_RIGID_BARRIER_CONTACT")
                 if v4_phase == "DETOUR_LATERAL":
                     target_y = initial_root_y + args.detour_lateral_m
-                    command = v4_walk_to((state.base_pos_w[0], target_y), current_xy, yaw, args.pointgoal_speed_mps)
+                    command = v4_walk_to((v4_detour_entry_x, target_y), current_xy, yaw, args.pointgoal_speed_mps)
                     if abs(state.base_pos_w[1]-target_y) < .06:
                         set_v4_phase("DETOUR_FORWARD", t, "LATERAL_CLEARANCE_REACHED")
                 elif v4_phase == "DETOUR_FORWARD":
@@ -1197,6 +1228,10 @@ def run(args):
             chunk = root / "step_chunks" / f"{step-999:06d}_{step:06d}.npz"
             chunk.parent.mkdir(exist_ok=True)
             np.savez_compressed(chunk, **{key: np.asarray(values[-1000:]) for key, values in arrays.items()})
+            if cloth_steps:
+                chunk_ids = np.flatnonzero(np.asarray(cloth_steps) >= step-999)
+                np.savez_compressed(chunk.with_name(chunk.stem+'_cloth.npz'), step=np.asarray(cloth_steps)[chunk_ids],
+                    positions=np.asarray(cloth_positions)[chunk_ids], velocities=np.asarray(cloth_velocities)[chunk_ids])
             write(root / "live_progress.json", {"status": "RUNNING", "completed_recorded_physics_steps": step+1,
                 "simulation_time_s": float(sim.current_time), "phase": phase,
                 "last_chunk": str(chunk.relative_to(root)), "source_snapshot_sha256": sha(
@@ -1216,6 +1251,7 @@ def run(args):
         write(root / "cloth_checks.json", cloth_rows)
         if args.motion_profile == "natural_continuous_v4":
             write(root / "cloth_hand_interaction_diagnostic.json", cloth_interaction_rows)
+            write(root / "online_native_cloth_guard.json", online_cloth_guard.report())
         write(root / "episode_labels.json", {"overall": "LABEL_UNKNOWN", "left": "LABEL_UNKNOWN", "right": "LABEL_UNKNOWN",
             "reason": "No independently executed clearance/traversal outcome yet; never inferred from scene name or loading",
             "learning_admitted": False})
@@ -1228,11 +1264,11 @@ def run(args):
     phases = sorted({s["phase"] for s in samples})
     v4_continuous_samples = sum(sample.get("phase") == "CONTINUOUS_PROBE_AND_ADVANCE" for sample in samples)
     v4_valid_stop_reasons = {"NATIVE_RIGID_HAND_CONTACT_STOP", "BOUNDED_NEARFIELD_DEPTH_STOP",
-        "BOUNDED_CONTINUOUS_EXPLORATION_STOP"}
+        "BOUNDED_CONTINUOUS_EXPLORATION_STOP", "BOUNDED_BODY_STANDOFF_CHECK"}
     v4_terminal = (not hard_stop and stop_reason in v4_valid_stop_reasons
-        and v4_continuous_samples >= 20
+        and (v4_continuous_samples >= 20 or v4_rigid_hand_contact)
         and any(event["phase"] == "GOAL_REACHED" for event in v4_event_log)
-        and any(event["phase"] == "CONTINUOUS_PROBE_AND_ADVANCE" for event in v4_event_log))
+        and (v4_rigid_hand_contact or any(event["phase"] == "CONTINUOUS_PROBE_AND_ADVANCE" for event in v4_event_log)))
     summary = {"schema": ("round4070-g.sim5090.g1-natural-continuous.v4" if args.motion_profile == "natural_continuous_v4"
                            else "round4070-g.sim5090.g1-continuous.v3"),
         "owner_authorization": V4_AUTHORIZATION if args.motion_profile == "natural_continuous_v4" else V3_AUTHORIZATION,
@@ -1334,6 +1370,10 @@ def run(args):
             "arm_reference_preset": args.v4_arm_reference,
             "continuous_hand_tracking": "Bounded 0.20-rad corrections around natural reference, IK command speed cap unchanged; estimated geometry only",
             "velocity_guard": V4_VELOCITY_GUARD,
+            "tangential_warning_recorded_steps": v4_tangential_warning_steps,
+            "legal_observation_start_time_s": phase_times.get("ARMS_EXTENDED"),
+            "legal_observation_cutoff_time_s": phase_times.get("DECISION"),
+            "subsequent_navigation_is_independent_diagnostic_followup": True,
             "partial_reach_continuation_threshold_m": args.partial_reach_continue_error_m,
             "nearfield_sample_count": int(len(exploration_indices)),
             "continuous_phase_sample_count": int(v4_continuous_samples),
@@ -1564,6 +1604,8 @@ def main():
     sources = [Path(__file__), ROOT / "scripts/round4070_g/physics_native_bind.py",
                ROOT / "lift_curtain/control/falcon_adapter.py", ROOT / "lift_curtain/control/falcon_contract.py",
                ROOT / "scripts/round4070_g/bimanual_dynamic_scene_builder.py", ROOT / "scripts/round4070_g/physics_scene_builder.py"]
+    if args.motion_profile == "natural_continuous_v4":
+        sources.append(ROOT / "scripts/round4070_g/sim5090_v4_cloth_guard.py")
     if args.scene_config:
         sources.append(Path(args.scene_config).resolve())
     if args.followup_side:

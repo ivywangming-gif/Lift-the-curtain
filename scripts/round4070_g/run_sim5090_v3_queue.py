@@ -160,7 +160,7 @@ def main():
         "lift_curtain/control/falcon_contract.py", "audit_sim5090_paired_run.py",
         "audit_sim5090_paired_outcome.py", "audit_sim5090_cloth.py",
         "audit_sim5090_static_cloth.py", "audit_sim5090_v3_paired_run.py",
-        "audit_sim5090_v3_paired_outcome.py", "export_sim5090_v3_episode.py")
+        "audit_sim5090_v3_paired_outcome.py", "export_sim5090_v3_episode.py", "sim5090_v4_cloth_guard.py")
     sources = {name: sha(ROOT / ("scripts/round4070_g/" + name) if name.endswith(".py")
         and not name.startswith("lift_curtain/") else ROOT / name) for name in source_names}
     if scene_config_path:
