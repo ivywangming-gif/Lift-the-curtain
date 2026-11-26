@@ -17,6 +17,7 @@ def capture(stage,expected,root):
     archive = root/'source_snapshot'/'physics_wall_evidence_bimanual.py'
     if archive.exists():
         raise FileExistsError('Append-only wall capture source')
+    archive.parent.mkdir(parents=True,exist_ok=True)
     archive.write_text(adapted)
     namespace = dict(__file__=str(source),__name__='sim5090_wall_query')
     exec(compile(adapted,str(archive),'exec'),namespace)

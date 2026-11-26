@@ -223,7 +223,10 @@ def build():
         parameters = state.get("execution_parameters")
         if not parameters or state.get("motion_profile") != "natural_continuous_v4":
             continue
-        command = [ISAAC_PYTHON, "scripts/round4070_g/run_sim5090_v3_queue.py",
+        runner = ("run_sim5090_natural_queue.py"
+                  if "sim5090_g1_continuous_no_asyncdump.py" in state.get("source_sha256", {})
+                  else "run_sim5090_v3_queue.py")
+        command = [ISAAC_PYTHON, "scripts/round4070_g/" + runner,
                    "--queue-name", state["queue_name"], "--scenes", *state["scenes"],
                    "--seeds", *map(str, state["seeds"])]
         for key, value in parameters.items():
@@ -241,7 +244,8 @@ def build():
     orchestrations = []
     for path in sorted((OUT / 'continuations').glob('*/state.json'), key=lambda item: item.stat().st_mtime):
         state = read(path)
-        if state.get('schema') != 'SIM5090_EMPTY_CONTROL_RECOVERY_STATE_V1':
+        if state.get('schema') not in ('SIM5090_EMPTY_CONTROL_RECOVERY_STATE_V1',
+                                       'SIM5090_RUNTIME_REPAIR_STATE_V1'):
             continue
         budget_path = path.parent / 'budget_registration_v1.json'
         budget = read(budget_path)
@@ -251,8 +255,18 @@ def build():
             status=state['status'], sources_match=current_sources,
             exact_resume_command=state['exact_resume_command']))
         if current_sources and state['status'] not in ('SERIAL_BATCH_RETURNED_RESEARCH_NOT_COMPLETE',
-                'GLOBAL_RESOURCE_STOP', 'PINNED_RECOVERY_SOURCE_CHANGED'):
+                'GLOBAL_RESOURCE_STOP', 'PINNED_RECOVERY_SOURCE_CHANGED',
+                'SOURCE_CHANGED', 'EXECUTOR_FAILURE_CHECKPOINT_RETAINED',
+                'DIAGNOSTIC_BATCH_FINISHED_SUPERVISION_AND_TRAINING_NOT_COMPLETE'):
             next_command = state['exact_resume_command']
+    priority_path = OUT / 'continuations/v4_7_arms_held_priority_window/state.json'
+    priority_window = read(priority_path) if priority_path.exists() else None
+    held_path = OUT / 'continuations/v4_7_arms_held_outcomes/state.json'
+    if held_path.exists():
+        held = read(held_path)
+        if held['status'] not in ('ARMS_HELD_BATCH_FINISHED_RESEARCH_NOT_COMPLETE',
+                'GLOBAL_RESOURCE_STOP', 'PINNED_SOURCE_CHANGED', 'INTERRUPTED_RAW_PRESERVED'):
+            next_command = held['exact_resume_command']
     checkpoint = {
         "schema": "SIM5090_V3_PROGRESS_CHECKPOINT_V1",
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -281,9 +295,16 @@ def build():
             "status": "IN_PROGRESS; do not count fixed-stance exports as new natural-motion episodes",
             "new_supervised_episode_target": 2120,
             "new_supervised_episode_count": len(eligible_natural),
+            "new_supervised_labels_P_B_U": {label: sum(row['labels']['overall'] == label
+                for row in eligible_natural) for label in ('PASSABLE', 'BLOCKED', 'LABEL_UNKNOWN')},
             "new_M0_M6_training_count": 0,
             "budget_scope": "Separate V4 diagnostic execution configs and queue logs; V5/V6 ledgers remain untouched. Per-run step/wall/video limits are explicit in the active queue.",
             "raw_run_count": sum('NATURAL' in str(run.get('motion_profile', '')) for run in run_summaries),
+            "scenes_with_actual_natural_launches": sorted({run['scene_id'] for run in run_summaries
+                if 'NATURAL' in str(run.get('motion_profile', '')) and run.get('isaac_launch_attempted')}),
+            "scenes_with_natural_pointgoal": sorted({run['scene_id'] for run in run_summaries
+                if 'NATURAL' in str(run.get('motion_profile', '')) and run.get('natural_pointgoal_completed')}),
+            "scenes_with_eligible_natural_outcomes": sorted({row['scene_id'] for row in eligible_natural}),
             "pointgoal_completed_count": sum(run.get('natural_pointgoal_completed', False) for run in run_summaries),
             "causal_diagnostic_history_count": len(natural_histories),
             "causal_diagnostic_sample_count": sum(item['sample_count'] for item in natural_histories),
@@ -327,6 +348,8 @@ def build():
         "queues": queues,
         "next_exact_resume_command": next_command,
         "natural_recovery_orchestrations": orchestrations,
+        "active_serial_priority_window": priority_window,
+        "resume_note": "Do not duplicate live orchestrators. A paused CPU waiting parent is resumed by the priority-window finally handler; no Kit physics process is paused.",
         "fixed_stance_queues_stopped_by_owner": True,
         "continuation_scope": "Versioned natural motion diagnostics. A completed diagnostic queue does not mean the study is complete; failed motion must be repaired before expanded collection.",
         "scene_physics_queue_command": scene_physics_command,
@@ -340,6 +363,8 @@ def build():
         ],
         "artifacts": {"queue_runner_sha256": sha(ROOT / "scripts/round4070_g/run_sim5090_v3_queue.py"),
             "continuous_worker_sha256": sha(ROOT / "scripts/round4070_g/sim5090_g1_continuous_v3.py"),
+            "natural_runtime_runner_sha256": sha(ROOT / "scripts/round4070_g/run_sim5090_natural_queue.py"),
+            "natural_no_asyncdump_worker_sha256": sha(ROOT / "scripts/round4070_g/sim5090_g1_continuous_no_asyncdump.py"),
             "paired_worker_sha256": sha(ROOT / "scripts/round4070_g/sim5090_g1_paired_v3.py"),
             "cloth_contact_geometry_auditor_sha256": sha(ROOT / "scripts/round4070_g/audit_sim5090_v3_contact_geometry.py"),
             "v2_transfer_sha256": sha(ROOT / "scripts/round4070_g/predict_sim5090_v3_v2_prefix_transfer.py"),

@@ -2,6 +2,35 @@
 
 状态：进行中。原有 56 场景、冻结 FALCON ONNX、E1、V2 的 400 条数据与模型未改动。旧固定站位采集队列已停止；本记录中的 `natural_continuous_v4` 是 V3 内独立版本的动作适配入口，不是新场景矩阵。所有结果来自 RTX 5090 上的 Isaac 虚拟 G1。
 
+## 最新执行快照：异步诊断根因与自然动作独立标签
+
+以下为本阶段最新核验；后文按时间保留早期状态，不把历史的“待运行”当作当前结论。研究仍未完成。
+
+- 新自然动作目前 **2 条完整双手结果监督候选 / 2120**，来自 **2 个独立物理配置**，P=0、B=2；分组划分与新 M0–M6 训练均未开始。它们不是旧固定站位数据的复用。左边固定帘幕另有右侧独立实际 PASSABLE、左侧 UNKNOWN，暂不计完整双手 episode。
+- 七项首批代表条件已实际尝试，六项保存完整摘要，共 187,950 个准确主循环步；普通布帘崩溃另保留至少 11,000 步、最终数未知。当前左边固定帘幕已实际穿过并到达 PointGoal，重帘/8 cm 墙/刚板完成有保护停止和绕行；2 cm 条件几何包络无法认证，保留技术失败，不赋 BLOCKED。
+- 新空场回归已完成 **27,808 步、139.04 秒**，Native USD 重开、无硬停止、`PASSAGE_POINTGOAL_REACHED`，最大倾角 0.08246 rad。左右世界系探索进展 **423.35 / 394.82 mm**，近场 FK 深度 **95.53 / 80.18 mm**。总行程包含自由空间，不把总行程误当成穿入帘面深度。三视角已逐帧解码通过。摘要 `retract_return_verified=false` 原样保留；该空场实际直接通过，不要求伪造一次撤回。
+- 普通布帘新版正在真实运行，状态、保存分块及剩余队列以活动 checkpoint 为准；未完成部分不计入上述准确步数。
+
+**确证的崩溃根因。** 普通布帘独立 GDB 复现捕获 SIGSEGV，faulting Thread 2 为 `faulthandler_thread → _Py_DumpTracebackThreads → dump_frame → PyCode_Addr2Line(co=0x0)`。主物理线程当时在等待 PhysX 步进。调试器退出 0 不表示被调试实验成功；inferior 的信号与未知退出码分别保存。完整 GDB 日志 SHA256 为 `788b673cb21012709bcc7631450a49adcaada54758fe6043ce33a6c7a4bdd91b`，见[实际栈及源码差异](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/actual_gdb_watchdog_root_cause_v1.json)。这证明本次复现是周期异步 Python 栈诊断导致的故障；不能据此将全部旧 6 cm/mesh 崩溃宣布修复。
+
+新入口 `run_sim5090_natural_queue.py` / `sim5090_g1_continuous_no_asyncdump.py` 保留旧源码，仅在新 worker 取消 `dump_traceback_later(60, repeat=True)`，仍保留当前线程 fatal handler、独立子进程超时及资源/物理保护。新 worker SHA256 为 `9d500e84ae9a58e6afac0fd275fb224016c91c2de2f9db0c83785065193d004f`。另在执行参数中把身体连续命令从 0.08 降至 0.04 m/s、IK 参考变化从 0.25 降至 0.15 rad/s；真实关节和手速上限不提高。仅降至 0.06 的旧空场已实际完成 16,920 步但再次速度保护停止，原始失败保留。
+
+**独立结果与版本边界。** 8 cm 墙左右候选均已实际执行并通过原独立核验，得到 B/B。刚板的左右各 1001 步，在第 1 步测得手部接触力峰值 76.083 N，同刻协调 STOP、双手实际撤回 124.82 / 131.41 mm、静稳。原审核因“尚未进入候选推进阶段”仍为 UNKNOWN，未回写。新补充证书 `SIM5090_NATIVE_GLOBAL_WALL_STOP_CERTIFICATE_V1` 要求 Native 固定墙完整覆盖两候选的所有合法站立 witness 管道、真实机械接触、同刻零命令 STOP、双手实测撤回及全部原物理检查。两侧 17 项检查均通过，才形成新版本 B/B。没有用“推进不动”代替阻挡真值；范围不涵盖任意爬行/绕行，也不提供连续时间保证。见[新证书索引](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_8_native_wall_stop_certificate/state.json)。
+
+独立墙测试还修复了一个只读墙证据 adapter 的目录缺失错误：新 adapter `9b3696e1` 在写派生源之前创建父目录，旧源按 SHA256 归档；它不改变碰撞或控制。8 cm 左侧和刚板两侧共三次真实重跑单列登记 52,800 步上限，旧失败启动不删除。
+
+**保持前伸的独立后续动作。** 旧后续动作先收臂，左边固定的左候选因此推进未认证；右候选独立通过全部 Native 身体碰撞体越面与静稳检查。新动作 `SIM5090_NATURAL_CANDIDATE_ARMS_HELD_V1` 在对齐/推进期间保持首次判断时自然上肢参考，只在实际 STOP 或全身碰撞体通过后用原 2 秒平滑过程撤回。先实测左边固定及重帘的左右共四次，最多 70,400 步；不把准备状态算作已运行，不预先赋 P/B。
+
+**串行接续与预算。** 当前顺序为新版空场/普通布帘两次回归及视频 → 四次保持前伸的独立动作 → 原矩阵剩余 42 个非门条件及三视角视频。CPU 等待父进程由优先窗口短暂停等，物理和渲染子进程从未暂停；窗口的 finally 按 PID 起始标识恢复父进程。新入口登记 44 次/2,640,000 步，其中 42 次/2,520,000 步由原未花费额度转移，仅净增加两次控制回归/120,000 步。四个门仍待实际门碰撞保护，三项真实材料仍缺失。局部失败隔离，资源故障全局停止。
+
+[实际接续状态及预算](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_5_runtime_diagnostic_repair/state.json)、[保持前伸优先窗口](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_7_arms_held_priority_window/state.json)、[最新 checkpoint](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/PROGRESS_CHECKPOINT.json)记录准确剩余队列。主接续恢复命令（活动进程存在时不重复启动）：
+
+```bash
+/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python scripts/round4070_g/continue_sim5090_runtime_repair.py
+```
+
+共享双手/身体/动作 GRU 只有真实前缀的因果性功能核验，尚未训练。没有新的模型概率、校准 false-pass、NOT_CERTIFIED 率、M0–M6 排名或“主候选/备选”结论。缺少可通过的完整左右标签及独立配置覆盖时，不用技术运行数冒充学习结果。所有原始 trial、冻结 ONNX/E1/V2 和 V5/V6 证据保留，本地 scoped commit，不 push。
+
 ## 首条完整实际流程与视频
 
 普通布帘运行 `BI_A01_BASIC_CLOTH_s0001_naturalv4_d500_h1050_e035_a120_p120_src5d0f7e8d_execf6ae782b`：Native USD 创建并重开，记录 **44,279 个 5 ms 物理步**。G1 从初始帘面前约 5 m 接近，胸部高度抬臂，保留屈肘，双手接触并使布帘形变，保持前伸随身体推进。独立后续动作进展不足后停止、撤回、后退、绕行，最终到达帘幕后约 2 m 的 PointGoal。
