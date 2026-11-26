@@ -156,7 +156,12 @@ def build():
         for row in state.get('cohort', []):
             natural_outcome_rows[row['source_run']] = row
         for row in state.get('completed', []):
-            natural_candidate_attempts[row['key']] = row
+            # Different worker revisions can attempt the same parent/side.
+            # Deduplicate resumed records of ONE raw run, never actual launches.
+            attempt_identity = row.get('run_root') or row.get('raw_path')
+            if attempt_identity is None:
+                attempt_identity = (str(path.parent.relative_to(ROOT)), row['key'])
+            natural_candidate_attempts[attempt_identity] = row
     eligible_natural = [row for row in natural_outcome_rows.values() if row.get('outcome_supervision_eligible')]
     audited_runs = [run for run in run_summaries if run.get("independently_audited_labels")]
     labels_count = {label: sum(1 for run in audited_runs

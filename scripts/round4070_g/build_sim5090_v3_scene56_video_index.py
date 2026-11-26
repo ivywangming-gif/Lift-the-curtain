@@ -119,11 +119,24 @@ def build():
     if len(candidates) != 56 or len({row["bimanual_scene_id"] for row in candidates}) != 56:
         raise RuntimeError(f"Expected 56 unique candidates, found {len(candidates)}")
 
+    # Keep new natural-motion supervision separate from historical fixed-stance
+    # V3 exports. A later checkpoint of one source replaces its earlier row;
+    # multiple actual candidate regression attempts are not extra episodes.
+    natural_outcomes = {}
+    for path in sorted((OUT / "continuations").glob("*/state.json"),
+                       key=lambda item: item.stat().st_mtime):
+        state = read(path)
+        if state.get("schema") == "SIM5090_NATURAL_OUTCOME_REGRESSION_STATE_V1":
+            for row in state.get("cohort", []):
+                natural_outcomes[row["source_run"]] = row
+
     rows = []
     videos = []
     for scene in candidates:
         scene_id = scene["bimanual_scene_id"]
         runs = _run_evidence(scene_id)
+        natural_rows = [row for row in natural_outcomes.values() if row.get("scene_id") == scene_id]
+        natural_eligible = [row for row in natural_rows if row.get("outcome_supervision_eligible")]
         episodes = _episodes(scene_id)
         audited_episodes = [(path, meta) for path, meta in episodes
             if meta.get("independently_audited_labels")]
@@ -175,8 +188,19 @@ def build():
             "run_count": len(runs),
             "natural_v4_run_count": sum(run['summary'].get('schema') == 'round4070-g.sim5090.g1-natural-continuous.v4' for run in runs),
             "natural_v4_pointgoal_completed_count": sum(bool(run['summary'].get('pointgoal_completed')) for run in runs),
-            "natural_v4_supervised_valid_episode_count": sum(int(run['summary'].get('formal_episodes', 0))
-                for run in runs if 'NATURAL' in str(run['summary'].get('motion_profile', ''))),
+            "natural_v4_motion_pass_count": sum(run['summary'].get('status') == 'V4_MOTION_DIAGNOSTIC_PASS'
+                and not run['summary'].get('hard_stop') for run in runs),
+            "natural_v4_supervised_valid_episode_count": len(natural_eligible),
+            "natural_v4_independently_evaluated_episode_count": len(natural_rows),
+            "natural_v4_P_count": sum(row.get('labels', {}).get('overall') == 'PASSABLE' for row in natural_rows),
+            "natural_v4_B_count": sum(row.get('labels', {}).get('overall') == 'BLOCKED' for row in natural_rows),
+            "natural_v4_U_count": sum(row.get('labels', {}).get('overall') not in ('PASSABLE', 'BLOCKED')
+                for row in natural_rows),
+            "natural_v4_eligible_configuration_count": len({row['physical_configuration_group_sha256']
+                for row in natural_eligible}),
+            "natural_v4_training_admitted_episode_count": sum(bool(row.get('training_admitted'))
+                and row.get('split') not in (None, 'UNASSIGNED', 'UNASSIGNED_CONFIGURATION_GROUP_SPLIT_REQUIRED')
+                for row in natural_eligible),
             "audited_episode_count": len(audited_episodes),
             "raw_audit_only_episode_count": sum(bool(meta.get("audit_only_raw_record"))
                 for _, meta in audited_episodes),
@@ -207,6 +231,10 @@ def build():
     markdown = ["# SIM5090 V3 Video Index", "",
         "Live index generated from the frozen 56-candidate matrix and local V3 evidence.",
         "A motion diagnostic is not promoted to physics-valid without recorded physical interaction evidence.", "",
+        "Natural continuous-motion supervision is counted separately from historical fixed-stance V3 exports. "
+        "PointGoal success and visible deformation do not assign candidate labels.", "",
+        f"New natural-motion outcome-eligible episodes: {sum(r['natural_v4_supervised_valid_episode_count'] for r in rows)} / 2120; "
+        f"new split-admitted training episodes: {sum(r['natural_v4_training_admitted_episode_count'] for r in rows)}.", "",
         f"Scenes: {len(rows)}; scenes with an independently decode-checked three-view video: {sum(r['has_real_video'] for r in rows)}; "
         f"scenes with audited episodes: {sum(r['audited_episode_count'] > 0 for r in rows)}; "
         f"scenes with outcome-supervision-eligible episodes: {sum(r['valid_episode_count'] > 0 for r in rows)}.", "",
@@ -232,7 +260,10 @@ def build():
                 escape(folder + "/" + view + ".mp4", quote=True) + '"></video></figure>' for view in VIEWS)
             source_summary = read(OUT / "raw" / video['run_id'] / 'summary.json')
             natural_video = source_summary.get('schema') == 'round4070-g.sim5090.g1-natural-continuous.v4'
-            video_note = ("自然动作 V4；当前左右通行标签 UNKNOWN。" if natural_video else "旧 V3 诊断；不计为新增自然动作数据。")
+            outcome = natural_outcomes.get(str((OUT / 'raw' / video['run_id']).relative_to(ROOT)))
+            video_note = (("自然动作 V4；独立后续结果：" + str(outcome['labels']) if outcome
+                else "自然动作 V4；左右候选尚未独立认证，标签 UNKNOWN。")
+                if natural_video else "旧 V3 诊断；不计为新增自然动作数据。")
             video_note += " 真实同步状态 RGB 回放，渲染不推进物理、不插帧。"
             latest_result = (str(source_summary.get('status')) + '; ' + str(source_summary.get('path_result'))
                              + '; stop=' + str(source_summary.get('coordinated_stop_reason')))

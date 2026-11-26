@@ -95,14 +95,30 @@
 
 重帘原摘要的撤回判断仍为 false，具体原因是阶段切换步的零目标在下一控制更新才写入，残留目标最大值 0.193 mrad，下一保存步（5 ms 后）为零。[独立精确步号核验](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/v4_2_actual_heavy_retract_v1.json)在不超过一个 20 ms 控制周期的范围内验证两手身体局部后移 146.43 / 137.31 mm、跟踪误差 99.07 mrad，结果 `VERIFIED_BOUNDED_RETRACT`。原始摘要不回写。
 
-2 cm 隐藏墙新版本完成 **23,631 步**后，左手与布料第 746 个三角面触发 `OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN`，5 mm 保守包络核验无法继续确认安全，因此 `NATIVE_CLOTH_ENVELOPE_UNVERIFIED` 停止。它不是实际穿透证明，也不是 BLOCKED 标签；不调大容差掩盖该停止。三视角诊断视频已经完整解码通过；该条件隔离，其余独立条件继续。8 cm 新版本已实际进入绕行，完成结果以队列实时状态为准。
+2 cm 隐藏墙新版本完成 **23,631 步**后，左手与布料第 746 个三角面触发 `OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN`，5 mm 保守包络核验无法继续确认安全，因此 `NATIVE_CLOTH_ENVELOPE_UNVERIFIED` 停止。它不是实际穿透证明，也不是 BLOCKED 标签；不调大容差掩盖该停止。三视角诊断视频已经完整解码通过；该条件隔离，其余独立条件继续。8 cm 新版本已完成 **44,902 步**，无硬停止，绕行到达 PointGoal；三视角完整解码通过。它仍不是独立左右通行标签。
 
 为打通新的监督数据路径，已用同一冻结 ONNX 对普通布帘、刚板、8 cm 旧健康运行、重帘新运行的首次判断前 FALCON 历史分别逐步复算 **5197 / 3618 / 5272 / 5872** 次，全部目标逐字匹配。控制器状态、同一物理步的机器人与布料状态派生保存于 `natural_outcome_states/`。这只是显式状态准备，绝不计作已执行的左右结果；原生求解器 warm start、接触缓存与内部 RNG 未序列化。
 
-当前串行接续更新为：七项代表运行及视频完成后，独立进程分别重开源 USD、恢复并读回显式状态，在原关节与物理保护下执行左右候选后续动作；再继续同一份其余 42 条场景增量。旧等待进程当时尚无物理子任务，仅替换 CPU 等待逻辑，没有中止活动 Isaac。新增左右验证单独登记最多 **12 次、192,000 个物理步**，每次物理最多 500 秒，超时与失败保存为 UNKNOWN，原账本不重置。相关新入口尚须实际恢复和动作测试，不能将编译成功当作物理验证。恢复接续使用：
+串行接续为：七项代表运行及视频完成后，独立进程分别重开源 USD、恢复并读回显式状态，在原关节与物理保护下执行左右候选后续动作；再继续同一份其余 42 条场景增量。最早 `v4_2_independent_candidate_regressions` 登记 12 次、192,000 步；下述实际失败和修订各有独立账目，不把旧未花费额度与新额度重复相加。当前恢复接续使用：
 
 ```bash
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python scripts/round4070_g/run_sim5090_natural_outcomes_then_coverage.py --after-queue v4_2_budget24_representatives --queue-name v4_2_independent_candidate_regressions --coverage-queue-name v4_2_natural_remaining_static_and_cloth49
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python scripts/round4070_g/run_sim5090_natural_outcomes_then_coverage.py --after-queue v4_2_budget24_representatives --queue-name v4_4_independent_candidate_regressions --coverage-queue-name v4_2_natural_remaining_static_and_cloth49 --supersedes-increment v4_3_independent_candidate_regressions
 ```
 
-活动进程存在时不重复启动。[串行接续 checkpoint](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_2_independent_candidate_regressions/state.json)保存实际任务和剩余状态。正式新监督 episode 与新 M0–M6 训练仍为零；全部任务尚未完成。
+活动进程存在时不重复启动。[串行接续 checkpoint](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_4_independent_candidate_regressions/state.json)保存实际任务和剩余状态。正式新监督 episode 与新 M0–M6 训练仍为零；全部任务尚未完成。
+
+### 独立后续动作已运行两次；静稳故障的具体修订
+
+重帘同一首次判断状态的左候选已实际运行两次，各自原始目录带 worker 哈希：`src0ea83fb8` 为 6,443 步，`src42342e29` 为 7,896 步。显式机器人/布料状态恢复读回匹配，第一项独立 200 Hz 布料核验通过，但两项均未通过最终速度条件，均保留 UNKNOWN。第二项最后速度为 0.13649 m/s，静稳阶段全部 1601 个样本仍有偏航命令（-0.08565 至 -0.02313 rad/s）。`world_velocity_command` 因非零偏航选择 walk mode，零平移指令没有真正切到站立。这是实际控制路径错误，见 `diagnostics/actual_candidate_settle_walk_flag_error_v1.json`。
+
+后续动作 V3 改为静稳/释放阶段显式 `VelocityCommand(walk_mode=False)`、三轴命令为零，并记录实际 `policy_walk_flag`；保留原关节及最终速度限制，要求连续 0.5 秒实测静稳。当前 `v4_4` 增量最多 12 次、211,200 步、每次物理 500 秒，额外 timeout 650 秒。旧 `v4_2`、`v4_3` 各实际花费一次，原始失败保留；每次升级替代前版未花费的 11 个启动名额，仅增加一次回归余量，不重置账本。
+
+V3（worker `4467ff55`）现已实际完成 **5,588 步**、5,589 个保存状态，退出码 0，无硬停止，撤回/后退后静稳成功。最终速度 **0.006782 m/s**、倾角 **0.026705 rad**、连续满足静稳条件 **1.435 秒**；静稳阶段 401 个样本的 walk flag 全为 0、命令严格为零。独立审核的所有关节/负载/显式状态/时钟/布料检查均通过，5,589 个同刻布料样本全部 `DISCRETE_200HZ_5MM_CLEAR`。该候选没有完成全身通行，也没有固定墙全管道阻挡证明，故最终仍为 **LABEL_UNKNOWN**，不是把静稳修复等同于科学标签。原始回归在 `natural_candidate_outcomes/..._left_src4467ff55/`；精确核验见 `diagnostics/actual_candidate_explicit_stand_v3_regression_v1.json`。七项主队列及串行接续已自动恢复，当前空场正在实际运行。
+
+### 左侧固定帘幕取得完整实际通过过程
+
+`BI_C_LEFT_EDGE_FIXED`（worker `5719ae8c`）完成 **26,893 步**，无硬停止，`PASSAGE_POINTGOAL_REACHED`。5 m 接近、胸部屈肘抬臂、连续探索、受保护后续前进和到达后方目标都有同步机器人与真实布料节点。三视角各 **1345 帧、134.5 秒、10 Hz**，无黑帧且完整解码通过。另有 [1080p 完整合成视频](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/v4_2_left_fixed_actual_video_qa/actual_left_fixed_full_system_1080p.mp4)，同为 1345 个真实采样帧，第四格明确标记为事后遥测，SHA256 `508cd4df0da449f0a67dd183848041374c1b928647725be195bffd527af8b042`。已查看 85/94/100/108/126/133 秒的正面与侧面实帧，双手保持胸部前伸，布帘真实变形让开，机器人实际穿过并到达后方。
+
+首次判断前 4,969 次冻结 FALCON 调用逐步重算，目标误差为零；合法输入导出 2,790 个 200 Hz 样本、196 特征，未来及禁用真值覆写不改变输入。包含终端恢复状态的 2,791 个机器人/布料同刻样本均通过独立 5 mm 几何核验。该次中央路径成功不直接赋给左右候选，仍等待分别实际执行的独立结果。
+
+为避免误报，checkpoint 对独立候选按实际 raw 路径去重；同一父 episode/侧别的不同 worker 回归均计为真实启动，但不计为新的训练 episode。56 场景 CSV/画廊分别列出旧固定站位数据与新自然动作监督计数。移动支撑/门当前缺少完整动态支撑历史时，渲染器明确拒绝回放，不把冻结支撑位置的视频冒充原场景动态。

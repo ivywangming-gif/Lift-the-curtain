@@ -45,6 +45,11 @@ def capture(args, app):
     cloth_sha = sha(cloth_path) if args.g1 and cloth_path.exists() else None
     if args.g1 and cloth_path.exists():
         binding = __import__("json").loads(stage.GetPrimAtPath("/World/Bimanual").GetCustomDataByKey("round4070BundleMetadataJson"))
+        if binding.get("dynamic_body_paths") or binding.get("door"):
+            raise RuntimeError(
+                "DYNAMIC_SUPPORT_REPLAY_STATE_MISSING: this recorded robot/cloth replay has no "
+                "same-tick moving support or door poses. Preserve the physics evidence; do not "
+                "render frozen supports as the original moving scene.")
         with np.load(cloth_path, allow_pickle=False) as raw:
             cloth_snapshots = {k:raw[k] for k in ('step','positions')}
     light = UsdLux.DomeLight.Define(stage, "/World/DiagnosticLight")

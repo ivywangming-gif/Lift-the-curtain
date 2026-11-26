@@ -62,6 +62,8 @@ def audit(run,prepared_path):
         effort_proxy_limits=bool(np.all(abs(a['pd_effort_proxy'])<=JOINT_EFFORT_LIMIT+.01)),
         final_speed=bool(np.linalg.norm(a['base_lin_vel_b'][-1,:2])<=.06),
         final_tilt=bool(np.arccos(np.clip(-a['projected_gravity_b'][-1,2],-1,1))<=.12),
+        explicit_stand_during_settle=bool(np.all(a['policy_walk_flag'][np.isin(phase,ACTION['explicit_stand_phases'])]==0.)
+            and np.all(a['velocity_command'][np.isin(phase,ACTION['explicit_stand_phases'])]==0.)),
         rigid_contacts_within_5mm=all(row['minimum_separation_m']>=-.005 for row in read(run/'candidate_contacts.json')),
         original_usd_unchanged=sha(parent/'g1_safety_scene.usd')==prepared['source_sha256']['g1_safety_scene.usd'])
     support=actual_collider_min_world_x(parts,a['body_pos'][-1],a['body_quat'][-1],expected_body_indices=library['expected_collision_body_indices'])

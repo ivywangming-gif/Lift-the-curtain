@@ -22,12 +22,14 @@ from run_sim5090_v1 import read, sha, write, gpu_memory
 from sim5090_g1_continuous_v3 import quaternion_matrix_wxyz, world_velocity_command, yaw_from_quaternion_wxyz
 
 OUT = ROOT / "outputs/round4070_comprehensive_traversability/sim5090_v3"
-ACTION = dict(id="SIM5090_NATURAL_EXPLICIT_CANDIDATE_ACTION_V1", dt_s=.005, controller_decimation=4,
+ACTION = dict(id="SIM5090_NATURAL_EXPLICIT_CANDIDATE_ACTION_V3_EXPLICIT_STAND", dt_s=.005, controller_decimation=4,
     independent_outcome_release_s=2.,
     candidate_lateral_offset_m=.18, align_timeout_s=12., advance_timeout_s=60., progress_window_s=8.,
-    minimum_progress_per_window_m=.025, maximum_physics_steps=16000, wall_time_limit_s=500.,
+    minimum_progress_per_window_m=.025, maximum_physics_steps=17600, wall_time_limit_s=500.,
     body_command_resultant_mps=.12, forward_command_mps=.12, lateral_command_mps=.12,
     root_goal_offset_m=.9, completion_all_body_min_x_offset_m=.12, settle_s=2.,
+    settle_maximum_s=8., stable_hold_s=.5,
+    explicit_stand_phases=["INDEPENDENT_OUTCOME_RELEASE","CANDIDATE_CLEARANCE_SETTLE","STOP_RECOVERY_SETTLE"],
     neutral_retract_s=2., backoff_speed_mps=.05, backoff_duration_s=1.,
     maximum_tilt_rad=.30, final_tilt_rad=.12, final_planar_speed_mps=.06,
     root_z_bounds_m=[.60,.95], root_y_bounds_m=[-.35,.35], witness_y_bounds_m=[-.35,.35],
@@ -61,7 +63,7 @@ def run(args, root, prepared, source, snapshot):
     from isaaclab.sensors import ContactSensor, ContactSensorCfg
     from isaacsim.core.utils.stage import open_stage, get_current_stage
     from pxr import Usd, UsdPhysics
-    from lift_curtain.control.falcon_adapter import FalconAdapter, FalconAdapterConfig
+    from lift_curtain.control.falcon_adapter import FalconAdapter, FalconAdapterConfig, VelocityCommand
     from lift_curtain.control.falcon_contract import (JOINT_KP, JOINT_KD, JOINT_EFFORT_LIMIT,
         JOINT_VELOCITY_LIMIT, JOINT_POS_LOWER, JOINT_POS_UPPER, ISAACLAB_TO_OFFICIAL,
         OFFICIAL_POLICY_JOINT_ORDER, EXPECTED_ONNX_SHA256)
@@ -173,10 +175,12 @@ def run(args, root, prepared, source, snapshot):
     upper_entry = previous_target[mapping][15:].copy()
     phase, phase_started = "INDEPENDENT_OUTCOME_RELEASE", 0.
     advance_started = settle_started = stop_started = None
+    stable_started = None
+    settle_verified = False
     hard_stop = stop_reason = None
     progress, contacts, resources, events = [], [], [], [dict(step=0,phase=phase)]
     arrays = {name: [] for name in ("step","physics_time_s","q","qdot","q_cmd","pd_effort_proxy","root",
-        "body_pos","body_quat","base_ang_vel_b","base_lin_vel_b","projected_gravity_b","velocity_command","phase","witness_pos")}
+        "body_pos","body_quat","base_ang_vel_b","base_lin_vel_b","projected_gravity_b","velocity_command","policy_walk_flag","phase","witness_pos")}
     cloth_arrays = {name: [] for name in ("step","positions","velocities")}
     started, previous_x, previous_witness_x = time.monotonic(), None, None
     executed_steps = 0
@@ -289,16 +293,28 @@ def run(args, root, prepared, source, snapshot):
                 transition("STOP_RECOVERY_SETTLE",step,stop_reason)
         elif phase=="STOP_RECOVERY_SETTLE":
             upper=np.zeros(14,np.float32)
-        command=world_velocity_command(vx_world,vy_world,yaw_from_quaternion_wxyz(state.base_quat_w),.12)
+        if phase in ACTION['explicit_stand_phases'] or (phase=='COORDINATED_STOP_RETRACT' and abs(vx_world)+abs(vy_world)<1e-9):
+            command=VelocityCommand(walk_mode=False)
+        else:
+            command=world_velocity_command(vx_world,vy_world,yaw_from_quaternion_wxyz(state.base_quat_w),.12)
         if ((control_origin+step)%4==0 or (stop_started is not None and stop_started==t)) and not hard_stop:
             previous_target=adapter.compute_target(state,command,upper)
         values=dict(step=step,physics_time_s=float(sim.current_time),q=q,qdot=dq,q_cmd=previous_target[mapping],
             pd_effort_proxy=pd,root=np.r_[state.base_pos_w,state.base_quat_w],body_pos=body_pos,body_quat=body_quat,
             base_ang_vel_b=state.base_ang_vel_b,base_lin_vel_b=state.base_lin_vel_b,projected_gravity_b=state.projected_gravity_b,
-            velocity_command=[command.vx,command.vy,command.wz],phase=phase,witness_pos=witness)
+            velocity_command=[command.vx,command.vy,command.wz],policy_walk_flag=command.policy_walk_flag,
+            phase=phase,witness_pos=witness)
         for key,value in values.items():
             arrays[key].append(np.asarray(value).copy())
-        if hard_stop or (settle_started is not None and t-settle_started>=2.):
+        if settle_started is not None:
+            currently_stable = bool(np.linalg.norm(state.base_lin_vel_b[:2])<=ACTION['final_planar_speed_mps']
+                and tilt<=ACTION['final_tilt_rad'])
+            stable_started = (t if stable_started is None else stable_started) if currently_stable else None
+            settle_verified = bool(t-settle_started>=ACTION['settle_s'] and stable_started is not None
+                and t-stable_started>=ACTION['stable_hold_s'])
+            if t-settle_started>=ACTION['settle_maximum_s'] and not settle_verified:
+                hard_stop='FINAL_STABILITY_NOT_CERTIFIED'
+        if hard_stop or settle_verified:
             break
         robot.set_joint_position_target(tensor(previous_target));robot.write_data_to_sim()
         sim.step(render=False);robot.update(.005)
@@ -316,7 +332,7 @@ def run(args, root, prepared, source, snapshot):
     support=actual_collider_min_world_x(parts,body_pos,body_quat,expected_body_indices=library["expected_collision_body_indices"])
     result=dict(schema="SIM5090_NATURAL_CANDIDATE_ACTUAL_RUN_V1",status="EXECUTED_PENDING_INDEPENDENT_AUDIT" if not hard_stop else "TECHNICAL_FAILURE",
         hard_stop=hard_stop,stop_reason=stop_reason,candidate_side=args.side,recorded_samples=len(arrays["step"]),
-        physics_steps_executed=executed_steps,settle_completed=bool(settle_started is not None and t-settle_started>=2.),
+        physics_steps_executed=executed_steps,settle_completed=settle_verified,
         final_actual_collider_min_x_m=support["min_world_x_m"],native_usd_reopened=True,
         label="LABEL_UNKNOWN",formal_episode=False,source_usd_unchanged=sha(source/"g1_safety_scene.usd")==prepared["source_sha256"]["g1_safety_scene.usd"])
     write(root/"summary.json",result);print("NATURAL_CANDIDATE_RESULT",result,flush=True)

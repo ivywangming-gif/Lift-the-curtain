@@ -21,6 +21,7 @@ from run_sim5090_v1 import ROOT,read,sha,write
 from run_sim5090_v3_queue import runtime_environment
 from prepare_sim5090_natural_outcome_state import prepare
 from export_sim5090_v4_diagnostic_history import export
+from sim5090_natural_candidate_outcome import ACTION
 
 HERE=Path(__file__).resolve().parent
 OUT=ROOT/'outputs/round4070_comprehensive_traversability/sim5090_v3'
@@ -67,14 +68,25 @@ def main():
     parser.add_argument('--after-queue',default='v4_2_budget24_representatives')
     parser.add_argument('--queue-name',default='v4_2_independent_candidate_regressions')
     parser.add_argument('--coverage-queue-name',default='v4_2_natural_remaining_static_and_cloth49')
+    parser.add_argument('--supersedes-increment',help='Prior unspent candidate increment replaced by this technical revision; spent attempts remain recorded')
     args=parser.parse_args()
     folder=OUT/'continuations'/args.queue_name;folder.mkdir(parents=True,exist_ok=True)
     primary_path=OUT/'queues'/args.after_queue/'state.json'
     sources={str(p.relative_to(ROOT)):sha(p) for p in (Path(__file__),HERE/'sim5090_natural_candidate_outcome.py',
         HERE/'audit_sim5090_natural_candidate.py',HERE/'prepare_sim5090_natural_outcome_state.py')}
+    prior_accounting=None
+    if args.supersedes_increment:
+        prior_folder=OUT/'continuations'/args.supersedes_increment
+        prior_budget,prior_state=read(prior_folder/'budget_registration_v1.json'),read(prior_folder/'state.json')
+        spent=len(prior_state.get('completed',[]))
+        prior_accounting=dict(increment=args.supersedes_increment,budget_sha256=sha(prior_folder/'budget_registration_v1.json'),
+            spent_attempts_preserved=spent,unused_launch_slots_superseded=prior_budget['maximum_new_physics_launches']-spent,
+            new_launch_slots_in_excess_of_superseded_unspent=12-(prior_budget['maximum_new_physics_launches']-spent),
+            reason='Actual outcome regressions failed unchanged final-speed checks. This revision uses explicit frozen-FALCON stand mode for release/settle, records the mode, and requires measured stable hold; limits remain unchanged.')
     registration=dict(schema='SIM5090_NATURAL_OUTCOME_REGRESSION_INCREMENT_V1',after_queue=args.after_queue,
         scenes=list(SCENES),candidate_sides=['left','right'],maximum_new_physics_launches=12,
-        maximum_new_physics_steps=192000,physics_wall_limit_s_per_branch=500,external_timeout_s_per_branch=650,
+        maximum_new_physics_steps=12*ACTION['maximum_physics_steps'],physics_wall_limit_s_per_branch=500,external_timeout_s_per_branch=650,
+        action=ACTION,prior_increment_accounting=prior_accounting,
         sources=sources,legacy_ledgers_reset=False,virtual_simulation_only=True,
         owner_authorization='Project owner 2026-11-26 software-only physics and technically guarded virtual G1 instruction',
         exact_resume_command=shlex.join([sys.executable,str(Path(__file__).resolve()),*sys.argv[1:]]))
