@@ -99,6 +99,9 @@ def build():
         raw_chunks = [path for path in (raw_path/'step_chunks').glob('*.npz') if not path.stem.endswith('_cloth')]
         lower_bound = max((int(path.stem.split('_')[-1])+1 for path in raw_chunks), default=0)
         preflight_failed = not config_path.exists()
+        return_code = attempt.get('return_code')
+        native_crash = ((return_code is not None and return_code < 0)
+                        or bool(attempt.get('debugger_intercepted_signal')))
         run_summaries.append({
             "run_id": run_id,
             "scene_id": config.get("scene_id"),
@@ -106,8 +109,9 @@ def build():
             "isaac_launch_attempted": not preflight_failed,
             "preserved_raw_step_lower_bound": lower_bound,
             "mode": attempt.get("mode", "unknown"),
-            "status": "NATIVE_PROCESS_CRASH" if attempt.get("return_code", 0) < 0 else attempt.get("status", "NO_SUMMARY"),
-            "process_return_code": attempt.get("return_code"),
+            "status": "NATIVE_PROCESS_CRASH" if native_crash else attempt.get("status", "NO_SUMMARY"),
+            "process_return_code": return_code,
+            "debugger_intercepted_signal": attempt.get('debugger_intercepted_signal'),
             "timed_out": attempt.get("timed_out", False),
             "hard_stop": attempt.get("hard_stop"),
             "stop_reason": attempt.get("stop_reason"),
@@ -234,6 +238,21 @@ def build():
         next_command = shlex.join(command)
         break
     scene_physics_command = None
+    orchestrations = []
+    for path in sorted((OUT / 'continuations').glob('*/state.json'), key=lambda item: item.stat().st_mtime):
+        state = read(path)
+        if state.get('schema') != 'SIM5090_EMPTY_CONTROL_RECOVERY_STATE_V1':
+            continue
+        budget_path = path.parent / 'budget_registration_v1.json'
+        budget = read(budget_path)
+        current_sources = all((ROOT / name).exists() and sha(ROOT / name) == digest
+                              for name, digest in budget.get('source_sha256', {}).items())
+        orchestrations.append(dict(path=str(path.relative_to(ROOT)), sha256=sha(path),
+            status=state['status'], sources_match=current_sources,
+            exact_resume_command=state['exact_resume_command']))
+        if current_sources and state['status'] not in ('SERIAL_BATCH_RETURNED_RESEARCH_NOT_COMPLETE',
+                'GLOBAL_RESOURCE_STOP', 'PINNED_RECOVERY_SOURCE_CHANGED'):
+            next_command = state['exact_resume_command']
     checkpoint = {
         "schema": "SIM5090_V3_PROGRESS_CHECKPOINT_V1",
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -307,6 +326,7 @@ def build():
             "gallery": str(HTML_PATH.relative_to(ROOT))},
         "queues": queues,
         "next_exact_resume_command": next_command,
+        "natural_recovery_orchestrations": orchestrations,
         "fixed_stance_queues_stopped_by_owner": True,
         "continuation_scope": "Versioned natural motion diagnostics. A completed diagnostic queue does not mean the study is complete; failed motion must be repaired before expanded collection.",
         "scene_physics_queue_command": scene_physics_command,

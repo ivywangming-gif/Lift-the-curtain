@@ -17,7 +17,7 @@ def _json_files(folder: Path, name: str):
     return sorted(folder.glob("*/" + name)) if folder.is_dir() else []
 
 
-def _run_evidence(scene_id):
+def _run_evidence(scene_id, attempts):
     runs = []
     for summary_path in sorted((OUT / "raw").glob(scene_id + "_s*/summary.json")):
         run = summary_path.parent
@@ -56,6 +56,27 @@ def _run_evidence(scene_id):
         ))
         runs.append({"run_id": run.name, "summary": summary, "config": physical,
             "interaction": interaction, "evidence": evidence})
+    summarized = {row['run_id'] for row in runs}
+    for config_path in sorted((OUT / 'raw').glob(scene_id + '_s*/run_config.json')):
+        run = config_path.parent
+        if run.name in summarized:
+            continue
+        attempt = attempts.get(run.name)
+        if attempt is None:
+            continue  # An active run is reported by its live queue checkpoint.
+        config = read(config_path)
+        chunks = [path for path in (run / 'step_chunks').glob('*.npz') if not path.stem.endswith('_cloth')]
+        lower_bound = max((int(path.stem.split('_')[-1]) + 1 for path in chunks), default=0)
+        return_code = attempt.get('return_code')
+        status = 'NATIVE_PROCESS_CRASH' if return_code is not None and return_code < 0 else attempt.get('status', 'NO_SUMMARY')
+        natural = 'NATURAL_CONTINUOUS' in str(config.get('motion_profile', ''))
+        # Derived index row only: never write a fabricated raw summary or count
+        # an absent summary's reported zero as zero executed physical steps.
+        summary = dict(status=status, schema='round4070-g.sim5090.g1-natural-continuous.v4' if natural else None,
+            pointgoal_completed=False, hard_stop=attempt.get('hard_stop'), actual_physics_steps=None)
+        runs.append(dict(run_id=run.name, summary=summary, config=config.get('physical_config_id'),
+            interaction='NO_COMPLETE_PHYSICAL_RESULT', evidence=f'Actual process return={return_code}; '
+                f'preserved complete step lower bound={lower_bound}; exact final steps UNKNOWN; no raw summary'))
     return runs
 
 
@@ -123,6 +144,10 @@ def build():
     # V3 exports. A later checkpoint of one source replaces its earlier row;
     # multiple actual candidate regression attempts are not extra episodes.
     natural_outcomes = {}
+    attempts = {}
+    for path in sorted((OUT / 'queues').glob('*/state.json'), key=lambda item: item.stat().st_mtime):
+        for row in read(path).get('completed', []):
+            attempts[row['run_id']] = row
     for path in sorted((OUT / "continuations").glob("*/state.json"),
                        key=lambda item: item.stat().st_mtime):
         state = read(path)
@@ -134,7 +159,7 @@ def build():
     videos = []
     for scene in candidates:
         scene_id = scene["bimanual_scene_id"]
-        runs = _run_evidence(scene_id)
+        runs = _run_evidence(scene_id, attempts)
         natural_rows = [row for row in natural_outcomes.values() if row.get("scene_id") == scene_id]
         natural_eligible = [row for row in natural_rows if row.get("outcome_supervision_eligible")]
         episodes = _episodes(scene_id)
@@ -160,7 +185,7 @@ def build():
         splits = sorted({str(meta.get("split", "UNASSIGNED")) for _, meta in eligible_episodes})
         front = side = closeup = ""
         has_video = False
-        for run in sorted(runs, key=lambda item: (OUT / "raw" / item["run_id"] / "summary.json").stat().st_mtime,
+        for run in sorted(runs, key=lambda item: (OUT / "raw" / item["run_id"]).stat().st_mtime,
                           reverse=True):
             folder, quality = _video(run["run_id"])
             if folder is None:
