@@ -2,15 +2,15 @@
 
 状态：进行中。原有 56 场景、冻结 FALCON ONNX、E1、V2 的 400 条数据与模型未改动。旧固定站位采集队列已停止；本记录中的 `natural_continuous_v4` 是 V3 内独立版本的动作适配入口，不是新场景矩阵。所有结果来自 RTX 5090 上的 Isaac 虚拟 G1。
 
-## 当前接续快照（2026-11-26 12:06 UTC）
+## 当前接续快照（2026-11-26 12:18 UTC）
 
-`v4_12_forward_stance_remaining42` 仍按原预算和固定源码串行运行。42 项中 **25 项已返回真实物理摘要，第 26 项 `BI_D_DAMPING_HIGH` 正在接近阶段，另有 16 项尚未启动**。`BI_D_STRETCH_HIGH` 已完成 49,245 步，绕行到达目标；双手布料交互邻域候选样本为 7,538 / 9,223，实测 STOP 后双手回撤约 136.9 / 133.3 mm。该运行无硬停止、Native USD 已重开，三视角视频已通过解码质量检查；不因运动完成或接触样本生成通行标签。
+`v4_12_forward_stance_remaining42` 仍按原预算和固定源码串行运行。42 项中 **26 项已返回真实物理摘要，第 27 项 `BI_D_FRICTION_HIGH` 正在接近阶段，另有 15 项尚未启动**。`BI_D_DAMPING_HIGH` 已完成 48,393 步并绕行到达目标；双手布料交互邻域候选样本为 6,985 / 8,832，实测 STOP 后双手回撤约 142.8 / 134.9 mm。该运行无硬停止、Native USD 已重开，三视角视频 2,420 帧/视角且零黑帧；不因运动完成或接触样本生成通行标签。
 
-截至本快照，25 次物理主运行合计 **908,739 步**：19 项为 `V4_MOTION_DIAGNOSTIC_PASS`，4 项按物理保护停止，2 项在零物理步附近技术失败。已有 **23/25** 个运行的视频通过质量检查；两个零步技术失败没有可靠物理回放源。该队列新增完整左右结果监督 episode 为 **0**；原有 3 条候选、冻结划分和 V3 M0–M6 训练状态均未变化，训练数仍为 **0**。
+截至本快照，26 次物理主运行合计 **957,132 步**：20 项为 `V4_MOTION_DIAGNOSTIC_PASS`，4 项按物理保护停止，2 项在零物理步附近技术失败。已有 **24/26** 个运行的视频通过质量检查；两个零步技术失败没有可靠物理回放源。该队列新增完整左右结果监督 episode 为 **0**；全局自然双手候选仍为 P=1/B=2，冻结划分及 V3 M0–M6 新训练仍为 **0**。
 
 保护停止包括 2 个 `JOINT_VELOCITY_LIMIT`、1 个 `CLOTH_NUMERICAL_OR_ATTACHMENT_LIMIT`、1 个 `NATIVE_CLOTH_ENVELOPE_UNVERIFIED`；门槛和关节速度上限均未提高。PVC 条片失败已定位到实际初态/attachment 限制，以及零样本时遥测汇总数组形状错误；重叠 PVC 没有可用步进记录。两者均保留为技术失败，不赋阻挡标签，后续需在独立版本修复并单独登记重试。4 cm 隐藏墙的包络事件仍为保守的“无法认证”，不得称为确定穿透或物理通过。
 
-56 行机器索引当前列出 **30 个**有解码视频的场景和 61 组视频目录；覆盖来自多个自然动作诊断版本，不代表对应场景全部通过物理门禁。最新全局 checkpoint 汇总 230 次运行、2,729,477 个已报告物理步、40 条历史 episode 元数据；自然双手候选仍为 P=1/B=2、V3 新训练为 0。见 [56 场景索引](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/SCENE56_COVERAGE_AND_VIDEO_INDEX.csv)、[进度 checkpoint](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/PROGRESS_CHECKPOINT.json) 和 [自然动作证据清单](NATURAL_EXECUTION_EVIDENCE_2026-11-26.json)。
+56 行机器索引当前列出 **31 个**有解码视频的场景和 62 组视频目录；覆盖来自多个自然动作诊断版本，不代表对应场景全部通过物理门禁。最新全局 checkpoint 汇总 231 次运行、2,777,870 个已报告物理步、40 条历史 episode 元数据；自然双手候选仍为 P=1/B=2、V3 新训练为 0。见 [56 场景索引](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/SCENE56_COVERAGE_AND_VIDEO_INDEX.csv)、[进度 checkpoint](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/PROGRESS_CHECKPOINT.json) 和 [自然动作证据清单](NATURAL_EXECUTION_EVIDENCE_2026-11-26.json)。
 
 ## 历史工程回归快照
 
