@@ -1,6 +1,6 @@
 {
   "schema": "SIM5090_NATURAL_EXECUTION_COMPLETED_EVIDENCE_V1",
-  "created_at_utc": "2026-11-26T08:02:23.946242+00:00",
+  "created_at_utc": "2026-11-26T08:24:27.804200+00:00",
   "research_complete": false,
   "new_motion_profile": "natural_continuous_v4 within SIM5090 V3",
   "scope": "Completed physical evidence only. Different engineering profiles remain distinct; no formal split/training claim.",
@@ -235,9 +235,24 @@
       "sha256": "671bf96597237838e86bd7cd7b4be743c4a14e0267b4a049e55606b2c0d85c99"
     },
     {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_13_natural_supervision/detached_cpu_handoff_v1.json",
+      "bytes": 286,
+      "sha256": "8f39aced5839a72cb440a558125d6909e31cf62459b94ccafa0cad355898f069"
+    },
+    {
       "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_14_causal_representative_videos/budget_registration_v1.json",
       "bytes": 2310,
       "sha256": "a27c556b0929046d2fac9f0e8fc9f42f7533dc1310383e93e2a5325088c4074f"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/actual_bi_a01_basic_cloth_stop_retract_telemetry_v2.json",
+      "bytes": 1783,
+      "sha256": "4a3c2691f998821c4a491167d8cf9a948e93afed00dc493bbea0514d504aa4e1"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/actual_bi_b_wall_06cm_stop_retract_telemetry_v2.json",
+      "bytes": 1781,
+      "sha256": "6143017c981bd8dba117e881d0272be8fce9021a0ff768aa64c221d4dd349439"
     },
     {
       "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/actual_forward_stance_causal_video_qa/composite_video_quality.json",
@@ -565,6 +580,61 @@
       "sha256": "08af93cdba1d61020aa3538556db151d7a1b213c0097b7f4874a0b8726fc46f8"
     },
     {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_B_WALL_04CM_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/effective_scene.json",
+      "bytes": 2857,
+      "sha256": "02500ae03b33c4fb44d4f48d7e53b3cd932225b213ce2b6172e5361d3d58fc7f"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_B_WALL_04CM_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/online_native_cloth_guard.json",
+      "bytes": 670,
+      "sha256": "ef9e140a7175a6026fadb843e123c7ee760c8e9fa6c0238eb387ba9134cc2a98"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_B_WALL_04CM_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/run_config.json",
+      "bytes": 4455,
+      "sha256": "1ba865ff8da4fcfffd60b3fe83b89385b50d89f3a06cbdc27888715c48ae4f5d"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_B_WALL_04CM_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/summary.json",
+      "bytes": 15531,
+      "sha256": "18c4e81c3225f1cf764f9dcb450b42049b068195063492652a86c49888bb93aa"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_B_WALL_04CM_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/synchronized_bilateral_diagnostic.npz",
+      "bytes": 39211811,
+      "sha256": "341a58d6db13afb5266ce539751f9e8be1019047a2b045d2ba20858efa5ee68a"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_B_WALL_06CM_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/effective_scene.json",
+      "bytes": 2857,
+      "sha256": "dce74328e5ba99ff4beac17b2823f7e54c4a96ff3c4c74abe15e6a615d64e4eb"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_B_WALL_06CM_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/online_native_cloth_guard.json",
+      "bytes": 418,
+      "sha256": "acd22d1d3683a60d333e8610a9beb93e43f1b391fe8e553fa8f2a0bafdb0c150"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_B_WALL_06CM_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/resource_telemetry.json",
+      "bytes": 26694,
+      "sha256": "0737213432a05bb126c44c5d57710fd4ccdfc0e84dc74c07fe68fc56b91e9cb2"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_B_WALL_06CM_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/run_config.json",
+      "bytes": 4455,
+      "sha256": "56b79e5f38bf21244d301ccc8500380540f75ca68fb5e9e04cbaa57a35976119"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_B_WALL_06CM_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/summary.json",
+      "bytes": 17612,
+      "sha256": "791a7eb9738bdb984c5e6c81de334759c0b33387b68c0466b5e8b9f18a0c2414"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_B_WALL_06CM_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283/synchronized_bilateral_diagnostic.npz",
+      "bytes": 72297607,
+      "sha256": "eac8825cf4ce2c91bbeb7e9f727158cfd967b3aeee923442935d033fed36a55e"
+    },
+    {
       "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_A01_BASIC_CLOTH_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_rendere9108d2f/video_quality.json",
       "bytes": 434511,
       "sha256": "caeaafedf7bebf1bba3a482d01f382239da77e5ecd695c37da46d388d8a67aab"
@@ -583,6 +653,16 @@
       "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_B_WALL_02CM_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_rendere9108d2f/video_quality.json",
       "bytes": 207023,
       "sha256": "139a3592a2cd2dcb598358c09b10967078789a0fc644854752b8e71c6856699c"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_B_WALL_04CM_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_rendere9108d2f/video_quality.json",
+      "bytes": 211610,
+      "sha256": "04f6e2c594de5b6d906c5b433061564a8af20037aa16990f2b798955f6b4f8c4"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_B_WALL_06CM_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_rendere9108d2f/video_quality.json",
+      "bytes": 392075,
+      "sha256": "a845b2612f1aba1c060af6cd1265ae60d8f52c756b8ee1dd4a2e80ddf267518e"
     },
     {
       "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_B_WALL_08CM_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_rendere9108d2f/video_quality.json",
@@ -613,6 +693,11 @@
       "path": "scripts/round4070_g/audit_sim5090_natural_candidate_extended.py",
       "bytes": 10103,
       "sha256": "1dfa7645641e9e90a5e80a421bded271061a6417d25fed1cc13780640b92f0da"
+    },
+    {
+      "path": "scripts/round4070_g/audit_sim5090_natural_retract.py",
+      "bytes": 4806,
+      "sha256": "9990b2653259780988689ec80f68ded642abd3910ea661a202d807cca2e75027"
     },
     {
       "path": "scripts/round4070_g/export_sim5090_v4_diagnostic_history.py",
@@ -657,5 +742,76 @@
     "queue": "v4_12_forward_stance_remaining42",
     "actual_first_scene": "BI_B_WALL_04CM",
     "completed_prior_physics_repeated": false
-  }
+  },
+  "completed_new_coverage_attempts": [
+    {
+      "attempt": {
+        "run_id": "BI_B_WALL_04CM_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283",
+        "raw_path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_B_WALL_04CM_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283",
+        "mode": "physics",
+        "return_code": 1,
+        "timed_out": false,
+        "wall_seconds": 326.44658970832825,
+        "status": "V4_MOTION_INCOMPLETE",
+        "hard_stop": "NATIVE_CLOTH_ENVELOPE_UNVERIFIED",
+        "stop_reason": "BOUNDED_CONTINUOUS_EXPLORATION_STOP",
+        "physics_steps": 24152,
+        "maximum_depth_each_hand_m": [
+          -0.11303472518920898,
+          -0.1206512451171875
+        ],
+        "retract_return_verified": false,
+        "native_usd_reopen_status": "REOPENED",
+        "formal_episode": false,
+        "video": {
+          "status": "PASS",
+          "return_code": 0,
+          "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_B_WALL_04CM_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_rendere9108d2f",
+          "renderer_sha256": "e9108d2f857543cc08f9651bfc896f2dc436762f0ae06ad390c88de5d0632815",
+          "quality_sha256": "04f6e2c594de5b6d906c5b433061564a8af20037aa16990f2b798955f6b4f8c4"
+        }
+      },
+      "online_guard_failures": [
+        {
+          "step": 24152,
+          "body": "left_rubber_hand",
+          "face": 703,
+          "status": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+          "inner_witness_clearance_m": 0.00510977030774315
+        }
+      ],
+      "labels": "UNKNOWN_NOT_ADMITTED"
+    },
+    {
+      "attempt": {
+        "run_id": "BI_B_WALL_06CM_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283",
+        "raw_path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_B_WALL_06CM_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283",
+        "mode": "physics",
+        "return_code": 0,
+        "timed_out": false,
+        "wall_seconds": 609.2569777965546,
+        "status": "V4_MOTION_DIAGNOSTIC_PASS",
+        "hard_stop": null,
+        "stop_reason": "FOLLOWUP_PROGRESS_NOT_CERTIFIED",
+        "physics_steps": 44895,
+        "maximum_depth_each_hand_m": [
+          -0.09278202056884766,
+          -0.09985923767089844
+        ],
+        "retract_return_verified": false,
+        "native_usd_reopen_status": "REOPENED",
+        "formal_episode": false,
+        "video": {
+          "status": "PASS",
+          "return_code": 0,
+          "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_B_WALL_06CM_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_rendere9108d2f",
+          "renderer_sha256": "e9108d2f857543cc08f9651bfc896f2dc436762f0ae06ad390c88de5d0632815",
+          "quality_sha256": "a845b2612f1aba1c060af6cd1265ae60d8f52c756b8ee1dd4a2e80ddf267518e"
+        }
+      },
+      "labels": "PENDING_INDEPENDENT_LEFT_RIGHT_ACTIONS"
+    }
+  ],
+  "actual_new_profile_completed_main_physics_steps": 143763,
+  "actual_new_profile_completed_main_launches": 4
 }
