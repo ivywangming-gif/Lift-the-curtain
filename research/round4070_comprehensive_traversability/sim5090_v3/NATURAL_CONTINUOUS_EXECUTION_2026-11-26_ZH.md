@@ -56,6 +56,13 @@
 
 `v4_12_forward_stance_remaining42` 已完成两项实际尝试，目前运行右侧镜像固定帘幕，其他条件继续按原串行队列推进。后续候选验证等待器已保存为独立会话，只在主队列完成后使用健康、已建立交互的真实源执行左右动作。2120 条、独立配置划分、完整 M0–M6 比较尚未完成，不因本批视频/初筛完成而宣布研究完成。
 
+**右侧镜像固定帘幕完成直接通过。** 该条件实际执行 **28,308 步**，`PASSAGE_POINTGOAL_REACHED`、无硬停止：双手维持胸部前伸并与帘幕交互，随后身体穿过障碍，到达后方约 2 m 目标后才收臂。首次判断前左右局部形变邻域候选样本 **189 / 158**，两手连续探索的世界系前进 **415.0 / 386.6 mm**，FK 深度约 **99.6 / 78.4 mm**。11,192 次采样几何检查、647 次窄相检查通过；采样 GPU/RSS 峰值 5063 / 4094.2 MiB。主运行通过不替代独立左右候选标签，因此监督候选总数仍为 3。
+
+- [右侧镜像固定：完整侧面视频](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_C_RIGHT_EDGE_FIXED_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_rendere9108d2f/side.mp4)
+- [右侧镜像固定：完整正面视频](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_C_RIGHT_EDGE_FIXED_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_rendere9108d2f/front.mp4)
+
+三路各 **1416 帧、141.6 秒、10 Hz、零黑帧**，已完整解码并查看接触/通过/终点帧。当前新标注视频共覆盖 **10 个自然动作场景、30 路视角**，包含 2/4 cm 条件的保护失败诊断，不能把视频覆盖数当作物理有效场景数。当前 .30 m 参数批次完成 **5 个主运行 / 172,071 个物理步**、控制左右后续 **4 次 / 18,864 步**。42 场景队列完成 3 项，三角固定（缺左下角）已启动；其余条件继续执行。
+
 当前顺序为 **两次真实控制及视频 → 控制场景的独立左右实际后续动作 → 原 42 场景物理初筛及三视角视频 → 各健康、真实交互源的独立左右标签动作**。控制后续最多新增 4 次/70,400 步；主增量总上限 48 次/2,710,400 步，其中 44 次的未花费物理额度来自上述零启动参数拒绝批次，只净增加 4 次。未执行的 42 项原预算仍按 SHA256 转移，旧 V5/V6 账本从未重置。随后 84 个候选分支是同一份汇总预留的子分配，不重复相加；上一监督等待器没有启动任何候选，其额度完整转移。单场景技术失败隔离，资源问题全局停止。
 
 四个门仍需实际门碰撞保护和状态记录；移动支撑缺少完整动态支撑历史时仍明确拒绝伪造回放；三项真实材料缺失保持缺失。[当前主接续](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_12_validated_parameter_repair/state.json)、[后续真实监督接续](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_13_natural_supervision/state.json)、[最新 checkpoint](../../../outputs/round4070_comprehensive_traversability/sim5090_v3/PROGRESS_CHECKPOINT.json)保存实际任务与状态。主接续恢复命令（已有活动进程时不重复启动）：
