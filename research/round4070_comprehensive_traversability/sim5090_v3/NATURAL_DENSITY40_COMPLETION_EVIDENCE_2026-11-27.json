@@ -1,0 +1,162 @@
+{
+  "schema": "SIM5090_V3_NATURAL_DENSITY40_COMPLETION_EVIDENCE_V1",
+  "captured_at_utc": "2026-11-27T15:20:08Z",
+  "branch": "codex/round4070-g-5090",
+  "prior_code_head": "2f0ccc9",
+  "scope": "Existing SIM5090 V3/V4 natural continuous density increment only; this is not a claim that the study is complete.",
+  "execution": {
+    "state_path": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_16_natural_density_increment/state.json",
+    "state_sha256": "bb26447fa510e0ecc461cca116d3bb35041bb9372c951e7f738743a93fd60e5f",
+    "terminal_status": "DENSITY_INCREMENT_RETURNED_RESEARCH_NOT_COMPLETE",
+    "completed_main_and_outcome_jobs": 40,
+    "remaining_jobs": 0,
+    "scene_ids": [
+      "BI_A01_BASIC_CLOTH",
+      "BI_B_WALL_02CM",
+      "BI_B_WALL_06CM",
+      "BI_B_WALL_08CM",
+      "BI_C_LEFT_EDGE_FIXED",
+      "BI_C_RIGHT_EDGE_FIXED",
+      "BI_D_DAMPING_HIGH",
+      "BI_D_DENSITY_HIGH",
+      "BI_E_OPEN_MESH_PROXY",
+      "BI_E_PVC_WIDTH_VARIANT"
+    ],
+    "physical_configuration_groups": 20,
+    "initial_condition_seeds": [21, 22],
+    "main_status_counts": {
+      "V4_MOTION_DIAGNOSTIC_PASS": 37,
+      "V4_MOTION_INCOMPLETE": 3
+    },
+    "main_protection_stops": [
+      {
+        "scene_id": "BI_B_WALL_06CM",
+        "density_multiplier": 0.9,
+        "seed": 22,
+        "reason": "NATIVE_CLOTH_ENVELOPE_UNVERIFIED"
+      },
+      {
+        "scene_id": "BI_A01_BASIC_CLOTH",
+        "density_multiplier": 1.1,
+        "seed": 21,
+        "reason": "JOINT_VELOCITY_LIMIT"
+      },
+      {
+        "scene_id": "BI_B_WALL_08CM",
+        "density_multiplier": 0.9,
+        "seed": 22,
+        "reason": "NATIVE_CLOTH_ENVELOPE_UNVERIFIED"
+      }
+    ],
+    "candidate_launches": 74,
+    "candidate_outcome_pairs": 37,
+    "candidate_rows_unknown": 12,
+    "additional_candidate_protection_stops": {
+      "JOINT_VELOCITY_LIMIT": 1,
+      "NATIVE_CLOTH_ENVELOPE_UNVERIFIED": 2
+    },
+    "high_damping_outcomes": {
+      "main_runs": 4,
+      "all_candidate_labels": "LABEL_UNKNOWN",
+      "admitted_to_supervised_dataset": 0
+    },
+    "physics_steps": {
+      "main": 1688933,
+      "candidate": 324860,
+      "combined": 2013793,
+      "registered_maximum": 3808000,
+      "remaining_registered_steps": 1794207,
+      "launches_combined": 114,
+      "registered_maximum_launches": 120
+    },
+    "resource_telemetry": {
+      "main_run_samples": 8464,
+      "telemetry_files": 40,
+      "peak_gpu_mib": 5063.0,
+      "peak_rss_mib": 5598.578125,
+      "minimum_available_ram_mib": 30526.71875,
+      "global_resource_stop": false
+    },
+    "budget_registration_path": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_16_natural_density_increment/budget_registration_v1.json",
+    "budget_registration_sha256": "5f26e07cc7f2eb0642aed3753381da9953febcdb3c309e220f80e9906c2c2150",
+    "legacy_ledgers_reset": false
+  },
+  "supervised_cohort": {
+    "state_path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_density_dataset_v1/state.json",
+    "state_sha256": "ba8172d88672207b70944600cf7fc850b1432715bbe87e6f54497c45ec9807fc",
+    "cohort_path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_density_dataset_v1/cohorts/a73edd376cfcd907c841f79fd1a401005364b959b63843af88c5619bdaa8f305.json",
+    "cohort_sha256": "a73edd376cfcd907c841f79fd1a401005364b959b63843af88c5619bdaa8f305",
+    "eligible_episodes": 23,
+    "physical_configurations": 14,
+    "overall_labels": {
+      "PASSABLE": 14,
+      "BLOCKED": 9
+    },
+    "split_episode_counts": {
+      "train": 13,
+      "calibration": 4,
+      "validation": 2,
+      "confirmation": 2,
+      "test": 2
+    },
+    "collection_finished": true,
+    "research_complete": false,
+    "test_model_predictions_opened": false
+  },
+  "videos": [
+    {
+      "scene_id": "BI_D_DAMPING_HIGH",
+      "density_multiplier": 0.9,
+      "seed": 21,
+      "quality_path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_D_DAMPING_HIGH_s0021_cfgc878b9e7_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec8a504782_render44b893e0/video_quality.json",
+      "quality_sha256": "61c2f2dbc5838d7bc1c5dca94cf06d54ef3a81963b2a8d443638c239757c61a2",
+      "resolution": "1280x720",
+      "fps": 10,
+      "frames_per_view": 2442,
+      "views": ["front", "side", "hand_closeup"],
+      "black_frames_per_view": 0,
+      "decode_pass": true,
+      "mp4_sha256": {
+        "front": "aa8d2eb36fffedb2594ed1ffa36869016e5a30f406e7803477209b088d5cfaf5",
+        "side": "31ae86943909ca82bf8aa51886f7b253e4bbce53216fc0d08f4dc69a18526801",
+        "hand_closeup": "70dac67f2257779d202b4b5af595009e0c3312261bb6de8dd8a1e306ebfb4209"
+      }
+    },
+    {
+      "scene_id": "BI_D_DAMPING_HIGH",
+      "density_multiplier": 1.1,
+      "seed": 21,
+      "quality_path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_D_DAMPING_HIGH_s0021_cfg928683b6_naturalv4_d500_h1050_e030_a120_p120_src8c392971_execf8fcd1a5_render44b893e0/video_quality.json",
+      "quality_sha256": "281a673fa8c5b1d8b2ca6a926b643a6299b198a43ca087e5e75e3f1005aeb012",
+      "resolution": "1280x720",
+      "fps": 10,
+      "frames_per_view": 2405,
+      "views": ["front", "side", "hand_closeup"],
+      "black_frames_per_view": 0,
+      "decode_pass": true,
+      "physics_steps_advanced_during_render": 0
+    }
+  ],
+  "learning": {
+    "m1_train_only_status": "EXPLORATORY_TRAIN_ONLY_BATCH_COMPLETE_NOT_METHOD_COMPARISON",
+    "training_manifest_sha256": "2a594959fd80085b6329c2053814388640d58508bad74034dae023c5f3717bb5",
+    "training_cohort_sha256": "553674f09274d520cc44301e5463c627e71f19684c8cb35ed8d84e4c8a2ec7ed",
+    "training_episodes": 13,
+    "physical_groups": 8,
+    "fits": 10,
+    "seeds_per_architecture": 5,
+    "epochs_per_fit": 80,
+    "validation_prediction_path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_learning/m1_density20_validation_v1/validation_predictions.json",
+    "validation_prediction_sha256": "74e11670e42405337df6460f7f92bd6e90e448559dd5a38cbd6b68c37501f1c3",
+    "validation_episodes": 2,
+    "calibration_threshold_fitted": false,
+    "test_observations_opened": false,
+    "M0_M6_comparison_complete": false
+  },
+  "global_progress_checkpoint": {
+    "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/PROGRESS_CHECKPOINT.json",
+    "sha256": "bc809314aec6dc3f248bdc35adba912dc8c9e794b6d6c4bf9dfe8b5fcaa02cb3"
+  },
+  "raw_trials_committed": false,
+  "git_push_performed": false
+}
