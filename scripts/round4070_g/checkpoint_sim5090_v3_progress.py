@@ -293,6 +293,30 @@ def build():
         if held['status'] not in ('ARMS_HELD_BATCH_FINISHED_RESEARCH_NOT_COMPLETE',
                 'GLOBAL_RESOURCE_STOP', 'PINNED_SOURCE_CHANGED', 'INTERRUPTED_RAW_PRESERVED'):
             next_command = held['exact_resume_command']
+    density_execution = None
+    density_path = OUT/'continuations/v4_16_natural_density_increment/state.json'
+    if density_path.exists():
+        density = read(density_path)
+        density_budget_path = density_path.parent/'budget_registration_v1.json'
+        density_budget = read(density_budget_path)
+        sources_match = all((ROOT/name).exists() and sha(ROOT/name) == digest
+            for name, digest in density_budget['source_sha256'].items())
+        density_execution = dict(path=str(density_path.relative_to(ROOT)), sha256=sha(density_path),
+            status=density['status'], sources_match=sources_match,
+            completed_main_and_outcome_jobs=len(density.get('completed', [])),
+            remaining_jobs=len(density.get('remaining', [])),
+            budget_sha256=sha(density_budget_path),
+            exact_resume_command=density['exact_resume_command'])
+        if sources_match and density['status'] not in (
+                'DENSITY_INCREMENT_RETURNED_RESEARCH_NOT_COMPLETE', 'GLOBAL_RESOURCE_STOP',
+                'PINNED_SOURCE_CHANGED', 'PHYSICAL_CONFIG_CHANGED', 'EXECUTOR_RECOVERY_REQUIRED'):
+            next_command = density['exact_resume_command']
+    density_dataset = None
+    density_data_path = OUT/'natural_density_dataset_v1/state.json'
+    if density_data_path.exists():
+        density_dataset = read(density_data_path)
+        if sha(ROOT/density_dataset['cohort']) != density_dataset['cohort_sha256']:
+            raise ValueError('Natural density dataset checkpoint integrity mismatch')
     checkpoint = {
         "schema": "SIM5090_V3_PROGRESS_CHECKPOINT_V1",
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -375,6 +399,8 @@ def build():
         "next_exact_resume_command": next_command,
         "natural_recovery_orchestrations": orchestrations,
         "natural_supervision_continuations": supervision_states,
+        "natural_density_execution": density_execution,
+        "natural_density_supervised_dataset": density_dataset,
         "active_serial_priority_window": priority_window,
         "serial_priority_window_history": priority_windows,
         "actual_recorded_video_continuations": video_continuations,

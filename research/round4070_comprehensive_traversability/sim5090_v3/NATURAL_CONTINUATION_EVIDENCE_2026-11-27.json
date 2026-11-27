@@ -1,6 +1,6 @@
 {
   "schema": "SIM5090_ACTUAL_NATURAL_CONTINUATION_EVIDENCE_20261127_V1",
-  "captured_at_hong_kong": "2026-11-27T13:35:16.306568+08:00",
+  "captured_at_hong_kong": "2026-11-27T13:50:28.715295+08:00",
   "research_complete": false,
   "completed42": {
     "state": {
@@ -257,12 +257,105 @@
     "designed_main_runs": 40,
     "maximum_total_new_launches": 120,
     "maximum_total_new_steps": 3808000,
-    "actual_main_launches_started": 1,
-    "actual_completed_main_runs": 0,
+    "actual_main_launches_started": 2,
+    "actual_completed_main_runs": 1,
     "first_actual_parameter_readback": {
       "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_E_OPEN_MESH_PROXY_s0021_cfg452c958a_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec07e8d94f/native_physics_parameter_readback.json",
       "sha256": "59ba9fd8535b1cf8d35dbe5958600c07d3b66f5e385187ccf9897ae31798926c"
     },
-    "old_ledgers_reset": false
+    "old_ledgers_reset": false,
+    "actual_completed_main_steps": 52063,
+    "actual_completed_candidate_launches": 2,
+    "actual_completed_candidate_steps": 6579,
+    "new_verified_supervised_episodes": 1,
+    "dataset": {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_density_dataset_v1/cohorts/712e442d89377dbe33913fbc862700f99df52545e348905794749150dbab6196.json",
+      "sha256": "712e442d89377dbe33913fbc862700f99df52545e348905794749150dbab6196"
+    },
+    "dataset_state_at_capture": {
+      "schema": "SIM5090_NATURAL_DENSITY_DATA_CHECKPOINT_V1",
+      "time_utc": "2026-11-27T05:47:21.974683+00:00",
+      "cohort": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_density_dataset_v1/cohorts/712e442d89377dbe33913fbc862700f99df52545e348905794749150dbab6196.json",
+      "cohort_sha256": "712e442d89377dbe33913fbc862700f99df52545e348905794749150dbab6196",
+      "eligible_episodes": 1,
+      "physical_configurations": 1,
+      "labels": {
+        "PASSABLE": 1
+      },
+      "split_episode_counts": {
+        "train": 1
+      },
+      "collection_finished": false,
+      "research_complete": false
+    },
+    "first_complete_paired_evidence": {
+      "outcome_state": {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_16_density_000_1c3506e8_s21_outcomes/state.json",
+        "sha256": "02f54b88bbeee45ff8f655534e01d47fc3adb3744cb4c0d248528cdcef55054c"
+      },
+      "labels": {
+        "left": "PASSABLE",
+        "right": "PASSABLE",
+        "overall": "PASSABLE"
+      },
+      "source_run": "BI_E_OPEN_MESH_PROXY_s0021_cfg452c958a_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec07e8d94f",
+      "video_quality": {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_E_OPEN_MESH_PROXY_s0021_cfg452c958a_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec07e8d94f_render44b893e0/video_quality.json",
+        "sha256": "bff7412bd6d2329933f272671d1e8fc6ac48042d2c3a4c7356f5e2194d1e4221"
+      },
+      "views": {
+        "front": {
+          "frames_written": 2604,
+          "black_frames": 0,
+          "minimum_std": 45.308623177326474,
+          "decoded_frames": 2604,
+          "decoded_black_frames": 0,
+          "pass_decode": true,
+          "mp4_sha256": "24e2248d85a7b69c1ee98849c419bf1bfe5f78267cf285805b0d851e0f7be7a0"
+        },
+        "side": {
+          "frames_written": 2604,
+          "black_frames": 0,
+          "minimum_std": 53.533246554607715,
+          "decoded_frames": 2604,
+          "decoded_black_frames": 0,
+          "pass_decode": true,
+          "mp4_sha256": "b776f86d03994d44175351964b491f9bdd49de78e75e9e629a6dc998ea57749a"
+        },
+        "hand_closeup": {
+          "frames_written": 2604,
+          "black_frames": 0,
+          "minimum_std": 50.73388039454618,
+          "decoded_frames": 2604,
+          "decoded_black_frames": 0,
+          "pass_decode": true,
+          "mp4_sha256": "4d0baf6cc5a062b9e3b00615dd7eb985aac1182b8cd061dc2b0e358a1b5f7f2a"
+        }
+      },
+      "independent_audits": {
+        "left": {
+          "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_E_OPEN_MESH_PROXY_s0021_cfg452c958a_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec07e8d94f_left_held_src71e2ca5d/candidate_outcome_audit.json",
+          "sha256": "52b7cbddde828a0abba26803b1f4df4c3b411787074dd56f42b25778bcde9d9e",
+          "supplemental_certificate": null
+        },
+        "right": {
+          "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_E_OPEN_MESH_PROXY_s0021_cfg452c958a_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec07e8d94f_right_held_src71e2ca5d/candidate_outcome_audit.json",
+          "sha256": "45c4fbee5c7d876bf7f2c97bca4a74c1ba23d31a2a7b6f8b87b744c80cf961a5",
+          "supplemental_certificate": null
+        }
+      }
+    },
+    "data_indexer_source": {
+      "path": "scripts/round4070_g/checkpoint_sim5090_natural_density_data.py",
+      "sha256": "ff7e12bc670fafed8a354a41afceb76b0deb362cda66825e3bc5c5b2873e0707"
+    },
+    "progress_checkpoint": {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/PROGRESS_CHECKPOINT.json",
+      "sha256": "3df366116f3cd18fccdf2bdff3d4a24d0508920bfe35e173f917de921e662c39"
+    },
+    "first_completed_main_diagnostic": {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/completed42_and_supervision_20261127/first_density_actual_main_result_v1.json",
+      "sha256": "5fdd8ff5e6e802d82fdaf7b771c1ab5bb7de936f8c993b14f521670937e76d75"
+    }
   }
 }
