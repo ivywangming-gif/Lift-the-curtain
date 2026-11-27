@@ -1,0 +1,268 @@
+{
+  "schema": "SIM5090_ACTUAL_NATURAL_CONTINUATION_EVIDENCE_20261127_V1",
+  "captured_at_hong_kong": "2026-11-27T13:35:16.306568+08:00",
+  "research_complete": false,
+  "completed42": {
+    "state": {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/queues/v4_12_forward_stance_remaining42/state.json",
+      "sha256": "d46fd6af6390204692920b60e6e3ec068d663d1eef5463a909a84ff647106eae"
+    },
+    "attempts": 42,
+    "reported_steps": 1593334,
+    "status_counts": {
+      "V4_MOTION_INCOMPLETE": 5,
+      "V4_MOTION_DIAGNOSTIC_PASS": 33,
+      "TECHNICAL_FAILURE": 4
+    },
+    "video_status_counts": {
+      "PASS": 32,
+      "FAILED_WITHOUT_QUALITY": 7,
+      "NO_RELIABLE_REPLAY_SOURCE": 3
+    }
+  },
+  "supervised_candidates": {
+    "count": 6,
+    "labels": {
+      "BLOCKED": 3,
+      "PASSABLE": 3
+    },
+    "physical_groups": 6,
+    "formal_training_count": 0,
+    "rows": [
+      {
+        "source_run": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_A02_RIGID_BOARD_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2",
+        "scene_id": "BI_A02_RIGID_BOARD",
+        "labels": {
+          "left": "BLOCKED",
+          "right": "BLOCKED",
+          "overall": "BLOCKED"
+        },
+        "actual_candidate_branches": {
+          "left": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A02_RIGID_BOARD_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_left_src4467ff55_adapter9b3696e1_retry1",
+          "right": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A02_RIGID_BOARD_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_right_src4467ff55_adapter9b3696e1_retry1"
+        },
+        "physical_configuration_group_sha256": "7b8fe80dfba52c871a011c8933e95a55ef7723fc884bc5c55ad24a4e846863ff",
+        "prefix_physics_status": "NO_DEFORMABLE_SURFACE",
+        "diagnostic_history": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_diagnostic_histories/BI_A02_RIGID_BOARD_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2",
+        "fully_labeled_bimanual": true,
+        "outcome_supervision_eligible": true,
+        "training_admitted": false,
+        "split": "UNASSIGNED_CONFIGURATION_GROUP_SPLIT_REQUIRED",
+        "label_evidence_revision": "SIM5090_NATIVE_GLOBAL_WALL_STOP_CERTIFICATE_V1",
+        "new_certificates": {
+          "left": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A02_RIGID_BOARD_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_left_src4467ff55_adapter9b3696e1_retry1/candidate_wall_stop_certificate_v1.json",
+          "right": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A02_RIGID_BOARD_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_right_src4467ff55_adapter9b3696e1_retry1/candidate_wall_stop_certificate_v1.json"
+        }
+      },
+      {
+        "source_run": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_B_WALL_08CM_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2",
+        "scene_id": "BI_B_WALL_08CM",
+        "labels": {
+          "left": "BLOCKED",
+          "right": "BLOCKED",
+          "overall": "BLOCKED"
+        },
+        "actual_candidate_branches": {
+          "left": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_B_WALL_08CM_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_left_src4467ff55_adapter9b3696e1_retry1",
+          "right": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_B_WALL_08CM_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2_right_src4467ff55"
+        },
+        "physical_configuration_group_sha256": "2b90b695430bb00ba3b993a09f1f1f44ab7344abcd1fbd448830c35fd7cc7bc9",
+        "prefix_physics_status": "DISCRETE_200HZ_5MM_CLEAR",
+        "diagnostic_history": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_diagnostic_histories/BI_B_WALL_08CM_s0001_naturalv4_d500_h1050_e035_a120_p120_src5719ae8c_exec9b1cb3d2",
+        "fully_labeled_bimanual": true,
+        "outcome_supervision_eligible": true,
+        "training_admitted": false,
+        "split": "UNASSIGNED_CONFIGURATION_GROUP_SPLIT_REQUIRED"
+      },
+      {
+        "source_run": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_A03_EMPTY_CONTROL_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283",
+        "scene_id": "BI_A03_EMPTY_CONTROL",
+        "labels": {
+          "left": "PASSABLE",
+          "right": "PASSABLE",
+          "overall": "PASSABLE"
+        },
+        "actual_candidate_branches": {
+          "left": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A03_EMPTY_CONTROL_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_left_held_src71e2ca5d",
+          "right": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_A03_EMPTY_CONTROL_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_right_held_src71e2ca5d"
+        },
+        "physical_configuration_group_sha256": "80dddfb61a1c1cfcd5ed3ebc013fa7b6d7807bacb1ed8bb2143e6cdf7b2e9abd",
+        "prefix_physics_status": "NO_DEFORMABLE_SURFACE",
+        "diagnostic_history": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_diagnostic_histories/BI_A03_EMPTY_CONTROL_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283",
+        "fully_labeled_bimanual": true,
+        "outcome_supervision_eligible": true,
+        "training_admitted": false,
+        "split": "UNASSIGNED_CONFIGURATION_GROUP_SPLIT_REQUIRED",
+        "outcome_action_profile_id": "SIM5090_NATURAL_CANDIDATE_ARMS_HELD_V1"
+      },
+      {
+        "source_run": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_B_WALL_06CM_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283",
+        "scene_id": "BI_B_WALL_06CM",
+        "labels": {
+          "left": "BLOCKED",
+          "right": "BLOCKED",
+          "overall": "BLOCKED"
+        },
+        "actual_candidate_branches": {
+          "left": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_B_WALL_06CM_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_left_held_src71e2ca5d",
+          "right": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_B_WALL_06CM_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_right_held_src71e2ca5d"
+        },
+        "physical_configuration_group_sha256": "a15f887d09473d58288460a5ffbb5bd2764774d2ac56324aca59b278578be22a",
+        "prefix_physics_status": "DISCRETE_200HZ_5MM_CLEAR",
+        "diagnostic_history": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_diagnostic_histories/BI_B_WALL_06CM_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283",
+        "fully_labeled_bimanual": true,
+        "outcome_supervision_eligible": true,
+        "training_admitted": false,
+        "split": "UNASSIGNED_CONFIGURATION_GROUP_SPLIT_REQUIRED",
+        "outcome_action_profile_id": "SIM5090_NATURAL_CANDIDATE_ARMS_HELD_V1"
+      },
+      {
+        "source_run": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_E_OPEN_MESH_PROXY_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283",
+        "scene_id": "BI_E_OPEN_MESH_PROXY",
+        "labels": {
+          "left": "PASSABLE",
+          "right": "PASSABLE",
+          "overall": "PASSABLE"
+        },
+        "actual_candidate_branches": {
+          "left": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_E_OPEN_MESH_PROXY_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_left_held_src71e2ca5d",
+          "right": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_E_OPEN_MESH_PROXY_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_right_held_src71e2ca5d"
+        },
+        "physical_configuration_group_sha256": "e2bd59276283c2fd5eb567da7e33f1031c37ee95d2c006e2b5418ff8356ac4e9",
+        "prefix_physics_status": "DISCRETE_200HZ_5MM_CLEAR",
+        "diagnostic_history": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_diagnostic_histories/BI_E_OPEN_MESH_PROXY_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283",
+        "fully_labeled_bimanual": true,
+        "outcome_supervision_eligible": true,
+        "training_admitted": false,
+        "split": "UNASSIGNED_CONFIGURATION_GROUP_SPLIT_REQUIRED",
+        "outcome_action_profile_id": "SIM5090_NATURAL_CANDIDATE_ARMS_HELD_V1"
+      },
+      {
+        "source_run": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_E_PVC_WIDTH_VARIANT_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283",
+        "scene_id": "BI_E_PVC_WIDTH_VARIANT",
+        "labels": {
+          "left": "PASSABLE",
+          "right": "PASSABLE",
+          "overall": "PASSABLE"
+        },
+        "actual_candidate_branches": {
+          "left": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_E_PVC_WIDTH_VARIANT_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_left_held_src71e2ca5d",
+          "right": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_E_PVC_WIDTH_VARIANT_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283_right_held_src71e2ca5d"
+        },
+        "physical_configuration_group_sha256": "171c7ba6bf60bdce2896f473b1f3bac1408607a7934169df30421788740f2bfe",
+        "prefix_physics_status": "DISCRETE_200HZ_5MM_CLEAR",
+        "diagnostic_history": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_diagnostic_histories/BI_E_PVC_WIDTH_VARIANT_s0001_naturalv4_d500_h1050_e030_a120_p120_src9d500e84_execf30d6283",
+        "fully_labeled_bimanual": true,
+        "outcome_supervision_eligible": true,
+        "training_admitted": false,
+        "split": "UNASSIGNED_CONFIGURATION_GROUP_SPLIT_REQUIRED",
+        "outcome_action_profile_id": "SIM5090_NATURAL_CANDIDATE_ARMS_HELD_V1"
+      }
+    ]
+  },
+  "recording_regressions": [
+    {
+      "scene_id": "BI_D_HEM_MASS",
+      "physics_steps": 45557,
+      "status": "V4_MOTION_DIAGNOSTIC_PASS",
+      "hard_stop": null,
+      "video_quality": {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_D_HEM_MASS_s0002_naturalv4_d500_h1050_e030_a120_p120_src8c392971_execefe35701_render44b893e0/video_quality.json",
+        "sha256": "4646ec5e6fc2a3a8e3bca4157d2606834122f5c45c98436838ac4dd69ef21f14"
+      },
+      "same_tick_dynamic_scene_replayed": true,
+      "moving_scene_paths": [
+        "/World/Bimanual/sheet_00/Sheet_HemMass_800",
+        "/World/Bimanual/sheet_00/Sheet_HemMass_812",
+        "/World/Bimanual/sheet_00/Sheet_HemMass_824"
+      ],
+      "files": [
+        {
+          "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_D_HEM_MASS_s0002_naturalv4_d500_h1050_e030_a120_p120_src8c392971_execefe35701/run_config.json",
+          "sha256": "c1dfb19b01f1097afaaa76aeba76e37ca2404dd4ad1b6e1c65845ccc2967837a"
+        },
+        {
+          "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_D_HEM_MASS_s0002_naturalv4_d500_h1050_e030_a120_p120_src8c392971_execefe35701/summary.json",
+          "sha256": "42e70af350892c972265e425d887e26f0a3bc51399ad9fe254f8daf8c4c9ca66"
+        },
+        {
+          "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_D_HEM_MASS_s0002_naturalv4_d500_h1050_e030_a120_p120_src8c392971_execefe35701/native_usd_reopen.json",
+          "sha256": "f72038fd76293b05ec4c0788b8ab60f301591265657ba21ddf9bffc62af6f5f3"
+        }
+      ]
+    },
+    {
+      "scene_id": "BI_E_PVC_INDEPENDENT_PROXY",
+      "physics_steps": 37445,
+      "status": "V4_MOTION_INCOMPLETE",
+      "hard_stop": "V4_WITHDRAWAL_TIMEOUT",
+      "video_quality": {
+        "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/videos_v4/BI_E_PVC_INDEPENDENT_PROXY_s0002_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec2e2dcc6e_render44b893e0/video_quality.json",
+        "sha256": "ad2f3108acf7242c597d00386338656a4cce4ddd91146a97777c1173ea8a84aa"
+      },
+      "same_tick_dynamic_scene_replayed": false,
+      "moving_scene_paths": [],
+      "files": [
+        {
+          "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_E_PVC_INDEPENDENT_PROXY_s0002_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec2e2dcc6e/run_config.json",
+          "sha256": "025e2537bf5dd4006051daafcaddf02f424c24b15a534e35585c77d4a0f32825"
+        },
+        {
+          "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_E_PVC_INDEPENDENT_PROXY_s0002_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec2e2dcc6e/summary.json",
+          "sha256": "953148ed64ed8967788ac170686cbcf84d7c28b050c75f7721fdc052d3e43fa8"
+        },
+        {
+          "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_E_PVC_INDEPENDENT_PROXY_s0002_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec2e2dcc6e/native_usd_reopen.json",
+          "sha256": "d425bf02720a7f371238fe871e450fb962902e1f736c3cf3421325823a3406b7"
+        },
+        {
+          "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_E_PVC_INDEPENDENT_PROXY_s0002_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec2e2dcc6e/cloth_initial_velocity_v1.json",
+          "sha256": "2966804c3f5d2f3fc0731ea1d2f60a65ccfce6efa1b91aa6e0859271d917c601"
+        },
+        {
+          "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_E_PVC_INDEPENDENT_PROXY_s0002_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec2e2dcc6e/hard_stop_state.json",
+          "sha256": "a9b4e62e5b70f244622765a90067083b853e240f00b1dfac8ba673256d889b5a"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/completed42_and_supervision_20261127/audit.json",
+      "sha256": "ffa0a473d41b1fb2c9646317724656d0999f7336ae959a31d3ae520462684829"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/completed42_and_supervision_20261127/actual_candidate_results.csv",
+      "sha256": "304098254ad74ac1280efbfab79d52698e7bc3566057d568998879034934f5ce"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/completed42_and_supervision_20261127/density_design_byte_audit_v1.json",
+      "sha256": "b77441371693594fbfbef8cce07f74ab5278269d6bef5329e445824916b9dd28"
+    },
+    {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/completed42_and_supervision_20261127/actual_hem_mass_recording_frames.jpg",
+      "sha256": "1a70f4b124a99ff55866c965666f83fe4907ff3a0e19a5349855862571d1cb39"
+    }
+  ],
+  "new_physical_increment": {
+    "budget": {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_16_natural_density_increment/budget_registration_v1.json",
+      "sha256": "5f26e07cc7f2eb0642aed3753381da9953febcdb3c309e220f80e9906c2c2150"
+    },
+    "source": {
+      "path": "scripts/round4070_g/continue_sim5090_natural_density_v1.py",
+      "sha256": "e77ae1ef19519735bbcb49bb73baeee75aea69b2ce6d49b9f77fc1d83fd10e64"
+    },
+    "designed_configs": 20,
+    "designed_main_runs": 40,
+    "maximum_total_new_launches": 120,
+    "maximum_total_new_steps": 3808000,
+    "actual_main_launches_started": 1,
+    "actual_completed_main_runs": 0,
+    "first_actual_parameter_readback": {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_E_OPEN_MESH_PROXY_s0021_cfg452c958a_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec07e8d94f/native_physics_parameter_readback.json",
+      "sha256": "59ba9fd8535b1cf8d35dbe5958600c07d3b66f5e385187ccf9897ae31798926c"
+    },
+    "old_ledgers_reset": false
+  }
+}
