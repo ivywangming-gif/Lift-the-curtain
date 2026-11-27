@@ -156,7 +156,8 @@ def build():
         if state.get('schema') != 'SIM5090_NATURAL_OUTCOME_REGRESSION_STATE_V1':
             continue
         natural_outcome_states.append(dict(path=str(path.relative_to(ROOT)), sha256=sha(path),
-            status=state['status'], exact_resume_command=state['exact_resume_command']))
+            status=state['status'], exact_resume_command=state.get('exact_resume_command'),
+            evidence_only_without_execution_entry='exact_resume_command' not in state))
         for row in state.get('cohort', []):
             key = row['source_run']
             natural_outcome_rows[key] = merge_natural_outcome(natural_outcome_rows.get(key), row)
@@ -317,6 +318,31 @@ def build():
         density_dataset = read(density_data_path)
         if sha(ROOT/density_dataset['cohort']) != density_dataset['cohort_sha256']:
             raise ValueError('Natural density dataset checkpoint integrity mismatch')
+    exploratory_learning = []
+    for training_path in sorted((OUT/'natural_learning').glob('*/checkpoint.json')):
+        training = read(training_path)
+        manifest_path = training_path.parent/'training_manifest.json'
+        manifest = read(manifest_path)
+        if sha(manifest_path) != training['training_manifest_sha256']:
+            raise ValueError('Natural exploratory training manifest changed')
+        verified = []
+        for row in training.get('completed', []):
+            result_path = ROOT/row['result']
+            result = read(result_path)
+            if result['training_manifest_sha256'] != sha(manifest_path):
+                raise ValueError('Natural exploratory model belongs to a different manifest')
+            for name, digest in result['artifact_sha256'].items():
+                if sha(result_path.parent/name) != digest:
+                    raise ValueError('Natural exploratory model artifact changed: '+name)
+            verified.append(dict(method=result['method'], seed=result['seed'],
+                completed_epochs=result['completed_epochs'], model_sha256=result['artifact_sha256']['model.pt'],
+                independent_checkpoint_reload_verified=result['independent_checkpoint_reload_verified']))
+        exploratory_learning.append(dict(path=str(training_path.relative_to(ROOT)), sha256=sha(training_path),
+            status=training['status'], active_method=training.get('method'), active_seed=training.get('seed'),
+            active_epoch=training.get('epoch'), completed_fits=verified,
+            training_manifest_sha256=sha(manifest_path), exact_resume_command=manifest['exact_resume_command'],
+            device=manifest['device'], heldout_evaluated=False, risk_calibrated=False,
+            method_comparison_complete=False))
     checkpoint = {
         "schema": "SIM5090_V3_PROGRESS_CHECKPOINT_V1",
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -347,7 +373,11 @@ def build():
             "new_supervised_episode_count": len(eligible_natural),
             "new_supervised_labels_P_B_U": {label: sum(row['labels']['overall'] == label
                 for row in eligible_natural) for label in ('PASSABLE', 'BLOCKED', 'LABEL_UNKNOWN')},
-            "new_M0_M6_training_count": 0,
+            "new_M0_M6_training_count": sum(row['method'] == 'M1_SHARED_HAND_ACTION'
+                for run in exploratory_learning for row in run['completed_fits']),
+            "new_structure_ablation_fit_count": sum(row['method'] == 'M1_CONCATENATION_ABLATION'
+                for run in exploratory_learning for row in run['completed_fits']),
+            "M0_M6_comparison_complete": False,
             "budget_scope": "Separate V4 diagnostic execution configs and queue logs; V5/V6 ledgers remain untouched. Per-run step/wall/video limits are explicit in the active queue.",
             "raw_run_count": sum('NATURAL' in str(run.get('motion_profile', '')) for run in run_summaries),
             "scenes_with_actual_natural_launches": sorted({run['scene_id'] for run in run_summaries
@@ -401,6 +431,7 @@ def build():
         "natural_supervision_continuations": supervision_states,
         "natural_density_execution": density_execution,
         "natural_density_supervised_dataset": density_dataset,
+        "natural_exploratory_learning": exploratory_learning,
         "active_serial_priority_window": priority_window,
         "serial_priority_window_history": priority_windows,
         "actual_recorded_video_continuations": video_continuations,

@@ -3,7 +3,7 @@ import csv
 from html import escape
 from pathlib import Path
 
-from run_sim5090_v1 import ROOT, read, write
+from run_sim5090_v1 import ROOT, read, sha, write
 
 OUT = ROOT / "outputs/round4070_comprehensive_traversability/sim5090_v3"
 MATRIX = ROOT / "research/round4070_comprehensive_traversability/BIMANUAL_V1_SCENE_MATRIX.csv"
@@ -168,6 +168,15 @@ def build():
                 key = row["source_run"]
                 natural_outcomes[key] = merge_natural_outcome(natural_outcomes.get(key), row)
 
+    density_admitted = {}
+    density_state = OUT/'natural_density_dataset_v1/state.json'
+    if density_state.exists():
+        data = read(density_state)
+        cohort_path = ROOT/data['cohort']
+        if sha(cohort_path) != data['cohort_sha256']:
+            raise ValueError('Density cohort changed')
+        density_admitted = {e['run_id']: e for e in read(cohort_path)['episodes']}
+
     rows = []
     videos = []
     for scene in candidates:
@@ -175,6 +184,8 @@ def build():
         runs = _run_evidence(scene_id, attempts)
         natural_rows = [row for row in natural_outcomes.values() if row.get("scene_id") == scene_id]
         natural_eligible = [row for row in natural_rows if row.get("outcome_supervision_eligible")]
+        split_admitted = [density_admitted[Path(row['source_run']).name] for row in natural_eligible
+            if Path(row['source_run']).name in density_admitted]
         natural_runs = [run for run in runs if run['summary'].get('schema') ==
                         'round4070-g.sim5090.g1-natural-continuous.v4']
         episodes = _episodes(scene_id)
@@ -246,9 +257,12 @@ def build():
                 for row in natural_rows),
             "natural_v4_eligible_configuration_count": len({row['physical_configuration_group_sha256']
                 for row in natural_eligible}),
-            "natural_v4_training_admitted_episode_count": sum(bool(row.get('training_admitted'))
-                and row.get('split') not in (None, 'UNASSIGNED', 'UNASSIGNED_CONFIGURATION_GROUP_SPLIT_REQUIRED')
-                for row in natural_eligible),
+            "natural_v4_training_admitted_episode_count": sum(row['split'] == 'train' for row in split_admitted),
+            "natural_v4_frozen_split_admitted_episode_count": len(split_admitted),
+            "natural_v4_validation_episode_count": sum(row['split'] == 'validation' for row in split_admitted),
+            "natural_v4_calibration_episode_count": sum(row['split'] == 'calibration' for row in split_admitted),
+            "natural_v4_test_episode_count": sum(row['split'] == 'test' for row in split_admitted),
+            "natural_v4_confirmation_episode_count": sum(row['split'] == 'confirmation' for row in split_admitted),
             "audited_episode_count": len(audited_episodes),
             "raw_audit_only_episode_count": sum(bool(meta.get("audit_only_raw_record"))
                 for _, meta in audited_episodes),
@@ -288,7 +302,8 @@ def build():
         f"scenes with natural-motion launches: {sum(r['natural_v4_run_count'] > 0 for r in rows)}; "
         f"scenes with natural-motion outcome-eligible candidates: {sum(r['natural_v4_supervised_valid_episode_count'] > 0 for r in rows)}.", "",
         "The table below counts natural motion only. Historical fixed-stance counts remain in the CSV and gallery details. "
-        "Outcome-eligible engineering candidates are not a frozen formal training cohort.", "",
+        "Unassigned engineering candidates are separate from the new hash-verified density cohort, "
+        "whose physical-group splits were registered before execution.", "",
         "| Scene | Natural physics history | Natural P/B/U | Eligible candidates | Config groups | Video |",
         "|---|---|---:|---:|---:|---|"]
     for row in rows:
@@ -300,6 +315,23 @@ def build():
             f"{row['natural_v4_eligible_configuration_count']} | {link} |")
     markdown.extend(("", f"Full row-level state: `{CSV_PATH.name}`.",
         f"[Open the local scene gallery]({HTML_PATH.name}).", ""))
+    compilation_path = OUT/'diagnostics/natural_density_outcomes_video_v2/video_evidence.json'
+    compilation_media = ''
+    if compilation_path.exists():
+        compilation = read(compilation_path)
+        video = ROOT/compilation['video']
+        if (compilation['status'] != 'PASS' or compilation['decoded_frames'] != compilation['written_frames']
+                or compilation['decoded_black_frames'] or sha(video) != compilation['video_sha256']):
+            raise ValueError('Natural density comparison video integrity failed')
+        relative = video.relative_to(OUT).as_posix()
+        markdown.extend(('Verified density comparison: '
+            f'[mesh vs 6 cm hidden wall, actual three views]({relative}); '
+            f"{compilation['duration_s']} s, {compilation['decoded_frames']} original 10 Hz frames, "
+            'explicit cuts, labels shown only posthoc. No model predictions.', ''))
+        compilation_media = ('<article><h2>实际 mesh / 6 cm 隐藏墙密度对照</h2>'
+            '<p>四个真实配置，原始 10 Hz 三视角；明确剪辑。结束后显示独立后续动作标签，'
+            '没有模型预测。主运行绕行成功不等于可通行。</p><video controls preload="metadata" src="'
+            +escape(relative, quote=True)+'"></video></article>')
     MD_PATH.write_text("\n".join(markdown), encoding="utf-8")
 
     cards = []
@@ -335,7 +367,7 @@ def build():
             f'configurations: {row["independent_configuration_count"]}</p></details></article>')
     html = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SIM5090 V3 Scene Gallery</title>
 <style>body{font:15px system-ui,sans-serif;margin:24px;background:#f4f6f7;color:#17252b}h1{font-size:24px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;align-items:start}article{background:white;border:1px solid #cbd4d8;padding:14px;border-radius:4px}h2{font-size:17px;margin:0 0 8px}.videos{display:grid;grid-template-columns:1fr;gap:8px}figure{margin:0}figcaption{font-weight:600;margin:4px 0}video{width:100%;background:#111}p{line-height:1.45;color:#3c4b52}details{margin-top:12px;overflow-wrap:anywhere}</style>
-<h1>SIM5090 V3: 56 Scene Coverage and Video</h1><p>Unrun scenes and failed physical gates remain explicit. A builder status or USD load does not imply valid physics.</p><main>""" + "".join(cards) + "</main></html>"
+<h1>SIM5090 V3: 56 Scene Coverage and Video</h1><p>Unrun scenes and failed physical gates remain explicit. A builder status or USD load does not imply valid physics.</p>""" + compilation_media + '<main>' + "".join(cards) + "</main></html>"
     HTML_PATH.write_text(html, encoding="utf-8")
     print(f"SIM5090_V3_SCENE56_INDEX scenes={len(rows)} videos={sum(row['has_real_video'] for row in rows)} "
           f"natural_outcome_candidates={sum(row['natural_v4_supervised_valid_episode_count'] for row in rows)} "
