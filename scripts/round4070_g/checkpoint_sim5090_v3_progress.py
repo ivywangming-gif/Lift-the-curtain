@@ -343,6 +343,24 @@ def build():
             training_manifest_sha256=sha(manifest_path), exact_resume_command=manifest['exact_resume_command'],
             device=manifest['device'], heldout_evaluated=False, risk_calibrated=False,
             method_comparison_complete=False))
+    natural_validation = []
+    for prediction_path in sorted((OUT/'natural_learning').glob('*/validation_predictions.json')):
+        predictions = read(prediction_path)
+        if predictions.get('schema') != 'SIM5090_NATURAL_M1_VALIDATION_PREDICTIONS_V1':
+            raise ValueError('Unexpected natural Validation prediction schema')
+        if (predictions.get('calibration_validation_test_confirmation_observations_opened') is not False
+                or predictions.get('thresholds_fitted') is not False):
+            raise ValueError('Validation-only evaluation crossed its frozen scope')
+        if any(episode.get('split') != 'validation' for episode in predictions.get('episodes', [])):
+            raise ValueError('Non-Validation episode found in frozen exploratory prediction set')
+        natural_validation.append(dict(path=str(prediction_path.relative_to(ROOT)),
+            sha256=sha(prediction_path), cohort_sha256=predictions['cohort_sha256'],
+            episode_count=len(predictions['episodes']),
+            physical_configuration_groups=predictions['validation_configuration_groups'],
+            model_prediction_count=sum(len(rows) for episode in predictions['episodes']
+                for rows in episode['methods'].values()),
+            thresholds_fitted=False, method_ranking_claimed=False,
+            scope=predictions['scope']))
     checkpoint = {
         "schema": "SIM5090_V3_PROGRESS_CHECKPOINT_V1",
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -433,6 +451,7 @@ def build():
         "natural_density_execution": density_execution,
         "natural_density_supervised_dataset": density_dataset,
         "natural_exploratory_learning": exploratory_learning,
+        "natural_exploratory_validation": natural_validation,
         "active_serial_priority_window": priority_window,
         "serial_priority_window_history": priority_windows,
         "actual_recorded_video_continuations": video_continuations,
