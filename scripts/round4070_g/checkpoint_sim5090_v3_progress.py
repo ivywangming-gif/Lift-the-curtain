@@ -402,7 +402,8 @@ def build():
                     for row in eligible_natural}),
                 "source_prefix_preparations_are_not_actual_candidate_runs": True,
                 "eligible_labels_do_not_imply_frozen_split_or_completed_training": True}},
-        "supervised_data": {"independently_audited_episode_count": len(audited_runs),
+        "supervised_data": {"scope": "Historical fixed-stance V3 only; natural density data and learning have separate fields.",
+            "independently_audited_episode_count": len(audited_runs),
             "audited_paired_run_count": len(audited_runs),
             "exported_dataset_episode_count": len(episodes),
             "P_B_U_overall": labels_count,
@@ -418,7 +419,7 @@ def build():
             "splits": {split: sum(1 for episode in episodes if episode.get("split") == split)
                 for split in sorted({str(episode.get("split")) for episode in episodes})},
             "episodes": episodes,
-            "v3_training_status": "NOT_STARTED: insufficient configuration diversity and no frozen V3 split"},
+            "v3_training_status": "HISTORICAL_FIXED_STANCE_NOT_TRAINED; natural exploratory fits are reported separately"},
         "v2_checkpoint_transfer": {"status": "EXPLORATORY_TRANSFER_ONLY",
             "runs": transfer_runs, "adaptive_stopping_calibrated": False},
         "diagnostic_audits": diagnostic_audits,

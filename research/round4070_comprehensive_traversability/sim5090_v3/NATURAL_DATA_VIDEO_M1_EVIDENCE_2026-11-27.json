@@ -1,0 +1,607 @@
+{
+  "schema": "SIM5090_ACTUAL_DENSITY_VIDEO_M1_CONTINUATION_EVIDENCE_V1",
+  "capture_utc": "2026-11-27T07:54:01.110643+00:00",
+  "research_complete": false,
+  "workspace": "/home/ivy/curtein/round4070-g-5090",
+  "implementation_commit": "9e64255",
+  "main_jobs_completed": 9,
+  "remaining_jobs": 31,
+  "completed_main_physics_steps": 415476,
+  "completed_candidate_launches": 16,
+  "completed_candidate_physics_steps": 56066,
+  "completed_total_physics_steps": 471542,
+  "active_job_not_counted": {
+    "scene_id": "BI_E_PVC_WIDTH_VARIANT",
+    "config_path": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_16_natural_density_increment/configs/SIM5090_NATURAL_DENSITY_204d7776771e0d1ed355.json",
+    "config_sha256": "6c102777eafded25c9f0c1782b2709bc398a49396b0aa3d027f78a11f24c8e7b",
+    "physical_config_id": "SIM5090_NATURAL_DENSITY_204d7776771e0d1ed355",
+    "physical_configuration_group_sha256": "204d7776771e0d1ed35533c65dd47f1b48cf8979ca8af95f3c799d07f157b72e",
+    "density_multiplier": 0.9,
+    "frozen_split": "train",
+    "seed": 22
+  },
+  "dataset_checkpoint": {
+    "schema": "SIM5090_NATURAL_DENSITY_DATA_CHECKPOINT_V1",
+    "time_utc": "2026-11-27T07:52:16.114929+00:00",
+    "cohort": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_density_dataset_v1/cohorts/e7ed2bcdd3640c68dc35fcdb16fbe6a560bb7ae2d19f0c29f7428050c85ac833.json",
+    "cohort_sha256": "e7ed2bcdd3640c68dc35fcdb16fbe6a560bb7ae2d19f0c29f7428050c85ac833",
+    "eligible_episodes": 7,
+    "physical_configurations": 5,
+    "labels": {
+      "PASSABLE": 4,
+      "BLOCKED": 3
+    },
+    "split_episode_counts": {
+      "train": 5,
+      "calibration": 2
+    },
+    "collection_finished": false,
+    "research_complete": false
+  },
+  "global_natural_candidate_count": 13,
+  "global_natural_groups": 11,
+  "global_labels": {
+    "PASSABLE": 7,
+    "BLOCKED": 6,
+    "LABEL_UNKNOWN": 0
+  },
+  "new_physical_execution_resource_peak": {
+    "samples": 2370,
+    "gpu_mib": 5063.0,
+    "rss_mib": 5598.578125,
+    "minimum_available_ram_mib": 31342.390625
+  },
+  "pinned_physical_sources_all_match": true,
+  "training_scope": "Train-only exploratory fitting on the first immutable 5-episode snapshot (4 Train episodes / 3 Train physical groups); not the expanding cohort.",
+  "completed_training": {
+    "schema": "SIM5090_COMPLETED_NATURAL_M1_AND_CONCAT_TRAIN_AUDIT_V1",
+    "capture_utc": "2026-11-27T07:48:12.628210+00:00",
+    "training_manifest_sha256": "e354a388521fb59e76fe5b807870a599a657ff285beae5477f7223ce865d2b20",
+    "status": "EXPLORATORY_TRAIN_ONLY_BATCH_COMPLETE_NOT_METHOD_COMPARISON",
+    "completed_models": [
+      {
+        "method": "M1_SHARED_HAND_ACTION",
+        "seed": 40700,
+        "parameters": 38353,
+        "final_train_bce": 0.0008450316381640732,
+        "model_sha256": "2e4ba19cec7f36a311fe5ae090c2b2d02c0c6e9e5b81e29967f5cceb45a66041",
+        "causal_prefix_max_difference": 9.5367431640625e-07
+      },
+      {
+        "method": "M1_SHARED_HAND_ACTION",
+        "seed": 40701,
+        "parameters": 38353,
+        "final_train_bce": 0.0010835689026862383,
+        "model_sha256": "1c622c5c59d1f759900bfaebfed17d9c667941e25ae0d8f122328716c37325b8",
+        "causal_prefix_max_difference": 4.76837158203125e-07
+      },
+      {
+        "method": "M1_SHARED_HAND_ACTION",
+        "seed": 40702,
+        "parameters": 38353,
+        "final_train_bce": 0.0007480380591005087,
+        "model_sha256": "de07a9050d2b7008e8edaab21f5b3ac63aa146110e26e41f1c4a95f75db9a588",
+        "causal_prefix_max_difference": 4.76837158203125e-07
+      },
+      {
+        "method": "M1_SHARED_HAND_ACTION",
+        "seed": 40703,
+        "parameters": 38353,
+        "final_train_bce": 0.0010918386979028583,
+        "model_sha256": "b385b8353c918664eb193ae61aed38df29abf9c5ade074a1fd738b92876cdd74",
+        "causal_prefix_max_difference": 4.76837158203125e-07
+      },
+      {
+        "method": "M1_SHARED_HAND_ACTION",
+        "seed": 40704,
+        "parameters": 38353,
+        "final_train_bce": 0.0009851647773757577,
+        "model_sha256": "c0f4687e96c8c94dc0be80f3c5a759331863c6e882db64ea67957ec320ff5d08",
+        "causal_prefix_max_difference": 2.384185791015625e-07
+      },
+      {
+        "method": "M1_CONCATENATION_ABLATION",
+        "seed": 40700,
+        "parameters": 35522,
+        "final_train_bce": 0.021146012470126152,
+        "model_sha256": "513ce750073df0c49ed8f03d4554c4120cfced5351122e6088168ec97a6a870a",
+        "causal_prefix_max_difference": 0.0
+      },
+      {
+        "method": "M1_CONCATENATION_ABLATION",
+        "seed": 40701,
+        "parameters": 35522,
+        "final_train_bce": 0.018322596326470375,
+        "model_sha256": "441009d3e719673b80f4814c120b26249b09c8078b765dc9650b936e84b7304e",
+        "causal_prefix_max_difference": 0.0
+      },
+      {
+        "method": "M1_CONCATENATION_ABLATION",
+        "seed": 40702,
+        "parameters": 35522,
+        "final_train_bce": 0.02081132121384144,
+        "model_sha256": "51b1eda51c512c91c5f3c9aa2e39535d2cabf0f1bc923206821e4a372bbbee7e",
+        "causal_prefix_max_difference": 0.0
+      },
+      {
+        "method": "M1_CONCATENATION_ABLATION",
+        "seed": 40703,
+        "parameters": 35522,
+        "final_train_bce": 0.01883750595152378,
+        "model_sha256": "fda3d306e1791e0e7a83a9e6a66132b71723314e15734ac51723dc2888951d0c",
+        "causal_prefix_max_difference": 0.0
+      },
+      {
+        "method": "M1_CONCATENATION_ABLATION",
+        "seed": 40704,
+        "parameters": 35522,
+        "final_train_bce": 0.016975494101643562,
+        "model_sha256": "f61ea1d6a6ce191101918fb059de611ae0a59fca3f0dccc765139d560941dd31",
+        "causal_prefix_max_difference": 0.0
+      }
+    ],
+    "completed_model_epochs": 800,
+    "pairwise_weights": [
+      {
+        "method": "M1_CONCATENATION_ABLATION",
+        "seed_a": 40700,
+        "seed_b": 40701,
+        "weight_l2_difference": 22.868669509887695
+      },
+      {
+        "method": "M1_CONCATENATION_ABLATION",
+        "seed_a": 40700,
+        "seed_b": 40702,
+        "weight_l2_difference": 22.70064926147461
+      },
+      {
+        "method": "M1_CONCATENATION_ABLATION",
+        "seed_a": 40700,
+        "seed_b": 40703,
+        "weight_l2_difference": 22.822561264038086
+      },
+      {
+        "method": "M1_CONCATENATION_ABLATION",
+        "seed_a": 40700,
+        "seed_b": 40704,
+        "weight_l2_difference": 22.822834014892578
+      },
+      {
+        "method": "M1_CONCATENATION_ABLATION",
+        "seed_a": 40701,
+        "seed_b": 40702,
+        "weight_l2_difference": 22.900165557861328
+      },
+      {
+        "method": "M1_CONCATENATION_ABLATION",
+        "seed_a": 40701,
+        "seed_b": 40703,
+        "weight_l2_difference": 22.9722843170166
+      },
+      {
+        "method": "M1_CONCATENATION_ABLATION",
+        "seed_a": 40701,
+        "seed_b": 40704,
+        "weight_l2_difference": 22.908681869506836
+      },
+      {
+        "method": "M1_CONCATENATION_ABLATION",
+        "seed_a": 40702,
+        "seed_b": 40703,
+        "weight_l2_difference": 22.873971939086914
+      },
+      {
+        "method": "M1_CONCATENATION_ABLATION",
+        "seed_a": 40702,
+        "seed_b": 40704,
+        "weight_l2_difference": 22.874492645263672
+      },
+      {
+        "method": "M1_CONCATENATION_ABLATION",
+        "seed_a": 40703,
+        "seed_b": 40704,
+        "weight_l2_difference": 22.866352081298828
+      },
+      {
+        "method": "M1_SHARED_HAND_ACTION",
+        "seed_a": 40700,
+        "seed_b": 40701,
+        "weight_l2_difference": 25.37084197998047
+      },
+      {
+        "method": "M1_SHARED_HAND_ACTION",
+        "seed_a": 40700,
+        "seed_b": 40702,
+        "weight_l2_difference": 25.169893264770508
+      },
+      {
+        "method": "M1_SHARED_HAND_ACTION",
+        "seed_a": 40700,
+        "seed_b": 40703,
+        "weight_l2_difference": 25.43230628967285
+      },
+      {
+        "method": "M1_SHARED_HAND_ACTION",
+        "seed_a": 40700,
+        "seed_b": 40704,
+        "weight_l2_difference": 25.301084518432617
+      },
+      {
+        "method": "M1_SHARED_HAND_ACTION",
+        "seed_a": 40701,
+        "seed_b": 40702,
+        "weight_l2_difference": 25.4620361328125
+      },
+      {
+        "method": "M1_SHARED_HAND_ACTION",
+        "seed_a": 40701,
+        "seed_b": 40703,
+        "weight_l2_difference": 25.485403060913086
+      },
+      {
+        "method": "M1_SHARED_HAND_ACTION",
+        "seed_a": 40701,
+        "seed_b": 40704,
+        "weight_l2_difference": 25.36712074279785
+      },
+      {
+        "method": "M1_SHARED_HAND_ACTION",
+        "seed_a": 40702,
+        "seed_b": 40703,
+        "weight_l2_difference": 25.30713653564453
+      },
+      {
+        "method": "M1_SHARED_HAND_ACTION",
+        "seed_a": 40702,
+        "seed_b": 40704,
+        "weight_l2_difference": 25.264127731323242
+      },
+      {
+        "method": "M1_SHARED_HAND_ACTION",
+        "seed_a": 40703,
+        "seed_b": 40704,
+        "weight_l2_difference": 25.318817138671875
+      }
+    ],
+    "maximum_rss_mib": 1570.98046875,
+    "minimum_available_ram_mib": 29656.80078125,
+    "all_training_samples_cpu_only": true,
+    "heldout_observations_opened": 0,
+    "risk_calibrated": false,
+    "method_ranking_valid": false,
+    "all_artifact_hashes_verified": true,
+    "all_checkpoints_independently_reloaded": true
+  },
+  "video_evidence": {
+    "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/diagnostics/natural_density_outcomes_video_v2/video_evidence.json",
+    "sha256": "1e313b9c655795826873f9b69fba78023bb131f41e9d9a67fa606e50f39f1f89",
+    "video_sha256": "33afa527825f9829fc30db0fc3cdfd69675a2352528cd6c70a8891a24cab8470",
+    "frames": 2051,
+    "duration_s": 205.1
+  },
+  "frozen_sources_at_capture": {
+    "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_16_natural_density_increment/budget_registration_v1.json": "5f26e07cc7f2eb0642aed3753381da9953febcdb3c309e220f80e9906c2c2150",
+    "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_learning/m1_train_only_density_first5_v1/training_manifest.json": "e354a388521fb59e76fe5b807870a599a657ff285beae5477f7223ce865d2b20",
+    "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_learning/m1_train_only_density_first5_v1/actual_train_only_fraction_scores_v1.json": "52e59e342265a8c8dbc511f7d328218c58a0a59fdaf2103768a950551f9da943"
+  },
+  "main_results": [
+    {
+      "scene_id": "BI_E_OPEN_MESH_PROXY",
+      "config_path": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_16_natural_density_increment/configs/SIM5090_NATURAL_DENSITY_dcf5cbb00ce91c3506e8.json",
+      "config_sha256": "452c958a38e2782dabb1bb0c7ae7bd9457d60e61dc17e464d27f52236f38adfb",
+      "physical_config_id": "SIM5090_NATURAL_DENSITY_dcf5cbb00ce91c3506e8",
+      "physical_configuration_group_sha256": "dcf5cbb00ce91c3506e813029ade3821bc3f4fa48d2342cabe02bf7466aa3a12",
+      "density_multiplier": 0.9,
+      "frozen_split": "train",
+      "seed": 21,
+      "main_queue": "v4_16_density_000_1c3506e8_s21",
+      "main_status": "V4_MOTION_DIAGNOSTIC_PASS",
+      "main_physics_steps": 52063,
+      "hard_stop": null,
+      "child_state": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_16_density_000_1c3506e8_s21_outcomes/state.json",
+      "main_summary_sha256": "1bb5e266920713b468b44fe291b7ad99d5860103e8a2b5042e35ed8a8137cfd1"
+    },
+    {
+      "scene_id": "BI_E_OPEN_MESH_PROXY",
+      "config_path": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_16_natural_density_increment/configs/SIM5090_NATURAL_DENSITY_dcf5cbb00ce91c3506e8.json",
+      "config_sha256": "452c958a38e2782dabb1bb0c7ae7bd9457d60e61dc17e464d27f52236f38adfb",
+      "physical_config_id": "SIM5090_NATURAL_DENSITY_dcf5cbb00ce91c3506e8",
+      "physical_configuration_group_sha256": "dcf5cbb00ce91c3506e813029ade3821bc3f4fa48d2342cabe02bf7466aa3a12",
+      "density_multiplier": 0.9,
+      "frozen_split": "train",
+      "seed": 22,
+      "main_queue": "v4_16_density_001_1c3506e8_s22",
+      "main_status": "V4_MOTION_DIAGNOSTIC_PASS",
+      "main_physics_steps": 49553,
+      "hard_stop": null,
+      "child_state": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_16_density_001_1c3506e8_s22_outcomes/state.json",
+      "main_summary_sha256": "768d61138ff928310803c23890acdd82fa94723080760899af5ef53f22e4a42a"
+    },
+    {
+      "scene_id": "BI_E_OPEN_MESH_PROXY",
+      "config_path": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_16_natural_density_increment/configs/SIM5090_NATURAL_DENSITY_5d39e8271a770d5ecc51.json",
+      "config_sha256": "90bac181271f79acbaeb795a12e938886063d3d3a7f214b6d89ecca8feb002c4",
+      "physical_config_id": "SIM5090_NATURAL_DENSITY_5d39e8271a770d5ecc51",
+      "physical_configuration_group_sha256": "5d39e8271a770d5ecc5167496b69d8ac078651c6ec340d0de22e6baf2dc430b5",
+      "density_multiplier": 1.1,
+      "frozen_split": "train",
+      "seed": 21,
+      "main_queue": "v4_16_density_002_0d5ecc51_s21",
+      "main_status": "V4_MOTION_DIAGNOSTIC_PASS",
+      "main_physics_steps": 51828,
+      "hard_stop": null,
+      "child_state": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_16_density_002_0d5ecc51_s21_outcomes/state.json",
+      "main_summary_sha256": "c2e896e9ac758906f843cfbf2372b1d7dc4be1e8ebddeb6848d7ee84a004b51e"
+    },
+    {
+      "scene_id": "BI_E_OPEN_MESH_PROXY",
+      "config_path": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_16_natural_density_increment/configs/SIM5090_NATURAL_DENSITY_5d39e8271a770d5ecc51.json",
+      "config_sha256": "90bac181271f79acbaeb795a12e938886063d3d3a7f214b6d89ecca8feb002c4",
+      "physical_config_id": "SIM5090_NATURAL_DENSITY_5d39e8271a770d5ecc51",
+      "physical_configuration_group_sha256": "5d39e8271a770d5ecc5167496b69d8ac078651c6ec340d0de22e6baf2dc430b5",
+      "density_multiplier": 1.1,
+      "frozen_split": "train",
+      "seed": 22,
+      "main_queue": "v4_16_density_003_0d5ecc51_s22",
+      "main_status": "V4_MOTION_DIAGNOSTIC_PASS",
+      "main_physics_steps": 50399,
+      "hard_stop": null,
+      "child_state": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_16_density_003_0d5ecc51_s22_outcomes/state.json",
+      "main_summary_sha256": "76e8fe072da99626fba9ee9e2d30c19b9e7645be87b3e6db29b91d32f6bdd423"
+    },
+    {
+      "scene_id": "BI_B_WALL_06CM",
+      "config_path": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_16_natural_density_increment/configs/SIM5090_NATURAL_DENSITY_b9298dde5c4d4aa0ea36.json",
+      "config_sha256": "28ca0759cb251b244ca6250d3e0ddf87e349b436561f68662e41091069ff8f90",
+      "physical_config_id": "SIM5090_NATURAL_DENSITY_b9298dde5c4d4aa0ea36",
+      "physical_configuration_group_sha256": "b9298dde5c4d4aa0ea36cdff106372465af8b515c840b0c607544bbbbbb95038",
+      "density_multiplier": 0.9,
+      "frozen_split": "train",
+      "seed": 21,
+      "main_queue": "v4_16_density_004_4aa0ea36_s21",
+      "main_status": "V4_MOTION_DIAGNOSTIC_PASS",
+      "main_physics_steps": 44853,
+      "hard_stop": null,
+      "child_state": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_16_density_004_4aa0ea36_s21_outcomes/state.json",
+      "main_summary_sha256": "8cad36c04ceebf48f87cee389bc371c8e7040f9f7eae74ddd22c31513985bd71"
+    },
+    {
+      "scene_id": "BI_B_WALL_06CM",
+      "config_path": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_16_natural_density_increment/configs/SIM5090_NATURAL_DENSITY_b9298dde5c4d4aa0ea36.json",
+      "config_sha256": "28ca0759cb251b244ca6250d3e0ddf87e349b436561f68662e41091069ff8f90",
+      "physical_config_id": "SIM5090_NATURAL_DENSITY_b9298dde5c4d4aa0ea36",
+      "physical_configuration_group_sha256": "b9298dde5c4d4aa0ea36cdff106372465af8b515c840b0c607544bbbbbb95038",
+      "density_multiplier": 0.9,
+      "frozen_split": "train",
+      "seed": 22,
+      "main_queue": "v4_16_density_005_4aa0ea36_s22",
+      "main_status": "V4_MOTION_INCOMPLETE",
+      "main_physics_steps": 25268,
+      "hard_stop": "NATIVE_CLOTH_ENVELOPE_UNVERIFIED",
+      "child_state": null,
+      "main_summary_sha256": "a7ddd9a64185f2f855e5a3ce8e5fbf5fa7c5a6aa852a237874b45db6086b1a31"
+    },
+    {
+      "scene_id": "BI_B_WALL_06CM",
+      "config_path": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_16_natural_density_increment/configs/SIM5090_NATURAL_DENSITY_41f517e26afe6c4fed78.json",
+      "config_sha256": "577206fd5f9125c277f58aafb2c37da834ade2ce9c240721a043386a3d3bbd19",
+      "physical_config_id": "SIM5090_NATURAL_DENSITY_41f517e26afe6c4fed78",
+      "physical_configuration_group_sha256": "41f517e26afe6c4fed7862fa73cca539f6de77a40b296bdf5169bc59ec32e89e",
+      "density_multiplier": 1.1,
+      "frozen_split": "calibration",
+      "seed": 21,
+      "main_queue": "v4_16_density_006_6c4fed78_s21",
+      "main_status": "V4_MOTION_DIAGNOSTIC_PASS",
+      "main_physics_steps": 45196,
+      "hard_stop": null,
+      "child_state": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_16_density_006_6c4fed78_s21_outcomes/state.json",
+      "main_summary_sha256": "59cded3431f8cafd657985455d994bc29116c292fd705ed5fa97ad93145cff63"
+    },
+    {
+      "scene_id": "BI_B_WALL_06CM",
+      "config_path": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_16_natural_density_increment/configs/SIM5090_NATURAL_DENSITY_41f517e26afe6c4fed78.json",
+      "config_sha256": "577206fd5f9125c277f58aafb2c37da834ade2ce9c240721a043386a3d3bbd19",
+      "physical_config_id": "SIM5090_NATURAL_DENSITY_41f517e26afe6c4fed78",
+      "physical_configuration_group_sha256": "41f517e26afe6c4fed7862fa73cca539f6de77a40b296bdf5169bc59ec32e89e",
+      "density_multiplier": 1.1,
+      "frozen_split": "calibration",
+      "seed": 22,
+      "main_queue": "v4_16_density_007_6c4fed78_s22",
+      "main_status": "V4_MOTION_DIAGNOSTIC_PASS",
+      "main_physics_steps": 45107,
+      "hard_stop": null,
+      "child_state": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_16_density_007_6c4fed78_s22_outcomes/state.json",
+      "main_summary_sha256": "23d96ef2279c5b582a94cf95063291e6ace28916fdf63c81c208937645ea41a1"
+    },
+    {
+      "scene_id": "BI_E_PVC_WIDTH_VARIANT",
+      "config_path": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_16_natural_density_increment/configs/SIM5090_NATURAL_DENSITY_204d7776771e0d1ed355.json",
+      "config_sha256": "6c102777eafded25c9f0c1782b2709bc398a49396b0aa3d027f78a11f24c8e7b",
+      "physical_config_id": "SIM5090_NATURAL_DENSITY_204d7776771e0d1ed355",
+      "physical_configuration_group_sha256": "204d7776771e0d1ed35533c65dd47f1b48cf8979ca8af95f3c799d07f157b72e",
+      "density_multiplier": 0.9,
+      "frozen_split": "train",
+      "seed": 21,
+      "main_queue": "v4_16_density_008_0d1ed355_s21",
+      "main_status": "V4_MOTION_DIAGNOSTIC_PASS",
+      "main_physics_steps": 51209,
+      "hard_stop": null,
+      "child_state": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_16_density_008_0d1ed355_s21_outcomes/state.json",
+      "main_summary_sha256": "fae9d4342fa9a9cc97f66d597d2b03c0e5a3bf5d4b13c75a2c1802c4b331feaa"
+    }
+  ],
+  "completed_candidate_results": [
+    {
+      "key": "BI_E_OPEN_MESH_PROXY_s0021_cfg452c958a_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec07e8d94f_left",
+      "run_root": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_E_OPEN_MESH_PROXY_s0021_cfg452c958a_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec07e8d94f_left_held_src71e2ca5d",
+      "actual_return_code": 0,
+      "timed_out": false,
+      "actual_physics_steps": 3705,
+      "hard_stop": null,
+      "status": "EXECUTED_PENDING_INDEPENDENT_AUDIT",
+      "wall_seconds": 73.01828677393496
+    },
+    {
+      "key": "BI_E_OPEN_MESH_PROXY_s0021_cfg452c958a_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec07e8d94f_right",
+      "run_root": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_E_OPEN_MESH_PROXY_s0021_cfg452c958a_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec07e8d94f_right_held_src71e2ca5d",
+      "actual_return_code": 0,
+      "timed_out": false,
+      "actual_physics_steps": 2874,
+      "hard_stop": null,
+      "status": "EXECUTED_PENDING_INDEPENDENT_AUDIT",
+      "wall_seconds": 62.252293542958796
+    },
+    {
+      "key": "BI_E_OPEN_MESH_PROXY_s0022_cfg452c958a_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec07e8d94f_left",
+      "run_root": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_E_OPEN_MESH_PROXY_s0022_cfg452c958a_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec07e8d94f_left_held_src71e2ca5d",
+      "actual_return_code": 0,
+      "timed_out": false,
+      "actual_physics_steps": 3935,
+      "hard_stop": null,
+      "status": "EXECUTED_PENDING_INDEPENDENT_AUDIT",
+      "wall_seconds": 75.47325718705542
+    },
+    {
+      "key": "BI_E_OPEN_MESH_PROXY_s0022_cfg452c958a_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec07e8d94f_right",
+      "run_root": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_E_OPEN_MESH_PROXY_s0022_cfg452c958a_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec07e8d94f_right_held_src71e2ca5d",
+      "actual_return_code": 0,
+      "timed_out": false,
+      "actual_physics_steps": 3053,
+      "hard_stop": null,
+      "status": "EXECUTED_PENDING_INDEPENDENT_AUDIT",
+      "wall_seconds": 66.26538628409617
+    },
+    {
+      "key": "BI_E_OPEN_MESH_PROXY_s0021_cfg90bac181_naturalv4_d500_h1050_e030_a120_p120_src8c392971_execddf07113_left",
+      "run_root": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_E_OPEN_MESH_PROXY_s0021_cfg90bac181_naturalv4_d500_h1050_e030_a120_p120_src8c392971_execddf07113_left_held_src71e2ca5d",
+      "actual_return_code": 0,
+      "timed_out": false,
+      "actual_physics_steps": 3865,
+      "hard_stop": null,
+      "status": "EXECUTED_PENDING_INDEPENDENT_AUDIT",
+      "wall_seconds": 74.66556033794768
+    },
+    {
+      "key": "BI_E_OPEN_MESH_PROXY_s0021_cfg90bac181_naturalv4_d500_h1050_e030_a120_p120_src8c392971_execddf07113_right",
+      "run_root": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_E_OPEN_MESH_PROXY_s0021_cfg90bac181_naturalv4_d500_h1050_e030_a120_p120_src8c392971_execddf07113_right_held_src71e2ca5d",
+      "actual_return_code": 0,
+      "timed_out": false,
+      "actual_physics_steps": 3154,
+      "hard_stop": null,
+      "status": "EXECUTED_PENDING_INDEPENDENT_AUDIT",
+      "wall_seconds": 66.357585381018
+    },
+    {
+      "key": "BI_E_OPEN_MESH_PROXY_s0022_cfg90bac181_naturalv4_d500_h1050_e030_a120_p120_src8c392971_execddf07113_left",
+      "run_root": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_E_OPEN_MESH_PROXY_s0022_cfg90bac181_naturalv4_d500_h1050_e030_a120_p120_src8c392971_execddf07113_left_held_src71e2ca5d",
+      "actual_return_code": 0,
+      "timed_out": false,
+      "actual_physics_steps": 4308,
+      "hard_stop": null,
+      "status": "EXECUTED_PENDING_INDEPENDENT_AUDIT",
+      "wall_seconds": 79.92686102702282
+    },
+    {
+      "key": "BI_E_OPEN_MESH_PROXY_s0022_cfg90bac181_naturalv4_d500_h1050_e030_a120_p120_src8c392971_execddf07113_right",
+      "run_root": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_E_OPEN_MESH_PROXY_s0022_cfg90bac181_naturalv4_d500_h1050_e030_a120_p120_src8c392971_execddf07113_right_held_src71e2ca5d",
+      "actual_return_code": 1,
+      "timed_out": false,
+      "actual_physics_steps": 2745,
+      "hard_stop": "JOINT_VELOCITY_LIMIT",
+      "status": "TECHNICAL_FAILURE",
+      "wall_seconds": 60.80677542788908
+    },
+    {
+      "key": "BI_B_WALL_06CM_s0021_cfg28ca0759_naturalv4_d500_h1050_e030_a120_p120_src8c392971_execc5a79b69_left",
+      "run_root": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_B_WALL_06CM_s0021_cfg28ca0759_naturalv4_d500_h1050_e030_a120_p120_src8c392971_execc5a79b69_left_held_src71e2ca5d",
+      "actual_return_code": 0,
+      "timed_out": false,
+      "actual_physics_steps": 3920,
+      "hard_stop": null,
+      "status": "EXECUTED_PENDING_INDEPENDENT_AUDIT",
+      "wall_seconds": 100.26452937885188
+    },
+    {
+      "key": "BI_B_WALL_06CM_s0021_cfg28ca0759_naturalv4_d500_h1050_e030_a120_p120_src8c392971_execc5a79b69_right",
+      "run_root": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_B_WALL_06CM_s0021_cfg28ca0759_naturalv4_d500_h1050_e030_a120_p120_src8c392971_execc5a79b69_right_held_src71e2ca5d",
+      "actual_return_code": 0,
+      "timed_out": false,
+      "actual_physics_steps": 3302,
+      "hard_stop": null,
+      "status": "EXECUTED_PENDING_INDEPENDENT_AUDIT",
+      "wall_seconds": 88.75469216890633
+    },
+    {
+      "key": "BI_B_WALL_06CM_s0021_cfg577206fd_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec68e43d49_left",
+      "run_root": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_B_WALL_06CM_s0021_cfg577206fd_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec68e43d49_left_held_src71e2ca5d",
+      "actual_return_code": 0,
+      "timed_out": false,
+      "actual_physics_steps": 3882,
+      "hard_stop": null,
+      "status": "EXECUTED_PENDING_INDEPENDENT_AUDIT",
+      "wall_seconds": 97.09260920691304
+    },
+    {
+      "key": "BI_B_WALL_06CM_s0021_cfg577206fd_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec68e43d49_right",
+      "run_root": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_B_WALL_06CM_s0021_cfg577206fd_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec68e43d49_right_held_src71e2ca5d",
+      "actual_return_code": 0,
+      "timed_out": false,
+      "actual_physics_steps": 3271,
+      "hard_stop": null,
+      "status": "EXECUTED_PENDING_INDEPENDENT_AUDIT",
+      "wall_seconds": 85.78937922697514
+    },
+    {
+      "key": "BI_B_WALL_06CM_s0022_cfg577206fd_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec68e43d49_left",
+      "run_root": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_B_WALL_06CM_s0022_cfg577206fd_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec68e43d49_left_held_src71e2ca5d",
+      "actual_return_code": 0,
+      "timed_out": false,
+      "actual_physics_steps": 4129,
+      "hard_stop": null,
+      "status": "EXECUTED_PENDING_INDEPENDENT_AUDIT",
+      "wall_seconds": 101.14937159698457
+    },
+    {
+      "key": "BI_B_WALL_06CM_s0022_cfg577206fd_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec68e43d49_right",
+      "run_root": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_B_WALL_06CM_s0022_cfg577206fd_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec68e43d49_right_held_src71e2ca5d",
+      "actual_return_code": 0,
+      "timed_out": false,
+      "actual_physics_steps": 3317,
+      "hard_stop": null,
+      "status": "EXECUTED_PENDING_INDEPENDENT_AUDIT",
+      "wall_seconds": 85.17535063903779
+    },
+    {
+      "key": "BI_E_PVC_WIDTH_VARIANT_s0021_cfg6c102777_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec26f0bc16_left",
+      "run_root": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_E_PVC_WIDTH_VARIANT_s0021_cfg6c102777_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec26f0bc16_left_held_src71e2ca5d",
+      "actual_return_code": 0,
+      "timed_out": false,
+      "actual_physics_steps": 3669,
+      "hard_stop": null,
+      "status": "EXECUTED_PENDING_INDEPENDENT_AUDIT",
+      "wall_seconds": 98.59445858304389
+    },
+    {
+      "key": "BI_E_PVC_WIDTH_VARIANT_s0021_cfg6c102777_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec26f0bc16_right",
+      "run_root": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_candidate_outcomes/BI_E_PVC_WIDTH_VARIANT_s0021_cfg6c102777_naturalv4_d500_h1050_e030_a120_p120_src8c392971_exec26f0bc16_right_held_src71e2ca5d",
+      "actual_return_code": 0,
+      "timed_out": false,
+      "actual_physics_steps": 2937,
+      "hard_stop": null,
+      "status": "EXECUTED_PENDING_INDEPENDENT_AUDIT",
+      "wall_seconds": 89.83236559689976
+    }
+  ],
+  "completed_resume_verification": {
+    "path": "outputs/round4070_comprehensive_traversability/sim5090_v3/natural_learning/m1_train_only_density_first5_v1/completed_resume_verification_v1.json",
+    "sha256": "73efda2f8f73c4abd72c39a7b16c3fd21483b7d3c3f850e452b3490e0e0a380c",
+    "actual_result": {
+      "capture_utc": "2026-11-27T07:57:20.174998+00:00",
+      "completed_models_skipped": 10,
+      "artifact_count_unchanged": 40,
+      "all_hashes_and_mtimes_unchanged": true,
+      "no_new_training_epochs": true,
+      "status": "EXPLORATORY_TRAIN_ONLY_BATCH_COMPLETE_NOT_METHOD_COMPARISON"
+    }
+  }
+}
