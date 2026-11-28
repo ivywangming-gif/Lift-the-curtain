@@ -225,7 +225,11 @@ def build():
         parameters = state.get("execution_parameters")
         if not parameters or state.get("motion_profile") != "natural_continuous_v4":
             continue
-        runner = ("run_sim5090_recorded_queue_v2.py"
+        runner = ("run_sim5090_recorded_queue_v4.py"
+                  if 'sim5090_g1_natural_recorded_v4.py' in state.get('source_sha256', {}) else
+                  "run_sim5090_recorded_queue_v3.py"
+                  if 'sim5090_g1_natural_recorded_v3.py' in state.get('source_sha256', {}) else
+                  "run_sim5090_recorded_queue_v2.py"
                   if 'sim5090_g1_natural_recorded_v2.py' in state.get('source_sha256', {}) else
                   "run_sim5090_natural_queue.py"
                   if "sim5090_g1_continuous_no_asyncdump.py" in state.get("source_sha256", {})
@@ -318,11 +322,62 @@ def build():
         density_dataset = read(density_data_path)
         if sha(ROOT/density_dataset['cohort']) != density_dataset['cohort_sha256']:
             raise ValueError('Natural density dataset checkpoint integrity mismatch')
+    coverage_execution = None
+    coverage_path = OUT/'continuations/v4_17_coverage_predictive_memory/state.json'
+    if coverage_path.exists():
+        state = read(coverage_path)
+        registration = read(coverage_path.parent/'budget_registration_v1.json')
+        revision_path = coverage_path.parent/'execution_revision_v2.json'
+        if revision_path.exists():
+            registration = read(revision_path)
+        matches = all(sha(ROOT/n) == h for n,h in registration['source_sha256'].items())
+        coverage_execution = dict(path=str(coverage_path.relative_to(ROOT)), sha256=sha(coverage_path),
+            status=state['status'], completed_jobs=len(state['completed']), remaining_jobs=len(state['remaining']),
+            source_hashes_match=matches, exact_resume_command=state['exact_resume_command'])
+        coverage_execution['guarded_resume_command'] = ISAAC_PYTHON+' scripts/round4070_g/resume_sim5090_coverage_memory.py'
+        if matches:
+            next_command = coverage_execution['guarded_resume_command']
+    coverage_dataset = None
+    coverage_data_path = OUT/'natural_coverage_dataset_v1/state.json'
+    if coverage_data_path.exists():
+        coverage_dataset = read(coverage_data_path)
+        if sha(ROOT/coverage_dataset['cohort']) != coverage_dataset['cohort_sha256']:
+            raise ValueError('Coverage cohort bytes changed')
     exploratory_learning = []
+    predictive_learning = []
     for training_path in sorted((OUT/'natural_learning').glob('*/checkpoint.json')):
         training = read(training_path)
         manifest_path = training_path.parent/'training_manifest.json'
         manifest = read(manifest_path)
+        if manifest.get('schema') in ('SIM5090_PREDICTIVE_MEMORY_TRAIN_SMOKE_V1',
+                'SIM5090_R3_ONE_STEP_CROSSFIT_SMOKE_V1', 'SIM5090_R3_ONE_STEP_CROSSFIT_SMOKE_V2',
+                'SIM5090_HISTORY_CONTROLS_TRAIN_SMOKE_V1', 'SIM5090_UNLABELED_TRAIN_RESPONSE_SMOKE_V1'):
+            expected = training.get('training_manifest_sha256', training.get('manifest_sha256'))
+            if sha(manifest_path) != expected:
+                raise ValueError('Predictive memory manifest changed')
+            verified = []
+            for row in training.get('completed', []):
+                if 'result' in row:
+                    result_path = ROOT/row['result']; result = read(result_path)
+                    model_path = result_path.parent/'model.pt'
+                    if result['model_sha256'] != sha(model_path):
+                        raise ValueError('Predictive model changed')
+                    verified.append(dict(method=result['method'], seed=result['seed'], epochs=result['epochs'], model_sha256=sha(model_path)))
+                else:
+                    if 'method' in row:
+                        model_path = training_path.parent/(row['method']+'_'+str(row['seed']))/'model.pt'
+                    else:
+                        model_path = training_path.parent/str(row['seed'])/'continue_value.pt'
+                    if row['model_sha256'] != sha(model_path):
+                        raise ValueError('Continue-value model changed')
+                    verified.append(dict(method=row.get('method','R3_ONE_STEP_SMOKE'),seed=row['seed'],model_sha256=sha(model_path)))
+            disposition = training_path.parent/'DISPOSITION.json'
+            disposition_value = read(disposition) if disposition.exists() else None
+            predictive_learning.append(dict(path=str(training_path.relative_to(ROOT)), status=training['status'],
+                fits=verified, no_method_ranking=True, risk_calibrated=False,
+                eligible_for_mechanism_evaluation=disposition_value is None,
+                disposition=disposition_value))
+            continue
         if sha(manifest_path) != training['training_manifest_sha256']:
             raise ValueError('Natural exploratory training manifest changed')
         verified = []
@@ -450,6 +505,9 @@ def build():
         "natural_supervision_continuations": supervision_states,
         "natural_density_execution": density_execution,
         "natural_density_supervised_dataset": density_dataset,
+        "natural_coverage_execution": coverage_execution,
+        "natural_coverage_supervised_dataset": coverage_dataset,
+        "predictive_memory_train_only_smoke": predictive_learning,
         "natural_exploratory_learning": exploratory_learning,
         "natural_exploratory_validation": natural_validation,
         "active_serial_priority_window": priority_window,

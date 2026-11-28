@@ -176,7 +176,19 @@ def build():
         if sha(cohort_path) != data['cohort_sha256']:
             raise ValueError('Density cohort changed')
         density_admitted = {e['run_id']: e for e in read(cohort_path)['episodes']}
+    coverage_state = OUT/'natural_coverage_dataset_v1/state.json'
+    if coverage_state.exists():
+        data = read(coverage_state)
+        cohort_path = ROOT/data['cohort']
+        if sha(cohort_path) != data['cohort_sha256']:
+            raise ValueError('Coverage cohort changed')
+        coverage_cohort = read(cohort_path)
+        density_admitted.update({e['run_id']:e for e in coverage_cohort['episodes']})
+    else:
+        coverage_cohort = {}
 
+    coverage_execution = OUT/'continuations/v4_17_coverage_predictive_memory/state.json'
+    coverage = read(coverage_execution) if coverage_execution.exists() else {}
     rows = []
     videos = []
     for scene in candidates:
@@ -286,6 +298,23 @@ def build():
 
     OUT.mkdir(parents=True, exist_ok=True)
     fields = list(rows[0])
+    for row in rows:
+        actual = [j for j in coverage.get('completed', []) if j['scene_id'] == row['scene_id']]
+        row['coverage17_completed_jobs'] = len(actual)
+        row['coverage17_main_steps'] = sum(j.get('main_physics_steps') or 0 for j in actual)
+        row['coverage17_latest_technical_failure'] = next((j.get('hard_stop') or j.get('reason') or j.get('main_status')
+            for j in reversed(actual) if j.get('main_status') != 'V4_MOTION_DIAGNOSTIC_PASS'), '')
+        row['coverage17_remaining_jobs'] = sum(j['scene_id']==row['scene_id'] for j in coverage.get('remaining', []))
+        row['coverage17_actual_independent_physical_configs'] = len({j['physical_configuration_group_sha256']
+            for j in actual if j.get('raw_path')})
+        row['coverage17_supervised_episode_count'] = sum(e['scene_id']==row['scene_id']
+            for e in coverage_cohort.get('episodes', []))
+        row['coverage17_unlabeled_train_history_count'] = sum(e['scene_id']==row['scene_id']
+            for e in coverage_cohort.get('auxiliary_train_histories', []))
+        row['coverage17_native_usd_reopened_count'] = sum(
+            read(ROOT/j['raw_path']/'summary.json').get('native_usd_reopen_status')=='REOPENED'
+            for j in actual if j.get('raw_path') and (ROOT/j['raw_path']/'summary.json').exists())
+    fields = list(rows[0])
     with CSV_PATH.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
@@ -332,6 +361,44 @@ def build():
             '<p>四个真实配置，原始 10 Hz 三视角；明确剪辑。结束后显示独立后续动作标签，'
             '没有模型预测。主运行绕行成功不等于可通行。</p><video controls preload="metadata" src="'
             +escape(relative, quote=True)+'"></video></article>')
+    reversal_path = OUT/'videos_memory/wall8_saved_m1_reversal_v1/video_quality.json'
+    if reversal_path.exists():
+        reversal = read(reversal_path)
+        media_path = reversal_path.parent/'wall8_offline_prediction_reversal.mp4'
+        if reversal['status'] != 'PASS' or sha(media_path) != reversal['video_sha256']:
+            raise ValueError('Saved-prediction reversal video integrity failed')
+        relative = media_path.relative_to(OUT).as_posix()
+        markdown.extend(('8 cm hidden wall: [actual three-view replay + saved M1 prefix predictions]('
+            +relative+'); offline only, no model-controlled action. '
+            +str(reversal['decoded_frames'])+' decoded original 10 Hz frames; labels revealed posthoc.', ''))
+        compilation_media += ('<article><h2>8 cm 隐藏墙：保存的预测反转</h2>'
+            '<p>真实三视角回放与保存的 M1 前缀预测。离线分析，非模型控制；Q_CONTINUE 尚无该 episode 的有效输出。</p>'
+            '<video controls preload="metadata" src="'+escape(relative,quote=True)+'"></video></article>')
+    dense_path = OUT/'videos_memory/wall8_dense_m1_reversal_v1/video_quality.json'
+    if dense_path.exists():
+        dense = read(dense_path)
+        video = dense_path.parent/'wall8_offline_dense_prediction_reversal.mp4'
+        if dense['status'] != 'PASS' or sha(video) != dense['video_sha256']:
+            raise ValueError('Dense saved-prediction video integrity failed')
+        relative = video.relative_to(OUT).as_posix()
+        markdown.extend(('Dense diagnostic: [8 cm wall, actual three views and saved causal scores]('
+            +relative+'). Repeated high-score oscillation; offline only, no risk calibration. ', ''))
+        compilation_media += ('<article><h2>8 cm 隐藏墙：密集因果预测诊断</h2>'
+            '<p>冻结 M1 的真实逐帧前缀分数，多次周期反转。不可把每次反转都解释为新接触信息；不控制动作。</p>'
+            '<video controls preload="metadata" src="'+escape(relative,quote=True)+'"></video></article>')
+    for evidence_path in sorted((OUT/'videos_memory/coverage17_actual_interaction_v1').glob('*/video_quality.json')):
+        evidence = read(evidence_path)
+        video = evidence_path.parent/'actual_interaction.mp4'
+        if evidence['status'] != 'PASS' or sha(video) != evidence['video_sha256']:
+            raise ValueError('Actual coverage composite integrity failed')
+        relative = video.relative_to(OUT).as_posix()
+        scene_id = read(OUT/'raw'/evidence['source_run']/'summary.json')['scene_id']
+        markdown.extend((f'{scene_id}: [actual new three-view interaction + telemetry]({relative}); '
+            f"{evidence['decoded_frames']} decoded frames, {evidence['duration_s']:.1f} s. "
+            'No model control; no inferred passage label.', ''))
+        compilation_media += ('<article><h2>'+escape(scene_id)+': 新采集真实交互</h2>'
+            '<p>正面、侧面、双手近景及同刻遥测。没有模型控制或虚构预测；独立通行标签另列。</p>'
+            '<video controls preload="metadata" src="'+escape(relative,quote=True)+'"></video></article>')
     MD_PATH.write_text("\n".join(markdown), encoding="utf-8")
 
     cards = []
