@@ -1601,5 +1601,16 @@
     "gpu_peak_mib": 4947.0,
     "rss_peak_mib": 4584.4609375,
     "minimum_available_ram_mib": 32521.0078125
+  },
+  "additional_returned_main_pending_video_and_candidate_queue_completion": {
+    "scene_id": "BI_D_DENSITY_VERY_HIGH",
+    "summary_path": "outputs/round4070_comprehensive_traversability/sim5090_v3/raw/BI_D_DENSITY_VERY_HIGH_s0031_cfg720179c1_naturalv4_d500_h1050_e030_a120_p120_src62abc4fa_exec46bb6446/summary.json",
+    "summary_sha256": "20dd9afffbe707a12b03c9e4ca60c88191c66faf67f35d202fa98b4c1e2bf701",
+    "status": "V4_MOTION_DIAGNOSTIC_PASS",
+    "actual_physics_steps": 46344,
+    "hard_stop": null,
+    "pointgoal_completed": true,
+    "native_usd_reopen_status": "REOPENED",
+    "not_counted_as_supervised": true
   }
 }
