@@ -57,7 +57,7 @@ def analyze(run):
         all_profiles_pass=bool(rows and all(r['basic_motion_gate'] for r in rows)),
         note='Exploratory capability screen; no cloth contact/passage or hardware certification'))
     with (run/'capability_metrics.csv').open('w', newline='') as f:
-        writer = csv.DictWriter(f, list(rows[0]) if rows else ['no_rows'])
+        writer = csv.DictWriter(f, list(rows[0]) if rows else ['no_rows'], lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
     return rows

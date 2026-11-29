@@ -83,8 +83,9 @@ def stage1_gate(completed):
         if not record or record['status']!='COMPLETED' or not path.exists():
             return False,dict(reason='Missing actual held-out physical capability evaluation',job=name)
         rows=read(path)['rows']
-        # Contact must wait for real speed evidence. p99 is not a hard-limit
-        # certificate, so use all 200Hz samples' maxima saved by the task.
+        # This screen uses control-interval maxima at 10Hz output intervals,
+        # not a full-time certificate. The contact task independently enforces
+        # the hard velocity and penetration gates at every 5ms physics step.
         telemetry=read(OUT/'queue'/name/'telemetry.json')
         speeds=[r.get('maximum_hand_speed_over_control_mps',float('inf')) for r in telemetry if r['time_s']>=10]
         safe=bool(rows and all(r['basic_motion_gate'] for r in rows) and speeds and max(speeds)<=.50)
@@ -115,7 +116,7 @@ def report(state):
             comparisons.append(dict(job=record['id'],**row))
     if comparisons:
         with (p/'BASELINE_VS_ADAPTATION.csv').open('w',newline='') as handle:
-            writer=csv.DictWriter(handle,list(comparisons[0]));writer.writeheader();writer.writerows(comparisons)
+            writer=csv.DictWriter(handle,list(comparisons[0]),lineterminator='\n');writer.writeheader();writer.writerows(comparisons)
 
 
 def main():
