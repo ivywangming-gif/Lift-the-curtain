@@ -8,7 +8,7 @@ from lift_curtain.control.falcon_contract import (JOINT_POS_LOWER,JOINT_POS_UPPE
 
 
 def audit(run,task):
-    dest=run/'reference_audit_v1.json'
+    dest=run/'reference_audit_v3.json'
     if dest.exists():
         result=read(dest)
         for n,h in result['source_sha256'].items():
@@ -20,7 +20,7 @@ def audit(run,task):
         result=dict(label_valid=False,label=None,reason='NO_COMPLETE_NATIVE_RECORD',checks={},source_sha256={n:sha(run/n) for n in files if (run/n).exists()})
         write(dest,result);return result
     with np.load(run/'synchronized_bilateral_diagnostic.npz',allow_pickle=False) as f:
-        a={k:f[k] for k in ('step','physics_time_s','q','qdot','q_cmd','pd_effort_proxy','root','base_lin_vel_b','projected_gravity_b')}
+        a={k:f[k] for k in ('step','physics_time_s','q','qdot','q_cmd','pd_effort_proxy','root','base_lin_vel_b','projected_gravity_b','hand_velocity_native','hand_depth_from_surface_m')}
     phases={e['phase'] for e in s.get('motion_phase_events',[])}
     native=read(run/'native_physics_parameter_readback.json')
     checks=dict(no_technical_stop=s.get('hard_stop') is None,
@@ -36,10 +36,22 @@ def audit(run,task):
         required_action_phases={'ARMS_EXTENDED','CENTRAL_PROBE','UNLOAD','REPOSITION','SIDE_EXTEND','SIDE_PROBE','REFERENCE_SETTLE'}.issubset(phases),
         stable_reference_end=s.get('reference_settled') is True,
         only_binary_navigation=s.get('final_navigation_decision') in ('PASSABLE','BLOCKED'))
-    if (run/'synchronized_cloth_diagnostic.npz').exists() and all(checks.values()):
-        from audit_sim5090_cloth import audit as cloth_audit
+    recorded=read(run/'steps.json')[:len(a['step'])]
+    protected=np.asarray([r['phase'] in ('ARMS_EXTENDED','CENTRAL_PROBE','SIDE_EXTEND','SIDE_PROBE','PASSAGE') for r in recorded])
+    protected &= np.max(a['hand_depth_from_surface_m'],axis=1)>=-.05
+    velocity=a['hand_velocity_native'][protected]
+    checks['native_hand_speed_including_passage']=bool(not len(velocity) or
+        (np.max(abs(velocity[:,:,0]))<=.20+1e-6 and np.max(np.linalg.norm(velocity,axis=-1))<=.50+1e-6))
+    if task.get('early_probe_s') is not None:
+        from sim5090_v5_early_branches import verify_common_prefix
+        replay=verify_common_prefix(run,task);write(run/'actual_prefix_replay_verification.json',replay)
+        checks['actual_common_prefix_verified']=replay['valid']
+    physical_keys=('no_technical_stop','finite','full_200hz_clock','position_limits','command_limits',
+        'velocity_limits','effort_limits','effort_recomputed','native_parameters','native_hand_speed_including_passage')
+    if (run/'synchronized_cloth_diagnostic.npz').exists() and all(checks[k] for k in physical_keys):
+        from audit_sim5090_cloth_v5 import audit as cloth_audit
         library=ROOT/'outputs/round4070_comprehensive_traversability/sim5090_v2/native_calibration01/native_collision_library_5090.json'
-        path=run/'reference_full_cloth_audit.json'
+        path=run/'reference_full_cloth_audit_v2.json'
         done=threading.Event()
         def pulse():
             statepath=run.parent.parent/'state.json'
@@ -52,12 +64,12 @@ def audit(run,task):
         try:result=read(path) if path.exists() else cloth_audit(run,library,terminal_reference='terminal_native_body_state.npz')
         finally:done.set();thread.join(1)
         if not path.exists():write(path,result)
-        checks['independent_cloth_geometry']=result['status']=='DISCRETE_200HZ_5MM_CLEAR'
-        files+=['synchronized_cloth_diagnostic.npz','reference_full_cloth_audit.json']
+        checks['independent_cloth_geometry']=result['status']=='DISCRETE_MIXED_50_200HZ_5MM_CLEAR'
+        files+=['synchronized_cloth_diagnostic.npz','reference_full_cloth_audit_v2.json']
     reason=s.get('reference_reason');y=s.get('reference_outcome_pending_independent_audit')
     accepted_reasons={'NATIVE_ALL_BODY_CLEAR_INSIDE_ORIGINAL_WIDTH',
         'ACTUAL_SIDE_PROBE_RIGID_PROTECTIVE_STOP','ACTUAL_REFERENCE_RIGID_PROTECTIVE_STOP',
-        'COMPLETE_REGISTERED_BOUNDED_REFERENCE_NO_PASSAGE'}
+        'NO_UNUSED_NEGATIVE_REASON'}
     checks['registered_outcome_reason']=reason in accepted_reasons and isinstance(y,bool)
     if y is True:
         proof=s.get('final_native_all_body_clearance') or {}
@@ -69,12 +81,16 @@ def audit(run,task):
         width=s['original_visible_width_m'];target=s['candidate_reposition_target_y_m']
         checks['inside_original_width']=bool(ids and np.max(abs(a['root'][ids,1]))<=width/2-.23+.005 and abs(target)<=width/2-.28+.005)
     valid=all(checks.values())
+    physical_valid=all(checks[k] for k in physical_keys) and (not (run/'synchronized_cloth_diagnostic.npz').exists() or checks.get('independent_cloth_geometry',False))
     files+=['synchronized_bilateral_diagnostic.npz','steps.json','native_physics_parameter_readback.json','natural_v5_action_context.npz']
-    result=dict(schema='SIM5090_NATURAL_V5_TASK_RELATIVE_REFERENCE_AUDIT_V1',
-        label_valid=valid,label=int(y) if valid else None,side=task['reference_side'],
+    result=dict(schema='SIM5090_NATURAL_V5_TASK_RELATIVE_REFERENCE_AUDIT_V3',
+        label_valid=valid,label=int(y) if valid else None,side=s.get('actual_selected_candidate',task['reference_side']),
+        physical_valid=bool(physical_valid),
         checks=checks,reason=reason if valid else ';'.join(k for k,v in checks.items() if not v),
         source_sha256={n:sha(run/n) for n in files},auditor_sha256=sha(__file__),
         label_semantics='Y_ref under the registered frozen robot/action/time/safety protocol; bounded inability is not universal impossibility.',
-        early_execution_label=False,old_labels_changed=False)
+        early_execution_label=bool(task.get('early_probe_s') is not None),
+        label_kind='Y_now' if task.get('early_probe_s') is not None else 'Y_ref',
+        prefix_replay_from_initial_state=True,controller_timeout_is_not_negative=True,old_labels_changed=False)
     write(dest,result)
     return result

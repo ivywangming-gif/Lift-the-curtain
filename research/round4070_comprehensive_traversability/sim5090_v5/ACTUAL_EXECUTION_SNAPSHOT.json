@@ -1,0 +1,293 @@
+{
+  "timestamp_utc": "2026-11-29T11:56:46.773685+00:00",
+  "git_head": "ac9491c5c08d9f6f41a9766c9bb8c4af889b8f05",
+  "git_status": [
+    "M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_A01_BASIC_CLOTH.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_A02_RIGID_BOARD.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_A03_EMPTY_CONTROL.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_B_WALL_02CM.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_B_WALL_04CM.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_B_WALL_06CM.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_B_WALL_08CM.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_B_WALL_NOWALL.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_BOTH_BOTTOM_CORNERS.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_FOUR_CORNERS.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_FULL_PERIMETER.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_LEFT_BOTTOM_CORNER.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_LEFT_EDGE_FIXED.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_RIGHT_BOTTOM_CORNER.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_RIGHT_EDGE_FIXED.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_THREE_MISSING_BOTTOM_LEFT.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_THREE_MISSING_BOTTOM_RIGHT.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_THREE_MISSING_TOP_LEFT.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_THREE_MISSING_TOP_RIGHT.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_TOP_PLUS_BOTTOM_CORNERS.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_D_BEND_HIGH.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_D_DAMPING_HIGH.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_D_DENSITY_HIGH.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_D_DENSITY_ORDINARY.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_D_DENSITY_VERY_HIGH.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_D_FRICTION_HIGH.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_D_HEM_MASS.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_D_INITIAL_RELAXED.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_D_INITIAL_TENSIONED.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_D_PLEAT_GENTLE.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_D_PLEAT_LARGE.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_D_STRETCH_HIGH.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_D_THICKNESS_HIGH.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_CLOTH_PROXY.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_DENSE_MESH_PROXY.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_DOUBLE_CENTER_OPENING.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_LEFT_OPEN.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_OPEN_MESH_PROXY.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_PVC_INDEPENDENT_PROXY.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_PVC_OVERLAP_PROXY.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_PVC_SPACING_VARIANT.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_PVC_THICKNESS_VARIANT.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_PVC_WIDTH_VARIANT.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_REAL_CLOTH.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_REAL_MESH.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_REAL_PVC.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_RIGHT_OPEN.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_F_CENTER_SPLIT_MOVABLE.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_F_INDEPENDENT_RINGS.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_F_LEFT_OPEN_MOVABLE.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_F_RIGHT_OPEN_MOVABLE.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_F_TOP_RAIL.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_G_DOOR_HIGH.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_G_DOOR_MEDIUM.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_G_DOOR_NONPUSHABLE.json",
+    " M research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_G_DOOR_ORDINARY.json",
+    " M scripts/round4070_g/audit_sim5090_natural_v5.py",
+    " M scripts/round4070_g/render_sim5090_v5_representatives.py",
+    " M scripts/round4070_g/revise_sim5090_v5_registration.py",
+    " M scripts/round4070_g/run_sim5090_v5_campaign.py",
+    " M scripts/round4070_g/sim5090_g1_natural_v5.py",
+    " M scripts/round4070_g/sim5090_natural_v5_policy.py",
+    " M scripts/round4070_g/sim5090_v5_stage_hooks.py",
+    " M scripts/round4070_g/train_sim5090_v5_formal.py",
+    " M scripts/round4070_g/update_sim5090_v5_dataset.py",
+    "?? research/round4070_comprehensive_traversability/sim5090_v5/CURRENT_EXECUTION_AUDIT_2026-11-29_ZH.md",
+    "?? scripts/round4070_g/analyze_sim5090_multicondition_oscillation_v5.py",
+    "?? scripts/round4070_g/analyze_sim5090_v5_curtain_execution.py",
+    "?? scripts/round4070_g/audit_sim5090_cloth_v5.py",
+    "?? scripts/round4070_g/audit_sim5090_v5_execution.py",
+    "?? scripts/round4070_g/calibrate_sim5090_v5_episode_risk.py",
+    "?? scripts/round4070_g/sim5090_v5_e1_online.py",
+    "?? scripts/round4070_g/sim5090_v5_early_branches.py",
+    "?? scripts/round4070_g/sim5090_v5_live_model.py",
+    "?? scripts/round4070_g/sim5090_v5_mechanisms.py",
+    "?? scripts/round4070_g/sim5090_v5_readiness.py",
+    "?? scripts/round4070_g/train_sim5090_v5_now.py",
+    "?? scripts/round4070_g/train_sim5090_v5_now_value.py",
+    "?? tests/test_sim5090_v5_completion.py"
+  ],
+  "live_processes": [
+    {
+      "pid": 234169,
+      "status": "sleeping",
+      "command": [
+        "/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python",
+        "-u",
+        "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/run_sim5090_v5_campaign.py"
+      ],
+      "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/sim5090-natural-v5.service"
+    },
+    {
+      "pid": 234204,
+      "status": "running",
+      "command": [
+        "/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python",
+        "-u",
+        "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_g1_natural_v5.py",
+        "--run-root",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v5/raw/BI_A01_BASIC_CLOTH_d0_s31_right_executor5_repair6_repair7_repair8",
+        "--scene-id",
+        "BI_A01_BASIC_CLOTH",
+        "--scene-config",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_17_coverage_predictive_memory/configs/COVERAGE17_BI_A01_BASIC_CLOTH_589fbc0c5dfe.json",
+        "--motion-profile",
+        "natural_continuous_v4",
+        "--scene-plane-x",
+        "5.4",
+        "--start-distance-m",
+        "5",
+        "--approach-standoff-m",
+        "0.5",
+        "--wall-time-limit-s",
+        "1800",
+        "--max-physics-steps",
+        "100000",
+        "--effort-monitor",
+        "pd-proxy",
+        "--ik-joint-speed-limit-rps",
+        ".15",
+        "--probe-rise-ratio",
+        ".8",
+        "--reference-side",
+        "right",
+        "--visible-width-m",
+        "1.2",
+        "--seed",
+        "31"
+      ],
+      "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/sim5090-natural-v5.service"
+    }
+  ],
+  "service": "MainPID=234169\nControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/sim5090-natural-v5.service\nActiveState=active\nUnitFileState=enabled",
+  "linger": "Linger=yes",
+  "state_status": "RUNNING_ACTUAL_REFERENCE_PHYSICS",
+  "heartbeat_utc": "2026-11-29T11:56:42.754154+00:00",
+  "current_task": {
+    "scene_id": "BI_A01_BASIC_CLOTH",
+    "draw": 0,
+    "frozen_split": "train",
+    "matched_family_id": "coverage17_physical_draw_0",
+    "physical_config_id": "COVERAGE17_BI_A01_BASIC_CLOTH_589fbc0c5dfe",
+    "physical_configuration_group_sha256": "589fbc0c5dfe9a4baf51970e643fdc5ee59f7d85c1d44e0114bba220bbfab224",
+    "config_path": "outputs/round4070_comprehensive_traversability/sim5090_v3/continuations/v4_17_coverage_predictive_memory/configs/COVERAGE17_BI_A01_BASIC_CLOTH_589fbc0c5dfe.json",
+    "config_sha256": "298c538e387221a9470ee1d50a71d8c12f249ce6ad6e3495215f91203aaa5245",
+    "seed": 31,
+    "reference_side": "right",
+    "task_id": "BI_A01_BASIC_CLOTH_d0_s31_right_executor5_repair6_repair7_repair8",
+    "stage": "A_EXECUTOR_REPAIR",
+    "retry_of": "BI_A01_BASIC_CLOTH_d0_s31_right_executor5_repair6_repair7",
+    "protocol_revision": "SIM5090_NATURAL_V5_REFERENCE_V7",
+    "targeted_repair": "Actual raised-opening run completed 58703 steps and safe detour, but its unattainable 0.50m palm-separation proxy held all forward commands at zero. Remove proxy as passage certificate, retain six-second opening, bounded actual native hand/body protection; unify PASSAGE speed guard with explicit behavioural regression; current-protocol-only admission and finite targeted retry"
+  },
+  "completed_runs": 11,
+  "remaining_tasks": 836,
+  "actual_completed_physx_steps": 459001,
+  "raw_runs": 12,
+  "actual_scene_count": 4,
+  "supervised_episodes": 0,
+  "partial_histories": 0,
+  "historical_nonretired_valid_reference_sides": 2,
+  "current_protocol_valid_reference_sides": 0,
+  "formal_fits": 0,
+  "real_Y_now_runs": 0,
+  "sources_changed_since_registration": [],
+  "readiness": {
+    "scale_allowed": false,
+    "representative_validation_complete": false,
+    "checks": {
+      "empty_complete": false,
+      "ordinary_cloth_reproducible_pass": false,
+      "rigid_stop_recovery": false,
+      "close_wall_stop": false,
+      "heavy_actual_interaction_attempt": true,
+      "both_mirror_candidate_executors": false
+    },
+    "blocking": [
+      "empty_complete",
+      "ordinary_cloth_reproducible_pass",
+      "rigid_stop_recovery",
+      "close_wall_stop",
+      "both_mirror_candidate_executors"
+    ],
+    "scope": "Shared executor gates all coverage; topology/material failures isolate the affected physical configuration after representative attempts",
+    "ordinary_negative_timeouts_are_unlabelled": true
+  },
+  "registered_not_executed": {
+    "nominal_configs": 209,
+    "physical_groups": 189,
+    "matched_families": 154
+  },
+  "budget_increments": [
+    {
+      "revision": 6,
+      "authorization": "Current owner software-only actual audit and missing-experiment completion request",
+      "old_early_branch_budget": 32,
+      "new_early_branch_budget": 48,
+      "reason": "Six Train families for 3-fold OOF plus two independent families in each other role: 12*2 sides*2 release times",
+      "old_repair_budget": 8,
+      "new_repair_budget": 12,
+      "additional_online_evaluation_launches": 16,
+      "old_ledgers_reset": false
+    }
+  ],
+  "old_ledgers_reset": false,
+  "source_locations": [
+    {
+      "path": "scripts/round4070_g/sim5090_predictive_memory.py",
+      "sha256": "88d7865e904efa642824ed98830b4769c250bf193918b9c2015718487d477768",
+      "locations": {
+        "marginal_loss": 39,
+        "PredictiveMemoryNetwork": 98,
+        "response_targets": 161,
+        "encode": 118
+      }
+    },
+    {
+      "path": "scripts/round4070_g/sim5090_predictive_memory_v5.py",
+      "sha256": "6df1b3df200b96fbd8755332191aef630f7686bbe20d3b16865fa70111cb41e9",
+      "locations": {
+        "StageMemory": 8,
+        "PhasePredictiveMemory": 39,
+        "planned_response_mask": 74,
+        "attend": 14,
+        "step": 65
+      }
+    },
+    {
+      "path": "scripts/round4070_g/train_sim5090_v5_formal.py",
+      "sha256": "81e267d4a72f50d4ac13e4682ef4321b12e4a6aa7f9d3edc5d1e909127e619f0",
+      "locations": {
+        "load_data": 60,
+        "make_model": 129,
+        "forward": 117,
+        "normalizer": 159,
+        "main": 267
+      }
+    },
+    {
+      "path": "scripts/round4070_g/sim5090_v5_mechanisms.py",
+      "sha256": "4f2526813c45ecaa36ec70dcd6264fe6e5785ae0f36b6ae6a264ea58cf30fe7e",
+      "locations": {
+        "fit_free_response": 12,
+        "ResidualInputMemory": 29,
+        "prefix_similarity": 86,
+        "consistency_loss": 100
+      }
+    },
+    {
+      "path": "scripts/round4070_g/sim5090_v5_e1_online.py",
+      "sha256": "3ee25a27e910a9879afa55a03e4f3822366f50c10884f43e436a2f96f7947bbf",
+      "locations": {
+        "FrozenE1Online": 10,
+        "select_candidate": 41,
+        "observe": 20
+      }
+    },
+    {
+      "path": "scripts/round4070_g/sim5090_v5_early_branches.py",
+      "sha256": "ce3f4ba3d3871a0d9b4dc7ac23383afb64ba5858edb210d413310aca46c0a507",
+      "locations": {
+        "register_early": 8,
+        "verify_common_prefix": 82,
+        "register_online": 98
+      }
+    },
+    {
+      "path": "scripts/round4070_g/calibrate_sim5090_v5_episode_risk.py",
+      "sha256": "d672822db79c8740a2afa24f90f30cf1073fade0c99926b0af2a23f7fc3f9356",
+      "locations": {
+        "episode_decision": 16,
+        "evaluate": 33,
+        "calibrate": 51
+      }
+    },
+    {
+      "path": "scripts/round4070_g/train_sim5090_v5_now_value.py",
+      "sha256": "d0736d4357ec57eadf5bade0ce4d7afc43e9af7ce66cc30f4c93971a487ee447",
+      "locations": {
+        "main": 17
+      }
+    }
+  ],
+  "latest_actual_worker_tick": {
+    "step": 1800,
+    "simulation_s": 9.0,
+    "log_mtime": 1795953405.3574035
+  }
+}

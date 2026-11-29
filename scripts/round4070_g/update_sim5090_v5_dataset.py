@@ -77,11 +77,32 @@ def update(manifest,completed):
     grouped={};counts=Counter()
     for row in completed:
         if row.get('protocol_retired_from_current_cohort'):continue
+        if row.get('early_probe_s') is not None or row.get('decision_mode','reference')!='reference':continue
+        protocol=ROOT/row['raw_path']/'natural_v5_protocol.json'
+        if not protocol.exists() or read(protocol).get('id')!=manifest['protocol']['id']:continue
         key=(row['physical_config_id'],row['seed']);grouped.setdefault(key,[]).append(row)
-    episodes=[];partial=[];missing=[]
+    episodes=[];partial=[];missing=[];auxiliary=[]
     for key,rows in grouped.items():
         valid={r['reference_side']:r for r in rows if r.get('side_label') in (0,1) and r['status']=='REFERENCE_AUDITED'}
-        if not valid:missing.extend(rows);continue
+        if not valid:
+            missing.extend(rows)
+            for r in rows:
+                identity=identities[r['physical_config_id']]
+                if identity['split']!='train':continue
+                run=ROOT/r['raw_path'];audit_path=run/'reference_audit_v3.json'
+                if not audit_path.exists():continue
+                checks=read(audit_path)['checks']
+                physical=('no_technical_stop','finite','full_200hz_clock','position_limits','command_limits',
+                    'velocity_limits','effort_limits','effort_recomputed','native_parameters','native_hand_speed_including_passage')
+                if not all(checks.get(k,False) for k in physical):continue
+                if (run/'synchronized_cloth_diagnostic.npz').exists() and not checks.get('independent_cloth_geometry'):continue
+                try:meta=export(run)
+                except (ValueError,KeyError,FileNotFoundError):continue
+                auxiliary.append(dict(episode_id='aux_'+run.name,scene_id=r['scene_id'],group=identity['group'],
+                    matched_family=identity['matched_family'],split='train',labels=dict(left=-1,right=-1),
+                    histories={r['reference_side']:meta},reference_branches={r['reference_side']:r['raw_path']},
+                    physical_validity_audit_sha256=sha(audit_path),supervised_episode=False))
+            continue
         first=next(iter(valid.values()));labels={s:valid[s]['side_label'] if s in valid else -1 for s in ('left','right')}
         histories={}
         for side,row in valid.items():
@@ -97,7 +118,7 @@ def update(manifest,completed):
         if len(valid)==2 and len(histories)==2 and pairing['valid']:
             entry['overall']=int(any(labels.values()));episodes.append(entry);counts['PASSABLE' if entry['overall'] else 'BLOCKED']+=1
         else:partial.append(entry)
-    cohort=dict(schema='SIM5090_NATURAL_V5_COHORT_V2',episodes=episodes,partial=partial,
+    cohort=dict(schema='SIM5090_NATURAL_V5_COHORT_V3',episodes=episodes,partial=partial,auxiliary_train=auxiliary,
         group_registration_sha256=sha(OUT/'physical_group_registration_v2.json'),
         missing_references=len(missing),labels=dict(counts),manifest_sha256=sha(OUT/'campaign_manifest.json'),
         no_old_v4_or_v2_mixing=True,unknown_is_not_negative=True)
@@ -122,7 +143,7 @@ def update(manifest,completed):
     with prior.open() as f:legacy_v4={r['scene_id']:r for r in csv.DictReader(f)}
     table=[]
     for s in scenes:
-        sid=s['bimanual_scene_id'];actual=[r for r in completed if r['scene_id']==sid];valid=[r for r in actual if r.get('side_label') in (0,1)]
+        sid=s['bimanual_scene_id'];actual=[r for r in completed if r['scene_id']==sid];valid=[r for r in actual if r.get('side_label') in (0,1) and not r.get('protocol_retired_from_current_cohort') and r.get('early_probe_s') is None]
         table.append(dict(scene_id=sid,asset_status='MATERIAL_UNAVAILABLE' if s.get('dynamic_missing_reason') else 'ASSET_READY',
             legacy400_episodes=legacy400.get(sid,{}).get('valid_episode_count',0),
             legacy_v4_motion_passes=legacy_v4.get(sid,{}).get('natural_v4_motion_pass_count',0),

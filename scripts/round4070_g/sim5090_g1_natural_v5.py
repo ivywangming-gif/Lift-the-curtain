@@ -32,7 +32,7 @@ V3_AUTHORIZATION = {
 V3_MACHINE_ADAPTER = "SIM5090_V3_MACHINE_ADAPTER_V2"
 V3_ADVANCE_PROFILE = "SIM5090_V3_BIMANUAL_TRACK_AND_ADVANCE_V2"
 V4_MOTION_PROFILE = "SIM5090_G1_NATURAL_V5_REFERENCE_V1"
-from sim5090_natural_v5_policy import ReferencePolicy, PROTOCOL, EXPLORATION_PHASES, PHASES
+from sim5090_natural_v5_policy import ReferencePolicy, PROTOCOL, EXPLORATION_PHASES, PHASES, HAND_PROTECTED_PHASES, hand_speed_violation
 PHASE_ID={p:i for i,p in enumerate(PHASES)}
 V4_ARM_PREP_LEAD_M = 0.45
 V4_ARM_CARTESIAN_SPEED_LIMIT_MPS = 0.10
@@ -512,10 +512,22 @@ def run(args):
     v5_parts = [dict(part, geometry=geometry) for part,geometry in prepared_parts(v5_library)]
     v5_hand_vertices = [next(part['vertices_body_m'] for part in v5_library['parts'] if part['body_name']==side+'_rubber_hand') for side in ('left','right')]
     v5_width = args.visible_width_m
-    v5_policy = ReferencePolicy(estimated_surface_x,v5_width,args.reference_side,initial_root_y,central_s=args.v5_central_s)
+    v5_policy = ReferencePolicy(estimated_surface_x,v5_width,args.reference_side,initial_root_y,
+        central_s=args.v5_central_s,early_probe_s=args.early_probe_s,decision_mode=args.decision_mode)
     v5_context = []
+    if args.decision_mode=='e1':
+        from sim5090_v5_e1_online import FrozenE1Online
+        v5_e1=FrozenE1Online()
+    else:v5_e1=None
+    v5_e1_events=[]
+    if args.decision_mode=='model':
+        from sim5090_v5_live_model import LiveNowModel
+        if args.online_registration is None:raise ValueError('Missing actual-Y_now calibrated checkpoint registration')
+        v5_model=LiveNowModel(args.online_registration)
+    else:v5_model=None
     v5_clearance = None
     write(root/'natural_v5_protocol.json', dict(PROTOCOL, reference_side=args.reference_side,
+        early_probe_s=args.early_probe_s,decision_mode=args.decision_mode,
         visible_width_m=v5_width,initial_state_rerun=True,usd_state_restore=False,
         maximum_physics_steps=args.max_physics_steps,nearfield_reference='Native hand convex support relative to fixed initial estimate; not inflated AABB',
         task='Uniform reference collection, not learned-controller execution'))
@@ -701,7 +713,7 @@ def run(args):
         elif args.motion_profile != "natural_continuous_v4" and np.linalg.norm(state.base_pos_w[:2]) > .15:
             hard_stop = "BASE_DRIFT_LIMIT"
         if (args.motion_profile == "natural_continuous_v4"
-                and v4_phase in ("ARMS_EXTENDED", "CENTRAL_PROBE", "SIDE_EXTEND", "SIDE_PROBE")
+                and v4_phase in ("ARMS_EXTENDED", "CENTRAL_PROBE", "SIDE_EXTEND", "SIDE_PROBE", "PASSAGE")
                 and t > 1.0 and np.linalg.norm(state.base_ang_vel_b) > 1.5):
             angular_rate_over_limit_steps += 1
         else:
@@ -773,14 +785,13 @@ def run(args):
         if args.motion_profile == "natural_continuous_v4" and has_rigid_obstacle and rigid_hand_contacts:
             v4_rigid_hand_contact = True
         if (args.motion_profile == "natural_continuous_v4" and not hard_stop and stop_reason is None
-                and v4_phase in ("ARMS_EXTENDED", "CENTRAL_PROBE", "SIDE_EXTEND", "SIDE_PROBE")
+                and v4_phase in HAND_PROTECTED_PHASES
                 and np.max(hand_surface_depth) >= -.05):
             normal_speed = np.abs(native_hand_velocity[:, 0])
             tangential_speed = np.linalg.norm(native_hand_velocity[:, 1:], axis=1)
             resultant_speed = np.linalg.norm(native_hand_velocity, axis=1)
             v4_tangential_warning_steps += int(tangential_speed.max() > V4_VELOCITY_GUARD["tangential_warning_world_yz_mps"])
-            if (normal_speed.max() > V4_VELOCITY_GUARD["normal_world_x_mps"]
-                    or resultant_speed.max() > V4_VELOCITY_GUARD["resultant_mps"]):
+            if hand_speed_violation(v4_phase,hand_surface_depth,native_hand_velocity):
                 stop_reason = "HAND_NEARFIELD_SPEED_LIMIT"
                 stop_detail = {"step": step, "time_s": t, "phase": v4_phase,
                     "normal_world_x_each_mps": normal_speed.tolist(),
@@ -801,6 +812,16 @@ def run(args):
             break
         if args.motion_profile == "natural_continuous_v4":
             yaw = yaw_from_quaternion_wxyz(state.base_quat_w)
+            if v5_model is not None and samples:
+                vote=v5_model.observe(arrays,samples[-1]['phase'],v5_policy,estimated_surface_x)
+                if vote is not None:v5_policy.side_vote=vote
+            if v5_e1 is not None and v5_policy.phase in EXPLORATION_PHASES:
+                votes=v5_e1.observe(t,q,previous_target[isaac_to_official],pd_effort,hands,
+                    robot.data.body_link_lin_vel_w[0,hand_ids].cpu().numpy(),
+                    np.r_[state.base_pos_w,state.base_quat_w])
+                if votes is not None:
+                    v5_policy.votes=votes;v5_policy.side_vote=votes[v5_policy.side]['rule']
+                    v5_e1_events.append(dict(control_step=step,time_s=t,phase=v5_policy.phase,votes=votes))
             current_xy = state.base_pos_w[:2].copy()
             def v5_walk(target, speed):
                 return v4_walk_to(target,current_xy,yaw,speed)
@@ -1257,6 +1278,11 @@ def run(args):
             summary["v4_bounded_safety_retract_verified"] = bool(not hard_stop and np.min(backward) >= .05
                 and tracking_end < .15 and np.max(np.abs(np.asarray(arrays["q_cmd"])[b, 15:])) < 1e-5)
     summary["nominal_probe_depth_m"] = args.probe_depth
+    write(root/'online_e1_events.json',dict(mode=args.decision_mode,events=v5_e1_events,
+        frozen_thresholds_unchanged=True,responsive_is_direct_pass=False,
+        selected_candidates=v5_policy.attempted,release_proposal=v5_policy.release_proposal))
+    write(root/'online_model_events.json',dict(events=v5_model.events if v5_model else [],
+        model_control=args.decision_mode=='model',protected_confirmation_not_automatic_pass=True))
     summary["initial_condition_seed"] = args.seed
     summary["effort_monitor"] = args.effort_monitor
     summary["effort_monitor_note"] = ("Unclipped instantaneous PD proxy against unchanged native motor caps; incoming link loads recorded separately and not misidentified as motor torque"
@@ -1349,7 +1375,9 @@ def run(args):
         status='V5_REFERENCE_MOTION_COMPLETE' if not hard_stop and target_reached else 'V5_TECHNICAL_OR_INCOMPLETE',
         pointgoal_completed=target_reached, formal_episodes=0,formal_collection_admitted=False,
         final_navigation_decision=v5_policy.decision or 'BLOCKED',
-        decision_source='REGISTERED_REFERENCE_ACTION_NOT_LEARNED_POLICY',
+        decision_source='REGISTERED_REFERENCE_ACTION_NOT_LEARNED_POLICY' if args.decision_mode=='reference' else 'LIVE_'+args.decision_mode.upper(),
+        actual_decision_mode=args.decision_mode,actual_selected_candidate=v5_policy.side,
+        attempted_candidates=v5_policy.attempted,release_proposal=v5_policy.release_proposal,
         reference_side=args.reference_side, reference_outcome_pending_independent_audit=success,
         reference_reason=v5_policy.reference_reason,reference_settled=v5_policy.reference_settled,
         candidate_reposition_target_y_m=v5_policy.y,original_visible_width_m=v5_width,
@@ -1371,6 +1399,10 @@ def main():
     parser.add_argument('--reference-side',choices=('left','right'),default='right')
     parser.add_argument('--visible-width-m',type=float,default=1.2)
     parser.add_argument('--v5-central-s',type=float,default=12.)
+    parser.add_argument('--early-probe-s',type=float,choices=(2.,6.),default=None,
+        help='Real initial-state common-prefix replay, then protected candidate execution; Y_now, never Y_ref')
+    parser.add_argument('--decision-mode',choices=('reference','e1','model'),default='reference')
+    parser.add_argument('--online-registration',type=Path,default=None)
     parser.add_argument("--run-root", required=True)
     parser.add_argument("--motion-profile", choices=("fixed_probe_v3", "natural_continuous_v4"), default="fixed_probe_v3")
     parser.add_argument("--obstacle", action="store_true")
@@ -1471,6 +1503,9 @@ def main():
                ROOT / "scripts/round4070_g/bimanual_dynamic_scene_builder.py", ROOT / "scripts/round4070_g/physics_scene_builder.py"]
     sources.append(ROOT / 'scripts/round4070_g/sim5090_native_parameter_readback_v4.py')
     sources.append(ROOT / 'scripts/round4070_g/sim5090_natural_v5_policy.py')
+    if args.decision_mode=='e1':sources.append(ROOT/'scripts/round4070_g/sim5090_v5_e1_online.py')
+    if args.decision_mode=='model':
+        sources.extend(ROOT/'scripts/round4070_g'/n for n in ('sim5090_v5_live_model.py','sim5090_predictive_memory.py','sim5090_predictive_memory_v5.py'))
     if args.motion_profile == "natural_continuous_v4":
         sources.append(ROOT / "scripts/round4070_g/sim5090_v4_cloth_guard.py")
     if args.scene_config:
@@ -1486,6 +1521,8 @@ def main():
     center, size = obstacle_geometry(args.obstacle_side)
     center = (args.obstacle_front_x + size[0]/2., *center[1:])
     write(root / "run_config.json", {"motion_profile": V4_MOTION_PROFILE if args.motion_profile == "natural_continuous_v4" else "SIM5090_G1_FIXED_PROBE_V3",
+        "effective_v5_protocol":PROTOCOL,"decision_mode":args.decision_mode,"early_probe_s":args.early_probe_s,
+        "online_registration":str(args.online_registration) if args.online_registration else None,
         "obstacle": args.obstacle, "obstacle_side": args.obstacle_side,
         "scene_id": args.scene_id,
         "owner_authorization": V4_AUTHORIZATION if args.motion_profile == "natural_continuous_v4" else V3_AUTHORIZATION,

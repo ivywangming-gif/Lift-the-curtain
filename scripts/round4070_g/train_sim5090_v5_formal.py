@@ -44,7 +44,7 @@ def atomic_torch_save(value,path):
 
 def split_integrity(cohort):
     seen={}; families={}; ids=set()
-    for e in cohort['episodes']+cohort.get('partial',[]):
+    for e in cohort['episodes']+cohort.get('partial',[])+cohort.get('auxiliary_train',[]):
         if e['episode_id'] in ids: raise ValueError('Duplicate episode')
         ids.add(e['episode_id'])
         for key,lookup in (('group',seen),('matched_family',families)):
@@ -59,7 +59,7 @@ def split_integrity(cohort):
 
 def load_data(cohort):
     data=[]; schema=None
-    for e in cohort['episodes']+cohort.get('partial',[]):
+    for e in cohort['episodes']+cohort.get('partial',[])+cohort.get('auxiliary_train',[]):
         if e['split']=='confirmation': continue
         for side,meta in e['histories'].items():
             path=ROOT/meta['observations_path']
@@ -126,7 +126,11 @@ class V5Control(Control):
         return first[ids]
 
 
-def make_model(method,names,groups,mean,std,response):
+def make_model(method,names,groups,mean,std,response,free=None):
+    if method=='A11_INTERACTION_RESIDUAL':
+        from sim5090_v5_mechanisms import ResidualInputMemory
+        return ResidualInputMemory(names,groups,mean,std,free)
+    if method=='A12_MATCHED_HISTORY':return PhasePredictiveMemory(names,groups,mean,std)
     if method in ('R1_M1','R2_M','R2_P','R2'):
         return PhasePredictiveMemory(names,groups,mean,std,
             memory=method in ('R2_M','R2'),prediction=method in ('R2_P','R2'),
@@ -278,8 +282,25 @@ def main():
         if mask.any():targets.append(y[mask])
     if not targets:raise ValueError('No valid short-horizon targets')
     response_std=torch.cat(targets).std(0,unbiased=False).clamp_min(1e-5)
+    from sim5090_v5_mechanisms import fit_free_response,matched_history_pairs,repeat_dispersion,consistency_loss
+    auxiliary=[];auxiliary_support={};free=None;matched=[];dispersion=None
+    try:
+        free=fit_free_response(data,names,groups,response);auxiliary.append('A11_INTERACTION_RESIDUAL')
+        atomic_torch_save(free,out/'A11_train_free_response.pt')
+        auxiliary_support['A11']=dict(status='QUEUED',train_empty_episode_ids=free['free_episode_ids'])
+    except ValueError as exc:auxiliary_support['A11']=dict(status='WAITING_FOR_DATA',reason=str(exc))
+    try:
+        matched=matched_history_pairs(data)
+        if not matched:raise ValueError('No real matched Train wall/no-wall histories')
+        dispersion=repeat_dispersion(data,names,groups);auxiliary.append('A12_MATCHED_HISTORY')
+        auxiliary_support['A12']=dict(status='QUEUED',pairs=len(matched),weight=.1,
+            matched_episode_pairs=[(a['episode']['episode_id'],b['episode']['episode_id']) for a,b in matched])
+        atomic_torch_save(dict(dispersion=dispersion),out/'A12_train_repeat_dispersion.pt')
+    except ValueError as exc:auxiliary_support['A12']=dict(status='WAITING_FOR_DATA',reason=str(exc))
+    write(out/'mechanism_data_support.json',auxiliary_support)
     manifest=dict(schema='SIM5090_V5_FORMAL_REFERENCE_COMPARISON_V1',cohort_sha256=sha(a.cohort),
-        roles=integrity,settings=SETTINGS,seeds=SEEDS,methods=MAIN+CONTROLS,
+        roles=integrity,settings=SETTINGS,seeds=SEEDS,methods=MAIN+CONTROLS+auxiliary,
+        auxiliary_support=auxiliary_support,
         M1_alias='R1_M1; old V2 M1 remains a different frozen model',
         M0='Frozen E1 raw rules; RESPONSIVE=CONTINUE, not PASSABLE; separate operational audit, no invented calibrated release predicate',
         label_scope='Paired full-initial-state Y_ref, missing=-1; NOT Y_now(t)',
@@ -290,7 +311,7 @@ def main():
         decision='Offline final RIGHT reference history shared by all models; final binary 100%; no second-run sensor averaging',
         calibration='Calibration-only fixed-grid final rule; no formal repeated-look or Y_now guarantee',
         confirmation_opened=False,device='cpu',kit_parallel=False,
-        sources={f.name:sha(f) for f in (Path(__file__),Path(__file__).with_name('sim5090_predictive_memory_v5.py'),Path(__file__).with_name('sim5090_predictive_memory.py'))})
+        sources={f.name:sha(f) for f in (Path(__file__),Path(__file__).with_name('sim5090_predictive_memory_v5.py'),Path(__file__).with_name('sim5090_predictive_memory.py'),Path(__file__).with_name('sim5090_v5_mechanisms.py'))})
     frozen=out/'training_manifest.json'
     if frozen.exists() and read(frozen)!=manifest:raise ValueError('Immutable fit registration differs')
     if not frozen.exists():write(frozen,manifest)
@@ -312,7 +333,7 @@ def main():
         return True
     # Finite lambda selection exclusively on Train/Validation, before Test access.
     selection=out/'lambda_selection.json'
-    jobs=[(m,s,.1,False) for m in MAIN+CONTROLS for s in SEEDS]
+    jobs=[(m,s,.1,False) for m in MAIN+CONTROLS+auxiliary for s in SEEDS]
     pilots=[(m,SEEDS[0],v,True) for m in ('R2_P','R2') for v in SETTINGS['lambda_d_candidates']]
     results={}
     for method,seed,weight,pilot in pilots+jobs:
@@ -334,7 +355,7 @@ def main():
             if not pilot:completed.append(key)
             continue
         if not resources():return
-        torch.manual_seed(seed);model=make_model(method,names,groups,mean,std,response)
+        torch.manual_seed(seed);model=make_model(method,names,groups,mean,std,response,free=free)
         resume=dest/'resume.pt';curve=[];best=float('inf');best_state=None;ssl_curve=[]
         if resume.exists():
             saved=torch.load(resume,map_location='cpu',weights_only=True)
@@ -362,6 +383,11 @@ def main():
                     if rep is not None and min(r['labels']).item()>=0:
                         reps.append(rep[-1]);known.append(r)
                 loss=torch.stack(terms).mean()
+                if method=='A12_MATCHED_HISTORY':
+                    a_match,b_match=matched[(epoch*len(order)+lo)%len(matched)]
+                    constraint,counts=consistency_loss(model,a_match,b_match,dispersion,names,groups)
+                    loss=loss+.1*constraint
+                    for k,v in counts.items():contrast_counts[k]=contrast_counts.get(k,0)+v
                 if method in ('M4','M5','M6') and len(reps)>1:
                     z=model.projector(torch.stack(reps));labels=torch.tensor([int(r['labels'][0])+2*int(r['labels'][1]) for r in known])
                     if method=='M6':

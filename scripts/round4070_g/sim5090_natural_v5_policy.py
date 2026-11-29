@@ -10,14 +10,27 @@ PHASES = ('APPROACH','STABILIZE','ARMS_EXTENDED','CENTRAL_PROBE','UNLOAD',
           'REPOSITION','SIDE_EXTEND','SIDE_PROBE','PASSAGE','REFERENCE_SETTLE','POINTGOAL',
           'RETREAT','DETOUR_LATERAL','DETOUR_FORWARD','DETOUR_RETURN','GOAL_REACHED')
 EXPLORATION_PHASES = ('ARMS_EXTENDED','CENTRAL_PROBE','UNLOAD','REPOSITION','SIDE_EXTEND','SIDE_PROBE')
-PROTOCOL = dict(id='SIM5090_NATURAL_V5_REFERENCE_V3',dt_s=.005,arm_speed_rps=.15,
+HAND_PROTECTED_PHASES=('ARMS_EXTENDED','CENTRAL_PROBE','SIDE_EXTEND','SIDE_PROBE','PASSAGE')
+
+
+def hand_speed_violation(phase,depth,velocity):
+    v=np.asarray(velocity)
+    return bool(phase in HAND_PROTECTED_PHASES and max(depth)>=-.05 and
+        (np.max(abs(v[:,0]))>.20 or np.max(np.linalg.norm(v,axis=-1))>.50))
+
+
+PROTOCOL = dict(id='SIM5090_NATURAL_V5_REFERENCE_V7',dt_s=.005,arm_speed_rps=.15,
     central_s=12.,side_s=12.,extension_s=8.,unload_max_s=18.,reposition_max_s=18.,
     passage_max_s=35.,settle_s=2.,maximum_exploration_s=90.,maximum_candidate_confirmations=1,
     obstacle_halfwidth_margin_m=.05,body_swept_halfwidth_m=.23,
     candidate_offset_max_m=.25,nearfield_m=.10,body_speed_mps=.06,
     label_scope='Registered reference action capability, not universal impossibility.',
     model_control=False,maximum_formal_attempts_per_side=1,
-    causal_hand_speed_slowdown_mps=.10,nearfield_pause_s=.5,recovery_revision=1)
+    causal_hand_speed_slowdown_mps=.10,nearfield_pause_s=.5,recovery_revision=1,
+    visible_standoff_m=.50,passage_speed_mps=.12,opening_roll_rad=.65,
+    opening_height_m=1.20,opening_forward_relative_root_m=.36,
+    maximum_online_candidate_explorations=2,
+    bounded_nonpass_is_negative=False)
 
 
 def final_navigation_decision(p_now, certified, remaining, q_continue=None,
@@ -44,7 +57,7 @@ def candidate_offset(width):
 
 
 class ReferencePolicy:
-    def __init__(self,plane,width,side='right',center_y=0.,central_s=12.):
+    def __init__(self,plane,width,side='right',center_y=0.,central_s=12.,early_probe_s=None,decision_mode='reference'):
         self.plane=float(plane);self.width=float(width);self.side=side;self.center_y=float(center_y)
         self.offset=candidate_offset(width);self.y=center_y+(1 if side=='left' else -1)*(self.offset or 0.)
         self.phase='APPROACH';self.started=0.;self.events=[];self.episode_started=None
@@ -54,11 +67,18 @@ class ReferencePolicy:
         self.side_confirmed=False;self.passage_started=None;self.motion=[];self.progress=[]
         self.legal_cutoff_step=None;self.geometry_invalid=self.offset is None
         self.previous_hand_sample=None;self.nearfield_pause_until=-1.
+        self.early_probe_s=early_probe_s;self.decision_mode=decision_mode;self.side_vote=None
+        self.release_proposal=None;self.candidate_attempts=[]
+        self.votes={};self.attempted=[]
+        self.model_side_scores=None
 
     def transition(self,phase,t,reason,step):
         self.phase=phase;self.started=t;self.arm_entry=None;self.root_entry=None
         self.events.append(dict(phase=phase,time_s=t,control_step=step,reason=reason))
-        if phase=='SIDE_PROBE':self.side_confirmed=True
+        if phase=='SIDE_PROBE':
+            self.side_confirmed=True
+            if self.side not in self.attempted:self.attempted.append(self.side)
+            self.side_vote=None;self.reference_success=None
         if phase in ('PASSAGE','REFERENCE_SETTLE') and self.legal_cutoff_step is None:
             self.legal_cutoff_step=step
         if phase=='PASSAGE':self.passage_started=t
@@ -78,19 +98,26 @@ class ReferencePolicy:
             self.reference_reason='EXPLORATION_PROTOCOL_INCOMPLETE';self.transition('RETREAT',t,self.reference_reason,step)
             phase=self.phase
         if phase=='APPROACH':
-            command=walk((self.plane-.65,self.center_y),.12)
+            command=walk((self.plane-PROTOCOL['visible_standoff_m'],self.center_y),.12)
             target=np.zeros(14)
-            if root[0]>=self.plane-.70:self.transition('STABILIZE',t,'VISIBLE_APPROACH_STANDOFF',step)
+            if root[0]>=self.plane-.55:self.transition('STABILIZE',t,'VISIBLE_APPROACH_STANDOFF',step)
         elif phase=='STABILIZE':
             target=np.zeros(14)
             if elapsed>=1. and base_speed<.10:
                 self.episode_started=t;self.transition('ARMS_EXTENDED',t,'BASE_STABLE',step)
         elif phase in ('ARMS_EXTENDED','SIDE_EXTEND'):
             a=np.clip(elapsed/8.,0,1);a=a*a*(3-2*a);target=self.arm_entry*(1-a)+reference*a
-            if elapsed>=8.:
+            # Lateral relocation ends farther back. Re-approach only with the
+            # hands actually high/in front; avoid probing air from that stance.
+            pose_ok=min(hands[:,2])>=.9 and min(hands[:,0]-root[0])>=.25
+            if phase=='SIDE_EXTEND' and elapsed>=8. and pose_ok and root[0]<self.plane-.55:
+                command=walk((self.plane-.50,self.y),.12)
+            if elapsed>=8. and (phase!='SIDE_EXTEND' or root[0]>=self.plane-.55):
                 if min(hands[:,2])<.9 or min(hands[:,0]-root[0])<.25:
                     self.reference_reason='HAND_POSE_TECHNICALLY_UNREACHED';self.transition('RETREAT',t,self.reference_reason,step)
                 else:self.transition('CENTRAL_PROBE' if phase=='ARMS_EXTENDED' else 'SIDE_PROBE',t,'BENT_ELBOW_HANDS_IN_FRONT',step)
+            elif elapsed>=24.:
+                self.reference_reason='SIDE_APPROACH_TECHNICALLY_UNREACHED';self.transition('RETREAT',t,self.reference_reason,step)
         elif phase in ('CENTRAL_PROBE','SIDE_PROBE'):
             yy=self.center_y if phase=='CENTRAL_PROBE' else self.y
             desired=hands.copy();desired[:,0]=np.minimum(hands[:,0]+.025,self.plane+.10-.13)
@@ -103,7 +130,11 @@ class ReferencePolicy:
             if max(palm_depth)>=-.15 and vx>.10:self.nearfield_pause_until=t+.5
             if t<self.nearfield_pause_until:
                 target=upper.copy();command=None
-            if rigid_contact or max(palm_depth)>=.10 or elapsed>=(self.central_s if phase=='CENTRAL_PROBE' else 12.):
+            side_limit=(6. if self.decision_mode=='model' else 12.) if self.early_probe_s is None else self.early_probe_s
+            e1_stop=(phase=='SIDE_PROBE' and self.decision_mode=='e1' and
+                elapsed>=2. and self.side_vote=='BLOCKED' and max(palm_depth)>=-.05)
+            model_release=phase=='SIDE_PROBE' and self.decision_mode=='model' and self.side_vote=='RESPONSIVE'
+            if rigid_contact or max(palm_depth)>=.10 or elapsed>=(self.central_s if phase=='CENTRAL_PROBE' else side_limit) or e1_stop or model_release:
                 if phase=='CENTRAL_PROBE':
                     self.central_rigid=bool(rigid_contact)
                     self.transition('UNLOAD',t,'CENTRAL_BUDGET_OR_PROTECTION; NOT_A_PASS_LABEL',step)
@@ -111,13 +142,34 @@ class ReferencePolicy:
                     self.rigid_stop=True;self.reference_success=False
                     self.reference_reason='ACTUAL_SIDE_PROBE_RIGID_PROTECTIVE_STOP'
                     self.transition('REFERENCE_SETTLE',t,self.reference_reason,step)
-                else:self.transition('PASSAGE',t,'REGISTERED_REFERENCE_TRAVERSAL_ATTEMPT_NOT_MODEL_PASS',step)
+                elif self.decision_mode in ('e1','model') and self.side_vote!='RESPONSIVE':
+                    self.reference_reason='NO_RELEASE_EVIDENCE'
+                    next_phase='UNLOAD' if len(self.attempted)<2 and t-self.episode_started<65. else 'RETREAT'
+                    self.transition(next_phase,t,self.reference_reason,step)
+                else:
+                    self.release_proposal=dict(time_s=t,step=step,side=self.side,raw_rule=self.side_vote,
+                        kind='CAUTIOUS_CANDIDATE_CONFIRMATION' if self.decision_mode=='e1' else 'REGISTERED_REFERENCE_ATTEMPT')
+                    self.transition('PASSAGE',t,'REGISTERED_PROTECTED_CONFIRMATION_NOT_A_PASS_LABEL',step)
         elif phase=='UNLOAD':
             target=np.zeros(14);command=walk((self.plane-.70,self.center_y),.06)
             if elapsed>=8. and max(palm_depth)<-.06 and tracking<.15 and root[0]<=self.plane-.64:
                 if self.geometry_invalid:
                     self.reference_reason='NO_GEOMETRICALLY_LEGAL_CANDIDATE';self.transition('RETREAT',t,self.reference_reason,step)
-                else:self.transition('REPOSITION',t,'ACTUAL_HAND_WITHDRAWAL_AND_TRACKING_RECOVERED',step)
+                else:
+                    if self.decision_mode=='e1':
+                        from sim5090_v5_e1_online import select_candidate
+                        chosen=select_candidate(self.votes,self.attempted)
+                        if chosen is None:
+                            self.transition('RETREAT',t,'NO_REMAINING_CANDIDATE',step)
+                            return upper,command,desired
+                        self.side=chosen;self.y=self.center_y+(1 if chosen=='left' else -1)*self.offset
+                    elif self.decision_mode=='model' and self.model_side_scores is not None:
+                        available=[s for s in ('right','left') if s not in self.attempted]
+                        if not available:
+                            self.transition('RETREAT',t,'NO_REMAINING_CANDIDATE',step);return upper,command,desired
+                        self.side=max(available,key=lambda s:self.model_side_scores[0 if s=='left' else 1])
+                        self.y=self.center_y+(1 if self.side=='left' else -1)*self.offset
+                    self.transition('REPOSITION',t,'ACTUAL_HAND_WITHDRAWAL_AND_TRACKING_RECOVERED',step)
             elif elapsed>=18.:
                 self.reference_reason='UNLOAD_TECHNICALLY_UNREACHED';self.transition('RETREAT',t,self.reference_reason,step)
         elif phase=='REPOSITION':
@@ -129,8 +181,23 @@ class ReferencePolicy:
             elif elapsed>=18.:
                 self.reference_reason='REPOSITION_TECHNICALLY_UNREACHED';self.transition('RETREAT',t,self.reference_reason,step)
         elif phase=='PASSAGE':
-            target=reference.copy();target[[1,8]]+=np.array([.10,-.10])
-            command=walk((self.plane+.9,self.y),.06)
+            # An actual continuous opening command, rather than returning to
+            # the chest pose and walking at a gait speed with poor progression.
+            opening=reference.copy();opening[[1,8]]=[PROTOCOL['opening_roll_rad'],-PROTOCOL['opening_roll_rad']]
+            opening[[0,7]]=-1.20;opening[[3,10]]=.40
+            a=float(np.clip(elapsed/6.,0,1));a=a*a*(3-2*a)
+            target=self.arm_entry*(1-a)+opening*a
+            desired=hands.copy();desired[:,0]=root[0]+PROTOCOL['opening_forward_relative_root_m']
+            desired[:,1]=self.y+np.array([.30,-.30]);desired[:,2]=PROTOCOL['opening_height_m']
+            if elapsed>=6.:
+                target=np.clip(ik(desired,upper),opening-.20,opening+.20)
+            command=walk((self.plane+.9,self.y),PROTOCOL['passage_speed_mps'])
+            # A commanded palm separation is not a certified cloth aperture.
+            # The old 0.50m achieved-separation prerequisite could never be met
+            # by the bounded pose, and silently disabled every forward command.
+            # Actual native body/cloth protection, not this proxy, guards motion.
+            if elapsed<6.:command=None
+            if min(hands[:,0]-root[0])<.25 or min(hands[:,2])<.90:command=None
             self.progress.append((t,float(root[0])))
             if rigid_contact:
                 self.rigid_stop=True;self.reference_success=False;self.reference_reason='ACTUAL_REFERENCE_RIGID_PROTECTIVE_STOP'
@@ -139,12 +206,18 @@ class ReferencePolicy:
                 self.reference_success=True;self.reference_reason='NATIVE_ALL_BODY_CLEAR_INSIDE_ORIGINAL_WIDTH'
                 self.transition('REFERENCE_SETTLE',t,self.reference_reason,step)
             elif elapsed>=35.:
-                self.reference_success=False;self.reference_reason='COMPLETE_REGISTERED_BOUNDED_REFERENCE_NO_PASSAGE'
+                # Until this generic executor is physically validated, timeout
+                # is an unlabelled controller limitation, not a cloth negative.
+                self.reference_success=None;self.reference_reason='EXECUTOR_PASSAGE_UNVALIDATED_NO_PASSAGE'
                 self.transition('REFERENCE_SETTLE',t,self.reference_reason,step)
         elif phase=='REFERENCE_SETTLE':
             target=self.arm_entry.copy()
             if elapsed>=2. and base_speed<=.06 and tilt<=.12:
                 self.reference_settled=True
+                if self.decision_mode in ('e1','model') and not self.reference_success and len(self.attempted)<2 and t-self.episode_started<65.:
+                    self.reference_settled=False;self.reference_success=None
+                    self.transition('UNLOAD',t,'FINITE_OTHER_CANDIDATE_OPPORTUNITY',step)
+                    return upper,command,desired
                 self.decision='PASSABLE' if self.reference_success else 'BLOCKED'
                 self.transition('POINTGOAL' if self.reference_success else 'RETREAT',t,'STABLE_REFERENCE_END',step)
             elif elapsed>=8.:

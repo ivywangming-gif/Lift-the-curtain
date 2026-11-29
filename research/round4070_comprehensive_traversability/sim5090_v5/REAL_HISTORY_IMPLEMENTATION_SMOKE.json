@@ -1,0 +1,44 @@
+{
+  "results": [
+    {
+      "method": "R1_M1",
+      "actual_optimizer_steps": 1,
+      "loss": 0.7493666410446167,
+      "features": 206,
+      "finite_gradients": true
+    },
+    {
+      "method": "R2_M",
+      "actual_optimizer_steps": 1,
+      "loss": 0.7288782000541687,
+      "features": 206,
+      "finite_gradients": true
+    },
+    {
+      "method": "R2_P",
+      "actual_optimizer_steps": 1,
+      "loss": 1.46610426902771,
+      "features": 206,
+      "finite_gradients": true
+    },
+    {
+      "method": "R2",
+      "actual_optimizer_steps": 1,
+      "loss": 1.4453424215316772,
+      "features": 206,
+      "finite_gradients": true
+    },
+    {
+      "method": "A11_INTERACTION_RESIDUAL",
+      "actual_optimizer_steps": 1,
+      "loss": 0.6735679507255554,
+      "features": 206,
+      "finite_gradients": true
+    }
+  ],
+  "source_run": "outputs/round4070_comprehensive_traversability/sim5090_v5/raw/BI_A03_EMPTY_CONTROL_d0_s31_right_repair2_repair3",
+  "source_history_sha256": "88f97e997422e144e97681d99a1b1920b1d215e42a35721bffdcd8a91d7e29cb",
+  "formal_fits": 0,
+  "rankings": false,
+  "scope": "Implementation smoke on a known Train control; not a method comparison or independent scientific evidence"
+}

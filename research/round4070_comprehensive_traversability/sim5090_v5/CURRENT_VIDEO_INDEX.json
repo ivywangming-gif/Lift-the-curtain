@@ -1,0 +1,21 @@
+[
+  {
+    "scene_id": "BI_A01_BASIC_CLOTH",
+    "task_id": "BI_A01_BASIC_CLOTH_d0_s31_right_executor5",
+    "source_run": "outputs/round4070_comprehensive_traversability/sim5090_v5/raw/BI_A01_BASIC_CLOTH_d0_s31_right_executor5",
+    "status": "VERIFIED",
+    "replay": "Actual 10 Hz robot + cloth nodes + dynamic bodies, no interpolation or new physical observations",
+    "model_predictions": "Not available: no trained V5 model claimed",
+    "failure_diagnostic": true,
+    "outcome": "TECHNICAL_STOP; NOT A BLOCKED LABEL",
+    "source_summary_sha256": "2c7532168f8f2c5ee7307d6de1183a476ceef92fe5ac0dc2bda10f24e1076930",
+    "path": "outputs/round4070_comprehensive_traversability/sim5090_v5/representative_videos/BI_A01_BASIC_CLOTH_d0_s31_right_executor5_composite.mp4",
+    "quality": {
+      "frames": 914,
+      "fps": 10.0,
+      "duration_s": 91.4,
+      "black_frames": 0,
+      "sha256": "e93560a092727285723ba358c0e8aad263b50307a8bf35da8b63a000789f4ace"
+    }
+  }
+]

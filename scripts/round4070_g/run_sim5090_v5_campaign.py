@@ -129,6 +129,21 @@ def main():
         if any(c['task_id']==task['task_id'] for c in completed):continue
         if interrupt:save('STOP_REQUESTED_AT_TASK_BOUNDARY');return
         if any(sha(ROOT/n)!=h for n,h in manifest['sources'].items()):save('PINNED_SOURCE_REVISION_REQUIRED');return
+        from sim5090_v5_readiness import readiness
+        gate=readiness(completed);write(OUT/'action_readiness.json',gate)
+        if task['stage'] not in ('A_ACTION_VALIDATION','A_EXECUTOR_REPAIR') and not gate['scale_allowed']:
+            save('TECHNICALLY_BLOCKED_SCALE_ACTION_VALIDATION',readiness=gate);return
+        if task['stage'] not in ('A_ACTION_VALIDATION','A_EXECUTOR_REPAIR') and not task.get('decision_mode'):
+            # Preserve remaining tasks and budget; do not relaunch an unchanged
+            # failed physical config under another seed to manufacture counts.
+            failed=[r for r in completed if r.get('protocol_revision')==PROTOCOL['id'] and
+                r.get('config_sha256')==task['config_sha256'] and r['status'] not in ('REFERENCE_AUDITED',)]
+            if failed:
+                save('ISOLATING_AFFECTED_CONFIGURATION_CONTINUING_OTHERS',task,
+                    isolated_pending_task=task['task_id'],blocking_run=failed[-1]['task_id'])
+                continue
+        if sha(ROOT/task['config_path'])!=task['config_sha256']:
+            save('SCENE_CONFIGURATION_BYTES_CHANGED',task);return
         r=resource()
         if r['free_disk_gib']<80 or r['available_ram_mib']<4096 or r['gpu_mib']>=24576:
             save('GLOBAL_RESOURCE_STOP');return
@@ -144,9 +159,14 @@ def main():
             argv=[sys.executable,'-u',str(HERE/'sim5090_g1_natural_v5.py'),'--run-root',str(raw),
                 '--scene-id',task['scene_id'],'--scene-config',str(ROOT/task['config_path']),
                 '--motion-profile','natural_continuous_v4','--scene-plane-x','5.4','--start-distance-m','5',
-                '--approach-standoff-m','.65','--wall-time-limit-s','1800','--max-physics-steps','100000',
+                '--approach-standoff-m',str(PROTOCOL['visible_standoff_m']),'--wall-time-limit-s','1800','--max-physics-steps','100000',
                 '--effort-monitor','pd-proxy','--ik-joint-speed-limit-rps','.15','--probe-rise-ratio','.8',
                 '--reference-side',task['reference_side'],'--visible-width-m',str(width),'--seed',str(task['seed'])]
+            if task.get('early_probe_s') is not None:argv+=['--early-probe-s',str(task['early_probe_s'])]
+            if task.get('decision_mode'):argv+=['--decision-mode',task['decision_mode']]
+            if task.get('online_registration'):
+                if sha(ROOT/task['online_registration'])!=task['online_registration_sha256']:raise ValueError('Online checkpoint registration bytes changed')
+                argv+=['--online-registration',str(ROOT/task['online_registration'])]
             log=OUT/'logs'/(task['task_id']+'.log');log.parent.mkdir(exist_ok=True)
             # Same global lock used by old physics and renderer ensures that
             # migration cannot race an orphan Native process.
@@ -164,6 +184,7 @@ def main():
         result=dict(task,raw_path=str(raw.relative_to(ROOT)),return_code=returncode,
             actual_physics_steps=summary.get('actual_physics_steps'),status='EXECUTED_PENDING_AUDIT',
             reason=summary.get('hard_stop') or summary.get('reference_reason') or summary.get('reason'))
+        audit_result={}
         try:
             from audit_sim5090_natural_v5 import audit
             audit_result=audit(raw,task)
@@ -173,6 +194,22 @@ def main():
             result.update(status='AUDIT_OR_EXPORT_FAILED',reason=str(exc))
             write(raw/'postprocess_failure.json',dict(reason=str(exc),traceback=traceback.format_exc()))
         completed.append(result);save('ACTUAL_REFERENCE_RESULT_RECORDED',task)
+        if task.get('decision_mode'):
+            from update_sim5090_v5_dataset import paired_initial_state
+            try:pair=paired_initial_state(dict(left=dict(raw_path=task['source_reference_branches']['left']),right=result))
+            except (ValueError,KeyError,FileNotFoundError) as exc:pair=dict(valid=False,reason=str(exc))
+            valid_evaluation=bool(audit_result.get('physical_valid') and pair['valid'] and summary.get('pointgoal_completed'))
+            navigation=summary.get('final_navigation_decision');truth=task['reference_overall']
+            write(raw/'online_development_evaluation.json',dict(mode=task['decision_mode'],
+                reference_truth=task['reference_truth'],reference_overall=task['reference_overall'],
+                evaluation_valid=valid_evaluation,initial_reference_comparability=pair,
+                false_reject=(truth==1 and navigation=='BLOCKED') if valid_evaluation else None,
+                false_pass=(truth==0 and navigation=='PASSABLE') if valid_evaluation else None,
+                actual_outcome_valid=audit_result.get('physical_valid',False),
+                actual_direct_outcome=result.get('side_label'),technical_failure_is_not_blocked=True,
+                candidate_choice=summary.get('actual_selected_candidate'),
+                proposal=summary.get('release_proposal'),final_navigation=summary.get('final_navigation_decision'),
+                model_is_not_reference_label_generator=True,new_confirmation=False))
         from update_sim5090_v5_dataset import update
         data=update(manifest,completed)
         from sim5090_v5_stage_hooks import advance

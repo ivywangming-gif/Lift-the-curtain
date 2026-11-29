@@ -21,28 +21,34 @@ def inspect(path):
     return dict(frames=n,fps=fps,duration_s=n/fps,black_frames=black,sha256=sha(path))
 
 
-def advance_videos(manifest,completed):
+def advance_videos(manifest,completed,diagnostic_task=None):
     folder=OUT/'representative_videos';folder.mkdir(exist_ok=True)
     index=folder/'index.json';entries=read(index) if index.exists() else []
+    if len(entries)>=8:return dict(status='VIDEO_LIMIT_REACHED',maximum=8)
+    if diagnostic_task and any(e.get('failure_diagnostic') for e in entries):return dict(status='ONE_FAILURE_DIAGNOSTIC_ALREADY_RECORDED')
     # Finish action validation before low-priority rendering; never spawn a
     # second Kit. Each scene has just one bounded rendering invocation.
     stage_a={t['task_id'] for t in manifest['tasks'] if t['stage']=='A_ACTION_VALIDATION'}
     done={r['task_id'] for r in completed}
-    if not stage_a.issubset(done):return dict(status='WAITING_FOR_ACTION_VALIDATION',completed=len(entries))
+    if not diagnostic_task and not stage_a.issubset(done):return dict(status='WAITING_FOR_ACTION_VALIDATION',completed=len(entries))
     for scene in manifest['video_scenes'][:8]:
         if any(e['scene_id']==scene for e in entries):continue
-        candidates=[r for r in completed if r['scene_id']==scene and r['status']=='REFERENCE_AUDITED' and not r.get('protocol_retired_from_current_cohort')]
+        candidates=[r for r in completed if r['scene_id']==scene and
+            ((diagnostic_task and r['task_id']==diagnostic_task) or (not diagnostic_task and r['status']=='REFERENCE_AUDITED' and not r.get('protocol_retired_from_current_cohort')))]
         if not candidates:continue
         row=candidates[0];target=folder/row['task_id'];raw=ROOT/row['raw_path'];log=folder/(row['task_id']+'.log')
         record=dict(scene_id=scene,task_id=row['task_id'],source_run=row['raw_path'],status='STARTED',
             replay='Actual 10 Hz robot + cloth nodes + dynamic bodies, no interpolation or new physical observations',
-            model_predictions='Not available: no trained V5 model claimed',source_audit_sha256=sha(raw/'reference_audit_v1.json'))
+            model_predictions='Not available: no trained V5 model claimed',failure_diagnostic=bool(diagnostic_task),
+            outcome='TECHNICAL_STOP; NOT A BLOCKED LABEL' if diagnostic_task else row.get('side_label'),
+            source_summary_sha256=sha(raw/'summary.json'))
         entries.append(record);write(index,entries)
         try:
             with log.open('a') as h:
-                child=subprocess.Popen([sys.executable,'-u',str(ROOT/'scripts/round4070_g/sim5090_video_replay_natural_v5.py'),
-                    '--source',str(raw),'--output',str(target),'--g1','--render-time-limit-s','900'],
-                    cwd=ROOT,env=runtime_environment(),stdout=h,stderr=subprocess.STDOUT)
+                argv=[sys.executable,'-u',str(ROOT/'scripts/round4070_g/sim5090_video_replay_natural_v5.py'),
+                    '--source',str(raw),'--output',str(target),'--g1','--render-time-limit-s','900']
+                if diagnostic_task:argv+=['--start-time-s','80','--end-time-s','172']
+                child=subprocess.Popen(argv,cwd=ROOT,env=runtime_environment(),stdout=h,stderr=subprocess.STDOUT)
                 start=time.monotonic()
                 while child.poll() is None:
                     state=read(OUT/'state.json');state.update(status='RENDERING_RECORDED_REPRESENTATIVE',
@@ -74,3 +80,9 @@ def advance_videos(manifest,completed):
         break
     return dict(status='BOUNDED_LOW_PRIORITY_VIDEO_QUEUE',completed=sum(e['status']=='VERIFIED' for e in entries),
                 failed=sum(e['status']=='TECHNICAL_RENDER_FAILURE' for e in entries),maximum=8,index=str(index.relative_to(ROOT)))
+
+
+if __name__=='__main__':
+    import argparse
+    p=argparse.ArgumentParser();p.add_argument('--diagnostic-task',required=True);a=p.parse_args()
+    print(advance_videos(read(OUT/'campaign_manifest.json'),read(OUT/'state.json')['completed'],a.diagnostic_task))
