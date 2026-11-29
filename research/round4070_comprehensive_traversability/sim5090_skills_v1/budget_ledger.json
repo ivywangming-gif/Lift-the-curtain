@@ -1,0 +1,32 @@
+{
+  "schema": "SIM5090_SKILL_INCREMENTAL_BUDGET_V1",
+  "legacy_ledgers_unchanged": true,
+  "events": [
+    {
+      "version": 1,
+      "native_invocation_limit": 16,
+      "training_update_limit": 512,
+      "authorization": "2026-11-29 owner authorized skill training"
+    },
+    {
+      "version": 2,
+      "additional_native_invocations": 8,
+      "new_total_native_invocations": 24,
+      "additional_training_updates": 0,
+      "new_total_training_updates": 512,
+      "basis": "Measured 6 native environments: 4.0 GiB GPU, 4.0 GiB RSS, ~235 training transitions/s; bounded retention and contact compatibility tests; preserve every failed attempt"
+    },
+    {
+      "version": 3,
+      "additional_native_invocations": 4,
+      "new_total_native_invocations": 28,
+      "new_total_training_updates": 512,
+      "reason": "Bounded one-factor solver accuracy repair, retain failed V1 updates; no reset",
+      "owner_authorization": "Existing targeted software skill training authorization"
+    }
+  ],
+  "render_attempt_limit": 4,
+  "successful_new_composite_limit": 3,
+  "previous_verified_composites": 1,
+  "total_successful_composite_limit": 8
+}

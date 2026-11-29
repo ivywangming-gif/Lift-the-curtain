@@ -1,0 +1,31 @@
+{
+  "global_composite_cap": 8,
+  "previous_verified": 1,
+  "current_stage_allocated": 3,
+  "current_stage_verified": 1,
+  "entries": [
+    {
+      "status": "VERIFIED",
+      "frames": 420,
+      "fps": 10,
+      "duration_s": 42.0,
+      "width": 1920,
+      "height": 1080,
+      "black_frames": 0,
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/baseline_modefix_04",
+      "source_states_sha256": "4de34b4ba1c4a7d90136fb63a2ddfff2b443ff4f3989bfb06c4c97932c222784",
+      "source_summary_sha256": "fe37739289fdc2fa0d4c320e73475724b7b283eb53add2c52b2701cbb01ada58",
+      "mp4_sha256": "ab04048361db0bb5ea2185d582df254398f0b1ef14e49b7288a6d6f722ba9b61",
+      "temporal_interpolation": false,
+      "actual_physics_reexecuted": false,
+      "no_traversability_model": true,
+      "source_physics_status": "COMPLETED",
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/01_baseline_reach_walk_lateral.mp4",
+      "role": "1 stable reach, held-pose locomotion and target lateral"
+    }
+  ],
+  "not_yet_produced": [
+    "2 Right candidate / left hand opening / complete passage",
+    "3 Left candidate / right hand opening / complete passage"
+  ]
+}

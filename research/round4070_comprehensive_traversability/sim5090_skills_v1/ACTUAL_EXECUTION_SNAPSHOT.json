@@ -1,0 +1,180 @@
+{
+  "snapshot_utc": "2026-11-29T13:24:42.289549+00:00",
+  "native_runs_with_results": 9,
+  "initialization_only_attempts": [
+    "baseline_02"
+  ],
+  "pre_native_errors": [
+    "baseline_01 JSON Path serialization",
+    "ppo_short_01 GPU lock busy",
+    "ppo_short_02 GPU lock busy"
+  ],
+  "render_attempts": 2,
+  "verified_videos": 1,
+  "actual_ppo_updates": 60,
+  "controlled_native_step_calls": 67539,
+  "records": [
+    {
+      "run": "adapted32_eval_01",
+      "summary_sha256": "f9deeb78ebfd786050437591c567def0612a492575245f24c2523b7a944d070d",
+      "mode": "eval",
+      "status": "COMPLETED",
+      "native_physics_steps": 8400,
+      "actual_updates": 0,
+      "failures": 0,
+      "resource_peak": {
+        "gpu_mib": 4039,
+        "rss_mib": 3709.21484375,
+        "available_ram_mib": 30488.1015625,
+        "disk_gib": 912.8029823303223
+      },
+      "wall_s": 50.833309886045754
+    },
+    {
+      "run": "baseline_03",
+      "summary_sha256": "3bed0fa73445917ad7d14ff91ae35b7158bdc27e50e0a3c894638f04f783ed84",
+      "mode": "eval",
+      "status": "COMPLETED",
+      "native_physics_steps": 8400,
+      "actual_updates": 0,
+      "failures": 0,
+      "resource_peak": {
+        "gpu_mib": 4013,
+        "rss_mib": 3699.50390625,
+        "available_ram_mib": 29900.19921875,
+        "disk_gib": 914.0777778625488
+      },
+      "wall_s": 49.46868648333475
+    },
+    {
+      "run": "baseline_modefix_04",
+      "summary_sha256": "fe37739289fdc2fa0d4c320e73475724b7b283eb53add2c52b2701cbb01ada58",
+      "mode": "eval",
+      "status": "COMPLETED",
+      "native_physics_steps": 8400,
+      "actual_updates": 0,
+      "failures": 0,
+      "resource_peak": {
+        "gpu_mib": 4013,
+        "rss_mib": 3674.6484375,
+        "available_ram_mib": 30498.33203125,
+        "disk_gib": 913.4643974304199
+      },
+      "wall_s": 49.48688083933666
+    },
+    {
+      "run": "cloth_right_smoke_01",
+      "summary_sha256": "19ec99dbef77d02f590830ad6113f94f336ba426da6311d5bdfc64461ae62455",
+      "mode": "eval",
+      "status": "COMPLETED",
+      "native_physics_steps": 2819,
+      "actual_updates": 0,
+      "failures": 1,
+      "resource_peak": {
+        "gpu_mib": 4887,
+        "rss_mib": 3654.03515625,
+        "available_ram_mib": 29717.73046875,
+        "disk_gib": 912.8334426879883
+      },
+      "wall_s": 31.520015188958496
+    },
+    {
+      "run": "explicit_baseline_05",
+      "summary_sha256": "c2ee4f8b13b6c2c16fc0eabe47a3f2b348d3970c6a985cded3e04e1e5a662491",
+      "mode": "eval",
+      "status": "COMPLETED",
+      "native_physics_steps": 400,
+      "actual_updates": 0,
+      "failures": 19,
+      "resource_peak": {
+        "gpu_mib": 4013,
+        "rss_mib": 3662.10546875,
+        "available_ram_mib": 30269.421875,
+        "disk_gib": 913.4348068237305
+      },
+      "wall_s": 3.9572759456932545
+    },
+    {
+      "run": "final_native_contract_short_05",
+      "summary_sha256": "6e3c5a6079ae132306d9e1a61c1ed81208e42e172335ecfac9b4ca2925f7346a",
+      "mode": "train",
+      "status": "COMPLETED",
+      "native_physics_steps": 2048,
+      "actual_updates": 4,
+      "failures": 0,
+      "resource_peak": {
+        "gpu_mib": 4055,
+        "rss_mib": 4087.42578125,
+        "available_ram_mib": 29877.0,
+        "disk_gib": 912.689826965332
+      },
+      "wall_s": 15.9554762840271,
+      "native_contact_audit": {
+        "reported_contact_points": 0,
+        "minimum_reported_separation_m": 0.0,
+        "violations": {},
+        "minimum_native_ground_support_m": -0.0017608040943741798,
+        "deep_contact_stop_m": 0.005,
+        "cloth_audit": "Separate native triangle/body guard; callback absence does not disprove cloth contact"
+      }
+    },
+    {
+      "run": "mass097_contact_audit_01",
+      "summary_sha256": "86a092b396b9d537fa5466596f33c12bd7892f74d0e8ee2370acc1a233b6f8e1",
+      "mode": "eval",
+      "status": "COMPLETED",
+      "native_physics_steps": 8400,
+      "actual_updates": 0,
+      "failures": 0,
+      "resource_peak": {
+        "gpu_mib": 4013,
+        "rss_mib": 3685.265625,
+        "available_ram_mib": 30553.375,
+        "disk_gib": 912.7166366577148
+      },
+      "wall_s": 53.110126801300794,
+      "native_contact_audit": {
+        "reported_contact_points": 0,
+        "minimum_reported_separation_m": 0.0,
+        "violations": {},
+        "deep_contact_stop_m": 0.005,
+        "cloth_audit": "Separate native triangle/body guard; callback absence does not disprove cloth contact"
+      }
+    },
+    {
+      "run": "ppo_modefix_04",
+      "summary_sha256": "822482d7fbaab231efd4286364ef46cdb6e4a17614eb1040e4a8f7e0df4bc067",
+      "mode": "train",
+      "status": "COMPLETED",
+      "native_physics_steps": 16384,
+      "actual_updates": 32,
+      "failures": 0,
+      "resource_peak": {
+        "gpu_mib": 4055,
+        "rss_mib": 4087.6953125,
+        "available_ram_mib": 30258.58984375,
+        "disk_gib": 913.4192314147949
+      },
+      "wall_s": 102.95682251220569
+    },
+    {
+      "run": "ppo_short_03",
+      "summary_sha256": "e21ffa27906832a4177d217564a378136baeecacb341c6e26bb4bc8d96feaa6f",
+      "mode": "train",
+      "status": "COMPLETED",
+      "native_physics_steps": 12288,
+      "actual_updates": 24,
+      "failures": 0,
+      "resource_peak": {
+        "gpu_mib": 4055,
+        "rss_mib": 4086.44140625,
+        "available_ram_mib": 29784.16015625,
+        "disk_gib": 914.0522918701172
+      },
+      "wall_s": 75.64769788086414
+    }
+  ],
+  "ongoing_queue": "sim5090-falcon-skills.service",
+  "ordinary_cloth_mirrored_successes": 0,
+  "supervised_acquisition_paused": true
+}

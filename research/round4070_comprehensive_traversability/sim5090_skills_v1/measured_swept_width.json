@@ -1,0 +1,11 @@
+{
+  "source": "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/baseline_modefix_04/native_states.npz",
+  "source_sha256": "4de34b4ba1c4a7d90136fb63a2ddfff2b443ff4f3989bfb06c4c97932c222784",
+  "native_library_sha256": "8baeec922acf936d16ece36d3a931788c976aa39a294b96d4cbe0518ce75bcd9",
+  "actual_all_collider_swept_width_m": 0.4510223603001222,
+  "max_instantaneous_width_m": 0.3975175299478799,
+  "criterion": "All native collider conservative bounds across actual held-pose motion including both arms, expressed relative to robot root",
+  "left_candidate_y_m": 0.3244888198499389,
+  "right_candidate_y_m": -0.3244888198499389,
+  "not_a_passability_label": true
+}

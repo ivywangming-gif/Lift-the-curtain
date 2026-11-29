@@ -1,0 +1,696 @@
+"""Native Isaac 5.1 FALCON capability evaluation and actor PPO adaptation.
+
+No traversability network, hardware interface, or legacy acquisition queue is
+invoked. Stage 1 is free-space tracking with optional wrist perturbations.
+Contact curriculum is gated separately; free-space reward is not passage proof.
+"""
+from __future__ import annotations
+
+import argparse
+import fcntl
+import json
+import os
+from pathlib import Path
+import signal
+import sys
+import time
+import traceback
+
+import numpy as np
+
+from run_sim5090_v1 import ROOT, read, sha, write
+
+OUT = ROOT / 'outputs/round4070_comprehensive_traversability/sim5090_skills_v1'
+SOURCE = Path('/home/ivy/robotics/FALCON-original')
+STOP = False
+
+
+def resources():
+    import psutil
+    import shutil
+    import subprocess
+    used = int(subprocess.check_output(['nvidia-smi', '--query-gpu=memory.used',
+        '--format=csv,noheader,nounits'], text=True).strip().splitlines()[0])
+    r = dict(gpu_mib=used, rss_mib=psutil.Process().memory_info().rss / 1024**2,
+        available_ram_mib=psutil.virtual_memory().available / 1024**2,
+        disk_gib=shutil.disk_usage(ROOT).free / 1024**3)
+    if used > 24576 or r['rss_mib'] > 36864 or r['available_ram_mib'] < 4096 or r['disk_gib'] < 80:
+        raise RuntimeError('GLOBAL_RESOURCE_LIMIT: ' + str(r))
+    return r
+
+
+class NativeSkills:
+    def __init__(self, args):
+        import torch
+        import isaaclab.sim as sim_utils
+        from isaaclab.assets import Articulation, ArticulationCfg
+        from isaaclab.actuators import ImplicitActuatorCfg, IdealPDActuatorCfg
+        from isaacsim.core.utils.stage import get_current_stage, save_stage
+        from pxr import UsdGeom, Usd, UsdPhysics, PhysxSchema, PhysicsSchemaTools
+        from lift_curtain.control.falcon_contract import (
+            DEFAULT_JOINT_POS, OFFICIAL_POLICY_JOINT_ORDER, OFFICIAL_TO_ISAACLAB,
+            ISAACLAB_TO_OFFICIAL, JOINT_KP, JOINT_KD, JOINT_EFFORT_LIMIT,
+            JOINT_VELOCITY_LIMIT, JOINT_POS_LOWER, JOINT_POS_UPPER,
+        )
+        from lift_curtain.control.falcon_adapter import FalconAdapter
+        self.torch = torch
+        self.args = args
+        self.n = args.num_envs
+        self.device = 'cuda:0'
+        self.sim = sim_utils.SimulationContext(sim_utils.SimulationCfg(
+            dt=.005, render_interval=4, device=self.device, enable_scene_query_support=True,
+            physics_prim_path='/World/PhysicsScene'))
+        sim_utils.GroundPlaneCfg().func('/World/Ground', sim_utils.GroundPlaneCfg())
+        stage = get_current_stage()
+        for i in range(self.n):
+            UsdGeom.Xform.Define(stage, f'/World/envs/env_{i}')
+        asset = ROOT / 'external_inputs/g1_5090_generated/g1_29dof_falcon_rubberhand.usd'
+        actuator = ImplicitActuatorCfg if args.actuator_mode == 'implicit' else IdealPDActuatorCfg
+        self.robot = Articulation(ArticulationCfg(
+            prim_path='/World/envs/env_.*/Robot',
+            spawn=sim_utils.UsdFileCfg(usd_path=str(asset), activate_contact_sensors=True,
+                rigid_props=sim_utils.RigidBodyPropertiesCfg(disable_gravity=False,
+                    retain_accelerations=True, max_depenetration_velocity=.5),
+                articulation_props=sim_utils.ArticulationRootPropertiesCfg(fix_root_link=False,
+                    enabled_self_collisions=True, solver_position_iteration_count=args.solver_position_iterations,
+                    solver_velocity_iteration_count=args.solver_velocity_iterations)),
+            init_state=ArticulationCfg.InitialStateCfg(pos=(0., 0., .8),
+                joint_pos=dict(zip(OFFICIAL_POLICY_JOINT_ORDER, map(float, DEFAULT_JOINT_POS))),
+                joint_vel={'.*': 0.}),
+            actuators={name: actuator(joint_names_expr=[name],
+                effort_limit=float(JOINT_EFFORT_LIMIT[i]), effort_limit_sim=float(JOINT_EFFORT_LIMIT[i]),
+                velocity_limit_sim=float(JOINT_VELOCITY_LIMIT[i]),
+                stiffness=float(JOINT_KP[i]), damping=float(JOINT_KD[i]))
+                for i, name in enumerate(OFFICIAL_POLICY_JOINT_ORDER)}))
+        self.build_task(stage)
+        self.contact_count = 0
+        self.minimum_contact_separation = 0.
+        self.contact_violations = {}
+        for prim in Usd.PrimRange(stage.GetPrimAtPath('/World/envs'), Usd.TraverseInstanceProxies()):
+            if not prim.IsInstanceProxy() and (prim.HasAPI(UsdPhysics.RigidBodyAPI) or prim.HasAPI(UsdPhysics.ArticulationRootAPI)):
+                PhysxSchema.PhysxContactReportAPI.Apply(prim).CreateThresholdAttr(0.)
+        def contact(headers, data):
+            import re
+            for header in headers:
+                actors=[str(PhysicsSchemaTools.intToSdfPath(a)) for a in (header.actor0,header.actor1)]
+                for j in range(header.contact_data_offset,header.contact_data_offset+header.num_contact_data):
+                    self.contact_count += 1
+                    separation=float(data[j].separation)
+                    self.minimum_contact_separation=min(self.minimum_contact_separation,separation)
+                    if separation < -.005:
+                        for actor in actors:
+                            match=re.search(r'/env_(\d+)/',actor)
+                            if match:
+                                self.contact_violations[int(match.group(1))]=dict(
+                                    reason='NATIVE_CONTACT_PENETRATION_5MM',actors=actors,separation_m=separation)
+        from omni.physx import get_physx_simulation_interface
+        self.contact_subscription=get_physx_simulation_interface().subscribe_contact_report_events(contact)
+        self.sim.reset()
+        FalconAdapter.validate_articulation(self.robot)
+        solver_readback=[]
+        for prim in Usd.PrimRange(stage.GetPrimAtPath('/World/envs'),Usd.TraverseInstanceProxies()):
+            if prim.HasAPI(UsdPhysics.ArticulationRootAPI):
+                position=prim.GetAttribute('physxArticulation:solverPositionIterationCount').Get()
+                velocity=prim.GetAttribute('physxArticulation:solverVelocityIterationCount').Get()
+                if position!=args.solver_position_iterations or velocity!=args.solver_velocity_iterations:
+                    raise RuntimeError('ACTUAL_SOLVER_PARAMETER_READBACK_MISMATCH')
+                solver_readback.append(dict(path=str(prim.GetPath()),position=position,velocity=velocity))
+        if len(solver_readback)!=self.n:
+            raise RuntimeError('ACTUAL_ARTICULATION_SOLVER_COVERAGE_MISMATCH')
+        write(args.run_root/'solver_parameter_readback.json',solver_readback)
+        from physics_native_bind import query_native_inventory
+        from audit_sim5090_cloth import bind_library
+        write(args.run_root/'native_body_inventory.json', query_native_inventory(stage, self.robot))
+        layers={str(Path(l.realPath)):sha(l.realPath) for l in stage.GetUsedLayers() if l.realPath and Path(l.realPath).is_file()}
+        write(args.run_root/'asset_evidence.json',dict(layer_hashes=layers))
+        library_path=ROOT/'outputs/round4070_comprehensive_traversability/sim5090_v2/native_calibration01/native_collision_library_5090.json'
+        library=bind_library(args.run_root,library_path)
+        vertices,vertex_body,centers,center_body,axes,radii,half_heights=[],[],[],[],[],[],[]
+        for part in library['parts']:
+            if part['type']=='convex':
+                vertices.extend(part['vertices_body_m'])
+                vertex_body.extend([part['body_index']]*len(part['vertices_body_m']))
+            else:
+                centers.append(part['center_body_m']);center_body.append(part['body_index'])
+                axes.append(part.get('axis_body',[0.,0.,1.]))
+                radii.append(part['radius_m']);half_heights.append(part.get('half_height_m',0.))
+        tensor=lambda value,dtype=torch.float32:torch.tensor(value,device=self.device,dtype=dtype)
+        self.ground_vertices=tensor(vertices)
+        self.ground_vertex_body=tensor(vertex_body,torch.long)
+        self.ground_centers=tensor(centers)
+        self.ground_center_body=tensor(center_body,torch.long)
+        self.ground_axes=tensor(axes)
+        self.ground_radii=tensor(radii)
+        self.ground_half_heights=tensor(half_heights)
+        self.minimum_native_ground_support=0.
+        self.ground_failure_events=[]
+        write(args.run_root/'ground_guard_binding.json',dict(library_sha256=sha(library_path),
+            expected_collision_body_indices=library['expected_collision_body_indices'],
+            ground_z_m=0.,penetration_tolerance_m=.005,
+            evidence='Verified native convex support and analytic sphere/cylinder support; independent of contact callback availability'))
+        # Physical inertia randomization is separate from initial-condition seeds.
+        masses = self.robot.root_physx_view.get_masses().clone()
+        inertias = self.robot.root_physx_view.get_inertias().clone()
+        if args.robot_mass_scale != 1.:
+            ids = torch.arange(self.n, dtype=torch.int, device='cpu')
+            self.robot.root_physx_view.set_masses(masses*args.robot_mass_scale, ids)
+            self.robot.root_physx_view.set_inertias(inertias*args.robot_mass_scale, ids)
+        actual_masses = self.robot.root_physx_view.get_masses()
+        if not torch.allclose(actual_masses, masses*args.robot_mass_scale, atol=1.e-6, rtol=1.e-6):
+            raise RuntimeError('PHYSICAL_MASS_RANDOMIZATION_READBACK_FAILED')
+        self.to_isaac = list(OFFICIAL_TO_ISAACLAB)
+        self.to_official = list(ISAACLAB_TO_OFFICIAL)
+        self.default = torch.tensor(DEFAULT_JOINT_POS, device=self.device)
+        self.lo = torch.tensor(JOINT_POS_LOWER, device=self.device)
+        self.hi = torch.tensor(JOINT_POS_UPPER, device=self.device)
+        self.vlim = torch.tensor(JOINT_VELOCITY_LIMIT, device=self.device)
+        self.elim = torch.tensor(JOINT_EFFORT_LIMIT, device=self.device)
+        self.kp = torch.tensor(JOINT_KP, device=self.device)
+        self.kd = torch.tensor(JOINT_KD, device=self.device)
+        self.origins = torch.zeros((self.n, 3), device=self.device)
+        self.origins[:, 1] = torch.arange(self.n, device=self.device) * 5.
+        self.hands = [self.robot.body_names.index(s + '_rubber_hand') for s in ('left', 'right')]
+        self.torso = self.robot.body_names.index('torso_link')
+        self.history = torch.zeros((self.n, 5, 115), device=self.device)
+        self.previous_action = torch.zeros((self.n, 29), device=self.device)
+        self.upper = torch.zeros((self.n, 14), device=self.device)
+        self.age = torch.zeros(self.n, dtype=torch.long, device=self.device)
+        self.elapsed = 0
+        # Baseline factorial: height x shoulder pitch, then repeats/perturbations.
+        self.heights = torch.tensor([(.75, .80, .85)[i % 3] for i in range(self.n)], device=self.device)
+        if args.mode == 'train' or args.fixed_height:
+            self.heights[:] = args.height
+        self.pitches = torch.tensor([-1.0 if (i // 3) % 2 == 0 else -1.25 for i in range(self.n)], device=self.device)
+        self.target = self.default.repeat(self.n, 1)
+        self.body_ref = torch.zeros((self.n, 2, 3), device=self.device)
+        self.last_hand_vel = torch.zeros_like(self.body_ref)
+        self.last_hand_pos = torch.zeros_like(self.body_ref)
+        self.last_command = torch.zeros((self.n, 3), device=self.device)
+        self.failures = []
+        self.episode_results = []
+        self.samples = []
+        self.record = []
+        self.initial_ref = None
+        self.reset(torch.arange(self.n, device=self.device))
+        # Export the native layer directly. save_stage() waits for a GUI update
+        # while the headless application is not rendering in this backend.
+        stage.GetRootLayer().Export(str(args.run_root / 'scene.usd'))
+        write(args.run_root / 'native_contract.json', dict(
+            asset_sha256=sha(asset), joint_names=list(self.robot.joint_names),
+            body_names=list(self.robot.body_names), actuated_finger_dofs=[],
+            hand_type='Fixed rubber palms, no independent finger/grasp DOFs',
+            actor_input='Frozen FALCON 115D frame, 5-frame history, no cloth truth',
+            actuator=args.actuator_mode + ' PD, original gains and physical caps',
+            physics_dt=.005, policy_dt=.02, self_collision=True,
+            actual_robot_mass_scale=args.robot_mass_scale,
+            total_mass_kg=actual_masses.sum(-1).cpu().tolist(),
+            height_note='0.75 is the official maximum training height; 0.80/0.85 are explicit capability extrapolation tests',
+            real_hardware=False))
+        self.initialize_task(stage)
+
+    def build_task(self, stage):
+        pass
+
+    def initialize_task(self, stage):
+        pass
+
+    def task_safety(self):
+        return None
+
+    def task_reward(self):
+        return self.torch.zeros(self.n, device=self.device)
+
+    def ground_support(self):
+        torch=self.torch
+        q=self.robot.data.body_link_quat_w
+        q=q/q.norm(dim=-1,keepdim=True)
+        w,x,y,z=q.unbind(-1)
+        row=torch.stack((2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)),-1)
+        pos=self.robot.data.body_link_pos_w[:,:,2]
+        convex=(row[:,self.ground_vertex_body]*self.ground_vertices).sum(-1)+pos[:,self.ground_vertex_body]
+        r=row[:,self.ground_center_body]
+        projected=(r*self.ground_axes).sum(-1).clamp(-1,1)
+        curved=(r*self.ground_centers).sum(-1)+pos[:,self.ground_center_body]-self.ground_half_heights*projected.abs()
+        curved-=self.ground_radii*torch.sqrt((1-projected.square()).clamp(min=0))
+        # Sphere support is independent of its nominal axis.
+        spheres=self.ground_half_heights==0
+        curved[:,spheres]=(r[:,spheres]*self.ground_centers[spheres]).sum(-1)+pos[:,self.ground_center_body[spheres]]-self.ground_radii[spheres]
+        cv=convex.min(-1);cu=curved.min(-1)
+        self.last_ground_support_body=torch.where(cv.values<=cu.values,
+            self.ground_vertex_body[cv.indices],self.ground_center_body[cu.indices])
+        return torch.minimum(cv.values,cu.values)
+
+    def reset(self, ids):
+        torch = self.torch
+        if not len(ids):
+            return
+        state = self.robot.data.default_root_state[ids].clone()
+        state[:, :3] = self.origins[ids]
+        state[:, 2] = .8
+        state[:, 7:] = 0
+        self.robot.write_root_state_to_sim(state, env_ids=ids)
+        q = self.default.repeat(len(ids), 1)
+        # Different initial conditions, not independent physical configurations.
+        q += (torch.rand_like(q) - .5) * .004
+        self.robot.write_joint_state_to_sim(q[:, self.to_isaac], torch.zeros_like(q), env_ids=ids)
+        self.robot.reset(ids)
+        self.history[ids] = 0
+        self.previous_action[ids] = 0
+        self.last_command[ids] = 0
+        self.upper[ids] = 0
+        self.target[ids] = q
+        self.age[ids] = 0
+        self.robot.set_joint_position_target(self.target[:, self.to_isaac])
+        self.robot.write_data_to_sim()
+
+    def commands(self):
+        torch = self.torch
+        t = self.age.float() * .02
+        # Task phases are known instructions, not traversability predictions.
+        desired = torch.zeros((self.n, 14), device=self.device)
+        desired[:, 0] = self.pitches
+        desired[:, 7] = self.pitches
+        desired[:, 1] = .22
+        desired[:, 8] = -.22
+        desired[:, 3] = .4
+        desired[:, 10] = .4
+        # Retain the existing verified 0.15 rad/s reference rate.
+        self.upper += (desired - self.upper).clamp(-.003, .003)
+        vel = torch.zeros((self.n, 3), device=self.device)
+        vel[:, 0] = torch.where((t >= 12) & (t < 18), .08, 0.)
+        vel[:, 0] = torch.where((t >= 21) & (t < 26), -.06, vel[:, 0])
+        # Closed-loop goal position, never a hard-coded number of steps.
+        y_local = self.robot.data.root_pos_w[:, 1] - self.origins[:, 1]
+        sign = torch.where(torch.arange(self.n, device=self.device) % 2 == 0, 1., -1.)
+        goal_y = sign * self.args.lateral_goal
+        vy = ((goal_y - y_local) * .6).clamp(-.08, .08)
+        vy = torch.where((goal_y - y_local).abs() > .025, vy, 0.)
+        vel[:, 1] = torch.where((t >= 29) & (t < 38), vy, 0.)
+        # Body heading feedback from legal odometry; no true obstacle information.
+        q = self.robot.data.root_quat_w
+        yaw = torch.atan2(2*(q[:, 0]*q[:, 3] + q[:, 1]*q[:, 2]), 1-2*(q[:, 2]**2+q[:, 3]**2))
+        vx_w, vy_w = vel[:, 0].clone(), vel[:, 1].clone()
+        vel[:, 0] = torch.cos(yaw)*vx_w + torch.sin(yaw)*vy_w
+        vel[:, 1] = -torch.sin(yaw)*vx_w + torch.cos(yaw)*vy_w
+        moving_phase = ((t >= 12) & (t < 18)) | ((t >= 21) & (t < 26)) | ((t >= 29) & (t < 38))
+        # Tiny odometry yaw noise must not turn every nominal STOP into WALK.
+        vel[:, 2] = torch.where(moving_phase & (yaw.abs() > .05), (-yaw*.5).clamp(-.12, .12), 0.)
+        self.command = self.last_command + (vel-self.last_command).clamp(-.004, .004)
+        self.last_command = self.command.clone()
+        self.goal_y = goal_y
+        self.walk = ((self.command[:, :2].norm(dim=-1) > .001) | (self.command[:, 2].abs() > .001)).float()
+        return self.command
+
+    def observation(self):
+        torch = self.torch
+        d = self.robot.data
+        self.commands()
+        # Same alphabetical field ordering and scales as build_frame().
+        frame = torch.cat((self.previous_action, d.root_ang_vel_b*.25,
+            self.command[:, 2:3], self.heights[:, None]*2, self.command[:, :2],
+            self.walk[:, None], torch.zeros((self.n, 3), device=self.device),
+            d.joint_pos[:, self.to_official]-self.default,
+            d.joint_vel[:, self.to_official]*.05, d.projected_gravity_b, self.upper), -1)
+        self.history = torch.cat((self.history[:, 1:], frame[:, None]), 1)
+        return self.history.flatten(1).clone()
+
+    def step(self, action, training=False):
+        torch = self.torch
+        action = action.detach()
+        # Upper residual is the existing official residual-action semantics.
+        # The deployed baseline supplies a zero upper residual.
+        target = self.default + .25*action.clamp(-100, 100)
+        residual = (.25*action[:, 15:]).clamp(-.12, .12)
+        target[:, 15:] = self.upper + residual
+        # Bounded continuous upper reference, even during stochastic PPO rollout.
+        target[:, 15:] = self.target[:, 15:] + (target[:, 15:]-self.target[:, 15:]).clamp(-.003, .003)
+        target = torch.maximum(torch.minimum(target, self.hi), self.lo)
+        self.target = target
+        self.previous_action = action.clone()
+        self.previous_action[:, 15:] = 0  # Exactly the established deployed history contract.
+        self.robot.set_joint_position_target(target[:, self.to_isaac])
+        bad = torch.zeros(self.n, dtype=torch.bool, device=self.device)
+        reason = [''] * self.n
+        max_ratio = torch.zeros(self.n, device=self.device)
+        max_accel = torch.zeros(self.n, device=self.device)
+        max_hand_speed = torch.zeros(self.n, device=self.device)
+        for sub in range(4):
+            forces = torch.zeros((self.n, 2, 3), device=self.device)
+            t = self.age.float()*.02
+            if self.args.perturbation_n:
+                active = ((t >= 10) & (t < 11)) | ((t >= 16) & (t < 17))
+                forces[:, :, 0] = -self.args.perturbation_n*active[:, None]
+            self.robot.set_external_force_and_torque(forces, torch.zeros_like(forces), body_ids=self.hands)
+            self.robot.write_data_to_sim()
+            self.sim.step(render=False)
+            self.robot.update(.005)
+            d = self.robot.data
+            q = d.joint_pos[:, self.to_official]
+            dq = d.joint_vel[:, self.to_official]
+            torque = d.applied_torque[:, self.to_official]
+            raw = self.kp*(target-q) - self.kd*dq
+            max_ratio = torch.maximum(max_ratio, (raw.abs()/self.elim).max(-1).values)
+            hand_vel = d.body_link_lin_vel_w[:, self.hands]
+            max_hand_speed = torch.maximum(max_hand_speed, hand_vel.norm(dim=-1).max(-1).values)
+            max_accel = torch.maximum(max_accel, ((hand_vel-self.last_hand_vel)/.005).norm(dim=-1).max(-1).values)
+            self.last_hand_vel = hand_vel.clone()
+            tilt = d.projected_gravity_b[:, :2].norm(dim=-1)
+            masks = dict(NONFINITE=~torch.isfinite(q).all(-1), FALL=d.root_pos_w[:, 2] < .5,
+                TILT=tilt > .30, JOINT_POSITION=((q < self.lo-.02) | (q > self.hi+.02)).any(-1),
+                JOINT_VELOCITY=(dq.abs() > self.vlim*1.01).any(-1),
+                APPLIED_EFFORT=(torque.abs() > self.elim*1.01).any(-1))
+            support=self.ground_support()
+            self.minimum_native_ground_support=min(self.minimum_native_ground_support,float(support.min()))
+            masks['NATIVE_GROUND_SUPPORT_BEYOND_5MM']=support < -.005
+            for i in torch.nonzero(support < -.005).flatten().tolist():
+                self.ground_failure_events.append(dict(env=i,physics_step=self.elapsed,
+                    body=self.robot.body_names[int(self.last_ground_support_body[i])],
+                    minimum_support_z_m=float(support[i]),joint_positions_official=q[i].cpu().tolist(),
+                    joint_velocities_official=dq[i].cpu().tolist()))
+            contact_mask=torch.tensor([i in self.contact_violations for i in range(self.n)],device=self.device)
+            masks['NATIVE_CONTACT_PENETRATION_5MM']=contact_mask
+            for label, mask in masks.items():
+                for i in torch.nonzero(mask & ~bad).flatten().tolist():
+                    reason[i] = label
+                bad |= mask
+            task_failure = self.task_safety()
+            if task_failure:
+                bad[:] = True
+                reason = [task_failure]*self.n
+            self.elapsed += 1
+            if self.args.record and self.elapsed % 20 == 0:
+                self.record.append(dict(t=self.elapsed*.005,
+                    root=d.root_state_w.detach().cpu().numpy().copy(),
+                    q=d.joint_pos.detach().cpu().numpy().copy(),
+                    qdot=d.joint_vel.detach().cpu().numpy().copy(),
+                    q_cmd=self.target[:, self.to_isaac].detach().cpu().numpy().copy(),
+                    applied_torque=d.applied_torque.detach().cpu().numpy().copy(),
+                    base_command=self.command.detach().cpu().numpy().copy(),
+                    projected_gravity=d.projected_gravity_b.detach().cpu().numpy().copy(),
+                    body=d.body_link_state_w.detach().cpu().numpy().copy()))
+            if bad.any():
+                break  # Stop at this physics sample; no extra unsafe substeps.
+        self.age += 1
+        d = self.robot.data
+        pos = d.body_pos_w[:, self.hands]
+        local = pos-d.root_pos_w[:, None]
+        t = self.age.float()*.02
+        tracking = (d.joint_pos[:, self.to_official][:, 15:]-self.upper).square().mean(-1)
+        tilt = d.projected_gravity_b[:, :2].square().sum(-1)
+        height_error = (d.root_pos_w[:, 2]-self.heights).square()
+        vel_error = (d.root_lin_vel_b[:, :2]-self.command[:, :2]).square().sum(-1)
+        # Do not reward locking knees or penetration. Track task and motion quality.
+        reward = (2*torch.exp(-tracking/.03) + 2*torch.exp(-height_error/.0025)
+            + 2*torch.exp(-vel_error/.02) - 4*tilt
+            - .003*max_accel.clamp(max=100) - .1*(max_ratio-1).clamp(min=0)
+            - self.args.hand_speed_penalty*(max_hand_speed-.30).clamp(min=0).square()
+            - 20*bad.float()) + self.task_reward()
+        ended = bad | (self.age >= round(self.args.episode_s/.02))
+        if self.elapsed % 20 == 0:
+            for i in range(self.n):
+                self.samples.append(dict(env=i, time_s=float(t[i]), physics_step=self.elapsed,
+                    commanded_height=float(self.heights[i]), pitch=float(self.pitches[i]),
+                    pelvis_height_m=float(d.root_pos_w[i, 2]),
+                    knee_left_rad=float(d.joint_pos[i, self.to_official[3]]),
+                    knee_right_rad=float(d.joint_pos[i, self.to_official[9]]),
+                    torso_tilt_proxy=float(tilt[i].sqrt()),
+                    hand_world=pos[i].cpu().tolist(), hand_relative=local[i].cpu().tolist(),
+                    hand_velocity=d.body_link_lin_vel_w[i, self.hands].cpu().tolist(),
+                    hand_accel_mps2=float(max_accel[i]), raw_pd_effort_ratio=float(max_ratio[i]),
+                    maximum_hand_speed_over_control_mps=float(max_hand_speed[i]),
+                    upper_tracking_rmse_rad=float(tracking[i].sqrt()),
+                    base_pos=(d.root_pos_w[i]-self.origins[i]).cpu().tolist(),
+                    velocity_command=self.command[i].cpu().tolist(),
+                    goal_y=float(self.goal_y[i]), lateral_error_m=float(self.goal_y[i]-(d.root_pos_w[i, 1]-self.origins[i, 1]))))
+        for i in torch.nonzero(ended).flatten().tolist():
+            row = dict(env=i, policy_steps=int(self.age[i]), time_s=float(t[i]),
+                height=float(self.heights[i]), pitch=float(self.pitches[i]),
+                technical_failure=reason[i] if bad[i] else None,
+                completed_motion_program=not bool(bad[i]),
+                final_root=(d.root_pos_w[i]-self.origins[i]).cpu().tolist(),
+                lateral_error_m=float(self.goal_y[i]-(d.root_pos_w[i, 1]-self.origins[i, 1])))
+            self.episode_results.append(row)
+            if bad[i]:
+                self.failures.append(row)
+        return reward.detach(), ended, bad, reason
+
+
+def save_trace(env, root):
+    write(root/'native_contact_audit.json', dict(reported_contact_points=env.contact_count,
+        minimum_reported_separation_m=env.minimum_contact_separation,violations=env.contact_violations,
+        minimum_native_ground_support_m=env.minimum_native_ground_support,
+        ground_failure_events=env.ground_failure_events,
+        deep_contact_stop_m=.005,cloth_audit='Separate native triangle/body guard; callback absence does not disprove cloth contact'))
+    write(root/'final_physics_state.json', dict(native_physics_steps=env.elapsed,
+        control_failure_count=len(env.failures),completed_episode_records=len(env.episode_results),
+        physics_midstate_restorable=False))
+    write(root/'telemetry.json', env.samples)
+    write(root/'episode_results.json', env.episode_results)
+    if hasattr(env, 'save_task'):
+        env.save_task()
+    if env.record:
+        np.savez_compressed(root/'native_states.npz',
+            time=np.array([r['t'] for r in env.record]),
+            root=np.stack([r['root'] for r in env.record]),
+            q=np.stack([r['q'] for r in env.record]),
+            qdot=np.stack([r['qdot'] for r in env.record]),
+            q_cmd=np.stack([r['q_cmd'] for r in env.record]),
+            applied_torque=np.stack([r['applied_torque'] for r in env.record]),
+            base_command=np.stack([r['base_command'] for r in env.record]),
+            projected_gravity=np.stack([r['projected_gravity'] for r in env.record]),
+            body=np.stack([r['body'] for r in env.record]))
+
+
+def execute(args):
+    import torch
+    from sim5090_falcon_skill_model import FalconSkillActor, frozen_copy, mlp
+    torch.set_num_threads(2)
+    torch.manual_seed(args.seed)
+    np.random.seed(args.seed)
+    started = time.monotonic()
+    actor, parity = FalconSkillActor.warm_start(ROOT/'external_inputs/falcon/g1_29dof.onnx', 'cuda:0')
+    teacher = frozen_copy(actor)
+    critic = mlp(1).to('cuda:0')
+    optimizer = torch.optim.Adam(actor.parameters(), lr=2.e-6)
+    critic_optimizer = torch.optim.Adam(critic.parameters(), lr=1.e-4)
+    start_update = 0
+    if args.checkpoint:
+        checkpoint = torch.load(args.checkpoint, map_location='cuda:0', weights_only=False)
+        if checkpoint['schema'] != 'SIM5090_FALCON_SKILL_PPO_V1':
+            raise RuntimeError('Not a skill-phase FALCON checkpoint')
+        actor.load_state_dict(checkpoint['actor'])
+        critic.load_state_dict(checkpoint['critic'])
+        if args.mode == 'train':
+            optimizer.load_state_dict(checkpoint['optimizer'])
+            critic_optimizer.load_state_dict(checkpoint['critic_optimizer'])
+            torch.set_rng_state(checkpoint['torch_rng'].cpu())
+            torch.cuda.set_rng_state_all([s.cpu() for s in checkpoint['cuda_rng']])
+            np.random.set_state(checkpoint['numpy_rng'])
+        start_update = checkpoint['update']
+    write(args.run_root/'warmstart.json', parity)
+    if args.task == 'cloth':
+        from sim5090_falcon_cloth_skills import ClothSkills
+        env = ClothSkills(args)
+    else:
+        env = NativeSkills(args)
+    obs = env.observation()
+    peak = resources()
+    updates = []
+    evaluated_done = torch.zeros(args.num_envs, dtype=torch.bool, device='cuda:0')
+    total_transitions = 0
+
+    def checkpoint_save(update):
+        path = args.run_root/f'checkpoint_{update:06d}.pt'
+        tmp = path.with_suffix('.tmp')
+        torch.save(dict(schema='SIM5090_FALCON_SKILL_PPO_V1', actor=actor.state_dict(),
+            critic=critic.state_dict(), optimizer=optimizer.state_dict(),
+            critic_optimizer=critic_optimizer.state_dict(), update=update,
+            frozen_onnx_sha256=sha(ROOT/'external_inputs/falcon/g1_29dof.onnx'),
+            original_optimizer_restored=False, args=vars(args), torch_rng=torch.get_rng_state(),
+            cuda_rng=torch.cuda.get_rng_state_all(), numpy_rng=np.random.get_state(),
+            physics_midstate_restored=False), tmp)
+        tmp.replace(path)
+        write(args.run_root/'latest.json', dict(checkpoint=str(path), sha256=sha(path), update=update,
+            resume_scope='Optimizer/model/RNG saved; next native episode starts from reset, not claimed mid-state restore'))
+
+    try:
+        if args.mode == 'eval':
+            while not evaluated_done.all() and not STOP:
+                with torch.no_grad():
+                    action = actor(obs)
+                    if not args.checkpoint:
+                        action[:, 15:] = 0
+                    reward, done, bad, reasons = env.step(action)
+                evaluated_done |= done
+                if bad.any():
+                    break  # Quarantine this native batch; never repeat a failed evaluation.
+                # Quarantine failed environments; they do not become successful later.
+                if done.any():
+                    env.reset(torch.nonzero(done).flatten())
+                obs = env.observation()
+                total_transitions += args.num_envs
+                if env.elapsed % 400 == 0:
+                    print('SKILL_EVAL', env.elapsed, 'done', int(evaluated_done.sum()), flush=True)
+                    current = resources()
+                    for key in ('gpu_mib', 'rss_mib'):
+                        peak[key] = max(peak[key], current[key])
+                if time.monotonic()-started > args.wall_limit_s:
+                    raise RuntimeError('WALL_TIME_LIMIT')
+        else:
+            for update in range(start_update+1, start_update+args.updates+1):
+                if STOP:
+                    break
+                buffers = [[] for _ in range(7)]
+                for _ in range(args.rollout):
+                    with torch.no_grad():
+                        dist = actor.distribution(obs)
+                        action = dist.sample()
+                        log_prob = dist.log_prob(action).sum(-1)
+                        value = critic(obs).flatten()
+                        reward, done, bad, reasons = env.step(action, training=True)
+                    for buf, value_ in zip(buffers, (obs, action, log_prob, value, reward, done, teacher(obs).detach())):
+                        buf.append(value_.clone())
+                    env.reset(torch.nonzero(done).flatten())
+                    obs = env.observation()
+                    total_transitions += args.num_envs
+                ob, actions, oldlog, values, rewards, dones, teach = [torch.stack(b) for b in buffers]
+                with torch.no_grad():
+                    next_value = critic(obs).flatten()
+                    advantage = torch.zeros_like(rewards)
+                    gae = torch.zeros(args.num_envs, device='cuda:0')
+                    for t in reversed(range(args.rollout)):
+                        live = (~dones[t]).float()
+                        delta = rewards[t] + .99*next_value*live-values[t]
+                        gae = delta+.99*.95*live*gae
+                        advantage[t] = gae
+                        next_value = values[t]
+                    returns = advantage + values
+                    advantage = (advantage-advantage.mean())/(advantage.std()+1.e-6)
+                ob = ob.flatten(0, 1)
+                actions, oldlog, teach = actions.flatten(0, 1), oldlog.flatten(), teach.flatten(0, 1)
+                advantage, returns = advantage.flatten(), returns.flatten()
+                kl_value = 0.
+                for epoch in range(4):
+                    order = torch.randperm(len(ob), device='cuda:0')
+                    for ids in order.chunk(4):
+                        dist = actor.distribution(ob[ids])
+                        log = dist.log_prob(actions[ids]).sum(-1)
+                        ratio = (log-oldlog[ids]).exp()
+                        pg = -torch.minimum(ratio*advantage[ids], ratio.clamp(.8, 1.2)*advantage[ids]).mean()
+                        # Anchor lower force-adaptive behavior; no teacher cloth truth.
+                        anchor = (dist.mean[:, :15]-teach[ids, :15]).square().mean()
+                        loss = pg + 2.*anchor - .0001*dist.entropy().sum(-1).mean()
+                        if not torch.isfinite(loss):
+                            raise RuntimeError('NONFINITE_PPO_LOSS')
+                        optimizer.zero_grad()
+                        loss.backward()
+                        torch.nn.utils.clip_grad_norm_(actor.parameters(), .5)
+                        optimizer.step()
+                        vloss = (critic(ob[ids]).flatten()-returns[ids]).square().mean()
+                        critic_optimizer.zero_grad()
+                        vloss.backward()
+                        torch.nn.utils.clip_grad_norm_(critic.parameters(), 1.)
+                        critic_optimizer.step()
+                        kl_value = float((oldlog[ids]-log).mean())
+                    if kl_value > .01:
+                        break
+                current = resources()
+                for key in ('gpu_mib', 'rss_mib'):
+                    peak[key] = max(peak[key], current[key])
+                row = dict(update=update, mean_reward=float(rewards.mean()), actor_loss=float(loss),
+                    critic_loss=float(vloss), kl=kl_value, teacher_mse=float(anchor),
+                    transitions=total_transitions, failures=len(env.failures), elapsed_s=time.monotonic()-started,
+                    native_physics_steps=env.elapsed, resources=current)
+                updates.append(row)
+                if kl_value > .02:
+                    for group in optimizer.param_groups:
+                        group['lr'] = max(1.e-7, group['lr']/1.5)
+                write(args.run_root/'training_updates.json', updates)
+                print('SKILL_PPO', json.dumps(row), flush=True)
+                checkpoint_save(update)
+                write(args.run_root/'state.json', dict(status='TRAINING', **row))
+                if time.monotonic()-started > args.wall_limit_s:
+                    break
+                # Repeated control failures stop this curriculum, not the old research.
+                if len(env.failures) >= max(8, args.num_envs*2):
+                    raise RuntimeError('REPEATED_CONTROL_FAILURES')
+        elapsed = time.monotonic()-started
+        summary = dict(status='INTERRUPTED_AT_ROLLOUT_BOUNDARY' if STOP else
+            'TECHNICAL_STOP' if args.mode=='eval' and env.failures else 'COMPLETED',
+            mode=args.mode, checkpoint=str(args.checkpoint) if args.checkpoint else None,
+            num_envs=args.num_envs, actual_updates=len(updates), native_physics_steps=env.elapsed,
+            transitions=total_transitions, wall_s=elapsed, transitions_per_s=total_transitions/elapsed,
+            resource_peak=peak, failures=len(env.failures), actual_episode_results=env.episode_results,
+            no_traversability_model=True, cloth_passage_validated=False)
+        write(args.run_root/'summary.json', summary)
+    finally:
+        save_trace(env, args.run_root)
+
+
+def main():
+    global STOP
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--mode', choices=('eval', 'train'), required=True)
+    p.add_argument('--run-root', type=Path, required=True)
+    p.add_argument('--num-envs', type=int, default=6)
+    p.add_argument('--height', type=float, default=.75)
+    p.add_argument('--fixed-height', action='store_true')
+    p.add_argument('--actuator-mode', choices=('implicit', 'explicit'), default='implicit')
+    p.add_argument('--task', choices=('empty', 'cloth'), default='empty')
+    p.add_argument('--side', choices=('left', 'right'), default='right')
+    p.add_argument('--scene-config', type=Path)
+    p.add_argument('--visible-width-m', type=float, default=1.2)
+    p.add_argument('--swept-width-m', type=float)
+    p.add_argument('--candidate-margin-m', type=float, default=.05)
+    p.add_argument('--episode-s', type=float, default=42)
+    p.add_argument('--perturbation-n', type=float, default=0.)
+    p.add_argument('--robot-mass-scale', type=float, default=1.)
+    p.add_argument('--hand-speed-penalty', type=float, default=5.)
+    p.add_argument('--solver-position-iterations', type=int, default=8)
+    p.add_argument('--solver-velocity-iterations', type=int, default=4)
+    p.add_argument('--lateral-goal', type=float, default=.20)
+    p.add_argument('--rollout', type=int, default=128)
+    p.add_argument('--updates', type=int, default=20)
+    p.add_argument('--wall-limit-s', type=float, default=1800)
+    p.add_argument('--checkpoint', type=Path)
+    p.add_argument('--record', action='store_true')
+    p.add_argument('--seed', type=int, default=5090)
+    args = p.parse_args()
+    if args.num_envs < 1 or args.num_envs > 16:
+        p.error('Measured-scale bound: 1..16 environments')
+    if not .95 <= args.robot_mass_scale <= 1.05:
+        p.error('Initial physically measured inertia variation restricted to +/-5%')
+    args.run_root = args.run_root.resolve()
+    args.run_root.mkdir(parents=True, exist_ok=False)
+    def stop(sig, frame):
+        global STOP
+        STOP = True
+    signal.signal(signal.SIGTERM, stop)
+    signal.signal(signal.SIGINT, stop)
+    lock_path = ROOT/'outputs/round4070_comprehensive_traversability/sim5090_v3/campaign.lock'
+    with lock_path.open('a+') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        write(args.run_root/'run_config.json', dict(**{k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
+            owner_authorization='2026-11-29 project-owner instruction: FALCON virtual base/contact skill pretraining and targeted PPO',
+            code_sha256=sha(Path(__file__)), model_code_sha256=sha(Path(__file__).with_name('sim5090_falcon_skill_model.py')),
+            original_falcon_source_commit='a967a6d8494f57777cf8d266a644ac8e45833301'))
+        resources()
+        import faulthandler
+        faulthandler.dump_traceback_later(90, repeat=True)
+        from isaaclab.app import AppLauncher
+        app = AppLauncher(headless=True, device='cuda:0', multi_gpu=False).app
+        try:
+            execute(args)
+        except BaseException as exc:
+            write(args.run_root/'failure.json', dict(status='TECHNICAL_FAILURE', reason=str(exc), traceback=traceback.format_exc()))
+            raise
+        finally:
+            # Lab 0.48's STOP callback otherwise loops in render() during
+            # headless app.close(), retaining the GPU lock after results save.
+            from isaaclab.sim import SimulationContext
+            SimulationContext.clear_instance()
+            app.close()
+
+
+if __name__ == '__main__':
+    main()

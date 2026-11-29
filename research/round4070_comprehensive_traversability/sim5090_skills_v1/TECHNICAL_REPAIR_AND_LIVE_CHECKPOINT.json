@@ -1,0 +1,169 @@
+{
+  "snapshot_utc": "2026-11-29T13:31:11.141221+00:00",
+  "v1_actual_additional_updates": 49,
+  "v1_stopped_after_update": 81,
+  "v1_control_failures": 12,
+  "v1_required_checkpoint160_not_produced": true,
+  "ground_guard_old_min_m": -0.006234929896891117,
+  "solver32_repeat": {
+    "status": "COMPLETED",
+    "mode": "eval",
+    "checkpoint": null,
+    "num_envs": 6,
+    "actual_updates": 0,
+    "native_physics_steps": 8400,
+    "transitions": 12600,
+    "wall_s": 88.73602535203099,
+    "transitions_per_s": 141.99418950774103,
+    "resource_peak": {
+      "gpu_mib": 4015,
+      "rss_mib": 3705.984375,
+      "available_ram_mib": 29345.93359375,
+      "disk_gib": 911.3722457885742
+    },
+    "failures": 0,
+    "actual_episode_results": [
+      {
+        "env": 0,
+        "policy_steps": 2100,
+        "time_s": 42.0,
+        "height": 0.800000011920929,
+        "pitch": -1.0,
+        "technical_failure": null,
+        "completed_motion_program": true,
+        "final_root": [
+          -0.9192562103271484,
+          -0.00254504824988544,
+          0.7550997734069824
+        ],
+        "lateral_error_m": 0.20254504680633545
+      },
+      {
+        "env": 1,
+        "policy_steps": 2100,
+        "time_s": 42.0,
+        "height": 0.800000011920929,
+        "pitch": -1.0,
+        "technical_failure": null,
+        "completed_motion_program": true,
+        "final_root": [
+          -0.9505656957626343,
+          -0.25777482986450195,
+          0.7537723779678345
+        ],
+        "lateral_error_m": 0.057774826884269714
+      },
+      {
+        "env": 2,
+        "policy_steps": 2100,
+        "time_s": 42.0,
+        "height": 0.800000011920929,
+        "pitch": -1.0,
+        "technical_failure": null,
+        "completed_motion_program": true,
+        "final_root": [
+          -0.9195146560668945,
+          -0.025793075561523438,
+          0.7555817365646362
+        ],
+        "lateral_error_m": 0.22579307854175568
+      },
+      {
+        "env": 3,
+        "policy_steps": 2100,
+        "time_s": 42.0,
+        "height": 0.800000011920929,
+        "pitch": -1.25,
+        "technical_failure": null,
+        "completed_motion_program": true,
+        "final_root": [
+          -0.705653965473175,
+          -0.27605533599853516,
+          0.7546027898788452
+        ],
+        "lateral_error_m": 0.07605533301830292
+      },
+      {
+        "env": 4,
+        "policy_steps": 2100,
+        "time_s": 42.0,
+        "height": 0.800000011920929,
+        "pitch": -1.25,
+        "technical_failure": null,
+        "completed_motion_program": true,
+        "final_root": [
+          -0.7105298638343811,
+          0.11122703552246094,
+          0.7550270557403564
+        ],
+        "lateral_error_m": 0.0887729674577713
+      },
+      {
+        "env": 5,
+        "policy_steps": 2100,
+        "time_s": 42.0,
+        "height": 0.800000011920929,
+        "pitch": -1.25,
+        "technical_failure": null,
+        "completed_motion_program": true,
+        "final_root": [
+          -0.845966637134552,
+          -0.26889801025390625,
+          0.7549043893814087
+        ],
+        "lateral_error_m": 0.06889800727367401
+      }
+    ],
+    "no_traversability_model": true,
+    "cloth_passage_validated": false
+  },
+  "solver32_ground_audit": {
+    "reported_contact_points": 0,
+    "minimum_reported_separation_m": 0.0,
+    "violations": {},
+    "minimum_native_ground_support_m": -0.0011510560289025307,
+    "ground_failure_events": [],
+    "deep_contact_stop_m": 0.005,
+    "cloth_audit": "Separate native triangle/body guard; callback absence does not disprove cloth contact"
+  },
+  "current_queue_status": "RUNNING",
+  "current_job": "ppo_solver32_128",
+  "parent_pid": 352742,
+  "child_pid": 352747,
+  "current_new_actual_updates": 11,
+  "current_last_completed_update": 43,
+  "current_checkpoint_sha256": "b3a6f5e622c6c50e6599398f1c4958a59592c4a1dc9adcf84977f9ef3f7392ee",
+  "manifest_v2_sha256": "6cc3e5c45550ec268654a6196d8dacd355b8cc37d3712296766dd7060a1cb18c",
+  "source_readback": [
+    {
+      "path": "/World/envs/env_0/Robot/pelvis",
+      "position": 32,
+      "velocity": 8
+    },
+    {
+      "path": "/World/envs/env_1/Robot/pelvis",
+      "position": 32,
+      "velocity": 8
+    },
+    {
+      "path": "/World/envs/env_2/Robot/pelvis",
+      "position": 32,
+      "velocity": 8
+    },
+    {
+      "path": "/World/envs/env_3/Robot/pelvis",
+      "position": 32,
+      "velocity": 8
+    },
+    {
+      "path": "/World/envs/env_4/Robot/pelvis",
+      "position": 32,
+      "velocity": 8
+    },
+    {
+      "path": "/World/envs/env_5/Robot/pelvis",
+      "position": 32,
+      "velocity": 8
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+"""Trainable port of the pinned FALCON MLPs, not a new mid-level policy.
+
+The released ONNX contains actor weights, not a critic, exploration standard
+deviation or optimizer state. Warm starting here explicitly creates those anew.
+The deployment masks the upper output. A new residual-upper experiment therefore
+zeros only that output layer to reproduce deployment before learning begins.
+"""
+from __future__ import annotations
+
+import copy
+import hashlib
+from pathlib import Path
+
+import numpy as np
+import torch
+from torch import nn
+
+from lift_curtain.control.falcon_contract import (
+    EXPECTED_ONNX_SHA256, OnnxReferencePolicy, POLICY_OBSERVATION_DIM,
+)
+
+
+def mlp(output):
+    return nn.Sequential(nn.Linear(POLICY_OBSERVATION_DIM, 512), nn.ELU(),
+                         nn.Linear(512, 256), nn.ELU(), nn.Linear(256, 128),
+                         nn.ELU(), nn.Linear(128, output))
+
+
+class FalconSkillActor(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.lower_body = mlp(15)
+        self.upper_body = mlp(14)
+        self.log_std = nn.Parameter(torch.full((29,), -3.5))
+
+    def forward(self, observation):
+        return torch.cat((self.lower_body(observation), self.upper_body(observation)), -1)
+
+    def distribution(self, observation):
+        return torch.distributions.Normal(self(observation), self.log_std.exp().clamp(.005, .08))
+
+    @classmethod
+    def warm_start(cls, path, device):
+        path = Path(path)
+        if hashlib.sha256(path.read_bytes()).hexdigest() != EXPECTED_ONNX_SHA256:
+            raise RuntimeError("Frozen FALCON ONNX identity mismatch")
+        source = OnnxReferencePolicy(path)
+        actor = cls()
+        with torch.no_grad():
+            for branch, arrays in zip((actor.lower_body, actor.upper_body), source.branches):
+                for index, (weight, bias) in zip((0, 2, 4, 6), arrays):
+                    branch[index].weight.copy_(torch.from_numpy(weight.copy()))
+                    branch[index].bias.copy_(torch.from_numpy(bias.copy()))
+        rng = np.random.default_rng(5090)
+        tests = rng.normal(0, .2, (32, POLICY_OBSERVATION_DIM)).astype(np.float32)
+        with torch.no_grad():
+            actual = actor(torch.from_numpy(tests)).numpy()
+        expected = np.concatenate([source(row[None]) for row in tests])
+        error = float(np.max(np.abs(actual - expected)))
+        if error > 2.e-5:
+            raise RuntimeError(f"ONNX/Torch actor parity failed: {error}")
+        # Preserve the pretrained features, but match the deployed zero residual.
+        with torch.no_grad():
+            actor.upper_body[-1].weight.zero_()
+            actor.upper_body[-1].bias.zero_()
+        return actor.to(device), dict(raw_two_branch_max_abs_error=error,
+            checked_observations=32, original_optimizer_restored=False,
+            original_critic_restored=False, upper_output="zero initialized to match deployed mask",
+            architecture="Original separate 575-512-256-128-15/14 ELU MLPs")
+
+
+def frozen_copy(actor):
+    model = copy.deepcopy(actor).eval()
+    for parameter in model.parameters():
+        parameter.requires_grad_(False)
+    return model
+
+
+def candidate_offset(width, swept_width, margin):
+    """Visible opening coordinates; not a passability label or step count."""
+    if min(width, swept_width, margin) < 0 or width <= swept_width + 2 * margin:
+        raise ValueError("GEOMETRICALLY_INFEASIBLE_CANDIDATE")
+    return (width - swept_width) / 2 - margin

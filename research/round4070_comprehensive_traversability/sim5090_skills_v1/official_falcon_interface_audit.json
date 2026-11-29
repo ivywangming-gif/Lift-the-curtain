@@ -1,0 +1,68 @@
+{
+  "local_source": "/home/ivy/robotics/FALCON-original",
+  "commit": "a967a6d8494f57777cf8d266a644ac8e45833301",
+  "source_clean": true,
+  "official_tree_query": "https://api.github.com/repos/LeCAR-Lab/FALCON/git/trees/main?recursive=1",
+  "official_tree_checkpoint_files": [
+    "sim2real/models/dec_loco/g1_29dof.onnx",
+    "sim2real/models/falcon/g1_29dof.onnx",
+    "sim2real/models/falcon/t1_29dof.onnx"
+  ],
+  "official_releases": [],
+  "original_trainable_checkpoint_found": false,
+  "original_train_interface": "humanoidverse/train_agent.py +exp=decoupled_locomotion_stand_height_waist_wbc_diff_force_ma_ppo_ma_env",
+  "actor_architecture": "Separate lower 15D / upper 14D MLPs, 575-512-256-128 ELU",
+  "optimizer_resume": false,
+  "critic_new": true,
+  "onnx_actor_weight_warmstart": true,
+  "official_training_commands": {
+    "vx": [
+      -1,
+      1
+    ],
+    "vy": [
+      -1,
+      1
+    ],
+    "wz": [
+      -1,
+      1
+    ],
+    "height": [
+      0.5,
+      0.75
+    ],
+    "note": "Training command support is not a verified deployment capability range"
+  },
+  "current_skills_test_commands": {
+    "vx": [
+      -0.06,
+      0.08
+    ],
+    "vy": [
+      -0.08,
+      0.08
+    ],
+    "wz": [
+      -0.12,
+      0.12
+    ],
+    "height": [
+      0.75,
+      0.8,
+      0.85
+    ],
+    "height_above075": "Explicit extrapolation test, not certified"
+  },
+  "waist_command_interface": "3D yaw/roll/pitch exists; official config fixes most during walking; not yet validated workspace expansion",
+  "upper_control": "Existing project deployment masks upper actor output and directly tracks 14D PD references; new skill actor learns bounded residuals",
+  "hand": "29 controllable joints, no finger DOFs; hand/finger visuals are fixed collision-bearing rubber palms",
+  "legacy_wrong_checkpoint": "/home/ivy/robotics/runtime_inputs/checkpoint_300.pt is GENERAL_SE2_PPO_CHECKPOINT.v1, not FALCON",
+  "original_isaacsim_backend": "omni.isaac.lab API imports; no environment downgrade or upgrade performed",
+  "training_motion_file_exists": true,
+  "references": [
+    "https://github.com/LeCAR-Lab/FALCON",
+    "https://homietele.github.io/",
+    "https://research.nvidia.com/labs/par/projects/metatron/"
+  ]
+}

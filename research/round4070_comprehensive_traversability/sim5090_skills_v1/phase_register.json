@@ -1,0 +1,24 @@
+{
+  "schema": "SIM5090_FALCON_SKILL_PHASE_V1",
+  "owner_instruction_date": "2026-11-29",
+  "scope": "Pure Isaac software FALCON base and contact skills, targeted PPO permitted",
+  "old_queue_status": "STOP_REQUESTED_AT_TASK_BOUNDARY",
+  "old_service_auto_start": false,
+  "old_completed_reference_runs": 20,
+  "old_remaining_tasks": 827,
+  "legacy_budget_reset": false,
+  "old_data_or_frozen_models_changed": false,
+  "supervised_acquisition_paused": true,
+  "traversability_training_paused": true,
+  "initial_incremental_budget": {
+    "native_invocations": 16,
+    "training_updates": 512,
+    "max_parallel_envs": 16,
+    "gpu_stop_mib": 24576,
+    "rss_stop_mib": 36864,
+    "min_available_ram_mib": 4096,
+    "min_disk_gib": 80,
+    "max_additional_representative_videos": 3
+  },
+  "training_resume": "Actor warm start from ONNX; new critic and optimizer, not original PPO resume"
+}
