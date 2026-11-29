@@ -57,8 +57,11 @@ class NativeSkills:
         self.args = args
         self.n = args.num_envs
         self.device = 'cuda:0'
+        self.dt=args.physics_dt
+        self.decimation=round(.02/self.dt)
+        self.record_stride=round(.1/self.dt)
         self.sim = sim_utils.SimulationContext(sim_utils.SimulationCfg(
-            dt=.005, render_interval=4, device=self.device, enable_scene_query_support=True,
+            dt=self.dt, render_interval=self.decimation, device=self.device, enable_scene_query_support=True,
             physics_prim_path='/World/PhysicsScene'))
         sim_utils.GroundPlaneCfg().func('/World/Ground', sim_utils.GroundPlaneCfg())
         stage = get_current_stage()
@@ -79,7 +82,7 @@ class NativeSkills:
                 joint_vel={'.*': 0.}),
             actuators={name: actuator(joint_names_expr=[name],
                 effort_limit=float(JOINT_EFFORT_LIMIT[i]), effort_limit_sim=float(JOINT_EFFORT_LIMIT[i]),
-                velocity_limit_sim=float(JOINT_VELOCITY_LIMIT[i]),
+                velocity_limit_sim=float(JOINT_VELOCITY_LIMIT[i])*args.sim_velocity_scale,
                 stiffness=float(JOINT_KP[i]), damping=float(JOINT_KD[i]))
                 for i, name in enumerate(OFFICIAL_POLICY_JOINT_ORDER)}))
         self.build_task(stage)
@@ -160,10 +163,18 @@ class NativeSkills:
             raise RuntimeError('PHYSICAL_MASS_RANDOMIZATION_READBACK_FAILED')
         self.to_isaac = list(OFFICIAL_TO_ISAACLAB)
         self.to_official = list(ISAACLAB_TO_OFFICIAL)
+        self.official_joint_names = OFFICIAL_POLICY_JOINT_ORDER
         self.default = torch.tensor(DEFAULT_JOINT_POS, device=self.device)
         self.lo = torch.tensor(JOINT_POS_LOWER, device=self.device)
         self.hi = torch.tensor(JOINT_POS_UPPER, device=self.device)
         self.vlim = torch.tensor(JOINT_VELOCITY_LIMIT, device=self.device)
+        expected_sim_limits=self.vlim[torch.tensor(self.to_isaac,device=self.device)]*args.sim_velocity_scale
+        actual_sim_limits=self.robot.root_physx_view.get_dof_max_velocities().to(self.device)
+        if not torch.allclose(actual_sim_limits,expected_sim_limits[None],atol=1.e-4,rtol=1.e-5):
+            raise RuntimeError('NATIVE_MOTOR_SPEED_LIMIT_READBACK_MISMATCH')
+        write(args.run_root/'native_motor_limit_readback.json',dict(
+            scale=args.sim_velocity_scale,actual_joint_speed_limits_isaac=actual_sim_limits.cpu().tolist(),
+            original_guard_limits_official=self.vlim.cpu().tolist()))
         self.elim = torch.tensor(JOINT_EFFORT_LIMIT, device=self.device)
         self.kp = torch.tensor(JOINT_KP, device=self.device)
         self.kd = torch.tensor(JOINT_KD, device=self.device)
@@ -186,7 +197,12 @@ class NativeSkills:
         self.last_hand_vel = torch.zeros_like(self.body_ref)
         self.last_hand_pos = torch.zeros_like(self.body_ref)
         self.last_command = torch.zeros((self.n, 3), device=self.device)
+        self.lateral_start_x = torch.zeros(self.n, device=self.device)
+        self.lateral_started = torch.zeros(self.n,dtype=torch.bool,device=self.device)
+        self.goal_integral=torch.zeros((self.n,2),device=self.device)
+        self.goal_reached=torch.zeros(self.n,dtype=torch.bool,device=self.device)
         self.failures = []
+        self.joint_failure_events = []
         self.episode_results = []
         self.samples = []
         self.record = []
@@ -201,8 +217,10 @@ class NativeSkills:
             hand_type='Fixed rubber palms, no independent finger/grasp DOFs',
             actor_input='Frozen FALCON 115D frame, 5-frame history, no cloth truth',
             actuator=args.actuator_mode + ' PD, original gains and physical caps',
-            physics_dt=.005, policy_dt=.02, self_collision=True,
+            physics_dt=self.dt, policy_dt=.02, self_collision=True,
             actual_robot_mass_scale=args.robot_mass_scale,
+            simulation_motor_speed_scale=args.sim_velocity_scale,
+            actual_velocity_guard='Original FALCON motor limits unchanged; simulation constraint can only tighten',
             total_mass_kg=actual_masses.sum(-1).cpu().tolist(),
             height_note='0.75 is the official maximum training height; 0.80/0.85 are explicit capability extrapolation tests',
             real_hardware=False))
@@ -257,6 +275,9 @@ class NativeSkills:
         self.history[ids] = 0
         self.previous_action[ids] = 0
         self.last_command[ids] = 0
+        self.lateral_started[ids] = False
+        self.goal_integral[ids] = 0
+        self.goal_reached[ids] = False
         self.upper[ids] = 0
         self.target[ids] = q
         self.age[ids] = 0
@@ -285,16 +306,40 @@ class NativeSkills:
         goal_y = sign * self.args.lateral_goal
         vy = ((goal_y - y_local) * .6).clamp(-.08, .08)
         vy = torch.where((goal_y - y_local).abs() > .025, vy, 0.)
-        vel[:, 1] = torch.where((t >= 29) & (t < 38), vy, 0.)
+        lateral_end=self.args.episode_s-4 if self.args.goal_feedback else 38.
+        lateral_phase=(t>=29)&(t<lateral_end)
+        vel[:, 1] = torch.where(lateral_phase, vy, 0.)
+        if self.args.goal_feedback:
+            new_lateral=lateral_phase & ~self.lateral_started
+            self.lateral_start_x[new_lateral]=self.robot.data.root_pos_w[new_lateral,0]
+            self.lateral_started |= lateral_phase
+            vel[:,0]=torch.where(lateral_phase,
+                ((self.lateral_start_x-self.robot.data.root_pos_w[:,0])*.8).clamp(-.08,.08),vel[:,0])
+            if self.args.goal_integral_feedback:
+                error=torch.stack((self.lateral_start_x-self.robot.data.root_pos_w[:,0],goal_y-y_local),-1)
+                self.goal_integral+=torch.where(lateral_phase[:,None],error*.02,0.)
+                self.goal_integral.clamp_(-.25,.25)
+                arrived=lateral_phase & (error.abs().max(-1).values<=.025)
+                self.goal_reached &= error.abs().max(-1).values<=.05
+                self.goal_reached |= arrived
+                self.goal_integral[self.goal_reached]=0
+                vel[:,:2]=torch.where(lateral_phase[:,None],
+                    (vel[:,:2]+.25*self.goal_integral).clamp(-.08,.08),vel[:,:2])
+                vel[:,:2]=torch.where((self.goal_reached&lateral_phase)[:,None],0.,vel[:,:2])
         # Body heading feedback from legal odometry; no true obstacle information.
         q = self.robot.data.root_quat_w
         yaw = torch.atan2(2*(q[:, 0]*q[:, 3] + q[:, 1]*q[:, 2]), 1-2*(q[:, 2]**2+q[:, 3]**2))
         vx_w, vy_w = vel[:, 0].clone(), vel[:, 1].clone()
         vel[:, 0] = torch.cos(yaw)*vx_w + torch.sin(yaw)*vy_w
         vel[:, 1] = -torch.sin(yaw)*vx_w + torch.cos(yaw)*vy_w
-        moving_phase = ((t >= 12) & (t < 18)) | ((t >= 21) & (t < 26)) | ((t >= 29) & (t < 38))
+        moving_phase = ((t >= 12) & (t < 18)) | ((t >= 21) & (t < 26)) | lateral_phase
+        if self.args.goal_feedback and self.args.goal_integral_feedback:
+            # Arrival means stand, including heading. A yaw-only WALK command
+            # after translation stops can induce large unintended base drift.
+            moving_phase &= ~(self.goal_reached & lateral_phase)
         # Tiny odometry yaw noise must not turn every nominal STOP into WALK.
         vel[:, 2] = torch.where(moving_phase & (yaw.abs() > .05), (-yaw*.5).clamp(-.12, .12), 0.)
+        vel[:,:2]*=self.args.command_speed_scale
         self.command = self.last_command + (vel-self.last_command).clamp(-.004, .004)
         self.last_command = self.command.clone()
         self.goal_y = goal_y
@@ -327,14 +372,15 @@ class NativeSkills:
         target = torch.maximum(torch.minimum(target, self.hi), self.lo)
         self.target = target
         self.previous_action = action.clone()
-        self.previous_action[:, 15:] = 0  # Exactly the established deployed history contract.
+        if not self.args.official_upper_residual:
+            self.previous_action[:, 15:] = 0  # Established project deployment contract.
         self.robot.set_joint_position_target(target[:, self.to_isaac])
         bad = torch.zeros(self.n, dtype=torch.bool, device=self.device)
         reason = [''] * self.n
         max_ratio = torch.zeros(self.n, device=self.device)
         max_accel = torch.zeros(self.n, device=self.device)
         max_hand_speed = torch.zeros(self.n, device=self.device)
-        for sub in range(4):
+        for sub in range(self.decimation):
             forces = torch.zeros((self.n, 2, 3), device=self.device)
             t = self.age.float()*.02
             if self.args.perturbation_n:
@@ -343,7 +389,7 @@ class NativeSkills:
             self.robot.set_external_force_and_torque(forces, torch.zeros_like(forces), body_ids=self.hands)
             self.robot.write_data_to_sim()
             self.sim.step(render=False)
-            self.robot.update(.005)
+            self.robot.update(self.dt)
             d = self.robot.data
             q = d.joint_pos[:, self.to_official]
             dq = d.joint_vel[:, self.to_official]
@@ -352,13 +398,20 @@ class NativeSkills:
             max_ratio = torch.maximum(max_ratio, (raw.abs()/self.elim).max(-1).values)
             hand_vel = d.body_link_lin_vel_w[:, self.hands]
             max_hand_speed = torch.maximum(max_hand_speed, hand_vel.norm(dim=-1).max(-1).values)
-            max_accel = torch.maximum(max_accel, ((hand_vel-self.last_hand_vel)/.005).norm(dim=-1).max(-1).values)
+            max_accel = torch.maximum(max_accel, ((hand_vel-self.last_hand_vel)/self.dt).norm(dim=-1).max(-1).values)
             self.last_hand_vel = hand_vel.clone()
             tilt = d.projected_gravity_b[:, :2].norm(dim=-1)
             masks = dict(NONFINITE=~torch.isfinite(q).all(-1), FALL=d.root_pos_w[:, 2] < .5,
                 TILT=tilt > .30, JOINT_POSITION=((q < self.lo-.02) | (q > self.hi+.02)).any(-1),
                 JOINT_VELOCITY=(dq.abs() > self.vlim*1.01).any(-1),
                 APPLIED_EFFORT=(torque.abs() > self.elim*1.01).any(-1))
+            joint_speed = dq.abs()/self.vlim
+            for i in torch.nonzero(masks['JOINT_VELOCITY']).flatten().tolist():
+                j=int(torch.argmax(joint_speed[i]))
+                self.joint_failure_events.append(dict(env=i, physics_step=self.elapsed,
+                    reason='JOINT_VELOCITY', joint=self.official_joint_names[j],
+                    joint_velocity_rad_s=float(dq[i,j]), joint_limit_rad_s=float(self.vlim[j]),
+                    speed_ratio=float(joint_speed[i,j]), phase_time_s=float(self.age[i])*.02))
             support=self.ground_support()
             self.minimum_native_ground_support=min(self.minimum_native_ground_support,float(support.min()))
             masks['NATIVE_GROUND_SUPPORT_BEYOND_5MM']=support < -.005
@@ -378,8 +431,8 @@ class NativeSkills:
                 bad[:] = True
                 reason = [task_failure]*self.n
             self.elapsed += 1
-            if self.args.record and self.elapsed % 20 == 0:
-                self.record.append(dict(t=self.elapsed*.005,
+            if self.args.record and self.elapsed % self.record_stride == 0:
+                self.record.append(dict(t=self.elapsed*self.dt,
                     root=d.root_state_w.detach().cpu().numpy().copy(),
                     q=d.joint_pos.detach().cpu().numpy().copy(),
                     qdot=d.joint_vel.detach().cpu().numpy().copy(),
@@ -406,7 +459,7 @@ class NativeSkills:
             - self.args.hand_speed_penalty*(max_hand_speed-.30).clamp(min=0).square()
             - 20*bad.float()) + self.task_reward()
         ended = bad | (self.age >= round(self.args.episode_s/.02))
-        if self.elapsed % 20 == 0:
+        if self.elapsed % self.record_stride == 0:
             for i in range(self.n):
                 self.samples.append(dict(env=i, time_s=float(t[i]), physics_step=self.elapsed,
                     commanded_height=float(self.heights[i]), pitch=float(self.pitches[i]),
@@ -444,6 +497,7 @@ def save_trace(env, root):
     write(root/'final_physics_state.json', dict(native_physics_steps=env.elapsed,
         control_failure_count=len(env.failures),completed_episode_records=len(env.episode_results),
         physics_midstate_restorable=False))
+    write(root/'joint_failure_events.json',env.joint_failure_events)
     write(root/'telemetry.json', env.samples)
     write(root/'episode_results.json', env.episode_results)
     if hasattr(env, 'save_task'):
@@ -463,30 +517,46 @@ def save_trace(env, root):
 
 def execute(args):
     import torch
-    from sim5090_falcon_skill_model import FalconSkillActor, frozen_copy, mlp
+    from sim5090_falcon_skill_model import FalconSkillActor, frozen_copy, freeze_locomotion_actor, mlp
     torch.set_num_threads(2)
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
     started = time.monotonic()
-    actor, parity = FalconSkillActor.warm_start(ROOT/'external_inputs/falcon/g1_29dof.onnx', 'cuda:0')
+    actor, parity = FalconSkillActor.warm_start(ROOT/'external_inputs/falcon/g1_29dof.onnx', 'cuda:0',
+        zero_upper=not args.official_upper_residual)
+    frozen_actor = frozen_copy(actor)
     teacher = frozen_copy(actor)
     critic = mlp(1).to('cuda:0')
     optimizer = torch.optim.Adam(actor.parameters(), lr=2.e-6)
     critic_optimizer = torch.optim.Adam(critic.parameters(), lr=1.e-4)
     start_update = 0
+    skill_optimizer_restored=False
     if args.checkpoint:
         checkpoint = torch.load(args.checkpoint, map_location='cuda:0', weights_only=False)
         if checkpoint['schema'] != 'SIM5090_FALCON_SKILL_PPO_V1':
             raise RuntimeError('Not a skill-phase FALCON checkpoint')
         actor.load_state_dict(checkpoint['actor'])
         critic.load_state_dict(checkpoint['critic'])
-        if args.mode == 'train':
+        if args.freeze_lower:
+            upper_parameters=freeze_locomotion_actor(actor,frozen_actor)
+            teacher = frozen_copy(frozen_actor)
+            optimizer = torch.optim.Adam(upper_parameters, lr=2.e-6)
+        same_optimizer_scope=bool(checkpoint.get('args',{}).get('freeze_lower',False))==args.freeze_lower
+        if args.mode == 'train' and same_optimizer_scope:
             optimizer.load_state_dict(checkpoint['optimizer'])
             critic_optimizer.load_state_dict(checkpoint['critic_optimizer'])
             torch.set_rng_state(checkpoint['torch_rng'].cpu())
             torch.cuda.set_rng_state_all([s.cpu() for s in checkpoint['cuda_rng']])
             np.random.set_state(checkpoint['numpy_rng'])
+            skill_optimizer_restored=True
         start_update = checkpoint['update']
+    if args.freeze_lower and not args.checkpoint:
+        optimizer=torch.optim.Adam(freeze_locomotion_actor(actor,frozen_actor),lr=2.e-6)
+    lower_retained=all(torch.equal(v,frozen_actor.lower_body.state_dict()[k]) for k,v in actor.lower_body.state_dict().items())
+    parity.update(lower_actor_bitwise_matches_frozen=lower_retained,
+        adaptation='Upper residual only; lower deterministic and frozen' if args.freeze_lower else 'Both actors trainable',
+        skill_optimizer_restored=skill_optimizer_restored,
+        skill_optimizer_reset_for_upper_only=bool(args.freeze_lower and args.checkpoint and not skill_optimizer_restored))
     write(args.run_root/'warmstart.json', parity)
     if args.task == 'cloth':
         from sim5090_falcon_cloth_skills import ClothSkills
@@ -500,6 +570,9 @@ def execute(args):
     total_transitions = 0
 
     def checkpoint_save(update):
+        retained=all(torch.equal(v,frozen_actor.lower_body.state_dict()[k]) for k,v in actor.lower_body.state_dict().items())
+        if args.freeze_lower and not retained:
+            raise RuntimeError('FROZEN_LOCOMOTION_RETENTION_FAILED')
         path = args.run_root/f'checkpoint_{update:06d}.pt'
         tmp = path.with_suffix('.tmp')
         torch.save(dict(schema='SIM5090_FALCON_SKILL_PPO_V1', actor=actor.state_dict(),
@@ -507,6 +580,7 @@ def execute(args):
             critic_optimizer=critic_optimizer.state_dict(), update=update,
             frozen_onnx_sha256=sha(ROOT/'external_inputs/falcon/g1_29dof.onnx'),
             original_optimizer_restored=False, args=vars(args), torch_rng=torch.get_rng_state(),
+            lower_actor_bitwise_matches_frozen=retained,
             cuda_rng=torch.cuda.get_rng_state_all(), numpy_rng=np.random.get_state(),
             physics_midstate_restored=False), tmp)
         tmp.replace(path)
@@ -518,7 +592,7 @@ def execute(args):
             while not evaluated_done.all() and not STOP:
                 with torch.no_grad():
                     action = actor(obs)
-                    if not args.checkpoint:
+                    if not args.checkpoint and not args.official_upper_residual:
                         action[:, 15:] = 0
                     reward, done, bad, reasons = env.step(action)
                 evaluated_done |= done
@@ -545,6 +619,8 @@ def execute(args):
                     with torch.no_grad():
                         dist = actor.distribution(obs)
                         action = dist.sample()
+                        if args.freeze_lower:
+                            action[:, :15] = dist.mean[:, :15]
                         log_prob = dist.log_prob(action).sum(-1)
                         value = critic(obs).flatten()
                         reward, done, bad, reasons = env.step(action, training=True)
@@ -579,7 +655,8 @@ def execute(args):
                         pg = -torch.minimum(ratio*advantage[ids], ratio.clamp(.8, 1.2)*advantage[ids]).mean()
                         # Anchor lower force-adaptive behavior; no teacher cloth truth.
                         anchor = (dist.mean[:, :15]-teach[ids, :15]).square().mean()
-                        loss = pg + 2.*anchor - .0001*dist.entropy().sum(-1).mean()
+                        upper_anchor = (dist.mean[:, 15:]-teach[ids, 15:]).square().mean()
+                        loss = pg + 2.*anchor + args.upper_anchor_coef*upper_anchor - .0001*dist.entropy().sum(-1).mean()
                         if not torch.isfinite(loss):
                             raise RuntimeError('NONFINITE_PPO_LOSS')
                         optimizer.zero_grad()
@@ -599,6 +676,7 @@ def execute(args):
                     peak[key] = max(peak[key], current[key])
                 row = dict(update=update, mean_reward=float(rewards.mean()), actor_loss=float(loss),
                     critic_loss=float(vloss), kl=kl_value, teacher_mse=float(anchor),
+                    upper_teacher_mse=float(upper_anchor),
                     transitions=total_transitions, failures=len(env.failures), elapsed_s=time.monotonic()-started,
                     native_physics_steps=env.elapsed, resources=current)
                 updates.append(row)
@@ -642,12 +720,21 @@ def main():
     p.add_argument('--visible-width-m', type=float, default=1.2)
     p.add_argument('--swept-width-m', type=float)
     p.add_argument('--candidate-margin-m', type=float, default=.05)
+    p.add_argument('--cloth-stand-off-m', type=float, default=.54)
     p.add_argument('--episode-s', type=float, default=42)
     p.add_argument('--perturbation-n', type=float, default=0.)
     p.add_argument('--robot-mass-scale', type=float, default=1.)
     p.add_argument('--hand-speed-penalty', type=float, default=5.)
     p.add_argument('--solver-position-iterations', type=int, default=8)
     p.add_argument('--solver-velocity-iterations', type=int, default=4)
+    p.add_argument('--freeze-lower', action='store_true')
+    p.add_argument('--upper-anchor-coef', type=float, default=.25)
+    p.add_argument('--official-upper-residual', action='store_true')
+    p.add_argument('--goal-feedback', action='store_true')
+    p.add_argument('--goal-integral-feedback',action='store_true')
+    p.add_argument('--sim-velocity-scale', type=float, default=1.)
+    p.add_argument('--physics-dt',type=float,choices=(.005,.0025),default=.005)
+    p.add_argument('--command-speed-scale',type=float,default=1.)
     p.add_argument('--lateral-goal', type=float, default=.20)
     p.add_argument('--rollout', type=int, default=128)
     p.add_argument('--updates', type=int, default=20)
@@ -660,6 +747,12 @@ def main():
         p.error('Measured-scale bound: 1..16 environments')
     if not .95 <= args.robot_mass_scale <= 1.05:
         p.error('Initial physically measured inertia variation restricted to +/-5%')
+    if not .5 <= args.sim_velocity_scale <= 1.:
+        p.error('Simulation motor limits can tighten within [0.5,1], never exceed original caps')
+    if not .25<=args.command_speed_scale<=1.:
+        p.error('This capability stage permits only reductions of the existing velocity range')
+    if not .35<=args.cloth_stand_off_m<=.65:
+        p.error('Near-candidate curriculum stand-off must remain within 0.35..0.65m')
     args.run_root = args.run_root.resolve()
     args.run_root.mkdir(parents=True, exist_ok=False)
     def stop(sig, frame):

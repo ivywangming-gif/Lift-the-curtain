@@ -35,6 +35,7 @@ class ClothSkills(NativeSkills):
         stage.GetPrimAtPath('/World/Bimanual').SetCustomDataByKey('round4070BundleMetadataJson', __import__('json').dumps(self.binding))
         write(self.args.run_root/'effective_scene.json', dict(asset=self.asset, source_sha256=sha(source),
             candidate_y=self.side_y, measured_swept_width_m=self.args.swept_width_m,
+            visible_plane_stand_off_m=self.args.cloth_stand_off_m,
             opening_hand='right' if self.args.side == 'left' else 'left',
             rule='Visible geometry goal only, not fixed steps or material-specific trajectory'))
         self.cloth = None
@@ -42,6 +43,7 @@ class ClothSkills(NativeSkills):
         self.cloth_positions = []
         self.cloth_steps = []
         self.physical_error = None
+        self.failure_sample = None
         self.pass_records = []
         self.reward_progress = 0.
         self.settled = 0
@@ -70,6 +72,8 @@ class ClothSkills(NativeSkills):
         self.reset(self.torch.arange(self.n, device=self.device))
 
     def reset(self, ids):
+        if not len(ids):
+            return  # Never reset live deformable nodes on a nonterminal step.
         if not getattr(self, 'audit_ready', False):
             return super().reset(ids)
         if self.physical_error:
@@ -84,7 +88,7 @@ class ClothSkills(NativeSkills):
             offset += count
         super().reset(ids)
         root = self.robot.data.default_root_state[ids].clone()
-        root[:, 0] = .18
+        root[:, 0] = self.plane-self.args.cloth_stand_off_m
         root[:, 1] = self.side_y
         root[:, 2] = .8
         root[:, 7:] = 0
@@ -115,8 +119,9 @@ class ClothSkills(NativeSkills):
         vel[:,0]=torch.cos(yaw)*vx+torch.sin(yaw)*vy
         vel[:,1]=-torch.sin(yaw)*vx+torch.cos(yaw)*vy
         vel[:,2]=torch.where((t>=12)&(yaw.abs()>.05),(-yaw*.5).clamp(-.10,.10),0.)
-        if self.settled>=100:
+        if self.settled>=round(.5/self.dt):
             vel[:]=0
+        vel[:,:2]*=self.args.command_speed_scale
         self.command=self.last_command+(vel-self.last_command).clamp(-.002,.002)
         self.last_command=self.command.clone()
         self.goal_y=torch.full((1,),self.side_y,device=self.device)
@@ -138,18 +143,30 @@ class ClothSkills(NativeSkills):
                 self.physical_error='CLOTH_ATTACHMENT_STRETCH_OR_SPEED'
         poses=self.robot.data.body_link_pos_w[0].cpu().numpy()
         quats=self.robot.data.body_link_quat_w[0].cpu().numpy()
-        failure=self.guard.check(self.elapsed,nodes,poses,quats)
+        # task_safety runs after sim.step and before elapsed is incremented.
+        # Match deformable samples to the same completed robot physics step.
+        completed_step=self.elapsed+1
+        failure=self.guard.check(completed_step,nodes,poses,quats)
         if failure:
             self.physical_error=failure['status']
-        if self.elapsed%20==0:
+        if completed_step%self.record_stride==0:
             self.cloth_positions.append(nodes)
-            self.cloth_steps.append(self.elapsed)
+            self.cloth_steps.append(completed_step)
         # Original near-field hand speed protection is retained, not raised.
         hands=self.robot.data.body_link_pos_w[0,self.hands].cpu().numpy()
         hand_speed=self.robot.data.body_link_lin_vel_w[0,self.hands].cpu().numpy()
         if np.any(np.abs(hands[:,0]-self.plane)<.15):
             if np.max(np.abs(hand_speed[:,0]))>.20 or np.max(np.linalg.norm(hand_speed,axis=1))>.50:
                 self.physical_error='HAND_NEARFIELD_SPEED_LIMIT'
+        if self.physical_error and self.failure_sample is None:
+            self.failure_sample=dict(completed_physics_step=completed_step,
+                plane_x_m=self.plane,hand_world_m=hands.tolist(),
+                hand_velocity_mps=hand_speed.tolist(),
+                root_state=self.robot.data.root_state_w[0].cpu().tolist(),
+                q=self.robot.data.joint_pos[0].cpu().tolist(),
+                qdot=self.robot.data.joint_vel[0].cpu().tolist(),
+                q_cmd=self.target[0,self.to_isaac].cpu().tolist(),
+                reason=self.physical_error)
         from collision_clearance import actual_collider_min_world_x
         clearance=actual_collider_min_world_x(self.parts,poses,quats,
             expected_body_indices=self.library['expected_collision_body_indices'])
@@ -166,8 +183,9 @@ class ClothSkills(NativeSkills):
             self.settled+=1
         else:
             self.settled=0
-        if self.settled==100:
-            self.pass_records.append(dict(step=self.elapsed,side=self.args.side,
+        settle_steps=round(.5/self.dt)
+        if self.settled==settle_steps:
+            self.pass_records.append(dict(step=completed_step,side=self.args.side,
                 native_all_body_min_x=clearance['min_world_x_m'],full_body=True,
                 inside_original_width=True,stable_settle_s=.5,
                 interpretation='Native physical passage evidence; repeatability and retention evaluation still required'))
@@ -179,15 +197,17 @@ class ClothSkills(NativeSkills):
         x=float(self.robot.data.root_pos_w[0,0])
         progress=max(-.05,min(.02,x-self.reward_progress)) if self.reward_progress else 0.
         self.reward_progress=x
-        reward=5*progress+(10. if self.settled==100 else 0.)
+        reward=5*progress+(10. if self.settled==round(.5/self.dt) else 0.)
         return self.torch.tensor([reward],device=self.device)
 
     def save_task(self):
         if self.cloth_positions:
             np.savez_compressed(self.args.run_root/'cloth_states.npz',
-                step=np.array(self.cloth_steps),positions=np.array(self.cloth_positions))
+                step=np.array(self.cloth_steps),time=np.array(self.cloth_steps)*self.dt,
+                positions=np.array(self.cloth_positions))
         write(self.args.run_root/'cloth_skill_result.json',dict(pass_records=self.pass_records,
             actual_repeated_passes=len(self.pass_records),physical_error=self.physical_error,
+            failure_sample=self.failure_sample,
             guard=self.guard.report(),no_traversability_model=True,
             outcome='TECHNICAL_FAILURE' if self.physical_error else 'PASSAGE_EVIDENCE' if self.pass_records else 'TASK_NOT_COMPLETED',
             opening_motion='Original FALCON residual actor, single stationary task reference; no material-specific opening trajectory'))

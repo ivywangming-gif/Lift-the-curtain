@@ -1,0 +1,52 @@
+{
+  "schema": "SIM5090_SKILL_INCREMENTAL_BUDGET_V1",
+  "legacy_ledgers_unchanged": true,
+  "events": [
+    {
+      "version": 1,
+      "native_invocation_limit": 16,
+      "training_update_limit": 512,
+      "authorization": "2026-11-29 owner authorized skill training"
+    },
+    {
+      "version": 2,
+      "additional_native_invocations": 8,
+      "new_total_native_invocations": 24,
+      "additional_training_updates": 0,
+      "new_total_training_updates": 512,
+      "basis": "Measured 6 native environments: 4.0 GiB GPU, 4.0 GiB RSS, ~235 training transitions/s; bounded retention and contact compatibility tests; preserve every failed attempt"
+    },
+    {
+      "version": 3,
+      "additional_native_invocations": 4,
+      "new_total_native_invocations": 28,
+      "new_total_training_updates": 512,
+      "reason": "Bounded one-factor solver accuracy repair, retain failed V1 updates; no reset",
+      "owner_authorization": "Existing targeted software skill training authorization"
+    },
+    {
+      "version": 4,
+      "additional_native_invocations": 8,
+      "new_total_native_invocations": 36,
+      "new_total_training_updates": 512,
+      "used_training_updates_before_upperonly": 237,
+      "reason": "Four bounded interface/goal diagnostics and up to four subsequent physical retention/contact validations; retain V1-V3 runs and ledgers",
+      "authorization": "Existing project owner software FALCON skill training authorization"
+    },
+    {
+      "version": 5,
+      "additional_native_invocations": 8,
+      "new_total_native_invocations": 44,
+      "new_total_training_updates": 512,
+      "used_native_invocations_before_increment": 32,
+      "used_training_updates_before_increment": 301,
+      "reason": "Three new distinct PI and low-speed diagnostics, then at most five independent skill safety/retention/contact pilots; preserve all older launch counts",
+      "authorization": "Existing project owner software skill training authorization",
+      "utc": "2026-11-29T14:54:37.597753+00:00"
+    }
+  ],
+  "render_attempt_limit": 4,
+  "successful_new_composite_limit": 3,
+  "previous_verified_composites": 1,
+  "total_successful_composite_limit": 8
+}

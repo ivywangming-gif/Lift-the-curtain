@@ -24,9 +24,19 @@ def now():
     return datetime.now(timezone.utc).isoformat()
 
 
+def write_comparison_csv(path, comparisons):
+    """Allow versioned metrics to coexist without ending a physics queue."""
+    columns=list(dict.fromkeys(key for row in comparisons for key in row))
+    with Path(path).open('w',newline='') as handle:
+        writer=csv.DictWriter(handle,columns,lineterminator='\n')
+        writer.writeheader();writer.writerows(comparisons)
+
+
 def register():
-    if (OUT/'skill_queue_v2.json').exists():
-        return read(OUT/'skill_queue_v2.json')
+    versions=[p for p in OUT.glob('skill_queue_v*.json')
+              if p.stem.removeprefix('skill_queue_v').isdigit()]
+    if versions:
+        return read(max(versions,key=lambda p:int(p.stem.removeprefix('skill_queue_v'))))
     target=OUT/'skill_queue_v1.json'
     if target.exists():
         return read(target)
@@ -115,8 +125,7 @@ def report(state):
         for row in read(metric_path)['rows']:
             comparisons.append(dict(job=record['id'],**row))
     if comparisons:
-        with (p/'BASELINE_VS_ADAPTATION.csv').open('w',newline='') as handle:
-            writer=csv.DictWriter(handle,list(comparisons[0]),lineterminator='\n');writer.writeheader();writer.writerows(comparisons)
+        write_comparison_csv(p/'BASELINE_VS_ADAPTATION.csv',comparisons)
 
 
 def main():
@@ -148,6 +157,18 @@ def main():
             if not valid:
                 state['completed'].append(dict(id=job['id'],status='DEFERRED_TECHNICAL_GATE',reason=evidence))
                 save('CONTACT_CURRICULUM_DEFERRED',current_job=None);continue
+        if job.get('requires_safe_base_job'):
+            # A near-candidate contact curriculum can teach a missing skill.
+            # It does not certify navigation, target accuracy or cloth passage.
+            # Its own cloth/hand/body guards remain active at every physics step.
+            base=OUT/'queue'/job['requires_safe_base_job']
+            evidence=read(base/'summary.json') if (base/'summary.json').exists() else {}
+            valid=evidence.get('status')=='COMPLETED' and evidence.get('failures')==0
+            if not valid:
+                state['completed'].append(dict(id=job['id'],status='DEFERRED_TECHNICAL_GATE',
+                    reason=dict(required_safe_native_run=job['requires_safe_base_job'],
+                                observed_status=evidence.get('status'),failures=evidence.get('failures'))))
+                save('CONTACT_CURRICULUM_DEFERRED',current_job=None);continue
         # Include exploratory runs and failed native invocations from this phase.
         # An error before Kit initialization has no run_config.json and consumes
         # no physics launch; rendering attempts are still counted separately.
@@ -175,11 +196,19 @@ def main():
         options=dict(job)
         options['seed']=options.pop('seed_override',options['seed'])
         options['perturbation_n']=options.pop('perturbation_override',options['perturbation_n'])
-        for key in ('num_envs','height','episode_s','perturbation_n','seed','checkpoint','updates','rollout','task','side','swept_width_m','robot_mass_scale','solver_position_iterations','solver_velocity_iterations','physics_dt'):
+        for key in ('num_envs','height','episode_s','perturbation_n','seed','checkpoint','updates','rollout','task','side','swept_width_m','robot_mass_scale','solver_position_iterations','solver_velocity_iterations','sim_velocity_scale','physics_dt','command_speed_scale','cloth_stand_off_m'):
             if key in options:
                 argv += ['--'+key.replace('_','-'),str(options[key])]
         if job['record']:
             argv.append('--record')
+        if job.get('freeze_lower'):
+            argv.append('--freeze-lower')
+        if job.get('official_upper_residual'):
+            argv.append('--official-upper-residual')
+        if job.get('goal_feedback'):
+            argv.append('--goal-feedback')
+        if job.get('goal_integral_feedback'):
+            argv.append('--goal-integral-feedback')
         # Every launched attempt is registered, successful or not.
         state['launches'].append(dict(id=job['id'],argv=argv,utc=now()))
         log=OUT/(job['id']+'.log')
@@ -207,6 +236,9 @@ def main():
             row['control_failure_count']=final_state['control_failure_count']
         if summary.get('status')=='TECHNICAL_STOP':
             row.update(status='TECHNICAL_CONTROL_FAILURE',reason=summary.get('actual_episode_results'))
+        elif summary.get('status')=='INTERRUPTED_AT_ROLLOUT_BOUNDARY':
+            row.update(status='INTERRUPTED_AT_ROLLOUT_BOUNDARY',
+                       reason='Actual checkpoint retained; scheduled remaining updates not completed')
         if job['mode']=='eval' and summary:
             from analyze_sim5090_falcon_skills import analyze
             try:
@@ -215,6 +247,9 @@ def main():
                 row.update(status='TECHNICAL_ANALYSIS_FAILURE',reason=str(exc))
         state['completed'].append(row)
         save('TASK_BOUNDARY',current_job=None,child_pid=None)
+        if 'GLOBAL_RESOURCE_LIMIT' in str(row.get('reason','')):
+            save('GLOBAL_RESOURCE_STOP',current_job=None,child_pid=None)
+            return
         if 'GLOBAL_RESOURCE_LIMIT' in str(row.get('reason')):
             save('GLOBAL_RESOURCE_STOP');return
     save('FINITE_QUEUE_ENDED_SKILLS_NOT_AUTOMATICALLY_CERTIFIED',current_job=None,

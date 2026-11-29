@@ -8,7 +8,7 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts/round4070_g'))
-from sim5090_falcon_skill_model import FalconSkillActor, candidate_offset
+from sim5090_falcon_skill_model import FalconSkillActor, candidate_offset, freeze_locomotion_actor
 from lift_curtain.control.falcon_contract import OnnxReferencePolicy
 
 
@@ -51,3 +51,94 @@ def test_ground_guard_uses_link_frame_and_analytic_curved_support():
     assert env.ground_support().item()==pytest.approx(.05)
     env.robot.data.body_link_quat_w[0,1]=torch.tensor([2**-.5,0.,2**-.5,0.])
     assert env.ground_support().item()==pytest.approx(.02,abs=1.e-6)
+
+
+def test_upper_only_finetuning_retains_deployed_lower_actor_exactly():
+    actor=FalconSkillActor(); frozen=FalconSkillActor()
+    with torch.no_grad():
+        for parameter in actor.parameters():parameter.add_(.125)
+    original={k:v.clone() for k,v in frozen.lower_body.state_dict().items()}
+    trainable=freeze_locomotion_actor(actor,frozen)
+    assert len(trainable)==len(tuple(actor.upper_body.parameters()))
+    assert all(not p.requires_grad for p in actor.lower_body.parameters())
+    assert not actor.log_std.requires_grad
+    assert all(torch.equal(actor.lower_body.state_dict()[k],v) for k,v in original.items())
+    before={k:v.clone() for k,v in actor.lower_body.state_dict().items()}
+    optim=torch.optim.Adam(trainable,lr=1.e-3)
+    x=torch.randn(4,575); loss=actor(x)[:,15:].square().mean()
+    loss.backward();optim.step()
+    assert all(torch.equal(actor.lower_body.state_dict()[k],v) for k,v in before.items())
+
+
+def test_official_upper_actor_is_available_without_modifying_the_onnx():
+    path=ROOT/'external_inputs/falcon/g1_29dof.onnx'
+    if not path.exists():pytest.skip('External actor absent')
+    model,audit=FalconSkillActor.warm_start(path,'cpu',zero_upper=False)
+    obs=np.zeros((1,575),np.float32)
+    with torch.no_grad():actual=model(torch.from_numpy(obs)).numpy()
+    np.testing.assert_allclose(actual,OnnxReferencePolicy(path)(obs),atol=2.e-5)
+    assert np.max(np.abs(actual[:,15:]))>.01
+
+
+def test_empty_terminal_selection_never_resets_live_cloth():
+    from sim5090_falcon_cloth_skills import ClothSkills
+    task=ClothSkills.__new__(ClothSkills)
+    # An empty env selection must return before touching any native object.
+    task.reset(torch.tensor([],dtype=torch.long))
+
+
+def test_lateral_goal_feedback_keeps_longitudinal_station_without_step_count():
+    from types import SimpleNamespace
+    from sim5090_falcon_skills import NativeSkills
+    env=NativeSkills.__new__(NativeSkills)
+    env.torch=torch;env.device='cpu';env.n=1
+    env.args=SimpleNamespace(goal_feedback=True,goal_integral_feedback=False,episode_s=60,lateral_goal=.2,command_speed_scale=1.)
+    env.age=torch.tensor([1550]);env.upper=torch.zeros((1,14));env.pitches=torch.tensor([-1.25])
+    env.origins=torch.zeros((1,3));env.last_command=torch.zeros((1,3))
+    env.lateral_started=torch.zeros(1,dtype=torch.bool);env.lateral_start_x=torch.zeros(1)
+    env.robot=SimpleNamespace(data=SimpleNamespace(root_pos_w=torch.tensor([[2.,0.,.75]]),
+        root_quat_w=torch.tensor([[1.,0.,0.,0.]])))
+    first=env.commands();assert first[0,1]>0;assert first[0,0]==0
+    env.robot.data.root_pos_w[0,0]=2.1
+    second=env.commands();assert second[0,0]<0
+    env.robot.data.root_pos_w[0,0]=2.;env.robot.data.root_pos_w[0,1]=.2
+    for _ in range(25):last=env.commands()
+    assert last[0,:2].abs().max()==0
+
+
+def test_metric_revision_does_not_abort_independent_queue_export(tmp_path):
+    import csv
+    from run_sim5090_falcon_skill_queue import write_comparison_csv
+    path=tmp_path/'comparison.csv'
+    write_comparison_csv(path,[dict(job='old',gate=False),
+        dict(job='new',gate=True,lateral_max_x_drift_m=.02,goal_motion_gate=True)])
+    with path.open() as handle:rows=list(csv.DictReader(handle))
+    assert rows[0]['lateral_max_x_drift_m']==''
+    assert rows[1]['goal_motion_gate']=='True'
+
+
+def test_goal_integral_is_bounded_and_arrival_stops_without_fixed_steps():
+    from types import SimpleNamespace
+    from sim5090_falcon_skills import NativeSkills
+    env=NativeSkills.__new__(NativeSkills)
+    env.torch=torch;env.device='cpu';env.n=1
+    env.args=SimpleNamespace(goal_feedback=True,goal_integral_feedback=True,
+        episode_s=60,lateral_goal=.2,command_speed_scale=.7)
+    env.age=torch.tensor([1550]);env.upper=torch.zeros((1,14));env.pitches=torch.tensor([-1.25])
+    env.origins=torch.zeros((1,3));env.last_command=torch.zeros((1,3))
+    env.lateral_started=torch.zeros(1,dtype=torch.bool);env.lateral_start_x=torch.zeros(1)
+    env.goal_integral=torch.zeros((1,2));env.goal_reached=torch.zeros(1,dtype=torch.bool)
+    env.robot=SimpleNamespace(data=SimpleNamespace(root_pos_w=torch.tensor([[2.,0.,.75]]),
+        root_quat_w=torch.tensor([[1.,0.,0.,0.]])))
+    for _ in range(100):command=env.commands()
+    assert env.goal_integral.abs().max()<=.25
+    assert command[:,:2].abs().max()<=.08*.7+1e-7
+    env.robot.data.root_pos_w[0,1]=.2
+    env.robot.data.root_quat_w[0]=torch.tensor([.99875,0.,0.,.04998])
+    for _ in range(25):command=env.commands()
+    assert env.goal_reached.item()
+    assert command.abs().max()==0
+    assert env.walk.item()==0
+    env.robot.data.root_pos_w[0,1]=.12
+    assert env.commands()[0,1]>0
+    assert not env.goal_reached.item()

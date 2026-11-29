@@ -40,7 +40,7 @@ class FalconSkillActor(nn.Module):
         return torch.distributions.Normal(self(observation), self.log_std.exp().clamp(.005, .08))
 
     @classmethod
-    def warm_start(cls, path, device):
+    def warm_start(cls, path, device, *, zero_upper=True):
         path = Path(path)
         if hashlib.sha256(path.read_bytes()).hexdigest() != EXPECTED_ONNX_SHA256:
             raise RuntimeError("Frozen FALCON ONNX identity mismatch")
@@ -60,12 +60,14 @@ class FalconSkillActor(nn.Module):
         if error > 2.e-5:
             raise RuntimeError(f"ONNX/Torch actor parity failed: {error}")
         # Preserve the pretrained features, but match the deployed zero residual.
-        with torch.no_grad():
-            actor.upper_body[-1].weight.zero_()
-            actor.upper_body[-1].bias.zero_()
+        if zero_upper:
+            with torch.no_grad():
+                actor.upper_body[-1].weight.zero_()
+                actor.upper_body[-1].bias.zero_()
         return actor.to(device), dict(raw_two_branch_max_abs_error=error,
             checked_observations=32, original_optimizer_restored=False,
-            original_critic_restored=False, upper_output="zero initialized to match deployed mask",
+            original_critic_restored=False, upper_output="zero initialized to match deployed mask" if zero_upper else
+            "Original official residual upper actor preserved; bounded by new task protections",
             architecture="Original separate 575-512-256-128-15/14 ELU MLPs")
 
 
@@ -74,6 +76,17 @@ def frozen_copy(actor):
     for parameter in model.parameters():
         parameter.requires_grad_(False)
     return model
+
+
+def freeze_locomotion_actor(actor, frozen_actor):
+    """Restore the deployed lower actor bitwise and expose only arm residuals."""
+    actor.lower_body.load_state_dict(frozen_actor.lower_body.state_dict())
+    with torch.no_grad():
+        actor.log_std.copy_(frozen_actor.log_std)
+    for parameter in actor.lower_body.parameters():
+        parameter.requires_grad_(False)
+    actor.log_std.requires_grad_(False)
+    return tuple(actor.upper_body.parameters())
 
 
 def candidate_offset(width, swept_width, margin):
