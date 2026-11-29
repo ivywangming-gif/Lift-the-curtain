@@ -43,6 +43,48 @@
       "reason": "Three new distinct PI and low-speed diagnostics, then at most five independent skill safety/retention/contact pilots; preserve all older launch counts",
       "authorization": "Existing project owner software skill training authorization",
       "utc": "2026-11-29T14:54:37.597753+00:00"
+    },
+    {
+      "version": 6,
+      "additional_native_invocations": 8,
+      "new_total_native_invocations": 52,
+      "new_total_training_updates": 512,
+      "used_native_invocations_before_increment": 44,
+      "used_training_updates_before_increment": 397,
+      "utc": "2026-11-29T15:33:23.984027+00:00",
+      "reason": "Five bounded stable-initialization safety/contact eval and training tests plus three native/render reserve; preserve settling failures and every historical counter",
+      "authorization": "Existing project-owner software FALCON physical skill training instruction"
+    },
+    {
+      "version": 7,
+      "additional_native_invocations": 4,
+      "new_total_native_invocations": 56,
+      "new_total_training_updates": 512,
+      "utc": "2026-11-29T15:46:29.690835+00:00",
+      "reason": "Two bounded original-residual target-rate free-space comparisons and at most two speed-qualified physical contact checks; rate is a PD target slew, original true motor speed caps never increased",
+      "authorization": "Existing owner virtual FALCON skill training/technical validation authorization"
+    },
+    {
+      "version": 8,
+      "additional_native_invocations": 8,
+      "new_total_native_invocations": 64,
+      "additional_training_updates": 512,
+      "new_total_training_updates": 1024,
+      "used_training_updates_before_increment": 509,
+      "utc": "2026-11-29T16:01:30.395921+00:00",
+      "reason": "Finite two-rollout-block targeted original-FALCON contact-pose stabilization, matched original/candidate retention evaluations and only physically qualified cloth branches; actual old509 updates retained, at most1021 after512 new",
+      "authorization": "Project owner explicitly authorized targeted virtual FALCON pretraining, independent finite queue, technical guard stops"
+    },
+    {
+      "version": 9,
+      "additional_native_invocations": 4,
+      "new_total_native_invocations": 68,
+      "additional_training_updates": 128,
+      "new_total_training_updates": 1152,
+      "used_training_updates_before_increment": 509,
+      "utc": "2026-11-29T16:06:20.814003+00:00",
+      "reason": "Real safe ordinary-cloth contact established, now two independent32update upper-only contact pilots and held-out evaluations; preserves prior extra512update queue, planned max1085updates before failures. Includes render attempt3.",
+      "authorization": "Existing owner ordinary-cloth mirrored opening/contact skill training authorization"
     }
   ],
   "render_attempt_limit": 4,

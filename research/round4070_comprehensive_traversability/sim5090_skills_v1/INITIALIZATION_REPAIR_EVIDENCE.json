@@ -1,0 +1,85 @@
+{
+  "scope": "Actual matched onset reproduction vs separately versioned stable-pose plus safe stand-off curriculum; not a one-factor causal comparison, no passage evidence",
+  "runs": [
+    {
+      "run": "cloth_right_onset_snapshot",
+      "physics_steps": 12,
+      "elapsed_s": 0.06,
+      "failure": "HAND_NEARFIELD_SPEED_LIMIT",
+      "root_z_m": 0.7786301970481873,
+      "root_vertical_velocity_mps": -0.4892107844352722,
+      "hand_velocities_mps": [
+        [
+          -0.12108276784420013,
+          0.034742120653390884,
+          -0.5167763233184814
+        ],
+        [
+          -0.0936666801571846,
+          0.0058420938439667225,
+          -0.5221724510192871
+        ]
+      ],
+      "native_cloth_guard_samples": 12,
+      "native_cloth_narrowphase_checks": 0,
+      "passes": 0,
+      "source_result_sha256": "b1c1f4a37683eec8c48fd2bb1aa969665ceede21ccb62806977b928383d352fc"
+    },
+    {
+      "run": "cloth_right_stable056_eval25",
+      "physics_steps": 2709,
+      "elapsed_s": 13.545,
+      "failure": "HAND_NEARFIELD_SPEED_LIMIT",
+      "root_z_m": 0.7470535039901733,
+      "root_vertical_velocity_mps": 0.06385568529367447,
+      "hand_velocities_mps": [
+        [
+          0.20601671934127808,
+          0.019798560068011284,
+          -0.13350750505924225
+        ],
+        [
+          -0.010418104939162731,
+          -0.07713214308023453,
+          -0.014972863718867302
+        ]
+      ],
+      "native_cloth_guard_samples": 2709,
+      "native_cloth_narrowphase_checks": 0,
+      "passes": 0,
+      "source_result_sha256": "e0573c5e8478db1fae6ea328259df2a92b7388cb86d6f73261aefe47995e4295",
+      "first_record_time_s": 0.1,
+      "first_record_root_z_m": 0.755678653717041,
+      "first_record_root_vz_mps": 0.02387482300400734,
+      "maximum_cloth_out_of_plane_displacement_m": 1.7881393432617188e-07
+    },
+    {
+      "run": "cloth_left_stable056_eval25",
+      "physics_steps": 2847,
+      "elapsed_s": 14.235,
+      "failure": "HAND_NEARFIELD_SPEED_LIMIT",
+      "root_z_m": 0.7509077191352844,
+      "root_vertical_velocity_mps": 0.018306449055671692,
+      "hand_velocities_mps": [
+        [
+          0.052985865622758865,
+          -0.508129358291626,
+          0.11191178858280182
+        ],
+        [
+          -0.12398546189069748,
+          -0.3887365460395813,
+          0.040705256164073944
+        ]
+      ],
+      "native_cloth_guard_samples": 2847,
+      "native_cloth_narrowphase_checks": 0,
+      "passes": 0,
+      "source_result_sha256": "99201209ef47f8664fccce327456bef4fcb2f57fd20da30b69841e5f0190f42b",
+      "first_record_time_s": 0.1,
+      "first_record_root_z_m": 0.7557350397109985,
+      "first_record_root_vz_mps": 0.022777415812015533,
+      "maximum_cloth_out_of_plane_displacement_m": 1.7881393432617188e-07
+    }
+  ]
+}

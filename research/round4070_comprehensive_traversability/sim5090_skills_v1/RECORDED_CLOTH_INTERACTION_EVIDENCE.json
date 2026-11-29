@@ -1,0 +1,45 @@
+{
+  "scope": "Recorded deformation onset and verified native palm geometric support; no contact callback requirement, no whole-body passage claim",
+  "rows": [
+    {
+      "side": "right",
+      "first_cloth_displacement_over1mm_time_s": 14.0,
+      "cloth_displacement_at_onset_m": 0.0038323402404785156,
+      "hand_native_convex_world_x_support": [
+        {
+          "body": "left_rubber_hand",
+          "max_world_x_m": 0.666399095558195
+        },
+        {
+          "body": "right_rubber_hand",
+          "max_world_x_m": 0.7032217825974353
+        }
+      ],
+      "maximum_cloth_displacement_m": 0.15255165100097656,
+      "robot_world_x_advance_m": 0.2106202244758606,
+      "native_physics_step_calls": 6000,
+      "all_body_passes": 0,
+      "source": "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/cloth_right_official_rate1_forward30"
+    },
+    {
+      "side": "left",
+      "first_cloth_displacement_over1mm_time_s": 14.9,
+      "cloth_displacement_at_onset_m": 0.003554821014404297,
+      "hand_native_convex_world_x_support": [
+        {
+          "body": "left_rubber_hand",
+          "max_world_x_m": 0.7028601902651938
+        },
+        {
+          "body": "right_rubber_hand",
+          "max_world_x_m": 0.6760246444783685
+        }
+      ],
+      "maximum_cloth_displacement_m": 0.11559468507766724,
+      "robot_world_x_advance_m": 0.16398727893829346,
+      "native_physics_step_calls": 6000,
+      "all_body_passes": 0,
+      "source": "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/cloth_left_official_rate1_forward30"
+    }
+  ]
+}

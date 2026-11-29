@@ -183,6 +183,21 @@ class NativeSkills:
         self.hands = [self.robot.body_names.index(s + '_rubber_hand') for s in ('left', 'right')]
         self.torso = self.robot.body_names.index('torso_link')
         self.history = torch.zeros((self.n, 5, 115), device=self.device)
+        self.warm_history_pending=torch.zeros(self.n,dtype=torch.bool,device=self.device)
+        self.initial_pose=None
+        if args.initial_pose:
+            self.initial_pose=read(args.initial_pose)
+            for name,digest in self.initial_pose['source_sha256'].items():
+                if sha(Path(name))!=digest:
+                    raise RuntimeError('STANDING_INITIAL_POSE_SOURCE_CHANGED')
+            if self.initial_pose['schema']!='SIM5090_RECORDED_STANDING_INITIALIZATION_V1':
+                raise RuntimeError('UNSUPPORTED_STANDING_INITIALIZATION')
+            if self.initial_pose['joint_names']!=list(self.robot.joint_names):
+                raise RuntimeError('STANDING_INITIAL_POSE_JOINT_ORDER_CHANGED')
+            write(args.run_root/'initial_pose_provenance.json',dict(
+                path=str(args.initial_pose),sha256=sha(args.initial_pose),
+                initialization='Recorded stable stance with curriculum x/y relocation; new physics episode, not mid-state PhysX restoration',
+                history='Five copies of the current legal observation; action history derived from recorded bounded command, not claimed original latent state'))
         self.previous_action = torch.zeros((self.n, 29), device=self.device)
         self.upper = torch.zeros((self.n, 14), device=self.device)
         self.age = torch.zeros(self.n, dtype=torch.long, device=self.device)
@@ -203,6 +218,7 @@ class NativeSkills:
         self.goal_reached=torch.zeros(self.n,dtype=torch.bool,device=self.device)
         self.failures = []
         self.joint_failure_events = []
+        self.hand_motion_peaks=torch.zeros((self.n,2),device=self.device)
         self.episode_results = []
         self.samples = []
         self.record = []
@@ -220,6 +236,8 @@ class NativeSkills:
             physics_dt=self.dt, policy_dt=.02, self_collision=True,
             actual_robot_mass_scale=args.robot_mass_scale,
             simulation_motor_speed_scale=args.sim_velocity_scale,
+            task_reference_rate_rad_s=.15,
+            upper_target_slew_rad_s=args.upper_target_rate,
             actual_velocity_guard='Original FALCON motor limits unchanged; simulation constraint can only tighten',
             total_mass_kg=actual_masses.sum(-1).cpu().tolist(),
             height_note='0.75 is the official maximum training height; 0.80/0.85 are explicit capability extrapolation tests',
@@ -266,11 +284,18 @@ class NativeSkills:
         state[:, :3] = self.origins[ids]
         state[:, 2] = .8
         state[:, 7:] = 0
+        if self.initial_pose:
+            seed=torch.tensor(self.initial_pose['root_state'],device=self.device)
+            state[:,2:]=seed[2:]
         self.robot.write_root_state_to_sim(state, env_ids=ids)
         q = self.default.repeat(len(ids), 1)
+        dq=torch.zeros_like(q)
+        if self.initial_pose:
+            q=torch.tensor(self.initial_pose['q'],device=self.device)[self.to_official].repeat(len(ids),1)
+            dq=torch.tensor(self.initial_pose['qdot'],device=self.device)[self.to_official].repeat(len(ids),1)
         # Different initial conditions, not independent physical configurations.
         q += (torch.rand_like(q) - .5) * .004
-        self.robot.write_joint_state_to_sim(q[:, self.to_isaac], torch.zeros_like(q), env_ids=ids)
+        self.robot.write_joint_state_to_sim(q[:, self.to_isaac], dq[:,self.to_isaac], env_ids=ids)
         self.robot.reset(ids)
         self.history[ids] = 0
         self.previous_action[ids] = 0
@@ -280,6 +305,15 @@ class NativeSkills:
         self.goal_reached[ids] = False
         self.upper[ids] = 0
         self.target[ids] = q
+        if self.initial_pose:
+            self.upper[ids]=torch.tensor(self.initial_pose['upper_reference'],device=self.device)
+            command=torch.tensor(self.initial_pose['q_cmd'],device=self.device)[self.to_official]
+            self.target[ids]=command
+            self.previous_action[ids]=(command-self.default)/.25
+            self.previous_action[ids,15:]=(command[15:]-self.upper[ids])/.25
+            if not self.args.official_upper_residual:
+                self.previous_action[ids,15:]=0
+            self.warm_history_pending[ids]=True
         self.age[ids] = 0
         self.robot.set_joint_position_target(self.target[:, self.to_isaac])
         self.robot.write_data_to_sim()
@@ -295,6 +329,13 @@ class NativeSkills:
         desired[:, 8] = -.22
         desired[:, 3] = .4
         desired[:, 10] = .4
+        if getattr(self.args,'arm_task','reach')=='mirrored_opening':
+            desired[:,0]=-.9;desired[:,7]=-.9
+            desired[:,1]=.15;desired[:,8]=-.15
+            rows=torch.arange(self.n,device=self.device)
+            opening=torch.where(rows%2==0,0,7)
+            desired[rows,opening]=-1.2
+            desired[rows,opening+1]=torch.where(opening==0,.65,-.65)
         # Retain the existing verified 0.15 rad/s reference rate.
         self.upper += (desired - self.upper).clamp(-.003, .003)
         vel = torch.zeros((self.n, 3), device=self.device)
@@ -357,6 +398,8 @@ class NativeSkills:
             d.joint_pos[:, self.to_official]-self.default,
             d.joint_vel[:, self.to_official]*.05, d.projected_gravity_b, self.upper), -1)
         self.history = torch.cat((self.history[:, 1:], frame[:, None]), 1)
+        self.history[self.warm_history_pending]=frame[self.warm_history_pending,None].expand(-1,5,-1)
+        self.warm_history_pending[:]=False
         return self.history.flatten(1).clone()
 
     def step(self, action, training=False):
@@ -368,7 +411,8 @@ class NativeSkills:
         residual = (.25*action[:, 15:]).clamp(-.12, .12)
         target[:, 15:] = self.upper + residual
         # Bounded continuous upper reference, even during stochastic PPO rollout.
-        target[:, 15:] = self.target[:, 15:] + (target[:, 15:]-self.target[:, 15:]).clamp(-.003, .003)
+        upper_step=self.args.upper_target_rate*.02
+        target[:, 15:] = self.target[:, 15:] + (target[:, 15:]-self.target[:, 15:]).clamp(-upper_step,upper_step)
         target = torch.maximum(torch.minimum(target, self.hi), self.lo)
         self.target = target
         self.previous_action = action.clone()
@@ -380,6 +424,7 @@ class NativeSkills:
         max_ratio = torch.zeros(self.n, device=self.device)
         max_accel = torch.zeros(self.n, device=self.device)
         max_hand_speed = torch.zeros(self.n, device=self.device)
+        max_hand_normal_speed=torch.zeros(self.n,device=self.device)
         for sub in range(self.decimation):
             forces = torch.zeros((self.n, 2, 3), device=self.device)
             t = self.age.float()*.02
@@ -398,6 +443,10 @@ class NativeSkills:
             max_ratio = torch.maximum(max_ratio, (raw.abs()/self.elim).max(-1).values)
             hand_vel = d.body_link_lin_vel_w[:, self.hands]
             max_hand_speed = torch.maximum(max_hand_speed, hand_vel.norm(dim=-1).max(-1).values)
+            max_hand_normal_speed=torch.maximum(max_hand_normal_speed,hand_vel[:,:,0].abs().max(-1).values)
+            active=t>=10
+            self.hand_motion_peaks[:,0]=torch.maximum(self.hand_motion_peaks[:,0],torch.where(active,hand_vel.norm(dim=-1).max(-1).values,0.))
+            self.hand_motion_peaks[:,1]=torch.maximum(self.hand_motion_peaks[:,1],torch.where(active,hand_vel[:,:,0].abs().max(-1).values,0.))
             max_accel = torch.maximum(max_accel, ((hand_vel-self.last_hand_vel)/self.dt).norm(dim=-1).max(-1).values)
             self.last_hand_vel = hand_vel.clone()
             tilt = d.projected_gravity_b[:, :2].norm(dim=-1)
@@ -454,15 +503,18 @@ class NativeSkills:
         vel_error = (d.root_lin_vel_b[:, :2]-self.command[:, :2]).square().sum(-1)
         # Do not reward locking knees or penetration. Track task and motion quality.
         reward = (2*torch.exp(-tracking/.03) + 2*torch.exp(-height_error/.0025)
-            + 2*torch.exp(-vel_error/.02) - 4*tilt
+            + self.args.velocity_tracking_weight*torch.exp(-vel_error/self.args.velocity_tracking_scale) - 4*tilt
             - .003*max_accel.clamp(max=100) - .1*(max_ratio-1).clamp(min=0)
             - self.args.hand_speed_penalty*(max_hand_speed-.30).clamp(min=0).square()
+            - self.args.normal_hand_speed_penalty*(max_hand_normal_speed-.15).clamp(min=0).square()
             - 20*bad.float()) + self.task_reward()
         ended = bad | (self.age >= round(self.args.episode_s/.02))
         if self.elapsed % self.record_stride == 0:
             for i in range(self.n):
                 self.samples.append(dict(env=i, time_s=float(t[i]), physics_step=self.elapsed,
-                    commanded_height=float(self.heights[i]), pitch=float(self.pitches[i]),
+                    commanded_height=float(self.heights[i]), pitch=float(self.upper[i,0]),
+                    pitch_right=float(self.upper[i,7]),planned_reach_pitch=float(self.pitches[i]),
+                    upper_reference_q=self.upper[i].cpu().tolist(),arm_task=self.args.arm_task,
                     pelvis_height_m=float(d.root_pos_w[i, 2]),
                     knee_left_rad=float(d.joint_pos[i, self.to_official[3]]),
                     knee_right_rad=float(d.joint_pos[i, self.to_official[9]]),
@@ -471,13 +523,15 @@ class NativeSkills:
                     hand_velocity=d.body_link_lin_vel_w[i, self.hands].cpu().tolist(),
                     hand_accel_mps2=float(max_accel[i]), raw_pd_effort_ratio=float(max_ratio[i]),
                     maximum_hand_speed_over_control_mps=float(max_hand_speed[i]),
+                    maximum_hand_normal_speed_over_control_mps=float(max_hand_normal_speed[i]),
                     upper_tracking_rmse_rad=float(tracking[i].sqrt()),
                     base_pos=(d.root_pos_w[i]-self.origins[i]).cpu().tolist(),
                     velocity_command=self.command[i].cpu().tolist(),
                     goal_y=float(self.goal_y[i]), lateral_error_m=float(self.goal_y[i]-(d.root_pos_w[i, 1]-self.origins[i, 1]))))
         for i in torch.nonzero(ended).flatten().tolist():
             row = dict(env=i, policy_steps=int(self.age[i]), time_s=float(t[i]),
-                height=float(self.heights[i]), pitch=float(self.pitches[i]),
+                height=float(self.heights[i]), pitch=float(self.upper[i,0]),
+                pitch_right=float(self.upper[i,7]),planned_reach_pitch=float(self.pitches[i]),
                 technical_failure=reason[i] if bad[i] else None,
                 completed_motion_program=not bool(bad[i]),
                 final_root=(d.root_pos_w[i]-self.origins[i]).cpu().tolist(),
@@ -498,6 +552,9 @@ def save_trace(env, root):
         control_failure_count=len(env.failures),completed_episode_records=len(env.episode_results),
         physics_midstate_restorable=False))
     write(root/'joint_failure_events.json',env.joint_failure_events)
+    write(root/'hand_motion_audit.json',dict(episode_time_start_s=10.,physics_dt=env.dt,
+        every_physics_step=True,peaks_per_env_norm_and_world_x_mps=env.hand_motion_peaks.cpu().tolist(),
+        note='Free-space motion diagnostics; near-field cloth task retains its independent protection at every step from initialization'))
     write(root/'telemetry.json', env.samples)
     write(root/'episode_results.json', env.episode_results)
     if hasattr(env, 'save_task'):
@@ -614,7 +671,7 @@ def execute(args):
             for update in range(start_update+1, start_update+args.updates+1):
                 if STOP:
                     break
-                buffers = [[] for _ in range(7)]
+                buffers = [[] for _ in range(9)]
                 for _ in range(args.rollout):
                     with torch.no_grad():
                         dist = actor.distribution(obs)
@@ -624,12 +681,12 @@ def execute(args):
                         log_prob = dist.log_prob(action).sum(-1)
                         value = critic(obs).flatten()
                         reward, done, bad, reasons = env.step(action, training=True)
-                    for buf, value_ in zip(buffers, (obs, action, log_prob, value, reward, done, teacher(obs).detach())):
+                    for buf, value_ in zip(buffers, (obs, action, log_prob, value, reward, done, teacher(obs).detach(),dist.loc,dist.scale)):
                         buf.append(value_.clone())
                     env.reset(torch.nonzero(done).flatten())
                     obs = env.observation()
                     total_transitions += args.num_envs
-                ob, actions, oldlog, values, rewards, dones, teach = [torch.stack(b) for b in buffers]
+                ob, actions, oldlog, values, rewards, dones, teach,oldmean,oldstd = [torch.stack(b) for b in buffers]
                 with torch.no_grad():
                     next_value = critic(obs).flatten()
                     advantage = torch.zeros_like(rewards)
@@ -644,6 +701,7 @@ def execute(args):
                     advantage = (advantage-advantage.mean())/(advantage.std()+1.e-6)
                 ob = ob.flatten(0, 1)
                 actions, oldlog, teach = actions.flatten(0, 1), oldlog.flatten(), teach.flatten(0, 1)
+                oldmean,oldstd=oldmean.flatten(0,1),oldstd.flatten(0,1)
                 advantage, returns = advantage.flatten(), returns.flatten()
                 kl_value = 0.
                 for epoch in range(4):
@@ -668,7 +726,12 @@ def execute(args):
                         vloss.backward()
                         torch.nn.utils.clip_grad_norm_(critic.parameters(), 1.)
                         critic_optimizer.step()
-                        kl_value = float((oldlog[ids]-log).mean())
+                        with torch.no_grad():
+                            kl_value=float(torch.distributions.kl_divergence(
+                                torch.distributions.Normal(oldmean[ids],oldstd[ids]),
+                                actor.distribution(ob[ids])).sum(-1).mean())
+                        if args.adaptive_actor_lr and kl_value>.02:
+                            break
                     if kl_value > .01:
                         break
                 current = resources()
@@ -677,9 +740,14 @@ def execute(args):
                 row = dict(update=update, mean_reward=float(rewards.mean()), actor_loss=float(loss),
                     critic_loss=float(vloss), kl=kl_value, teacher_mse=float(anchor),
                     upper_teacher_mse=float(upper_anchor),
+                    kl_estimator='Analytic diagonal-Gaussian KL(old||new) after update',
+                    actor_learning_rate=float(optimizer.param_groups[0]['lr']),
                     transitions=total_transitions, failures=len(env.failures), elapsed_s=time.monotonic()-started,
                     native_physics_steps=env.elapsed, resources=current)
                 updates.append(row)
+                if args.adaptive_actor_lr and 0<kl_value<.005:
+                    for group in optimizer.param_groups:
+                        group['lr']=min(5.e-6,group['lr']*1.5)
                 if kl_value > .02:
                     for group in optimizer.param_groups:
                         group['lr'] = max(1.e-7, group['lr']/1.5)
@@ -694,6 +762,7 @@ def execute(args):
                     raise RuntimeError('REPEATED_CONTROL_FAILURES')
         elapsed = time.monotonic()-started
         summary = dict(status='INTERRUPTED_AT_ROLLOUT_BOUNDARY' if STOP else
+            'PARTIAL_TRAINING_WALL_LIMIT' if args.mode=='train' and len(updates)<args.updates else
             'TECHNICAL_STOP' if args.mode=='eval' and env.failures else 'COMPLETED',
             mode=args.mode, checkpoint=str(args.checkpoint) if args.checkpoint else None,
             num_envs=args.num_envs, actual_updates=len(updates), native_physics_steps=env.elapsed,
@@ -717,6 +786,7 @@ def main():
     p.add_argument('--task', choices=('empty', 'cloth'), default='empty')
     p.add_argument('--side', choices=('left', 'right'), default='right')
     p.add_argument('--scene-config', type=Path)
+    p.add_argument('--initial-pose',type=Path)
     p.add_argument('--visible-width-m', type=float, default=1.2)
     p.add_argument('--swept-width-m', type=float)
     p.add_argument('--candidate-margin-m', type=float, default=.05)
@@ -725,6 +795,14 @@ def main():
     p.add_argument('--perturbation-n', type=float, default=0.)
     p.add_argument('--robot-mass-scale', type=float, default=1.)
     p.add_argument('--hand-speed-penalty', type=float, default=5.)
+    p.add_argument('--normal-hand-speed-penalty',type=float,default=0.)
+    p.add_argument('--arm-task',choices=('reach','mirrored_opening'),default='reach')
+    p.add_argument('--velocity-tracking-weight',type=float,default=2.)
+    p.add_argument('--velocity-tracking-scale',type=float,default=.02)
+    p.add_argument('--upper-target-rate',type=float,default=.15,
+        help='Final upper PD target slew, distinct from the unchanged real motor speed caps')
+    p.add_argument('--adaptive-actor-lr',action='store_true',
+        help='Bounded original-PPO-style KL adaptation, actor lr1e-7..5e-6')
     p.add_argument('--solver-position-iterations', type=int, default=8)
     p.add_argument('--solver-velocity-iterations', type=int, default=4)
     p.add_argument('--freeze-lower', action='store_true')
@@ -751,6 +829,10 @@ def main():
         p.error('Simulation motor limits can tighten within [0.5,1], never exceed original caps')
     if not .25<=args.command_speed_scale<=1.:
         p.error('This capability stage permits only reductions of the existing velocity range')
+    if not .15<=args.upper_target_rate<=1.:
+        p.error('Bounded free-space residual interface test permits 0.15..1.0rad/s upper target slew')
+    if args.velocity_tracking_scale<=0 or args.velocity_tracking_weight<0:
+        p.error('Invalid velocity tracking reward parameters')
     if not .35<=args.cloth_stand_off_m<=.65:
         p.error('Near-candidate curriculum stand-off must remain within 0.35..0.65m')
     args.run_root = args.run_root.resolve()

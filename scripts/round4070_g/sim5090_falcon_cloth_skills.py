@@ -87,11 +87,12 @@ class ClothSkills(NativeSkills):
             part.set_nodal_velocities(self.rest_velocity[None, offset:offset+count])
             offset += count
         super().reset(ids)
-        root = self.robot.data.default_root_state[ids].clone()
+        root = self.robot.data.root_state_w[ids].clone() if self.initial_pose else self.robot.data.default_root_state[ids].clone()
         root[:, 0] = self.plane-self.args.cloth_stand_off_m
         root[:, 1] = self.side_y
-        root[:, 2] = .8
-        root[:, 7:] = 0
+        if not self.initial_pose:
+            root[:, 2] = .8
+            root[:, 7:] = 0
         self.robot.write_root_state_to_sim(root, env_ids=ids)
         self.reward_progress = 0.
         self.settled = 0

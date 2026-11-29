@@ -4,6 +4,7 @@ import argparse
 import csv
 import fcntl
 import json
+import importlib.util
 import os
 from pathlib import Path
 import signal
@@ -169,6 +170,16 @@ def main():
                     reason=dict(required_safe_native_run=job['requires_safe_base_job'],
                                 observed_status=evidence.get('status'),failures=evidence.get('failures'))))
                 save('CONTACT_CURRICULUM_DEFERRED',current_job=None);continue
+        if job.get('requires_hand_motion_job'):
+            path=OUT/'queue'/job['requires_hand_motion_job']/'hand_motion_audit.json'
+            evidence=read(path) if path.exists() else {}
+            peaks=evidence.get('peaks_per_env_norm_and_world_x_mps',[])
+            valid=bool(peaks and evidence.get('every_physics_step') and
+                       all(norm<=.50 and normal<=.20 for norm,normal in peaks))
+            if not valid:
+                state['completed'].append(dict(id=job['id'],status='DEFERRED_TECHNICAL_GATE',
+                    reason=dict(required_hand_motion_job=job['requires_hand_motion_job'],observed=evidence)))
+                save('CONTACT_CURRICULUM_DEFERRED',current_job=None);continue
         # Include exploratory runs and failed native invocations from this phase.
         # An error before Kit initialization has no run_config.json and consumes
         # no physics launch; rendering attempts are still counted separately.
@@ -178,7 +189,8 @@ def main():
         if native_attempts+rendering_attempts >= limit:
             save('REGISTERED_INCREMENTAL_LAUNCH_BUDGET_EXHAUSTED',current_job=None);return
         used_updates=sum(len(read(path)) for path in OUT.rglob('training_updates.json'))
-        if used_updates+job.get('updates',0)>512:
+        update_limit=read(OUT/'budget_ledger.json')['events'][-1].get('new_total_training_updates',512)
+        if used_updates+job.get('updates',0)>update_limit:
             save('REGISTERED_INCREMENTAL_UPDATE_BUDGET_EXHAUSTED',current_job=None);return
         if job.get('checkpoint') and not Path(job['checkpoint']).is_file():
             state['completed'].append(dict(id=job['id'],status='UPSTREAM_CHECKPOINT_NOT_PRODUCED',
@@ -196,7 +208,7 @@ def main():
         options=dict(job)
         options['seed']=options.pop('seed_override',options['seed'])
         options['perturbation_n']=options.pop('perturbation_override',options['perturbation_n'])
-        for key in ('num_envs','height','episode_s','perturbation_n','seed','checkpoint','updates','rollout','task','side','swept_width_m','robot_mass_scale','solver_position_iterations','solver_velocity_iterations','sim_velocity_scale','physics_dt','command_speed_scale','cloth_stand_off_m'):
+        for key in ('num_envs','height','episode_s','perturbation_n','seed','checkpoint','updates','rollout','task','side','swept_width_m','robot_mass_scale','solver_position_iterations','solver_velocity_iterations','sim_velocity_scale','physics_dt','command_speed_scale','cloth_stand_off_m','initial_pose','arm_task','hand_speed_penalty','normal_hand_speed_penalty','velocity_tracking_weight','velocity_tracking_scale','upper_target_rate'):
             if key in options:
                 argv += ['--'+key.replace('_','-'),str(options[key])]
         if job['record']:
@@ -209,6 +221,8 @@ def main():
             argv.append('--goal-feedback')
         if job.get('goal_integral_feedback'):
             argv.append('--goal-integral-feedback')
+        if job.get('adaptive_actor_lr'):
+            argv.append('--adaptive-actor-lr')
         # Every launched attempt is registered, successful or not.
         state['launches'].append(dict(id=job['id'],argv=argv,utc=now()))
         log=OUT/(job['id']+'.log')
@@ -239,10 +253,14 @@ def main():
         elif summary.get('status')=='INTERRUPTED_AT_ROLLOUT_BOUNDARY':
             row.update(status='INTERRUPTED_AT_ROLLOUT_BOUNDARY',
                        reason='Actual checkpoint retained; scheduled remaining updates not completed')
+        elif summary.get('status')=='PARTIAL_TRAINING_WALL_LIMIT':
+            row.update(status='PARTIAL_TRAINING_WALL_LIMIT',reason='Actual completed updates retained; planned update target not reached')
         if job['mode']=='eval' and summary:
-            from analyze_sim5090_falcon_skills import analyze
             try:
-                rows=analyze(run);row['motion_profiles_pass']=sum(r['basic_motion_gate'] for r in rows)
+                path=Path(manifest['source_snapshot'])/'analyze_sim5090_falcon_skills.py'
+                spec=importlib.util.spec_from_file_location('skill_analysis_snapshot',path)
+                module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+                rows=module.analyze(run);row['motion_profiles_pass']=sum(r['basic_motion_gate'] for r in rows)
             except Exception as exc:
                 row.update(status='TECHNICAL_ANALYSIS_FAILURE',reason=str(exc))
         state['completed'].append(row)
@@ -250,8 +268,6 @@ def main():
         if 'GLOBAL_RESOURCE_LIMIT' in str(row.get('reason','')):
             save('GLOBAL_RESOURCE_STOP',current_job=None,child_pid=None)
             return
-        if 'GLOBAL_RESOURCE_LIMIT' in str(row.get('reason')):
-            save('GLOBAL_RESOURCE_STOP');return
     save('FINITE_QUEUE_ENDED_SKILLS_NOT_AUTOMATICALLY_CERTIFIED',current_job=None,
         research_complete=False,supervised_acquisition_paused=True)
 

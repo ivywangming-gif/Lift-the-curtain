@@ -33,6 +33,25 @@ def render(args, app):
     by_name = {p.GetName(): p for p in Usd.PrimRange(robot) if p.HasAPI(UsdPhysics.RigidBodyAPI)}
     transforms = []
     cache = UsdGeom.XformCache()
+    cloth_states=None
+    cloth_meshes=[]
+    cloth_result=None
+    if config.get('task')=='cloth':
+        import json
+        cloth_states=np.load(args.source/'cloth_states.npz',allow_pickle=False)
+        if 'time' not in cloth_states.files:
+            raise ValueError('Cloth sample timestamps not synchronized; cannot replay')
+        cloth_result=read(args.source/'cloth_skill_result.json')
+        metadata=json.loads(stage.GetPrimAtPath('/World/Bimanual').GetCustomDataByKey('round4070BundleMetadataJson'))
+        offset=0
+        for info in metadata['infos']:
+            mesh=UsdGeom.Mesh(stage.GetPrimAtPath(info['prim_path']))
+            inverse=np.asarray(cache.GetLocalToWorldTransform(mesh.GetPrim()).GetInverse())
+            count=len(info['rest_points'])
+            cloth_meshes.append((mesh,offset,count,inverse))
+            offset+=count
+        if offset!=cloth_states['positions'].shape[1]:
+            raise ValueError('Recorded cloth topology mismatch')
     for name in native['body_names']:
         p = by_name[name]
         UsdPhysics.RigidBodyAPI(p).CreateRigidBodyEnabledAttr(False)
@@ -72,6 +91,16 @@ def render(args, app):
     try:
         for frame_index, index in enumerate(selected):
             t = float(data['time'][index])
+            if cloth_states is not None:
+                matches=np.flatnonzero(np.isclose(cloth_states['time'],t,atol=1.e-7,rtol=0))
+                if len(matches)!=1:
+                    raise ValueError(f'No unique same-step recorded cloth sample at {t}')
+                points=cloth_states['positions'][matches[0]]
+                for mesh,offset,count,inverse in cloth_meshes:
+                    world=points[offset:offset+count]
+                    local=(np.c_[world,np.ones(count)]@inverse)[:,:3]
+                    mesh.GetPointsAttr().Set(local.astype(np.float32).tolist())
+                    mesh.GetExtentAttr().Set([local.min(0).tolist(),local.max(0).tolist()])
             poses = data['body'][index, args.env]
             for (op, parent_inverse), pose in zip(transforms, poses):
                 matrix = Gf.Matrix4d().SetRotate(Gf.Quatd(float(pose[3]), Gf.Vec3d(*map(float, pose[4:7]))))
@@ -102,13 +131,19 @@ def render(args, app):
             canvas[340:610, 1420:1900] = views['hands']
             if np.mean(canvas[::8, ::8].max(2) <= 2) > .98:
                 black += 1
-            phase = 'EXTEND' if t < 12 else 'FORWARD' if t < 18 else 'STOP' if t < 21 else 'BACKWARD' if t < 26 else 'STOP' if t < 29 else 'GOAL-LATERAL' if t < 38 else 'STOP'
+            lateral_end=float(config['episode_s'])-4 if config.get('goal_feedback') else 38.
+            phase = 'EXTEND' if t < 12 else 'FORWARD' if t < 18 else 'STOP' if t < 21 else 'BACKWARD' if t < 26 else 'STOP' if t < 29 else 'GOAL-LATERAL' if t < lateral_end else 'STOP'
+            if cloth_states is not None:
+                phase='NEAR-CANDIDATE EXTEND' if t<12 else 'GUARDED FORWARD / CLOTH INTERACTION'
             nearby = [r for r in telemetry if r['env'] == args.env and abs(r['time_s']-t) < .06]
             line = nearby[0] if nearby else None
             label = 'ADAPTED FALCON' if config.get('checkpoint') else 'FROZEN FALCON BASELINE'
             text = [f'{label} | {config.get("actuator_mode", "implicit")} PD | t={t:.1f}s | {phase}',
                 'NO TRAVERSABILITY MODEL | 10 Hz actual native states | software simulation',
                 'CAPABILITY DIAGNOSTIC; not cloth-passage certification']
+            if cloth_states is not None:
+                text[2]=f'Recorded robot + cloth | {cloth_result["outcome"]} | all-body passes={cloth_result["actual_repeated_passes"]}'
+                text.append(f'Official upper residual={config.get("official_upper_residual",False)} | target slew={config.get("upper_target_rate",.15):.2f} rad/s | near-candidate initialization')
             if line:
                 text.append(f'Pelvis={line["pelvis_height_m"]:.3f}m | knees={line["knee_left_rad"]:.2f}/{line["knee_right_rad"]:.2f}rad | lateral error={line["lateral_error_m"]:+.3f}m')
             for j, message in enumerate(text):
@@ -142,6 +177,13 @@ def render(args, app):
         source_summary_sha256=sha(args.source/'summary.json'), mp4_sha256=sha(args.output),
         temporal_interpolation=False, actual_physics_reexecuted=False,
         no_traversability_model=True, source_physics_status=summary['status']))
+    if cloth_states is not None:
+        evidence=read(args.output.with_suffix('.json'))
+        evidence.update(source_cloth_states_sha256=sha(args.source/'cloth_states.npz'),
+            source_cloth_result_sha256=sha(args.source/'cloth_skill_result.json'),
+            same_physics_step_cloth=True,cloth_outcome=cloth_result['outcome'],
+            actual_all_body_passes=cloth_result['actual_repeated_passes'])
+        write(args.output.with_suffix('.json'),evidence)
     temp.unlink()  # Only our verified encoding intermediate, no old artifact.
 
 

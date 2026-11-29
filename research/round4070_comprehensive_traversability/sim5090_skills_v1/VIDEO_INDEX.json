@@ -2,7 +2,7 @@
   "global_composite_cap": 8,
   "previous_verified": 1,
   "current_stage_allocated": 3,
-  "current_stage_verified": 1,
+  "current_stage_verified": 2,
   "entries": [
     {
       "status": "VERIFIED",
@@ -22,6 +22,30 @@
       "source_physics_status": "COMPLETED",
       "path": "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/01_baseline_reach_walk_lateral.mp4",
       "role": "1 stable reach, held-pose locomotion and target lateral"
+    },
+    {
+      "status": "VERIFIED",
+      "frames": 181,
+      "fps": 10,
+      "duration_s": 18.1,
+      "width": 1920,
+      "height": 1080,
+      "black_frames": 0,
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/cloth_right_official_rate1_forward30",
+      "source_states_sha256": "1ad150114f6896550656c1ba7ab03a57bcc68b83eb7de8f6e8e368f7ec6db31c",
+      "source_summary_sha256": "8f7091bc86bc91818154fc91c3dbcb9f0b2b07cf6d0eacab95978c4e8e67ff34",
+      "mp4_sha256": "297e871d5c04c2113c5c8b5015ed0f88ccd22f73e37438050a1b52039574ff09",
+      "temporal_interpolation": false,
+      "actual_physics_reexecuted": false,
+      "no_traversability_model": true,
+      "source_physics_status": "COMPLETED",
+      "source_cloth_states_sha256": "d88828bef727a2108e2fde917d953ae6527eb13dbabb02997151b334f506473f",
+      "source_cloth_result_sha256": "47205aac2011fc55310d8e760b7028633ed565d87e117c0241889b37580e1c0f",
+      "same_physics_step_cloth": true,
+      "cloth_outcome": "TASK_NOT_COMPLETED",
+      "actual_all_body_passes": 0,
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/02_right_candidate_recorded_cloth_diagnostic.mp4",
+      "role": "Actual right candidate / left-opening-reference interaction diagnosis; task not completed,0all-bodypasses; not a successful passage video"
     }
   ],
   "not_yet_produced": [

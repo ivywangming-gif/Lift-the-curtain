@@ -142,3 +142,54 @@ def test_goal_integral_is_bounded_and_arrival_stops_without_fixed_steps():
     env.robot.data.root_pos_w[0,1]=.12
     assert env.commands()[0,1]>0
     assert not env.goal_reached.item()
+
+
+def test_standing_initialization_uses_current_legal_frame_and_keeps_live_history():
+    from types import SimpleNamespace
+    from sim5090_falcon_skills import NativeSkills
+    from lift_curtain.control.falcon_contract import build_frame
+    env=NativeSkills.__new__(NativeSkills)
+    env.torch=torch;env.device='cpu';env.n=2
+    env.previous_action=torch.randn(2,29)*.02
+    env.command=torch.tensor([[.03,0.,0.],[0.,-.04,0.]])
+    env.heights=torch.tensor([.8,.8]);env.walk=torch.ones(2)
+    env.upper=torch.randn(2,14)*.03;env.default=torch.zeros(29)
+    env.to_official=list(range(29));env.commands=lambda:None
+    data=SimpleNamespace(root_ang_vel_b=torch.randn(2,3)*.03,
+        joint_pos=torch.randn(2,29)*.1,joint_vel=torch.randn(2,29)*.2,
+        projected_gravity_b=torch.tensor([[0.,0.,-1.],[0.,0.,-1.]]))
+    env.robot=SimpleNamespace(data=data)
+    env.history=torch.randn(2,5,115);old=env.history.clone()
+    env.warm_history_pending=torch.tensor([True,False])
+    actual=env.observation().reshape(2,5,115)
+    expected=build_frame(dict(actions=env.previous_action[0].numpy(),
+        base_ang_vel=data.root_ang_vel_b[0].numpy(),command_ang_vel=np.zeros(1),
+        command_base_height=np.array([.8]),command_lin_vel=np.array([.03,0.]),
+        command_stand=np.ones(1),command_waist_dofs=np.zeros(3),
+        dof_pos=data.joint_pos[0].numpy(),dof_vel=data.joint_vel[0].numpy(),
+        projected_gravity=data.projected_gravity_b[0].numpy(),ref_upper_dof_pos=env.upper[0].numpy()))
+    np.testing.assert_allclose(actual[0].numpy(),np.tile(expected,(5,1)),atol=1e-6)
+    torch.testing.assert_close(actual[1,:4],old[1,1:])
+    assert not env.warm_history_pending.any()
+
+
+def test_opening_reference_is_mirrored_and_preserves_slow_task_reference():
+    from types import SimpleNamespace
+    from sim5090_falcon_skills import NativeSkills
+    env=NativeSkills.__new__(NativeSkills)
+    env.torch=torch;env.device='cpu';env.n=2
+    env.args=SimpleNamespace(arm_task='mirrored_opening',goal_feedback=False,
+        goal_integral_feedback=False,episode_s=60,lateral_goal=.2,command_speed_scale=.7)
+    env.age=torch.tensor([500,500]);env.upper=torch.zeros((2,14));env.pitches=torch.tensor([-1.,-1.])
+    env.origins=torch.zeros((2,3));env.last_command=torch.zeros((2,3))
+    env.robot=SimpleNamespace(data=SimpleNamespace(root_pos_w=torch.zeros((2,3)),
+        root_quat_w=torch.tensor([[1.,0.,0.,0.],[1.,0.,0.,0.]])))
+    for _ in range(450):
+        before=env.upper.clone();env.commands()
+        assert (env.upper-before).abs().max()<=.0030001
+    assert env.upper[0,0].item()==pytest.approx(-1.2)
+    assert env.upper[1,7].item()==pytest.approx(-1.2)
+    assert env.upper[0,7].item()==pytest.approx(-.9)
+    assert env.upper[1,0].item()==pytest.approx(-.9)
+    assert env.upper[0,1].item()==pytest.approx(.65)
+    assert env.upper[1,8].item()==pytest.approx(-.65)
