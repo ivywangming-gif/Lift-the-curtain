@@ -1,0 +1,15 @@
+{
+  "service": {
+    "MainPID": "108778",
+    "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/sim5090-natural-v5.service",
+    "ActiveState": "active",
+    "FragmentPath": "/home/ivy/.config/systemd/user/sim5090-natural-v5.service",
+    "UnitFileState": "enabled",
+    "InvocationID": "bc669bff978d4e968d803e6809f8bf00"
+  },
+  "service_cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/sim5090-natural-v5.service\n",
+  "tool_cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/app-code-3284718.scope\n",
+  "actual_command": "/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u /home/ivy/curtein/round4070-g-5090/scripts/round4070_g/run_sim5090_v5_campaign.py ",
+  "heartbeat": "2026-11-29T10:28:05.018786+00:00",
+  "linger": "Linger=yes"
+}
