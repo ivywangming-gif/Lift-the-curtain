@@ -1,3 +1,22 @@
+## 当前恢复点：新版站立式探测（2026-11-30，延续4c810b9）
+
+最新实际结果见[站立探测/RGB-D报告](STANDING_PROBE_RGBD_RESULTS_ZH.md)、[逐任务数据](STANDING_ACTUAL_RESULTS.json)及[视频索引](STANDING_VIDEO_INDEX.json)。旧说明按历史时点保留，不再启动低速专项PPO或旧固定站位采集。
+
+本轮21次真实物理运行，PPO新增0、正式监督episode新增0。原FALCON弯肘参考可在站立时将固定手前端推进约10cm并撤回；.77m命令的实际骨盆约.749m，不能称已站到.77m。普通帘幕/右固定帘幕的独立站立动作完成，刚板和左固定的受阻撤回仍有表面手速保护，RGB-D近场停靠未通过，Stage1/Stage2均未自动认证。不要把有限队列结束当作研究完成。
+
+最新清单skill_queue_v56.json，原108次启动账本未重置；本轮21次物理启动＋代表视频04两次相机QA渲染，累计上限131次Native调用，训练仍1418/1472（54次未用）。所有raw、失败、旧模型及56个预存dirty场景字节保留。视频04有两个派生QA版本，索引只选清晰版本作一个代表视频，不伪造成端到端成功。
+
+```bash
+cd /home/ivy/curtein/round4070-g-5090
+systemctl --user status sim5090-falcon-skills.service sim5090-standing-video-qa.service --no-pager
+PYTHONPATH=scripts/round4070_g:. /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python scripts/round4070_g/report_sim5090_standing.py
+cat outputs/round4070_comprehensive_traversability/sim5090_skills_v1/standing_video_checkpoint.json
+```
+
+物理中断不支持伪造中途恢复；已有目录不覆盖/不自动重试。只有真实技术修正的新任务才登记新ID和增量预算，旧队列不可反复start冒充续跑。当前没有需要人工签名的授权事项；剩余是视觉连续性、受阻撤回及实际高度能力的技术限制。
+
+---
+
 ## 当前恢复点：Stage 1技术修复与独立RGB-D（2026-11-30）
 
 最新结果见[真实技术/RGB-D报告](STAGE1_TECHNICAL_RGBD_RESULTS_ZH.md)和[实际checkpoint](STAGE1_TECHNICAL_RESULTS.json)。下面旧恢复说明按原时间点保留。

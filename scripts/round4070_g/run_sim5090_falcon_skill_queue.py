@@ -285,7 +285,7 @@ def main():
         options=dict(job)
         options['seed']=options.pop('seed_override',options['seed'])
         options['perturbation_n']=options.pop('perturbation_override',options['perturbation_n'])
-        for key in ('num_envs','height','episode_s','perturbation_n','seed','checkpoint','updates','rollout','task','side','swept_width_m','robot_mass_scale','solver_position_iterations','solver_velocity_iterations','sim_velocity_scale','physics_dt','command_speed_scale','cloth_stand_off_m','initial_pose','arm_task','hand_speed_penalty','normal_hand_speed_penalty','velocity_tracking_weight','velocity_tracking_scale','upper_target_rate','upper_tracking_weight','upper_residual_bound','upper_exploration_std','actor_learning_rate','cloth_reward_version','motion_profile','upper_anchor_coef','foundation_bank','foundation_criteria','foundation_level','force_profile_offset','rgbd_config','foundation_contact','scene_config','diagnostic_revision','visual_validation'):
+        for key in ('num_envs','height','episode_s','perturbation_n','seed','checkpoint','updates','rollout','task','side','swept_width_m','robot_mass_scale','solver_position_iterations','solver_velocity_iterations','sim_velocity_scale','physics_dt','command_speed_scale','cloth_stand_off_m','initial_pose','arm_task','hand_speed_penalty','normal_hand_speed_penalty','velocity_tracking_weight','velocity_tracking_scale','upper_target_rate','upper_tracking_weight','upper_residual_bound','upper_exploration_std','actor_learning_rate','cloth_reward_version','motion_profile','upper_anchor_coef','foundation_bank','foundation_criteria','foundation_level','force_profile_offset','rgbd_config','foundation_contact','scene_config','diagnostic_revision','visual_validation','standing_test','standing_protocol'):
             if key in options:
                 argv += ['--'+key.replace('_','-'),str(options[key])]
         if job['record']:
@@ -342,6 +342,10 @@ def main():
                        reason='Actual checkpoint retained; scheduled remaining updates not completed')
         elif summary.get('status')=='PARTIAL_TRAINING_WALL_LIMIT':
             row.update(status='PARTIAL_TRAINING_WALL_LIMIT',reason='Actual completed updates retained; planned update target not reached')
+        if job.get('task')=='standing_probe' and (run/'standing_result.json').exists():
+            standing=read(run/'standing_result.json')
+            if standing.get('technical_incomplete_reason') and row['status']=='COMPLETED':
+                row.update(status='STANDING_TECHNICAL_INCOMPLETE',reason=standing['technical_incomplete_reason'])
         if job['mode']=='eval' and summary:
             try:
                 path=Path(manifest['source_snapshot'])/'analyze_sim5090_falcon_skills.py'

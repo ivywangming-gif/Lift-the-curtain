@@ -68,9 +68,17 @@ class RGBDValidationSkills(FoundationContactSkills):
         depth=self.camera.data.output['distance_to_image_plane'][0].cpu().numpy().squeeze().copy()
         k=self.camera.data.intrinsic_matrices[0].cpu().numpy().copy();poses=self.encoder_poses();fk=self.camera_extrinsic(poses[c['parent_link']])
         acquired=time.monotonic();mask=np.zeros(depth.shape,bool);error=None
-        try:mask=self.masker(rgb,depth)
+        joints=dict(zip(self.robot.joint_names,self.robot.data.joint_pos[0].cpu().numpy()))
+        try:
+            selector=self.self_mask.box_selector(depth,k,fk,joints) if getattr(self,'filter_robot_detections',False) else None
+            mask=self.masker(rgb,depth,box_filter=selector) if selector is not None else self.masker(rgb,depth)
         except Exception as exc:error=f'{type(exc).__name__}: {exc}'
+        raw_sam_mask=mask.copy();removed_robot_pixels=0
+        if hasattr(self,'self_mask'):
+            joints=dict(zip(self.robot.joint_names,self.robot.data.joint_pos[0].cpu().numpy()))
+            mask,removed_robot_pixels=self.self_mask(depth,k,fk,mask,joints)
         inference=time.monotonic();visual=self.guidance.observe(rgb,depth,k,fk,mask,self.odom.pose,stamp=t0)
+        if hasattr(self,'observe_surface'):self.observe_surface(depth,k,fk,mask)
         # Native sensor pose is retained only as an independent audit of FK.
         from scipy.spatial.transform import Rotation
         q=self.camera.data.quat_w_ros[0].cpu().numpy();cam_rot=Rotation.from_quat(q[[1,2,3,0]]).as_matrix()
@@ -81,7 +89,8 @@ class RGBDValidationSkills(FoundationContactSkills):
         evidence=directory/f'{frame_id:08d}.npz'
         meta=dict(capture_monotonic_s=t0,simulation_time_s=self.elapsed*self.dt,physics_step=self.elapsed,
             joint_pos=self.robot.data.joint_pos[0].cpu().numpy().copy(),joint_names=np.array(self.robot.joint_names),
-            valid=visual.valid,reason=error or visual.reason,robot_to_odometry=self.odom.pose.copy())
+            valid=visual.valid,reason=error or visual.reason,robot_to_odometry=self.odom.pose.copy(),
+            raw_sam_mask=raw_sam_mask,removed_robot_pixels=removed_robot_pixels)
         # PNG/NPZ compression is not permitted to hold a motion command stale.
         # Only copied CPU sensor arrays are passed to the single writer thread.
         def save_images():
@@ -105,6 +114,8 @@ class RGBDValidationSkills(FoundationContactSkills):
             rgb_mean=float(rgb.mean()),rgb_std=float(rgb.std()),finite_depth_fraction=float(np.isfinite(depth).mean()),mask_pixels=int(mask.sum()),
             capture_latency_s=acquired-t0,inference_latency_s=inference-acquired,total_latency_s=time.monotonic()-t0,
             valid=visual.valid,reason=error or visual.reason,edges=edges,
+            removed_robot_pixels=removed_robot_pixels,
+            box_candidates=getattr(self.masker,'last_box_candidates',None),
             native_audit_fk_position_error_m=float(np.linalg.norm(predicted_pos-native_pos)),
             native_audit_fk_rotation_error_rad=float(Rotation.from_matrix(predicted_rot.T@cam_rot).magnitude()),
             sensor_pose_view_audit_only=dict(native_pos=native_pos.tolist(),fk_predicted_pos=predicted_pos.tolist(),
@@ -114,7 +125,8 @@ class RGBDValidationSkills(FoundationContactSkills):
             depth_plane_audit_median_abs_error_m=float(np.median(abs(world_points[:,0]-self.plane))) if len(world_points) else None,
             evidence=str(evidence),condition21=self.guidance.condition(self.odom.pose,odometry_uncertainty=self.odom.uncertainty_m).tolist()))
         self.last_capture=self.elapsed;self.last_capture_wall=t0
-        write(self.args.run_root/'rgbd_validation_progress.json',dict(records=self.visual_records))
+        if not getattr(self,'lightweight_progress',False):
+            write(self.args.run_root/'rgbd_validation_progress.json',dict(records=self.visual_records))
     def record_physics_sample(self):
         FoundationSkills.record_physics_sample(self)
         if not self.visual_ready:return

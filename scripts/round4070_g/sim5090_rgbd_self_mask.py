@@ -42,6 +42,39 @@ class EncoderSelfMask:
         result=mask.copy();result[y[remove],x[remove]]=False
         return result,int(remove.sum())
 
+    def visible_box(self,depth,k,camera_to_robot,box,joints):
+        """Reject detections dominated by measured robot foreground.
+
+        This filters current DINO proposals before SAM. It cannot fill a
+        missing detection, change depth values or certify an obstacle.
+        """
+        h,w=depth.shape;x0,y0,x1,y1=np.asarray(box,dtype=float)
+        x0,x1=np.clip([int(np.floor(x0)),int(np.ceil(x1))],0,w)
+        y0,y1=np.clip([int(np.floor(y0)),int(np.ceil(y1))],0,h)
+        if x1<=x0 or y1<=y0:return False
+        mask=np.zeros(depth.shape,bool);mask[y0:y1,x0:x1]=True
+        finite=mask & np.isfinite(depth) & (depth>.1)
+        if finite.sum()<1500:return False
+        kept,_=self(depth,k,camera_to_robot,finite,joints)
+        return bool(kept.sum()>=1500 and kept.sum()/finite.sum()>=.5)
+
+    def box_selector(self,depth,k,camera_to_robot,joints,stride=8):
+        """Compute robot foreground once on a calibrated sparse pixel grid.
+
+        Only proposal rejection uses this grid. The selected SAM mask still
+        receives full-resolution depth/FK rejection and surface validation.
+        """
+        sampled=depth[::stride,::stride];intrinsic=k.copy();intrinsic[:2]/=stride
+        finite=np.isfinite(sampled)&(sampled>.1)
+        kept,_=self(sampled,intrinsic,camera_to_robot,finite,joints)
+        def accept(box):
+            x0,y0,x1,y1=np.asarray(box)/stride;h,w=sampled.shape
+            x0,x1=np.clip([int(np.ceil(x0)),int(np.ceil(x1))],0,w)
+            y0,y1=np.clip([int(np.ceil(y0)),int(np.ceil(y1))],0,h)
+            n=finite[y0:y1,x0:x1].sum();remain=kept[y0:y1,x0:x1].sum()
+            return bool(n*stride**2>=1500 and remain*stride**2>=1500 and remain/max(n,1)>=.5)
+        return accept
+
 def replay():
     from pathlib import Path
     from run_sim5090_v1 import ROOT,write

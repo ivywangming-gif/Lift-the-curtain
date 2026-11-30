@@ -145,7 +145,7 @@ class GroundedMask:
                 current = current.__cause__ or current.__context__
             raise RuntimeError('VISION_DEPENDENCY_UNAVAILABLE: '+' <- '.join(causes)) from exc
 
-    def __call__(self, rgb, depth, box=None):
+    def __call__(self, rgb, depth, box=None, *, box_filter=None):
         if box is not None:
             return mask_from_box(rgb, depth, box)
         if not all(p and Path(p).is_dir() for p in (self.detector_path, self.sam_path)):
@@ -166,7 +166,19 @@ class GroundedMask:
         result = proc.post_process_grounded_object_detection(det, inputs.input_ids, target_sizes=[im.size[::-1]])[0]
         if not len(result['boxes']):
             raise RuntimeError('NO_VISUAL_CURTAIN_DETECTION')
-        box = result['boxes'][int(result['scores'].argmax())].cpu().tolist()
+        # A high-scoring text detection can be a visible robot arm. Optional
+        # encoder/depth rejection selects another *current image* detection;
+        # it never carries an old mask forward or invents an occluded surface.
+        ranked=result['scores'].argsort(descending=True).cpu().tolist()
+        self.last_box_candidates=[]
+        box=None
+        for index in ranked:
+            candidate=result['boxes'][index].cpu().tolist()
+            accepted=box_filter is None or bool(box_filter(candidate))
+            self.last_box_candidates.append(dict(box=candidate,score=float(result['scores'][index]),accepted=accepted))
+            if accepted:
+                box=candidate;break
+        if box is None:raise RuntimeError('NO_NONROBOT_VISUAL_CURTAIN_DETECTION')
         inputs = sproc(images=im, input_boxes=[[box]], return_tensors='pt').to(self.vision_device)
         with torch.no_grad():
             out = sam(**inputs)

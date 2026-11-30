@@ -36,7 +36,7 @@ def render(args, app):
     cloth_states=None
     cloth_meshes=[]
     cloth_result=None
-    if config.get('task')=='cloth':
+    if (args.source/'cloth_states.npz').exists():
         import json
         cloth_states=np.load(args.source/'cloth_states.npz',allow_pickle=False)
         if 'time' not in cloth_states.files:
@@ -110,8 +110,8 @@ def render(args, app):
             smooth += .2*(root-smooth)
             # Lateral following main view sees the entire robot, not its back.
             goals = dict(main=(smooth+[-.35, -3.1, 1.05], smooth+[.08, 0., -.02]),
-                         front=(root+[2.2, -1.8, .9], root+[.1, 0., -.05]),
-                         hands=(root+[1.0, -1.15, .75], root+[.35, 0., .3]))
+                         front=(root+[.25, -2.2, .9], root+[.1, 0., -.05]),
+                         hands=(root+[.20, -.95, .65], root+[.40, 0., .30]))
             for name, (eye, target) in goals.items():
                 cameras[name][0].Set(Gf.Matrix4d().SetLookAt(
                     Gf.Vec3d(*eye), Gf.Vec3d(*target), Gf.Vec3d(0, 0, 1)).GetInverse())
@@ -133,7 +133,12 @@ def render(args, app):
                 black += 1
             lateral_end=float(config['episode_s'])-4 if config.get('goal_feedback') else 38.
             phase = 'EXTEND' if t < 12 else 'FORWARD' if t < 18 else 'STOP' if t < 21 else 'BACKWARD' if t < 26 else 'STOP' if t < 29 else 'GOAL-LATERAL' if t < lateral_end else 'STOP'
-            if cloth_states is not None:
+            standing_line=None
+            if config.get('task')=='standing_probe':
+                if 'standing_trace' not in locals():standing_trace=np.load(args.source/'standing_trace.npz')
+                si=int(np.argmin(abs(standing_trace['time_s']-t)));phase=str(standing_trace['phase'][si]).upper()
+                standing_line=f'Height command={standing_trace["height_command"][si]:.3f}m | measured pelvis={standing_trace["root"][si,2]:.3f}m'
+            if cloth_states is not None and config.get('task')!='standing_probe':
                 phase='NEAR-CANDIDATE EXTEND' if t<12 else 'GUARDED FORWARD / CLOTH INTERACTION'
             nearby = [r for r in telemetry if r['env'] == args.env and abs(r['time_s']-t) < .06]
             line = nearby[0] if nearby else None
@@ -141,16 +146,24 @@ def render(args, app):
             text = [f'{label} | {config.get("actuator_mode", "implicit")} PD | t={t:.1f}s | {phase}',
                 'NO TRAVERSABILITY MODEL | 10 Hz actual native states | software simulation',
                 'CAPABILITY DIAGNOSTIC; not cloth-passage certification']
+            text.append('EPISODE: '+args.source.name)
+            if getattr(args,'segment_label',None):text.append(args.segment_label)
             if cloth_states is not None:
                 text[2]=f'Recorded robot + cloth | {cloth_result["outcome"]} | all-body passes={cloth_result["actual_repeated_passes"]}'
                 text.append(f'Official upper residual={config.get("official_upper_residual",False)} | target slew={config.get("upper_target_rate",.15):.2f} rad/s | near-candidate initialization')
             if line:
                 text.append(f'Pelvis={line["pelvis_height_m"]:.3f}m | knees={line["knee_left_rad"]:.2f}/{line["knee_right_rad"]:.2f}rad | lateral error={line["lateral_error_m"]:+.3f}m')
+            if standing_line:
+                if cloth_states is not None:text[2]='Actual synchronized robot + cloth | standing contact diagnostic; no passage test'
+                text.append(standing_line)
+                text.append('STANDING PROTOCOL DIAGNOSTIC | 10cm / docking success only if independently verified')
             for j, message in enumerate(text):
                 cv2.putText(canvas, message, (25, 45+30*j), cv2.FONT_HERSHEY_SIMPLEX, .65, (255,255,255), 2, cv2.LINE_AA)
             writer.write(canvas)
             written += 1
             if frame_index % 50 == 0:
+                from sim5090_falcon_skills import resources
+                resources()
                 print('SKILL_VIDEO', written, '/', len(selected), flush=True)
             if time.monotonic()-start > args.wall_limit_s:
                 raise RuntimeError('RENDER_WALL_TIME_LIMIT')
@@ -186,23 +199,50 @@ def render(args, app):
         write(args.output.with_suffix('.json'),evidence)
     temp.unlink()  # Only our verified encoding intermediate, no old artifact.
 
+def render_sequence(args,app):
+    """Explicit separate episodes in one diagnostic; never one fake rollout."""
+    import copy,subprocess,cv2
+    sequence=read(args.sequence_json);parts=[];start=time.monotonic()
+    folder=args.output.parent/(args.output.stem+'_segments');folder.mkdir(exist_ok=False)
+    for i,spec in enumerate(sequence['segments']):
+        part=copy.copy(args);part.source=Path(spec['source']);part.start_s=spec['start_s'];part.end_s=spec['end_s']
+        part.output=folder/f'{i:02d}.mp4';part.segment_label=f'DIAGNOSTIC {i+1}/{len(sequence["segments"])}: '+spec['label']+' | SEPARATE EPISODES'
+        part.wall_limit_s=args.wall_limit_s-(time.monotonic()-start)
+        render(part,app);parts.append(read(part.output.with_suffix('.json')))
+    listing=folder/'concat.txt';listing.write_text(''.join("file '"+str((folder/f'{i:02d}.mp4').resolve())+"'\n" for i in range(len(parts))))
+    subprocess.run(['ffmpeg','-nostdin','-v','error','-f','concat','-safe','0','-i',str(listing),'-c','copy','-movflags','+faststart',str(args.output)],check=True,timeout=180)
+    cap=cv2.VideoCapture(str(args.output));count=0;black=0
+    while True:
+        ok,frame=cap.read()
+        if not ok:break
+        if frame.shape[:2]!=(1080,1920):raise ValueError('COMPOSITE_RESOLUTION')
+        black+=bool(np.mean(frame[::8,::8].max(2)<=2)>.98);count+=1
+    cap.release()
+    if count!=sum(p['frames'] for p in parts) or black:raise ValueError('COMPOSITE_DECODE_FAILED')
+    write(args.output.with_suffix('.json'),dict(status='VERIFIED',width=1920,height=1080,fps=10,frames=count,duration_s=count/10,
+        black_frames=black,mp4_sha256=sha(args.output),sequence_sha256=sha(args.sequence_json),segments=parts,
+        separate_actual_episodes=True,end_to_end_demonstrated=False,temporal_interpolation=False,actual_physics_reexecuted=False,no_traversability_model=True))
+
 
 if __name__ == '__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--source', type=Path, required=True)
+    p.add_argument('--source', type=Path)
+    p.add_argument('--sequence-json',type=Path)
     p.add_argument('--env', type=int, default=0)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--start-s', type=float, default=0)
     p.add_argument('--end-s', type=float, default=42)
     p.add_argument('--wall-limit-s', type=float, default=900)
-    a=p.parse_args();a.source=a.source.resolve();a.output=a.output.resolve()
+    a=p.parse_args();a.output=a.output.resolve()
+    if not a.source and not a.sequence_json:p.error('--source or --sequence-json required')
+    if a.source:a.source=a.source.resolve()
     lock_path=ROOT/'outputs/round4070_comprehensive_traversability/sim5090_v3/campaign.lock'
     with lock_path.open('a+') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         from isaaclab.app import AppLauncher
         app=AppLauncher(headless=True, enable_cameras=True, device='cuda:0').app
         try:
-            render(a, app)
+            render_sequence(a,app) if a.sequence_json else render(a,app)
         finally:
             from isaaclab.sim import SimulationContext
             SimulationContext.clear_instance()

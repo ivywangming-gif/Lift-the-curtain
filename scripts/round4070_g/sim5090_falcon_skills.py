@@ -658,6 +658,9 @@ def execute(args):
     elif args.task == 'rgbd_validate':
         from sim5090_rgbd_validation import RGBDValidationSkills
         env = RGBDValidationSkills(args)
+    elif args.task == 'standing_probe':
+        from sim5090_standing_probe import StandingProbeSkills
+        env = StandingProbeSkills(args)
     elif args.task == 'rgbd_cloth':
         from sim5090_falcon_rgbd_skills import RGBDClothSkills
         env = RGBDClothSkills(args)
@@ -837,7 +840,9 @@ def main():
     p.add_argument('--height', type=float, default=.75)
     p.add_argument('--fixed-height', action='store_true')
     p.add_argument('--actuator-mode', choices=('implicit', 'explicit'), default='implicit')
-    p.add_argument('--task', choices=('empty', 'cloth','foundation','foundation_contact','rgbd_cloth','rgbd_validate'), default='empty')
+    p.add_argument('--task', choices=('empty', 'cloth','foundation','foundation_contact','rgbd_cloth','rgbd_validate','standing_probe'), default='empty')
+    p.add_argument('--standing-test',choices=('height','reach','dock','contact'),default='height')
+    p.add_argument('--standing-protocol',type=Path)
     p.add_argument('--foundation-contact',choices=('normal','heavy','rigid','empty'),default='normal')
     p.add_argument('--diagnostic-revision',choices=('legacy','v27','v31','v35','v37'),default='legacy')
     p.add_argument('--visual-validation',choices=('static','lateral'),default='static')
@@ -915,7 +920,7 @@ def main():
         p.error('Actor learning rate outside bounded skill adaptation range')
     if args.weights_only_warmstart and not args.checkpoint:
         p.error('Actor-only warm start requires an actual saved checkpoint')
-    max_standoff=1.20 if args.task=='rgbd_validate' or args.diagnostic_revision in ('v27','v31') else .65
+    max_standoff=1.60 if args.task=='standing_probe' else 1.20 if args.task=='rgbd_validate' or args.diagnostic_revision in ('v27','v31') else .65
     if not .35<=args.cloth_stand_off_m<=max_standoff:
         p.error('Stand-off outside the versioned task range')
     args.run_root = args.run_root.resolve()
@@ -938,7 +943,7 @@ def main():
         if not args.disable_periodic_stack_dump:
             faulthandler.dump_traceback_later(90, repeat=True)
         from isaaclab.app import AppLauncher
-        app = AppLauncher(headless=True, device='cuda:0', multi_gpu=False,enable_cameras=args.task in ('rgbd_cloth','rgbd_validate')).app
+        app = AppLauncher(headless=True, device='cuda:0', multi_gpu=False,enable_cameras=args.task in ('rgbd_cloth','rgbd_validate') or (args.task=='standing_probe' and args.standing_test in ('dock','contact'))).app
         try:
             execute(args)
         except BaseException as exc:

@@ -1,0 +1,61 @@
+{
+  "schema": "SIM5090_STANDING_ACTUAL_CHECKPOINT_V1",
+  "queue_status": "FINITE_QUEUE_ENDED_SKILLS_NOT_AUTOMATICALLY_CERTIFIED",
+  "current_job": null,
+  "remaining_queue": [],
+  "new_actual_physics_runs": 21,
+  "actual_physics_steps": 116028,
+  "new_PPO_updates": 0,
+  "new_formal_supervised_episodes": 0,
+  "used_native_invocations_including_render": 131,
+  "registered_native_invocation_cap": 131,
+  "used_training_updates": 1418,
+  "registered_training_update_cap": 1472,
+  "stage1_complete": false,
+  "stage2_started": false,
+  "research_complete": false,
+  "controller": "Frozen original FALCON ONNX; versioned standing reference .77command actual~.749m",
+  "completed_motion_programs": [
+    "standing_v38_E1_height075",
+    "standing_v38_E1_height077",
+    "standing_v39_E2_reach075",
+    "standing_v39_E2_reach077",
+    "standing_v40_E1_height080_map",
+    "standing_v40_E2_bent_reach077",
+    "standing_v43_E2_reserve_asym3N",
+    "standing_v43_E2_reserve_reach077",
+    "standing_v44_E4_right_fixed",
+    "standing_v53_E4_empty_response_stop",
+    "standing_v53_E4_normal_response_stop"
+  ],
+  "unresolved": [
+    {
+      "condition": "ACTUAL_HEIGHT077",
+      "status": "NOT_DEMONSTRATED",
+      "evidence": ".77command\u2192.74914actual; .80command\u2192.75508actual"
+    },
+    {
+      "condition": "RGBD_NEAR_HAND_DOCKING",
+      "status": "TECHNICAL_INCOMPLETE",
+      "evidence": "v55 three new-invalid/expired visual stops; final tip gaps~.189/.203m; latency double compensation located but not validated as fixed"
+    },
+    {
+      "condition": "RIGID_AND_LEFT_FIXED_RETRACT",
+      "status": "PHYSICAL_GUARD_FAILURE_ISOLATED",
+      "evidence": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT; corrected response stop triggered, retract still failed"
+    }
+  ],
+  "checkpoint_source_sha256": "a41a39a362874a7f98c8dc9a5d8157f021782faf5965f2001272dee56dffb6e8",
+  "actual_results_sha256": "f3271e2c1cdac9f578c8923826528bcaf84ab4cbb0023a02938e1622bbc8961a",
+  "video_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/04_standing_rgbd_reach_multiview_v2.mp4",
+  "video_sha256": "2fc847d72aae6bdf83715c58b59785aaffd5623d2249375d982daae4f9b5fa8b",
+  "video_verified_frames": 832,
+  "video_representatives": 4,
+  "video_cap": 8,
+  "original_actor_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+  "protected_scene_hash_errors": [],
+  "all_raw_chunks_verified": true,
+  "resume": "Read RESUME.md; do not replay completed/failed IDs or restart old PPO/supervised queues.",
+  "software_regression_tests_passed": 78,
+  "software_checks_are_not_physics_certification": true
+}

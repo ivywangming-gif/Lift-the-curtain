@@ -20,3 +20,19 @@ def test_depth_correspondence_distinguishes_robot_from_far_surface():
     result,n=model(depth,k,np.eye(4),original,{})
     assert result.tolist()==[[False,True]] and n==1
     assert original.all()  # Recorded SAM masks are never mutated.
+
+def test_detection_filter_rejects_arm_but_keeps_measured_surface():
+    model=EncoderSelfMask.__new__(EncoderSelfMask);model.padding=.02
+    class Encoder:
+        def pose(self,name,joints):return np.eye(4)
+    model.kin=Encoder()
+    model.parts=[dict(body_name='hand',type='sphere',center_body_m=[0,0,1],radius_m=.3)]
+    depth=np.full((100,100),2.);depth[:,:50]=1.
+    k=np.array([[1000.,0.,25.],[0.,1000.,50.],[0.,0.,1.]])
+    assert not model.visible_box(depth,k,np.eye(4),[0,0,50,100],{})
+    assert model.visible_box(depth,k,np.eye(4),[50,0,100,100],{})
+    selector=model.box_selector(depth,k,np.eye(4),{},stride=4)
+    assert not selector([0,0,50,100])
+    assert selector([50,0,100,100])
+    depth[:]=np.inf
+    assert not model.visible_box(depth,k,np.eye(4),[0,0,100,100],{})
