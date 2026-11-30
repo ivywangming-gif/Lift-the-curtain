@@ -1,0 +1,559 @@
+{
+  "schema": "SIM5090_FOUNDATION_EXECUTION_EVIDENCE_V22",
+  "snapshot_utc": "2026-11-30T03:41:59.010655+00:00",
+  "queue_status": "FINITE_QUEUE_ENDED_SKILLS_NOT_AUTOMATICALLY_CERTIFIED",
+  "current_job": null,
+  "completed": [
+    {
+      "id": "foundation_v21_original_oldrefs_paired",
+      "returncode": 0,
+      "status": "COMPLETED",
+      "actual_updates": 0,
+      "reason": null,
+      "native_physics_steps": 9600,
+      "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v21_original_oldrefs_paired/summary.json",
+      "control_failure_count": 0,
+      "motion_profiles_pass": 6,
+      "foundation_profiles_pass": 0
+    },
+    {
+      "id": "foundation_v21_original_widerefs_paired",
+      "returncode": 0,
+      "status": "COMPLETED",
+      "actual_updates": 0,
+      "reason": null,
+      "native_physics_steps": 9600,
+      "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v21_original_widerefs_paired/summary.json",
+      "control_failure_count": 0,
+      "motion_profiles_pass": 6,
+      "foundation_profiles_pass": 0
+    },
+    {
+      "id": "foundation_v21_upper112_widerefs_paired",
+      "returncode": 0,
+      "status": "COMPLETED",
+      "actual_updates": 0,
+      "reason": null,
+      "native_physics_steps": 9600,
+      "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v21_upper112_widerefs_paired/summary.json",
+      "control_failure_count": 0,
+      "motion_profiles_pass": 6,
+      "foundation_profiles_pass": 0
+    },
+    {
+      "id": "foundation_v22_joint_pilot8",
+      "returncode": 0,
+      "status": "COMPLETED",
+      "actual_updates": 8,
+      "reason": null,
+      "native_physics_steps": 4096,
+      "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_pilot8/summary.json",
+      "control_failure_count": 0
+    },
+    {
+      "id": "foundation_v22_joint_pilot8_eval",
+      "returncode": 0,
+      "status": "COMPLETED",
+      "actual_updates": 0,
+      "reason": null,
+      "native_physics_steps": 9600,
+      "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_pilot8_eval/summary.json",
+      "control_failure_count": 0,
+      "motion_profiles_pass": 6,
+      "foundation_profiles_pass": 5
+    },
+    {
+      "id": "foundation_v22_joint_motion64",
+      "returncode": 0,
+      "status": "COMPLETED",
+      "actual_updates": 56,
+      "reason": null,
+      "native_physics_steps": 28672,
+      "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_motion64/summary.json",
+      "control_failure_count": 0
+    },
+    {
+      "id": "foundation_v22_joint_motion64_eval",
+      "returncode": 0,
+      "status": "COMPLETED",
+      "actual_updates": 0,
+      "reason": null,
+      "native_physics_steps": 9600,
+      "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_motion64_eval/summary.json",
+      "control_failure_count": 0,
+      "motion_profiles_pass": 6,
+      "foundation_profiles_pass": 5
+    },
+    {
+      "id": "foundation_v22_joint_varied_force192",
+      "returncode": 0,
+      "status": "COMPLETED",
+      "actual_updates": 128,
+      "reason": null,
+      "native_physics_steps": 65534,
+      "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/summary.json",
+      "control_failure_count": 2
+    },
+    {
+      "id": "foundation_v22_joint_varied_force192_eval",
+      "returncode": 0,
+      "status": "COMPLETED",
+      "actual_updates": 0,
+      "reason": null,
+      "native_physics_steps": 9600,
+      "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192_eval/summary.json",
+      "control_failure_count": 0,
+      "motion_profiles_pass": 6,
+      "foundation_profiles_pass": 5
+    },
+    {
+      "id": "foundation_v22_original_mass097",
+      "returncode": 0,
+      "status": "COMPLETED",
+      "actual_updates": 0,
+      "reason": null,
+      "native_physics_steps": 9600,
+      "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_original_mass097/summary.json",
+      "control_failure_count": 0,
+      "motion_profiles_pass": 6,
+      "foundation_profiles_pass": 5
+    },
+    {
+      "id": "foundation_v22_joint192_mass097",
+      "returncode": 0,
+      "status": "TECHNICAL_CONTROL_FAILURE",
+      "actual_updates": 0,
+      "reason": [
+        {
+          "env": 0,
+          "policy_steps": 1780,
+          "time_s": 35.599998474121094,
+          "height": 0.800000011920929,
+          "pitch": -1.0957783460617065,
+          "pitch_right": -1.118379831314087,
+          "planned_reach_pitch": -1.0,
+          "technical_failure": "JOINT_VELOCITY",
+          "completed_motion_program": false,
+          "final_root": [
+            -0.14156951010227203,
+            -0.12547050416469574,
+            0.7513241171836853
+          ],
+          "lateral_error_m": 0.3371350169181824
+        }
+      ],
+      "native_physics_steps": 7119,
+      "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/summary.json",
+      "control_failure_count": 1,
+      "motion_profiles_pass": 0,
+      "foundation_profiles_pass": 0
+    },
+    {
+      "id": "foundation_v22_original_mass103",
+      "returncode": 0,
+      "status": "COMPLETED",
+      "actual_updates": 0,
+      "reason": null,
+      "native_physics_steps": 9600,
+      "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_original_mass103/summary.json",
+      "control_failure_count": 0,
+      "motion_profiles_pass": 6,
+      "foundation_profiles_pass": 4
+    },
+    {
+      "id": "foundation_v22_joint192_mass103",
+      "returncode": 0,
+      "status": "COMPLETED",
+      "actual_updates": 0,
+      "reason": null,
+      "native_physics_steps": 9600,
+      "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass103/summary.json",
+      "control_failure_count": 0,
+      "motion_profiles_pass": 6,
+      "foundation_profiles_pass": 4
+    },
+    {
+      "id": "foundation_v23_original_motion_paired",
+      "returncode": 0,
+      "status": "COMPLETED",
+      "actual_updates": 0,
+      "reason": null,
+      "native_physics_steps": 9600,
+      "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v23_original_motion_paired/summary.json",
+      "control_failure_count": 0,
+      "motion_profiles_pass": 6,
+      "foundation_profiles_pass": 5
+    },
+    {
+      "id": "foundation_v23_original_varied_force_paired",
+      "returncode": 0,
+      "status": "COMPLETED",
+      "actual_updates": 0,
+      "reason": null,
+      "native_physics_steps": 9600,
+      "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v23_original_varied_force_paired/summary.json",
+      "control_failure_count": 0,
+      "motion_profiles_pass": 6,
+      "foundation_profiles_pass": 5
+    },
+    {
+      "id": "foundation_v23_contact_normal_6300",
+      "status": "DEFERRED_FOUNDATION_CAPABILITY",
+      "reason": {
+        "physical_evaluations": [
+          {
+            "job": "foundation_v22_joint_varied_force192_eval",
+            "gate": true,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192_eval/foundation_metrics.json",
+            "contact_evaluation_only": true,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 5
+          },
+          {
+            "job": "foundation_v22_joint192_mass097",
+            "gate": false,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/foundation_metrics.json",
+            "contact_evaluation_only": true,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 0
+          },
+          {
+            "job": "foundation_v22_joint192_mass103",
+            "gate": true,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass103/foundation_metrics.json",
+            "contact_evaluation_only": true,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 4
+          }
+        ],
+        "note": "Actual independent200Hz capability metrics required, never exit-code/reward gate"
+      }
+    },
+    {
+      "id": "foundation_v23_contact_normal_6301",
+      "status": "DEFERRED_FOUNDATION_CAPABILITY",
+      "reason": {
+        "physical_evaluations": [
+          {
+            "job": "foundation_v22_joint_varied_force192_eval",
+            "gate": true,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192_eval/foundation_metrics.json",
+            "contact_evaluation_only": true,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 5
+          },
+          {
+            "job": "foundation_v22_joint192_mass097",
+            "gate": false,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/foundation_metrics.json",
+            "contact_evaluation_only": true,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 0
+          },
+          {
+            "job": "foundation_v22_joint192_mass103",
+            "gate": true,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass103/foundation_metrics.json",
+            "contact_evaluation_only": true,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 4
+          }
+        ],
+        "note": "Actual independent200Hz capability metrics required, never exit-code/reward gate"
+      }
+    },
+    {
+      "id": "foundation_v23_contact_heavy_6302",
+      "status": "DEFERRED_FOUNDATION_CAPABILITY",
+      "reason": {
+        "physical_evaluations": [
+          {
+            "job": "foundation_v22_joint_varied_force192_eval",
+            "gate": true,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192_eval/foundation_metrics.json",
+            "contact_evaluation_only": true,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 5
+          },
+          {
+            "job": "foundation_v22_joint192_mass097",
+            "gate": false,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/foundation_metrics.json",
+            "contact_evaluation_only": true,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 0
+          },
+          {
+            "job": "foundation_v22_joint192_mass103",
+            "gate": true,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass103/foundation_metrics.json",
+            "contact_evaluation_only": true,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 4
+          }
+        ],
+        "note": "Actual independent200Hz capability metrics required, never exit-code/reward gate"
+      }
+    },
+    {
+      "id": "foundation_v23_contact_rigid_6303",
+      "status": "DEFERRED_FOUNDATION_CAPABILITY",
+      "reason": {
+        "physical_evaluations": [
+          {
+            "job": "foundation_v22_joint_varied_force192_eval",
+            "gate": true,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192_eval/foundation_metrics.json",
+            "contact_evaluation_only": true,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 5
+          },
+          {
+            "job": "foundation_v22_joint192_mass097",
+            "gate": false,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/foundation_metrics.json",
+            "contact_evaluation_only": true,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 0
+          },
+          {
+            "job": "foundation_v22_joint192_mass103",
+            "gate": true,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass103/foundation_metrics.json",
+            "contact_evaluation_only": true,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 4
+          }
+        ],
+        "note": "Actual independent200Hz capability metrics required, never exit-code/reward gate"
+      }
+    },
+    {
+      "id": "foundation_v26_original_contact_normal_6300",
+      "returncode": 0,
+      "status": "TECHNICAL_CONTROL_FAILURE",
+      "actual_updates": 0,
+      "reason": [
+        {
+          "env": 0,
+          "policy_steps": 1356,
+          "time_s": 27.119998931884766,
+          "height": 0.800000011920929,
+          "pitch": -0.8698312044143677,
+          "pitch_right": -0.88701993227005,
+          "planned_reach_pitch": -1.0,
+          "technical_failure": "HAND_NEARFIELD_SPEED_LIMIT",
+          "completed_motion_program": false,
+          "final_root": [
+            0.3012649416923523,
+            -0.18492378294467926,
+            0.7473046183586121
+          ],
+          "lateral_error_m": 0.18492378294467926
+        }
+      ],
+      "native_physics_steps": 5422,
+      "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v26_original_contact_normal_6300/summary.json",
+      "control_failure_count": 1,
+      "motion_profiles_pass": 0
+    },
+    {
+      "id": "foundation_v26_original_contact_normal_6301",
+      "returncode": 0,
+      "status": "TECHNICAL_CONTROL_FAILURE",
+      "actual_updates": 0,
+      "reason": [
+        {
+          "env": 0,
+          "policy_steps": 1356,
+          "time_s": 27.119998931884766,
+          "height": 0.800000011920929,
+          "pitch": -0.8698312044143677,
+          "pitch_right": -0.88701993227005,
+          "planned_reach_pitch": -1.0,
+          "technical_failure": "HAND_NEARFIELD_SPEED_LIMIT",
+          "completed_motion_program": false,
+          "final_root": [
+            0.3039819896221161,
+            -0.1680043786764145,
+            0.7488241791725159
+          ],
+          "lateral_error_m": 0.1680043786764145
+        }
+      ],
+      "native_physics_steps": 5422,
+      "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v26_original_contact_normal_6301/summary.json",
+      "control_failure_count": 1,
+      "motion_profiles_pass": 0
+    },
+    {
+      "id": "foundation_v26_original_contact_heavy_6302",
+      "returncode": 0,
+      "status": "TECHNICAL_CONTROL_FAILURE",
+      "actual_updates": 0,
+      "reason": [
+        {
+          "env": 0,
+          "policy_steps": 1358,
+          "time_s": 27.15999984741211,
+          "height": 0.800000011920929,
+          "pitch": -0.8698312044143677,
+          "pitch_right": -0.88701993227005,
+          "planned_reach_pitch": -1.0,
+          "technical_failure": "HAND_NEARFIELD_SPEED_LIMIT",
+          "completed_motion_program": false,
+          "final_root": [
+            0.3046424090862274,
+            -0.18491347134113312,
+            0.7475308179855347
+          ],
+          "lateral_error_m": 0.18491347134113312
+        }
+      ],
+      "native_physics_steps": 5430,
+      "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v26_original_contact_heavy_6302/summary.json",
+      "control_failure_count": 1,
+      "motion_profiles_pass": 0
+    },
+    {
+      "id": "foundation_v26_original_contact_rigid_6303",
+      "returncode": 0,
+      "status": "TECHNICAL_CONTROL_FAILURE",
+      "actual_updates": 0,
+      "reason": [
+        {
+          "env": 0,
+          "policy_steps": 3,
+          "time_s": 0.05999999865889549,
+          "height": 0.800000011920929,
+          "pitch": -0.9909999370574951,
+          "pitch_right": -0.9909999370574951,
+          "planned_reach_pitch": -1.0,
+          "technical_failure": "HAND_NEARFIELD_SPEED_LIMIT",
+          "completed_motion_program": false,
+          "final_root": [
+            0.22518321871757507,
+            0.00028756787651218474,
+            0.7546714544296265
+          ],
+          "lateral_error_m": -0.00028756787651218474
+        }
+      ],
+      "native_physics_steps": 10,
+      "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v26_original_contact_rigid_6303/summary.json",
+      "control_failure_count": 1,
+      "motion_profiles_pass": 0
+    }
+  ],
+  "raw_native_fk_verification": {
+    "samples": 48,
+    "max_error_m": 3.008085331915511e-06,
+    "mean_error_m": 9.37469359146396e-07,
+    "urdf_sha256": "3a561056e659cdcaaadeee6e650c2cff7ad0a11f27a43c3909c98ccb31e06a1a",
+    "native_library_sha256": "8baeec922acf936d16ece36d3a931788c976aa39a294b96d4cbe0518ce75bcd9",
+    "method": "Actual200Hz q/root pose, fixed convex-vertex centroid; full3D root rotation. Not AABB tip or regenerated trial."
+  },
+  "latest_checkpoints": [
+    {
+      "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_motion64/checkpoint_000064.pt",
+      "sha256": "638f60067eb1d6445a292b7a0c1050d22fcfad76e652a006300d2c5270556b30",
+      "update": 64,
+      "resume_scope": "Optimizer/model/RNG saved; next native episode starts from reset, not claimed mid-state restore",
+      "run": "foundation_v22_joint_motion64",
+      "actual_updates_in_run": 56
+    },
+    {
+      "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/checkpoint_000192.pt",
+      "sha256": "1a217527c07f5ecef11273a71d1f237e87cf90c6e0de9e0086354f90168549cc",
+      "update": 192,
+      "resume_scope": "Optimizer/model/RNG saved; next native episode starts from reset, not claimed mid-state restore",
+      "run": "foundation_v22_joint_varied_force192",
+      "actual_updates_in_run": 128
+    },
+    {
+      "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_pilot8/checkpoint_000008.pt",
+      "sha256": "4bbb6d8ceb4c05b5e2b2b50b8cf974c7c85fc6b33679ea686bf737caf9dc97ee",
+      "update": 8,
+      "resume_scope": "Optimizer/model/RNG saved; next native episode starts from reset, not claimed mid-state restore",
+      "run": "foundation_v22_joint_pilot8",
+      "actual_updates_in_run": 8
+    }
+  ],
+  "actual_total_training_iterations": 1418,
+  "native_attempts": 89,
+  "render_attempts": 3,
+  "ledger_last_event": {
+    "version": 12,
+    "utc": "2026-11-30T03:23:59.018719+00:00",
+    "additional_native_invocations": 2,
+    "new_total_native_invocations": 98,
+    "additional_training_updates": 0,
+    "new_total_training_updates": 1472,
+    "used_native_invocations_before_increment": 83,
+    "used_training_updates_before_increment": 1418,
+    "reason": "Two missing C controls required by owner to separate RGBD guidance benefit from D PPO. One actual original-Stage1+RGBD evaluation per mirrored side, same initial conditions. Batch max22 new native jobs/224 updates; no extra PPO allowance or reset.",
+    "authorization": "Existing project-owner bounded FALCON/vision skill simulation authorization; real Stage1/contact gates mandatory."
+  },
+  "original_falcon_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+  "protected_dirty_scene_plans": 56,
+  "protected_dirty_scene_hash_changes": [],
+  "actual_actor_deltas": [
+    {
+      "job": "foundation_v22_joint_pilot8",
+      "branch": "lower_body",
+      "absolute_l2": 0.0035964074314456247,
+      "relative_l2": 4.0256870350480796e-05,
+      "checkpoint_sha256": "4bbb6d8ceb4c05b5e2b2b50b8cf974c7c85fc6b33679ea686bf737caf9dc97ee",
+      "bitwise_frozen": false
+    },
+    {
+      "job": "foundation_v22_joint_pilot8",
+      "branch": "upper_body",
+      "absolute_l2": 0.0034817639956123874,
+      "relative_l2": 4.913191670599073e-05,
+      "checkpoint_sha256": "4bbb6d8ceb4c05b5e2b2b50b8cf974c7c85fc6b33679ea686bf737caf9dc97ee",
+      "bitwise_frozen": false
+    },
+    {
+      "job": "foundation_v22_joint_motion64",
+      "branch": "lower_body",
+      "absolute_l2": 0.011369010256119408,
+      "relative_l2": 0.00012726054559116358,
+      "checkpoint_sha256": "638f60067eb1d6445a292b7a0c1050d22fcfad76e652a006300d2c5270556b30",
+      "bitwise_frozen": false
+    },
+    {
+      "job": "foundation_v22_joint_motion64",
+      "branch": "upper_body",
+      "absolute_l2": 0.011854388028840139,
+      "relative_l2": 0.000167279805859164,
+      "checkpoint_sha256": "638f60067eb1d6445a292b7a0c1050d22fcfad76e652a006300d2c5270556b30",
+      "bitwise_frozen": false
+    },
+    {
+      "job": "foundation_v22_joint_varied_force192",
+      "branch": "lower_body",
+      "absolute_l2": 0.02340467678141702,
+      "relative_l2": 0.00026198339780587193,
+      "checkpoint_sha256": "1a217527c07f5ecef11273a71d1f237e87cf90c6e0de9e0086354f90168549cc",
+      "bitwise_frozen": false
+    },
+    {
+      "job": "foundation_v22_joint_varied_force192",
+      "branch": "upper_body",
+      "absolute_l2": 0.023627096626987438,
+      "relative_l2": 0.0003334070157955571,
+      "checkpoint_sha256": "1a217527c07f5ecef11273a71d1f237e87cf90c6e0de9e0086354f90168549cc",
+      "bitwise_frozen": false
+    }
+  ],
+  "stage1_certified": false,
+  "stage2_certified": false,
+  "new_stage2_native_whole_body_pass_evidence": 0,
+  "ordinary_cloth_repeatability_certified": false,
+  "supervision_paused": true,
+  "prior_video_total": 3,
+  "maximum_videos": 8,
+  "no_traversability_model": true,
+  "caution": "Checkpoint/reward/process success does not certify skills. This is a dated snapshot; read live checkpoint for current queue state."
+}

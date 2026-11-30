@@ -20,8 +20,8 @@ from lift_curtain.control.falcon_contract import (
 )
 
 
-def mlp(output):
-    return nn.Sequential(nn.Linear(POLICY_OBSERVATION_DIM, 512), nn.ELU(),
+def mlp(output, input_dim=POLICY_OBSERVATION_DIM):
+    return nn.Sequential(nn.Linear(input_dim, 512), nn.ELU(),
                          nn.Linear(512, 256), nn.ELU(), nn.Linear(256, 128),
                          nn.ELU(), nn.Linear(128, output))
 
@@ -104,6 +104,17 @@ def freeze_locomotion_actor(actor, frozen_actor):
         parameter.requires_grad_(False)
     actor.log_std.requires_grad_(False)
     return tuple(actor.upper_body.parameters())
+
+
+def expand_condition_input(actor, extra_dim):
+    """Append zero-initialized visual command inputs, preserving old outputs."""
+    if not extra_dim:return
+    for branch in (actor.lower_body,actor.upper_body):
+        old=branch[0]
+        new=nn.Linear(old.in_features+extra_dim,old.out_features).to(old.weight.device)
+        with torch.no_grad():
+            new.weight.zero_();new.weight[:,:old.in_features].copy_(old.weight);new.bias.copy_(old.bias)
+        branch[0]=new
 
 
 def candidate_offset(width, swept_width, margin):

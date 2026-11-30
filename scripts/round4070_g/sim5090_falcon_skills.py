@@ -256,6 +256,18 @@ class NativeSkills:
     def task_reward(self):
         return self.torch.zeros(self.n, device=self.device)
 
+    def external_forces(self):
+        torch=self.torch
+        forces=torch.zeros((self.n,2,3),device=self.device)
+        if self.args.perturbation_n:
+            t=self.age.float()*.02
+            active=((t>=10)&(t<11))|((t>=16)&(t<17))
+            forces[:,:,0]=-self.args.perturbation_n*active[:,None]
+        return forces, False  # Legacy evidence used the native local-link frame.
+
+    def record_physics_sample(self):
+        pass
+
     def ground_support(self):
         torch=self.torch
         q=self.robot.data.body_link_quat_w
@@ -432,12 +444,9 @@ class NativeSkills:
         max_hand_speed = torch.zeros(self.n, device=self.device)
         max_hand_normal_speed=torch.zeros(self.n,device=self.device)
         for sub in range(self.decimation):
-            forces = torch.zeros((self.n, 2, 3), device=self.device)
+            forces,global_frame=self.external_forces()
             t = self.age.float()*.02
-            if self.args.perturbation_n:
-                active = ((t >= 10) & (t < 11)) | ((t >= 16) & (t < 17))
-                forces[:, :, 0] = -self.args.perturbation_n*active[:, None]
-            self.robot.set_external_force_and_torque(forces, torch.zeros_like(forces), body_ids=self.hands)
+            self.robot.set_external_force_and_torque(forces, torch.zeros_like(forces), body_ids=self.hands,is_global=global_frame)
             self.robot.write_data_to_sim()
             self.sim.step(render=False)
             self.robot.update(self.dt)
@@ -486,6 +495,7 @@ class NativeSkills:
                 bad[:] = True
                 reason = [task_failure]*self.n
             self.elapsed += 1
+            self.record_physics_sample()
             if self.args.record and self.elapsed % self.record_stride == 0:
                 self.record.append(dict(t=self.elapsed*self.dt,
                     root=d.root_state_w.detach().cpu().numpy().copy(),
@@ -545,6 +555,8 @@ class NativeSkills:
             self.episode_results.append(row)
             if bad[i]:
                 self.failures.append(row)
+                write(self.args.run_root/'control_failure_events.json',self.failures)
+                write(self.args.run_root/'joint_failure_events.json',self.joint_failure_events)
         return reward.detach(), ended, bad, reason
 
 
@@ -580,16 +592,19 @@ def save_trace(env, root):
 
 def execute(args):
     import torch
-    from sim5090_falcon_skill_model import FalconSkillActor, frozen_copy, freeze_locomotion_actor, mlp, bounded_actor_step
+    from sim5090_falcon_skill_model import FalconSkillActor, frozen_copy, freeze_locomotion_actor, mlp, bounded_actor_step, expand_condition_input
     torch.set_num_threads(2)
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
     started = time.monotonic()
     actor, parity = FalconSkillActor.warm_start(ROOT/'external_inputs/falcon/g1_29dof.onnx', 'cuda:0',
         zero_upper=not args.official_upper_residual)
+    extra_dim=21 if args.task=='rgbd_cloth' else 0
+    expand_condition_input(actor,extra_dim)
     frozen_actor = frozen_copy(actor)
     teacher = frozen_copy(actor)
-    critic = mlp(1).to('cuda:0')
+    grouped=args.task=='foundation'
+    critic = mlp(2 if grouped else 1,575+extra_dim).to('cuda:0')
     optimizer = torch.optim.Adam(actor.parameters(), lr=args.actor_learning_rate)
     critic_optimizer = torch.optim.Adam(critic.parameters(), lr=1.e-4)
     start_update = 0
@@ -598,8 +613,15 @@ def execute(args):
         checkpoint = torch.load(args.checkpoint, map_location='cuda:0', weights_only=False)
         if checkpoint['schema'] != 'SIM5090_FALCON_SKILL_PPO_V1':
             raise RuntimeError('Not a skill-phase FALCON checkpoint')
-        actor.load_state_dict(checkpoint['actor'])
-        if not args.weights_only_warmstart:
+        weights=checkpoint['actor']
+        if extra_dim and weights['lower_body.0.weight'].shape[1]==575:
+            if not args.weights_only_warmstart:
+                raise RuntimeError('Stage2 input expansion requires explicit actor-only warmstart')
+            weights=dict(weights)
+            for name in ('lower_body.0.weight','upper_body.0.weight'):
+                weights[name]=torch.cat((weights[name],torch.zeros((512,extra_dim),device='cuda:0')),1)
+        actor.load_state_dict(weights)
+        if args.mode=='train' and not args.weights_only_warmstart:
             critic.load_state_dict(checkpoint['critic'])
         if args.freeze_lower:
             upper_parameters=freeze_locomotion_actor(actor,frozen_actor)
@@ -627,7 +649,16 @@ def execute(args):
         new_critic_for_revised_reward=bool(args.weights_only_warmstart),
         skill_optimizer_reset_for_upper_only=bool(args.freeze_lower and args.checkpoint and not skill_optimizer_restored))
     write(args.run_root/'warmstart.json', parity)
-    if args.task == 'cloth':
+    if args.task == 'foundation':
+        from sim5090_falcon_foundation import FoundationSkills
+        env = FoundationSkills(args)
+    elif args.task == 'foundation_contact':
+        from sim5090_falcon_foundation_contact import FoundationContactSkills
+        env = FoundationContactSkills(args)
+    elif args.task == 'rgbd_cloth':
+        from sim5090_falcon_rgbd_skills import RGBDClothSkills
+        env = RGBDClothSkills(args)
+    elif args.task == 'cloth':
         from sim5090_falcon_cloth_skills import ClothSkills
         env = ClothSkills(args)
     else:
@@ -650,6 +681,7 @@ def execute(args):
             frozen_onnx_sha256=sha(ROOT/'external_inputs/falcon/g1_29dof.onnx'),
             original_optimizer_restored=False, args=vars(args), torch_rng=torch.get_rng_state(),
             lower_actor_bitwise_matches_frozen=retained,
+            stage1_checkpoint_sha256=(read(read(args.rgbd_config)['stage1_gate_report'])['checkpoint_sha256'] if args.task=='rgbd_cloth' else None),
             cuda_rng=torch.cuda.get_rng_state_all(), numpy_rng=np.random.get_state(),
             physics_midstate_restored=False), tmp)
         tmp.replace(path)
@@ -668,7 +700,7 @@ def execute(args):
                 if bad.any():
                     break  # Quarantine this native batch; never repeat a failed evaluation.
                 # Quarantine failed environments; they do not become successful later.
-                if done.any():
+                if done.any() and not evaluated_done.all():
                     env.reset(torch.nonzero(done).flatten())
                 obs = env.observation()
                 total_transitions += args.num_envs
@@ -690,9 +722,11 @@ def execute(args):
                         action = dist.sample()
                         if args.freeze_lower:
                             action[:, :15] = dist.mean[:, :15]
-                        log_prob = dist.log_prob(action).sum(-1)
-                        value = critic(obs).flatten()
+                        logs=dist.log_prob(action)
+                        log_prob = torch.stack((logs[:,:15].sum(-1),logs[:,15:].sum(-1)),-1) if grouped else logs.sum(-1)
+                        value = critic(obs) if grouped else critic(obs).flatten()
                         reward, done, bad, reasons = env.step(action, training=True)
+                        if grouped:reward=env.actor_reward_groups.clone()
                     for buf, value_ in zip(buffers, (obs, action, log_prob, value, reward, done, teacher(obs).detach(),dist.loc,dist.scale)):
                         buf.append(value_.clone())
                     env.reset(torch.nonzero(done).flatten())
@@ -700,21 +734,23 @@ def execute(args):
                     total_transitions += args.num_envs
                 ob, actions, oldlog, values, rewards, dones, teach,oldmean,oldstd = [torch.stack(b) for b in buffers]
                 with torch.no_grad():
-                    next_value = critic(obs).flatten()
+                    next_value = critic(obs) if grouped else critic(obs).flatten()
                     advantage = torch.zeros_like(rewards)
-                    gae = torch.zeros(args.num_envs, device='cuda:0')
+                    gae = torch.zeros_like(next_value)
                     for t in reversed(range(args.rollout)):
                         live = (~dones[t]).float()
+                        if grouped:live=live[:,None]
                         delta = rewards[t] + .99*next_value*live-values[t]
                         gae = delta+.99*.95*live*gae
                         advantage[t] = gae
                         next_value = values[t]
                     returns = advantage + values
-                    advantage = (advantage-advantage.mean())/(advantage.std()+1.e-6)
+                    dims=(0,1) if grouped else None
+                    advantage = (advantage-advantage.mean(dim=dims,keepdim=grouped))/(advantage.std(dim=dims,keepdim=grouped)+1.e-6)
                 ob = ob.flatten(0, 1)
-                actions, oldlog, teach = actions.flatten(0, 1), oldlog.flatten(), teach.flatten(0, 1)
+                actions, oldlog, teach = actions.flatten(0, 1), oldlog.flatten(0,1) if grouped else oldlog.flatten(), teach.flatten(0, 1)
                 oldmean,oldstd=oldmean.flatten(0,1),oldstd.flatten(0,1)
-                advantage, returns = advantage.flatten(), returns.flatten()
+                advantage, returns = (advantage.flatten(0,1),returns.flatten(0,1)) if grouped else (advantage.flatten(),returns.flatten())
                 kl_value = 0.
                 actor_step_rejected = False
                 proposed_kl = 0.
@@ -722,7 +758,8 @@ def execute(args):
                     order = torch.randperm(len(ob), device='cuda:0')
                     for ids in order.chunk(4):
                         dist = actor.distribution(ob[ids])
-                        log = dist.log_prob(actions[ids]).sum(-1)
+                        logs=dist.log_prob(actions[ids])
+                        log = torch.stack((logs[:,:15].sum(-1),logs[:,15:].sum(-1)),-1) if grouped else logs.sum(-1)
                         ratio = (log-oldlog[ids]).exp()
                         pg = -torch.minimum(ratio*advantage[ids], ratio.clamp(.8, 1.2)*advantage[ids]).mean()
                         # Anchor lower force-adaptive behavior; no teacher cloth truth.
@@ -737,7 +774,8 @@ def execute(args):
                         actor_step_rejected, proposed_kl, kl_value = bounded_actor_step(
                             actor, optimizer, ob[ids], oldmean[ids], oldstd[ids],
                             enforce=args.adaptive_actor_lr)
-                        vloss = (critic(ob[ids]).flatten()-returns[ids]).square().mean()
+                        prediction=critic(ob[ids]) if grouped else critic(ob[ids]).flatten()
+                        vloss = (prediction-returns[ids]).square().mean()
                         critic_optimizer.zero_grad()
                         vloss.backward()
                         torch.nn.utils.clip_grad_norm_(critic.parameters(), 1.)
@@ -796,7 +834,16 @@ def main():
     p.add_argument('--height', type=float, default=.75)
     p.add_argument('--fixed-height', action='store_true')
     p.add_argument('--actuator-mode', choices=('implicit', 'explicit'), default='implicit')
-    p.add_argument('--task', choices=('empty', 'cloth'), default='empty')
+    p.add_argument('--task', choices=('empty', 'cloth','foundation','foundation_contact','rgbd_cloth'), default='empty')
+    p.add_argument('--foundation-contact',choices=('normal','heavy','rigid'),default='normal')
+    p.add_argument('--foundation-bank',type=Path)
+    p.add_argument('--foundation-criteria',type=Path)
+    p.add_argument('--foundation-level',type=int,choices=range(6),default=0)
+    p.add_argument('--force-profile-offset',type=int,default=0)
+    p.add_argument('--foundation-old-reference',action='store_true')
+    p.add_argument('--record-200hz',action='store_true')
+    p.add_argument('--disable-periodic-stack-dump',action='store_true')
+    p.add_argument('--rgbd-config',type=Path)
     p.add_argument('--side', choices=('left', 'right'), default='right')
     p.add_argument('--scene-config', type=Path)
     p.add_argument('--initial-pose',type=Path)
@@ -881,9 +928,11 @@ def main():
             original_falcon_source_commit='a967a6d8494f57777cf8d266a644ac8e45833301'))
         resources()
         import faulthandler
-        faulthandler.dump_traceback_later(90, repeat=True)
+        faulthandler.enable()
+        if not args.disable_periodic_stack_dump:
+            faulthandler.dump_traceback_later(90, repeat=True)
         from isaaclab.app import AppLauncher
-        app = AppLauncher(headless=True, device='cuda:0', multi_gpu=False).app
+        app = AppLauncher(headless=True, device='cuda:0', multi_gpu=False,enable_cameras=args.task=='rgbd_cloth').app
         try:
             execute(args)
         except BaseException as exc:

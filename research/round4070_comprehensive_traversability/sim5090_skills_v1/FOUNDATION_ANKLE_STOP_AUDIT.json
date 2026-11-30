@@ -1,0 +1,161 @@
+{
+  "events": [
+    {
+      "env": 2,
+      "physics_step": 6790,
+      "reason": "JOINT_VELOCITY",
+      "joint": "left_ankle_roll_joint",
+      "joint_velocity_rad_s": -38.13428497314453,
+      "joint_limit_rad_s": 37.0,
+      "speed_ratio": 1.030656337738037,
+      "phase_time_s": 33.94,
+      "raw_step": 6791,
+      "raw_global_time_s": 33.955,
+      "actual_q_rad": -0.006359327118843794,
+      "previous_q_rad": 0.01908504031598568,
+      "q_finite_difference_rad_s": -5.088873580098152,
+      "command_mps": [
+        0.027581479400396347,
+        0.0782182589173317,
+        -0.03200000151991844
+      ],
+      "force_truth_n": [
+        [
+          -0.0,
+          0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      ],
+      "five_step_qdot_rad_s": [
+        -0.058173179626464844,
+        0.10434675961732864,
+        1.3018842935562134,
+        0.33311569690704346,
+        -38.13428497314453
+      ],
+      "five_step_target_rad": [
+        0.008221281692385674,
+        0.008221281692385674,
+        0.026708053424954414,
+        0.026708053424954414,
+        0.026708053424954414
+      ],
+      "raw_source": "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00016.npz"
+    },
+    {
+      "env": 2,
+      "physics_step": 14829,
+      "reason": "JOINT_VELOCITY",
+      "joint": "left_ankle_roll_joint",
+      "joint_velocity_rad_s": -38.176002502441406,
+      "joint_limit_rad_s": 37.0,
+      "speed_ratio": 1.0317838191986084,
+      "phase_time_s": 40.18,
+      "raw_step": 14830,
+      "raw_global_time_s": 74.15,
+      "actual_q_rad": -0.0023636643309146166,
+      "previous_q_rad": 0.01019029226154089,
+      "q_finite_difference_rad_s": -2.5107912719249725,
+      "command_mps": [
+        0.02040567249059677,
+        0.07867570221424103,
+        -0.03807187080383301
+      ],
+      "force_truth_n": [
+        [
+          -0.0,
+          0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          -0.0,
+          -0.0
+        ]
+      ],
+      "five_step_qdot_rad_s": [
+        0.2509121000766754,
+        0.17236056923866272,
+        -0.9973227977752686,
+        -1.0888422727584839,
+        -38.176002502441406
+      ],
+      "five_step_target_rad": [
+        0.01745227724313736,
+        0.01745227724313736,
+        0.012867564335465431,
+        0.012867564335465431,
+        0.012867564335465431
+      ],
+      "raw_source": "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00037.npz"
+    }
+  ],
+  "interpretation": "Both events during target lateral stage after external force release. Source native values retained; this is not a root-cause claim or relaxed speed limit.",
+  "heldout_mass097": {
+    "joint_failure_events.json": {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/joint_failure_events.json",
+      "sha256": "865e0cb68bc25a1ca4df194bf6892de58af2103ee9cef4a981cdc0746a1e176f",
+      "actual": [
+        {
+          "env": 0,
+          "physics_step": 7118,
+          "reason": "JOINT_VELOCITY",
+          "joint": "left_ankle_roll_joint",
+          "joint_velocity_rad_s": -37.639503479003906,
+          "joint_limit_rad_s": 37.0,
+          "speed_ratio": 1.0172839164733887,
+          "phase_time_s": 35.58
+        }
+      ]
+    },
+    "summary.json": {
+      "path": "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/summary.json",
+      "sha256": "8dfd6abad9ce2af60cf6de2a98674dde25248cdcb03b8555adaffd66191f3397",
+      "actual": {
+        "status": "TECHNICAL_STOP",
+        "mode": "eval",
+        "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/checkpoint_000192.pt",
+        "num_envs": 6,
+        "actual_updates": 0,
+        "native_physics_steps": 7119,
+        "transitions": 10674,
+        "wall_s": 83.02815467817709,
+        "transitions_per_s": 128.55880082332513,
+        "resource_peak": {
+          "gpu_mib": 4041,
+          "rss_mib": 3831.51953125,
+          "available_ram_mib": 29284.9609375,
+          "disk_gib": 884.1455841064453
+        },
+        "failures": 1,
+        "actual_episode_results": [
+          {
+            "env": 0,
+            "policy_steps": 1780,
+            "time_s": 35.599998474121094,
+            "height": 0.800000011920929,
+            "pitch": -1.0957783460617065,
+            "pitch_right": -1.118379831314087,
+            "planned_reach_pitch": -1.0,
+            "technical_failure": "JOINT_VELOCITY",
+            "completed_motion_program": false,
+            "final_root": [
+              -0.14156951010227203,
+              -0.12547050416469574,
+              0.7513241171836853
+            ],
+            "lateral_error_m": 0.3371350169181824
+          }
+        ],
+        "no_traversability_model": true,
+        "cloth_passage_validated": false
+      }
+    }
+  },
+  "heldout_interpretation": "Candidate192 actual protected left ankle event at held-outmass097. Paired original did not trigger. Batch censored; not six separate failures. Root cause unresolved."
+}

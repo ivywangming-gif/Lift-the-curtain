@@ -1,0 +1,1168 @@
+{
+  "snapshot_utc": "2026-11-30T03:41:59.010655+00:00",
+  "service": "inactive",
+  "queue_status": "FINITE_QUEUE_ENDED_SKILLS_NOT_AUTOMATICALLY_CERTIFIED",
+  "current_job": null,
+  "current_last_completed_iteration": null,
+  "actual_new_iterations": 192,
+  "current_training_protected_terminations": null,
+  "actual_total_iterations": 1418,
+  "actual_native_and_render_attempts": 92,
+  "joint_force_training_terminations": 2,
+  "joint_failure_events": [
+    {
+      "env": 2,
+      "physics_step": 6790,
+      "reason": "JOINT_VELOCITY",
+      "joint": "left_ankle_roll_joint",
+      "joint_velocity_rad_s": -38.13428497314453,
+      "joint_limit_rad_s": 37.0,
+      "speed_ratio": 1.030656337738037,
+      "phase_time_s": 33.94
+    },
+    {
+      "env": 2,
+      "physics_step": 14829,
+      "reason": "JOINT_VELOCITY",
+      "joint": "left_ankle_roll_joint",
+      "joint_velocity_rad_s": -38.176002502441406,
+      "joint_limit_rad_s": 37.0,
+      "speed_ratio": 1.0317838191986084,
+      "phase_time_s": 40.18
+    }
+  ],
+  "pending_job_ids_including_live": [],
+  "manifest_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/skill_queue_v26.json",
+  "manifest_sha256": "991681d68e62cfa0e6083e3fb3ce92b649ec5e18ff5f9a458e1c1716dbc104a1",
+  "completed_new_native_jobs": [
+    "foundation_v21_original_oldrefs_paired",
+    "foundation_v21_original_widerefs_paired",
+    "foundation_v21_upper112_widerefs_paired",
+    "foundation_v22_joint_pilot8",
+    "foundation_v22_joint_pilot8_eval",
+    "foundation_v22_joint_motion64",
+    "foundation_v22_joint_motion64_eval",
+    "foundation_v22_joint_varied_force192",
+    "foundation_v22_joint_varied_force192_eval",
+    "foundation_v22_original_mass097",
+    "foundation_v22_joint192_mass097",
+    "foundation_v22_original_mass103",
+    "foundation_v22_joint192_mass103",
+    "foundation_v23_original_motion_paired",
+    "foundation_v23_original_varied_force_paired",
+    "foundation_v26_original_contact_normal_6300",
+    "foundation_v26_original_contact_normal_6301",
+    "foundation_v26_original_contact_heavy_6302",
+    "foundation_v26_original_contact_rigid_6303"
+  ],
+  "deferred_new_jobs": [
+    {
+      "id": "foundation_v23_contact_normal_6300",
+      "status": "DEFERRED_FOUNDATION_CAPABILITY",
+      "reason": {
+        "physical_evaluations": [
+          {
+            "job": "foundation_v22_joint_varied_force192_eval",
+            "gate": true,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192_eval/foundation_metrics.json",
+            "contact_evaluation_only": true,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 5
+          },
+          {
+            "job": "foundation_v22_joint192_mass097",
+            "gate": false,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/foundation_metrics.json",
+            "contact_evaluation_only": true,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 0
+          },
+          {
+            "job": "foundation_v22_joint192_mass103",
+            "gate": true,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass103/foundation_metrics.json",
+            "contact_evaluation_only": true,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 4
+          }
+        ],
+        "note": "Actual independent200Hz capability metrics required, never exit-code/reward gate"
+      }
+    },
+    {
+      "id": "foundation_v23_contact_normal_6301",
+      "status": "DEFERRED_FOUNDATION_CAPABILITY",
+      "reason": {
+        "physical_evaluations": [
+          {
+            "job": "foundation_v22_joint_varied_force192_eval",
+            "gate": true,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192_eval/foundation_metrics.json",
+            "contact_evaluation_only": true,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 5
+          },
+          {
+            "job": "foundation_v22_joint192_mass097",
+            "gate": false,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/foundation_metrics.json",
+            "contact_evaluation_only": true,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 0
+          },
+          {
+            "job": "foundation_v22_joint192_mass103",
+            "gate": true,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass103/foundation_metrics.json",
+            "contact_evaluation_only": true,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 4
+          }
+        ],
+        "note": "Actual independent200Hz capability metrics required, never exit-code/reward gate"
+      }
+    },
+    {
+      "id": "foundation_v23_contact_heavy_6302",
+      "status": "DEFERRED_FOUNDATION_CAPABILITY",
+      "reason": {
+        "physical_evaluations": [
+          {
+            "job": "foundation_v22_joint_varied_force192_eval",
+            "gate": true,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192_eval/foundation_metrics.json",
+            "contact_evaluation_only": true,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 5
+          },
+          {
+            "job": "foundation_v22_joint192_mass097",
+            "gate": false,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/foundation_metrics.json",
+            "contact_evaluation_only": true,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 0
+          },
+          {
+            "job": "foundation_v22_joint192_mass103",
+            "gate": true,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass103/foundation_metrics.json",
+            "contact_evaluation_only": true,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 4
+          }
+        ],
+        "note": "Actual independent200Hz capability metrics required, never exit-code/reward gate"
+      }
+    },
+    {
+      "id": "foundation_v23_contact_rigid_6303",
+      "status": "DEFERRED_FOUNDATION_CAPABILITY",
+      "reason": {
+        "physical_evaluations": [
+          {
+            "job": "foundation_v22_joint_varied_force192_eval",
+            "gate": true,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192_eval/foundation_metrics.json",
+            "contact_evaluation_only": true,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 5
+          },
+          {
+            "job": "foundation_v22_joint192_mass097",
+            "gate": false,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/foundation_metrics.json",
+            "contact_evaluation_only": true,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 0
+          },
+          {
+            "job": "foundation_v22_joint192_mass103",
+            "gate": true,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass103/foundation_metrics.json",
+            "contact_evaluation_only": true,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 4
+          }
+        ],
+        "note": "Actual independent200Hz capability metrics required, never exit-code/reward gate"
+      }
+    },
+    {
+      "id": "rgbd_v24_C_right_paired",
+      "status": "DEFERRED_FOUNDATION_CAPABILITY",
+      "reason": {
+        "physical_evaluations": [
+          {
+            "job": "foundation_v22_joint_varied_force192_eval",
+            "gate": false,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192_eval/foundation_metrics.json",
+            "contact_evaluation_only": false,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 5
+          },
+          {
+            "job": "foundation_v22_joint192_mass097",
+            "gate": false,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/foundation_metrics.json",
+            "contact_evaluation_only": false,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 0
+          },
+          {
+            "job": "foundation_v22_joint192_mass103",
+            "gate": false,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass103/foundation_metrics.json",
+            "contact_evaluation_only": false,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 4
+          }
+        ],
+        "note": "Actual independent200Hz capability metrics required, never exit-code/reward gate"
+      }
+    },
+    {
+      "id": "rgbd_v23_right_pilot16",
+      "status": "DEFERRED_FOUNDATION_CAPABILITY",
+      "reason": {
+        "physical_evaluations": [
+          {
+            "job": "foundation_v22_joint_varied_force192_eval",
+            "gate": false,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192_eval/foundation_metrics.json",
+            "contact_evaluation_only": false,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 5
+          },
+          {
+            "job": "foundation_v22_joint192_mass097",
+            "gate": false,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/foundation_metrics.json",
+            "contact_evaluation_only": false,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 0
+          },
+          {
+            "job": "foundation_v22_joint192_mass103",
+            "gate": false,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass103/foundation_metrics.json",
+            "contact_evaluation_only": false,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 4
+          }
+        ],
+        "note": "Actual independent200Hz capability metrics required, never exit-code/reward gate"
+      }
+    },
+    {
+      "id": "rgbd_v23_right_pilot16_eval",
+      "status": "DEFERRED_FOUNDATION_CAPABILITY",
+      "reason": {
+        "physical_evaluations": [
+          {
+            "job": "foundation_v22_joint_varied_force192_eval",
+            "gate": false,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192_eval/foundation_metrics.json",
+            "contact_evaluation_only": false,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 5
+          },
+          {
+            "job": "foundation_v22_joint192_mass097",
+            "gate": false,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/foundation_metrics.json",
+            "contact_evaluation_only": false,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 0
+          },
+          {
+            "job": "foundation_v22_joint192_mass103",
+            "gate": false,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass103/foundation_metrics.json",
+            "contact_evaluation_only": false,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 4
+          }
+        ],
+        "note": "Actual independent200Hz capability metrics required, never exit-code/reward gate"
+      }
+    },
+    {
+      "id": "rgbd_v24_C_left_paired",
+      "status": "DEFERRED_FOUNDATION_CAPABILITY",
+      "reason": {
+        "physical_evaluations": [
+          {
+            "job": "foundation_v22_joint_varied_force192_eval",
+            "gate": false,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192_eval/foundation_metrics.json",
+            "contact_evaluation_only": false,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 5
+          },
+          {
+            "job": "foundation_v22_joint192_mass097",
+            "gate": false,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/foundation_metrics.json",
+            "contact_evaluation_only": false,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 0
+          },
+          {
+            "job": "foundation_v22_joint192_mass103",
+            "gate": false,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass103/foundation_metrics.json",
+            "contact_evaluation_only": false,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 4
+          }
+        ],
+        "note": "Actual independent200Hz capability metrics required, never exit-code/reward gate"
+      }
+    },
+    {
+      "id": "rgbd_v23_left_pilot16",
+      "status": "DEFERRED_FOUNDATION_CAPABILITY",
+      "reason": {
+        "physical_evaluations": [
+          {
+            "job": "foundation_v22_joint_varied_force192_eval",
+            "gate": false,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192_eval/foundation_metrics.json",
+            "contact_evaluation_only": false,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 5
+          },
+          {
+            "job": "foundation_v22_joint192_mass097",
+            "gate": false,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/foundation_metrics.json",
+            "contact_evaluation_only": false,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 0
+          },
+          {
+            "job": "foundation_v22_joint192_mass103",
+            "gate": false,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass103/foundation_metrics.json",
+            "contact_evaluation_only": false,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 4
+          }
+        ],
+        "note": "Actual independent200Hz capability metrics required, never exit-code/reward gate"
+      }
+    },
+    {
+      "id": "rgbd_v23_left_pilot16_eval",
+      "status": "DEFERRED_FOUNDATION_CAPABILITY",
+      "reason": {
+        "physical_evaluations": [
+          {
+            "job": "foundation_v22_joint_varied_force192_eval",
+            "gate": false,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192_eval/foundation_metrics.json",
+            "contact_evaluation_only": false,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 5
+          },
+          {
+            "job": "foundation_v22_joint192_mass097",
+            "gate": false,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/foundation_metrics.json",
+            "contact_evaluation_only": false,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 0
+          },
+          {
+            "job": "foundation_v22_joint192_mass103",
+            "gate": false,
+            "metrics": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass103/foundation_metrics.json",
+            "contact_evaluation_only": false,
+            "criteria_sha256": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+            "passed": 4
+          }
+        ],
+        "note": "Actual independent200Hz capability metrics required, never exit-code/reward gate"
+      }
+    }
+  ],
+  "heldout_regression_summary": {
+    "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/summary.json",
+    "sha256": "8dfd6abad9ce2af60cf6de2a98674dde25248cdcb03b8555adaffd66191f3397",
+    "status": "TECHNICAL_STOP",
+    "failures": 1,
+    "actual_episode_results": [
+      {
+        "env": 0,
+        "policy_steps": 1780,
+        "time_s": 35.599998474121094,
+        "height": 0.800000011920929,
+        "pitch": -1.0957783460617065,
+        "pitch_right": -1.118379831314087,
+        "planned_reach_pitch": -1.0,
+        "technical_failure": "JOINT_VELOCITY",
+        "completed_motion_program": false,
+        "final_root": [
+          -0.14156951010227203,
+          -0.12547050416469574,
+          0.7513241171836853
+        ],
+        "lateral_error_m": 0.3371350169181824
+      }
+    ]
+  },
+  "original_contact_results": [
+    {
+      "job": "foundation_v26_original_contact_heavy_6302",
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v26_original_contact_heavy_6302/foundation_contact_result.json",
+      "sha256": "b99d399edd29a33d22688800716cc89dfd5fb4c08f76dcbf10138e85c33cd7f7",
+      "kind": "heavy",
+      "capabilities_passed": false,
+      "checks": {
+        "program_complete": false,
+        "safety": false,
+        "finite_samples": true,
+        "no_contact_comparison": false,
+        "actual_motor_response": false,
+        "real_contact_response": false,
+        "initial_hold": true,
+        "contact_hold": true,
+        "actual_probe_advance": true,
+        "stop": true,
+        "actual_retract": false,
+        "released_after_retract": false,
+        "post_retract_stability": false
+      },
+      "physical_error": "HAND_NEARFIELD_SPEED_LIMIT",
+      "failure_sample": {
+        "completed_physics_step": 5430,
+        "reason": "HAND_NEARFIELD_SPEED_LIMIT",
+        "plane_x_m": 0.72,
+        "hand_world_m": [
+          [
+            0.632246196269989,
+            0.038052815943956375,
+            1.0736476182937622
+          ],
+          [
+            0.6599494218826294,
+            -0.38468316197395325,
+            1.0648764371871948
+          ]
+        ],
+        "hand_velocity_mps": [
+          [
+            -0.20590557157993317,
+            0.17237408459186554,
+            0.027228333055973053
+          ],
+          [
+            -0.022413233295083046,
+            0.0627082958817482,
+            0.1081722304224968
+          ]
+        ],
+        "root_state": [
+          0.3046424090862274,
+          -0.18491347134113312,
+          0.7475308179855347,
+          0.9988885521888733,
+          0.012730089947581291,
+          -0.02183946594595909,
+          0.0397820770740509,
+          -0.09116702526807785,
+          -0.05648522451519966,
+          0.079191654920578,
+          0.21039442718029022,
+          -0.050474416464567184,
+          0.06115410849452019
+        ],
+        "q": [
+          -0.48733511567115784,
+          -0.404839426279068,
+          -0.01824253611266613,
+          -0.016311850398778915,
+          -0.026515740901231766,
+          -0.000796052860096097,
+          0.05388842523097992,
+          -0.032131876796483994,
+          0.017866607755422592,
+          1.1532156467437744,
+          0.7499731779098511,
+          -0.854878842830658,
+          -0.8647212982177734,
+          -0.5785684585571289,
+          -0.30095410346984863,
+          0.3458317816257477,
+          -0.36011800169944763,
+          0.0044177318923175335,
+          -0.02116795815527439,
+          0.18634165823459625,
+          -0.18865866959095,
+          0.3249983787536621,
+          0.34082016348838806,
+          -0.007950812578201294,
+          0.006025183945894241,
+          -0.04310397431254387,
+          -0.031141525134444237,
+          0.06861995160579681,
+          -0.062009140849113464
+        ],
+        "qdot": [
+          -0.3112108111381531,
+          0.17834453284740448,
+          0.362291544675827,
+          -0.37853652238845825,
+          -0.2107342779636383,
+          -0.13096573948860168,
+          0.4187236428260803,
+          -0.1307084560394287,
+          0.02312907762825489,
+          2.3681797981262207,
+          -0.5462475419044495,
+          0.17091190814971924,
+          -0.11105281859636307,
+          -2.3431527614593506,
+          0.4273698925971985,
+          0.0049497634172439575,
+          0.02402261458337307,
+          0.19866642355918884,
+          -0.12025338411331177,
+          0.46578094363212585,
+          0.028806252405047417,
+          0.13787510991096497,
+          0.07666043937206268,
+          0.20808616280555725,
+          0.03967040032148361,
+          0.24263621866703033,
+          -0.08695554733276367,
+          -0.008786291815340519,
+          -0.20829704403877258
+        ],
+        "q_cmd": [
+          -0.563772439956665,
+          -0.2603228688240051,
+          -0.0010847118683159351,
+          0.02063853293657303,
+          -0.28009942173957825,
+          -0.023367667570710182,
+          0.03682781010866165,
+          0.11773671209812164,
+          -0.017168190330266953,
+          1.192408561706543,
+          0.5975422859191895,
+          -0.9093247056007385,
+          -0.9280010461807251,
+          -0.6144176125526428,
+          -0.20649851858615875,
+          0.3883296251296997,
+          -0.36711645126342773,
+          0.007142506539821625,
+          -0.14019830524921417,
+          0.2362046092748642,
+          -0.1622539609670639,
+          0.298467755317688,
+          0.3159847855567932,
+          -2.1610409021377563e-05,
+          0.004946352913975716,
+          -0.11943023651838303,
+          -0.11566008627414703,
+          0.09516464173793793,
+          -0.04836675524711609
+        ]
+      },
+      "physical_response": {
+        "cloth_dx_peak_m": 0.08633100986480713,
+        "control_cloth_dx_peak_m": 0.020273804664611816,
+        "nearest_palm_node_m": 0.08634666353464127,
+        "deformation_and_proximity": false,
+        "interpretation": "Deformation/proximity plus motor response required; geometry alone is insufficient"
+      },
+      "native_failures": [
+        {
+          "env": 0,
+          "policy_steps": 1358,
+          "time_s": 27.15999984741211,
+          "height": 0.800000011920929,
+          "pitch": -0.8698312044143677,
+          "pitch_right": -0.88701993227005,
+          "planned_reach_pitch": -1.0,
+          "technical_failure": "HAND_NEARFIELD_SPEED_LIMIT",
+          "completed_motion_program": false,
+          "final_root": [
+            0.3046424090862274,
+            -0.18491347134113312,
+            0.7475308179855347
+          ],
+          "lateral_error_m": 0.18491347134113312
+        }
+      ],
+      "stop_reason": "PROBE_DISTANCE_OR_TIME_BOUND"
+    },
+    {
+      "job": "foundation_v26_original_contact_normal_6300",
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v26_original_contact_normal_6300/foundation_contact_result.json",
+      "sha256": "f7ef91470b7da53b2dc497e09c367cad106b1301e7c45738c4ad31b0c01851f9",
+      "kind": "normal",
+      "capabilities_passed": false,
+      "checks": {
+        "program_complete": false,
+        "safety": false,
+        "finite_samples": true,
+        "no_contact_comparison": false,
+        "actual_motor_response": false,
+        "real_contact_response": false,
+        "initial_hold": true,
+        "contact_hold": true,
+        "actual_probe_advance": true,
+        "stop": true,
+        "actual_retract": false,
+        "released_after_retract": false,
+        "post_retract_stability": false
+      },
+      "physical_error": "HAND_NEARFIELD_SPEED_LIMIT",
+      "failure_sample": {
+        "completed_physics_step": 5422,
+        "reason": "HAND_NEARFIELD_SPEED_LIMIT",
+        "plane_x_m": 0.72,
+        "hand_world_m": [
+          [
+            0.6347165703773499,
+            0.028933532536029816,
+            1.0690979957580566
+          ],
+          [
+            0.6515928506851196,
+            -0.39255523681640625,
+            1.063938856124878
+          ]
+        ],
+        "hand_velocity_mps": [
+          [
+            -0.20296524465084076,
+            0.08428756892681122,
+            0.14777804911136627
+          ],
+          [
+            -0.0291836429387331,
+            0.030596723780035973,
+            0.1301073580980301
+          ]
+        ],
+        "root_state": [
+          0.3012649416923523,
+          -0.18492378294467926,
+          0.7473046183586121,
+          0.9992479681968689,
+          0.009545582346618176,
+          -0.022934583947062492,
+          0.029770761728286743,
+          -0.06783728301525116,
+          -0.04479101672768593,
+          0.07279007881879807,
+          0.25056323409080505,
+          -0.24432764947414398,
+          0.07780624181032181
+        ],
+        "q": [
+          -0.5031805038452148,
+          -0.3673221170902252,
+          -0.020381717011332512,
+          -0.01169359590858221,
+          -0.025148382410407066,
+          0.0009211452561430633,
+          0.03991371765732765,
+          -0.04008226841688156,
+          0.021133217960596085,
+          1.1132009029388428,
+          0.7620728015899658,
+          -0.8490815758705139,
+          -0.8584960103034973,
+          -0.531642496585846,
+          -0.3486787974834442,
+          0.33782958984375,
+          -0.36089158058166504,
+          -0.0005230180686339736,
+          -0.0193831454962492,
+          0.1769494116306305,
+          -0.19317825138568878,
+          0.3242195248603821,
+          0.3384835422039032,
+          -0.008984374813735485,
+          0.006352088879793882,
+          -0.04485459625720978,
+          -0.03616032376885414,
+          0.07292452454566956,
+          -0.05879557877779007
+        ],
+        "qdot": [
+          -0.2259325236082077,
+          0.35316166281700134,
+          0.2258058488368988,
+          -0.4979393482208252,
+          -0.19036100804805756,
+          -0.1560826152563095,
+          0.42503201961517334,
+          0.002304671099409461,
+          0.22982333600521088,
+          4.085815906524658,
+          -0.4032052159309387,
+          0.00582358380779624,
+          -0.2708311378955841,
+          -2.9673643112182617,
+          0.34109535813331604,
+          0.3067513406276703,
+          -0.006617446430027485,
+          0.034476958215236664,
+          -0.03759796544909477,
+          0.06981070339679718,
+          0.03239788860082626,
+          -0.0939646065235138,
+          0.1415124535560608,
+          0.1356467306613922,
+          0.19053208827972412,
+          0.023213837295770645,
+          -0.0333348773419857,
+          -0.057451989501714706,
+          -0.09565229713916779
+        ],
+        "q_cmd": [
+          -0.6221264004707336,
+          -0.21417739987373352,
+          -0.0001169857569038868,
+          0.01647048443555832,
+          -0.30797916650772095,
+          -0.022157713770866394,
+          0.030819466337561607,
+          0.11465854197740555,
+          -0.004663821309804916,
+          1.1802585124969482,
+          0.5937830209732056,
+          -0.9081177115440369,
+          -0.9420966506004333,
+          -0.5829440951347351,
+          -0.23190619051456451,
+          0.3981127142906189,
+          -0.3690718412399292,
+          0.0007897671312093735,
+          -0.13516029715538025,
+          0.24716097116470337,
+          -0.15886248648166656,
+          0.296370267868042,
+          0.3066876232624054,
+          -0.0063784681260585785,
+          0.011992910876870155,
+          -0.11956468224525452,
+          -0.1460527926683426,
+          0.11507394909858704,
+          -0.03818783164024353
+        ]
+      },
+      "physical_response": {
+        "cloth_dx_peak_m": 0.09379583597183228,
+        "control_cloth_dx_peak_m": 0.02471071481704712,
+        "nearest_palm_node_m": 0.08641370385885239,
+        "deformation_and_proximity": false,
+        "interpretation": "Deformation/proximity plus motor response required; geometry alone is insufficient"
+      },
+      "native_failures": [
+        {
+          "env": 0,
+          "policy_steps": 1356,
+          "time_s": 27.119998931884766,
+          "height": 0.800000011920929,
+          "pitch": -0.8698312044143677,
+          "pitch_right": -0.88701993227005,
+          "planned_reach_pitch": -1.0,
+          "technical_failure": "HAND_NEARFIELD_SPEED_LIMIT",
+          "completed_motion_program": false,
+          "final_root": [
+            0.3012649416923523,
+            -0.18492378294467926,
+            0.7473046183586121
+          ],
+          "lateral_error_m": 0.18492378294467926
+        }
+      ],
+      "stop_reason": "PROBE_DISTANCE_OR_TIME_BOUND"
+    },
+    {
+      "job": "foundation_v26_original_contact_normal_6301",
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v26_original_contact_normal_6301/foundation_contact_result.json",
+      "sha256": "5fe5e4dbb37b4f7b95e09c496b85811b94090dd39c11873e92fb3f315c4ec704",
+      "kind": "normal",
+      "capabilities_passed": false,
+      "checks": {
+        "program_complete": false,
+        "safety": false,
+        "finite_samples": true,
+        "no_contact_comparison": false,
+        "actual_motor_response": false,
+        "real_contact_response": false,
+        "initial_hold": true,
+        "contact_hold": true,
+        "actual_probe_advance": true,
+        "stop": true,
+        "actual_retract": false,
+        "released_after_retract": false,
+        "post_retract_stability": false
+      },
+      "physical_error": "HAND_NEARFIELD_SPEED_LIMIT",
+      "failure_sample": {
+        "completed_physics_step": 5422,
+        "reason": "HAND_NEARFIELD_SPEED_LIMIT",
+        "plane_x_m": 0.72,
+        "hand_world_m": [
+          [
+            0.6323081851005554,
+            0.05310499668121338,
+            1.0718196630477905
+          ],
+          [
+            0.6585627794265747,
+            -0.3662347197532654,
+            1.067693829536438
+          ]
+        ],
+        "hand_velocity_mps": [
+          [
+            -0.20791080594062805,
+            0.07349187880754471,
+            0.1533719003200531
+          ],
+          [
+            -0.035324666649103165,
+            -0.01789986900985241,
+            0.11351671069860458
+          ]
+        ],
+        "root_state": [
+          0.3039819896221161,
+          -0.1680043786764145,
+          0.7488241791725159,
+          0.9988648295402527,
+          0.010628219693899155,
+          -0.019673798233270645,
+          0.04205824062228203,
+          -0.061657801270484924,
+          -0.05005454644560814,
+          0.07471496611833572,
+          0.27644968032836914,
+          -0.3890410363674164,
+          0.11687096208333969
+        ],
+        "q": [
+          -0.4856036901473999,
+          -0.3767651617527008,
+          -0.021639686077833176,
+          -0.008409569971263409,
+          -0.028756584972143173,
+          -0.0013866301160305738,
+          0.040947865694761276,
+          -0.036389756947755814,
+          0.012473574839532375,
+          1.0781668424606323,
+          0.7483394742012024,
+          -0.8511545062065125,
+          -0.8612217903137207,
+          -0.5205743312835693,
+          -0.3317829370498657,
+          0.33741986751556396,
+          -0.3612735867500305,
+          0.00010300640860805288,
+          -0.01599627546966076,
+          0.175920307636261,
+          -0.1890985369682312,
+          0.32428252696990967,
+          0.3376910984516144,
+          -0.008615021593868732,
+          0.006701681297272444,
+          -0.04255203902721405,
+          -0.03992293402552605,
+          0.07269131392240524,
+          -0.05858052894473076
+        ],
+        "qdot": [
+          -0.2764630615711212,
+          0.5527201294898987,
+          0.19366887211799622,
+          -0.530448317527771,
+          -0.2058068811893463,
+          -0.17460976541042328,
+          0.43154117465019226,
+          0.032310113310813904,
+          0.4402039647102356,
+          4.93358850479126,
+          -0.41213658452033997,
+          -0.049825672060251236,
+          -0.2439824491739273,
+          -3.4221904277801514,
+          0.2563081383705139,
+          0.3857126235961914,
+          -0.03240986913442612,
+          -0.03639347851276398,
+          -0.005763568915426731,
+          -0.023459915071725845,
+          -0.15794886648654938,
+          -0.09681834280490875,
+          0.10399322956800461,
+          0.06105458736419678,
+          0.14641422033309937,
+          -0.002906575333327055,
+          0.033269889652729034,
+          0.00265306094661355,
+          -0.03183934837579727
+        ],
+        "q_cmd": [
+          -0.623944878578186,
+          -0.20157268643379211,
+          -8.357921615242958e-05,
+          0.01043950766324997,
+          -0.31127744913101196,
+          -0.02501339465379715,
+          0.036766573786735535,
+          0.12329486757516861,
+          -0.009070693515241146,
+          1.1642005443572998,
+          0.585091233253479,
+          -0.9089800119400024,
+          -0.9457033276557922,
+          -0.5797867774963379,
+          -0.20557720959186554,
+          0.40410226583480835,
+          -0.36897942423820496,
+          0.0008753743022680283,
+          -0.12673424184322357,
+          0.2548809051513672,
+          -0.15857547521591187,
+          0.2962278723716736,
+          0.30626386404037476,
+          -0.009315121918916702,
+          0.010791974142193794,
+          -0.12625031173229218,
+          -0.1351473182439804,
+          0.12432318180799484,
+          -0.03580796718597412
+        ]
+      },
+      "physical_response": {
+        "cloth_dx_peak_m": 0.1084776520729065,
+        "control_cloth_dx_peak_m": 0.02626138925552368,
+        "nearest_palm_node_m": 0.08771413564682007,
+        "deformation_and_proximity": false,
+        "interpretation": "Deformation/proximity plus motor response required; geometry alone is insufficient"
+      },
+      "native_failures": [
+        {
+          "env": 0,
+          "policy_steps": 1356,
+          "time_s": 27.119998931884766,
+          "height": 0.800000011920929,
+          "pitch": -0.8698312044143677,
+          "pitch_right": -0.88701993227005,
+          "planned_reach_pitch": -1.0,
+          "technical_failure": "HAND_NEARFIELD_SPEED_LIMIT",
+          "completed_motion_program": false,
+          "final_root": [
+            0.3039819896221161,
+            -0.1680043786764145,
+            0.7488241791725159
+          ],
+          "lateral_error_m": 0.1680043786764145
+        }
+      ],
+      "stop_reason": "PROBE_DISTANCE_OR_TIME_BOUND"
+    },
+    {
+      "job": "foundation_v26_original_contact_rigid_6303",
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v26_original_contact_rigid_6303/foundation_contact_result.json",
+      "sha256": "3625b74de9b343000570bfde882d707043d95e239f7d25a832fb2b237735b2f5",
+      "kind": "rigid",
+      "capabilities_passed": false,
+      "checks": {
+        "program_complete": false,
+        "safety": false,
+        "finite_samples": true,
+        "no_contact_comparison": false,
+        "actual_motor_response": false,
+        "real_contact_response": false,
+        "initial_hold": false,
+        "contact_hold": false,
+        "actual_probe_advance": false,
+        "stop": false,
+        "actual_retract": false,
+        "released_after_retract": false,
+        "post_retract_stability": false
+      },
+      "physical_error": "HAND_NEARFIELD_SPEED_LIMIT",
+      "failure_sample": {
+        "completed_physics_step": 10,
+        "reason": "HAND_NEARFIELD_SPEED_LIMIT",
+        "plane_x_m": 0.72,
+        "hand_world_m": [
+          [
+            0.6028894186019897,
+            0.10712076723575592,
+            1.0573575496673584
+          ],
+          [
+            0.578050971031189,
+            -0.16906970739364624,
+            1.0539042949676514
+          ]
+        ],
+        "hand_velocity_mps": [
+          [
+            -0.20257343351840973,
+            0.08954442292451859,
+            -0.0480627715587616
+          ],
+          [
+            -0.0407995842397213,
+            0.059128537774086,
+            0.10715635865926743
+          ]
+        ],
+        "root_state": [
+          0.22518321871757507,
+          0.00028756787651218474,
+          0.7546714544296265,
+          0.9991211295127869,
+          8.936531230574474e-05,
+          0.012267534621059895,
+          -0.04008123651146889,
+          -0.12868312001228333,
+          -0.0029486841522157192,
+          -0.016596559435129166,
+          0.07225281745195389,
+          -0.11355385184288025,
+          0.12256205826997757
+        ],
+        "q": [
+          -0.4412951171398163,
+          -0.35626423358917236,
+          -0.018895136192440987,
+          0.03906033933162689,
+          -0.04224250093102455,
+          -0.007571181748062372,
+          0.048862308263778687,
+          -0.05361289530992508,
+          -0.019729314371943474,
+          0.6537549495697021,
+          0.6865383386611938,
+          -0.9146169424057007,
+          -0.9145051836967468,
+          -0.2358362376689911,
+          -0.3531608283519745,
+          0.23744265735149384,
+          -0.23750188946723938,
+          -0.0042828707955777645,
+          0.01165612693876028,
+          0.04470904543995857,
+          -0.01237372774630785,
+          0.38618576526641846,
+          0.4028002619743347,
+          -0.058067966252565384,
+          0.0185861773788929,
+          -0.07198172062635422,
+          -0.055491138249635696,
+          -0.11606599390506744,
+          0.08805385231971741
+        ],
+        "qdot": [
+          -0.09536954760551453,
+          -0.19284647703170776,
+          0.3948177397251129,
+          -0.11269967257976532,
+          -0.08990518748760223,
+          -0.1659909188747406,
+          -0.009894970804452896,
+          0.017498396337032318,
+          -0.18106599152088165,
+          -0.09176815301179886,
+          0.23085540533065796,
+          -0.17057454586029053,
+          -0.35096991062164307,
+          0.29196876287460327,
+          0.08195272088050842,
+          0.3049798309803009,
+          -0.26280391216278076,
+          0.01675458438694477,
+          -0.01998438686132431,
+          -0.9142873287200928,
+          -0.1884923130273819,
+          1.376544713973999,
+          0.30454856157302856,
+          3.7944512367248535,
+          -0.7687044739723206,
+          -1.5012261867523193,
+          1.2711724042892456,
+          0.04597330093383789,
+          -0.6753956079483032
+        ],
+        "q_cmd": [
+          -0.2165786623954773,
+          -0.4635811746120453,
+          -0.0257810577750206,
+          0.016630694270133972,
+          -0.008685551583766937,
+          -0.00490699615329504,
+          0.049087539315223694,
+          -0.09659874439239502,
+          -0.08323922008275986,
+          0.6042989492416382,
+          0.5842963457107544,
+          -1.060123324394226,
+          -1.0461875200271606,
+          -0.32801514863967896,
+          -0.4230771064758301,
+          0.23852474987506866,
+          -0.24218504130840302,
+          -0.01635625585913658,
+          0.047068919986486435,
+          0.029115784913301468,
+          -0.03318892419338226,
+          0.36670002341270447,
+          0.3614751398563385,
+          -0.04131606966257095,
+          -0.04186822474002838,
+          -0.05272417142987251,
+          -0.08263364434242249,
+          0.07262565195560455,
+          -0.041293613612651825
+        ]
+      },
+      "physical_response": {
+        "native_hand_board_contact": false,
+        "rigid_hold_obstruction": false
+      },
+      "native_failures": [
+        {
+          "env": 0,
+          "policy_steps": 3,
+          "time_s": 0.05999999865889549,
+          "height": 0.800000011920929,
+          "pitch": -0.9909999370574951,
+          "pitch_right": -0.9909999370574951,
+          "planned_reach_pitch": -1.0,
+          "technical_failure": "HAND_NEARFIELD_SPEED_LIMIT",
+          "completed_motion_program": false,
+          "final_root": [
+            0.22518321871757507,
+            0.00028756787651218474,
+            0.7546714544296265
+          ],
+          "lateral_error_m": -0.00028756787651218474
+        }
+      ],
+      "stop_reason": null
+    }
+  ],
+  "source_snapshot": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue_sources_v23",
+  "historical_dirty_scene_hash_changes": [],
+  "stage1_certified": false,
+  "stage2_certified": false,
+  "remaining_native_launches": 6,
+  "remaining_training_updates": 54
+}

@@ -1,0 +1,80 @@
+{
+  "schema": "SIM5090_REPLACEABLE_SIM_RGBD_V2",
+  "hardware_calibration_provided": false,
+  "description": "Replaceable ideal pinhole simulation ONLY. Focal8mm/aperture24mm selected for near-field edge visibility; no actual hardware calibration available.",
+  "parent_link": "torso_link",
+  "position_link_m": [
+    0.08,
+    0.0,
+    0.22
+  ],
+  "orientation_world_convention_wxyz": [
+    0.98480775,
+    0.0,
+    0.17364818,
+    0.0
+  ],
+  "width": 640,
+  "height": 480,
+  "focal_length_mm": 8.0,
+  "horizontal_aperture_mm": 24.0,
+  "clipping_range_m": [
+    0.1,
+    8.0
+  ],
+  "update_hz": 10,
+  "max_target_age_s": 0.3,
+  "grounding_dino_local_path": "/home/ivy/curtein/round4070-g-5090/external_inputs/rgbd_models_v1/grounding_dino_tiny",
+  "sam_local_path": "/home/ivy/curtein/round4070-g-5090/external_inputs/rgbd_models_v1/sam_vit_base",
+  "python_overlay_path": "/home/ivy/curtein/round4070-g-5090/external_inputs/vision_python_overlay_v1",
+  "vision_device": "cuda:0",
+  "initial_image_box": null,
+  "mask_fallback": "Explicit image-only box plus GrabCut. Missing detector/box stops motion; no scene-geometry fallback.",
+  "swept_width_m": 0.76,
+  "candidate_margin_m": 0.05,
+  "edge_inset_m": 0.075,
+  "stage1_gate_report": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/stage1_foundation_v23_gate.json",
+  "stage1_gate_contract": "Requires stage1_passed=true, checkpoint_sha256 matching --checkpoint and independent_physical_evaluations; current Stage1 NOT passed.",
+  "stand_off_m": 0.4,
+  "hand_height_root_m": 0.37,
+  "max_uncertainty_m": 0.05,
+  "body_goal_tolerance_m": 0.025,
+  "hand_reach_bounds_root_m": [
+    [
+      [
+        0.2,
+        -0.12,
+        0.15
+      ],
+      [
+        0.5,
+        0.5,
+        0.55
+      ]
+    ],
+    [
+      [
+        0.2,
+        -0.5,
+        0.15
+      ],
+      [
+        0.5,
+        0.12,
+        0.55
+      ]
+    ]
+  ],
+  "reachability_note": "Provisional necessary workspace boxes, not certified IK. At least one hand must reach the inset point after standing; uncertainty shrinks each box.",
+  "extrinsic_source": "Encoder FK from --foundation-bank URDF and configured torso mount; ROS optical backprojection. No measured world poses.",
+  "odometry": "Planar stationary lowest-foot encoder FK plus IMU yaw; no simulator root pose/velocity. Growing drift budget gates targets.",
+  "approach_reference": "Canonical40cm/.40m/.37m reference from bankV1/V2, .15rad/s slew; no timed per-hand opening.",
+  "opening_metric": "Privileged conservative2cm YZ union raster of actual native cloth triangles overALLx plus1cell dilation. Shaping only; true native all-body pass/safety remains authoritative.",
+  "initial_boundary": "First visible RGBD estimate frozen in per-episode odometry frame; deformed edges only guide operation.",
+  "evidence": "Every acquired RGBD frame, including invalid frames, saves lossless NPZ RGB/depth/mask/K/FK calibration and RGB/depth PNGs.",
+  "initial_stand_off_m": 0.65,
+  "model_asset_manifest_sha256": "9dfb5137386065ae0952806b4751158715642f9487e41adec7e85633e791d072",
+  "nominal_horizontal_fov_deg": 112.61986494804043,
+  "native_camera_initialization_verified": false,
+  "missing_hardware_requirements": "Actual camera mount,intrinsics,extrinsics,FOV,distortion,latency and depth noise not provided. These settings do not establish deployability."
+}

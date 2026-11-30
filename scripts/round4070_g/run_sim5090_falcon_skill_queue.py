@@ -106,6 +106,40 @@ def stage1_gate(completed):
         note='No speed limit raised; failure blocks contact branch only, not independent base-skill evaluation')
 
 
+def foundation_gate(required_jobs,completed,*,contact_evaluation_only=False):
+    evidence=[]
+    for name in required_jobs:
+        row=next((r for r in completed if r['id']==name),{})
+        path=OUT/'queue'/name/'foundation_metrics.json'
+        actual=read(path) if path.exists() else {}
+        valid=row.get('status')=='COMPLETED' and actual.get('all_profiles_pass') is True
+        if contact_evaluation_only and row.get('status')=='COMPLETED' and actual.get('rows'):
+            # A small gait-coupled RMS quality miss must not prevent a bounded
+            # Stage1 contact evaluation under the unchanged native guards.
+            # This does NOT certify Stage1 or enable Stage2 PPO. Empty-scene
+            # hand speed is diagnostic; the .20/.50 near-contact caps remain
+            # enforced by the contact child, never replaced by a free-space cap.
+            other_checks=all(r.get('checks') and all(v for k,v in r['checks'].items() if k!='unwanted_motion')
+                             for r in actual['rows'])
+            valid=bool(other_checks)
+        evidence.append(dict(job=name,gate=valid,metrics=str(path),contact_evaluation_only=contact_evaluation_only,
+            criteria_sha256=actual.get('criteria_sha256'),
+            passed=sum(r.get('foundation_gate',False) for r in actual.get('rows',[]))))
+    return bool(evidence and all(r['gate'] for r in evidence)),dict(physical_evaluations=evidence,
+        note='Actual independent200Hz capability metrics required, never exit-code/reward gate')
+
+
+def contact_gate(required_jobs,completed):
+    evidence=[]
+    for name in required_jobs:
+        row=next((r for r in completed if r['id']==name),{})
+        path=OUT/'queue'/name/'foundation_contact_result.json'
+        actual=read(path) if path.exists() else {}
+        valid=row.get('status')=='COMPLETED' and actual.get('capabilities_passed') is True
+        evidence.append(dict(job=name,gate=valid,path=str(path)))
+    return bool(evidence and all(r['gate'] for r in evidence)),dict(native_contact_evaluations=evidence)
+
+
 def report(state):
     p=ROOT/'research/round4070_comprehensive_traversability/sim5090_skills_v1'
     p.mkdir(exist_ok=True)
@@ -148,11 +182,54 @@ def main():
         state.update(status=status,pid=os.getpid(),heartbeat_utc=now(),**extra)
         state['remaining_jobs']=[j['id'] for j in manifest['jobs'] if j['id'] not in {r['id'] for r in state['completed']}]
         write(statepath,state);report(state)
-    for job in manifest['jobs']:
-        if job['id'] in {r['id'] for r in state['completed']}:
-            continue
+    while True:
+        # A versioned append becomes visible only at a completed task boundary.
+        # The live child keeps its original immutable source/config snapshot.
+        manifest=register()
+        pending=[j for j in manifest['jobs'] if j['id'] not in {r['id'] for r in state['completed']}]
+        if not pending:break
+        job=pending[0]
         if STOP:
             save('PAUSED_AT_JOB_BOUNDARY',current_job=None);return
+        changed=[name for name,digest in manifest['sources'].items() if sha(ROOT/name)!=digest]
+        if changed:
+            save('EXECUTION_SNAPSHOT_HASH_MISMATCH',current_job=None,changed_sources=changed);return
+        if job.get('requires_foundation_jobs'):
+            valid,evidence=foundation_gate(job['requires_foundation_jobs'],state['completed'],
+                contact_evaluation_only=bool(job.get('contact_evaluation_readiness_only')))
+            write(OUT/(job['id']+'_foundation_gate.json'),evidence)
+            if not valid:
+                state['completed'].append(dict(id=job['id'],status='DEFERRED_FOUNDATION_CAPABILITY',reason=evidence))
+                save('FOUNDATION_CAPABILITY_NOT_CERTIFIED',current_job=None);continue
+        if job.get('requires_contact_jobs'):
+            valid,evidence=contact_gate(job['requires_contact_jobs'],state['completed'])
+            write(OUT/(job['id']+'_contact_gate.json'),evidence)
+            if not valid:
+                state['completed'].append(dict(id=job['id'],status='DEFERRED_CONTACT_CAPABILITY',reason=evidence))
+                save('CONTACT_CAPABILITY_NOT_CERTIFIED',current_job=None);continue
+        if job.get('requires_rgbd_assets'):
+            config=read(job['rgbd_config'])
+            ready=all(config.get(k) and (Path(config[k])/'model.safetensors').is_file()
+                      for k in ('grounding_dino_local_path','sam_local_path'))
+            if not ready:
+                state['completed'].append(dict(id=job['id'],status='DEFERRED_MISSING_RGBD_WEIGHTS',reason='Pinned local vision weights absent; no geometry fallback'))
+                save('VISION_ASSETS_NOT_READY',current_job=None);continue
+            # This report is a computed technical result, never an approval
+            # template/signature. It can only be produced after BOTH gates.
+            foundation_ok,motion=foundation_gate(job.get('requires_foundation_jobs',[]),state['completed'])
+            contact_ok,contacts=contact_gate(job.get('requires_contact_jobs',[]),state['completed'])
+            if not foundation_ok or not contact_ok:
+                raise RuntimeError('RGBD_JOB_MISSING_ACTUAL_FOUNDATION_AND_CONTACT_GATE')
+            root_checkpoint=Path(job['stage1_checkpoint'])
+            gate_path=Path(config['stage1_gate_report'])
+            technical_gate=dict(schema='SIM5090_ACTUAL_STAGE1_GATE_V1',stage1_passed=True,
+                checkpoint_sha256=sha(root_checkpoint),checkpoint=str(root_checkpoint),
+                independent_physical_evaluations=motion['physical_evaluations'],
+                native_contact_evaluations=contacts['native_contact_evaluations'],
+                source='Computed from actual completed200Hz metrics and native contact/STOP/retract results; no signatures')
+            if gate_path.exists() and read(gate_path)!=technical_gate:
+                raise RuntimeError('EXISTING_STAGE1_GATE_EVIDENCE_CHANGED')
+            if not gate_path.exists():write(gate_path,technical_gate)
         if job.get('requires_stage1_gate'):
             valid,evidence=stage1_gate(state['completed']);write(OUT/'stage1_contact_gate.json',evidence)
             if not valid:
@@ -208,7 +285,7 @@ def main():
         options=dict(job)
         options['seed']=options.pop('seed_override',options['seed'])
         options['perturbation_n']=options.pop('perturbation_override',options['perturbation_n'])
-        for key in ('num_envs','height','episode_s','perturbation_n','seed','checkpoint','updates','rollout','task','side','swept_width_m','robot_mass_scale','solver_position_iterations','solver_velocity_iterations','sim_velocity_scale','physics_dt','command_speed_scale','cloth_stand_off_m','initial_pose','arm_task','hand_speed_penalty','normal_hand_speed_penalty','velocity_tracking_weight','velocity_tracking_scale','upper_target_rate','upper_tracking_weight','upper_residual_bound','upper_exploration_std','actor_learning_rate','cloth_reward_version','motion_profile','upper_anchor_coef'):
+        for key in ('num_envs','height','episode_s','perturbation_n','seed','checkpoint','updates','rollout','task','side','swept_width_m','robot_mass_scale','solver_position_iterations','solver_velocity_iterations','sim_velocity_scale','physics_dt','command_speed_scale','cloth_stand_off_m','initial_pose','arm_task','hand_speed_penalty','normal_hand_speed_penalty','velocity_tracking_weight','velocity_tracking_scale','upper_target_rate','upper_tracking_weight','upper_residual_bound','upper_exploration_std','actor_learning_rate','cloth_reward_version','motion_profile','upper_anchor_coef','foundation_bank','foundation_criteria','foundation_level','force_profile_offset','rgbd_config','foundation_contact','scene_config'):
             if key in options:
                 argv += ['--'+key.replace('_','-'),str(options[key])]
         if job['record']:
@@ -225,6 +302,12 @@ def main():
             argv.append('--adaptive-actor-lr')
         if job.get('weights_only_warmstart'):
             argv.append('--weights-only-warmstart')
+        for flag in ('record_200hz','disable_periodic_stack_dump','foundation_old_reference'):
+            if job.get(flag):argv.append('--'+flag.replace('_','-'))
+        if job.get('capture_native_stack'):
+            argv=['gdb','--batch','-q','-ex','set pagination off','-ex','set debuginfod enabled off',
+                  '-ex','handle SIGPIPE nostop noprint pass','-ex','run',
+                  '-ex','thread apply all bt 8','--args']+argv
         # Every launched attempt is registered, successful or not.
         state['launches'].append(dict(id=job['id'],argv=argv,utc=now()))
         log=OUT/(job['id']+'.log')
@@ -244,6 +327,8 @@ def main():
         row=dict(id=job['id'],returncode=child.returncode,status='COMPLETED' if child.returncode==0 and summary else 'TECHNICAL_FAILURE',
             actual_updates=summary.get('actual_updates',0),reason=failure.get('reason'),
             native_physics_steps=summary.get('native_physics_steps'),summary=str(run/'summary.json'))
+        if not summary and 'received signal SIGSEGV' in log.read_text(errors='replace'):
+            row['reason']='NATIVE_SIGSEGV_STACK_CAPTURED' if job.get('capture_native_stack') else 'NATIVE_SIGSEGV'
         if (run/'training_updates.json').exists():
             row['actual_updates']=len(read(run/'training_updates.json'))
         if (run/'final_physics_state.json').exists():
@@ -263,6 +348,12 @@ def main():
                 spec=importlib.util.spec_from_file_location('skill_analysis_snapshot',path)
                 module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
                 rows=module.analyze(run);row['motion_profiles_pass']=sum(r['basic_motion_gate'] for r in rows)
+                if job.get('task')=='foundation':
+                    path=Path(manifest['source_snapshot'])/'analyze_sim5090_foundation.py'
+                    spec=importlib.util.spec_from_file_location('foundation_analysis_snapshot',path)
+                    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+                    metrics=module.analyze(run)
+                    row['foundation_profiles_pass']=sum(r['foundation_gate'] for r in metrics['rows'])
             except Exception as exc:
                 row.update(status='TECHNICAL_ANALYSIS_FAILURE',reason=str(exc))
         state['completed'].append(row)

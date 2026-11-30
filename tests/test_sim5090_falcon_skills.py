@@ -11,6 +11,46 @@ sys.path.insert(0, str(ROOT/'scripts/round4070_g'))
 from sim5090_falcon_skill_model import FalconSkillActor, candidate_offset, freeze_locomotion_actor
 
 
+def test_rgbd_command_expansion_preserves_frozen_actor_before_learning():
+    from sim5090_falcon_skill_model import expand_condition_input
+    torch.manual_seed(102)
+    actor=FalconSkillActor();obs=torch.randn(6,575)
+    with torch.no_grad():expected=actor(obs).clone()
+    expand_condition_input(actor,21)
+    with torch.no_grad():actual=actor(torch.cat((obs,torch.randn(6,21)),1))
+    torch.testing.assert_close(actual,expected,atol=1e-7,rtol=1e-6)
+
+
+def test_stage2_requires_actual_capability_not_successful_process(tmp_path,monkeypatch):
+    import json
+    import run_sim5090_falcon_skill_queue as queue
+    monkeypatch.setattr(queue,'OUT',tmp_path)
+    path=tmp_path/'queue'/'heldout';path.mkdir(parents=True)
+    records=[dict(id='heldout',status='COMPLETED')]
+    (path/'foundation_metrics.json').write_text(json.dumps(dict(all_profiles_pass=False,rows=[dict(foundation_gate=False)])))
+    assert not queue.foundation_gate(['heldout'],records)[0]
+    (path/'foundation_metrics.json').write_text(json.dumps(dict(all_profiles_pass=True,rows=[dict(foundation_gate=True)])))
+    assert queue.foundation_gate(['heldout'],records)[0]
+    assert not queue.foundation_gate(['absent'],records)[0]
+
+
+def test_contact_readiness_does_not_relabel_quality_or_open_stage2(tmp_path,monkeypatch):
+    import json
+    import run_sim5090_falcon_skill_queue as queue
+    monkeypatch.setattr(queue,'OUT',tmp_path)
+    p=tmp_path/'queue'/'evaluation';p.mkdir(parents=True)
+    result=dict(all_profiles_pass=False,rows=[dict(foundation_gate=False,checks=dict(completed=True,reach=True,unwanted_motion=False))])
+    (p/'foundation_metrics.json').write_text(json.dumps(result))
+    (p/'hand_motion_audit.json').write_text(json.dumps(dict(every_physics_step=True,peaks_per_env_norm_and_world_x_mps=[[.49,.27]])))
+    completed=[dict(id='evaluation',status='COMPLETED')]
+    assert queue.foundation_gate(['evaluation'],completed,contact_evaluation_only=True)[0]
+    assert not queue.foundation_gate(['evaluation'],completed)[0]
+    assert json.loads((p/'foundation_metrics.json').read_text())==result
+    result['rows'][0]['checks']['reach']=False
+    (p/'foundation_metrics.json').write_text(json.dumps(result))
+    assert not queue.foundation_gate(['evaluation'],completed,contact_evaluation_only=True)[0]
+
+
 def test_oversized_ppo_step_restores_actor_and_adam_before_native_rollout():
     from sim5090_falcon_skill_model import bounded_actor_step
     torch.manual_seed(7)
