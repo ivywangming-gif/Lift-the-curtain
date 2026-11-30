@@ -61,6 +61,7 @@ class CPUStandingProbe(probe.StandingProbeSkills):
         self.stable_duration, self.fresh_duration, self.approach_resumes = 0., 0., 0
         self.test_error = self.probe_origin = self.probe_end_reference = self.blocked_upper = None
         self.blocked_each = np.zeros(2, dtype=bool)
+        self.budget_stop_each = np.zeros(2, dtype=bool)
         self.response_duration = np.zeros(2)
         self.age = torch.tensor([1000])
         self.terminal = False
@@ -116,6 +117,34 @@ def test_latest_invalid_frame_stops_despite_recent_previous_valid_goal(task, mon
     assert torch.count_nonzero(task.docking_commands()) == 0
     assert not task.walk.any() and task.phase == 'brake'
     assert task.test_error is None
+
+
+def test_encoder_retreat_preserves_quiet_pd_support_bias(task,monkeypatch):
+    import sim5090_standing_retract
+    monkeypatch.setattr(sim5090_standing_retract,'retreat_increment',lambda *args:(np.zeros(7),np.array([.4,.2,.35])))
+    task.protocol=dict(controlled_load_release=True,encoder_cartesian_retract=True)
+    task.phase='retract';task.args.upper_target_rate=.15;task.args.upper_residual_bound=.2
+    task.current_policy_action=torch.zeros(1,29)
+    task.encoder_quiet_pd_bias=torch.full((14,),.03)
+    task.target[:,15:]=.03
+    result=task.constrain_upper_targets(torch.zeros(1,29))
+    assert torch.allclose(result[0,15:],torch.full((14,),.03))
+
+
+def test_blocked_hand_pd_target_unloads_despite_actor_residual_change(task):
+    task.protocol['controlled_load_release']=True
+    task.phase='extend';task.blocked_each[:]=[True,False]
+    task.blocked_upper=task.upper[0].clone()
+    task.current_policy_action=torch.full((1,29),.48)
+    task.args.upper_residual_bound=.12
+    task.target[0,15:22]=.25
+    proposal=task.target.clone();proposal[0,15:]=.255
+    result=task.constrain_upper_targets(proposal)
+    assert torch.all(result[0,15:22]<task.target[0,15:22])
+    assert torch.max(abs(result[0,15:22]-task.target[0,15:22]))<=.001201
+    assert torch.all(result[0,22:]==.255)  # Free side retains its own proposal.
+    task.phase='retract'
+    assert torch.equal(task.constrain_upper_targets(proposal.clone()),proposal)
 
 
 def test_new_brake_gets_its_own_timeout_after_long_approach(task):

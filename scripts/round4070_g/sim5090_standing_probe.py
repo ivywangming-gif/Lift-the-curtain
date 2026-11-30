@@ -19,6 +19,7 @@ class StandingProbeSkills(FoundationContactSkills):
         self.last_capture=-10000;self.last_capture_wall=0.;self.last_vision_step=-1;self.last_vision_wall=0.
         self.filtered_velocity=np.zeros(2);self.stable_duration=0.;self.response_duration=np.zeros(2)
         self.blocked_each=np.zeros(2,bool);self.probe_end_reference=None
+        self.budget_stop_each=np.zeros(2,bool)
         self.fresh_duration=0.;self.approach_resumes=0
         super().build_task(stage)
         self.vision_enabled=self.args.standing_test in ('dock','contact') and not self.isolated_contact
@@ -122,6 +123,7 @@ class StandingProbeSkills(FoundationContactSkills):
     def initialize_task(self,stage):
         super().initialize_task(stage)
         self.target_height=float(self.args.height);self.heights[:]=.75
+        if self.protocol.get('consistent_initial_height',False):self.heights[:]=self.args.height
         if self.isolated_contact:
             from sim5090_standing_surface import controlled_initial_clearance
             wall=self.bundle.evaluation_metadata.get('wall') if self.kind!='empty' else None
@@ -141,6 +143,8 @@ class StandingProbeSkills(FoundationContactSkills):
             t=self.kinematics.pose(side+'_rubber_hand',dict(zip(OFFICIAL_POLICY_JOINT_ORDER[15+7*h:22+7*h],self.initial_reference[7*h:7*h+7].cpu().numpy())))
             self.tip_offsets.append(self.hand_vertices[h][np.argmax((self.hand_vertices[h]@t[:3,:3].T)[:,0])])
         self.tip_offsets=self.torch.tensor(np.asarray(self.tip_offsets),device=self.device,dtype=self.upper.dtype)
+        if 'fixed_tip_offsets_m' in self.protocol:
+            self.tip_offsets=self.torch.tensor(self.protocol['fixed_tip_offsets_m'],device=self.device,dtype=self.upper.dtype)
         self.knee_indices=[self.robot.body_names.index(s+'_knee_link') for s in ('left','right')]
         self.foot_indices=[self.robot.body_names.index(s+'_ankle_roll_link') for s in ('left','right')]
         if self.vision_enabled:
@@ -148,7 +152,7 @@ class StandingProbeSkills(FoundationContactSkills):
             self.self_mask=EncoderSelfMask(self.bank,ROOT/'outputs/round4070_comprehensive_traversability/sim5090_v2/native_calibration01/native_collision_library_5090.json')
         self.ready=True
         write(self.args.run_root/'standing_contract.json',dict(protocol_sha256=sha(self.args.standing_protocol),test=self.args.standing_test,
-            height='Original absolute command, starting0.75m, slew0.005m/s after6s. No root-z override after standard recorded reset.',
+            height=f'Original absolute command; initial {self.args.height if self.protocol.get("consistent_initial_height",False) else .75:.3f}m, target {self.args.height:.3f}m. No root-z override after recorded reset.',
             base='Standing probe has zero locomotion command and stand mode. Balance remains learned.',
             actual_independent_finger_dofs=False,tip_reference='Fixed native convex vertex, selected once from initial legal FK reference',
             hidden_geometry='Audit/unchanged safety only',no_traversability_model=True,no_PPO=True))
@@ -160,10 +164,12 @@ class StandingProbeSkills(FoundationContactSkills):
         if self.vision_enabled or self.isolated_contact:
             return self.docking_commands()
         if self.args.standing_test=='reach':
-            alpha=np.clip((t-14)/8,0,1) if t<25 else 1-np.clip((t-25)/8,0,1)
+            extension=float(self.protocol.get('probe_extension_s',8.));retraction=float(self.protocol.get('probe_retract_s',8.))
+            hold_end=14+extension+3
+            alpha=np.clip((t-14)/extension,0,1) if t<hold_end else 1-np.clip((t-hold_end)/retraction,0,1)
             alpha=alpha*alpha*(3-2*alpha)
             desired=self.initial_reference+float(alpha)*(self.end_reference-self.initial_reference)
-            self.phase='settle' if t<14 else 'extend' if t<22 else 'hold' if t<25 else 'retract' if t<33 else 'recovered'
+            self.phase='settle' if t<14 else 'extend' if t<14+extension else 'hold' if t<hold_end else 'retract' if t<hold_end+retraction else 'recovered'
         else:self.phase='settle' if t<14 else 'standing_hold'
         self.upper+=(desired[None]-self.upper).clamp(-.003,.003)
         self.reference_local[:]=self.torch.tensor(self._fk(self.upper[0].cpu().numpy()),device=self.device)
@@ -201,6 +207,8 @@ class StandingProbeSkills(FoundationContactSkills):
         error=(self.target[0,15:]-q[15:]).reshape(2,7).square().mean(-1).sqrt().cpu().numpy()
         effort=(self.robot.data.applied_torque[0,self.to_official].abs()/self.elim)[15:].reshape(2,7).max(-1).values.cpu().numpy()
         if self.motor_baseline is None and t>=13:self.motor_baseline=error.copy()
+        if self.phase=='settle' and t>=13:
+            self.quiet_pd_bias=(self.target[0,15:]-q[15:]).detach().clone()
         motor_response=(self.motor_baseline is not None and (np.any(error-self.motor_baseline>.10) or np.any(effort>.70)))
         if self.phase=='settle' and t>=14:
             if self.protocol.get('isolated_stationary_contact',False):
@@ -228,9 +236,10 @@ class StandingProbeSkills(FoundationContactSkills):
                     image_wall_age_s=image_wall_age,image_sim_age_s=image_sim_age,
                     already_observed_odometry_propagated=True,**terms)
                 self.dock_decisions.append(decision)
-                if gap<=terms['stop_threshold_m']:self.transition('brake','PREDICTED_BRAKING_DISTANCE')
+                boundary=self.protocol.get('walking_brake_before_nearfield_gap_m',0.)
+                if gap<=max(terms['stop_threshold_m'],boundary):self.transition('brake','PREDICTED_BRAKING_DISTANCE')
                 else:
-                    vx=.22
+                    vx=float(self.protocol.get('approach_speed_mps',.22))
                     normal=goal['normal'];heading_error=float(np.arctan2(-normal[1],-normal[0]))
                     yawrate=float(np.clip(.8*heading_error,-.10,.10));vy=float(np.clip(-.5*self.odom.pose[1,3],-.05,.05))
         if self.phase=='brake':
@@ -242,7 +251,8 @@ class StandingProbeSkills(FoundationContactSkills):
                 self.test_error='STOP_NOT_SETTLED';self.transition('aborted',self.test_error)
         if self.phase=='docked' and t-self.phase_entered>=1:
             remaining_gap=float(np.min(goal['gap_each_m'])) if fresh else float('inf')
-            if remaining_gap>.12:
+            docked_extension_limit=float(self.protocol.get('docked_extension_start_gap_m',.12))
+            if remaining_gap>docked_extension_limit:
                 if fresh and self.fresh_duration>=.25 and self.approach_resumes<2:
                     self.approach_resumes+=1;self.stable_duration=0.
                     self.transition('approach','FRESH_VISION_AFTER_COMPLETE_STOP_REAPPROACH')
@@ -252,26 +262,45 @@ class StandingProbeSkills(FoundationContactSkills):
             else:
                 self.probe_origin=self.upper[0].clone();self.transition('extend','STANDING_ONLY_PROBE')
         if self.phase in ('extend','hold','retract','recovered'):
-            alpha=np.clip((t-self.phase_entered)/8,0,1) if self.phase=='extend' else 1. if self.phase=='hold' else 1-np.clip((t-self.phase_entered)/8,0,1) if self.phase=='retract' else 0.
+            extension=float(self.protocol.get('probe_extension_s',8.));retraction=float(self.protocol.get('probe_retract_s',8.))
+            alpha=np.clip((t-self.phase_entered)/extension,0,1) if self.phase=='extend' else 1. if self.phase=='hold' else 1-np.clip((t-self.phase_entered)/retraction,0,1) if self.phase=='retract' else 0.
             alpha=alpha*alpha*(3-2*alpha)
             endpoint=self.probe_end_reference if self.probe_end_reference is not None else self.end_reference
             desired=self.initial_reference+float(alpha)*(endpoint-self.initial_reference)
             if self.phase=='extend':
                 if self.blocked_upper is None:self.blocked_upper=self.upper[0].clone()
+                ceiling=self.protocol.get('simulation_safety_depth_ceiling_m')
+                if ceiling is not None:
+                    # Simulation-only bounded-exploration guard, alongside the
+                    # existing native speed/penetration guards. Never a label,
+                    # material response, learned input or hidden-wall action.
+                    from isaaclab.utils.math import quat_apply
+                    d=self.robot.data
+                    tips=d.body_link_pos_w[0,self.hands]+quat_apply(d.body_link_quat_w[0,self.hands],self.tip_offsets)
+                    hit=(tips[:,0]-self.plane>=float(ceiling)).cpu().numpy()
+                    for h in range(2):
+                        if hit[h] and not self.budget_stop_each[h]:
+                            self.budget_stop_each[h]=True
+                            self.blocked_upper[h*7:h*7+7]=self.upper[0,h*7:h*7+7]
+                            self.dock_events.append(dict(time_s=t,phase=self.phase,side=h,
+                                reason='SIMULATION_SAFETY_DEPTH_BUDGET_NOT_MATERIAL_LABEL',ceiling_m=float(ceiling)))
                 for h in range(2):
                     response=error[h]-(self.motor_baseline[h] if self.motor_baseline is not None else 0)>.03 or effort[h]>.70
+                    if self.protocol.get('controlled_load_release',False):
+                        joint_error=(self.target[0,15+7*h:22+7*h]-q[15+7*h:22+7*h]).abs()
+                        response=response or bool(joint_error[4:].max()>.10)
                     self.response_duration[h]=self.response_duration[h]+.02 if response else 0.
-                    blocked=self.response_duration[h]>=.10
+                    blocked=self.response_duration[h]>=(.04 if self.protocol.get('controlled_load_release',False) else .10)
                     if blocked and not self.blocked_each[h]:
                         self.blocked_each[h]=True;self.blocked_upper[h*7:h*7+7]=self.upper[0,h*7:h*7+7]
-                    if self.blocked_each[h]:desired[h*7:h*7+7]=self.blocked_upper[h*7:h*7+7]
-                if self.blocked_each.all():
+                    if self.blocked_each[h] or self.budget_stop_each[h]:desired[h*7:h*7+7]=self.blocked_upper[h*7:h*7+7]
+                if (self.blocked_each|self.budget_stop_each).all():
                     self.probe_end_reference=self.upper[0].clone();desired=self.probe_end_reference.clone()
-                    self.transition('hold','BOTH_HANDS_MOTOR_RESPONSE_STOP_NO_TRAVERSABILITY_LABEL')
-            if self.phase=='extend' and t-self.phase_entered>=8:
+                    self.transition('hold','BOTH_HANDS_MOTOR_RESPONSE_STOP_NO_TRAVERSABILITY_LABEL' if self.blocked_each.all() else 'BOUNDED_SIDES_STOP_NO_TRAVERSABILITY_LABEL')
+            if self.phase=='extend' and t-self.phase_entered>=extension:
                 self.probe_end_reference=self.upper[0].clone();self.transition('hold','BOUNDED_REFERENCE_OR_SIDE_STOP')
-            elif self.phase=='hold' and t-self.phase_entered>=(.20 if self.blocked_each.any() else 2):self.transition('retract','BOUNDED_PROBE_END')
-            elif self.phase=='retract' and t-self.phase_entered>=8:self.transition('recovered','ARMS_RETURNED')
+            elif self.phase=='hold' and t-self.phase_entered>=(.20 if (self.blocked_each|self.budget_stop_each).any() else 2):self.transition('retract','BOUNDED_PROBE_END')
+            elif self.phase=='retract' and t-self.phase_entered>=retraction:self.transition('recovered','ARMS_RETURNED')
             elif self.phase=='recovered' and t-self.phase_entered>=3:self.transition('complete','STANDING_RETRACT_END')
         self.upper+=(desired[None]-self.upper).clamp(-.003,.003)
         self.reference_local[:]=self.torch.tensor(self._fk(self.upper[0].cpu().numpy()),device=self.device)
@@ -283,6 +312,68 @@ class StandingProbeSkills(FoundationContactSkills):
         if self.phase=='brake' and 'stop_command_sim_time_s' not in self.stop_info:
             self.stop_info.update(stop_command_sim_time_s=t,stop_command_odom=self.odom.pose.tolist(),stop_reason=self.dock_events[-1]['reason'])
         return self.command
+    def constrain_upper_targets(self,target):
+        if not self.protocol.get('controlled_load_release',False) or not getattr(self,'ready',False):return target
+        q=self.robot.data.joint_pos[0,self.to_official]
+        if self.protocol.get('encoder_cartesian_retract',False):
+            from sim5090_standing_retract import retreat_increment
+            from lift_curtain.control.falcon_contract import OFFICIAL_POLICY_JOINT_ORDER
+            joints=dict(zip(OFFICIAL_POLICY_JOINT_ORDER,q.cpu().numpy()))
+            if self.phase=='settle' and self.elapsed*self.dt>=13:
+                # Retain the measured quiet-hold PD tracking offset needed to
+                # support gravity. Zeroing this offset lets both arms sag even
+                # when encoder FK and DLS direction are correct.
+                self.encoder_quiet_pd_bias=(self.target[0,15:]-q[15:]).detach().clone()
+            if self.phase=='extend' and not hasattr(self,'encoder_probe_anchor'):
+                self.encoder_probe_anchor=[]
+                for h,side in enumerate(('left','right')):
+                    p=self.kinematics.pose(side+'_rubber_hand',joints)
+                    self.encoder_probe_anchor.append(p[:3,3]+p[:3,:3]@self.tip_offsets[h].cpu().numpy())
+            if self.phase in ('retract','recovered'):
+                if not hasattr(self,'encoder_retreat_goals'):self.encoder_retreat_goals=[]
+                for h,side in enumerate(('left','right')):
+                    names=OFFICIAL_POLICY_JOINT_ORDER[15+7*h:22+7*h];section=slice(15+7*h,22+7*h)
+                    offset=self.tip_offsets[h].cpu().numpy();p=self.kinematics.pose(side+'_rubber_hand',joints)
+                    point=p[:3,3]+p[:3,:3]@offset
+                    if len(self.encoder_retreat_goals)<=h:
+                        anchor=self.encoder_probe_anchor[h] if hasattr(self,'encoder_probe_anchor') else point
+                        distance=float(np.clip(point[0]-anchor[0]+.05,.04,.18))
+                        self.encoder_retreat_goals.append(dict(start=point.copy(),rotation=p[:3,:3].copy(),distance=distance,travel=0.))
+                    goal=self.encoder_retreat_goals[h]
+                    goal['travel']=min(goal['distance'],goal['travel']+.025*.02)
+                    desired=goal['start'].copy();desired[0]-=goal['travel']
+                    delta,_=retreat_increment(self.kinematics,side+'_rubber_hand',joints,names,offset,desired,goal['rotation'])
+                    bias=getattr(self,'encoder_quiet_pd_bias',self.torch.zeros(14,device=self.device))[h*7:h*7+7]
+                    increment=self.torch.tensor(delta,device=self.device,dtype=q.dtype)
+                    if self.protocol.get('integrating_cartesian_servo',False):
+                        # Integrate bounded Cartesian corrections into the PD
+                        # reference, rather than resetting reference to encoder
+                        # state every cycle. That reset creates a weak virtual
+                        # spring incapable of retaining arm height under gravity.
+                        requested=self.target[0,section]+increment
+                        requested=self.torch.maximum(self.torch.minimum(requested,q[section]+bias+.12),q[section]+bias-.12)
+                    else:requested=q[section]+bias+increment
+                    step=self.args.upper_target_rate*.02
+                    target[0,section]=self.target[0,section]+(requested-self.target[0,section]).clamp(-step,step)
+                    residual=(.25*self.current_policy_action[0,section]).clamp(-self.args.upper_residual_bound,self.args.upper_residual_bound)
+                    self.upper[0,h*7:h*7+7]=target[0,section]-residual
+                self.reference_local[:]=self.torch.tensor(self._fk(self.upper[0].cpu().numpy()),device=self.device)
+                return target
+        for h in range(2):
+            stopped=self.blocked_each[h] or getattr(self,'budget_stop_each',np.zeros(2,bool))[h]
+            if not stopped or self.phase not in ('extend','hold'):continue
+            section=slice(15+7*h,22+7*h)
+            # Slew the actual PD target toward the current encoder position,
+            # removing accumulated spring load despite changing Actor residual.
+            bias=getattr(self,'quiet_pd_bias',self.torch.zeros(14,device=self.device))[h*7:h*7+7] if self.protocol.get('integrating_cartesian_servo',False) else 0.
+            target[0,section]=self.target[0,section]+(q[section]+bias-self.target[0,section]).clamp(-.0012,.0012)
+            residual=(.25*self.current_policy_action[0,section]).clamp(-self.args.upper_residual_bound,self.args.upper_residual_bound)
+            self.blocked_upper[h*7:h*7+7]=target[0,section]-residual
+            self.upper[0,h*7:h*7+7]=self.blocked_upper[h*7:h*7+7]
+            if self.probe_end_reference is not None:
+                self.probe_end_reference[h*7:h*7+7]=self.upper[0,h*7:h*7+7]
+        self.reference_local[:]=self.torch.tensor(self._fk(self.upper[0].cpu().numpy()),device=self.device)
+        return target
     def task_safety(self):
         error=super().task_safety()
         if error:
@@ -330,6 +421,11 @@ class StandingProbeSkills(FoundationContactSkills):
             phase_elapsed_s=(self.elapsed*self.dt-self.phase_entered),upper_reference=self.upper[0].cpu().tolist(),
             reference_local=self.reference_local[0].cpu().tolist())
         if surface_velocity is not None:sample['trigger_surface_velocity_mps']=surface_velocity.cpu().tolist()
+        if getattr(self,'audit_nodes',None) is not None:
+            sample['actual_cloth_nodes_at_guard_m']=self.audit_nodes.tolist()
+        sample['blocked_each']=self.blocked_each.tolist()
+        sample['budget_stop_each']=self.budget_stop_each.tolist()
+        sample['response_duration_s']=self.response_duration.tolist()
         self.failure_sample=_finite_json(sample)
     def record_physics_sample(self):
         FoundationSkills.record_physics_sample(self)
@@ -356,7 +452,7 @@ class StandingProbeSkills(FoundationContactSkills):
         self.current_policy_action=action.detach().clone()
         result=FoundationSkills.step(self,action,training=False);reward,done,bad,reasons=result
         programmed=self.vision_enabled or self.isolated_contact
-        end=60 if programmed else 38 if self.args.standing_test=='reach' else 24
+        end=60 if programmed else 22+float(self.protocol.get('probe_extension_s',8.))+float(self.protocol.get('probe_retract_s',8.)) if self.args.standing_test=='reach' else 24
         if programmed and self.elapsed*self.dt>=min(end,self.args.episode_s) and self.phase not in ('complete','aborted'):
             self.test_error='STANDING_PROGRAM_TIME_BUDGET';self.transition('aborted',self.test_error)
         if (self.elapsed*self.dt>=end or (programmed and self.phase in ('complete','aborted'))) and not bad.any():
@@ -382,5 +478,6 @@ class StandingProbeSkills(FoundationContactSkills):
             full_task_certified=False,program_complete=bool(self.phase=='complete' if (self.vision_enabled or self.isolated_contact) else self.elapsed*self.dt>=24),
             technical_incomplete_reason=self.test_error,failure_sample=self.failure_sample,
             board_contact_records=self.board_contacts,
+            blocked_each=self.blocked_each.tolist(),budget_stop_each=self.budget_stop_each.tolist(),
             dock_events=self.dock_events,dock_decisions=self.dock_decisions,
             root_z_modified_after_reset=False,no_PPO=True,no_traversability_model=True)))

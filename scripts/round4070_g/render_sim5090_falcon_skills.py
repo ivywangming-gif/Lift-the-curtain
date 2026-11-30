@@ -157,6 +157,10 @@ def render(args, app):
                 if cloth_states is not None:text[2]='Actual synchronized robot + cloth | standing contact diagnostic; no passage test'
                 text.append(standing_line)
                 text.append('STANDING PROTOCOL DIAGNOSTIC | 10cm / docking success only if independently verified')
+                depth=100*(standing_trace['tip'][si,:,0]-.72)
+                text.append(f'Offline fixed-tip depth vs x=.720m: L={depth[0]:+.2f}cm R={depth[1]:+.2f}cm')
+                if 'standing_result' not in locals():standing_result=read(args.source/'standing_result.json')
+                text.append('POST-RUN OUTCOME: '+str(standing_result.get('physical_error') or standing_result.get('technical_incomplete_reason') or ('motion program complete; verify actual retreat' if standing_result['program_complete'] else 'incomplete')))
             for j, message in enumerate(text):
                 cv2.putText(canvas, message, (25, 45+30*j), cv2.FONT_HERSHEY_SIMPLEX, .65, (255,255,255), 2, cv2.LINE_AA)
             writer.write(canvas)

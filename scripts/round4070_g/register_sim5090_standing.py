@@ -72,4 +72,5 @@ def append_batch(jobs,reason,*,pending_overrides=None):
         new_total_native_invocations=last['new_total_native_invocations']+len(jobs),additional_training_updates=0,new_total_training_updates=last['new_total_training_updates'],
         used_native_invocations_before_increment=len(list(OUT.rglob('run_config.json')))+len(list(OUT.glob('render_baseline_*.log'))),used_training_updates_before_increment=1418,
         authorization='Owner standing exploration actual validation, small bounded task-specific budget',reason=reason))
+    m['budget_ceiling']=ledger['events'][-1]['new_total_native_invocations']
     write(lp,ledger);write(OUT/f'skill_queue_v{version}.json',m);return m

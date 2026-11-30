@@ -431,6 +431,8 @@ class NativeSkills:
         # Bounded continuous upper reference, even during stochastic PPO rollout.
         upper_step=self.args.upper_target_rate*.02
         target[:, 15:] = self.target[:, 15:] + (target[:, 15:]-self.target[:, 15:]).clamp(-upper_step,upper_step)
+        if hasattr(self,'constrain_upper_targets'):
+            target=self.constrain_upper_targets(target)
         target = torch.maximum(torch.minimum(target, self.hi), self.lo)
         self.target = target
         self.previous_action = action.clone()
@@ -899,6 +901,7 @@ def main():
     p.add_argument('--checkpoint', type=Path)
     p.add_argument('--record', action='store_true')
     p.add_argument('--seed', type=int, default=5090)
+    p.add_argument('--preflight-only',action='store_true')
     args = p.parse_args()
     if args.num_envs < 1 or args.num_envs > 16:
         p.error('Measured-scale bound: 1..16 environments')
@@ -923,6 +926,12 @@ def main():
     max_standoff=1.60 if args.task=='standing_probe' else 1.20 if args.task=='rgbd_validate' or args.diagnostic_revision in ('v27','v31') else .65
     if not .35<=args.cloth_stand_off_m<=max_standoff:
         p.error('Stand-off outside the versioned task range')
+    if args.task=='standing_probe':
+        from sim5090_standing_preflight import validate_standing_arguments
+        validate_standing_arguments(args)
+    if args.preflight_only:
+        print('PREFLIGHT_OK_NO_KIT',flush=True)
+        return
     args.run_root = args.run_root.resolve()
     args.run_root.mkdir(parents=True, exist_ok=False)
     def stop(sig, frame):

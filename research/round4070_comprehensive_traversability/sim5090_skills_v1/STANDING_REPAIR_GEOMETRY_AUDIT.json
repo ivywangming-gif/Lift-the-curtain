@@ -1,0 +1,395 @@
+{
+  "native_barrier_world_bounds": [
+    {
+      "source": "standing_v65_rigid",
+      "world_min": [
+        0.7000000290572643,
+        -0.5999999865889549,
+        2.2351741790771484e-08
+      ],
+      "world_max": [
+        0.7400000281631947,
+        0.5999999865889549,
+        1.9999999776482582
+      ],
+      "contact_offset": 0.004999999888241291,
+      "rest_offset": 0.0
+    },
+    {
+      "source": "standing_v65_wall02",
+      "world_min": [
+        0.7399999909102917,
+        -0.5999999865889549,
+        2.2351741790771484e-08
+      ],
+      "world_max": [
+        0.779999990016222,
+        0.5999999865889549,
+        1.9999999776482582
+      ],
+      "contact_offset": 0.004999999888241291,
+      "rest_offset": 0.0
+    },
+    {
+      "source": "standing_v65_wall04",
+      "world_min": [
+        0.7599999718368053,
+        -0.5999999865889549,
+        2.2351741790771484e-08
+      ],
+      "world_max": [
+        0.7999999709427357,
+        0.5999999865889549,
+        1.9999999776482582
+      ],
+      "contact_offset": 0.004999999888241291,
+      "rest_offset": 0.0
+    },
+    {
+      "source": "standing_v65_wall06",
+      "world_min": [
+        0.7800000123679638,
+        -0.5999999865889549,
+        2.2351741790771484e-08
+      ],
+      "world_max": [
+        0.8200000114738941,
+        0.5999999865889549,
+        1.9999999776482582
+      ],
+      "contact_offset": 0.004999999888241291,
+      "rest_offset": 0.0
+    },
+    {
+      "source": "standing_v65_wall08",
+      "world_min": [
+        0.7999999932944775,
+        -0.5999999865889549,
+        2.2351741790771484e-08
+      ],
+      "world_max": [
+        0.8399999924004078,
+        0.5999999865889549,
+        1.9999999776482582
+      ],
+      "contact_offset": 0.004999999888241291,
+      "rest_offset": 0.0
+    }
+  ],
+  "usd_contact_offset_authorship": [
+    {
+      "source": "standing_v61_E4_rigid",
+      "path": "/World/envs/env_0/Robot/left_rubber_hand/collisions/left_rubber_hand/node_STL_BINARY_",
+      "apis": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI"
+      ],
+      "contact_offset": null,
+      "rest_offset": null,
+      "contact_offset_authored": false,
+      "rest_offset_authored": false
+    },
+    {
+      "source": "standing_v61_E4_rigid",
+      "path": "/World/envs/env_0/Robot/right_rubber_hand/collisions/right_rubber_hand/node_STL_BINARY_",
+      "apis": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI"
+      ],
+      "contact_offset": null,
+      "rest_offset": null,
+      "contact_offset_authored": false,
+      "rest_offset_authored": false
+    },
+    {
+      "source": "standing_v61_E4_rigid",
+      "path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+      "apis": [
+        "PhysicsCollisionAPI",
+        "PhysxCollisionAPI"
+      ],
+      "contact_offset": 0.004999999888241291,
+      "rest_offset": 0.0,
+      "contact_offset_authored": true,
+      "rest_offset_authored": true
+    },
+    {
+      "source": "standing_v61_E5_wall02",
+      "path": "/World/envs/env_0/Robot/left_rubber_hand/collisions/left_rubber_hand/node_STL_BINARY_",
+      "apis": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI"
+      ],
+      "contact_offset": null,
+      "rest_offset": null,
+      "contact_offset_authored": false,
+      "rest_offset_authored": false
+    },
+    {
+      "source": "standing_v61_E5_wall02",
+      "path": "/World/envs/env_0/Robot/right_rubber_hand/collisions/right_rubber_hand/node_STL_BINARY_",
+      "apis": [
+        "PhysicsCollisionAPI",
+        "PhysicsMeshCollisionAPI"
+      ],
+      "contact_offset": null,
+      "rest_offset": null,
+      "contact_offset_authored": false,
+      "rest_offset_authored": false
+    },
+    {
+      "source": "standing_v61_E5_wall02",
+      "path": "/World/Bimanual/sheet_00/Sheet",
+      "apis": [
+        "PhysicsCollisionAPI"
+      ],
+      "contact_offset": null,
+      "rest_offset": null,
+      "contact_offset_authored": false,
+      "rest_offset_authored": false
+    },
+    {
+      "source": "standing_v61_E5_wall02",
+      "path": "/World/Bimanual/sheet_00/Sheet_Support",
+      "apis": [
+        "PhysicsCollisionAPI"
+      ],
+      "contact_offset": null,
+      "rest_offset": null,
+      "contact_offset_authored": false,
+      "rest_offset_authored": false
+    },
+    {
+      "source": "standing_v61_E5_wall02",
+      "path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+      "apis": [
+        "PhysicsCollisionAPI",
+        "PhysxCollisionAPI"
+      ],
+      "contact_offset": 0.004999999888241291,
+      "rest_offset": 0.0,
+      "contact_offset_authored": true,
+      "rest_offset_authored": true
+    }
+  ],
+  "initialization_native_envelopes": {
+    "schema": "SIM5090_RECORDED_STANDING_INITIALIZATION_V1",
+    "source_sha256": {
+      "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v64_E1_native_tip_empty/summary.json": "cb3bf96e5b46f3699c3b8b741ff433e59f98eab259c5c2df83e3ecf1be155c1b",
+      "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v64_E1_native_tip_empty/native_contract.json": "6858f7aa0622f9e675416d222dbacf3bb1674194e86495eaab6b4ace1ec1dde5",
+      "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v64_E1_native_tip_empty/standing_trace.npz": "6f89fd0c1ec4ec3465cc081e03dd0357a5c8459111fae26fe29f9463f5013eab",
+      "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/native_calibration01/native_collision_library_5090.json": "8baeec922acf936d16ece36d3a931788c976aa39a294b96d4cbe0518ce75bcd9",
+      "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v64_E1_native_tip_empty/proprio_200hz/chunk_00006.npz": "0a9e73bef3ba80ad1b5af7d2e9f698190a50f2d9185bdd9559b4369fe2077699"
+    },
+    "source_env": 0,
+    "source_time_s": 13.5,
+    "source_physics_step": 2700,
+    "joint_names": [
+      "left_hip_pitch_joint",
+      "right_hip_pitch_joint",
+      "waist_yaw_joint",
+      "left_hip_roll_joint",
+      "right_hip_roll_joint",
+      "waist_roll_joint",
+      "left_hip_yaw_joint",
+      "right_hip_yaw_joint",
+      "waist_pitch_joint",
+      "left_knee_joint",
+      "right_knee_joint",
+      "left_shoulder_pitch_joint",
+      "right_shoulder_pitch_joint",
+      "left_ankle_pitch_joint",
+      "right_ankle_pitch_joint",
+      "left_shoulder_roll_joint",
+      "right_shoulder_roll_joint",
+      "left_ankle_roll_joint",
+      "right_ankle_roll_joint",
+      "left_shoulder_yaw_joint",
+      "right_shoulder_yaw_joint",
+      "left_elbow_joint",
+      "right_elbow_joint",
+      "left_wrist_roll_joint",
+      "right_wrist_roll_joint",
+      "left_wrist_pitch_joint",
+      "right_wrist_pitch_joint",
+      "left_wrist_yaw_joint",
+      "right_wrist_yaw_joint"
+    ],
+    "root_state": [
+      0.22533714771270752,
+      -0.00950447004288435,
+      0.7479053139686584,
+      0.9984136819839478,
+      0.004408779088407755,
+      0.014061885885894299,
+      -0.0543416403234005,
+      0.005328486207872629,
+      -0.0009227920090779662,
+      0.020530488342046738,
+      -0.006166527047753334,
+      -0.033422376960515976,
+      -0.008887006901204586
+    ],
+    "q": [
+      -0.45156192779541016,
+      -0.3815396726131439,
+      -0.06671865284442902,
+      0.0628010630607605,
+      -0.022764788940548897,
+      -0.015437867492437363,
+      0.06609564274549484,
+      -0.03148818388581276,
+      -0.008318056352436543,
+      0.7201727628707886,
+      0.7558112740516663,
+      -0.46767038106918335,
+      -0.7912195324897766,
+      -0.29375922679901123,
+      -0.40262851119041443,
+      0.36780139803886414,
+      -0.2556805908679962,
+      -0.021844688802957535,
+      -0.003508481662720442,
+      0.47085195779800415,
+      -0.1480877697467804,
+      0.18685400485992432,
+      0.6336379051208496,
+      0.28395316004753113,
+      -0.18908561766147614,
+      -0.8215512037277222,
+      -0.979518711566925,
+      0.24159333109855652,
+      -0.1790532022714615
+    ],
+    "qdot": [
+      0.13065727055072784,
+      0.12189776450395584,
+      0.007823895663022995,
+      0.021298766136169434,
+      0.030504193156957626,
+      0.0005880587268620729,
+      0.058690253645181656,
+      0.051917314529418945,
+      0.02814975194633007,
+      -0.1814774125814438,
+      -0.1793435961008072,
+      -0.00032111574546433985,
+      -0.006896571256220341,
+      0.10615891218185425,
+      0.10244199633598328,
+      0.00645437091588974,
+      -0.002953754272311926,
+      0.04386898875236511,
+      0.015419356524944305,
+      -0.0029287219513207674,
+      0.004813322331756353,
+      -0.009587862528860569,
+      0.0015713886823505163,
+      -0.0020496202632784843,
+      0.0017491537146270275,
+      0.01567571423947811,
+      0.003971812780946493,
+      -0.00013744423631578684,
+      -0.0019428023369982839
+    ],
+    "q_cmd": [
+      -0.21831965446472168,
+      -0.5088471174240112,
+      -0.06635211408138275,
+      -0.014166854321956635,
+      0.02048506960272789,
+      -0.008946683257818222,
+      0.06218966096639633,
+      -0.07083603739738464,
+      -0.04427850991487503,
+      0.715539276599884,
+      0.6452740430831909,
+      -0.5076905488967896,
+      -0.8463169932365417,
+      0.1326570361852646,
+      -0.19488239288330078,
+      0.4082224369049072,
+      -0.2834785282611847,
+      0.0037405788898468018,
+      0.06953531503677368,
+      0.4833010733127594,
+      -0.16351009905338287,
+      0.1605728268623352,
+      0.6064121127128601,
+      0.26518628001213074,
+      -0.16627579927444458,
+      -0.8530586957931519,
+      -1.0185275077819824,
+      0.24817600846290588,
+      -0.18739375472068787
+    ],
+    "upper_reference": [
+      -0.4803027808666229,
+      0.3421168923377991,
+      0.45363208651542664,
+      0.2033127099275589,
+      0.28440985083580017,
+      -0.8366997838020325,
+      0.24888619780540466,
+      -0.8232688307762146,
+      -0.25335389375686646,
+      -0.1298811137676239,
+      0.6314510703086853,
+      -0.1655840426683426,
+      -0.9785723686218262,
+      -0.17421162128448486
+    ],
+    "note": "Actual safe V64 empty calibration state. Standard x/y curriculum relocation only; no root-z/orientation/velocity editing.",
+    "offline_native_envelope_initial_clearance_m": {
+      "left_hip_pitch_link": 0.3448972865125272,
+      "left_hip_roll_link": 0.26385709106038174,
+      "left_hip_yaw_link": 0.22012307796253,
+      "left_knee_link": 0.20514253317954034,
+      "left_ankle_pitch_link": 0.34623610803614624,
+      "left_ankle_roll_link": 0.23225889729587818,
+      "pelvis_contour_link": 0.36026524079983857,
+      "right_hip_pitch_link": 0.3742492059936881,
+      "right_hip_roll_link": 0.29556221314392545,
+      "right_hip_yaw_link": 0.26387237269067937,
+      "right_knee_link": 0.2564440605723632,
+      "right_ankle_pitch_link": 0.4244099198962552,
+      "right_ankle_roll_link": 0.30836601975416084,
+      "torso_link": 0.33370389780087606,
+      "head_link": 0.3356688240736599,
+      "left_shoulder_pitch_link": 0.34749068892430074,
+      "left_shoulder_roll_link": 0.32633563516312575,
+      "left_shoulder_yaw_link": 0.24164800764933386,
+      "left_elbow_link": 0.1768885621572202,
+      "left_wrist_roll_link": 0.12749875027919794,
+      "left_wrist_pitch_link": 0.09918314198793615,
+      "left_wrist_yaw_link": 0.09103060809507918,
+      "left_rubber_hand": 0.025252285097072058,
+      "logo_link": 0.33427871281196636,
+      "right_shoulder_pitch_link": 0.3919286442078554,
+      "right_shoulder_roll_link": 0.364404544637966,
+      "right_shoulder_yaw_link": 0.2593686800759745,
+      "right_elbow_link": 0.19433767169656463,
+      "right_wrist_roll_link": 0.1399438068523718,
+      "right_wrist_pitch_link": 0.10953916221933019,
+      "right_wrist_yaw_link": 0.09990525970388037,
+      "right_rubber_hand": 0.02591608144088292,
+      "waist_support_link": 0.35622298578632905
+    },
+    "chosen_stand_off_m": 0.42,
+    "minimum_initial_clearance_m": 0.025252285097072058,
+    "source_fixed_tip_world_m": [
+      [
+        0.6183256506919861,
+        0.2032460719347,
+        1.101915717124939
+      ],
+      [
+        0.6194210648536682,
+        -0.21105651557445526,
+        1.0960994958877563
+      ]
+    ]
+  },
+  "initializer_sha256": "f3775d12dab64a8a121eda46af6fd97805c3a7446c73761950609decb3781d2c",
+  "limits": "Read-only USD composition and recorded native collider envelopes, not new PhysX stepping. Unauthored hand/cloth offsets are unknown, not zero; effective contact shell not yet fully measured. Actual matched records suggest ~2cm hand-cloth and cloth-wall stand-off. Do not interpret nominal wall gap as actual hand-touch depth."
+}

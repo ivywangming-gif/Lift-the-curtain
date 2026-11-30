@@ -1,0 +1,5801 @@
+{
+  "runs": [
+    {
+      "id": "standing_v63_E1_aligned_empty",
+      "native_steps": 7600,
+      "physical_error": null,
+      "program_complete": true,
+      "incomplete": null,
+      "terminal_s": 38.0,
+      "terminal_phase": "recovered",
+      "source_sha256": {
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v63_E1_aligned_empty/standing_result.json": "de9cfa28ddc2b53b5f70acfc28e946eadba661294c4904c72c1d30fdd7f43ef4",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v63_E1_aligned_empty/standing_trace.npz": "d8116f602a1e6088297ffe2fb7fa397993d1f1dbb45d7e610af1663175a156a2",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v63_E1_aligned_empty/run_config.json": "2e0ab144df0243c092919dcf3aef12897402bdb1641d937c70e8f4a79506e137",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v63_E1_aligned_empty/proprio_200hz/index.json": "a04d61ca2746a116a704250eef94ae4eea39ab530a13b51f2dda5b46cb0c8222"
+      },
+      "raw_sha256_valid": true,
+      "raw_chunks": 19,
+      "initial_sample_time_s": 13.5,
+      "initial_tip_depth_each_m": [
+        -0.10037028789520264,
+        -0.09781372547149658
+      ],
+      "initial_hand_x_difference_m": 0.0025565624237060547,
+      "tracking_peak_each_rad": [
+        0.03395061194896698,
+        0.03662203624844551
+      ],
+      "effort_peak_each_fraction": [
+        0.16618889570236206,
+        0.20532473921775818
+      ],
+      "native_hand_link_velocity_peak_mps": [
+        [
+          0.0018506449414417148,
+          0.0013618716038763523,
+          0.025647509843111038
+        ],
+        [
+          0.0012003544252365828,
+          0.0011880544479936361,
+          0.025482680648565292
+        ]
+      ],
+      "native_hand_angular_velocity_peak_rad_s": [
+        [
+          0.004294975660741329,
+          0.014610745944082737,
+          0.005156175699084997
+        ],
+        [
+          0.004925533663481474,
+          0.013184440322220325,
+          0.0021358418744057417
+        ]
+      ],
+      "actor_output_step_peak": 0.0035414695739746094,
+      "upper_reference_step_peak_rad": 0.0,
+      "pd_target_step_peak_rad": 0.00018990039825439453,
+      "base_command_max_mps": 0.0,
+      "supervised_label_created": false,
+      "guard_sample": null,
+      "events": [],
+      "max_observed_depth_each_m": [
+        0.03296130895614624,
+        0.04305511713027954
+      ],
+      "tip_progress_each_m": [
+        0.13326746225357056,
+        0.14082080125808716
+      ],
+      "probe_root_min_height_change_m": -0.0012856721878051758,
+      "probe_root_max_backward_m": 0.007322296500205994,
+      "probe_command_max_mps": 0.0,
+      "actual_retreat": {
+        "start_s": 25.005,
+        "backward_world_each_m": [
+          0.13287770748138428,
+          0.13429182767868042
+        ],
+        "maximum_tip_height_drop_each_m": [
+          0.009300947189331055,
+          0.04824697971343994
+        ],
+        "final_tracking_each_rad": [
+          0.03388423100113869,
+          0.0365767776966095
+        ],
+        "maximum_height_excursion_from_quiet_each_m": [
+          0.07682430744171143,
+          0.05338096618652344
+        ],
+        "final_effort_each_fraction": [
+          0.16589023172855377,
+          0.20508837699890137
+        ],
+        "physical_disengagement_practical_check": true,
+        "interpretation": "Independent actual motion check, not a passage label. Require both>=20mm retreat,<=100mm retreat height loss,<=150mm total height excursion, no guard, and tracking<=quiet+0.05rad. Program stage alone never proves retraction."
+      }
+    },
+    {
+      "id": "standing_v64_E1_native_tip_empty",
+      "native_steps": 9200,
+      "physical_error": null,
+      "program_complete": true,
+      "incomplete": null,
+      "terminal_s": 46.0,
+      "terminal_phase": "recovered",
+      "source_sha256": {
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v64_E1_native_tip_empty/standing_result.json": "65a7ff9044245562b7b879dbc11ab119e52552fd0ec5204365916301fa41b207",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v64_E1_native_tip_empty/standing_trace.npz": "6f89fd0c1ec4ec3465cc081e03dd0357a5c8459111fae26fe29f9463f5013eab",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v64_E1_native_tip_empty/run_config.json": "bd46496750e10a8f4bb4ff60d5044339aa215735696bf2c58161dc276b864eb2",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v64_E1_native_tip_empty/proprio_200hz/index.json": "3d3cc125b4fa762ab2095341947437fad229af910685180e0c842b7412ba4869"
+      },
+      "raw_sha256_valid": true,
+      "raw_chunks": 23,
+      "initial_sample_time_s": 13.5,
+      "initial_tip_depth_each_m": [
+        -0.10167437791824341,
+        -0.10057896375656128
+      ],
+      "initial_hand_x_difference_m": 0.001095414161682129,
+      "tracking_peak_each_rad": [
+        0.02796744927763939,
+        0.03139747679233551
+      ],
+      "effort_peak_each_fraction": [
+        0.14421114325523376,
+        0.1979438066482544
+      ],
+      "native_hand_link_velocity_peak_mps": [
+        [
+          0.0003665700205601752,
+          0.00024625862715765834,
+          0.024293014779686928
+        ],
+        [
+          0.0004105140978936106,
+          0.000199000773136504,
+          0.02429651841521263
+        ]
+      ],
+      "native_hand_angular_velocity_peak_rad_s": [
+        [
+          0.0022786634508520365,
+          0.0038726255297660828,
+          0.003353909822180867
+        ],
+        [
+          0.0029442179948091507,
+          0.007572899106889963,
+          0.0010684523731470108
+        ]
+      ],
+      "actor_output_step_peak": 0.0011071562767028809,
+      "upper_reference_step_peak_rad": 0.0,
+      "pd_target_step_peak_rad": 0.00010979175567626953,
+      "base_command_max_mps": 0.0,
+      "supervised_label_created": false,
+      "guard_sample": null,
+      "events": [],
+      "max_observed_depth_each_m": [
+        0.014129877090454102,
+        0.02841341495513916
+      ],
+      "tip_progress_each_m": [
+        0.11580657958984375,
+        0.12899088859558105
+      ],
+      "probe_root_min_height_change_m": -0.0038850903511047363,
+      "probe_root_max_backward_m": 0.007013186812400818,
+      "probe_command_max_mps": 0.0,
+      "actual_retreat": {
+        "start_s": 29.005,
+        "backward_world_each_m": [
+          0.11579573154449463,
+          0.12898993492126465
+        ],
+        "maximum_tip_height_drop_each_m": [
+          0.011807560920715332,
+          0.014463663101196289
+        ],
+        "final_tracking_each_rad": [
+          0.02795054018497467,
+          0.031389880925416946
+        ],
+        "maximum_height_excursion_from_quiet_each_m": [
+          0.011190295219421387,
+          0.014461159706115723
+        ],
+        "final_effort_each_fraction": [
+          0.14403805136680603,
+          0.19779238104820251
+        ],
+        "physical_disengagement_practical_check": true,
+        "interpretation": "Independent actual motion check, not a passage label. Require both>=20mm retreat,<=100mm retreat height loss,<=150mm total height excursion, no guard, and tracking<=quiet+0.05rad. Program stage alone never proves retraction."
+      }
+    },
+    {
+      "id": "standing_v65_empty_pair",
+      "native_steps": 8604,
+      "physical_error": null,
+      "program_complete": true,
+      "incomplete": null,
+      "terminal_s": 43.02,
+      "terminal_phase": "complete",
+      "source_sha256": {
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_empty_pair/standing_result.json": "ab15b7575015e7fab6eab9ce6f600a576a09b6fac07fa0ba9001de3b361c5379",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_empty_pair/standing_trace.npz": "40f1634ba45697a5fc0d72efa9f8b8584dfdea72077833f0e17bc6834747cc93",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_empty_pair/run_config.json": "0ae81879b4e6d6ddad1fc36fc32e923d09e96a8fdce6af55b84135f166c0d266",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_empty_pair/proprio_200hz/index.json": "12efb2fc034669d618dd98e7193e5ebd08d8083c105869f4b453cd73a16d848b"
+      },
+      "raw_sha256_valid": true,
+      "raw_chunks": 22,
+      "initial_sample_time_s": 13.5,
+      "initial_tip_depth_each_m": [
+        -0.027260422706604004,
+        -0.025815367698669434
+      ],
+      "initial_hand_x_difference_m": 0.0014450550079345703,
+      "tracking_peak_each_rad": [
+        0.027974409982562065,
+        0.031408317387104034
+      ],
+      "effort_peak_each_fraction": [
+        0.14430752396583557,
+        0.1980975717306137
+      ],
+      "native_hand_link_velocity_peak_mps": [
+        [
+          0.000569178897421807,
+          0.00044618683750741184,
+          0.024464145302772522
+        ],
+        [
+          0.0005614150431938469,
+          0.00041698041604831815,
+          0.024380235001444817
+        ]
+      ],
+      "native_hand_angular_velocity_peak_rad_s": [
+        [
+          0.0025819086004048586,
+          0.004573149606585503,
+          0.004227552562952042
+        ],
+        [
+          0.0034208770375698805,
+          0.00792036484926939,
+          0.0018029389902949333
+        ]
+      ],
+      "actor_output_step_peak": 0.0012042820453643799,
+      "upper_reference_step_peak_rad": 0.0,
+      "pd_target_step_peak_rad": 0.00016105175018310547,
+      "base_command_max_mps": 0.0,
+      "supervised_label_created": false,
+      "guard_sample": null,
+      "events": [
+        {
+          "time_s": 14.0,
+          "previous": "settle",
+          "phase": "extend",
+          "reason": "ISOLATED_STANDING_CONTACT_NOT_DOCK_CERTIFICATION",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 26.0,
+          "previous": "extend",
+          "phase": "hold",
+          "reason": "BOUNDED_REFERENCE_OR_SIDE_STOP",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 28.0,
+          "previous": "hold",
+          "phase": "retract",
+          "reason": "BOUNDED_PROBE_END",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 40.0,
+          "previous": "retract",
+          "phase": "recovered",
+          "reason": "ARMS_RETURNED",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 43.0,
+          "previous": "recovered",
+          "phase": "complete",
+          "reason": "STANDING_RETRACT_END",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        }
+      ],
+      "max_observed_depth_each_m": [
+        0.08868217468261719,
+        0.10331499576568604
+      ],
+      "tip_progress_each_m": [
+        0.11593091487884521,
+        0.12911349534988403
+      ],
+      "probe_root_min_height_change_m": -0.003922879695892334,
+      "probe_root_max_backward_m": 0.006894797086715698,
+      "probe_command_max_mps": 0.0,
+      "actual_retreat": {
+        "start_s": 28.005,
+        "backward_world_each_m": [
+          0.1159660816192627,
+          0.1291845440864563
+        ],
+        "maximum_tip_height_drop_each_m": [
+          0.011760473251342773,
+          0.014378666877746582
+        ],
+        "final_tracking_each_rad": [
+          0.027949929237365723,
+          0.03139098361134529
+        ],
+        "maximum_height_excursion_from_quiet_each_m": [
+          0.011122584342956543,
+          0.014325380325317383
+        ],
+        "final_effort_each_fraction": [
+          0.14399150013923645,
+          0.19781534373760223
+        ],
+        "physical_disengagement_practical_check": true,
+        "interpretation": "Independent actual motion check, not a passage label. Require both>=20mm retreat,<=100mm retreat height loss,<=150mm total height excursion, no guard, and tracking<=quiet+0.05rad. Program stage alone never proves retraction."
+      }
+    },
+    {
+      "id": "standing_v65_left_fixed",
+      "native_steps": 8248,
+      "physical_error": null,
+      "program_complete": true,
+      "incomplete": null,
+      "terminal_s": 41.24,
+      "terminal_phase": "complete",
+      "source_sha256": {
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_left_fixed/standing_result.json": "fdfe78118bfd2aa4ef2961fe9e8b3548a7f9d20b68bc04c808ea925e90c0f8e2",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_left_fixed/standing_trace.npz": "ae2ecadf2e26bcbd0b401772beff723d6cdbf90ad76ec1738020c300e4834e7e",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_left_fixed/run_config.json": "92b31c5b9974512af6f684c590b45036514d139102a5dfe0e2ed5095a22bf98d",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_left_fixed/proprio_200hz/index.json": "4f367379dda63fd4db6983b3b37f46682d814e63d26b1db7f5672498aaf9d02f"
+      },
+      "raw_sha256_valid": true,
+      "raw_chunks": 21,
+      "initial_sample_time_s": 13.5,
+      "initial_tip_depth_each_m": [
+        -0.027281105518341064,
+        -0.0258447527885437
+      ],
+      "initial_hand_x_difference_m": 0.0014363527297973633,
+      "tracking_peak_each_rad": [
+        0.033937886357307434,
+        0.03148038312792778
+      ],
+      "effort_peak_each_fraction": [
+        0.15927553176879883,
+        0.19735313951969147
+      ],
+      "native_hand_link_velocity_peak_mps": [
+        [
+          0.0006998190656304359,
+          0.0007656795205548406,
+          0.025031251832842827
+        ],
+        [
+          0.0009276396594941616,
+          0.0005734965670853853,
+          0.024816246703267097
+        ]
+      ],
+      "native_hand_angular_velocity_peak_rad_s": [
+        [
+          0.004942819941788912,
+          0.011501316912472248,
+          0.003960528876632452
+        ],
+        [
+          0.0030397421214729548,
+          0.009153719060122967,
+          0.0010084147797897458
+        ]
+      ],
+      "actor_output_step_peak": 0.0022524595260620117,
+      "upper_reference_step_peak_rad": 0.0,
+      "pd_target_step_peak_rad": 0.00033736228942871094,
+      "base_command_max_mps": 0.0,
+      "supervised_label_created": false,
+      "guard_sample": null,
+      "events": [
+        {
+          "time_s": 14.0,
+          "previous": "settle",
+          "phase": "extend",
+          "reason": "ISOLATED_STANDING_CONTACT_NOT_DOCK_CERTIFICATION",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 26.0,
+          "previous": "extend",
+          "phase": "hold",
+          "reason": "BOUNDED_REFERENCE_OR_SIDE_STOP",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 26.22,
+          "previous": "hold",
+          "phase": "retract",
+          "reason": "BOUNDED_PROBE_END",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 38.22,
+          "previous": "retract",
+          "phase": "recovered",
+          "reason": "ARMS_RETURNED",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 41.22,
+          "previous": "recovered",
+          "phase": "complete",
+          "reason": "STANDING_RETRACT_END",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        }
+      ],
+      "max_observed_depth_each_m": [
+        0.06836605072021484,
+        0.048021018505096436
+      ],
+      "tip_progress_each_m": [
+        0.09564727544784546,
+        0.07385003566741943
+      ],
+      "probe_root_min_height_change_m": -0.002277195453643799,
+      "probe_root_max_backward_m": 0.008360683917999268,
+      "probe_command_max_mps": 0.0,
+      "actual_retreat": {
+        "start_s": 26.225,
+        "backward_world_each_m": [
+          0.09363889694213867,
+          -0.14386069774627686
+        ],
+        "maximum_tip_height_drop_each_m": [
+          0.0482175350189209,
+          0.001346588134765625
+        ],
+        "final_tracking_each_rad": [
+          0.03358270972967148,
+          0.031463734805583954
+        ],
+        "maximum_height_excursion_from_quiet_each_m": [
+          0.04392826557159424,
+          0.503296971321106
+        ],
+        "final_effort_each_fraction": [
+          0.1590801477432251,
+          0.1972336620092392
+        ],
+        "physical_disengagement_practical_check": false,
+        "interpretation": "Independent actual motion check, not a passage label. Require both>=20mm retreat,<=100mm retreat height loss,<=150mm total height excursion, no guard, and tracking<=quiet+0.05rad. Program stage alone never proves retraction."
+      }
+    },
+    {
+      "id": "standing_v65_nowall",
+      "native_steps": 4976,
+      "physical_error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "program_complete": false,
+      "incomplete": null,
+      "terminal_s": 24.88,
+      "terminal_phase": "extend",
+      "source_sha256": {
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_nowall/standing_result.json": "c56d3e0a7f845ebcbd74b1fc16a79eaf5e809c1376c06c9d60feae820462a9b9",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_nowall/standing_trace.npz": "0f5f4ca4a11c96c1f26f1d8e86fa2929a78ad1e7d04c0203c0ba5b29a8c60297",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_nowall/run_config.json": "0523d4a791210e6b94f027b7efeb046642fcc2ee6bb8fcda026c0f171062934b",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_nowall/proprio_200hz/index.json": "376e7dbe5df3a34aa2b8b6705be203bb30da1e4bf863c24e51a48c2722ba905b"
+      },
+      "raw_sha256_valid": true,
+      "raw_chunks": 13,
+      "initial_sample_time_s": 13.5,
+      "initial_tip_depth_each_m": [
+        -0.027281105518341064,
+        -0.0258447527885437
+      ],
+      "initial_hand_x_difference_m": 0.0014363527297973633,
+      "tracking_peak_each_rad": [
+        0.05997876077890396,
+        0.04942578822374344
+      ],
+      "effort_peak_each_fraction": [
+        0.22389093041419983,
+        0.25331351161003113
+      ],
+      "native_hand_link_velocity_peak_mps": [
+        [
+          0.09501869976520538,
+          0.15491177141666412,
+          0.06934349238872528
+        ],
+        [
+          0.12562057375907898,
+          0.24667471647262573,
+          0.045748721808195114
+        ]
+      ],
+      "native_hand_angular_velocity_peak_rad_s": [
+        [
+          0.8603137135505676,
+          0.9777345657348633,
+          0.4085882008075714
+        ],
+        [
+          0.5296828746795654,
+          0.9293922781944275,
+          0.9121023416519165
+        ]
+      ],
+      "actor_output_step_peak": 0.4799802899360657,
+      "upper_reference_step_peak_rad": 0.12477186322212219,
+      "pd_target_step_peak_rad": 0.003000020980834961,
+      "base_command_max_mps": 0.0,
+      "supervised_label_created": false,
+      "guard_sample": {
+        "completed_physics_step": 4976,
+        "time_s": 24.88,
+        "reason": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+        "hand": 1,
+        "root_state": [
+          0.32851681113243103,
+          -0.032130785286426544,
+          0.7438008189201355,
+          0.9991455674171448,
+          0.021545978263020515,
+          0.02285999245941639,
+          -0.02685723640024662,
+          0.04125748202204704,
+          -0.016815224662423134,
+          0.012050592340528965,
+          -0.006426998879760504,
+          -0.021861335262656212,
+          0.3117378354072571
+        ],
+        "hand_link_pos_w": [
+          [
+            0.730556070804596,
+            0.16542105376720428,
+            1.051365852355957
+          ],
+          [
+            0.7279204726219177,
+            -0.19709919393062592,
+            1.0988739728927612
+          ]
+        ],
+        "hand_link_quat_w": [
+          [
+            0.8702334761619568,
+            0.298414409160614,
+            -0.37470436096191406,
+            0.11506155133247375
+          ],
+          [
+            0.9469141364097595,
+            -0.18587744235992432,
+            -0.21480223536491394,
+            -0.1505429744720459
+          ]
+        ],
+        "hand_surface_max_speed_mps": [
+          0.1592777669429779,
+          0.456699013710022
+        ],
+        "hand_surface_max_abs_x_speed_mps": [
+          0.07767567038536072,
+          0.2015324831008911
+        ],
+        "q": [
+          -0.4354141354560852,
+          -0.3647473454475403,
+          -0.07438654452562332,
+          0.039976779371500015,
+          -0.045679401606321335,
+          -0.044763144105672836,
+          0.01877433992922306,
+          -0.08201517909765244,
+          -0.04745762050151825,
+          0.7214990258216858,
+          0.808027446269989,
+          -1.0687966346740723,
+          -1.5524516105651855,
+          -0.3306070864200592,
+          -0.49211859703063965,
+          0.534042239189148,
+          -0.15601281821727753,
+          -0.06557374447584152,
+          -0.04034314304590225,
+          0.12952741980552673,
+          -0.490515798330307,
+          1.0191929340362549,
+          1.3784185647964478,
+          0.4254760146141052,
+          -0.6344671845436096,
+          -0.6140056848526001,
+          -0.2605174779891968,
+          0.31672045588493347,
+          -0.2896242141723633
+        ],
+        "qdot": [
+          0.07938489317893982,
+          0.20774365961551666,
+          0.0896994024515152,
+          -0.16078004240989685,
+          -0.11001700907945633,
+          -0.12071726471185684,
+          -0.27413925528526306,
+          -0.24413760006427765,
+          -0.06825195252895355,
+          -0.14055794477462769,
+          -0.13102440536022186,
+          -0.1383487582206726,
+          0.05360860750079155,
+          0.08515877276659012,
+          -0.04482007771730423,
+          0.013048737309873104,
+          0.10190223157405853,
+          0.03454458341002464,
+          -0.018651988357305527,
+          -0.06474867463111877,
+          0.0768810510635376,
+          -0.009221370331943035,
+          0.17468038201332092,
+          0.2819722592830658,
+          -0.1396038830280304,
+          -0.2995468080043793,
+          0.49593138694763184,
+          -0.42123943567276,
+          0.7179202437400818
+        ],
+        "q_cmd": [
+          -0.34444811940193176,
+          -0.34376996755599976,
+          -0.05998677387833595,
+          -0.029221616685390472,
+          -0.09929483383893967,
+          -0.048102013766765594,
+          0.02644091285765171,
+          -0.08006708323955536,
+          -0.08742807060480118,
+          0.7232189178466797,
+          0.7092380523681641,
+          -1.1278215646743774,
+          -1.6149953603744507,
+          0.1510876566171646,
+          0.17547158896923065,
+          0.5904004573822021,
+          -0.15664716064929962,
+          -0.019678179174661636,
+          0.07918927073478699,
+          0.17575965821743011,
+          -0.47327733039855957,
+          0.9973406791687012,
+          1.3642606735229492,
+          0.35963746905326843,
+          -0.6594723463058472,
+          -0.5660048723220825,
+          -0.2512255907058716,
+          0.3550999164581299,
+          -0.19511088728904724
+        ],
+        "applied_torque": [
+          8.893975257873535,
+          -6.677161693572998,
+          1.2264927625656128,
+          1.1083879470825195,
+          9.617059707641602,
+          0.9165540337562561,
+          1.6569082736968994,
+          -5.15639591217041,
+          0.6704346537590027,
+          -19.062597274780273,
+          13.346578598022461,
+          2.392768621444702,
+          4.048887252807617,
+          -0.6182149052619934,
+          -11.735197067260742,
+          -5.056087017059326,
+          3.3695664405822754,
+          0.9359463453292847,
+          -1.324959397315979,
+          -0.2989456057548523,
+          0.2041974514722824,
+          0.23170509934425354,
+          -5.719839572906494,
+          -0.11039119958877563,
+          0.3306872546672821,
+          -0.9619537591934204,
+          -0.08024552464485168,
+          -0.0257168710231781,
+          0.2852059304714203
+        ],
+        "policy_action": [
+          -0.977792501449585,
+          -0.11688646674156189,
+          0.10576365143060684,
+          1.6928757429122925,
+          1.4043506383895874,
+          -0.07871271669864655,
+          -0.9750798344612122,
+          -0.39717933535575867,
+          -0.32026833295822144,
+          1.63695228099823,
+          1.5018863677978516,
+          0.31675708293914795,
+          -0.2399470955133438,
+          -0.19240805506706238,
+          -0.3497122824192047,
+          -0.23829810321331024,
+          0.3037276268005371,
+          0.5506322979927063,
+          -0.14671610295772552,
+          -1.0824368000030518,
+          0.2516430914402008,
+          1.7532739639282227,
+          -0.12511663138866425,
+          0.14661458134651184,
+          0.323697954416275,
+          -0.017359469085931778,
+          -0.05277896672487259,
+          0.019159220159053802,
+          1.3065590858459473
+        ],
+        "base_command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "phase": "extend",
+        "phase_elapsed_s": 10.875,
+        "upper_reference": [
+          -1.071903109550476,
+          0.5173102021217346,
+          0.15871554613113403,
+          1.0340197086334229,
+          0.3204272985458374,
+          -0.6430428624153137,
+          0.4261891841888428,
+          -1.5837161540985107,
+          -0.19330081343650818,
+          -0.5542018413543701,
+          1.3686004877090454,
+          -0.6462776064872742,
+          -0.2560153901576996,
+          -0.3151108920574188
+        ],
+        "reference_local": [
+          [
+            0.4106259346008301,
+            0.2575279474258423,
+            0.36711087822914124
+          ],
+          [
+            0.4678581953048706,
+            -0.13122455775737762,
+            0.4108419418334961
+          ]
+        ],
+        "blocked_each": [
+          false,
+          true
+        ],
+        "response_duration_s": [
+          0.0,
+          0.06
+        ]
+      },
+      "events": [
+        {
+          "time_s": 14.0,
+          "previous": "settle",
+          "phase": "extend",
+          "reason": "ISOLATED_STANDING_CONTACT_NOT_DOCK_CERTIFICATION",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        }
+      ],
+      "max_observed_depth_each_m": [
+        0.1313132643699646,
+        0.13754481077194214
+      ],
+      "tip_progress_each_m": [
+        0.15859448909759521,
+        0.16337382793426514
+      ],
+      "probe_root_min_height_change_m": -0.004737794399261475,
+      "probe_root_max_backward_m": 0.00471082329750061,
+      "probe_command_max_mps": 0.0
+    },
+    {
+      "id": "standing_v65_right_fixed",
+      "native_steps": 8604,
+      "physical_error": null,
+      "program_complete": true,
+      "incomplete": null,
+      "terminal_s": 43.02,
+      "terminal_phase": "complete",
+      "source_sha256": {
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_right_fixed/standing_result.json": "e8b0960b907c7498a1678d5f2de9d79dbf27ace813bcc2f3250bb45893b6b6d1",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_right_fixed/standing_trace.npz": "f54e49bd8383ef2b538c56d510cdd47aa79f753ca5241f74edab91aefa379e32",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_right_fixed/run_config.json": "31925a78303ac54ca9dba559bd94b45fb913596c6bd3aff7665eceb9d06cdc4a",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_right_fixed/proprio_200hz/index.json": "9458c2f3fdf63b7a5f36f05ba99be3d2c26b8defd24817ec806626e74396803e"
+      },
+      "raw_sha256_valid": true,
+      "raw_chunks": 22,
+      "initial_sample_time_s": 13.5,
+      "initial_tip_depth_each_m": [
+        -0.027281105518341064,
+        -0.0258447527885437
+      ],
+      "initial_hand_x_difference_m": 0.0014363527297973633,
+      "tracking_peak_each_rad": [
+        0.02797139436006546,
+        0.03140034154057503
+      ],
+      "effort_peak_each_fraction": [
+        0.14440348744392395,
+        0.19803914427757263
+      ],
+      "native_hand_link_velocity_peak_mps": [
+        [
+          0.000378654949599877,
+          0.00044110885937698185,
+          0.02442493662238121
+        ],
+        [
+          0.0005923224380239844,
+          0.00028515615849755704,
+          0.024310607463121414
+        ]
+      ],
+      "native_hand_angular_velocity_peak_rad_s": [
+        [
+          0.0027030876372009516,
+          0.004432716406881809,
+          0.004608526360243559
+        ],
+        [
+          0.00348971551284194,
+          0.007660719100385904,
+          0.0012924084439873695
+        ]
+      ],
+      "actor_output_step_peak": 0.0010326802730560303,
+      "upper_reference_step_peak_rad": 0.0,
+      "pd_target_step_peak_rad": 0.00013822317123413086,
+      "base_command_max_mps": 0.0,
+      "supervised_label_created": false,
+      "guard_sample": null,
+      "events": [
+        {
+          "time_s": 14.0,
+          "previous": "settle",
+          "phase": "extend",
+          "reason": "ISOLATED_STANDING_CONTACT_NOT_DOCK_CERTIFICATION",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 26.0,
+          "previous": "extend",
+          "phase": "hold",
+          "reason": "BOUNDED_REFERENCE_OR_SIDE_STOP",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 28.0,
+          "previous": "hold",
+          "phase": "retract",
+          "reason": "BOUNDED_PROBE_END",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 40.0,
+          "previous": "retract",
+          "phase": "recovered",
+          "reason": "ARMS_RETURNED",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 43.0,
+          "previous": "recovered",
+          "phase": "complete",
+          "reason": "STANDING_RETRACT_END",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        }
+      ],
+      "max_observed_depth_each_m": [
+        0.08884036540985107,
+        0.10342609882354736
+      ],
+      "tip_progress_each_m": [
+        0.11612159013748169,
+        0.12925511598587036
+      ],
+      "probe_root_min_height_change_m": -0.00392913818359375,
+      "probe_root_max_backward_m": 0.006791293621063232,
+      "probe_command_max_mps": 0.0,
+      "actual_retreat": {
+        "start_s": 28.005,
+        "backward_world_each_m": [
+          0.11598759889602661,
+          0.12917721271514893
+        ],
+        "maximum_tip_height_drop_each_m": [
+          0.01174628734588623,
+          0.0142594575881958
+        ],
+        "final_tracking_each_rad": [
+          0.02794991247355938,
+          0.03139268234372139
+        ],
+        "maximum_height_excursion_from_quiet_each_m": [
+          0.011049270629882812,
+          0.014213085174560547
+        ],
+        "final_effort_each_fraction": [
+          0.14398452639579773,
+          0.1977994292974472
+        ],
+        "physical_disengagement_practical_check": true,
+        "interpretation": "Independent actual motion check, not a passage label. Require both>=20mm retreat,<=100mm retreat height loss,<=150mm total height excursion, no guard, and tracking<=quiet+0.05rad. Program stage alone never proves retraction."
+      }
+    },
+    {
+      "id": "standing_v65_rigid",
+      "native_steps": 6536,
+      "physical_error": null,
+      "program_complete": true,
+      "incomplete": null,
+      "terminal_s": 32.68,
+      "terminal_phase": "complete",
+      "source_sha256": {
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_rigid/standing_result.json": "1e18e8cb746f83418cf89771cad0bc756bc6294617f3e2adcdd3242203818e02",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_rigid/standing_trace.npz": "78c27c87c4de7e61ea88cb75785f54754e1fc595835f67faec8eeeeb75072eb5",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_rigid/run_config.json": "aa40a9581b701da441df37b8b4c9e61d6f19aaf5e87f9ccf9d55b48fe9e5826d",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_rigid/proprio_200hz/index.json": "006657142512dbc3b922373e791410598e95dde9a87289f0c6ee4b5e7ce10eaf"
+      },
+      "raw_sha256_valid": true,
+      "raw_chunks": 17,
+      "initial_sample_time_s": 13.5,
+      "initial_tip_depth_each_m": [
+        -0.047298967838287354,
+        -0.045829594135284424
+      ],
+      "initial_hand_x_difference_m": 0.0014693737030029297,
+      "tracking_peak_each_rad": [
+        0.24412265419960022,
+        0.2704421281814575
+      ],
+      "effort_peak_each_fraction": [
+        0.5198564529418945,
+        0.47770196199417114
+      ],
+      "native_hand_link_velocity_peak_mps": [
+        [
+          0.0034822435118258,
+          0.039835814386606216,
+          0.028686076402664185
+        ],
+        [
+          0.009929906576871872,
+          0.026413995772600174,
+          0.031035812571644783
+        ]
+      ],
+      "native_hand_angular_velocity_peak_rad_s": [
+        [
+          0.4478231370449066,
+          0.0880008339881897,
+          0.2585552930831909
+        ],
+        [
+          1.0341686010360718,
+          0.10255476832389832,
+          0.32525336742401123
+        ]
+      ],
+      "actor_output_step_peak": 0.09027957916259766,
+      "upper_reference_step_peak_rad": 0.0,
+      "pd_target_step_peak_rad": 0.003000020980834961,
+      "base_command_max_mps": 0.0,
+      "supervised_label_created": false,
+      "guard_sample": null,
+      "events": [
+        {
+          "time_s": 14.0,
+          "previous": "settle",
+          "phase": "extend",
+          "reason": "ISOLATED_STANDING_CONTACT_NOT_DOCK_CERTIFICATION",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 17.44,
+          "previous": "extend",
+          "phase": "hold",
+          "reason": "BOTH_HANDS_MOTOR_RESPONSE_STOP_NO_TRAVERSABILITY_LABEL",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 17.66,
+          "previous": "hold",
+          "phase": "retract",
+          "reason": "BOUNDED_PROBE_END",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 29.66,
+          "previous": "retract",
+          "phase": "recovered",
+          "reason": "ARMS_RETURNED",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 32.660000000000004,
+          "previous": "recovered",
+          "phase": "complete",
+          "reason": "STANDING_RETRACT_END",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        }
+      ],
+      "max_observed_depth_each_m": [
+        -0.021051406860351562,
+        -0.01998692750930786
+      ],
+      "tip_progress_each_m": [
+        0.02621746063232422,
+        0.025839507579803467
+      ],
+      "probe_root_min_height_change_m": -0.0021356940269470215,
+      "probe_root_max_backward_m": 0.0017741024494171143,
+      "probe_command_max_mps": 0.0,
+      "actual_retreat": {
+        "start_s": 17.665,
+        "backward_world_each_m": [
+          -0.0010474324226379395,
+          -9.5367431640625e-07
+        ],
+        "maximum_tip_height_drop_each_m": [
+          0.0,
+          0.03801119327545166
+        ],
+        "final_tracking_each_rad": [
+          0.2431744635105133,
+          0.26482266187667847
+        ],
+        "maximum_height_excursion_from_quiet_each_m": [
+          0.037358999252319336,
+          0.021953582763671875
+        ],
+        "final_effort_each_fraction": [
+          0.5086596012115479,
+          0.45516061782836914
+        ],
+        "physical_disengagement_practical_check": false,
+        "interpretation": "Independent actual motion check, not a passage label. Require both>=20mm retreat,<=100mm retreat height loss,<=150mm total height excursion, no guard, and tracking<=quiet+0.05rad. Program stage alone never proves retraction."
+      }
+    },
+    {
+      "id": "standing_v65_wall02",
+      "native_steps": 3330,
+      "physical_error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "program_complete": false,
+      "incomplete": null,
+      "terminal_s": 16.65,
+      "terminal_phase": "retract",
+      "source_sha256": {
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_wall02/standing_result.json": "4fc121cb3db1054b8848e00ca4c50ab334fdd65e893ba3fb9bbe9e5835203d0b",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_wall02/standing_trace.npz": "53a5ed4bf27036fa5a3f1ceda7682022f7488a71de2d72791a817a49f7c6f44e",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_wall02/run_config.json": "7e8085e215b5c7336985eaf73e31f01d2937c1e92b9fcd927a70f2506d1437fb",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_wall02/proprio_200hz/index.json": "397ed581206634bb7fb6adae90312cfe8adc728232752df6289472f768e4f512"
+      },
+      "raw_sha256_valid": true,
+      "raw_chunks": 9,
+      "initial_sample_time_s": 13.5,
+      "initial_tip_depth_each_m": [
+        -0.027281105518341064,
+        -0.0258447527885437
+      ],
+      "initial_hand_x_difference_m": 0.0014363527297973633,
+      "tracking_peak_each_rad": [
+        0.1925460547208786,
+        0.18441468477249146
+      ],
+      "effort_peak_each_fraction": [
+        0.35984355211257935,
+        0.3489888310432434
+      ],
+      "native_hand_link_velocity_peak_mps": [
+        [
+          0.110214002430439,
+          0.04489156976342201,
+          0.044730354100465775
+        ],
+        [
+          0.18458279967308044,
+          0.011263671331107616,
+          0.029356105253100395
+        ]
+      ],
+      "native_hand_angular_velocity_peak_rad_s": [
+        [
+          0.47477513551712036,
+          0.886222243309021,
+          0.34025925397872925
+        ],
+        [
+          0.34212395548820496,
+          0.5827839374542236,
+          0.15249912440776825
+        ]
+      ],
+      "actor_output_step_peak": 0.19489461183547974,
+      "upper_reference_step_peak_rad": 0.08821004629135132,
+      "pd_target_step_peak_rad": 0.003000020980834961,
+      "base_command_max_mps": 0.0,
+      "supervised_label_created": false,
+      "guard_sample": {
+        "completed_physics_step": 3330,
+        "time_s": 16.65,
+        "reason": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+        "hand": 1,
+        "root_state": [
+          0.3603713810443878,
+          -0.00032441114308312535,
+          0.7424226999282837,
+          0.9971082210540771,
+          0.0031986867543309927,
+          0.024103377014398575,
+          -0.0719989463686943,
+          0.1423904001712799,
+          -0.0145716005936265,
+          0.011639195494353771,
+          0.0502934604883194,
+          0.0330144464969635,
+          0.0031475182622671127
+        ],
+        "hand_link_pos_w": [
+          [
+            0.6442049145698547,
+            0.2147809863090515,
+            0.9956459403038025
+          ],
+          [
+            0.6401541233062744,
+            -0.22952190041542053,
+            1.002017855644226
+          ]
+        ],
+        "hand_link_quat_w": [
+          [
+            0.7153388857841492,
+            0.06802849471569061,
+            -0.675251841545105,
+            0.1664249449968338
+          ],
+          [
+            0.7561279535293579,
+            -0.10907963663339615,
+            -0.6359796524047852,
+            -0.1090954840183258
+          ]
+        ],
+        "hand_surface_max_speed_mps": [
+          0.13279877603054047,
+          0.2677307724952698
+        ],
+        "hand_surface_max_abs_x_speed_mps": [
+          0.11295919865369797,
+          0.2609122395515442
+        ],
+        "q": [
+          -0.39633601903915405,
+          -0.3214479982852936,
+          -0.02201269567012787,
+          0.059019990265369415,
+          -0.013530097901821136,
+          -0.01970941759645939,
+          0.07011611759662628,
+          -0.0008443710394203663,
+          0.001607966609299183,
+          0.7896698117256165,
+          0.7758976817131042,
+          -0.501443088054657,
+          -0.7915180325508118,
+          -0.4387809932231903,
+          -0.5028893947601318,
+          0.30716195702552795,
+          -0.25173577666282654,
+          -0.01886301301419735,
+          0.008875299245119095,
+          0.4750310182571411,
+          -0.17045694589614868,
+          0.2412714660167694,
+          0.6964921355247498,
+          0.18246473371982574,
+          -0.10785391926765442,
+          -1.1958764791488647,
+          -1.3300927877426147,
+          0.3629441559314728,
+          -0.24534448981285095
+        ],
+        "qdot": [
+          0.2558842897415161,
+          0.301184743642807,
+          -0.06534431874752045,
+          -0.041277963668107986,
+          -0.04764849320054054,
+          -0.08378013223409653,
+          0.0846589207649231,
+          0.04699224233627319,
+          -0.0033760357182472944,
+          -0.13754341006278992,
+          -0.1864866465330124,
+          -0.145006462931633,
+          0.023110633715987206,
+          -0.13620728254318237,
+          -0.20541444420814514,
+          -0.08371680974960327,
+          -0.013868200592696667,
+          0.012585161253809929,
+          0.1702338308095932,
+          0.02436421625316143,
+          0.1527801901102066,
+          -0.21370212733745575,
+          0.07387924194335938,
+          -0.19304172694683075,
+          -0.025650184601545334,
+          -0.5287038683891296,
+          0.32959556579589844,
+          0.21998745203018188,
+          0.2977273166179657
+        ],
+        "q_cmd": [
+          -0.14572761952877045,
+          -0.5587964653968811,
+          -0.025790944695472717,
+          0.014386937022209167,
+          0.015508655458688736,
+          -0.005910817533731461,
+          0.06311079114675522,
+          -0.07745038717985153,
+          -0.015061250887811184,
+          0.7390466928482056,
+          0.637485146522522,
+          -0.5665410757064819,
+          -0.8371395468711853,
+          -0.331324964761734,
+          -0.5493142604827881,
+          0.34320569038391113,
+          -0.2624932825565338,
+          -0.06673087179660797,
+          0.0793309137225151,
+          0.4070872366428375,
+          -0.11575005948543549,
+          0.23637719452381134,
+          0.7075904011726379,
+          0.36251163482666016,
+          -0.2846459150314331,
+          -0.7694781422615051,
+          -0.9102551937103271,
+          0.1755722165107727,
+          -0.09057261049747467
+        ],
+        "applied_torque": [
+          24.482572555541992,
+          -4.416948318481445,
+          -0.9420183897018433,
+          -9.458681106567383,
+          2.157041072845459,
+          -0.9583113193511963,
+          -24.37480354309082,
+          2.9315884113311768,
+          -8.011427879333496,
+          -26.838647842407227,
+          -0.9061152338981628,
+          1.3726565837860107,
+          -0.9495255947113037,
+          4.427253723144531,
+          -5.041163444519043,
+          -5.649002552032471,
+          2.220970630645752,
+          -1.3646059036254883,
+          -0.13498224318027496,
+          0.7521947622299194,
+          1.7887922525405884,
+          -0.7754288911819458,
+          -4.143437385559082,
+          -0.6454275250434875,
+          1.055379867553711,
+          0.6261565685272217,
+          -0.7278984189033508,
+          1.6738650798797607,
+          0.5806277990341187
+        ],
+        "policy_action": [
+          -0.1829104870557785,
+          0.05754774808883667,
+          0.2524431645870209,
+          1.756186842918396,
+          -0.5252998471260071,
+          -0.2669234871864319,
+          -1.8351858854293823,
+          0.062034621834754944,
+          -0.30980154871940613,
+          1.349940538406372,
+          -1.3972570896148682,
+          0.3173236548900604,
+          -0.10316377878189087,
+          -0.023643270134925842,
+          -0.060245003551244736,
+          -0.23543643951416016,
+          -0.14027486741542816,
+          -0.19198882579803467,
+          -0.17696796357631683,
+          1.7914514541625977,
+          3.7805495262145996,
+          -1.677224040031433,
+          0.21366064250469208,
+          -0.11720781028270721,
+          0.29451480507850647,
+          0.05385364219546318,
+          -0.9223514795303345,
+          3.6937496662139893,
+          0.6610201597213745
+        ],
+        "base_command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "phase": "retract",
+        "phase_elapsed_s": 0.46499999999999986,
+        "upper_reference": [
+          -0.5141270756721497,
+          0.3455892503261566,
+          0.4468933939933777,
+          0.2704838216304779,
+          0.25423628091812134,
+          -0.8894781470298767,
+          0.2955722212791443,
+          -0.8667590022087097,
+          -0.2331913411617279,
+          -0.17833852767944336,
+          0.6943626403808594,
+          -0.16464591026306152,
+          -1.0302551984786987,
+          -0.20853756368160248
+        ],
+        "reference_local": [
+          [
+            0.2811358869075775,
+            0.2592344284057617,
+            0.3374919891357422
+          ],
+          [
+            0.34544363617897034,
+            -0.16162154078483582,
+            0.35230180621147156
+          ]
+        ],
+        "blocked_each": [
+          true,
+          true
+        ],
+        "response_duration_s": [
+          0.04,
+          0.08
+        ]
+      },
+      "events": [
+        {
+          "time_s": 14.0,
+          "previous": "settle",
+          "phase": "extend",
+          "reason": "ISOLATED_STANDING_CONTACT_NOT_DOCK_CERTIFICATION",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 15.96,
+          "previous": "extend",
+          "phase": "hold",
+          "reason": "BOTH_HANDS_MOTOR_RESPONSE_STOP_NO_TRAVERSABILITY_LABEL",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 16.18,
+          "previous": "hold",
+          "phase": "retract",
+          "reason": "BOUNDED_PROBE_END",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        }
+      ],
+      "max_observed_depth_each_m": [
+        -0.021332383155822754,
+        -0.019863009452819824
+      ],
+      "tip_progress_each_m": [
+        0.005948841571807861,
+        0.005966007709503174
+      ],
+      "probe_root_min_height_change_m": -0.0018712878227233887,
+      "probe_root_max_backward_m": 0.0005534887313842773,
+      "probe_command_max_mps": 0.0,
+      "actual_retreat": {
+        "start_s": 16.185,
+        "backward_world_each_m": [
+          -0.0010821819305419922,
+          -0.010057330131530762
+        ],
+        "maximum_tip_height_drop_each_m": [
+          0.0017323493957519531,
+          0.0038633346557617188
+        ],
+        "final_tracking_each_rad": [
+          0.08753005415201187,
+          0.0903504490852356
+        ],
+        "maximum_height_excursion_from_quiet_each_m": [
+          0.009163975715637207,
+          0.0164109468460083
+        ],
+        "final_effort_each_fraction": [
+          0.21078360080718994,
+          0.2589992880821228
+        ],
+        "physical_disengagement_practical_check": false,
+        "interpretation": "Independent actual motion check, not a passage label. Require both>=20mm retreat,<=100mm retreat height loss,<=150mm total height excursion, no guard, and tracking<=quiet+0.05rad. Program stage alone never proves retraction."
+      }
+    },
+    {
+      "id": "standing_v65_wall04",
+      "native_steps": 3605,
+      "physical_error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "program_complete": false,
+      "incomplete": null,
+      "terminal_s": 18.025000000000002,
+      "terminal_phase": "retract",
+      "source_sha256": {
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_wall04/standing_result.json": "347a100d80386b45bb53625a3f83bd975c67f47066f16a48e78a7714727d31b9",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_wall04/standing_trace.npz": "db8913a36c889ebf3011a30a14f6220fdb79851eb26fcff719ade4730e32396f",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_wall04/run_config.json": "df06d50f9192a7cd65d28e7357d6350cfde05a27793c5ebf80aab54759008f76",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_wall04/proprio_200hz/index.json": "cd29258697ea9f8a5a95b552e850566bd222ce5c6c2b646fd4c3dcc6e0a5f696"
+      },
+      "raw_sha256_valid": true,
+      "raw_chunks": 10,
+      "initial_sample_time_s": 13.5,
+      "initial_tip_depth_each_m": [
+        -0.027281105518341064,
+        -0.0258447527885437
+      ],
+      "initial_hand_x_difference_m": 0.0014363527297973633,
+      "tracking_peak_each_rad": [
+        0.18048195540905,
+        0.21190856397151947
+      ],
+      "effort_peak_each_fraction": [
+        0.3643624186515808,
+        0.40207141637802124
+      ],
+      "native_hand_link_velocity_peak_mps": [
+        [
+          0.09451140463352203,
+          0.023417795076966286,
+          0.024005234241485596
+        ],
+        [
+          0.19367696344852448,
+          0.025670282542705536,
+          0.04540817439556122
+        ]
+      ],
+      "native_hand_angular_velocity_peak_rad_s": [
+        [
+          0.38966280221939087,
+          0.885836660861969,
+          0.2534778416156769
+        ],
+        [
+          0.4031330943107605,
+          0.7409399747848511,
+          0.22835148870944977
+        ]
+      ],
+      "actor_output_step_peak": 0.22473549842834473,
+      "upper_reference_step_peak_rad": 0.1021917462348938,
+      "pd_target_step_peak_rad": 0.003000020980834961,
+      "base_command_max_mps": 0.0,
+      "supervised_label_created": false,
+      "guard_sample": {
+        "completed_physics_step": 3605,
+        "time_s": 18.025000000000002,
+        "reason": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+        "hand": 1,
+        "root_state": [
+          0.36091649532318115,
+          0.0008519588154740632,
+          0.7424168586730957,
+          0.9973898530006409,
+          0.0029110945761203766,
+          0.027311623096466064,
+          -0.06677703559398651,
+          0.13717880845069885,
+          -0.009712022729218006,
+          0.008563362061977386,
+          0.03284180164337158,
+          0.05271534249186516,
+          0.011582896113395691
+        ],
+        "hand_link_pos_w": [
+          [
+            0.6593806743621826,
+            0.21644610166549683,
+            0.9980127811431885
+          ],
+          [
+            0.6572498679161072,
+            -0.2269708812236786,
+            1.0060383081436157
+          ]
+        ],
+        "hand_link_quat_w": [
+          [
+            0.7267505526542664,
+            0.08780208230018616,
+            -0.6630604863166809,
+            0.15644481778144836
+          ],
+          [
+            0.7597684860229492,
+            -0.06297023594379425,
+            -0.6288226842880249,
+            -0.15286831557750702
+          ]
+        ],
+        "hand_surface_max_speed_mps": [
+          0.10040443390607834,
+          0.22187353670597076
+        ],
+        "hand_surface_max_abs_x_speed_mps": [
+          0.096310555934906,
+          0.22165679931640625
+        ],
+        "q": [
+          -0.40606582164764404,
+          -0.32533636689186096,
+          -0.009541808627545834,
+          0.05147165432572365,
+          -0.021027417853474617,
+          -0.023574210703372955,
+          0.06079024821519852,
+          -0.011419986374676228,
+          0.004677308723330498,
+          0.7904558181762695,
+          0.7741171717643738,
+          -0.5810071229934692,
+          -0.8618342876434326,
+          -0.43696388602256775,
+          -0.5033550262451172,
+          0.32946375012397766,
+          -0.22550463676452637,
+          -0.016025744378566742,
+          0.011894727125763893,
+          0.4530659019947052,
+          -0.23651358485221863,
+          0.3456385135650635,
+          0.7764909267425537,
+          0.22681313753128052,
+          -0.1106952652335167,
+          -1.2003720998764038,
+          -1.3217523097991943,
+          0.3573988676071167,
+          -0.30607056617736816
+        ],
+        "qdot": [
+          0.21920450031757355,
+          0.2523835301399231,
+          0.025035768747329712,
+          -0.034943729639053345,
+          -0.042143601924180984,
+          -0.08510242402553558,
+          0.06634315848350525,
+          0.04475043714046478,
+          0.016254637390375137,
+          -0.08759203553199768,
+          -0.17543862760066986,
+          -0.10088162124156952,
+          -0.04692869260907173,
+          -0.1841147094964981,
+          -0.22474335134029388,
+          -0.1320803463459015,
+          0.00617104209959507,
+          0.02228017896413803,
+          0.5040881633758545,
+          0.012973742559552193,
+          0.14629395306110382,
+          -0.1884571611881256,
+          0.050520721822977066,
+          -0.1110570952296257,
+          0.18269756436347961,
+          -0.562639057636261,
+          0.16295023262500763,
+          0.21206746995449066,
+          -0.041647180914878845
+        ],
+        "q_cmd": [
+          -0.16973471641540527,
+          -0.5381667613983154,
+          -0.007590163964778185,
+          0.014743216335773468,
+          -0.018504079431295395,
+          -0.014060817658901215,
+          0.047780685126781464,
+          -0.07569964230060577,
+          -0.015781112015247345,
+          0.7484322786331177,
+          0.6322110295295715,
+          -0.6487601399421692,
+          -0.9180135130882263,
+          -0.29048049449920654,
+          -0.5448839068412781,
+          0.36556369066238403,
+          -0.23195962607860565,
+          -0.054017405956983566,
+          0.08714137971401215,
+          0.40762537717819214,
+          -0.16289687156677246,
+          0.3392940163612366,
+          0.7871223092079163,
+          0.3468051254749298,
+          -0.31910714507102966,
+          -0.7695658206939697,
+          -0.8433526158332825,
+          0.21588820219039917,
+          -0.12357490509748459
+        ],
+        "applied_torque": [
+          23.17876625061035,
+          -3.6092870235443115,
+          -1.4457594156265259,
+          -7.855067729949951,
+          2.9404566287994385,
+          -0.7610421776771545,
+          -21.780176162719727,
+          0.372686505317688,
+          -6.398355484008789,
+          -27.440990447998047,
+          -0.8325256705284119,
+          1.4714832305908203,
+          0.46144452691078186,
+          3.1159021854400635,
+          -6.125820159912109,
+          -5.959636211395264,
+          2.251235008239746,
+          -0.905552327632904,
+          -0.27171820402145386,
+          0.5076642632484436,
+          1.8218120336532593,
+          -0.6015130877494812,
+          -5.011394023895264,
+          -0.410118043422699,
+          1.4466499090194702,
+          0.6396467089653015,
+          -0.8644245266914368,
+          1.9071331024169922,
+          0.7421681880950928
+        ],
+        "policy_action": [
+          -0.278938889503479,
+          0.05897286534309387,
+          0.19112274050712585,
+          1.7937290668487549,
+          -0.36192190647125244,
+          -0.21606962382793427,
+          -1.7526670694351196,
+          -0.07401631772518158,
+          -0.3027985692024231,
+          1.3288440704345703,
+          -1.3795356750488281,
+          0.3485655188560486,
+          -0.03036065585911274,
+          -0.05624327063560486,
+          -0.06312444806098938,
+          -0.2087199091911316,
+          -0.17742939293384552,
+          -0.021946735680103302,
+          -0.144450843334198,
+          1.1649192571640015,
+          3.8384487628936768,
+          -1.1580413579940796,
+          0.368196964263916,
+          -0.04996539652347565,
+          0.49670496582984924,
+          0.01856374368071556,
+          -1.273295521736145,
+          4.051691055297852,
+          1.0265448093414307
+        ],
+        "base_command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "phase": "retract",
+        "phase_elapsed_s": 0.3999999999999986,
+        "upper_reference": [
+          -0.5965801477432251,
+          0.36876699328422546,
+          0.40931859612464905,
+          0.36863040924072266,
+          0.24775254726409912,
+          -0.8895658254623413,
+          0.33588820695877075,
+          -0.9536941647529602,
+          -0.21946828067302704,
+          -0.23835113644599915,
+          0.7827123999595642,
+          -0.19910714030265808,
+          -0.963352620601654,
+          -0.24357490241527557
+        ],
+        "reference_local": [
+          [
+            0.29647529125213623,
+            0.25889721512794495,
+            0.3455851376056671
+          ],
+          [
+            0.3641451299190521,
+            -0.16917215287685394,
+            0.3621298372745514
+          ]
+        ],
+        "blocked_each": [
+          true,
+          true
+        ],
+        "response_duration_s": [
+          0.04,
+          0.16
+        ]
+      },
+      "events": [
+        {
+          "time_s": 14.0,
+          "previous": "settle",
+          "phase": "extend",
+          "reason": "ISOLATED_STANDING_CONTACT_NOT_DOCK_CERTIFICATION",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 17.400000000000002,
+          "previous": "extend",
+          "phase": "hold",
+          "reason": "BOTH_HANDS_MOTOR_RESPONSE_STOP_NO_TRAVERSABILITY_LABEL",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 17.62,
+          "previous": "hold",
+          "phase": "retract",
+          "reason": "BOUNDED_PROBE_END",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        }
+      ],
+      "max_observed_depth_each_m": [
+        -0.0007381439208984375,
+        0.0001506805419921875
+      ],
+      "tip_progress_each_m": [
+        0.026543080806732178,
+        0.025979697704315186
+      ],
+      "probe_root_min_height_change_m": -0.0020568370819091797,
+      "probe_root_max_backward_m": 0.0009259879589080811,
+      "probe_command_max_mps": 0.0,
+      "actual_retreat": {
+        "start_s": 17.625,
+        "backward_world_each_m": [
+          -0.0006473660469055176,
+          -0.0068625807762146
+        ],
+        "maximum_tip_height_drop_each_m": [
+          0.0011622905731201172,
+          0.0024271011352539062
+        ],
+        "final_tracking_each_rad": [
+          0.07977668195962906,
+          0.10281774401664734
+        ],
+        "maximum_height_excursion_from_quiet_each_m": [
+          0.00906980037689209,
+          0.02168869972229004
+        ],
+        "final_effort_each_fraction": [
+          0.21893003582954407,
+          0.2844296395778656
+        ],
+        "physical_disengagement_practical_check": false,
+        "interpretation": "Independent actual motion check, not a passage label. Require both>=20mm retreat,<=100mm retreat height loss,<=150mm total height excursion, no guard, and tracking<=quiet+0.05rad. Program stage alone never proves retraction."
+      }
+    },
+    {
+      "id": "standing_v65_wall06",
+      "native_steps": 3874,
+      "physical_error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "program_complete": false,
+      "incomplete": null,
+      "terminal_s": 19.37,
+      "terminal_phase": "retract",
+      "source_sha256": {
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_wall06/standing_result.json": "becb44b180b4a9f9b02a8f739bdc37ba992b583e4f4212675fb0ee6363b59362",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_wall06/standing_trace.npz": "2b6a8c80a895818895f863d99670c9a2017cf6ef719a0225d1fb9fe515c69825",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_wall06/run_config.json": "991ea5c7912b12e529d4ae8ee96feb7107fbd94fbf8f174c4802aa7fcc5ba1a0",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_wall06/proprio_200hz/index.json": "8ead9710cbafb30c9e1e885eea95c694044db86acf0bf89b5a74f59117de46d1"
+      },
+      "raw_sha256_valid": true,
+      "raw_chunks": 10,
+      "initial_sample_time_s": 13.5,
+      "initial_tip_depth_each_m": [
+        -0.027281105518341064,
+        -0.0258447527885437
+      ],
+      "initial_hand_x_difference_m": 0.0014363527297973633,
+      "tracking_peak_each_rad": [
+        0.20790979266166687,
+        0.23362909257411957
+      ],
+      "effort_peak_each_fraction": [
+        0.38171136379241943,
+        0.4725343585014343
+      ],
+      "native_hand_link_velocity_peak_mps": [
+        [
+          0.17290028929710388,
+          0.08682085573673248,
+          0.08911170810461044
+        ],
+        [
+          0.19334325194358826,
+          0.06758882850408554,
+          0.06345531344413757
+        ]
+      ],
+      "native_hand_angular_velocity_peak_rad_s": [
+        [
+          0.5988677144050598,
+          1.527907371520996,
+          0.4402815103530884
+        ],
+        [
+          0.5061680674552917,
+          1.1334055662155151,
+          0.18753302097320557
+        ]
+      ],
+      "actor_output_step_peak": 0.21392560005187988,
+      "upper_reference_step_peak_rad": 0.008343517780303955,
+      "pd_target_step_peak_rad": 0.003000020980834961,
+      "base_command_max_mps": 0.0,
+      "supervised_label_created": false,
+      "guard_sample": {
+        "completed_physics_step": 3874,
+        "time_s": 19.37,
+        "reason": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+        "hand": 1,
+        "root_state": [
+          0.37881091237068176,
+          -0.005240731872618198,
+          0.7415810823440552,
+          0.9965357780456543,
+          0.005989673547446728,
+          0.031250566244125366,
+          -0.076836958527565,
+          0.12195772677659988,
+          -0.04646921157836914,
+          0.01053532026708126,
+          0.048044603317976,
+          0.062063705176115036,
+          0.03379662707448006
+        ],
+        "hand_link_pos_w": [
+          [
+            0.6955572366714478,
+            0.19969497621059418,
+            1.012125849723816
+          ],
+          [
+            0.6781589984893799,
+            -0.2365274578332901,
+            1.003427267074585
+          ]
+        ],
+        "hand_link_quat_w": [
+          [
+            0.7131530046463013,
+            0.013904952444136143,
+            -0.6786504983901978,
+            0.17507995665073395
+          ],
+          [
+            0.7748235464096069,
+            -0.08159587532281876,
+            -0.6051217317581177,
+            -0.16376326978206635
+          ]
+        ],
+        "hand_surface_max_speed_mps": [
+          0.17734847962856293,
+          0.33194127678871155
+        ],
+        "hand_surface_max_abs_x_speed_mps": [
+          0.11933036893606186,
+          0.3243387043476105
+        ],
+        "q": [
+          -0.3769850730895996,
+          -0.30871206521987915,
+          -0.020445043221116066,
+          0.05590008199214935,
+          -0.03639063611626625,
+          -0.03323647007346153,
+          0.07113305479288101,
+          -0.024622134864330292,
+          -0.007144920527935028,
+          0.7858389019966125,
+          0.7728614807128906,
+          -0.6853060126304626,
+          -0.89815753698349,
+          -0.46874716877937317,
+          -0.526727557182312,
+          0.3429733216762543,
+          -0.20886513590812683,
+          -0.022940663620829582,
+          0.015961287543177605,
+          0.4272582232952118,
+          -0.26090067625045776,
+          0.4213326573371887,
+          0.8571798205375671,
+          0.19293981790542603,
+          -0.17736823856830597,
+          -1.2084736824035645,
+          -1.3104679584503174,
+          0.44247743487358093,
+          -0.3242534101009369
+        ],
+        "qdot": [
+          0.20638161897659302,
+          0.24611587822437286,
+          -0.1439250260591507,
+          -0.010164568200707436,
+          0.06459624320268631,
+          0.020921532064676285,
+          0.015125971287488937,
+          0.1085357815027237,
+          -0.008290688507258892,
+          -0.17106987535953522,
+          -0.2126394659280777,
+          -0.19582712650299072,
+          0.018497610464692116,
+          -0.10555753111839294,
+          -0.1119246855378151,
+          -0.05976615846157074,
+          -0.022809743881225586,
+          -0.024036874994635582,
+          0.17305880784988403,
+          0.0831366628408432,
+          0.26162558794021606,
+          -0.21488846838474274,
+          -0.14671732485294342,
+          -0.36847710609436035,
+          -0.16017916798591614,
+          -0.8594833016395569,
+          0.8708992600440979,
+          0.4336439371109009,
+          0.44175031781196594
+        ],
+        "q_cmd": [
+          -0.14355595409870148,
+          -0.514898419380188,
+          -0.02311142161488533,
+          0.015510894358158112,
+          0.012517908588051796,
+          -0.018283801153302193,
+          0.059538863599300385,
+          -0.11162708699703217,
+          -0.02752772718667984,
+          0.7367182374000549,
+          0.6595999598503113,
+          -0.7493169903755188,
+          -0.958938717842102,
+          -0.1320742666721344,
+          -0.3980524241924286,
+          0.36394625902175903,
+          -0.21901492774486542,
+          -0.07002647966146469,
+          0.11443254351615906,
+          0.34588533639907837,
+          -0.1952425092458725,
+          0.4240253269672394,
+          0.8644694089889526,
+          0.3745652735233307,
+          -0.36908096075057983,
+          -0.7421097159385681,
+          -0.7625378370285034,
+          0.24015051126480103,
+          -0.14132916927337646
+        ],
+        "applied_torque": [
+          22.882083892822266,
+          -3.9819886684417725,
+          -1.1749149560928345,
+          -8.97398853302002,
+          6.736822605133057,
+          -0.9470853805541992,
+          -21.175569534301758,
+          4.750919818878174,
+          -8.96030044555664,
+          -21.577789306640625,
+          2.5752029418945312,
+          1.949567198753357,
+          -0.3286040425300598,
+          4.426787376403809,
+          -6.111176490783691,
+          -5.417829990386963,
+          1.289252519607544,
+          -1.640787959098816,
+          0.3113110065460205,
+          0.7856734991073608,
+          1.9054497480392456,
+          -0.869515061378479,
+          -5.540140151977539,
+          -0.5990229249000549,
+          1.237987995147705,
+          0.5390286445617676,
+          -0.7937113046646118,
+          2.1962997913360596,
+          0.7537471652030945
+        ],
+        "policy_action": [
+          -0.17422379553318024,
+          0.062043577432632446,
+          0.23815545439720154,
+          1.746872901916504,
+          0.27170294523239136,
+          -0.28010591864585876,
+          -1.6595937013626099,
+          0.050071634352207184,
+          -0.44650834798812866,
+          1.4383997917175293,
+          -0.7922096848487854,
+          0.45773017406463623,
+          -0.09244568645954132,
+          -0.07313520461320877,
+          -0.11011090874671936,
+          -0.33600953221321106,
+          -0.3222067356109619,
+          -0.15932899713516235,
+          -0.2607993483543396,
+          1.8691248893737793,
+          3.5142812728881836,
+          -1.8105638027191162,
+          0.4344581663608551,
+          -0.06842176616191864,
+          0.4437476098537445,
+          -0.011681530624628067,
+          -1.1701098680496216,
+          3.9875400066375732,
+          0.7955235242843628
+        ],
+        "base_command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "phase": "retract",
+        "phase_elapsed_s": 0.6050000000000004,
+        "upper_reference": [
+          -0.6740903854370117,
+          0.39179977774620056,
+          0.3733036518096924,
+          0.4735567569732666,
+          0.2545652687549591,
+          -0.8621097207069397,
+          0.3601505160331726,
+          -1.0233817100524902,
+          -0.20190948247909546,
+          -0.2964906394481659,
+          0.8673897981643677,
+          -0.24908095598220825,
+          -0.882537841796875,
+          -0.26132917404174805
+        ],
+        "reference_local": [
+          [
+            0.3167126178741455,
+            0.25864526629447937,
+            0.3502427041530609
+          ],
+          [
+            0.3845011591911316,
+            -0.17186608910560608,
+            0.36368218064308167
+          ]
+        ],
+        "blocked_each": [
+          true,
+          true
+        ],
+        "budget_stop_each": [
+          false,
+          false
+        ],
+        "response_duration_s": [
+          0.04,
+          0.36000000000000004
+        ]
+      },
+      "events": [
+        {
+          "time_s": 14.0,
+          "previous": "settle",
+          "phase": "extend",
+          "reason": "ISOLATED_STANDING_CONTACT_NOT_DOCK_CERTIFICATION",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 18.56,
+          "previous": "extend",
+          "phase": "hold",
+          "reason": "BOTH_HANDS_MOTOR_RESPONSE_STOP_NO_TRAVERSABILITY_LABEL",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 18.76,
+          "previous": "hold",
+          "phase": "retract",
+          "reason": "BOUNDED_PROBE_END",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        }
+      ],
+      "max_observed_depth_each_m": [
+        0.01894962787628174,
+        0.02039778232574463
+      ],
+      "tip_progress_each_m": [
+        0.046230852603912354,
+        0.04622679948806763
+      ],
+      "probe_root_min_height_change_m": -0.0019109249114990234,
+      "probe_root_max_backward_m": 0.0008233189582824707,
+      "probe_command_max_mps": 0.0,
+      "actual_retreat": {
+        "start_s": 18.765,
+        "backward_world_each_m": [
+          -0.009165823459625244,
+          -0.014373779296875
+        ],
+        "maximum_tip_height_drop_each_m": [
+          0.00225222110748291,
+          0.0051805973052978516
+        ],
+        "final_tracking_each_rad": [
+          0.10830836743116379,
+          0.12933486700057983
+        ],
+        "maximum_height_excursion_from_quiet_each_m": [
+          0.02688467502593994,
+          0.01819133758544922
+        ],
+        "final_effort_each_fraction": [
+          0.2516379952430725,
+          0.3036520779132843
+        ],
+        "physical_disengagement_practical_check": false,
+        "interpretation": "Independent actual motion check, not a passage label. Require both>=20mm retreat,<=100mm retreat height loss,<=150mm total height excursion, no guard, and tracking<=quiet+0.05rad. Program stage alone never proves retraction."
+      }
+    },
+    {
+      "id": "standing_v65_wall08",
+      "native_steps": 4126,
+      "physical_error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "program_complete": false,
+      "incomplete": null,
+      "terminal_s": 20.63,
+      "terminal_phase": "retract",
+      "source_sha256": {
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_wall08/standing_result.json": "f0c4c08fcfc8f53cad1a1f540bb1aefa54c2daa67407cee16aac481aef69f095",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_wall08/standing_trace.npz": "4dbf601c3748d83aee830ba959d3573e39624b971cffbd84eb09f3ea673c5265",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_wall08/run_config.json": "fec4b71966f80121d0747ffd45513bfee7f675ed40e34d7d9cddd5a22d4f1d83",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v65_wall08/proprio_200hz/index.json": "524224066347f0b5d685c2b22797f84bf5ccc3f77b3b17391d76f866ccf4ccb5"
+      },
+      "raw_sha256_valid": true,
+      "raw_chunks": 11,
+      "initial_sample_time_s": 13.5,
+      "initial_tip_depth_each_m": [
+        -0.027281105518341064,
+        -0.0258447527885437
+      ],
+      "initial_hand_x_difference_m": 0.0014363527297973633,
+      "tracking_peak_each_rad": [
+        0.21990525722503662,
+        0.3015381097793579
+      ],
+      "effort_peak_each_fraction": [
+        0.4059530794620514,
+        0.6035971641540527
+      ],
+      "native_hand_link_velocity_peak_mps": [
+        [
+          0.16620193421840668,
+          0.08729272335767746,
+          0.06043734401464462
+        ],
+        [
+          0.0837019830942154,
+          0.09799070656299591,
+          0.049768030643463135
+        ]
+      ],
+      "native_hand_angular_velocity_peak_rad_s": [
+        [
+          1.0796632766723633,
+          1.262035846710205,
+          0.4024852514266968
+        ],
+        [
+          0.9313687682151794,
+          0.8268479704856873,
+          0.2592528760433197
+        ]
+      ],
+      "actor_output_step_peak": 0.2480289340019226,
+      "upper_reference_step_peak_rad": 0.00022494792938232422,
+      "pd_target_step_peak_rad": 0.003000020980834961,
+      "base_command_max_mps": 0.0,
+      "supervised_label_created": false,
+      "guard_sample": {
+        "completed_physics_step": 4126,
+        "time_s": 20.63,
+        "reason": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+        "hand": 0,
+        "root_state": [
+          0.39367738366127014,
+          -0.015842344611883163,
+          0.7384087443351746,
+          0.9962413311004639,
+          0.007654116488993168,
+          0.03572334349155426,
+          -0.07853967696428299,
+          0.03621194511651993,
+          -0.05644286423921585,
+          0.019428469240665436,
+          0.057059790939092636,
+          0.04283938929438591,
+          0.04781588166952133
+        ],
+        "hand_link_pos_w": [
+          [
+            0.7294753193855286,
+            0.18687857687473297,
+            1.0120816230773926
+          ],
+          [
+            0.6942028999328613,
+            -0.24088606238365173,
+            0.9990220665931702
+          ]
+        ],
+        "hand_link_quat_w": [
+          [
+            0.722510576248169,
+            -0.018601084128022194,
+            -0.662045955657959,
+            0.19831159710884094
+          ],
+          [
+            0.7481129169464111,
+            -0.04735081270337105,
+            -0.6384484767913818,
+            -0.17455261945724487
+          ]
+        ],
+        "hand_surface_max_speed_mps": [
+          0.216655433177948,
+          0.1054622083902359
+        ],
+        "hand_surface_max_abs_x_speed_mps": [
+          0.2099246382713318,
+          0.016028165817260742
+        ],
+        "q": [
+          -0.3648407757282257,
+          -0.2985127866268158,
+          -0.02581094019114971,
+          0.05549744889140129,
+          -0.0542624406516552,
+          -0.033846013247966766,
+          0.05398986488580704,
+          -0.06264539062976837,
+          0.0026728922966867685,
+          0.7983793616294861,
+          0.7862311005592346,
+          -0.7684996724128723,
+          -0.94823157787323,
+          -0.5028624534606934,
+          -0.5582069158554077,
+          0.3479308784008026,
+          -0.17014312744140625,
+          -0.03476937487721443,
+          0.015731820836663246,
+          0.4397509694099426,
+          -0.29695966839790344,
+          0.5112406611442566,
+          0.9043336510658264,
+          0.1765318661928177,
+          -0.21942423284053802,
+          -1.1967843770980835,
+          -1.4198477268218994,
+          0.47784221172332764,
+          -0.38595256209373474
+        ],
+        "qdot": [
+          0.11491385102272034,
+          0.13733243942260742,
+          -0.16685982048511505,
+          -0.01655556447803974,
+          -0.010015095584094524,
+          0.020137669518589973,
+          -0.041960570961236954,
+          -0.1255335956811905,
+          0.0993264764547348,
+          -0.22688207030296326,
+          -0.18622320890426636,
+          0.00031909445533528924,
+          -0.012113561853766441,
+          0.04095598682761192,
+          0.0014031201135367155,
+          -0.11832234263420105,
+          -0.18484117090702057,
+          -0.011977877467870712,
+          -0.0024532191455364227,
+          0.3901645541191101,
+          0.08508700132369995,
+          -0.20572277903556824,
+          -0.18427084386348724,
+          -0.9766278862953186,
+          -0.25604382157325745,
+          -1.1502434015274048,
+          -0.274324506521225,
+          -0.3344675302505493,
+          0.4909753203392029
+        ],
+        "q_cmd": [
+          -0.1198597103357315,
+          -0.4858115613460541,
+          -0.031173616647720337,
+          -0.033863283693790436,
+          0.020698871463537216,
+          -0.021718541160225868,
+          0.048367567360401154,
+          -0.1313374936580658,
+          -0.026660848408937454,
+          0.7774752378463745,
+          0.6777395606040955,
+          -0.8418645858764648,
+          -1.0215834379196167,
+          0.21231220662593842,
+          -0.08537599444389343,
+          0.3644941747188568,
+          -0.1831851452589035,
+          -0.041432835161685944,
+          0.14474985003471375,
+          0.33159542083740234,
+          -0.23331230878829956,
+          0.516048789024353,
+          0.9152015447616577,
+          0.3849456012248993,
+          -0.41688328981399536,
+          -0.7147234082221985,
+          -0.6813973784446716,
+          0.2649767994880676,
+          -0.17989927530288696
+        ],
+        "applied_torque": [
+          24.23052215576172,
+          -9.053207397460938,
+          -0.6360459327697754,
+          -3.1354117393493652,
+          14.290338516235352,
+          -0.1365574151277542,
+          -19.018836975097656,
+          7.41787576675415,
+          -6.685763835906982,
+          -20.82796859741211,
+          9.4450044631958,
+          2.582547903060913,
+          -1.0361623764038086,
+          3.552962303161621,
+          -9.176850318908691,
+          -6.529065132141113,
+          1.0433932542800903,
+          -2.226562023162842,
+          0.4158955216407776,
+          0.938534140586853,
+          2.0297653675079346,
+          -0.8761742115020752,
+          -6.581616401672363,
+          -0.662338376045227,
+          1.2491984367370605,
+          0.7874988913536072,
+          -0.7458571791648865,
+          3.008805513381958,
+          0.735964298248291
+        ],
+        "policy_action": [
+          -0.07943885028362274,
+          -0.13545313477516174,
+          0.19347026944160461,
+          1.9099010229110718,
+          1.6492488384246826,
+          -0.16573134064674377,
+          -1.5432462692260742,
+          0.08279548585414886,
+          -0.5253499746322632,
+          1.510958194732666,
+          0.4584960341453552,
+          0.578999400138855,
+          -0.12469446659088135,
+          -0.08687416464090347,
+          -0.10664339363574982,
+          -0.37796494364738464,
+          -0.5019065141677856,
+          -0.08170474320650101,
+          -0.32440483570098877,
+          2.045255661010742,
+          3.0695230960845947,
+          -2.001967430114746,
+          0.6726271510124207,
+          0.02133028209209442,
+          0.49510303139686584,
+          -0.17498153448104858,
+          -1.5438542366027832,
+          3.726228952407837,
+          0.8419263958930969
+        ],
+        "base_command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "phase": "retract",
+        "phase_elapsed_s": 0.7650000000000006,
+        "upper_reference": [
+          -0.7511008977890015,
+          0.41385748982429504,
+          0.33467528223991394,
+          0.5827741026878357,
+          0.2649455964565277,
+          -0.8347234129905701,
+          0.3849768042564392,
+          -1.1139105558395386,
+          -0.1885177195072174,
+          -0.35331231355667114,
+          0.958946943283081,
+          -0.2968832850456238,
+          -0.8013973832130432,
+          -0.29989928007125854
+        ],
+        "reference_local": [
+          [
+            0.33663564920425415,
+            0.25740259885787964,
+            0.35408347845077515
+          ],
+          [
+            0.40267398953437805,
+            -0.17335550487041473,
+            0.370639443397522
+          ]
+        ],
+        "blocked_each": [
+          true,
+          true
+        ],
+        "budget_stop_each": [
+          false,
+          false
+        ],
+        "response_duration_s": [
+          0.04,
+          0.4200000000000001
+        ]
+      },
+      "events": [
+        {
+          "time_s": 14.0,
+          "previous": "settle",
+          "phase": "extend",
+          "reason": "ISOLATED_STANDING_CONTACT_NOT_DOCK_CERTIFICATION",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 19.64,
+          "previous": "extend",
+          "phase": "hold",
+          "reason": "BOTH_HANDS_MOTOR_RESPONSE_STOP_NO_TRAVERSABILITY_LABEL",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 19.86,
+          "previous": "hold",
+          "phase": "retract",
+          "reason": "BOUNDED_PROBE_END",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        }
+      ],
+      "max_observed_depth_each_m": [
+        0.03934073448181152,
+        0.04019570350646973
+      ],
+      "tip_progress_each_m": [
+        0.06662195920944214,
+        0.06602472066879272
+      ],
+      "probe_root_min_height_change_m": -0.0024175643920898438,
+      "probe_root_max_backward_m": 0.0008233189582824707,
+      "probe_command_max_mps": 0.0,
+      "actual_retreat": {
+        "start_s": 19.865000000000002,
+        "backward_world_each_m": [
+          -0.025645136833190918,
+          6.192922592163086e-05
+        ],
+        "maximum_tip_height_drop_each_m": [
+          0.0020351409912109375,
+          0.004513382911682129
+        ],
+        "final_tracking_each_rad": [
+          0.1207905113697052,
+          0.18045863509178162
+        ],
+        "maximum_height_excursion_from_quiet_each_m": [
+          0.024642467498779297,
+          0.02046680450439453
+        ],
+        "final_effort_each_fraction": [
+          0.257366418838501,
+          0.38186800479888916
+        ],
+        "physical_disengagement_practical_check": false,
+        "interpretation": "Independent actual motion check, not a passage label. Require both>=20mm retreat,<=100mm retreat height loss,<=150mm total height excursion, no guard, and tracking<=quiet+0.05rad. Program stage alone never proves retraction."
+      }
+    },
+    {
+      "id": "standing_v66_rgbd_brake_probe",
+      "native_steps": 3867,
+      "physical_error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "program_complete": false,
+      "incomplete": null,
+      "terminal_s": 19.335,
+      "terminal_phase": "approach",
+      "source_sha256": {
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v66_rgbd_brake_probe/standing_result.json": "252a3de2671dac2c63e24eee70022d5ca71b68c9871cc73723b997f86fe329de",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v66_rgbd_brake_probe/standing_trace.npz": "8dee5b1d4c6c6c03c8181f8f6091da2ee39fad7db2f410d398425bdb14e82038",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v66_rgbd_brake_probe/run_config.json": "63ab765d458ca1e688a120f8bc2f80cbf5b8f7a6c1d8e8c64ec70a44f0b5fb98",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v66_rgbd_brake_probe/proprio_200hz/index.json": "1c22e4592958faef7d9ea5f5d27710ab44ff9b38203440d21bec9879eea40c12"
+      },
+      "raw_sha256_valid": true,
+      "raw_chunks": 10,
+      "initial_sample_time_s": 13.5,
+      "initial_tip_depth_each_m": [
+        -0.8076134920120239,
+        -0.8064508438110352
+      ],
+      "initial_hand_x_difference_m": 0.0011626482009887695,
+      "tracking_peak_each_rad": [
+        0.052362073212862015,
+        0.05070114880800247
+      ],
+      "effort_peak_each_fraction": [
+        0.227263405919075,
+        0.29347410798072815
+      ],
+      "native_hand_link_velocity_peak_mps": [
+        [
+          0.2895480692386627,
+          0.3656071722507477,
+          0.1739228367805481
+        ],
+        [
+          0.25112542510032654,
+          0.46035265922546387,
+          0.1256103664636612
+        ]
+      ],
+      "native_hand_angular_velocity_peak_rad_s": [
+        [
+          1.718841552734375,
+          0.9626578688621521,
+          1.2150816917419434
+        ],
+        [
+          2.144041061401367,
+          0.8987418413162231,
+          1.2925516366958618
+        ]
+      ],
+      "actor_output_step_peak": 1.6938011646270752,
+      "upper_reference_step_peak_rad": 0.0,
+      "pd_target_step_peak_rad": 0.003000020980834961,
+      "base_command_max_mps": 0.11999999731779099,
+      "supervised_label_created": false,
+      "guard_sample": {
+        "completed_physics_step": 3867,
+        "time_s": 19.335,
+        "reason": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+        "hand": 1,
+        "root_state": [
+          0.17302778363227844,
+          -0.17701216042041779,
+          0.7451404333114624,
+          0.9996944069862366,
+          -0.0020521082915365696,
+          -0.012119307182729244,
+          -0.021446097642183304,
+          0.1421964168548584,
+          0.03893965482711792,
+          0.01551748625934124,
+          -0.3909428119659424,
+          0.0015619017649441957,
+          0.12478864938020706
+        ],
+        "hand_link_pos_w": [
+          [
+            0.4306599795818329,
+            0.08378225564956665,
+            1.0262864828109741
+          ],
+          [
+            0.48413535952568054,
+            -0.3598092496395111,
+            1.0224502086639404
+          ]
+        ],
+        "hand_link_quat_w": [
+          [
+            0.7670604586601257,
+            0.2182246744632721,
+            -0.5609960556030273,
+            0.2219902127981186
+          ],
+          [
+            0.8136557936668396,
+            -0.12631331384181976,
+            -0.566329836845398,
+            -0.035773999989032745
+          ]
+        ],
+        "hand_surface_max_speed_mps": [
+          0.43075016140937805,
+          0.5789303779602051
+        ],
+        "hand_surface_max_abs_x_speed_mps": [
+          0.03188738971948624,
+          0.2738422155380249
+        ],
+        "q": [
+          -0.5464493036270142,
+          -0.38899996876716614,
+          -0.0012291028397157788,
+          0.00010513814049772918,
+          0.013326223939657211,
+          0.01515368465334177,
+          0.006415156181901693,
+          -0.05007573217153549,
+          0.017306404188275337,
+          1.1675910949707031,
+          0.7578039169311523,
+          -0.4805160462856293,
+          -0.798929750919342,
+          -0.5707963705062866,
+          -0.3452288508415222,
+          0.3741631507873535,
+          -0.2448791265487671,
+          -0.026341624557971954,
+          -0.035317957401275635,
+          0.5002601742744446,
+          -0.12211398035287857,
+          0.19660842418670654,
+          0.6186036467552185,
+          0.25803306698799133,
+          -0.18109576404094696,
+          -0.8369645476341248,
+          -1.0106288194656372,
+          0.26607441902160645,
+          -0.17751777172088623
+        ],
+        "qdot": [
+          0.021539809182286263,
+          0.45900753140449524,
+          0.28526681661605835,
+          0.20303286612033844,
+          0.11364081501960754,
+          0.19480516016483307,
+          -0.4163035452365875,
+          -0.4902409315109253,
+          0.025727493688464165,
+          -1.9188393354415894,
+          -0.4133358299732208,
+          0.11105772852897644,
+          0.40796878933906555,
+          1.370220422744751,
+          -0.020290041342377663,
+          -0.26344263553619385,
+          -0.09349700063467026,
+          0.12518098950386047,
+          -0.12824435532093048,
+          -0.016622209921479225,
+          0.04624354839324951,
+          -0.03631940111517906,
+          0.09636776149272919,
+          -0.5244892835617065,
+          -0.7315247058868408,
+          0.13706240057945251,
+          -0.1245955154299736,
+          0.3890452980995178,
+          0.4890913963317871
+        ],
+        "q_cmd": [
+          -0.58941251039505,
+          -0.2932763695716858,
+          0.002363614272326231,
+          0.01799493283033371,
+          -0.2552434802055359,
+          -0.0015914032701402903,
+          -0.007126690819859505,
+          0.13030190765857697,
+          -0.0076289670541882515,
+          1.135819673538208,
+          0.5738276243209839,
+          -0.5143991708755493,
+          -0.8507344126701355,
+          -0.572523832321167,
+          -0.25878047943115234,
+          0.4108543395996094,
+          -0.2731318473815918,
+          -0.026115067303180695,
+          -0.12786684930324554,
+          0.49931302666664124,
+          -0.1494695395231247,
+          0.17611685395240784,
+          0.593773603439331,
+          0.24194113910198212,
+          -0.16764959692955017,
+          -0.8472660779953003,
+          -1.0300627946853638,
+          0.27103495597839355,
+          -0.17764592170715332
+        ],
+        "applied_torque": [
+          -4.395587921142578,
+          1.4466981887817383,
+          -0.6215303540229797,
+          1.2648382186889648,
+          -0.21159356832504272,
+          -0.002847699448466301,
+          8.581932067871094,
+          -27.001419067382812,
+          18.947345733642578,
+          -35.21792221069336,
+          1.726692795753479,
+          -1.8334013223648071,
+          -0.09384548664093018,
+          -5.462236404418945,
+          -7.7789106369018555,
+          -3.1229026317596436,
+          2.3772809505462646,
+          -0.028160560876131058,
+          -1.2169818878173828,
+          0.040777720510959625,
+          -0.06853169947862625,
+          -0.058562569320201874,
+          -5.3308587074279785,
+          -1.6373777389526367,
+          -0.5748341083526611,
+          -1.5095199346542358,
+          0.19592440128326416,
+          -0.0495341420173645,
+          -0.09612291306257248
+        ],
+        "policy_action": [
+          -1.9576499462127686,
+          0.07197973132133484,
+          -0.02850676327943802,
+          3.3432788848876953,
+          -1.4900952577590942,
+          -0.10446026921272278,
+          -0.7731055021286011,
+          -1.0209739208221436,
+          0.5212076306343079,
+          1.0953105688095093,
+          -0.2351219654083252,
+          -0.5114673972129822,
+          0.009454457089304924,
+          -0.006365613080561161,
+          -0.030515868216753006,
+          -0.13638558983802795,
+          0.27494972944259644,
+          0.13428062200546265,
+          -0.10878343135118484,
+          -0.09693974256515503,
+          0.32879480719566345,
+          0.08656957745552063,
+          -0.08237171173095703,
+          -0.09917283058166504,
+          -0.12937627732753754,
+          -0.15070997178554535,
+          -0.1917230188846588,
+          -0.185543030500412,
+          0.08975902199745178
+        ],
+        "base_command": [
+          0.11999999731779099,
+          0.05000000074505806,
+          0.03455796837806702
+        ],
+        "phase": "approach",
+        "phase_elapsed_s": 5.330000000000002,
+        "upper_reference": [
+          -0.4803027808666229,
+          0.3421168923377991,
+          0.45363208651542664,
+          0.2033127099275589,
+          0.28440985083580017,
+          -0.8366997838020325,
+          0.24888619780540466,
+          -0.8232688307762146,
+          -0.25335389375686646,
+          -0.1298811137676239,
+          0.6314510703086853,
+          -0.1655840426683426,
+          -0.9785723686218262,
+          -0.17421162128448486
+        ],
+        "reference_local": [
+          [
+            0.2805190682411194,
+            0.2539295256137848,
+            0.336496502161026
+          ],
+          [
+            0.34532368183135986,
+            -0.1527864784002304,
+            0.34607571363449097
+          ]
+        ],
+        "blocked_each": [
+          false,
+          false
+        ],
+        "budget_stop_each": [
+          false,
+          false
+        ],
+        "response_duration_s": [
+          0.0,
+          0.0
+        ]
+      },
+      "events": [
+        {
+          "time_s": 14.0,
+          "previous": "settle",
+          "phase": "approach",
+          "reason": "FRESH_ONBOARD_RGBD",
+          "odometry": [
+            [
+              0.9932725953740813,
+              0.11579961692007149,
+              0.0,
+              -0.00023784179520334407
+            ],
+            [
+              -0.11579961692007114,
+              0.9932725953740827,
+              0.0,
+              0.004715944787436268
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "filtered_velocity": [
+            1.1964195046454606e-06,
+            0.0002924086359513888
+          ],
+          "vision_gap_each_m": [
+            0.8169220719657971,
+            0.8155576743377938
+          ]
+        }
+      ]
+    },
+    {
+      "id": "standing_v67_empty_bounded",
+      "native_steps": 8248,
+      "physical_error": null,
+      "program_complete": true,
+      "incomplete": null,
+      "terminal_s": 41.24,
+      "terminal_phase": "complete",
+      "source_sha256": {
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v67_empty_bounded/standing_result.json": "dfc4d3810b0edf10049b922912349d846b0e1afcbf50f07be43dfe4c136d38dc",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v67_empty_bounded/standing_trace.npz": "76df58711e8ac469fefb3776efebcf43b8287460c0565a3632f31b5bc1647210",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v67_empty_bounded/run_config.json": "facfcf130351da91087c6111c113f19ca4f09ddc41074f2b606045e3ae55290e",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v67_empty_bounded/proprio_200hz/index.json": "d49282a95450f95808ece25f302fe747f0550fafa206b22d548d905db935f102"
+      },
+      "raw_sha256_valid": true,
+      "raw_chunks": 21,
+      "initial_sample_time_s": 13.5,
+      "initial_tip_depth_each_m": [
+        -0.027260422706604004,
+        -0.025815367698669434
+      ],
+      "initial_hand_x_difference_m": 0.0014450550079345703,
+      "tracking_peak_each_rad": [
+        0.0252827238291502,
+        0.018955055624246597
+      ],
+      "effort_peak_each_fraction": [
+        0.09614450484514236,
+        0.039905913174152374
+      ],
+      "native_hand_link_velocity_peak_mps": [
+        [
+          0.03330632671713829,
+          0.01848507672548294,
+          0.024878790602087975
+        ],
+        [
+          0.00437913229689002,
+          0.006304964888840914,
+          0.02572520822286606
+        ]
+      ],
+      "native_hand_angular_velocity_peak_rad_s": [
+        [
+          0.14978401362895966,
+          0.18066662549972534,
+          0.11145701259374619
+        ],
+        [
+          0.09786343574523926,
+          0.06869738548994064,
+          0.13120341300964355
+        ]
+      ],
+      "actor_output_step_peak": 0.013056635856628418,
+      "upper_reference_step_peak_rad": 0.0040680766105651855,
+      "pd_target_step_peak_rad": 0.003000020980834961,
+      "base_command_max_mps": 0.0,
+      "supervised_label_created": false,
+      "guard_sample": null,
+      "events": [
+        {
+          "time_s": 14.0,
+          "previous": "settle",
+          "phase": "extend",
+          "reason": "ISOLATED_STANDING_CONTACT_NOT_DOCK_CERTIFICATION",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 23.0,
+          "phase": "extend",
+          "side": 1,
+          "reason": "SIMULATION_SAFETY_DEPTH_BUDGET_NOT_MATERIAL_LABEL",
+          "ceiling_m": 0.095
+        },
+        {
+          "time_s": 26.0,
+          "previous": "extend",
+          "phase": "hold",
+          "reason": "BOUNDED_REFERENCE_OR_SIDE_STOP",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 26.22,
+          "previous": "hold",
+          "phase": "retract",
+          "reason": "BOUNDED_PROBE_END",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 38.22,
+          "previous": "retract",
+          "phase": "recovered",
+          "reason": "ARMS_RETURNED",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 41.22,
+          "previous": "recovered",
+          "phase": "complete",
+          "reason": "STANDING_RETRACT_END",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        }
+      ],
+      "max_observed_depth_each_m": [
+        0.0814245343208313,
+        0.10185039043426514
+      ],
+      "tip_progress_each_m": [
+        0.10867327451705933,
+        0.12764889001846313
+      ],
+      "probe_root_min_height_change_m": -0.004115283489227295,
+      "probe_root_max_backward_m": 0.009599030017852783,
+      "probe_command_max_mps": 0.0,
+      "actual_retreat": {
+        "start_s": 26.225,
+        "backward_world_each_m": [
+          0.4582996070384979,
+          0.3385143280029297
+        ],
+        "maximum_tip_height_drop_each_m": [
+          0.5614720582962036,
+          0.35587966442108154
+        ],
+        "final_tracking_each_rad": [
+          0.02395368181169033,
+          0.017802691087126732
+        ],
+        "maximum_height_excursion_from_quiet_each_m": [
+          0.5360856056213379,
+          0.5730236172676086
+        ],
+        "final_effort_each_fraction": [
+          0.09228850901126862,
+          0.03498968109488487
+        ],
+        "physical_disengagement_practical_check": false,
+        "interpretation": "Independent actual motion check, not a passage label. Require both>=20mm retreat,<=100mm retreat height loss,<=150mm total height excursion, no guard, and tracking<=quiet+0.05rad. Program stage alone never proves retraction."
+      }
+    },
+    {
+      "id": "standing_v67_nowall_bounded",
+      "native_steps": 6728,
+      "physical_error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "program_complete": false,
+      "incomplete": null,
+      "terminal_s": 33.64,
+      "terminal_phase": "retract",
+      "source_sha256": {
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v67_nowall_bounded/standing_result.json": "252aad0f029afc17b0c3dea117a103462fa4f820ee9f4a5344b2f7b675dbc92a",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v67_nowall_bounded/standing_trace.npz": "bd35b9efcd83e8545622e9d5ec7bcf9668837e33ed795520a8502c143bdaa51b",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v67_nowall_bounded/run_config.json": "a39004e187ec389f09a9d827f5516c9dd2b6934f55bce150d2185b624d246468",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v67_nowall_bounded/proprio_200hz/index.json": "b4efa1ee7ff7c3161e801da0705cc73368f02b2070f91df641552eeebe992d74"
+      },
+      "raw_sha256_valid": true,
+      "raw_chunks": 17,
+      "initial_sample_time_s": 13.5,
+      "initial_tip_depth_each_m": [
+        -0.027281105518341064,
+        -0.0258447527885437
+      ],
+      "initial_hand_x_difference_m": 0.0014363527297973633,
+      "tracking_peak_each_rad": [
+        0.031230472028255463,
+        0.03696727380156517
+      ],
+      "effort_peak_each_fraction": [
+        0.08723201602697372,
+        0.09673251211643219
+      ],
+      "native_hand_link_velocity_peak_mps": [
+        [
+          0.15839548408985138,
+          0.14084701240062714,
+          0.04993141442537308
+        ],
+        [
+          0.14659836888313293,
+          0.1079217940568924,
+          0.18604254722595215
+        ]
+      ],
+      "native_hand_angular_velocity_peak_rad_s": [
+        [
+          0.32844671607017517,
+          0.7293874621391296,
+          0.70090252161026
+        ],
+        [
+          0.5818018913269043,
+          0.4016704261302948,
+          0.6694167256355286
+        ]
+      ],
+      "actor_output_step_peak": 0.3849678039550781,
+      "upper_reference_step_peak_rad": 0.024193525314331055,
+      "pd_target_step_peak_rad": 0.003000020980834961,
+      "base_command_max_mps": 0.0,
+      "supervised_label_created": false,
+      "guard_sample": {
+        "completed_physics_step": 6728,
+        "time_s": 33.64,
+        "reason": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+        "hand": 1,
+        "root_state": [
+          0.4622686803340912,
+          0.042103223502635956,
+          0.7259559631347656,
+          0.9960565567016602,
+          -0.02854226529598236,
+          5.4027441365178674e-05,
+          -0.08400346338748932,
+          0.05508486181497574,
+          0.12194125354290009,
+          0.043275266885757446,
+          -0.1540948748588562,
+          0.2712405323982239,
+          -0.6002209782600403
+        ],
+        "hand_link_pos_w": [
+          [
+            0.5414826273918152,
+            0.24906925857067108,
+            0.6722654700279236
+          ],
+          [
+            0.5098024010658264,
+            -0.24257639050483704,
+            0.7095545530319214
+          ]
+        ],
+        "hand_link_quat_w": [
+          [
+            0.8163352012634277,
+            0.3259955048561096,
+            0.44571900367736816,
+            -0.16928765177726746
+          ],
+          [
+            0.6913551092147827,
+            -0.038958996534347534,
+            0.6033914089202881,
+            -0.39551112055778503
+          ]
+        ],
+        "hand_surface_max_speed_mps": [
+          0.20108024775981903,
+          0.229168102145195
+        ],
+        "hand_surface_max_abs_x_speed_mps": [
+          0.17166832089424133,
+          0.2017674595117569
+        ],
+        "q": [
+          -0.21110303699970245,
+          -0.17839370667934418,
+          0.1523362100124359,
+          0.03610933944582939,
+          -0.07997992634773254,
+          -0.01587233692407608,
+          0.047808337956666946,
+          -0.07514328509569168,
+          -0.20218081772327423,
+          0.8803055286407471,
+          0.9020006656646729,
+          0.27542585134506226,
+          0.08023237437009811,
+          -0.6665344834327698,
+          -0.512519359588623,
+          0.655440628528595,
+          0.13190491497516632,
+          0.04164019227027893,
+          0.10670074820518494,
+          -0.8003895282745361,
+          -0.97877436876297,
+          0.27133992314338684,
+          0.4085383117198944,
+          -0.15586818754673004,
+          -0.8205081224441528,
+          0.432447612285614,
+          0.7539417743682861,
+          0.18909388780593872,
+          0.05892474949359894
+        ],
+        "qdot": [
+          0.06552241742610931,
+          -0.16124999523162842,
+          -0.13245056569576263,
+          0.18695758283138275,
+          -0.09962166100740433,
+          0.021539805456995964,
+          0.5088237524032593,
+          -0.1000630185008049,
+          -0.025925232097506523,
+          -0.35397061705589294,
+          -0.4400687515735626,
+          0.10181611776351929,
+          0.14837639033794403,
+          0.08710013329982758,
+          0.631713330745697,
+          0.15571990609169006,
+          -0.013813857920467854,
+          0.24385854601860046,
+          0.7810481190681458,
+          -0.05774009972810745,
+          0.09397386759519577,
+          -0.046782054007053375,
+          -0.19065646827220917,
+          -0.17775723338127136,
+          0.08928410708904266,
+          0.17766965925693512,
+          -0.11252319812774658,
+          -0.17862358689308167,
+          0.14245304465293884
+        ],
+        "q_cmd": [
+          -0.15754511952400208,
+          -0.30023595690727234,
+          0.1481969803571701,
+          -0.07521413266658783,
+          0.11173444241285324,
+          -0.00013574003241956234,
+          0.0986654981970787,
+          -0.18633539974689484,
+          -0.187140554189682,
+          0.8082522749900818,
+          0.8460897207260132,
+          0.2577373683452606,
+          0.08441450446844101,
+          0.5235999822616577,
+          0.0367811918258667,
+          0.6809528470039368,
+          0.17203712463378906,
+          -0.11307752132415771,
+          0.04054643586277962,
+          -0.7599600553512573,
+          -0.9398720860481262,
+          0.25023794174194336,
+          0.38420042395591736,
+          -0.14363259077072144,
+          -0.8559498190879822,
+          0.38865479826927185,
+          0.7320126891136169,
+          0.20166155695915222,
+          0.04045608639717102
+        ],
+        "applied_torque": [
+          5.2354278564453125,
+          -11.447317123413086,
+          4.110555648803711,
+          -12.714009284973145,
+          23.779094696044922,
+          -3.117770195007324,
+          -11.847355842590332,
+          19.39599609375,
+          -10.912385940551758,
+          -9.288180351257324,
+          10.879026412963867,
+          -1.3793084621429443,
+          -0.7119864225387573,
+          4.64094352722168,
+          4.655779838562012,
+          -1.8075004816055298,
+          1.423304557800293,
+          0.822488009929657,
+          -1.2204440832138062,
+          0.08203524351119995,
+          -0.2092529535293579,
+          0.08202347904443741,
+          0.15541353821754456,
+          2.4183127880096436,
+          0.7540200352668762,
+          -1.3042434453964233,
+          -0.16492831707000732,
+          -0.06531211733818054,
+          -0.1049845814704895
+        ],
+        "policy_action": [
+          -0.23018045723438263,
+          -0.3008565306663513,
+          0.3946619927883148,
+          2.0330090522766113,
+          3.0149550437927246,
+          -0.45231008529663086,
+          -0.8009437918663025,
+          0.44693776965141296,
+          -0.7453415989875793,
+          2.184358835220337,
+          0.9471247792243958,
+          0.16218574345111847,
+          0.5927879214286804,
+          -0.0005429601296782494,
+          -0.748562216758728,
+          -1.6037124395370483,
+          1.4559590816497803,
+          3.3131957054138184,
+          -0.9780175685882568,
+          0.11717641353607178,
+          -5.796821117401123,
+          -0.1361982524394989,
+          -0.9244450926780701,
+          -1.7754582166671753,
+          1.0848562717437744,
+          -0.4106660485267639,
+          0.05640893429517746,
+          -4.906234264373779,
+          2.9993033409118652
+        ],
+        "base_command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "phase": "retract",
+        "phase_elapsed_s": 9.074999999999996,
+        "upper_reference": [
+          0.3777373731136322,
+          0.5609528422355652,
+          -0.8799600601196289,
+          0.37023794651031494,
+          -0.17292669415473938,
+          0.508654773235321,
+          0.23571112751960754,
+          0.204414501786232,
+          0.29203712940216064,
+          -1.059872031211853,
+          0.48686695098876953,
+          -0.8700520396232605,
+          0.8520126938819885,
+          -0.07954391092061996
+        ],
+        "reference_local": [
+          [
+            7.584589184261858e-05,
+            0.19196546077728271,
+            -0.1411963552236557
+          ],
+          [
+            -0.07191245257854462,
+            -0.243794783949852,
+            -0.12298257648944855
+          ]
+        ],
+        "blocked_each": [
+          false,
+          false
+        ],
+        "budget_stop_each": [
+          true,
+          true
+        ],
+        "response_duration_s": [
+          0.0,
+          0.0
+        ]
+      },
+      "events": [
+        {
+          "time_s": 14.0,
+          "previous": "settle",
+          "phase": "extend",
+          "reason": "ISOLATED_STANDING_CONTACT_NOT_DOCK_CERTIFICATION",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 22.0,
+          "phase": "extend",
+          "side": 1,
+          "reason": "SIMULATION_SAFETY_DEPTH_BUDGET_NOT_MATERIAL_LABEL",
+          "ceiling_m": 0.095
+        },
+        {
+          "time_s": 24.36,
+          "phase": "extend",
+          "side": 0,
+          "reason": "SIMULATION_SAFETY_DEPTH_BUDGET_NOT_MATERIAL_LABEL",
+          "ceiling_m": 0.095
+        },
+        {
+          "time_s": 24.36,
+          "previous": "extend",
+          "phase": "hold",
+          "reason": "BOUNDED_SIDES_STOP_NO_TRAVERSABILITY_LABEL",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 24.560000000000002,
+          "previous": "hold",
+          "phase": "retract",
+          "reason": "BOUNDED_PROBE_END",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        }
+      ],
+      "max_observed_depth_each_m": [
+        0.09634608030319214,
+        0.10641252994537354
+      ],
+      "tip_progress_each_m": [
+        0.12362730503082275,
+        0.13224154710769653
+      ],
+      "probe_root_min_height_change_m": -0.0025186538696289062,
+      "probe_root_max_backward_m": 0.0008168816566467285,
+      "probe_command_max_mps": 0.0,
+      "actual_retreat": {
+        "start_s": 24.565,
+        "backward_world_each_m": [
+          0.25713175535202026,
+          0.3268410563468933
+        ],
+        "maximum_tip_height_drop_each_m": [
+          0.5617749094963074,
+          0.3656923770904541
+        ],
+        "final_tracking_each_rad": [
+          0.02844228968024254,
+          0.03330470621585846
+        ],
+        "maximum_height_excursion_from_quiet_each_m": [
+          0.556609570980072,
+          0.5432791709899902
+        ],
+        "final_effort_each_fraction": [
+          0.0776582658290863,
+          0.09476020932197571
+        ],
+        "physical_disengagement_practical_check": false,
+        "interpretation": "Independent actual motion check, not a passage label. Require both>=20mm retreat,<=100mm retreat height loss,<=150mm total height excursion, no guard, and tracking<=quiet+0.05rad. Program stage alone never proves retraction."
+      }
+    },
+    {
+      "id": "standing_v68_rigid_encoder_retreat",
+      "native_steps": 6536,
+      "physical_error": null,
+      "program_complete": true,
+      "incomplete": null,
+      "terminal_s": 32.68,
+      "terminal_phase": "complete",
+      "source_sha256": {
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v68_rigid_encoder_retreat/standing_result.json": "6c7a138beb8a2fb93c29571fd950eb88a7c35e228b08403d8d73a31e59f68835",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v68_rigid_encoder_retreat/standing_trace.npz": "953ffa8b5da16761b88d7576926f6b3ea3fdefc699f57614e806b7ee5be53a82",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v68_rigid_encoder_retreat/run_config.json": "f4395515c65b3333f6a860dc439f003e69ebe7aa3bb5473f411c1bb808006c06",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v68_rigid_encoder_retreat/proprio_200hz/index.json": "8f3c3829a67cd5d1a87736c47b380b86dadac1c69179b4b26075c02c91124bac"
+      },
+      "raw_sha256_valid": true,
+      "raw_chunks": 17,
+      "initial_sample_time_s": 13.5,
+      "initial_tip_depth_each_m": [
+        -0.047298967838287354,
+        -0.045829594135284424
+      ],
+      "initial_hand_x_difference_m": 0.0014693737030029297,
+      "tracking_peak_each_rad": [
+        0.025118565186858177,
+        0.026246529072523117
+      ],
+      "effort_peak_each_fraction": [
+        0.08279916644096375,
+        0.08403400331735611
+      ],
+      "native_hand_link_velocity_peak_mps": [
+        [
+          0.015831230208277702,
+          0.014271363615989685,
+          0.02535831369459629
+        ],
+        [
+          0.020454997196793556,
+          0.005414600949734449,
+          0.04451248422265053
+        ]
+      ],
+      "native_hand_angular_velocity_peak_rad_s": [
+        [
+          0.07083582878112793,
+          0.10323064774274826,
+          0.1869017779827118
+        ],
+        [
+          0.15147551894187927,
+          0.12635692954063416,
+          0.28404536843299866
+        ]
+      ],
+      "actor_output_step_peak": 0.009611815214157104,
+      "upper_reference_step_peak_rad": 0.0054029375314712524,
+      "pd_target_step_peak_rad": 0.003000020980834961,
+      "base_command_max_mps": 0.0,
+      "supervised_label_created": false,
+      "guard_sample": null,
+      "events": [
+        {
+          "time_s": 14.0,
+          "previous": "settle",
+          "phase": "extend",
+          "reason": "ISOLATED_STANDING_CONTACT_NOT_DOCK_CERTIFICATION",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 17.44,
+          "previous": "extend",
+          "phase": "hold",
+          "reason": "BOTH_HANDS_MOTOR_RESPONSE_STOP_NO_TRAVERSABILITY_LABEL",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 17.66,
+          "previous": "hold",
+          "phase": "retract",
+          "reason": "BOUNDED_PROBE_END",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 29.66,
+          "previous": "retract",
+          "phase": "recovered",
+          "reason": "ARMS_RETURNED",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 32.660000000000004,
+          "previous": "recovered",
+          "phase": "complete",
+          "reason": "STANDING_RETRACT_END",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        }
+      ],
+      "max_observed_depth_each_m": [
+        -0.021051406860351562,
+        -0.01998692750930786
+      ],
+      "tip_progress_each_m": [
+        0.02621746063232422,
+        0.025839507579803467
+      ],
+      "probe_root_min_height_change_m": -0.0021356940269470215,
+      "probe_root_max_backward_m": 0.0017741024494171143,
+      "probe_command_max_mps": 0.0,
+      "actual_retreat": {
+        "start_s": 17.665,
+        "backward_world_each_m": [
+          0.3636229634284973,
+          0.47775164246559143
+        ],
+        "maximum_tip_height_drop_each_m": [
+          0.5718600153923035,
+          0.5771306157112122
+        ],
+        "final_tracking_each_rad": [
+          0.022992977872490883,
+          0.024792851880192757
+        ],
+        "maximum_height_excursion_from_quiet_each_m": [
+          0.5646806955337524,
+          0.5585840344429016
+        ],
+        "final_effort_each_fraction": [
+          0.07599140703678131,
+          0.0754067599773407
+        ],
+        "physical_disengagement_practical_check": false,
+        "interpretation": "Independent actual motion check, not a passage label. Require both>=20mm retreat,<=100mm retreat height loss,<=150mm total height excursion, no guard, and tracking<=quiet+0.05rad. Program stage alone never proves retraction."
+      }
+    },
+    {
+      "id": "standing_v68_wall02_encoder_retreat",
+      "native_steps": 3431,
+      "physical_error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "program_complete": false,
+      "incomplete": null,
+      "terminal_s": 17.155,
+      "terminal_phase": "retract",
+      "source_sha256": {
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v68_wall02_encoder_retreat/standing_result.json": "87ec1682ee3f1ba4c5ea4c5e44b085017f449f66332eb30832ca5e43d638cd2c",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v68_wall02_encoder_retreat/standing_trace.npz": "5bba1879ba2c3e3a4eb1376c5e28b66515768624bc122bcfefab74711439d9fb",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v68_wall02_encoder_retreat/run_config.json": "6790961864110a0d99dff41a119f83c421013acc74b20551958cad30157fc7a3",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v68_wall02_encoder_retreat/proprio_200hz/index.json": "3a671b54f4f2198d7de43ff0e7841e29b44623331797016d5da04650fabe593f"
+      },
+      "raw_sha256_valid": true,
+      "raw_chunks": 9,
+      "initial_sample_time_s": 13.5,
+      "initial_tip_depth_each_m": [
+        -0.027281105518341064,
+        -0.0258447527885437
+      ],
+      "initial_hand_x_difference_m": 0.0014363527297973633,
+      "tracking_peak_each_rad": [
+        0.17227762937545776,
+        0.19904173910617828
+      ],
+      "effort_peak_each_fraction": [
+        0.36738139390945435,
+        0.4265732765197754
+      ],
+      "native_hand_link_velocity_peak_mps": [
+        [
+          0.07244424521923065,
+          0.040977634489536285,
+          0.0365692675113678
+        ],
+        [
+          0.09856317937374115,
+          0.0425104983150959,
+          0.04585014656186104
+        ]
+      ],
+      "native_hand_angular_velocity_peak_rad_s": [
+        [
+          0.4503363072872162,
+          0.6031567454338074,
+          0.31611913442611694
+        ],
+        [
+          0.493397980928421,
+          1.3101757764816284,
+          0.3526095449924469
+        ]
+      ],
+      "actor_output_step_peak": 0.30837202072143555,
+      "upper_reference_step_peak_rad": 0.007836341857910156,
+      "pd_target_step_peak_rad": 0.003000020980834961,
+      "base_command_max_mps": 0.0,
+      "supervised_label_created": false,
+      "guard_sample": {
+        "completed_physics_step": 3431,
+        "time_s": 17.155,
+        "reason": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+        "hand": 1,
+        "root_state": [
+          0.3950178027153015,
+          -0.009925061836838722,
+          0.7463169097900391,
+          0.9974247217178345,
+          0.007703462615609169,
+          0.04358384385704994,
+          -0.05643673241138458,
+          -0.007283548358827829,
+          -0.011798080056905746,
+          0.01957516372203827,
+          -0.0007349312072619796,
+          -0.07615114003419876,
+          -0.014158160425722599
+        ],
+        "hand_link_pos_w": [
+          [
+            0.6506475806236267,
+            0.21434199810028076,
+            0.9789174199104309
+          ],
+          [
+            0.6533464789390564,
+            -0.23367910087108612,
+            0.9792653918266296
+          ]
+        ],
+        "hand_link_quat_w": [
+          [
+            0.6859478950500488,
+            0.09802685678005219,
+            -0.6946194171905518,
+            0.1933133900165558
+          ],
+          [
+            0.6927204728126526,
+            -0.09760535508394241,
+            -0.7034804821014404,
+            -0.12540633976459503
+          ]
+        ],
+        "hand_surface_max_speed_mps": [
+          0.057101693004369736,
+          0.25494906306266785
+        ],
+        "hand_surface_max_abs_x_speed_mps": [
+          0.043382253497838974,
+          0.24952200055122375
+        ],
+        "q": [
+          -0.3652860224246979,
+          -0.27345147728919983,
+          -0.04710337892174721,
+          0.05594818666577339,
+          -0.03407417610287666,
+          -0.005947606638073921,
+          0.06350871175527573,
+          -0.05024934187531471,
+          0.003958508837968111,
+          0.735398530960083,
+          0.712148904800415,
+          -0.3690442740917206,
+          -0.7100830078125,
+          -0.45448997616767883,
+          -0.5259308218955994,
+          0.2570895850658417,
+          -0.13922831416130066,
+          -0.032962046563625336,
+          0.0036757122725248337,
+          0.5756711959838867,
+          -0.31269222497940063,
+          0.12398403882980347,
+          0.5694231986999512,
+          0.20162270963191986,
+          -0.206467404961586,
+          -1.3051234483718872,
+          -1.533219814300537,
+          0.4024026095867157,
+          -0.23094059526920319
+        ],
+        "qdot": [
+          0.16286993026733398,
+          0.14489798247814178,
+          0.05161643028259277,
+          0.06533617526292801,
+          0.04892418906092644,
+          0.02122066542506218,
+          0.1457054764032364,
+          0.06302093714475632,
+          0.012440611608326435,
+          -0.204009547829628,
+          -0.17676568031311035,
+          0.14095890522003174,
+          0.17886517941951752,
+          0.12493497133255005,
+          0.10898362845182419,
+          -0.07955154776573181,
+          0.1274317055940628,
+          0.0849645584821701,
+          0.06573982536792755,
+          0.06007421389222145,
+          -0.21342487633228302,
+          -0.1421121060848236,
+          -0.016803674399852753,
+          0.24709062278270721,
+          -0.2807691693305969,
+          0.27129343152046204,
+          1.1663897037506104,
+          -0.04372847080230713,
+          0.25430795550346375
+        ],
+        "q_cmd": [
+          -0.15173932909965515,
+          -0.44266995787620544,
+          -0.04477052018046379,
+          0.008535400032997131,
+          -0.03430195897817612,
+          -0.0046613216400146484,
+          0.022445937618613243,
+          -0.07260410487651825,
+          -0.014941555447876453,
+          0.7334415912628174,
+          0.6127313375473022,
+          -0.38941821455955505,
+          -0.7419042587280273,
+          0.0789412409067154,
+          0.07315562665462494,
+          0.2847847044467926,
+          -0.1539825052022934,
+          -0.020195480436086655,
+          0.12875217199325562,
+          0.5738314986228943,
+          -0.3154987394809723,
+          0.1351955682039261,
+          0.5837955474853516,
+          0.22329163551330566,
+          -0.23782841861248016,
+          -0.9167262315750122,
+          -1.0574791431427002,
+          0.3708183467388153,
+          -0.20450183749198914
+        ],
+        "applied_torque": [
+          20.978036880493164,
+          -4.783747673034668,
+          -4.270970821380615,
+          0.6055614948272705,
+          10.652158737182617,
+          0.24298308789730072,
+          -17.256479263305664,
+          -0.14214879274368286,
+          -2.406808853149414,
+          -18.977619171142578,
+          11.96014404296875,
+          2.492804527282715,
+          0.5029309988021851,
+          0.3160891532897949,
+          -5.724338531494141,
+          -2.0429842472076416,
+          1.722079873085022,
+          -0.05449772626161575,
+          0.8175368309020996,
+          0.05353213846683502,
+          1.5206140279769897,
+          -0.13481377065181732,
+          -3.1528806686401367,
+          -0.9843491911888123,
+          0.014625005424022675,
+          0.935380220413208,
+          -0.08140687644481659,
+          1.7411214113235474,
+          0.06358137726783752
+        ],
+        "policy_action": [
+          -0.20695732533931732,
+          0.034141600131988525,
+          0.08978375047445297,
+          1.7337661981582642,
+          1.1157649755477905,
+          -0.08078192174434662,
+          -1.3706798553466797,
+          -0.13720783591270447,
+          -0.290416419506073,
+          1.2509253025054932,
+          1.0926225185394287,
+          0.5150086879730225,
+          -0.17908208072185516,
+          -0.018645286560058594,
+          -0.059766221791505814,
+          -0.17751367390155792,
+          -0.3524724841117859,
+          0.15867844223976135,
+          -0.15008006989955902,
+          0.15445208549499512,
+          3.684776782989502,
+          -0.41270431876182556,
+          0.4168482720851898,
+          -0.02650068700313568,
+          0.2615201771259308,
+          -0.016745124012231827,
+          -0.16572806239128113,
+          4.22545862197876,
+          0.03805384784936905
+        ],
+        "base_command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "phase": "retract",
+        "phase_elapsed_s": 0.9700000000000024,
+        "upper_reference": [
+          -0.3450397849082947,
+          0.3729028105735779,
+          0.5341618657112122,
+          0.17271558940410614,
+          0.18467861413955688,
+          -1.0367262363433838,
+          0.4739944338798523,
+          -0.846116304397583,
+          -0.14735732972621918,
+          -0.3808787763118744,
+          0.5879818201065063,
+          -0.19639641046524048,
+          -1.1774791479110718,
+          -0.21401530504226685
+        ],
+        "reference_local": [
+          [
+            0.2177657186985016,
+            0.2935012876987457,
+            0.3252704441547394
+          ],
+          [
+            0.3052036464214325,
+            -0.18806961178779602,
+            0.3614540696144104
+          ]
+        ],
+        "blocked_each": [
+          true,
+          true
+        ],
+        "budget_stop_each": [
+          false,
+          false
+        ],
+        "response_duration_s": [
+          0.04,
+          0.08
+        ]
+      },
+      "events": [
+        {
+          "time_s": 14.0,
+          "previous": "settle",
+          "phase": "extend",
+          "reason": "ISOLATED_STANDING_CONTACT_NOT_DOCK_CERTIFICATION",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 15.96,
+          "previous": "extend",
+          "phase": "hold",
+          "reason": "BOTH_HANDS_MOTOR_RESPONSE_STOP_NO_TRAVERSABILITY_LABEL",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 16.18,
+          "previous": "hold",
+          "phase": "retract",
+          "reason": "BOUNDED_PROBE_END",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        }
+      ],
+      "max_observed_depth_each_m": [
+        -0.021324634552001953,
+        -0.019862651824951172
+      ],
+      "tip_progress_each_m": [
+        0.005956590175628662,
+        0.005966365337371826
+      ],
+      "probe_root_min_height_change_m": -0.0018643736839294434,
+      "probe_root_max_backward_m": 0.0005526244640350342,
+      "probe_command_max_mps": 0.0,
+      "actual_retreat": {
+        "start_s": 16.185,
+        "backward_world_each_m": [
+          -0.0003343820571899414,
+          -0.0022783875465393066
+        ],
+        "maximum_tip_height_drop_each_m": [
+          0.010984301567077637,
+          0.015108823776245117
+        ],
+        "final_tracking_each_rad": [
+          0.12844394147396088,
+          0.15136831998825073
+        ],
+        "maximum_height_excursion_from_quiet_each_m": [
+          0.006705045700073242,
+          0.015777111053466797
+        ],
+        "final_effort_each_fraction": [
+          0.2786395251750946,
+          0.335437536239624
+        ],
+        "physical_disengagement_practical_check": false,
+        "interpretation": "Independent actual motion check, not a passage label. Require both>=20mm retreat,<=100mm retreat height loss,<=150mm total height excursion, no guard, and tracking<=quiet+0.05rad. Program stage alone never proves retraction."
+      }
+    },
+    {
+      "id": "standing_v69_rgbd_brake_margin",
+      "native_steps": 10788,
+      "physical_error": null,
+      "program_complete": true,
+      "incomplete": null,
+      "terminal_s": 53.94,
+      "terminal_phase": "complete",
+      "source_sha256": {
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v69_rgbd_brake_margin/standing_result.json": "506e5a358b08bf0e97228a6ea449bcb7633774fe694591d9ec84a2cd8d1d4d0f",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v69_rgbd_brake_margin/standing_trace.npz": "070dbf40a24ab77ffed9d98b0a7c67ab71fe50287667fb6a58b6a9dd05d25c38",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v69_rgbd_brake_margin/run_config.json": "7a5765369855663462a9c800cc3ba89efe7201a2e61d9cad4f00d807336dbd8e",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v69_rgbd_brake_margin/proprio_200hz/index.json": "dd83d314d032ba76c55ed75de328725c1f88e3da9a03d83e2c66c8cb0c23f0f0"
+      },
+      "raw_sha256_valid": true,
+      "raw_chunks": 27,
+      "initial_sample_time_s": 13.5,
+      "initial_tip_depth_each_m": [
+        -0.8077272772789001,
+        -0.8062810897827148
+      ],
+      "initial_hand_x_difference_m": 0.0014461353421211243,
+      "tracking_peak_each_rad": [
+        0.025307506322860718,
+        0.022155195474624634
+      ],
+      "effort_peak_each_fraction": [
+        0.11264870315790176,
+        0.06693102419376373
+      ],
+      "native_hand_link_velocity_peak_mps": [
+        [
+          0.03398822620511055,
+          0.03602415323257446,
+          0.05110374093055725
+        ],
+        [
+          0.0213558841496706,
+          0.011432630941271782,
+          0.03184337541460991
+        ]
+      ],
+      "native_hand_angular_velocity_peak_rad_s": [
+        [
+          0.30918505787849426,
+          0.17876574397087097,
+          0.16091667115688324
+        ],
+        [
+          0.08771154284477234,
+          0.035125117748975754,
+          0.07081028074026108
+        ]
+      ],
+      "actor_output_step_peak": 0.03437161445617676,
+      "upper_reference_step_peak_rad": 0.0047444552183151245,
+      "pd_target_step_peak_rad": 0.003000020980834961,
+      "base_command_max_mps": 0.11999999731779099,
+      "supervised_label_created": false,
+      "guard_sample": null,
+      "events": [
+        {
+          "time_s": 14.0,
+          "previous": "settle",
+          "phase": "approach",
+          "reason": "FRESH_ONBOARD_RGBD",
+          "odometry": [
+            [
+              0.9924651681274752,
+              0.12252709926260158,
+              0.0,
+              -0.0006873963692888814
+            ],
+            [
+              -0.12252709926260168,
+              0.9924651681274741,
+              0.0,
+              0.005313552261472589
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "filtered_velocity": [
+            1.7874750190954347e-07,
+            0.0003733219604685039
+          ],
+          "vision_gap_each_m": [
+            0.8173577490537854,
+            0.8156935721580412
+          ]
+        },
+        {
+          "time_s": 14.18,
+          "previous": "approach",
+          "phase": "brake",
+          "reason": "VISUAL_UNRELIABLE_STOP",
+          "odometry": [
+            [
+              0.990265575912657,
+              0.1391908372069775,
+              0.0,
+              0.03370751724976401
+            ],
+            [
+              -0.1391908372069776,
+              0.9902655759126554,
+              0.0,
+              -0.017016255570134774
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "filtered_velocity": [
+            0.08848955842717718,
+            -0.05661240246944855
+          ],
+          "vision_gap_each_m": [
+            0.8343928003329802,
+            0.8022162192520397
+          ]
+        },
+        {
+          "time_s": 15.96,
+          "previous": "brake",
+          "phase": "docked",
+          "reason": "ENCODER_IMU_ODOMETRY_STABLE",
+          "odometry": [
+            [
+              0.9870031158538972,
+              0.16070111790122454,
+              0.0,
+              0.01708753076719507
+            ],
+            [
+              -0.16070111790122465,
+              0.9870031158538969,
+              0.0,
+              0.009337010551889131
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "filtered_velocity": [
+            -0.002705055380581518,
+            0.00037827891458671275
+          ],
+          "vision_gap_each_m": [
+            0.7886039507602763,
+            0.8085787998381666
+          ]
+        },
+        {
+          "time_s": 16.96,
+          "previous": "docked",
+          "phase": "approach",
+          "reason": "FRESH_VISION_AFTER_COMPLETE_STOP_REAPPROACH",
+          "odometry": [
+            [
+              0.9878438990967929,
+              0.15544912678187953,
+              0.0,
+              0.018093528559523783
+            ],
+            [
+              -0.15544912678187953,
+              0.9878438990967933,
+              0.0,
+              0.00884896187865276
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "filtered_velocity": [
+            0.0006469745236294518,
+            -0.0004519809060538496
+          ],
+          "vision_gap_each_m": [
+            0.7894196956501328,
+            0.8091408808247117
+          ]
+        },
+        {
+          "time_s": 21.84,
+          "previous": "approach",
+          "phase": "brake",
+          "reason": "PREDICTED_BRAKING_DISTANCE",
+          "odometry": [
+            [
+              0.9976370121990908,
+              0.06870510818325065,
+              0.0,
+              0.7665445284034559
+            ],
+            [
+              -0.06870510818325093,
+              0.9976370121990927,
+              0.0,
+              -0.19377245652737082
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "filtered_velocity": [
+            0.11121829820227448,
+            -0.09614960333477661
+          ],
+          "vision_gap_each_m": [
+            0.2562564440758084,
+            0.19267604322549964
+          ]
+        },
+        {
+          "time_s": 23.900000000000002,
+          "previous": "brake",
+          "phase": "docked",
+          "reason": "ENCODER_IMU_ODOMETRY_STABLE",
+          "odometry": [
+            [
+              0.9946875530976592,
+              0.10294013654835822,
+              0.0,
+              0.7713994510284109
+            ],
+            [
+              -0.10294013654835876,
+              0.9946875530976611,
+              0.0,
+              -0.1687517915335494
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "filtered_velocity": [
+            0.00923383171749931,
+            -0.00018040499549679158
+          ],
+          "vision_gap_each_m": [
+            0.18429488320046208,
+            0.17900775535637223
+          ]
+        },
+        {
+          "time_s": 24.900000000000002,
+          "previous": "docked",
+          "phase": "extend",
+          "reason": "STANDING_ONLY_PROBE",
+          "odometry": [
+            [
+              0.9945308225610365,
+              0.10444349178416872,
+              0.0,
+              0.7700636124586803
+            ],
+            [
+              -0.10444349178416912,
+              0.9945308225610393,
+              0.0,
+              -0.16871013064715035
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "filtered_velocity": [
+            0.0035049076149206823,
+            0.00013354464556514253
+          ],
+          "vision_gap_each_m": [
+            0.18174891911125024,
+            0.1773308718761504
+          ]
+        },
+        {
+          "time_s": 36.92,
+          "previous": "extend",
+          "phase": "hold",
+          "reason": "BOUNDED_REFERENCE_OR_SIDE_STOP",
+          "odometry": [
+            [
+              0.9956718989853302,
+              0.09293798777107821,
+              0.0,
+              0.7756028639401013
+            ],
+            [
+              -0.09293798777107844,
+              0.9956718989853385,
+              0.0,
+              -0.17688206978746226
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "filtered_velocity": [
+            0.0010898806471519467,
+            -0.00018407582543826599
+          ],
+          "vision_gap_each_m": [
+            0.06749135790869298,
+            0.05744027115705429
+          ]
+        },
+        {
+          "time_s": 38.92,
+          "previous": "hold",
+          "phase": "retract",
+          "reason": "BOUNDED_PROBE_END",
+          "odometry": [
+            [
+              0.9948503519561267,
+              0.10135470986962411,
+              0.0,
+              0.7755691882946657
+            ],
+            [
+              -0.10135470986962446,
+              0.9948503519561375,
+              0.0,
+              -0.176624237392614
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "filtered_velocity": [
+            -0.0006956438593234487,
+            9.010963517298085e-05
+          ],
+          "vision_gap_each_m": [
+            0.06734559755223295,
+            0.05726371987904004
+          ]
+        },
+        {
+          "time_s": 50.92,
+          "previous": "retract",
+          "phase": "recovered",
+          "reason": "ARMS_RETURNED",
+          "odometry": [
+            [
+              0.993475774292483,
+              0.11404335094140815,
+              0.0,
+              0.8246601003397472
+            ],
+            [
+              -0.1140433509414086,
+              0.9934757742924913,
+              0.0,
+              -0.17495642769068742
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "filtered_velocity": [
+            0.014731500365503846,
+            -0.004507316606594635
+          ],
+          "vision_gap_each_m": [
+            0.4485726257716421,
+            0.6023109095609847
+          ]
+        },
+        {
+          "time_s": 53.92,
+          "previous": "recovered",
+          "phase": "complete",
+          "reason": "STANDING_RETRACT_END",
+          "odometry": [
+            [
+              0.9906052090739256,
+              0.13675276873101136,
+              0.0,
+              0.8200276793024925
+            ],
+            [
+              -0.13675276873101203,
+              0.9906052090739335,
+              0.0,
+              -0.17268677647570027
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "filtered_velocity": [
+            0.0009636709994287247,
+            0.0036030600105187603
+          ],
+          "vision_gap_each_m": [
+            0.48417777563582026,
+            0.5926047607152797
+          ]
+        }
+      ],
+      "max_observed_depth_each_m": [
+        -0.06690323352813721,
+        -0.05677449703216553
+      ],
+      "tip_progress_each_m": [
+        0.11271828413009644,
+        0.11865609884262085
+      ],
+      "probe_root_min_height_change_m": -0.007791280746459961,
+      "probe_root_max_backward_m": 0.005596086382865906,
+      "probe_command_max_mps": 0.0,
+      "actual_retreat": {
+        "start_s": 38.925000000000004,
+        "backward_world_each_m": [
+          0.41089725494384766,
+          0.5310888886451721
+        ],
+        "maximum_tip_height_drop_each_m": [
+          0.561803936958313,
+          0.6216168403625488
+        ],
+        "final_tracking_each_rad": [
+          0.02394329383969307,
+          0.021514058113098145
+        ],
+        "maximum_height_excursion_from_quiet_each_m": [
+          0.5285041332244873,
+          0.5955407619476318
+        ],
+        "final_effort_each_fraction": [
+          0.09989310801029205,
+          0.06354925781488419
+        ],
+        "physical_disengagement_practical_check": false,
+        "interpretation": "Independent actual motion check, not a passage label. Require both>=20mm retreat,<=100mm retreat height loss,<=150mm total height excursion, no guard, and tracking<=quiet+0.05rad. Program stage alone never proves retraction."
+      }
+    },
+    {
+      "id": "standing_v70_empty_bias",
+      "native_steps": 8248,
+      "physical_error": null,
+      "program_complete": true,
+      "incomplete": null,
+      "terminal_s": 41.24,
+      "terminal_phase": "complete",
+      "source_sha256": {
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v70_empty_bias/standing_result.json": "dfc4d3810b0edf10049b922912349d846b0e1afcbf50f07be43dfe4c136d38dc",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v70_empty_bias/standing_trace.npz": "fefcb567cdc73fd96227c9742a45f1019d8963d8354eb88b4e4a0c710685f6ef",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v70_empty_bias/run_config.json": "b587b473cf70b4072093d0a2da7f3fea385f38a2c47b56ed2641d331cced5c61",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v70_empty_bias/proprio_200hz/index.json": "4f166fc5a07751957a93a0a99e5e50ad8beb2d9b09077d5ebecacde937b35ec0"
+      },
+      "raw_sha256_valid": true,
+      "raw_chunks": 21,
+      "initial_sample_time_s": 13.5,
+      "initial_tip_depth_each_m": [
+        -0.027260422706604004,
+        -0.025815367698669434
+      ],
+      "initial_hand_x_difference_m": 0.0014450550079345703,
+      "tracking_peak_each_rad": [
+        0.047055743634700775,
+        0.0497947558760643
+      ],
+      "effort_peak_each_fraction": [
+        0.28136515617370605,
+        0.20501941442489624
+      ],
+      "native_hand_link_velocity_peak_mps": [
+        [
+          0.5337453484535217,
+          0.1871713548898697,
+          0.24881137907505035
+        ],
+        [
+          0.5720006227493286,
+          0.16193115711212158,
+          0.2107950896024704
+        ]
+      ],
+      "native_hand_angular_velocity_peak_rad_s": [
+        [
+          2.305060386657715,
+          1.6330589056015015,
+          1.8801511526107788
+        ],
+        [
+          1.818560004234314,
+          1.8552539348602295,
+          2.051199197769165
+        ]
+      ],
+      "actor_output_step_peak": 1.1445341110229492,
+      "upper_reference_step_peak_rad": 0.11007928848266602,
+      "pd_target_step_peak_rad": 0.003000020980834961,
+      "base_command_max_mps": 0.0,
+      "supervised_label_created": false,
+      "guard_sample": null,
+      "events": [
+        {
+          "time_s": 14.0,
+          "previous": "settle",
+          "phase": "extend",
+          "reason": "ISOLATED_STANDING_CONTACT_NOT_DOCK_CERTIFICATION",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 23.0,
+          "phase": "extend",
+          "side": 1,
+          "reason": "SIMULATION_SAFETY_DEPTH_BUDGET_NOT_MATERIAL_LABEL",
+          "ceiling_m": 0.095
+        },
+        {
+          "time_s": 26.0,
+          "previous": "extend",
+          "phase": "hold",
+          "reason": "BOUNDED_REFERENCE_OR_SIDE_STOP",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 26.22,
+          "previous": "hold",
+          "phase": "retract",
+          "reason": "BOUNDED_PROBE_END",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 38.22,
+          "previous": "retract",
+          "phase": "recovered",
+          "reason": "ARMS_RETURNED",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 41.22,
+          "previous": "recovered",
+          "phase": "complete",
+          "reason": "STANDING_RETRACT_END",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        }
+      ],
+      "max_observed_depth_each_m": [
+        0.0814245343208313,
+        0.10185039043426514
+      ],
+      "tip_progress_each_m": [
+        0.10867327451705933,
+        0.12764889001846313
+      ],
+      "probe_root_min_height_change_m": -0.004115283489227295,
+      "probe_root_max_backward_m": 0.009599030017852783,
+      "probe_command_max_mps": 0.0,
+      "actual_retreat": {
+        "start_s": 26.225,
+        "backward_world_each_m": [
+          0.6051410436630249,
+          0.6300958395004272
+        ],
+        "maximum_tip_height_drop_each_m": [
+          0.37867045402526855,
+          0.24896103143692017
+        ],
+        "final_tracking_each_rad": [
+          0.03650868684053421,
+          0.044170137494802475
+        ],
+        "maximum_height_excursion_from_quiet_each_m": [
+          0.3532782793045044,
+          0.4661036729812622
+        ],
+        "final_effort_each_fraction": [
+          0.187211811542511,
+          0.14752237498760223
+        ],
+        "physical_disengagement_practical_check": false,
+        "interpretation": "Independent actual motion check, not a passage label. Require both>=20mm retreat,<=100mm retreat height loss,<=150mm total height excursion, no guard, and tracking<=quiet+0.05rad. Program stage alone never proves retraction."
+      }
+    },
+    {
+      "id": "standing_v70_rigid_bias",
+      "native_steps": 6536,
+      "physical_error": null,
+      "program_complete": true,
+      "incomplete": null,
+      "terminal_s": 32.68,
+      "terminal_phase": "complete",
+      "source_sha256": {
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v70_rigid_bias/standing_result.json": "6c7a138beb8a2fb93c29571fd950eb88a7c35e228b08403d8d73a31e59f68835",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v70_rigid_bias/standing_trace.npz": "85fc69bcf74ebda45426e51fb16222db096aafd93a0854b0c375f031886fe8d7",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v70_rigid_bias/run_config.json": "17132896c963f429fadf11c22f9541118392953a95e6050c08899cd7fa088dc0",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v70_rigid_bias/proprio_200hz/index.json": "e800a7289bc32333a3b0555f4ebe26378058504bf102a03a8afac037f5769aa7"
+      },
+      "raw_sha256_valid": true,
+      "raw_chunks": 17,
+      "initial_sample_time_s": 13.5,
+      "initial_tip_depth_each_m": [
+        -0.047298967838287354,
+        -0.045829594135284424
+      ],
+      "initial_hand_x_difference_m": 0.0014693737030029297,
+      "tracking_peak_each_rad": [
+        0.04169517010450363,
+        0.03925197198987007
+      ],
+      "effort_peak_each_fraction": [
+        0.16556411981582642,
+        0.1809859275817871
+      ],
+      "native_hand_link_velocity_peak_mps": [
+        [
+          0.01692572794854641,
+          0.02679501287639141,
+          0.025411482900381088
+        ],
+        [
+          0.02497732639312744,
+          0.03950491547584534,
+          0.0549585334956646
+        ]
+      ],
+      "native_hand_angular_velocity_peak_rad_s": [
+        [
+          0.09103552997112274,
+          0.07844078540802002,
+          0.15397946536540985
+        ],
+        [
+          0.28623393177986145,
+          0.21540822088718414,
+          0.07545754313468933
+        ]
+      ],
+      "actor_output_step_peak": 0.017995685338974,
+      "upper_reference_step_peak_rad": 0.003965854644775391,
+      "pd_target_step_peak_rad": 0.003000020980834961,
+      "base_command_max_mps": 0.0,
+      "supervised_label_created": false,
+      "guard_sample": null,
+      "events": [
+        {
+          "time_s": 14.0,
+          "previous": "settle",
+          "phase": "extend",
+          "reason": "ISOLATED_STANDING_CONTACT_NOT_DOCK_CERTIFICATION",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 17.44,
+          "previous": "extend",
+          "phase": "hold",
+          "reason": "BOTH_HANDS_MOTOR_RESPONSE_STOP_NO_TRAVERSABILITY_LABEL",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 17.66,
+          "previous": "hold",
+          "phase": "retract",
+          "reason": "BOUNDED_PROBE_END",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 29.66,
+          "previous": "retract",
+          "phase": "recovered",
+          "reason": "ARMS_RETURNED",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 32.660000000000004,
+          "previous": "recovered",
+          "phase": "complete",
+          "reason": "STANDING_RETRACT_END",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        }
+      ],
+      "max_observed_depth_each_m": [
+        -0.021051406860351562,
+        -0.01998692750930786
+      ],
+      "tip_progress_each_m": [
+        0.02621746063232422,
+        0.025839507579803467
+      ],
+      "probe_root_min_height_change_m": -0.0021356940269470215,
+      "probe_root_max_backward_m": 0.0017741024494171143,
+      "probe_command_max_mps": 0.0,
+      "actual_retreat": {
+        "start_s": 17.665,
+        "backward_world_each_m": [
+          0.09896856546401978,
+          0.11049795150756836
+        ],
+        "maximum_tip_height_drop_each_m": [
+          0.015390157699584961,
+          0.1920074224472046
+        ],
+        "final_tracking_each_rad": [
+          0.04117175564169884,
+          0.03746487945318222
+        ],
+        "maximum_height_excursion_from_quiet_each_m": [
+          0.025597572326660156,
+          0.17177003622055054
+        ],
+        "final_effort_each_fraction": [
+          0.15453243255615234,
+          0.17540566623210907
+        ],
+        "physical_disengagement_practical_check": false,
+        "interpretation": "Independent actual motion check, not a passage label. Require both>=20mm retreat,<=100mm retreat height loss,<=150mm total height excursion, no guard, and tracking<=quiet+0.05rad. Program stage alone never proves retraction."
+      }
+    },
+    {
+      "id": "standing_v70_wall02_bias",
+      "native_steps": 3465,
+      "physical_error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "program_complete": false,
+      "incomplete": null,
+      "terminal_s": 17.325,
+      "terminal_phase": "retract",
+      "source_sha256": {
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v70_wall02_bias/standing_result.json": "24df9783121ca9101a4d39aa92f3b06b1ea30b0fdd7cb070aa1a1e738048df67",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v70_wall02_bias/standing_trace.npz": "f11eb7fdb6091d8a8fb6f88cf1d67fc062631f4f80b9895cea76a3e52d6b3340",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v70_wall02_bias/run_config.json": "6de318f0123aaa95ba1acacaf242af15d4d94f5d1e1cb251f4cb9e3016d85423",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v70_wall02_bias/proprio_200hz/index.json": "c1af0ef1ac02ce2971400bda0863229892cdaf3216c8fb89d2a786d8507b1922"
+      },
+      "raw_sha256_valid": true,
+      "raw_chunks": 9,
+      "initial_sample_time_s": 13.5,
+      "initial_tip_depth_each_m": [
+        -0.027281105518341064,
+        -0.0258447527885437
+      ],
+      "initial_hand_x_difference_m": 0.0014363527297973633,
+      "tracking_peak_each_rad": [
+        0.15074056386947632,
+        0.18099023401737213
+      ],
+      "effort_peak_each_fraction": [
+        0.3228631019592285,
+        0.3891015350818634
+      ],
+      "native_hand_link_velocity_peak_mps": [
+        [
+          0.05648177117109299,
+          0.019544128328561783,
+          0.04089811071753502
+        ],
+        [
+          0.08226827532052994,
+          0.033286020159721375,
+          0.03726901486515999
+        ]
+      ],
+      "native_hand_angular_velocity_peak_rad_s": [
+        [
+          0.21366988122463226,
+          0.4812433421611786,
+          0.21327415108680725
+        ],
+        [
+          0.2453278750181198,
+          0.9297614097595215,
+          0.20415320992469788
+        ]
+      ],
+      "actor_output_step_peak": 0.2185584306716919,
+      "upper_reference_step_peak_rad": 0.009514331817626953,
+      "pd_target_step_peak_rad": 0.003000020980834961,
+      "base_command_max_mps": 0.0,
+      "supervised_label_created": false,
+      "guard_sample": {
+        "completed_physics_step": 3465,
+        "time_s": 17.325,
+        "reason": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+        "hand": 1,
+        "root_state": [
+          0.388526976108551,
+          -0.011072814464569092,
+          0.7466288805007935,
+          0.997615396976471,
+          0.009025217033922672,
+          0.045458871871232986,
+          -0.051142118871212006,
+          0.010206867940723896,
+          0.0004157295625191182,
+          0.015944259241223335,
+          -0.0046193962916731834,
+          -0.04401808977127075,
+          -0.01755363494157791
+        ],
+        "hand_link_pos_w": [
+          [
+            0.6429234743118286,
+            0.21827517449855804,
+            0.986346960067749
+          ],
+          [
+            0.6508551239967346,
+            -0.23810835182666779,
+            0.9801276922225952
+          ]
+        ],
+        "hand_link_quat_w": [
+          [
+            0.6998770236968994,
+            0.13770407438278198,
+            -0.676793098449707,
+            0.1821010559797287
+          ],
+          [
+            0.7087405323982239,
+            -0.1116873249411583,
+            -0.683929443359375,
+            -0.1321098953485489
+          ]
+        ],
+        "hand_surface_max_speed_mps": [
+          0.04917507991194725,
+          0.2092253863811493
+        ],
+        "hand_surface_max_abs_x_speed_mps": [
+          0.0259757898747921,
+          0.20415502786636353
+        ],
+        "q": [
+          -0.3823266327381134,
+          -0.28859367966651917,
+          -0.03820301219820976,
+          0.05433154106140137,
+          -0.033111218363046646,
+          -0.006424077786505222,
+          0.05904776230454445,
+          -0.04502907395362854,
+          0.007344009354710579,
+          0.7331163287162781,
+          0.71840500831604,
+          -0.34278517961502075,
+          -0.6805426478385925,
+          -0.43906083703041077,
+          -0.5211218595504761,
+          0.3105959892272949,
+          -0.16597940027713776,
+          -0.035318523645401,
+          0.0010835578432306647,
+          0.5444056391716003,
+          -0.31859368085861206,
+          0.07852663844823837,
+          0.5059956312179565,
+          0.22156628966331482,
+          -0.23287136852741241,
+          -1.2183185815811157,
+          -1.4459952116012573,
+          0.4113573729991913,
+          -0.25929513573646545
+        ],
+        "qdot": [
+          0.13719600439071655,
+          0.13363629579544067,
+          0.09506166726350784,
+          0.028804073110222816,
+          0.034792717546224594,
+          0.016258327290415764,
+          0.09236172586679459,
+          0.0690436139702797,
+          0.0034842670429497957,
+          -0.15587906539440155,
+          -0.16851608455181122,
+          0.14476138353347778,
+          0.12154731899499893,
+          0.07180380821228027,
+          0.07287393510341644,
+          0.0979149118065834,
+          -0.19116394221782684,
+          0.10291819274425507,
+          0.03434373810887337,
+          -0.1428947150707245,
+          0.10391053557395935,
+          -0.17735692858695984,
+          -0.05305720120668411,
+          0.06939948350191116,
+          0.040003735572099686,
+          0.2376387119293213,
+          0.9659407138824463,
+          0.09360899031162262,
+          0.07920798659324646
+        ],
+        "q_cmd": [
+          -0.15676474571228027,
+          -0.4583576023578644,
+          -0.03530449420213699,
+          0.004543352872133255,
+          -0.0333520770072937,
+          -0.0037388468626886606,
+          0.024459993466734886,
+          -0.06884171813726425,
+          -0.015387295745313168,
+          0.7337380647659302,
+          0.614150881767273,
+          -0.3661803901195526,
+          -0.7174721956253052,
+          0.07678066194057465,
+          0.030382275581359863,
+          0.34839725494384766,
+          -0.19126883149147034,
+          -0.01881415769457817,
+          0.12539885938167572,
+          0.5503787398338318,
+          -0.3209066390991211,
+          0.07573189586400986,
+          0.507939338684082,
+          0.20862427353858948,
+          -0.22909387946128845,
+          -0.9438996911048889,
+          -1.0844793319702148,
+          0.39755865931510925,
+          -0.24618171155452728
+        ],
+        "applied_torque": [
+          22.233524322509766,
+          -5.025999546051025,
+          -3.6538054943084717,
+          0.9517446756362915,
+          10.298565864562988,
+          0.3198694884777069,
+          -17.302356719970703,
+          -0.10413898527622223,
+          -2.535667896270752,
+          -19.976131439208984,
+          11.012831687927246,
+          2.4824459552764893,
+          0.6204846501350403,
+          0.7700896859169006,
+          -6.835294723510742,
+          -2.315887689590454,
+          2.200514316558838,
+          0.15094846487045288,
+          -0.06943035125732422,
+          -0.06480392068624496,
+          1.0437407493591309,
+          -0.06495264172554016,
+          -3.473891258239746,
+          -1.4114205837249756,
+          -0.05636563524603844,
+          0.12281329184770584,
+          0.02057318389415741,
+          1.293047308921814,
+          0.0386241115629673
+        ],
+        "policy_action": [
+          -0.2270589917898178,
+          0.01817341148853302,
+          0.09783997386693954,
+          1.7349520921707153,
+          1.1071226596832275,
+          -0.07525663077831268,
+          -1.4334304332733154,
+          -0.1334083080291748,
+          -0.275366872549057,
+          1.256603479385376,
+          0.9215291142463684,
+          0.5015954375267029,
+          -0.14121797680854797,
+          -0.014955387450754642,
+          -0.06154918298125267,
+          -0.14160408079624176,
+          -0.1922973245382309,
+          0.2325800061225891,
+          -0.027752434834837914,
+          0.008227404206991196,
+          3.4748358726501465,
+          -0.2191990166902542,
+          0.2595069408416748,
+          -0.09327071905136108,
+          0.2030925750732422,
+          0.03726058825850487,
+          0.06021042913198471,
+          4.323891639709473,
+          0.03467468172311783
+        ],
+        "base_command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "phase": "retract",
+        "phase_elapsed_s": 1.1400000000000006,
+        "upper_reference": [
+          -0.33077937364578247,
+          0.3964715898036957,
+          0.4922337532043457,
+          0.08267000317573547,
+          0.2065674215555191,
+          -1.0638996362686157,
+          0.4523584246635437,
+          -0.7823489308357239,
+          -0.16795115172863007,
+          -0.37167978286743164,
+          0.49862420558929443,
+          -0.24414648115634918,
+          -1.2044793367385864,
+          -0.2548503875732422
+        ],
+        "reference_local": [
+          [
+            0.20771920680999756,
+            0.26916608214378357,
+            0.3382382392883301
+          ],
+          [
+            0.28734949231147766,
+            -0.1889205276966095,
+            0.3582042157649994
+          ]
+        ],
+        "blocked_each": [
+          true,
+          true
+        ],
+        "budget_stop_each": [
+          false,
+          false
+        ],
+        "response_duration_s": [
+          0.04,
+          0.08
+        ]
+      },
+      "events": [
+        {
+          "time_s": 14.0,
+          "previous": "settle",
+          "phase": "extend",
+          "reason": "ISOLATED_STANDING_CONTACT_NOT_DOCK_CERTIFICATION",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 15.96,
+          "previous": "extend",
+          "phase": "hold",
+          "reason": "BOTH_HANDS_MOTOR_RESPONSE_STOP_NO_TRAVERSABILITY_LABEL",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 16.18,
+          "previous": "hold",
+          "phase": "retract",
+          "reason": "BOUNDED_PROBE_END",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        }
+      ],
+      "max_observed_depth_each_m": [
+        -0.02132856845855713,
+        -0.01986253261566162
+      ],
+      "tip_progress_each_m": [
+        0.005952656269073486,
+        0.005966484546661377
+      ],
+      "probe_root_min_height_change_m": -0.0018903017044067383,
+      "probe_root_max_backward_m": 0.0005523860454559326,
+      "probe_command_max_mps": 0.0,
+      "actual_retreat": {
+        "start_s": 16.185,
+        "backward_world_each_m": [
+          0.00016117095947265625,
+          -0.006510376930236816
+        ],
+        "maximum_tip_height_drop_each_m": [
+          0.0069615840911865234,
+          0.017116665840148926
+        ],
+        "final_tracking_each_rad": [
+          0.12300875037908554,
+          0.15019629895687103
+        ],
+        "maximum_height_excursion_from_quiet_each_m": [
+          0.006721019744873047,
+          0.015963077545166016
+        ],
+        "final_effort_each_fraction": [
+          0.2632242739200592,
+          0.3262874186038971
+        ],
+        "physical_disengagement_practical_check": false,
+        "interpretation": "Independent actual motion check, not a passage label. Require both>=20mm retreat,<=100mm retreat height loss,<=150mm total height excursion, no guard, and tracking<=quiet+0.05rad. Program stage alone never proves retraction."
+      }
+    },
+    {
+      "id": "standing_v71_empty_servo",
+      "native_steps": 8248,
+      "physical_error": null,
+      "program_complete": true,
+      "incomplete": null,
+      "terminal_s": 41.24,
+      "terminal_phase": "complete",
+      "source_sha256": {
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v71_empty_servo/standing_result.json": "dfc4d3810b0edf10049b922912349d846b0e1afcbf50f07be43dfe4c136d38dc",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v71_empty_servo/standing_trace.npz": "2b61b00c617cedb860bb44be5a5bfd59bfe79fb6a58a3c27e35e47df5c7292a2",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v71_empty_servo/run_config.json": "9239688174c352a83226d11cff406ad12ba096ba5fa7ee1fa63ef8d7b22d3340",
+        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v71_empty_servo/proprio_200hz/index.json": "bf858570ea589ebb96f3a8338d1d28668cd7a9cb8e5b373c31b6777beeb2d222"
+      },
+      "raw_sha256_valid": true,
+      "raw_chunks": 21,
+      "initial_sample_time_s": 13.5,
+      "initial_tip_depth_each_m": [
+        -0.027260422706604004,
+        -0.025815367698669434
+      ],
+      "initial_hand_x_difference_m": 0.0014450550079345703,
+      "tracking_peak_each_rad": [
+        0.03304676339030266,
+        0.04557141289114952
+      ],
+      "effort_peak_each_fraction": [
+        0.10602127015590668,
+        0.15421532094478607
+      ],
+      "native_hand_link_velocity_peak_mps": [
+        [
+          0.062342703342437744,
+          0.07892519235610962,
+          0.05798076465725899
+        ],
+        [
+          0.04034893587231636,
+          0.0986623466014862,
+          0.07072357088327408
+        ]
+      ],
+      "native_hand_angular_velocity_peak_rad_s": [
+        [
+          0.3328924775123596,
+          0.39922112226486206,
+          0.617948055267334
+        ],
+        [
+          0.3697386085987091,
+          0.4030250906944275,
+          0.6797480583190918
+        ]
+      ],
+      "actor_output_step_peak": 0.08571052551269531,
+      "upper_reference_step_peak_rad": 0.008063197135925293,
+      "pd_target_step_peak_rad": 0.003000020980834961,
+      "base_command_max_mps": 0.0,
+      "supervised_label_created": false,
+      "guard_sample": null,
+      "events": [
+        {
+          "time_s": 14.0,
+          "previous": "settle",
+          "phase": "extend",
+          "reason": "ISOLATED_STANDING_CONTACT_NOT_DOCK_CERTIFICATION",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 23.0,
+          "phase": "extend",
+          "side": 1,
+          "reason": "SIMULATION_SAFETY_DEPTH_BUDGET_NOT_MATERIAL_LABEL",
+          "ceiling_m": 0.095
+        },
+        {
+          "time_s": 26.0,
+          "previous": "extend",
+          "phase": "hold",
+          "reason": "BOUNDED_REFERENCE_OR_SIDE_STOP",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 26.22,
+          "previous": "hold",
+          "phase": "retract",
+          "reason": "BOUNDED_PROBE_END",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 38.22,
+          "previous": "retract",
+          "phase": "recovered",
+          "reason": "ARMS_RETURNED",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        },
+        {
+          "time_s": 41.22,
+          "previous": "recovered",
+          "phase": "complete",
+          "reason": "STANDING_RETRACT_END",
+          "odometry": null,
+          "filtered_velocity": [
+            0.0,
+            0.0
+          ],
+          "vision_gap_each_m": null
+        }
+      ],
+      "max_observed_depth_each_m": [
+        0.09348487854003906,
+        0.10189014673233032
+      ],
+      "tip_progress_each_m": [
+        0.12073361873626709,
+        0.12768864631652832
+      ],
+      "probe_root_min_height_change_m": -0.002824246883392334,
+      "probe_root_max_backward_m": 0.00913846492767334,
+      "probe_command_max_mps": 0.0,
+      "actual_retreat": {
+        "start_s": 26.225,
+        "backward_world_each_m": [
+          0.18928563594818115,
+          0.10257315635681152
+        ],
+        "maximum_tip_height_drop_each_m": [
+          0.10471212863922119,
+          0.00274050235748291
+        ],
+        "final_tracking_each_rad": [
+          0.028671734035015106,
+          0.0400460809469223
+        ],
+        "maximum_height_excursion_from_quiet_each_m": [
+          0.10073554515838623,
+          0.20833617448806763
+        ],
+        "final_effort_each_fraction": [
+          0.09294641017913818,
+          0.13187290728092194
+        ],
+        "physical_disengagement_practical_check": false,
+        "interpretation": "Independent actual motion check, not a passage label. Require both>=20mm retreat,<=100mm retreat height loss,<=150mm total height excursion, no guard, and tracking<=quiet+0.05rad. Program stage alone never proves retraction."
+      }
+    }
+  ],
+  "matched": [
+    {
+      "id": "standing_v61_E5_nowall_control",
+      "wall_gap_cm": 0,
+      "actual_terminal_s": 35.02,
+      "common_end_s": 35.02,
+      "observed_probe": true,
+      "first_pd_target_difference_s": null,
+      "cutoff": "Only common recorded pre-protection times. Response-dependent reference changes are reported; no future padding or labels.",
+      "preprobe_q_max_difference_rad": 0.0,
+      "left_tip5mm_100ms_onset_s": null,
+      "left_tracking003rad_100ms_onset_s": null,
+      "left_effort01fraction_100ms_onset_s": null,
+      "right_tip5mm_100ms_onset_s": null,
+      "right_tracking003rad_100ms_onset_s": null,
+      "right_effort01fraction_100ms_onset_s": null
+    },
+    {
+      "id": "standing_v61_E5_wall02",
+      "wall_gap_cm": 2,
+      "actual_terminal_s": 0.015,
+      "common_end_s": 0.015,
+      "observed_probe": false,
+      "first_pd_target_difference_s": null,
+      "cutoff": "Only common recorded pre-protection times. Response-dependent reference changes are reported; no future padding or labels.",
+      "preprobe_q_max_difference_rad": 0.009821414947509766,
+      "left_tip5mm_100ms_onset_s": null,
+      "left_tracking003rad_100ms_onset_s": null,
+      "left_effort01fraction_100ms_onset_s": null,
+      "right_tip5mm_100ms_onset_s": null,
+      "right_tracking003rad_100ms_onset_s": null,
+      "right_effort01fraction_100ms_onset_s": null
+    },
+    {
+      "id": "standing_v61_E5_wall04",
+      "wall_gap_cm": 4,
+      "actual_terminal_s": 16.075,
+      "common_end_s": 16.075,
+      "observed_probe": true,
+      "first_pd_target_difference_s": 15.225,
+      "cutoff": "Only common recorded pre-protection times. Response-dependent reference changes are reported; no future padding or labels.",
+      "preprobe_q_max_difference_rad": 0.0,
+      "left_tip5mm_100ms_onset_s": 15.44,
+      "left_tracking003rad_100ms_onset_s": 15.705,
+      "left_effort01fraction_100ms_onset_s": null,
+      "right_tip5mm_100ms_onset_s": 15.8,
+      "right_tracking003rad_100ms_onset_s": null,
+      "right_effort01fraction_100ms_onset_s": null
+    },
+    {
+      "id": "standing_v61_E5_wall06",
+      "wall_gap_cm": 6,
+      "actual_terminal_s": 17.69,
+      "common_end_s": 17.69,
+      "observed_probe": true,
+      "first_pd_target_difference_s": 15.985000000000001,
+      "cutoff": "Only common recorded pre-protection times. Response-dependent reference changes are reported; no future padding or labels.",
+      "preprobe_q_max_difference_rad": 0.0,
+      "left_tip5mm_100ms_onset_s": 16.165,
+      "left_tracking003rad_100ms_onset_s": 16.4,
+      "left_effort01fraction_100ms_onset_s": null,
+      "right_tip5mm_100ms_onset_s": 16.53,
+      "right_tracking003rad_100ms_onset_s": 17.47,
+      "right_effort01fraction_100ms_onset_s": null
+    },
+    {
+      "id": "standing_v61_E5_wall08",
+      "wall_gap_cm": 8,
+      "actual_terminal_s": 19.1,
+      "common_end_s": 19.1,
+      "observed_probe": true,
+      "first_pd_target_difference_s": 16.705000000000002,
+      "cutoff": "Only common recorded pre-protection times. Response-dependent reference changes are reported; no future padding or labels.",
+      "preprobe_q_max_difference_rad": 0.0,
+      "left_tip5mm_100ms_onset_s": 16.925,
+      "left_tracking003rad_100ms_onset_s": 17.205000000000002,
+      "left_effort01fraction_100ms_onset_s": 18.45,
+      "right_tip5mm_100ms_onset_s": 17.36,
+      "right_tracking003rad_100ms_onset_s": 18.185,
+      "right_effort01fraction_100ms_onset_s": 18.51
+    },
+    {
+      "id": "standing_v65_nowall",
+      "wall_gap_cm": 0,
+      "actual_terminal_s": 24.88,
+      "common_end_s": 24.88,
+      "observed_probe": true,
+      "first_pd_target_difference_s": null,
+      "cutoff": "Only common recorded pre-protection times. Response-dependent reference changes are reported; no future padding or labels.",
+      "preprobe_q_max_difference_rad": 0.0,
+      "left_tip5mm_100ms_onset_s": null,
+      "left_tracking003rad_100ms_onset_s": null,
+      "left_effort01fraction_100ms_onset_s": null,
+      "right_tip5mm_100ms_onset_s": null,
+      "right_tracking003rad_100ms_onset_s": null,
+      "right_effort01fraction_100ms_onset_s": null
+    },
+    {
+      "id": "standing_v65_wall02",
+      "wall_gap_cm": 2,
+      "actual_terminal_s": 16.65,
+      "common_end_s": 16.65,
+      "observed_probe": true,
+      "first_pd_target_difference_s": 15.245000000000001,
+      "cutoff": "Only common recorded pre-protection times. Response-dependent reference changes are reported; no future padding or labels.",
+      "preprobe_q_max_difference_rad": 0.0,
+      "left_tip5mm_100ms_onset_s": 15.885,
+      "left_tracking003rad_100ms_onset_s": 16.035,
+      "left_effort01fraction_100ms_onset_s": 16.415,
+      "right_tip5mm_100ms_onset_s": 15.705,
+      "right_tracking003rad_100ms_onset_s": 15.995000000000001,
+      "right_effort01fraction_100ms_onset_s": 16.51
+    },
+    {
+      "id": "standing_v65_wall04",
+      "wall_gap_cm": 4,
+      "actual_terminal_s": 18.025000000000002,
+      "common_end_s": 18.025000000000002,
+      "observed_probe": true,
+      "first_pd_target_difference_s": 16.585,
+      "cutoff": "Only common recorded pre-protection times. Response-dependent reference changes are reported; no future padding or labels.",
+      "preprobe_q_max_difference_rad": 0.0,
+      "left_tip5mm_100ms_onset_s": 17.345,
+      "left_tracking003rad_100ms_onset_s": 17.475,
+      "left_effort01fraction_100ms_onset_s": 17.830000000000002,
+      "right_tip5mm_100ms_onset_s": 17.025,
+      "right_tracking003rad_100ms_onset_s": 17.265,
+      "right_effort01fraction_100ms_onset_s": 17.85
+    },
+    {
+      "id": "standing_v65_wall06",
+      "wall_gap_cm": 6,
+      "actual_terminal_s": 19.37,
+      "common_end_s": 19.37,
+      "observed_probe": true,
+      "first_pd_target_difference_s": 16.585,
+      "cutoff": "Only common recorded pre-protection times. Response-dependent reference changes are reported; no future padding or labels.",
+      "preprobe_q_max_difference_rad": 0.0,
+      "left_tip5mm_100ms_onset_s": 18.535,
+      "left_tracking003rad_100ms_onset_s": 18.59,
+      "left_effort01fraction_100ms_onset_s": 19.075,
+      "right_tip5mm_100ms_onset_s": 18.04,
+      "right_tracking003rad_100ms_onset_s": 18.315,
+      "right_effort01fraction_100ms_onset_s": 19.135
+    },
+    {
+      "id": "standing_v65_wall08",
+      "wall_gap_cm": 8,
+      "actual_terminal_s": 20.63,
+      "common_end_s": 20.63,
+      "observed_probe": true,
+      "first_pd_target_difference_s": 16.585,
+      "cutoff": "Only common recorded pre-protection times. Response-dependent reference changes are reported; no future padding or labels.",
+      "preprobe_q_max_difference_rad": 0.0,
+      "left_tip5mm_100ms_onset_s": 19.75,
+      "left_tracking003rad_100ms_onset_s": 19.715,
+      "left_effort01fraction_100ms_onset_s": 20.395,
+      "right_tip5mm_100ms_onset_s": 19.02,
+      "right_tracking003rad_100ms_onset_s": 19.225,
+      "right_effort01fraction_100ms_onset_s": 20.150000000000002
+    }
+  ],
+  "experiment_complete": false,
+  "no_supervised_labels": true,
+  "thresholds_predetermined": {
+    "tip_m": 0.005,
+    "tracking_rad": 0.03,
+    "effort_fraction": 0.1,
+    "sustain_s": 0.1
+  }
+}

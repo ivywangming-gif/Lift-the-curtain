@@ -335,6 +335,14 @@ def main():
             argv.append('--weights-only-warmstart')
         for flag in ('record_200hz','disable_periodic_stack_dump','foundation_old_reference'):
             if job.get(flag):argv.append('--'+flag.replace('_','-'))
+        if manifest.get('startup_preflight_required') and job.get('task')=='standing_probe':
+            check=subprocess.run(argv+['--preflight-only'],cwd=ROOT,env=runtime_environment(),
+                capture_output=True,text=True,timeout=90)
+            write(OUT/(job['id']+'_cpu_preflight.json'),dict(returncode=check.returncode,
+                stdout=check.stdout[-6000:],stderr=check.stderr[-6000:],kit_started=False))
+            if check.returncode:
+                save('CPU_PREFLIGHT_STOP_NO_NATIVE_LAUNCH',current_job=None,child_pid=None,
+                     preflight_job=job['id']);return
         if job.get('capture_native_stack'):
             argv=['gdb','--batch','-q','-ex','set pagination off','-ex','set debuginfod enabled off',
                   '-ex','handle SIGPIPE nostop noprint pass','-ex','run',
@@ -393,6 +401,9 @@ def main():
                 row.update(status='TECHNICAL_ANALYSIS_FAILURE',reason=str(exc))
         state['completed'].append(row)
         save('TASK_BOUNDARY',current_job=None,child_pid=None)
+        if manifest.get('zero_step_circuit_breaker') and not summary.get('native_physics_steps',0):
+            save('ZERO_PHYSICS_STEP_CIRCUIT_BREAKER_REPAIR_REQUIRED',current_job=None,child_pid=None,
+                 failed_startup_job=job['id']);return
         if 'GLOBAL_RESOURCE_LIMIT' in str(row.get('reason','')):
             save('GLOBAL_RESOURCE_STOP',current_job=None,child_pid=None)
             return
