@@ -198,7 +198,15 @@ class ClothSkills(NativeSkills):
         x=float(self.robot.data.root_pos_w[0,0])
         progress=max(-.05,min(.02,x-self.reward_progress)) if self.reward_progress else 0.
         self.reward_progress=x
-        reward=5*progress+(10. if self.settled==round(.5/self.dt) else 0.)
+        if self.args.cloth_reward_version == 'progress_v2':
+            # Old 5*dx (~0.0035/step) was dominated by posture holding.
+            # Reward real forward work, not hand spacing or a claimed opening.
+            # Full native-collider passage and all safety gates stay unchanged.
+            inside = abs(float(self.robot.data.root_pos_w[0,1])) < self.args.visible_width_m/2-self.args.candidate_margin_m
+            progress = progress if inside and not self.physical_error else min(progress, 0.)
+            reward=1000*progress+(100. if self.settled==round(.5/self.dt) else 0.)
+        else:
+            reward=5*progress+(10. if self.settled==round(.5/self.dt) else 0.)
         return self.torch.tensor([reward],device=self.device)
 
     def save_task(self):

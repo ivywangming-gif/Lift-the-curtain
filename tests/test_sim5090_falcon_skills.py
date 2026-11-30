@@ -9,6 +9,29 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts/round4070_g'))
 from sim5090_falcon_skill_model import FalconSkillActor, candidate_offset, freeze_locomotion_actor
+
+
+def test_oversized_ppo_step_restores_actor_and_adam_before_native_rollout():
+    from sim5090_falcon_skill_model import bounded_actor_step
+    torch.manual_seed(7)
+    actor=FalconSkillActor()
+    optimizer=torch.optim.Adam(actor.parameters(),lr=1.)
+    observations=torch.randn(4,575)*.1
+    old=actor.distribution(observations)
+    mean,std=old.loc.detach().clone(),old.scale.detach().clone()
+    before={k:v.clone() for k,v in actor.state_dict().items()}
+    actor(observations).square().mean().backward()
+    rejected,proposed,retained=bounded_actor_step(actor,optimizer,observations,mean,std)
+    assert rejected and proposed>.02 and retained==pytest.approx(0.)
+    assert not optimizer.state
+    assert all(torch.equal(actor.state_dict()[k],v) for k,v in before.items())
+    optimizer.param_groups[0]['lr']=1.e-7
+    optimizer.zero_grad()
+    actor(observations).square().mean().backward()
+    rejected,proposed,retained=bounded_actor_step(actor,optimizer,observations,mean,std)
+    assert not rejected and retained<=.02
+    assert optimizer.state
+    assert any(not torch.equal(actor.state_dict()[k],v) for k,v in before.items())
 from lift_curtain.control.falcon_contract import OnnxReferencePolicy
 
 

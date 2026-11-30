@@ -208,7 +208,7 @@ def main():
         options=dict(job)
         options['seed']=options.pop('seed_override',options['seed'])
         options['perturbation_n']=options.pop('perturbation_override',options['perturbation_n'])
-        for key in ('num_envs','height','episode_s','perturbation_n','seed','checkpoint','updates','rollout','task','side','swept_width_m','robot_mass_scale','solver_position_iterations','solver_velocity_iterations','sim_velocity_scale','physics_dt','command_speed_scale','cloth_stand_off_m','initial_pose','arm_task','hand_speed_penalty','normal_hand_speed_penalty','velocity_tracking_weight','velocity_tracking_scale','upper_target_rate'):
+        for key in ('num_envs','height','episode_s','perturbation_n','seed','checkpoint','updates','rollout','task','side','swept_width_m','robot_mass_scale','solver_position_iterations','solver_velocity_iterations','sim_velocity_scale','physics_dt','command_speed_scale','cloth_stand_off_m','initial_pose','arm_task','hand_speed_penalty','normal_hand_speed_penalty','velocity_tracking_weight','velocity_tracking_scale','upper_target_rate','upper_tracking_weight','upper_residual_bound','upper_exploration_std','actor_learning_rate','cloth_reward_version','motion_profile','upper_anchor_coef'):
             if key in options:
                 argv += ['--'+key.replace('_','-'),str(options[key])]
         if job['record']:
@@ -223,6 +223,8 @@ def main():
             argv.append('--goal-integral-feedback')
         if job.get('adaptive_actor_lr'):
             argv.append('--adaptive-actor-lr')
+        if job.get('weights_only_warmstart'):
+            argv.append('--weights-only-warmstart')
         # Every launched attempt is registered, successful or not.
         state['launches'].append(dict(id=job['id'],argv=argv,utc=now()))
         log=OUT/(job['id']+'.log')

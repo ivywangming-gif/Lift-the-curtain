@@ -78,6 +78,23 @@ def frozen_copy(actor):
     return model
 
 
+def bounded_actor_step(actor, optimizer, observations, old_mean, old_std, *, enforce=True):
+    """Reject an oversized PPO step before it controls the next native rollout."""
+    before = {k: v.detach().clone() for k, v in actor.state_dict().items()} if enforce else None
+    optimizer_before = copy.deepcopy(optimizer.state_dict()) if enforce else None
+    optimizer.step()
+    with torch.no_grad():
+        old = torch.distributions.Normal(old_mean, old_std)
+        proposed = float(torch.distributions.kl_divergence(old, actor.distribution(observations)).sum(-1).mean())
+    rejected = enforce and (not np.isfinite(proposed) or proposed > .02)
+    if rejected:
+        actor.load_state_dict(before)
+        optimizer.load_state_dict(optimizer_before)
+    with torch.no_grad():
+        retained = float(torch.distributions.kl_divergence(old, actor.distribution(observations)).sum(-1).mean())
+    return rejected, proposed, retained
+
+
 def freeze_locomotion_actor(actor, frozen_actor):
     """Restore the deployed lower actor bitwise and expose only arm residuals."""
     actor.lower_body.load_state_dict(frozen_actor.lower_body.state_dict())

@@ -374,6 +374,12 @@ class NativeSkills:
         vel[:, 0] = torch.cos(yaw)*vx_w + torch.sin(yaw)*vy_w
         vel[:, 1] = -torch.sin(yaw)*vx_w + torch.cos(yaw)*vy_w
         moving_phase = ((t >= 12) & (t < 18)) | ((t >= 21) & (t < 26)) | lateral_phase
+        if getattr(self.args, 'motion_profile', 'sequence') == 'forward_hold':
+            # Matched no-cloth control for the contact curriculum.
+            moving_phase = (t >= 12) & (t < self.args.episode_s-4)
+            vx_w = torch.where(moving_phase, .05, 0.)
+            vel[:, 0] = torch.cos(yaw)*vx_w
+            vel[:, 1] = -torch.sin(yaw)*vx_w
         if self.args.goal_feedback and self.args.goal_integral_feedback:
             # Arrival means stand, including heading. A yaw-only WALK command
             # after translation stops can induce large unintended base drift.
@@ -408,7 +414,7 @@ class NativeSkills:
         # Upper residual is the existing official residual-action semantics.
         # The deployed baseline supplies a zero upper residual.
         target = self.default + .25*action.clamp(-100, 100)
-        residual = (.25*action[:, 15:]).clamp(-.12, .12)
+        residual = (.25*action[:, 15:]).clamp(-self.args.upper_residual_bound, self.args.upper_residual_bound)
         target[:, 15:] = self.upper + residual
         # Bounded continuous upper reference, even during stochastic PPO rollout.
         upper_step=self.args.upper_target_rate*.02
@@ -502,7 +508,7 @@ class NativeSkills:
         height_error = (d.root_pos_w[:, 2]-self.heights).square()
         vel_error = (d.root_lin_vel_b[:, :2]-self.command[:, :2]).square().sum(-1)
         # Do not reward locking knees or penetration. Track task and motion quality.
-        reward = (2*torch.exp(-tracking/.03) + 2*torch.exp(-height_error/.0025)
+        reward = (self.args.upper_tracking_weight*torch.exp(-tracking/.03) + 2*torch.exp(-height_error/.0025)
             + self.args.velocity_tracking_weight*torch.exp(-vel_error/self.args.velocity_tracking_scale) - 4*tilt
             - .003*max_accel.clamp(max=100) - .1*(max_ratio-1).clamp(min=0)
             - self.args.hand_speed_penalty*(max_hand_speed-.30).clamp(min=0).square()
@@ -574,7 +580,7 @@ def save_trace(env, root):
 
 def execute(args):
     import torch
-    from sim5090_falcon_skill_model import FalconSkillActor, frozen_copy, freeze_locomotion_actor, mlp
+    from sim5090_falcon_skill_model import FalconSkillActor, frozen_copy, freeze_locomotion_actor, mlp, bounded_actor_step
     torch.set_num_threads(2)
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
@@ -584,7 +590,7 @@ def execute(args):
     frozen_actor = frozen_copy(actor)
     teacher = frozen_copy(actor)
     critic = mlp(1).to('cuda:0')
-    optimizer = torch.optim.Adam(actor.parameters(), lr=2.e-6)
+    optimizer = torch.optim.Adam(actor.parameters(), lr=args.actor_learning_rate)
     critic_optimizer = torch.optim.Adam(critic.parameters(), lr=1.e-4)
     start_update = 0
     skill_optimizer_restored=False
@@ -593,26 +599,32 @@ def execute(args):
         if checkpoint['schema'] != 'SIM5090_FALCON_SKILL_PPO_V1':
             raise RuntimeError('Not a skill-phase FALCON checkpoint')
         actor.load_state_dict(checkpoint['actor'])
-        critic.load_state_dict(checkpoint['critic'])
+        if not args.weights_only_warmstart:
+            critic.load_state_dict(checkpoint['critic'])
         if args.freeze_lower:
             upper_parameters=freeze_locomotion_actor(actor,frozen_actor)
             teacher = frozen_copy(frozen_actor)
-            optimizer = torch.optim.Adam(upper_parameters, lr=2.e-6)
+            optimizer = torch.optim.Adam(upper_parameters, lr=args.actor_learning_rate)
         same_optimizer_scope=bool(checkpoint.get('args',{}).get('freeze_lower',False))==args.freeze_lower
-        if args.mode == 'train' and same_optimizer_scope:
+        if args.mode == 'train' and same_optimizer_scope and not args.weights_only_warmstart:
             optimizer.load_state_dict(checkpoint['optimizer'])
             critic_optimizer.load_state_dict(checkpoint['critic_optimizer'])
             torch.set_rng_state(checkpoint['torch_rng'].cpu())
             torch.cuda.set_rng_state_all([s.cpu() for s in checkpoint['cuda_rng']])
             np.random.set_state(checkpoint['numpy_rng'])
             skill_optimizer_restored=True
-        start_update = checkpoint['update']
+        start_update = 0 if args.weights_only_warmstart else checkpoint['update']
     if args.freeze_lower and not args.checkpoint:
-        optimizer=torch.optim.Adam(freeze_locomotion_actor(actor,frozen_actor),lr=2.e-6)
+        optimizer=torch.optim.Adam(freeze_locomotion_actor(actor,frozen_actor),lr=args.actor_learning_rate)
+    if args.upper_exploration_std is not None:
+        with torch.no_grad():
+            actor.log_std[15:]=np.log(args.upper_exploration_std)
     lower_retained=all(torch.equal(v,frozen_actor.lower_body.state_dict()[k]) for k,v in actor.lower_body.state_dict().items())
     parity.update(lower_actor_bitwise_matches_frozen=lower_retained,
         adaptation='Upper residual only; lower deterministic and frozen' if args.freeze_lower else 'Both actors trainable',
         skill_optimizer_restored=skill_optimizer_restored,
+        weights_only_warmstart=args.weights_only_warmstart,
+        new_critic_for_revised_reward=bool(args.weights_only_warmstart),
         skill_optimizer_reset_for_upper_only=bool(args.freeze_lower and args.checkpoint and not skill_optimizer_restored))
     write(args.run_root/'warmstart.json', parity)
     if args.task == 'cloth':
@@ -704,6 +716,8 @@ def execute(args):
                 oldmean,oldstd=oldmean.flatten(0,1),oldstd.flatten(0,1)
                 advantage, returns = advantage.flatten(), returns.flatten()
                 kl_value = 0.
+                actor_step_rejected = False
+                proposed_kl = 0.
                 for epoch in range(4):
                     order = torch.randperm(len(ob), device='cuda:0')
                     for ids in order.chunk(4):
@@ -720,19 +734,17 @@ def execute(args):
                         optimizer.zero_grad()
                         loss.backward()
                         torch.nn.utils.clip_grad_norm_(actor.parameters(), .5)
-                        optimizer.step()
+                        actor_step_rejected, proposed_kl, kl_value = bounded_actor_step(
+                            actor, optimizer, ob[ids], oldmean[ids], oldstd[ids],
+                            enforce=args.adaptive_actor_lr)
                         vloss = (critic(ob[ids]).flatten()-returns[ids]).square().mean()
                         critic_optimizer.zero_grad()
                         vloss.backward()
                         torch.nn.utils.clip_grad_norm_(critic.parameters(), 1.)
                         critic_optimizer.step()
-                        with torch.no_grad():
-                            kl_value=float(torch.distributions.kl_divergence(
-                                torch.distributions.Normal(oldmean[ids],oldstd[ids]),
-                                actor.distribution(ob[ids])).sum(-1).mean())
-                        if args.adaptive_actor_lr and kl_value>.02:
+                        if actor_step_rejected:
                             break
-                    if kl_value > .01:
+                    if actor_step_rejected or kl_value > .01:
                         break
                 current = resources()
                 for key in ('gpu_mib', 'rss_mib'):
@@ -740,15 +752,16 @@ def execute(args):
                 row = dict(update=update, mean_reward=float(rewards.mean()), actor_loss=float(loss),
                     critic_loss=float(vloss), kl=kl_value, teacher_mse=float(anchor),
                     upper_teacher_mse=float(upper_anchor),
+                    actor_step_rejected=actor_step_rejected, proposed_kl=proposed_kl,
                     kl_estimator='Analytic diagonal-Gaussian KL(old||new) after update',
                     actor_learning_rate=float(optimizer.param_groups[0]['lr']),
                     transitions=total_transitions, failures=len(env.failures), elapsed_s=time.monotonic()-started,
                     native_physics_steps=env.elapsed, resources=current)
                 updates.append(row)
-                if args.adaptive_actor_lr and 0<kl_value<.005:
+                if args.adaptive_actor_lr and not actor_step_rejected and 0<kl_value<.005:
                     for group in optimizer.param_groups:
-                        group['lr']=min(5.e-6,group['lr']*1.5)
-                if kl_value > .02:
+                        group['lr']=min(max(5.e-6,args.actor_learning_rate),group['lr']*1.5)
+                if actor_step_rejected or kl_value > .02:
                     for group in optimizer.param_groups:
                         group['lr'] = max(1.e-7, group['lr']/1.5)
                 write(args.run_root/'training_updates.json', updates)
@@ -807,6 +820,15 @@ def main():
     p.add_argument('--solver-velocity-iterations', type=int, default=4)
     p.add_argument('--freeze-lower', action='store_true')
     p.add_argument('--upper-anchor-coef', type=float, default=.25)
+    p.add_argument('--upper-tracking-weight',type=float,default=2.)
+    p.add_argument('--upper-residual-bound',type=float,default=.12,
+        help='Learned residual position envelope; native motor limits remain unchanged')
+    p.add_argument('--upper-exploration-std',type=float)
+    p.add_argument('--actor-learning-rate',type=float,default=2.e-6)
+    p.add_argument('--weights-only-warmstart',action='store_true',
+        help='Actor-only new curriculum; fresh critic/optimizer and zero local update counter')
+    p.add_argument('--cloth-reward-version',choices=('v1','progress_v2'),default='v1')
+    p.add_argument('--motion-profile',choices=('sequence','forward_hold'),default='sequence')
     p.add_argument('--official-upper-residual', action='store_true')
     p.add_argument('--goal-feedback', action='store_true')
     p.add_argument('--goal-integral-feedback',action='store_true')
@@ -833,6 +855,14 @@ def main():
         p.error('Bounded free-space residual interface test permits 0.15..1.0rad/s upper target slew')
     if args.velocity_tracking_scale<=0 or args.velocity_tracking_weight<0:
         p.error('Invalid velocity tracking reward parameters')
+    if not .12<=args.upper_residual_bound<=.30 or not 0<=args.upper_tracking_weight<=2:
+        p.error('Invalid bounded upper adaptation envelope or reference reward')
+    if args.upper_exploration_std is not None and not .005<=args.upper_exploration_std<=.08:
+        p.error('Upper exploration must stay in the existing distribution bounds')
+    if not 1.e-7<=args.actor_learning_rate<=2.e-5:
+        p.error('Actor learning rate outside bounded skill adaptation range')
+    if args.weights_only_warmstart and not args.checkpoint:
+        p.error('Actor-only warm start requires an actual saved checkpoint')
     if not .35<=args.cloth_stand_off_m<=.65:
         p.error('Near-candidate curriculum stand-off must remain within 0.35..0.65m')
     args.run_root = args.run_root.resolve()

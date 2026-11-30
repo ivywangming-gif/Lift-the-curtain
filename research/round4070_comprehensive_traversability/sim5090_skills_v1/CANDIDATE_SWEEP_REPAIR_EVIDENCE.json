@@ -1,0 +1,28 @@
+{
+  "schema": "SIM5090_NATIVE_CANDIDATE_SWEEP_V2",
+  "utc": "2026-11-30T01:02:04.890824+00:00",
+  "original_measured_swept_width_m": 0.4510223603001222,
+  "measured_target_centered_symmetric_sweep_m": {
+    "right": 0.5910736693037684,
+    "left": 0.7394754867618211
+  },
+  "new_conservative_swept_width_m": 0.76,
+  "candidate_y_m": {
+    "right": -0.17,
+    "left": 0.17
+  },
+  "margin_m": 0.05,
+  "criterion": "2*max(abs(actual native collider y bound - commanded candidate y)) across both recorded mirrored contact evaluations; includes observed posture and odometry tracking error. 10Hz sampled evidence only, not continuous certification; final native gate unchanged.",
+  "source_runs": {
+    "cloth_right_rate1_contact32_eval45": {
+      "native_states.npz": "63f507b31a9fa1f615ce57d9e6d4fdf691f3f065ea4066a1fc8d359160c595b1",
+      "native_contract.json": "d18a80fe3287d9f8dbb18d3c13fe42716e058205e625ba79f198c01a14c617f7",
+      "effective_scene.json": "7900807aad9f3052db9598f10cac663bef6aaa7609bac93bb379be2445d556b4"
+    },
+    "cloth_left_rate1_contact32_eval45": {
+      "native_states.npz": "d590c0d56852d75ead568ddcc2c4fb727b290fd44084d1f50c6f073619c993ee",
+      "native_contract.json": "d18a80fe3287d9f8dbb18d3c13fe42716e058205e625ba79f198c01a14c617f7",
+      "effective_scene.json": "807e51e7adb85028f296839b803ad1800c3e75d6218d4d58e9db5289602efc2d"
+    }
+  }
+}
