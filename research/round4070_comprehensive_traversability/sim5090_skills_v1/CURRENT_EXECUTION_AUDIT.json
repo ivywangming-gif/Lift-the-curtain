@@ -1,7 +1,7 @@
 {
   "schema": "SIM5090_SKILLS_EXECUTION_AUDIT_V20",
-  "snapshot_utc": "2026-11-30T01:15:47.675478+00:00",
-  "service_active_state": "active",
+  "snapshot_utc": "2026-11-30T01:45:30.064254+00:00",
+  "service_active_state": "inactive",
   "service_checkpoint": {
     "completed": [
       {
@@ -1093,6 +1093,55 @@
         "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/cloth_right_progressv2_sweep76_pilot32_eval45/summary.json",
         "control_failure_count": 0,
         "motion_profiles_pass": 1
+      },
+      {
+        "id": "cloth_left_progressv2_sweep76_pilot32",
+        "returncode": 0,
+        "status": "TECHNICAL_FAILURE",
+        "actual_updates": 24,
+        "reason": "ISOLATED_CLOTH_TECHNICAL_FAILURE: HAND_NEARFIELD_SPEED_LIMIT",
+        "native_physics_steps": 12326,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/cloth_left_progressv2_sweep76_pilot32/summary.json",
+        "control_failure_count": 1
+      },
+      {
+        "id": "cloth_left_progressv2_sweep76_pilot32_eval45",
+        "status": "UPSTREAM_CHECKPOINT_NOT_PRODUCED",
+        "actual_updates": 0,
+        "reason": "Required actual checkpoint absent; no Kit launched"
+      },
+      {
+        "id": "cloth_right_progressv2_sweep76_160",
+        "returncode": -11,
+        "status": "TECHNICAL_FAILURE",
+        "actual_updates": 80,
+        "reason": null,
+        "native_physics_steps": null,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/cloth_right_progressv2_sweep76_160/summary.json"
+      },
+      {
+        "id": "cloth_right_progressv2_sweep76_160_eval45",
+        "status": "UPSTREAM_CHECKPOINT_NOT_PRODUCED",
+        "actual_updates": 0,
+        "reason": "Required actual checkpoint absent; no Kit launched"
+      },
+      {
+        "id": "cloth_left_progressv2_sweep76_160",
+        "status": "DEFERRED_TECHNICAL_GATE",
+        "reason": {
+          "required_safe_native_run": "cloth_left_progressv2_sweep76_pilot32_eval45",
+          "observed_status": null,
+          "failures": null
+        }
+      },
+      {
+        "id": "cloth_left_progressv2_sweep76_160_eval45",
+        "status": "DEFERRED_TECHNICAL_GATE",
+        "reason": {
+          "required_safe_native_run": "cloth_left_progressv2_sweep76_pilot32_eval45",
+          "observed_status": null,
+          "failures": null
+        }
       }
     ],
     "launches": [
@@ -3797,54 +3846,101 @@
           "--weights-only-warmstart"
         ],
         "utc": "2026-11-30T01:14:53.809272+00:00"
+      },
+      {
+        "id": "cloth_right_progressv2_sweep76_160",
+        "argv": [
+          "/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python",
+          "-u",
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue_sources_v20/sim5090_falcon_skills.py",
+          "--mode",
+          "train",
+          "--run-root",
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/cloth_right_progressv2_sweep76_160",
+          "--fixed-height",
+          "--wall-limit-s",
+          "1800",
+          "--num-envs",
+          "1",
+          "--height",
+          "0.8",
+          "--episode-s",
+          "45",
+          "--perturbation-n",
+          "0",
+          "--seed",
+          "6004",
+          "--checkpoint",
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/cloth_right_progressv2_sweep76_pilot32/checkpoint_000032.pt",
+          "--updates",
+          "128",
+          "--rollout",
+          "128",
+          "--task",
+          "cloth",
+          "--side",
+          "right",
+          "--swept-width-m",
+          "0.76",
+          "--solver-position-iterations",
+          "32",
+          "--solver-velocity-iterations",
+          "8",
+          "--sim-velocity-scale",
+          "0.9",
+          "--command-speed-scale",
+          "0.7",
+          "--cloth-stand-off-m",
+          "0.56",
+          "--initial-pose",
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/stable_stance_t11p5_v1.json",
+          "--arm-task",
+          "mirrored_opening",
+          "--hand-speed-penalty",
+          "30",
+          "--normal-hand-speed-penalty",
+          "80",
+          "--velocity-tracking-weight",
+          "6",
+          "--velocity-tracking-scale",
+          "0.0009",
+          "--upper-target-rate",
+          "1.0",
+          "--upper-tracking-weight",
+          "0.25",
+          "--upper-residual-bound",
+          "0.3",
+          "--actor-learning-rate",
+          "2e-06",
+          "--cloth-reward-version",
+          "progress_v2",
+          "--upper-anchor-coef",
+          "0.1",
+          "--record",
+          "--freeze-lower",
+          "--official-upper-residual",
+          "--adaptive-actor-lr"
+        ],
+        "utc": "2026-11-30T01:18:24.445751+00:00"
       }
     ],
-    "status": "RUNNING",
+    "status": "FINITE_QUEUE_ENDED_SKILLS_NOT_AUTOMATICALLY_CERTIFIED",
     "pid": 962253,
-    "heartbeat_utc": "2026-11-30T01:15:43.992943+00:00",
-    "current_job": "cloth_left_progressv2_sweep76_pilot32",
-    "child_pid": 975114,
-    "log": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/cloth_left_progressv2_sweep76_pilot32.log",
-    "remaining_jobs": [
-      "cloth_left_progressv2_sweep76_pilot32",
-      "cloth_left_progressv2_sweep76_pilot32_eval45",
-      "cloth_right_progressv2_sweep76_160",
-      "cloth_right_progressv2_sweep76_160_eval45",
-      "cloth_left_progressv2_sweep76_160",
-      "cloth_left_progressv2_sweep76_160_eval45"
-    ],
+    "heartbeat_utc": "2026-11-30T01:30:26.358631+00:00",
+    "current_job": null,
+    "child_pid": null,
+    "log": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/cloth_right_progressv2_sweep76_160.log",
+    "remaining_jobs": [],
     "research_complete": false,
     "supervised_acquisition_paused": true
   },
-  "phase_native_config_count": 69,
+  "phase_native_config_count": 70,
   "render_attempts": 3,
-  "total_launches_against_phase_budget": 72,
-  "phase_actual_ppo_update_iterations": 1128,
-  "ended_native_results_count": 58,
-  "ended_native_step_calls": 939866,
-  "live_current_training": {
-    "update": 6,
-    "mean_reward": 2.033015727996826,
-    "actor_loss": 0.013989858329296112,
-    "critic_loss": 917.375244140625,
-    "kl": 0.01544172689318657,
-    "teacher_mse": 1.350144497071215e-13,
-    "upper_teacher_mse": 9.219664934789762e-05,
-    "actor_step_rejected": false,
-    "proposed_kl": 0.01544172689318657,
-    "kl_estimator": "Analytic diagonal-Gaussian KL(old||new) after update",
-    "actor_learning_rate": 1.3333333333333332e-06,
-    "transitions": 768,
-    "failures": 0,
-    "elapsed_s": 50.164718572981656,
-    "native_physics_steps": 3072,
-    "resources": {
-      "gpu_mib": 4951,
-      "rss_mib": 4068.24609375,
-      "available_ram_mib": 30275.13671875,
-      "disk_gib": 892.5716323852539
-    }
-  },
+  "total_launches_against_phase_budget": 73,
+  "phase_actual_ppo_update_iterations": 1226,
+  "ended_native_results_count": 59,
+  "ended_native_step_calls": 952192,
+  "live_current_training": null,
   "current_queue_manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/skill_queue_v20.json",
   "current_queue_manifest_sha256": "6ecaffb6606bfb5742c54cd9a43041c2bdac4e2be651fac89e2318b86286a93e",
   "current_version_results": [
@@ -4106,32 +4202,188 @@
     },
     {
       "job": "cloth_left_progressv2_sweep76_pilot32",
-      "status": "RUNNING",
-      "actual_updates": 6
+      "status": "TECHNICAL_FAILURE",
+      "actual_updates": 24,
+      "cloth_result": {
+        "pass_records": [],
+        "actual_repeated_passes": 0,
+        "physical_error": "HAND_NEARFIELD_SPEED_LIMIT",
+        "failure_sample": {
+          "completed_physics_step": 12326,
+          "plane_x_m": 0.72,
+          "hand_world_m": [
+            [
+              0.6096319556236267,
+              0.24717101454734802,
+              1.0325119495391846
+            ],
+            [
+              0.5999988913536072,
+              -0.10217014700174332,
+              1.1698362827301025
+            ]
+          ],
+          "hand_velocity_mps": [
+            [
+              -0.03275858238339424,
+              0.086613230407238,
+              0.057741254568099976
+            ],
+            [
+              0.2006818950176239,
+              0.0018931562080979347,
+              -0.08359473198652267
+            ]
+          ],
+          "root_state": [
+            0.2590164542198181,
+            0.10810565203428268,
+            0.7472365498542786,
+            0.9984363317489624,
+            0.01176201831549406,
+            -0.016538988798856735,
+            0.05208636820316315,
+            0.0642455592751503,
+            -0.08883470296859741,
+            0.05530530586838722,
+            0.03241164982318878,
+            -0.6021462082862854,
+            0.3577233552932739
+          ],
+          "q": [
+            -0.43486154079437256,
+            -0.3980424106121063,
+            -0.03114587627351284,
+            0.00463130371645093,
+            -0.031347520649433136,
+            0.002304540015757084,
+            0.04287267103791237,
+            -0.029837988317012787,
+            0.005659904330968857,
+            1.0393383502960205,
+            0.7611304521560669,
+            -0.8735179305076599,
+            -1.1460826396942139,
+            -0.5410169959068298,
+            -0.32921940088272095,
+            0.14741693437099457,
+            -0.65325927734375,
+            0.0021888837218284607,
+            -0.012785408645868301,
+            0.005339855793863535,
+            -0.017374951392412186,
+            0.4135008454322815,
+            0.40583592653274536,
+            0.00323644932359457,
+            -0.0018499944126233459,
+            0.013677670620381832,
+            -0.00715293362736702,
+            0.021478358656167984,
+            0.009610746055841446
+          ],
+          "qdot": [
+            -0.5902284979820251,
+            1.0271201133728027,
+            -0.03302109241485596,
+            -0.3894430696964264,
+            -0.025818057358264923,
+            0.045595232397317886,
+            0.1783965826034546,
+            -0.3941727876663208,
+            0.6964452862739563,
+            5.400321006774902,
+            -0.4504142701625824,
+            -0.07387208193540573,
+            -0.06371307373046875,
+            -3.0149667263031006,
+            0.11706364154815674,
+            0.3138226270675659,
+            0.03252716362476349,
+            0.27467080950737,
+            -0.45086827874183655,
+            -0.0017268210649490356,
+            0.23958289623260498,
+            -0.0561152920126915,
+            0.8686385750770569,
+            0.06664907932281494,
+            0.16542783379554749,
+            0.25345054268836975,
+            -0.5257216095924377,
+            -0.3120099902153015,
+            -0.0527864433825016
+          ],
+          "q_cmd": [
+            -0.5761761665344238,
+            -0.20168986916542053,
+            -0.013082420453429222,
+            -0.027785740792751312,
+            -0.28720104694366455,
+            -0.024740738794207573,
+            0.06619950383901596,
+            0.11492105573415756,
+            -0.0201246440410614,
+            1.1377676725387573,
+            0.5709847807884216,
+            -0.9594458937644958,
+            -1.2446035146713257,
+            -0.5969617962837219,
+            -0.14718139171600342,
+            0.22330084443092346,
+            -0.6612873077392578,
+            -6.0871243476867676e-05,
+            -0.08272525668144226,
+            0.09172771126031876,
+            0.0013670800253748894,
+            0.3779330849647522,
+            0.3865428566932678,
+            0.010847099125385284,
+            0.006923633627593517,
+            -0.06959094852209091,
+            -0.09175468981266022,
+            0.048947807401418686,
+            0.029677513986825943
+          ],
+          "reason": "HAND_NEARFIELD_SPEED_LIMIT"
+        },
+        "guard": {
+          "schema": "SIM5090_V4_ONLINE_NATIVE_CLOTH_GUARD_V1",
+          "library_sha256": "8baeec922acf936d16ece36d3a931788c976aa39a294b96d4cbe0518ce75bcd9",
+          "strict_tolerance_m": 0.005,
+          "counts": {
+            "checked_samples": 12326,
+            "narrow_phase_tests": 0
+          },
+          "failures": [],
+          "scope": "Sampled safety check, not continuous-time certification or a traversability label"
+        },
+        "no_traversability_model": true,
+        "outcome": "TECHNICAL_FAILURE",
+        "opening_motion": "Original FALCON residual actor, single stationary task reference; no material-specific opening trajectory"
+      }
     },
     {
       "job": "cloth_left_progressv2_sweep76_pilot32_eval45",
-      "status": "NOT_RUN",
+      "status": "UPSTREAM_CHECKPOINT_NOT_PRODUCED",
       "actual_updates": 0
     },
     {
       "job": "cloth_right_progressv2_sweep76_160",
-      "status": "NOT_RUN",
-      "actual_updates": 0
+      "status": "TECHNICAL_FAILURE",
+      "actual_updates": 80
     },
     {
       "job": "cloth_right_progressv2_sweep76_160_eval45",
-      "status": "NOT_RUN",
+      "status": "UPSTREAM_CHECKPOINT_NOT_PRODUCED",
       "actual_updates": 0
     },
     {
       "job": "cloth_left_progressv2_sweep76_160",
-      "status": "NOT_RUN",
+      "status": "DEFERRED_TECHNICAL_GATE",
       "actual_updates": 0
     },
     {
       "job": "cloth_left_progressv2_sweep76_160_eval45",
-      "status": "NOT_RUN",
+      "status": "DEFERRED_TECHNICAL_GATE",
       "actual_updates": 0
     }
   ],
@@ -4275,6 +4527,22 @@
       "status": "COMPLETED",
       "cloth_outcome": "TASK_NOT_COMPLETED",
       "physical_error": null,
+      "all_body_passes": 0
+    },
+    {
+      "run": "queue/cloth_left_progressv2_sweep76_pilot32",
+      "native_physics_steps": 12326,
+      "control_failure_count": 1,
+      "completed_episode_records": 2,
+      "physics_midstate_restorable": false,
+      "final_state_sha256": "9134638c9ce1ff2fbad7e05f26de2e2f72690a93600c7c3e15bf3228b807dd72",
+      "failure.json_sha256": "247afce6a49c733a3fdaaef47de740c2c42fd9b33a7ae7620e113dc24eebc494",
+      "cloth_skill_result.json_sha256": "1ba0e4b3eef1d15a4b43556eb063968280175ddbbb3390275e7cb17c47a231e1",
+      "hand_motion_audit.json_sha256": "b6fa18cf4702c9e19145c776276518fc394cf2566fac981127e47b4e7f764033",
+      "run_config.json_sha256": "a3cb27e08225316fcb38ffff162afcc97b7b56a652fdf56c6db2af807fcca289",
+      "reason": "ISOLATED_CLOTH_TECHNICAL_FAILURE: HAND_NEARFIELD_SPEED_LIMIT",
+      "cloth_outcome": "TECHNICAL_FAILURE",
+      "physical_error": "HAND_NEARFIELD_SPEED_LIMIT",
       "all_body_passes": 0
     },
     {

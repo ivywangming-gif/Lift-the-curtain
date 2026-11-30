@@ -8,7 +8,9 @@ systemctl --user status sim5090-falcon-skills.service --no-pager -l
 /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python scripts/round4070_g/run_sim5090_falcon_skill_queue.py --status
 ```
 
-独立服务执行`skill_queue_v20.json`。真实进度以
+当前V20队列已于2026-11-30 09:30:26（香港时间）结束，服务inactive；不是正在训练。左侧24次后手速失败，右侧续训新增80次、累计checkpoint112后SIGSEGV。计划checkpoint160及其评价未完成。旧清单没有剩余未处置ID，直接start不会恢复未完成的计划训练。
+
+历史独立服务执行`skill_queue_v20.json`。真实进度以
 `outputs/round4070_comprehensive_traversability/sim5090_skills_v1/PROGRESS_CHECKPOINT.json`
 为准，不以计划迭代数或旧报告估算。V18的512-update基础训练、左右contact32及其45秒评价均已实际完成；没有全身通过。V19空场45秒对照完成，接触试探实际5次更新后手速保护失败；该目录及权重保留且不再使用。V20使用先前安全contact32的演员作为新课程起点，新建critic/optimizer，保留原探索std和下肢冻结，拒绝超KL更新。
 
@@ -23,7 +25,7 @@ systemctl --user stop --no-block sim5090-falcon-skills.service
 systemctl --user list-jobs
 ```
 
-parent收到SIGTERM后等待当前原生任务按1800秒上限收尾；`deactivating`表示边界等待。检查服务已inactive后恢复尚未执行的登记任务：
+parent收到SIGTERM后等待当前原生任务按1800秒上限收尾；`deactivating`表示边界等待。仅当后续修复已用新ID登记未执行任务后，才用下面命令启动；当前已结束的V20无任务可自动恢复：
 
 ```bash
 systemctl --user start sim5090-falcon-skills.service
@@ -59,3 +61,7 @@ PYTHON
 第一项只分析已存在且有summary的真实记录；第二项生成带时间戳的研究快照。没有原始记录的任务仍是NOT_RUN。图和旧视频不冒充当前候选成功证据。现有交互视频`videos/02_right_candidate_recorded_cloth_diagnostic.mp4`显示原策略真实变形、0次全身通过；本次完整解码验证181帧、18.1秒、1080p、10fps。
 
 普通帘幕左右镜像任务仍须重复完成肩部/躯干/骨盆/双腿全身通过、多物理配置稳定性、停止和保留原能力的评价，才可冻结执行器并恢复后续研究。不得以空场能力、reward、手间距或单次偶然结果替代。原始56场景和所有冻结研究证据保留；仅本地scoped commit，不push。
+
+## 本批次最后恢复点
+
+右侧实际checkpoint112（CPU载入及SHA256核验通过）：`outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/cloth_right_progressv2_sweep76_160/checkpoint_000112.pt`。累计112包含短训练32和续训80，不是完成160。左侧实际checkpoint24，因近场手速失败停止。两者均未完成新的独立通行评价，不可提升为执行器。余量7次启动、246次训练迭代；旧账本不重置。参见`FINAL_EXECUTION_RESULTS.json`。当前只读检查命令仍有效；先排查具体技术故障，再按新ID从新物理episode续跑，禁止覆盖旧失败目录。

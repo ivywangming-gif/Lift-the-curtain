@@ -1,0 +1,149 @@
+{
+  "schema": "SIM5090_FALCON_V20_TERMINAL_RESULTS",
+  "snapshot_utc": "2026-11-30T01:43:31.341682+00:00",
+  "queue_state": "FINITE_QUEUE_ENDED_SKILLS_NOT_AUTOMATICALLY_CERTIFIED",
+  "queue_end_utc": "2026-11-30T01:30:26.358631+00:00",
+  "remaining_registered_jobs": [],
+  "research_complete": false,
+  "verified_full_body_passes": 0,
+  "supervised_acquisition_paused": true,
+  "total_actual_training_iterations": 1226,
+  "training_iterations_since_previous_turn_start": 141,
+  "new_v20_training_iterations": 136,
+  "actual_native_invocations": 70,
+  "rendering_attempts": 3,
+  "total_budgeted_launches_used": 73,
+  "launch_limit": 80,
+  "update_limit": 1472,
+  "remaining_launch_allowance": 7,
+  "remaining_update_allowance": 246,
+  "queue_ended_because": "Finite queue exhausted after isolated technical failures and dependency skips; not launch/update budget exhaustion or skill completion",
+  "latest_saved_right_checkpoint": {
+    "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/cloth_right_progressv2_sweep76_160/checkpoint_000112.pt",
+    "sha256": "dadc4e9d64bbe1a69db23884903568eda5c6f4855a4fb9cf89028cce253f641b",
+    "hash_matches_latest_index": true,
+    "torch_load_cpu_passed": true,
+    "update": 112,
+    "new_iterations_in_continuation": 80,
+    "lower_actor_bitwise_matches_original": true,
+    "skill_optimizer_restored": true,
+    "physics_midstate_restored": false,
+    "independent_evaluation_completed": false,
+    "final_native_state_available": false,
+    "final_summary_available": false,
+    "last_completed_update_physics_step": 40960,
+    "step_count_is_final": false,
+    "last_resource_sample": {
+      "gpu_mib": 4949,
+      "rss_mib": 4132.09765625,
+      "available_ram_mib": 29231.7578125,
+      "disk_gib": 890.3607940673828
+    },
+    "checkpoint_proves": "Saved model/optimizer/RNG only; no proof of valid terminal physics or improved passage"
+  },
+  "latest_saved_left_checkpoint": {
+    "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/cloth_left_progressv2_sweep76_pilot32/checkpoint_000024.pt",
+    "sha256": "f5d0bd7d58fd434ca0bc8b5d6f1684cd03ab059f0350da6d661c61d157d6e64a",
+    "update": 24,
+    "resume_scope": "Optimizer/model/RNG saved; next native episode starts from reset, not claimed mid-state restore"
+  },
+  "affected_results": [
+    {
+      "id": "cloth_right_sweep76_frozen_eval45",
+      "returncode": 0,
+      "status": "COMPLETED",
+      "actual_updates": 0,
+      "reason": null,
+      "native_physics_steps": 9000,
+      "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/cloth_right_sweep76_frozen_eval45/summary.json",
+      "control_failure_count": 0,
+      "motion_profiles_pass": 1
+    },
+    {
+      "id": "cloth_left_sweep76_frozen_eval45",
+      "returncode": 0,
+      "status": "COMPLETED",
+      "actual_updates": 0,
+      "reason": null,
+      "native_physics_steps": 9000,
+      "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/cloth_left_sweep76_frozen_eval45/summary.json",
+      "control_failure_count": 0,
+      "motion_profiles_pass": 0
+    },
+    {
+      "id": "cloth_right_progressv2_sweep76_pilot32",
+      "returncode": 0,
+      "status": "COMPLETED",
+      "actual_updates": 32,
+      "reason": null,
+      "native_physics_steps": 16384,
+      "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/cloth_right_progressv2_sweep76_pilot32/summary.json",
+      "control_failure_count": 0
+    },
+    {
+      "id": "cloth_right_progressv2_sweep76_pilot32_eval45",
+      "returncode": 0,
+      "status": "COMPLETED",
+      "actual_updates": 0,
+      "reason": null,
+      "native_physics_steps": 9000,
+      "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/cloth_right_progressv2_sweep76_pilot32_eval45/summary.json",
+      "control_failure_count": 0,
+      "motion_profiles_pass": 1
+    },
+    {
+      "id": "cloth_left_progressv2_sweep76_pilot32",
+      "returncode": 0,
+      "status": "TECHNICAL_FAILURE",
+      "actual_updates": 24,
+      "reason": "ISOLATED_CLOTH_TECHNICAL_FAILURE: HAND_NEARFIELD_SPEED_LIMIT",
+      "native_physics_steps": 12326,
+      "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/cloth_left_progressv2_sweep76_pilot32/summary.json",
+      "control_failure_count": 1
+    },
+    {
+      "id": "cloth_left_progressv2_sweep76_pilot32_eval45",
+      "status": "UPSTREAM_CHECKPOINT_NOT_PRODUCED",
+      "actual_updates": 0,
+      "reason": "Required actual checkpoint absent; no Kit launched"
+    },
+    {
+      "id": "cloth_right_progressv2_sweep76_160",
+      "returncode": -11,
+      "status": "TECHNICAL_FAILURE",
+      "actual_updates": 80,
+      "reason": null,
+      "native_physics_steps": null,
+      "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/cloth_right_progressv2_sweep76_160/summary.json"
+    },
+    {
+      "id": "cloth_right_progressv2_sweep76_160_eval45",
+      "status": "UPSTREAM_CHECKPOINT_NOT_PRODUCED",
+      "actual_updates": 0,
+      "reason": "Required actual checkpoint absent; no Kit launched"
+    },
+    {
+      "id": "cloth_left_progressv2_sweep76_160",
+      "status": "DEFERRED_TECHNICAL_GATE",
+      "reason": {
+        "required_safe_native_run": "cloth_left_progressv2_sweep76_pilot32_eval45",
+        "observed_status": null,
+        "failures": null
+      }
+    },
+    {
+      "id": "cloth_left_progressv2_sweep76_160_eval45",
+      "status": "DEFERRED_TECHNICAL_GATE",
+      "reason": {
+        "required_safe_native_run": "cloth_left_progressv2_sweep76_pilot32_eval45",
+        "observed_status": null,
+        "failures": null
+      }
+    }
+  ],
+  "source_hashes": {
+    "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/PROGRESS_CHECKPOINT.json": "2703b6a48188796f78823f7d2b33894ea5929977714c800b1815e147169d3446",
+    "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/cloth_right_progressv2_sweep76_160/training_updates.json": "2d726500fdb446ba5efa48b4532c750d504f41a9d6aa04f24ab0d02be0711168",
+    "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/cloth_left_progressv2_sweep76_pilot32/cloth_skill_result.json": "1ba0e4b3eef1d15a4b43556eb063968280175ddbbb3390275e7cb17c47a231e1"
+  }
+}
