@@ -112,9 +112,9 @@ class ContactProgram:
                                          phase=next_phase, root_x_m=float(root_x)))
             self.phase, self.entered = next_phase, t
 
-    def speed(self, root_x, scale):
+    def speed(self, root_x, scale, forward_speed=.025):
         if self.phase in ('no_contact_control', 'probe'):
-            return .025 * scale if root_x - self.forward_origin < .12 else 0.
+            return forward_speed * scale if root_x - self.forward_origin < .12 else 0.
         if self.phase == 'retract':
             return -.020 * scale if self.retract_origin - root_x < .06 else 0.
         return 0.
@@ -147,7 +147,7 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
                 or not a.record_200hz or a.perturbation_n != 0
                 or a.foundation_old_reference or a.episode_s < 36
                 or a.arm_task != 'reach' or not .25 <= a.command_speed_scale <= 1
-                or not .47 <= a.cloth_stand_off_m <= .50):
+                or not .47 <= a.cloth_stand_off_m <= (1.20 if getattr(a,'task','')=='rgbd_validate' or getattr(a,'diagnostic_revision','legacy') in ('v27','v35','v37') else .50)):
             raise ValueError('Contact requires eval, one env, raw200Hz, zero injected force, '
                              'nominal reach, >=36s, speed scale [.25,1], stand-off [.47,.50]m')
         FoundationSkills.build_task(self, stage)
@@ -167,6 +167,11 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
         self.settled_nodes = None
         self.plane = .72
         self.side_y = 0.
+        if self.kind=='empty':
+            write(a.run_root/'effective_scene.json',dict(stage=1,foundation_contact='empty',
+                actual_obstacle_present=False,virtual_audit_plane=self.plane,stand_off_m=a.cloth_stand_off_m,
+                comparison='True empty-scene paired control; same robot, commands, guards, state and physical parameters'))
+            return
         source = a.scene_config or ROOT/'research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs/BI_A01_BASIC_CLOTH.json'
         self.asset = contact_asset(read(source), self.kind, self.plane)
         from bimanual_dynamic_scene_builder import BimanualSceneComposer
@@ -218,6 +223,9 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
         if np.any(nominal < JOINT_POS_LOWER[15:]) or np.any(nominal > JOINT_POS_UPPER[15:]):
             raise ValueError('Nominal reference is outside original motor positions')
         self.reference_local[:] = self.torch.tensor(analytic, device=self.device)
+        self.stabilized_reference_world=None
+        self.stabilization_rows=[]
+        self.smoothed_walk=self.torch.zeros(self.n,device=self.device)
         self.force_current = self.torch.zeros((1, 2, 3), device=self.device)
         from audit_sim5090_cloth import bind_library, prepared_parts
         library_path = ROOT/'outputs/round4070_comprehensive_traversability/sim5090_v2/native_calibration01/native_collision_library_5090.json'
@@ -225,7 +233,7 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
             raise ValueError('Reference palm offsets and native collision library differ')
         self.library = bind_library(self.args.run_root, library_path)
         self.parts = [dict(p, geometry=g) for p, g in prepared_parts(self.library)]
-        if self.kind != 'rigid':
+        if self.kind not in ('rigid','empty'):
             import omni.kit.app
             omni.kit.app.get_app().get_extension_manager().set_extension_enabled_immediate(
                 'isaacsim.core.experimental.prims', True)
@@ -236,7 +244,7 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
             stage.GetRootLayer().Export(str(self.args.run_root/'g1_safety_scene.usd'))
             from sim5090_v4_cloth_guard import NativeClothGuard
             self.guard = NativeClothGuard(self.args.run_root, self.bundle)
-        else:
+        elif self.kind=='rigid':
             # NativeSkills' callback still enforces the unchanged 5mm limit.
             from omni.physx import get_physx_simulation_interface
             from pxr import PhysicsSchemaTools
@@ -264,7 +272,8 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
             optional_plus_shoulder_pitch_rad=.18, optional_pitch_legal=candidate_legal,
             optional_pitch_palm_root_m=self._fk(candidate).tolist() if candidate_legal else None,
             arm_retract_applied=False, retract='Body odometry target 0.06m back, <=0.020m/s, <=6s; same arm reference',
-            forward='<=0.025m/s, <=0.12m odometry advance, <=10s probe',
+            forward=('<=0.080m/s, <=0.12m odometry advance, <=10s probe' if getattr(self.args,'diagnostic_revision','legacy') in ('v35','v37') else '<=0.025m/s, <=0.12m odometry advance, <=10s probe'),
+            diagnostic_revision=getattr(self.args,'diagnostic_revision','legacy'),
             motor_feedback=dict(error_increase_rad=.08, effort_ratio_increase=.12, effort_ratio_early_stop=.80, sustained_s=.10),
             comparison='Early identical-reference forward segment, audit-verified no contact; not an independent paired control',
             physics_hz=200, policy_hz=50, geometry_is='Audit and unchanged safety only',
@@ -279,13 +288,20 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
             self.goal_y = torch.zeros(self.n, device=self.device)
             self.walk = torch.zeros(self.n, device=self.device)
             return self.command
-        self.upper += (self.hold_reference[None] - self.upper).clamp(-.003, .003)
+        desired=self.hold_reference[None]
+        if getattr(self.args,'diagnostic_revision','legacy')=='v27' and self.elapsed*self.dt>=12:
+            desired=self.stabilized_arm_reference()
+        self.upper += (desired - self.upper).clamp(-.008 if getattr(self.args,'diagnostic_revision','legacy')=='v27' else -.003,
+                                                     .008 if getattr(self.args,'diagnostic_revision','legacy')=='v27' else .003)
         # FK of the actual slewed joint reference, not interpolation of FK endpoints.
         self.reference_local[:] = torch.tensor(self._fk(self.upper[0].cpu().numpy()), device=self.device)
         d = self.robot.data
         q = d.root_quat_w
         yaw = torch.atan2(2*(q[:, 0]*q[:, 3] + q[:, 1]*q[:, 2]), 1-2*(q[:, 2]**2 + q[:, 3]**2))
-        speed = self.program.speed(float(d.root_pos_w[0, 0]), self.args.command_speed_scale)
+        # V35 tests the already-used original 0.08m/s forward command with
+        # clear initialization. The near-field actual-speed guard is unchanged.
+        speed = self.program.speed(float(d.root_pos_w[0, 0]), self.args.command_speed_scale,
+                                   .080 if getattr(self.args,'diagnostic_revision','legacy') in ('v35','v37') else .025)
         vel = torch.zeros_like(self.last_command)
         vel[:, 0], vel[:, 1] = torch.cos(yaw)*speed, -torch.sin(yaw)*speed
         vel[:, 2] = torch.where((yaw.abs() > .05) & (abs(speed) > .001), (-yaw*.5).clamp(-.10, .10), 0.)
@@ -293,7 +309,58 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
         self.last_command = self.command.clone()
         self.goal_y = torch.zeros(self.n, device=self.device)
         self.walk = (self.command.norm(dim=-1) > .001).float()
+        if getattr(self.args,'diagnostic_revision','legacy')=='v37':
+            # The original policy explicitly supports zero-velocity tapping.
+            # Keep that binary trained mode through STOP/retract; return to
+            # standing for the last post-retract second. No arm withdrawal or
+            # extra body command is added and all actual-speed caps still apply.
+            tapping=self.program.phase in ('no_contact_control','probe','contact_hold','stop','retract')
+            tapping=tapping or (self.program.phase=='post_retract' and self.elapsed*self.dt-self.program.entered<2.)
+            if tapping:self.walk[:]=1.
+        if getattr(self.args,'diagnostic_revision','legacy')=='v31':
+            # Preserve the requested .025/.020 m/s commands and native guards.
+            # Only remove the instantaneous0->1/1->0 learned gait-mode jump.
+            self.smoothed_walk+=(self.walk-self.smoothed_walk).clamp(-.02,.02)
+            self.walk=self.smoothed_walk.clone()
         return self.command
+
+    def stabilized_arm_reference(self):
+        """Task-space base-motion compensation using measured proprioception.
+
+        A slow world target follows the executed body command; measured root
+        motion is counteracted through bounded original arm references. No
+        scene geometry/force truth, policy weights or motor limits are changed.
+        Native world pose here is Stage1 diagnostic odometry, explicitly not a
+        deployable visual result. RGBD validation uses its own legal odometry.
+        """
+        from scipy.spatial.transform import Rotation
+        from scipy.optimize import least_squares
+        d=self.robot.data;root=d.root_state_w[0].cpu().numpy()
+        rot=Rotation.from_quat(root[[4,5,6,3]]).as_matrix()
+        palm=self.centroids()[0][0].cpu().numpy()
+        if self.stabilized_reference_world is None:self.stabilized_reference_world=palm.copy()
+        speed=self.program.speed(float(root[0]),self.args.command_speed_scale)
+        self.stabilized_reference_world[:,0]+=speed*.02
+        # Do not allow a growing unreachable world target to pull the arms.
+        delta=self.stabilized_reference_world-palm
+        self.stabilized_reference_world=palm+np.clip(delta,-.04,.04)
+        local=(self.stabilized_reference_world-root[None,:3])@rot
+        current=self.upper[0].cpu().numpy();answer=current.copy()
+        for h,side in enumerate(('left','right')):
+            names=OFFICIAL_POLICY_JOINT_ORDER[15+7*h:22+7*h]
+            def point(q):
+                t=self.kinematics.pose(side+'_rubber_hand',dict(zip(names,q)))
+                return t[:3,3]+t[:3,:3]@self.bank['palm_offsets'][h]
+            original=current[7*h:7*h+7]
+            low=np.maximum(JOINT_POS_LOWER[15+7*h:22+7*h]+.03,original-.008)
+            high=np.minimum(JOINT_POS_UPPER[15+7*h:22+7*h]-.03,original+.008)
+            fit=least_squares(lambda q:np.r_[10*(point(q)-local[h]),.05*(q-original)],
+                np.clip(original,low+1.e-8,high-1.e-8),bounds=(low,high),max_nfev=12)
+            answer[7*h:7*h+7]=fit.x
+        if self.elapsed%20==0:self.stabilization_rows.append(dict(step=self.elapsed,
+            target_world_m=self.stabilized_reference_world.tolist(),actual_palm_world_m=palm.tolist(),
+            bounded_reference_change_rad=(answer-current).tolist(),phase=self.program.phase))
+        return self.torch.tensor(answer[None],device=self.device,dtype=self.upper.dtype)
 
     def external_forces(self):
         self.force_current = self.torch.zeros((1, 2, 3), device=self.device)
@@ -350,7 +417,7 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
         max_x = max(world_aabb(p['geometry']['aabb'], rotations[p['body_index']], poses[p['body_index']])[1][0]
                     for p in self.parts)
         if self.cloth is None:
-            front = self.bundle.evaluation_metadata['wall']['center_xyz'][0] - self.bundle.evaluation_metadata['wall']['size_xyz'][0]/2
+            front = self.plane if self.kind=='empty' else self.bundle.evaluation_metadata['wall']['center_xyz'][0] - self.bundle.evaluation_metadata['wall']['size_xyz'][0]/2
             return dict(audit_separation_m=float(front - max_x), cloth_dx_m=0.,
                         cloth_speed_max_mps=0., palm_node_distance_m=0.)
         nodes = self.audit_nodes
@@ -435,6 +502,9 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
             comparison_limit='Within-run early no-contact segment; independent paired control and repeated seeds still required',
             no_traversability_model=True, geometry_in_action_decisions=False)
         write(self.args.run_root/'foundation_contact_result.json', _finite_json(result))
+        if self.stabilization_rows:write(self.args.run_root/'bounded_base_arm_compensation.json',dict(
+            revision='v27',reference_rate_max_rad_s=.4,motor_limits_unchanged=True,
+            odometry='Native root state used only in this diagnostic; not claimed deployed RGBD odometry',rows=self.stabilization_rows))
 
 
 def summarize_contact(rows, program, kind, limits, unsafe, board_contacts):

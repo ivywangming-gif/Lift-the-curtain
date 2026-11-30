@@ -655,6 +655,9 @@ def execute(args):
     elif args.task == 'foundation_contact':
         from sim5090_falcon_foundation_contact import FoundationContactSkills
         env = FoundationContactSkills(args)
+    elif args.task == 'rgbd_validate':
+        from sim5090_rgbd_validation import RGBDValidationSkills
+        env = RGBDValidationSkills(args)
     elif args.task == 'rgbd_cloth':
         from sim5090_falcon_rgbd_skills import RGBDClothSkills
         env = RGBDClothSkills(args)
@@ -834,8 +837,10 @@ def main():
     p.add_argument('--height', type=float, default=.75)
     p.add_argument('--fixed-height', action='store_true')
     p.add_argument('--actuator-mode', choices=('implicit', 'explicit'), default='implicit')
-    p.add_argument('--task', choices=('empty', 'cloth','foundation','foundation_contact','rgbd_cloth'), default='empty')
-    p.add_argument('--foundation-contact',choices=('normal','heavy','rigid'),default='normal')
+    p.add_argument('--task', choices=('empty', 'cloth','foundation','foundation_contact','rgbd_cloth','rgbd_validate'), default='empty')
+    p.add_argument('--foundation-contact',choices=('normal','heavy','rigid','empty'),default='normal')
+    p.add_argument('--diagnostic-revision',choices=('legacy','v27','v31','v35','v37'),default='legacy')
+    p.add_argument('--visual-validation',choices=('static','lateral'),default='static')
     p.add_argument('--foundation-bank',type=Path)
     p.add_argument('--foundation-criteria',type=Path)
     p.add_argument('--foundation-level',type=int,choices=range(6),default=0)
@@ -910,8 +915,9 @@ def main():
         p.error('Actor learning rate outside bounded skill adaptation range')
     if args.weights_only_warmstart and not args.checkpoint:
         p.error('Actor-only warm start requires an actual saved checkpoint')
-    if not .35<=args.cloth_stand_off_m<=.65:
-        p.error('Near-candidate curriculum stand-off must remain within 0.35..0.65m')
+    max_standoff=1.20 if args.task=='rgbd_validate' or args.diagnostic_revision in ('v27','v31') else .65
+    if not .35<=args.cloth_stand_off_m<=max_standoff:
+        p.error('Stand-off outside the versioned task range')
     args.run_root = args.run_root.resolve()
     args.run_root.mkdir(parents=True, exist_ok=False)
     def stop(sig, frame):
@@ -932,7 +938,7 @@ def main():
         if not args.disable_periodic_stack_dump:
             faulthandler.dump_traceback_later(90, repeat=True)
         from isaaclab.app import AppLauncher
-        app = AppLauncher(headless=True, device='cuda:0', multi_gpu=False,enable_cameras=args.task=='rgbd_cloth').app
+        app = AppLauncher(headless=True, device='cuda:0', multi_gpu=False,enable_cameras=args.task in ('rgbd_cloth','rgbd_validate')).app
         try:
             execute(args)
         except BaseException as exc:

@@ -1,0 +1,3621 @@
+{
+  "schema": "SIM5090_TECHNICAL_FAILURE_AUDIT_V27",
+  "ankle_events": [
+    {
+      "run": "foundation_v22_joint_varied_force192",
+      "event": {
+        "env": 2,
+        "physics_step": 6790,
+        "reason": "JOINT_VELOCITY",
+        "joint": "left_ankle_roll_joint",
+        "joint_velocity_rad_s": -38.13428497314453,
+        "joint_limit_rad_s": 37.0,
+        "speed_ratio": 1.030656337738037,
+        "phase_time_s": 33.94
+      },
+      "summary_sha256": "51d1f82743a06b4fc29274bb20d624078d26800cc953a7893e13bacbf848e25d",
+      "native_limit_rad_s": 33.29999923706055,
+      "guard_note": "Original37rad/s motor contract; existing native guard uses1.01 tolerance=37.37, unchanged. Native solver limit tightened0.9 to33.3rad/s.",
+      "steps": [
+        6785,
+        6786,
+        6787,
+        6788,
+        6789,
+        6790,
+        6791,
+        6792,
+        6793,
+        6794
+      ],
+      "time_s": [
+        33.925,
+        33.93,
+        33.935,
+        33.94,
+        33.945,
+        33.95,
+        33.955,
+        33.96,
+        33.965,
+        33.97
+      ],
+      "q": [
+        0.012073536403477192,
+        0.009715787135064602,
+        0.00866532139480114,
+        0.008845435455441475,
+        0.015276570804417133,
+        0.01908504031598568,
+        -0.006359327118843794,
+        -0.004911915864795446,
+        -0.004900928121060133,
+        -0.0048723649233579636
+      ],
+      "native_qdot": [
+        -0.47000157833099365,
+        -0.37658149003982544,
+        -0.058173179626464844,
+        0.10434675961732864,
+        1.3018842935562134,
+        0.33311569690704346,
+        -38.13428497314453,
+        0.01515747606754303,
+        -0.0030476925894618034,
+        0.002552472986280918
+      ],
+      "backward_difference": [
+        -0.21888352930565713,
+        -0.47154985368227675,
+        -0.21009314805258494,
+        0.03602281212809978,
+        1.2862270697944738,
+        0.7616939023133196,
+        -5.0888735801027805,
+        0.2894822508095214,
+        0.002197548747061559,
+        0.005712639540439079
+      ],
+      "actor_joint_output": [
+        0.032885126769542694,
+        0.032885126769542694,
+        0.032885126769542694,
+        0.032885126769542694,
+        0.10683221369981766,
+        0.10683221369981766,
+        0.10683221369981766,
+        -0.0015468103811144829,
+        -0.0015468103811144829,
+        -0.0015468103811144829
+      ],
+      "pd_target": [
+        0.008221281692385674,
+        0.008221281692385674,
+        0.008221281692385674,
+        0.008221281692385674,
+        0.026708053424954414,
+        0.026708053424954414,
+        0.026708053424954414,
+        -0.0003867025952786207,
+        -0.0003867025952786207,
+        -0.0003867025952786207
+      ],
+      "applied_torque_proxy": [
+        -0.11703157424926758,
+        -0.03004493936896324,
+        0.0077680423855781555,
+        -0.0030634761787950993,
+        0.34681767225265503,
+        0.0984412133693695,
+        0.11914868652820587,
+        0.09392629563808441,
+        0.0889885276556015,
+        0.09058927744626999
+      ],
+      "explicit_pd_estimate_only": [
+        -0.03004493936896324,
+        0.0077680423855781555,
+        -0.0030634761787950993,
+        -0.022917751222848892,
+        0.0984412133693695,
+        0.11914868652820587,
+        4.474776268005371,
+        0.0889885276556015,
+        0.09058927744626999,
+        0.08945799618959427
+      ],
+      "pre_step_pd_estimate_only": [
+        -0.11703157424926758,
+        -0.03004493936896324,
+        0.0077680423855781555,
+        -0.0030634761787950993,
+        0.34681767225265503,
+        0.0984412133693695,
+        0.11914868652820587,
+        3.9328811168670654,
+        0.0889885276556015,
+        0.09058927744626999
+      ],
+      "effort_alignment_note": "IsaacLab implicit actuator applied_torque is a pre-solve PD proxy, not a measured native constraint impulse. Post-solve qdot may differ; both pre-step and post-step estimates retained.",
+      "episode_time_s": [
+        33.92,
+        33.92,
+        33.92,
+        33.92,
+        33.94,
+        33.94,
+        33.94,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reset_within_window": true,
+      "reset_warning": "Training env resets after protected event; post-reset samples do not establish physical recovery.",
+      "root": [
+        [
+          -0.14685235917568207,
+          9.896271705627441,
+          0.7509716749191284,
+          0.9991344213485718,
+          -0.007391610182821751,
+          -0.020206911489367485,
+          0.035599056631326675,
+          -0.005674880929291248,
+          0.17444193363189697,
+          0.04872041195631027,
+          -0.19613397121429443,
+          -0.17451384663581848,
+          -0.04839969798922539
+        ],
+        [
+          -0.14692077040672302,
+          9.897245407104492,
+          0.7510791420936584,
+          0.999131441116333,
+          -0.00806345697492361,
+          -0.020391419529914856,
+          0.03543282672762871,
+          -0.005603504367172718,
+          0.17545552551746368,
+          0.03593149781227112,
+          -0.2876081168651581,
+          -0.01628689467906952,
+          0.004574774764478207
+        ],
+        [
+          -0.14694231748580933,
+          9.898274421691895,
+          0.7510954737663269,
+          0.9991243481636047,
+          -0.00911317765712738,
+          -0.02019244246184826,
+          0.035492006689310074,
+          -0.009190313518047333,
+          0.1741974949836731,
+          0.013324341736733913,
+          -0.47926080226898193,
+          0.11607244610786438,
+          0.10022369772195816
+        ],
+        [
+          -0.14694759249687195,
+          9.899368286132812,
+          0.7509856224060059,
+          0.9991090893745422,
+          -0.010619760490953922,
+          -0.019713997840881348,
+          0.035770054906606674,
+          -0.014371810480952263,
+          0.17246174812316895,
+          -0.013354000635445118,
+          -0.6518874168395996,
+          0.19497743248939514,
+          0.16630862653255463
+        ],
+        [
+          -0.14681175351142883,
+          9.900275230407715,
+          0.7506595253944397,
+          0.9992048740386963,
+          -0.010438332334160805,
+          -0.018203536048531532,
+          0.03390057012438774,
+          -0.018430115655064583,
+          0.18920135498046875,
+          -0.07231868803501129,
+          0.3534003496170044,
+          0.7997660040855408,
+          -1.1355564594268799
+        ],
+        [
+          -0.14652857184410095,
+          9.90114974975586,
+          0.7500481605529785,
+          0.9993329644203186,
+          -0.009975391440093517,
+          -0.01621781289577484,
+          0.031162358820438385,
+          0.0034265206195414066,
+          0.18079672753810883,
+          -0.13148607313632965,
+          -0.0667748972773552,
+          0.7716141939163208,
+          -0.9515978097915649
+        ],
+        [
+          -0.1461641490459442,
+          9.902185440063477,
+          0.7491259574890137,
+          0.999405026435852,
+          -0.011073938570916653,
+          -0.014477374032139778,
+          0.029278891161084175,
+          0.016027767211198807,
+          0.16656538844108582,
+          -0.19059430062770844,
+          -0.7378969788551331,
+          0.7284018397331238,
+          -0.3931213319301605
+        ],
+        [
+          -1.78641639649868e-05,
+          9.999967575073242,
+          0.7555273175239563,
+          0.9990160465240479,
+          0.0005746153765358031,
+          0.01900588348507881,
+          -0.0400647297501564,
+          0.0012654277961701155,
+          0.0020210351794958115,
+          0.02176317386329174,
+          0.06934600323438644,
+          0.010449236258864403,
+          -0.061885859817266464
+        ],
+        [
+          -2.1576182916760445e-05,
+          9.999943733215332,
+          0.7555394172668457,
+          0.9990090727806091,
+          0.0007611013134010136,
+          0.01917041279375553,
+          -0.04015801101922989,
+          0.0003336382214911282,
+          -0.000815416919067502,
+          0.022241797298192978,
+          0.08039478212594986,
+          0.027603669092059135,
+          -0.02661886066198349
+        ],
+        [
+          -2.6948051527142525e-05,
+          9.999908447265625,
+          0.7555549144744873,
+          0.9990054965019226,
+          0.0009485746850259602,
+          0.019356267526745796,
+          -0.04015439376235008,
+          -0.00022579003416467458,
+          -0.0029545717407017946,
+          0.02281287871301174,
+          0.07750731706619263,
+          0.026941105723381042,
+          0.013606640510261059
+        ]
+      ],
+      "ground_contact": "Per-foot force/time not recorded in oldraw; cannot invent contact impulse cause",
+      "sources": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00000.npz",
+          "samples": 400,
+          "sha256": "8c20edeb163eba628d4a669fc5bc98a129b158978acad0f37aaace057e8412cc"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00001.npz",
+          "samples": 400,
+          "sha256": "f373df59c422d7bba78dc2697055103d8a760ce62c62dd6a1fe8f3efe18bd244"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00002.npz",
+          "samples": 400,
+          "sha256": "c5fc082e851b9f12f1f7c0a36b592aed259140e28433c88a79b1e11166f0ac5c"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00003.npz",
+          "samples": 400,
+          "sha256": "751ceb214b25d4cd0de7374e19d7881fcc9e70b4fb841627ae206af5a0c6b309"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00004.npz",
+          "samples": 400,
+          "sha256": "6b2f1fab3525b0584a268756183070d2165443c6445e803b8b9f18a5b4b61e16"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00005.npz",
+          "samples": 400,
+          "sha256": "56ee85001a2406258acc2879c655e34f60c6c2e86442a9e6e88db5eba6a1730b"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00006.npz",
+          "samples": 400,
+          "sha256": "1f7c84ed518d72d0505ef1003fdde76c0f10b3639fb06264a37fcf9bf787a8a1"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00007.npz",
+          "samples": 400,
+          "sha256": "a415e39aeaf9d56a9a0425334b9b0fe19529ac2f7443e9705ad73d1c37725829"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00008.npz",
+          "samples": 400,
+          "sha256": "a412d38d313161f99e6ba60d2ab4372fcc32f6fbe1dfe275d779b4c27dd8901a"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00009.npz",
+          "samples": 400,
+          "sha256": "cf4c05448109f17d512631e3dbb93ffcbf04c0dd0157341d7d19c95473e59214"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00010.npz",
+          "samples": 400,
+          "sha256": "aab0dd03fd35034f5f075a5ac0c9eab2b9ec561a25d52f4aca35c9a6c28ff3a2"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00011.npz",
+          "samples": 400,
+          "sha256": "07315fed15a47cc8703ac51b09014502518779331ca61c619cea2b120e3347f1"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00012.npz",
+          "samples": 400,
+          "sha256": "c125a711dbca409a953bee3ed41029f51ee07f24d28586a12283a5fe405da6ab"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00013.npz",
+          "samples": 400,
+          "sha256": "777de690305a15bfb13e4b1e085c152fdcea7ed95692333bc8543e0a009e92b6"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00014.npz",
+          "samples": 400,
+          "sha256": "24935da75ea01aa723d386e5a66c00926439481596c9236cb4bd2fa7e5ba8de7"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00015.npz",
+          "samples": 400,
+          "sha256": "3bf59e483428a6b91681a2667b1e9a41924263d6818dba04f905a29820fdbb7d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00016.npz",
+          "samples": 400,
+          "sha256": "6a4da3b189003d81756405dc5620feb0fe0267e4a3a20e31dd76973bef601cfb"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00017.npz",
+          "samples": 400,
+          "sha256": "e5d67e5df39847d9ee84432412b3efa9f34da28bac52f626093f3fb7b5a111ed"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00018.npz",
+          "samples": 400,
+          "sha256": "b6236907cd13860c8fab0f7847d4b70eeba225d0f432e1b20b02b64b8c155245"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00019.npz",
+          "samples": 400,
+          "sha256": "3960535f169ecb4dc9d5fd863a42581a986286f86c3f822921417115ddfe7444"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00020.npz",
+          "samples": 400,
+          "sha256": "2cb91485d419c5dcb9190a9656254e8790d26358510aa1760930f8cffa685ddd"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00021.npz",
+          "samples": 400,
+          "sha256": "c207562864725329639d9c2fc56fc3070a7b512a2b649ecb7861d176597a9541"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00022.npz",
+          "samples": 400,
+          "sha256": "1f7deb942699b477324625f3a4a24fed407ee47d27bc82a40b76bac98a42dec5"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00023.npz",
+          "samples": 400,
+          "sha256": "5ef85df8d7574a81967d3e7c7d87a50db6f98ef05b9d5eb619e2af87dd7edd65"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00024.npz",
+          "samples": 400,
+          "sha256": "2bd8eb8ea8d09e0158dcd301e4015aa2adf9b8cc1ee4780a84a91eb57302396e"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00025.npz",
+          "samples": 400,
+          "sha256": "5fa6158476e3215e1f072f87ad0d8f3ecbdf90b8bc12007e4f53918ded1efd99"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00026.npz",
+          "samples": 400,
+          "sha256": "672dddcd382ece6644ce372bb160cf5f2d1073014218628ecec54e9ba56a10b0"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00027.npz",
+          "samples": 400,
+          "sha256": "66e1b21d3b41c9d19592706b989c861f7cd59a395d8935699f9e3266772d5628"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00028.npz",
+          "samples": 400,
+          "sha256": "77691d0182edba53f9baa3949a10c18206475c326d0076ba6141c80efe412a65"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00029.npz",
+          "samples": 400,
+          "sha256": "e27d14d4a62b3c3ce2a5955f30b30aee94eeda47f8de973fa0ec359fb52168dc"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00030.npz",
+          "samples": 400,
+          "sha256": "f7204d3b3001bb1e6c79db87a5d31a485e77bd11de8d0c14d635cbd7613752dc"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00031.npz",
+          "samples": 400,
+          "sha256": "64df5e42473849c091c48788b8de937c5027d2c47b51eee896ca09ba6316b9ac"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00032.npz",
+          "samples": 400,
+          "sha256": "6adaeebf7316437d805c3f4a787704c6c9bf2c0401d7f7da748f9e0652071cd5"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00033.npz",
+          "samples": 400,
+          "sha256": "5ff3425794d1e4426214f596e01fc7ba40c6363594f607df6579d1cc02cc0393"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00034.npz",
+          "samples": 400,
+          "sha256": "0efca26f5e1ec884939e31cdcf23b0a3ba5b0c8c91cdacc06fd58607195555ae"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00035.npz",
+          "samples": 400,
+          "sha256": "664cf2cf05748d6547271ae8620149fe0e3e760108b7c6af969c204d4c7f4f34"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00036.npz",
+          "samples": 400,
+          "sha256": "342bd6623d25bda9eefe007967a8bbd09c81ea616ede25b4c8fb57a844ef1cb1"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00037.npz",
+          "samples": 400,
+          "sha256": "0a105f4e326522279688acb3ba2c1aa74b5ba9f69c1abbd6b4169f2f42308e71"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00038.npz",
+          "samples": 400,
+          "sha256": "4b540bed0271c1bcd260a5df77266452a2ac12bc4fcf29a2a931998a399ae435"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00039.npz",
+          "samples": 400,
+          "sha256": "543774aaa84d1d0f17e9d4ca9b236546623a48cb22b46ef36539ffec4f7ad05d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00040.npz",
+          "samples": 400,
+          "sha256": "b43132782dd9bcc1b877f921969828d1c7f79e05a91df993ff3bf18139ff183f"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00041.npz",
+          "samples": 400,
+          "sha256": "07f9f298d0bb21208b0ba91501762fe7ffe689cbd19e03a923cac16653c251e9"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00042.npz",
+          "samples": 400,
+          "sha256": "5f6419e104fd070522c1a27e1f6d15f7699c97055e0389fdb2b5893d9f77b927"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00043.npz",
+          "samples": 400,
+          "sha256": "ced79a83e1a1516e970bef9b4db555afc70e51483322a7eb4a9a1cfad0b43e38"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00044.npz",
+          "samples": 400,
+          "sha256": "506a9c3ce487581052964bd381dab02d1390d3cdd944fcfc80b01fd499da74e1"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00045.npz",
+          "samples": 400,
+          "sha256": "204d5916012db129f58edee94ea8452b7cf53ea38c9c5d4070283d66099096b9"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00046.npz",
+          "samples": 400,
+          "sha256": "effae23349987aece40c63f8ddae1fa51d646e5c2cea9a9bc2ef52a9cab01ac7"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00047.npz",
+          "samples": 400,
+          "sha256": "fecdb2381758bccdafa474023c400a650bf5dd1b708bb867e10380b033c15d6d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00048.npz",
+          "samples": 400,
+          "sha256": "26843518b1f4e6efb74541e61a88f4eadbcc82a0a3d4a204c28ef25a3825b28e"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00049.npz",
+          "samples": 400,
+          "sha256": "eb5f03bed3d2dbaf4dd60eae94ed2491368c05629c184c76635d42289184e0a8"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00050.npz",
+          "samples": 400,
+          "sha256": "60eec2d9478fb93a474e07512e8d0a686ddcbfe788e455a7ced2e16c7e89dc44"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00051.npz",
+          "samples": 400,
+          "sha256": "22aee7dbe3dca7e5324f1a29a351933734bf03b305b8fccf8cb9243f354523a3"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00052.npz",
+          "samples": 400,
+          "sha256": "e63d3f6de50d829d678eb055b9d9115106185b4645ef191a6b7e612e339abb1b"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00053.npz",
+          "samples": 400,
+          "sha256": "9be441524949b51a10d8c7e7101f975f6212f6e3b9d6d090a7d61f18e61a7b71"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00054.npz",
+          "samples": 400,
+          "sha256": "ccd13d1c16b18a80cd06f0ec000d0b7400e539b3bfaf2f35e4950fd57d6ee48d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00055.npz",
+          "samples": 400,
+          "sha256": "2a849f1ea476f7cd930c37d018464c463d64a2df9df48a545749ac3aebeae764"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00056.npz",
+          "samples": 400,
+          "sha256": "eb7207a2cfda26426bbb57300821569105284d685d724ff9dedd2b635680d3cf"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00057.npz",
+          "samples": 400,
+          "sha256": "25c95a60d3cf76b9e53e5523ebb8aed4fa8635c5426985f9d3fa2044ca35f796"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00058.npz",
+          "samples": 400,
+          "sha256": "df77ca5badfad1a825cb7bac64dbfbb36dec008e324f51dc5b0de106868cb9d5"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00059.npz",
+          "samples": 400,
+          "sha256": "0c536df1a39a96d30fa86e442b5a1b4fb039a20f16db4a7aca10926af06f71fb"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00060.npz",
+          "samples": 400,
+          "sha256": "90c7cab1f5488c8e7e126ff188784ee35315d45e1f5ee7ecd8b01bdfa7fd778f"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00061.npz",
+          "samples": 400,
+          "sha256": "8a861c39cd6e9d9794592f4b3d76cd05d7e2232e2216d8a117a3b172ccc3da33"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00062.npz",
+          "samples": 400,
+          "sha256": "d529fea4c0884c0dc72a778615b3bf733c2b26b31a09fff25409e30b9a9ec5b3"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00063.npz",
+          "samples": 400,
+          "sha256": "6a776dd791e88045e15aa77a8216f59060cd64aa413373978d42f6c085ac1140"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00064.npz",
+          "samples": 400,
+          "sha256": "b2287ef01dc3a49c9d85539a5fe220bceac6196ad9ef4de20f9aa492693fed58"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00065.npz",
+          "samples": 400,
+          "sha256": "9f3fdde1eb2fa97455e9e8f9db795873ed9d08413e793bdc7a0814a5a532a516"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00066.npz",
+          "samples": 400,
+          "sha256": "2e057a8275548e67cc4f8fdc9e49c96703394a471e15a00c78767504fbcc676e"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00067.npz",
+          "samples": 400,
+          "sha256": "ce1e11c57744362883a2594160b9c579f03a9e04d01e0e802151be43be047524"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00068.npz",
+          "samples": 400,
+          "sha256": "5da63eee993246b3d77e8df9757d236aa703698c2892ea1e376d972ab484a6b0"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00069.npz",
+          "samples": 400,
+          "sha256": "f3176b972be9fed16e8a299c76e463e5738986d33f0a2c75ec8cbc29853c1f34"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00070.npz",
+          "samples": 400,
+          "sha256": "c2af9b87eb38ba2e5c6298257c4222f02cee4491f4836db7f94204f61034a7b0"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00071.npz",
+          "samples": 400,
+          "sha256": "c6562c63b0a54fe78dd688114ec764000b0e85ad8ce282cd08dac807b05ea55d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00072.npz",
+          "samples": 400,
+          "sha256": "685c3ff09dac003983c66cfcd2139b3c3a85c43d28cfe0f5decb493e40dd901f"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00073.npz",
+          "samples": 400,
+          "sha256": "21318d8351a49b8a3db20808ad946e068e9b72d12d5d2f5ba3c8e372616c37c3"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00074.npz",
+          "samples": 400,
+          "sha256": "e52313fb4d6c0bba2e5b1fa187a16977e8577163f86c522b24dc60ce21f0c9cd"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00075.npz",
+          "samples": 400,
+          "sha256": "e6f6d5a59eee07fabb597e3ac42cbcc59bdfe40437375b40ff85a904b15e22c4"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00076.npz",
+          "samples": 400,
+          "sha256": "f109f5e65b8823844e32d79c40afb3dc3410d0784700dd9410cb5a23d9799466"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00077.npz",
+          "samples": 400,
+          "sha256": "005d4984f14e750e957bd5eb0f24583a45dbe16b623a9e80df9c406e35dc00bc"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00078.npz",
+          "samples": 400,
+          "sha256": "40bfce78c0c4dd6b2f9051bc653c99d68ac731d414b7016943902828afde1141"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00079.npz",
+          "samples": 400,
+          "sha256": "498af3595107ebc8ec761c0b358e8d31d054b4af6fb6644a43168f6b4cc14a47"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00080.npz",
+          "samples": 400,
+          "sha256": "46113b627be4dcece768d71917ee179e3ecf23c8f4fecdeae270935c51c64cd3"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00081.npz",
+          "samples": 400,
+          "sha256": "b24cccfabe4dd94c743cc63721aec733f85e93bc3c152c1772587e5a5a0c7721"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00082.npz",
+          "samples": 400,
+          "sha256": "819082b4c7d8944c184cb535e60253bf44b0a9b459a80a7722a366be7054f767"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00083.npz",
+          "samples": 400,
+          "sha256": "7b605f2ff9ef3f5b25dbfc51022809e1488d7bdbbc2ddd1642ba4a35be54300b"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00084.npz",
+          "samples": 400,
+          "sha256": "6815b4712e4598c94fe71dc5695aa7d6b78658daf903e7ae75efd08ec71e53f3"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00085.npz",
+          "samples": 400,
+          "sha256": "36f8629926b4c7e9b952c2f1d817627ea6d9823d423052bb8c0678e63007399d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00086.npz",
+          "samples": 400,
+          "sha256": "02501581fdaed525c9d9048063e63ac313f289fea5ef1b35ef05f7bafd96cd48"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00087.npz",
+          "samples": 400,
+          "sha256": "cee7aaa9c6e2b5eb614edafb63e2a3769f246fe7ce61cdf7ab380e06318b3469"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00088.npz",
+          "samples": 400,
+          "sha256": "9a98a9380a4f8a628b7d7e15656a651b7152708789d58203cc544799e02f9d37"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00089.npz",
+          "samples": 400,
+          "sha256": "3ad05f52279454c88d1c1e430d76fabc0b756cbee3aeed046bf79d34b5307de4"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00090.npz",
+          "samples": 400,
+          "sha256": "4db4505992c8a3582aabd9e056ec4aff355497c7d11897e2061a1c129d526bd7"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00091.npz",
+          "samples": 400,
+          "sha256": "75becb806cb6da238c6c96b0239ad8db8bb9e497dc69e7eb0d9f026271b0f85a"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00092.npz",
+          "samples": 400,
+          "sha256": "b07b6b9f3fb9c67616096ab1a22b33fbda2f67345b1f99e0c22e8155e99e3659"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00093.npz",
+          "samples": 400,
+          "sha256": "6b7f507f8e6ecbd7829c0486a2d9dc57d2b4f98009a84fcf5f6d403e636a3291"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00094.npz",
+          "samples": 400,
+          "sha256": "b9b8dd76604dd345f8505e58d09caa9e1909c91914af7e92439907b771e94f65"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00095.npz",
+          "samples": 400,
+          "sha256": "b06ddb71a389d351b7d63fc4215600301f0905cfa9cf6b2b9d44da26cd33ddae"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00096.npz",
+          "samples": 400,
+          "sha256": "4d09fddf12456b2748f8a1eca3b3b1d60da784c64e2d05d9eb519da9ead2cefa"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00097.npz",
+          "samples": 400,
+          "sha256": "0337def6b435c37c4b8f9f051eaf4bb6e2976980abf1cef2d46cc8759a15101f"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00098.npz",
+          "samples": 400,
+          "sha256": "952b9a73ced5f8dfcf99567b0bcc6ff22019078f614a64d4b58fb16015d670b7"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00099.npz",
+          "samples": 400,
+          "sha256": "b0f2547a3e0d6d0512fe95ac39e0fcec5caed4c0b2a437156effa6464291c45d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00100.npz",
+          "samples": 400,
+          "sha256": "c0aaeca0cc20b40d16bd7aa7e4497f17f83c0ade7c970b1f4fbe1ef3569cf598"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00101.npz",
+          "samples": 400,
+          "sha256": "7428adab652fc527fb38871f1a06bd62ebbf353e9198ab92c1b3e633859ff3c3"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00102.npz",
+          "samples": 400,
+          "sha256": "938f6259d3f8e68a87a2c83714b8978dc30c2a94086c671d3c14e0898970c4f0"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00103.npz",
+          "samples": 400,
+          "sha256": "1472997e928c529a6e03b3972907c5be5fd72676e514388fb2e20baf1586d3dc"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00104.npz",
+          "samples": 400,
+          "sha256": "2081ae70f21612b7a496cedb06ae8f846de01de8a6778ad87e6ee2a0e2a97eb6"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00105.npz",
+          "samples": 400,
+          "sha256": "ec38de3ac677cd15520746915cd64d1be36c8f2d90088db4d6591b77b014fca0"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00106.npz",
+          "samples": 400,
+          "sha256": "75f75c8fa7aea12218e773650e8d2bdb8cbf4630741b4525d13d61ea7f0e9b0b"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00107.npz",
+          "samples": 400,
+          "sha256": "9889a224b684d4976747322a9a99321385fb7e738666f9147511f920391b7d4f"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00108.npz",
+          "samples": 400,
+          "sha256": "eedb600f30303d68249b5f89edf1d46d0d2e266be8f4adcac3bc10035dd10b61"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00109.npz",
+          "samples": 400,
+          "sha256": "6f2a635bd4d20df005617dbf8def6ecc399c60502430f552572e3355a7af45f8"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00110.npz",
+          "samples": 400,
+          "sha256": "df6c3074a713aeeda574259a18c7dd2bbaae5f99fe0413e5941f771729a2f442"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00111.npz",
+          "samples": 400,
+          "sha256": "63e4551915f6af670714961afe4625af216ca654b4dcb31f30894a105ca643b6"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00112.npz",
+          "samples": 400,
+          "sha256": "4275e0ea510923d3f1acd3b9171112b1e2dcc4b3cf7f960f9cc1d721e2bb2a42"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00113.npz",
+          "samples": 400,
+          "sha256": "86c2d39eebec4bee4fb38d16658f3c96170dfeac40009e035f6201c968639879"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00114.npz",
+          "samples": 400,
+          "sha256": "e740471d12410f74f7f408e38ef21412c8530ef91eb39838fad71b0377e5d32d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00115.npz",
+          "samples": 400,
+          "sha256": "e817597614048c142b2647e50908eed92ae77d26b5aa5345d7406009a92b2e7d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00116.npz",
+          "samples": 400,
+          "sha256": "cd26c76ea8171c48dc620772d3b8fba2627bfa1849ad3fbeec69c172cf84f8d5"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00117.npz",
+          "samples": 400,
+          "sha256": "6ddc88284fcb5e77b85409f435130037d97ef0aaed2fa0c265950737213acbf7"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00118.npz",
+          "samples": 400,
+          "sha256": "e21e786c2a6f3e4c09e13440486d3579bb2688c88659b526dc4c634716bdd01f"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00119.npz",
+          "samples": 400,
+          "sha256": "3b2dc72ec0f1e6be2b1a878fc2820304bbbbaeb21dd85379939d3ab3cc708622"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00120.npz",
+          "samples": 400,
+          "sha256": "785de7ba07e2d70f9570409ca812f07e72dc50ae9ba7ef46a156ed3284dd835d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00121.npz",
+          "samples": 400,
+          "sha256": "b32693686d63ccaa7311e6b003303098d34c3fc7ed7189c75186962c1d0af468"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00122.npz",
+          "samples": 400,
+          "sha256": "6ec7120bc895c928782bd4bbe1d2bc6b9abfc65fb59c8083528f933ac776a244"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00123.npz",
+          "samples": 400,
+          "sha256": "2f65c0e64cb3cf0fcba60c78170c51dc266cfabd23ad98aaef6ac073b4d8c258"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00124.npz",
+          "samples": 400,
+          "sha256": "a71c501b9e52632c93dac1c76ab84131a7944621fe12141378da44b78bc03ff5"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00125.npz",
+          "samples": 400,
+          "sha256": "335e001e4fd571dddfc4c6cc025d2eaeb9436e1ac8a586a9e30aeabfb018127e"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00126.npz",
+          "samples": 400,
+          "sha256": "9ff558c9b8e7eb1565511cdf2867721037a27da23fe6be5b4fcc6ba2e6f6b9a9"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00127.npz",
+          "samples": 400,
+          "sha256": "33fa7ed07c65975c12dbf2ebd7836f88c973b7d841b795797e67c155a8bcef40"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00128.npz",
+          "samples": 400,
+          "sha256": "166ec28089c01cdc8541bc3d4d47def991964849abb2b5b5ba6ea77de708d3df"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00129.npz",
+          "samples": 400,
+          "sha256": "ec4c127913059119dec1a87e1390d4d462df09d368520b785ef32f7c78ea8fe0"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00130.npz",
+          "samples": 400,
+          "sha256": "e5122ec1edd21a10060a7d2df7223adbcf502b4f9e050265a636af8a5f68ea9e"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00131.npz",
+          "samples": 400,
+          "sha256": "8881a4c8bf0ef5aabd961bce98eaea5205e0f1c918271e94bd96d905ae49077b"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00132.npz",
+          "samples": 400,
+          "sha256": "f64d01358931f45b063b89da60c1df49b80b6ebc89bf2530004efc39212b54a2"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00133.npz",
+          "samples": 400,
+          "sha256": "9739ce9b6998a80354fb5098a2dbfeabf89b684de317c068e3eed29755e4fac2"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00134.npz",
+          "samples": 400,
+          "sha256": "ce0d19addebea56fc84c4b256bb7b9fd979d0495c17fecdb43a1d3d7cacdbf74"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00135.npz",
+          "samples": 400,
+          "sha256": "a503a8563b50a663279d6f612ae01e05720bc503525ac3bd8bb10d370e2d3d28"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00136.npz",
+          "samples": 400,
+          "sha256": "28009fadf45cfd3ba9796f24280426b775454b28a0e64e801c6f8f717bdcfcdf"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00137.npz",
+          "samples": 400,
+          "sha256": "3d1ce8816ceceb874c4b7f70455cd56f3bcc10e8f72507bb7f1bd04f6d01c979"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00138.npz",
+          "samples": 400,
+          "sha256": "6ef519d6f8a347583c198e5b38056c33a0d40abfc9c7d8f5d99c442b8f98a450"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00139.npz",
+          "samples": 400,
+          "sha256": "777634769798b0d9967eecf016536ee4203816e744d5cfb4440289698c191b1b"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00140.npz",
+          "samples": 400,
+          "sha256": "83cd042782c059dc74dce806b8d9788d43c7cc5266500b1cdf55005e32ef5afb"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00141.npz",
+          "samples": 400,
+          "sha256": "e9cbc832ad48bcd6d36b16cff84a8e4d273815e3e03f51fa0a89aedfb93cbb92"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00142.npz",
+          "samples": 400,
+          "sha256": "82b97a11e5034be199638c324bdb536b7843ceb9e882e9be19c434e72f63b0ab"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00143.npz",
+          "samples": 400,
+          "sha256": "09f459241ff07b955871b01a60a86b1f8695575bea3a381c83236bf079d09173"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00144.npz",
+          "samples": 400,
+          "sha256": "177a4c9a47bba9268d6cc0fff11998f2122d28d4be8c8b1270660f7b2686efff"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00145.npz",
+          "samples": 400,
+          "sha256": "898d736ea618115f922582b7238711d6731b96bfa5e4b6673f59af7863b5f85b"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00146.npz",
+          "samples": 400,
+          "sha256": "9f42d68705bfd2d805051af2d2693d400c8fe2a5ab463ca14772f4c9bad9318e"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00147.npz",
+          "samples": 400,
+          "sha256": "51208bbb495d86eb81232f32992a574a74761ccdfc08de74d1efd31b864016c6"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00148.npz",
+          "samples": 400,
+          "sha256": "48755ea1b6c6593f755d166f60ff64b1bfcbb3ea997a506df8d476d19636aa17"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00149.npz",
+          "samples": 400,
+          "sha256": "e69b68eadbc5028a69cef35b959197c861bff67b302da59096861930d711467f"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00150.npz",
+          "samples": 400,
+          "sha256": "e0f8e0736d76637a1f611a054b0cdbc2eebce0d8444222deba42c3e1ab596e3b"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00151.npz",
+          "samples": 400,
+          "sha256": "f878df3afbdcd0edeca0e653a84b699dde0a46e8fcfa7973c94a2ecfb9e412c8"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00152.npz",
+          "samples": 400,
+          "sha256": "cc04972b8b6effca75862fd10caeb9be6d4b18008fd84188c73d1224dab2e245"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00153.npz",
+          "samples": 400,
+          "sha256": "8fff03811ac4f3110ba620e34778cebd2d3bb430da737dfb1df5cd78f7e4fde8"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00154.npz",
+          "samples": 400,
+          "sha256": "5f057e5e73e6dd24115926e357a6eb2fc68b30d2e19fa42cb358601ad6226dec"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00155.npz",
+          "samples": 400,
+          "sha256": "bfb1933284433f5c4bb45a08bf73c8be42ad4f6ea22d12f834ebdd92e3ed914a"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00156.npz",
+          "samples": 400,
+          "sha256": "e28893c7a146b8fa2b5937f6b98facbbe18a438f7345e4601ff7cfedcdc13185"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00157.npz",
+          "samples": 400,
+          "sha256": "ed02b8f5ad8f813e1bb02fe5531f02a792d7c92cd51c9510063f188e8504987d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00158.npz",
+          "samples": 400,
+          "sha256": "4ebaa8c5535b71d1d5a858761ff1575fdeee0f16755f25e2022a2fdf7cc23e08"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00159.npz",
+          "samples": 400,
+          "sha256": "742c26f6e5ed76f9022909f513d884bdef4e32af2848ebe9186e4bf4f8015122"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00160.npz",
+          "samples": 400,
+          "sha256": "c310775a7f316fd3d997d323f660bc027ef43a37ba5052c8215a24484120019c"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00161.npz",
+          "samples": 400,
+          "sha256": "f4d7390e045ba94328bbf8d7d0391a895f4764bd4314b195aab39d1e69a4e028"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00162.npz",
+          "samples": 400,
+          "sha256": "07ab317dc60b753420cb8c9257de534fc9e95d259ed77075d074a106aab12ac8"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00163.npz",
+          "samples": 334,
+          "sha256": "8f4cc21e6f77fe6c7073447573b6969d57b2410979d4a204056a13c9413d6656"
+        }
+      ],
+      "conclusion": "Protected transient retained; pose difference not equal native solver velocity. Root cause unresolved, not evidence of severe whole-body instability. Candidate quarantined, original baseline independent."
+    },
+    {
+      "run": "foundation_v22_joint_varied_force192",
+      "event": {
+        "env": 2,
+        "physics_step": 14829,
+        "reason": "JOINT_VELOCITY",
+        "joint": "left_ankle_roll_joint",
+        "joint_velocity_rad_s": -38.176002502441406,
+        "joint_limit_rad_s": 37.0,
+        "speed_ratio": 1.0317838191986084,
+        "phase_time_s": 40.18
+      },
+      "summary_sha256": "51d1f82743a06b4fc29274bb20d624078d26800cc953a7893e13bacbf848e25d",
+      "native_limit_rad_s": 33.29999923706055,
+      "guard_note": "Original37rad/s motor contract; existing native guard uses1.01 tolerance=37.37, unchanged. Native solver limit tightened0.9 to33.3rad/s.",
+      "steps": [
+        14824,
+        14825,
+        14826,
+        14827,
+        14828,
+        14829,
+        14830,
+        14831,
+        14832,
+        14833
+      ],
+      "time_s": [
+        74.12,
+        74.125,
+        74.13,
+        74.135,
+        74.14,
+        74.145,
+        74.15,
+        74.155,
+        74.16,
+        74.165
+      ],
+      "q": [
+        0.011249096132814884,
+        0.014765582978725433,
+        0.016605813056230545,
+        0.017694249749183655,
+        0.016085317358374596,
+        0.01019029226154089,
+        -0.0023636643309146166,
+        -0.004957003518939018,
+        -0.005001479759812355,
+        -0.00506011163815856
+      ],
+      "native_qdot": [
+        0.8806719779968262,
+        0.5104831457138062,
+        0.2509121000766754,
+        0.17236056923866272,
+        -0.9973227977752686,
+        -1.0888422727584839,
+        -38.176002502441406,
+        -0.11962300539016724,
+        -0.00584882777184248,
+        -0.04149983823299408
+      ],
+      "backward_difference": [
+        0.6939109414802491,
+        0.7032973691827494,
+        0.36804601550135707,
+        0.21768733859020123,
+        -0.3217864781621045,
+        -1.1790050193678134,
+        -2.51079127192012,
+        -0.5186678376053521,
+        -0.00889524817467545,
+        -0.011726375669218289
+      ],
+      "actor_joint_output": [
+        0.06980910897254944,
+        0.06980910897254944,
+        0.06980910897254944,
+        0.06980910897254944,
+        0.051470257341861725,
+        0.051470257341861725,
+        0.051470257341861725,
+        0.11528033018112183,
+        0.11528033018112183,
+        0.11528033018112183
+      ],
+      "pd_target": [
+        0.01745227724313736,
+        0.01745227724313736,
+        0.01745227724313736,
+        0.01745227724313736,
+        0.012867564335465431,
+        0.012867564335465431,
+        0.012867564335465431,
+        0.028820082545280457,
+        0.028820082545280457,
+        0.028820082545280457
+      ],
+      "applied_torque_proxy": [
+        0.18816648423671722,
+        0.03599642962217331,
+        0.0026855692267417908,
+        -0.00816192664206028,
+        -0.1137697696685791,
+        0.03537721931934357,
+        0.16242967545986176,
+        0.6096184849739075,
+        0.6875040531158447,
+        0.6770160794258118
+      ],
+      "explicit_pd_estimate_only": [
+        0.03599642962217331,
+        0.0026855692267417908,
+        -0.00816192664206028,
+        -0.022075507789850235,
+        0.03537721931934357,
+        0.16242967545986176,
+        4.122224807739258,
+        0.6875040531158447,
+        0.6770160794258118,
+        0.6817538142204285
+      ],
+      "pre_step_pd_estimate_only": [
+        0.18816648423671722,
+        0.03599642962217331,
+        0.0026855692267417908,
+        -0.00816192664206028,
+        -0.1137697696685791,
+        0.03537721931934357,
+        0.16242967545986176,
+        4.441275119781494,
+        0.6875040531158447,
+        0.6770160794258118
+      ],
+      "effort_alignment_note": "IsaacLab implicit actuator applied_torque is a pre-solve PD proxy, not a measured native constraint impulse. Post-solve qdot may differ; both pre-step and post-step estimates retained.",
+      "episode_time_s": [
+        40.160000000000004,
+        40.160000000000004,
+        40.160000000000004,
+        40.160000000000004,
+        40.18,
+        40.18,
+        40.18,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reset_within_window": true,
+      "reset_warning": "Training env resets after protected event; post-reset samples do not establish physical recovery.",
+      "root": [
+        [
+          -0.12853392958641052,
+          10.170047760009766,
+          0.7519996166229248,
+          0.9991564154624939,
+          -0.004222862422466278,
+          -0.015064705163240433,
+          0.037970349192619324,
+          -0.019563810899853706,
+          0.15378347039222717,
+          0.05231386795639992,
+          -0.2106332778930664,
+          0.13971808552742004,
+          -0.05219797044992447
+        ],
+        [
+          -0.1285565346479416,
+          10.17093276977539,
+          0.7521410584449768,
+          0.9991663694381714,
+          -0.00486759515479207,
+          -0.014607874676585197,
+          0.037805888801813126,
+          -0.013611672446131706,
+          0.15825235843658447,
+          0.044597577303647995,
+          -0.28534436225891113,
+          0.19522789120674133,
+          -0.008409433998167515
+        ],
+        [
+          -0.12854225933551788,
+          10.171884536743164,
+          0.7522118091583252,
+          0.9991697669029236,
+          -0.005847304593771696,
+          -0.013990419916808605,
+          0.037813592702150345,
+          -0.013650965876877308,
+          0.15924930572509766,
+          0.025688480585813522,
+          -0.4566766023635864,
+          0.250512957572937,
+          0.058496445417404175
+        ],
+        [
+          -0.1285240203142166,
+          10.17289924621582,
+          0.7521713376045227,
+          0.9991651177406311,
+          -0.0072401100769639015,
+          -0.013261014595627785,
+          0.03795796260237694,
+          -0.017170457169413567,
+          0.1599195897579193,
+          0.0016406835056841373,
+          -0.6097679138183594,
+          0.270677387714386,
+          0.09448099136352539
+        ],
+        [
+          -0.1284448653459549,
+          10.173673629760742,
+          0.7519279718399048,
+          0.999269962310791,
+          -0.00664727296680212,
+          -0.01216118223965168,
+          0.03559894487261772,
+          -0.017566602677106857,
+          0.1749127358198166,
+          -0.05420979484915733,
+          0.6064684987068176,
+          0.5214981436729431,
+          -1.3909658193588257
+        ],
+        [
+          -0.12829194962978363,
+          10.174361228942871,
+          0.7513968348503113,
+          0.9994077682495117,
+          -0.005460178013890982,
+          -0.010956776328384876,
+          0.032160479575395584,
+          -0.0038419337943196297,
+          0.16537238657474518,
+          -0.11570266634225845,
+          0.26461443305015564,
+          0.4789508283138275,
+          -1.2202068567276
+        ],
+        [
+          -0.12809427082538605,
+          10.175183296203613,
+          0.7505432367324829,
+          0.9994950890541077,
+          -0.005716194398701191,
+          -0.009894588962197304,
+          0.02964882366359234,
+          -0.0029759807512164116,
+          0.15131618082523346,
+          -0.17931343615055084,
+          -0.40609210729599,
+          0.5014885663986206,
+          -0.5813915133476257
+        ],
+        [
+          2.4450011551380157e-05,
+          9.999999046325684,
+          0.7554888129234314,
+          0.9990283250808716,
+          0.00015419912233483046,
+          0.018935222178697586,
+          -0.03979787230491638,
+          0.002272190758958459,
+          -0.01806109957396984,
+          0.021547088399529457,
+          -0.10683871060609818,
+          0.041905321180820465,
+          0.20872749388217926
+        ],
+        [
+          4.665716551244259e-05,
+          9.999988555908203,
+          0.7555031776428223,
+          0.9990541338920593,
+          -0.00010868207755265757,
+          0.019041558727622032,
+          -0.03909250348806381,
+          0.008093957789242268,
+          -0.014877960085868835,
+          0.02429025061428547,
+          -0.11406423151493073,
+          -0.0005693067796528339,
+          0.289368599653244
+        ],
+        [
+          7.750862278044224e-05,
+          9.999957084655762,
+          0.7555347681045532,
+          0.999082088470459,
+          -0.0003654779866337776,
+          0.019097011536359787,
+          -0.038341082632541656,
+          0.011386796832084656,
+          -0.01917562074959278,
+          0.027109945192933083,
+          -0.10104569047689438,
+          -0.018653297796845436,
+          0.2732781767845154
+        ]
+      ],
+      "ground_contact": "Per-foot force/time not recorded in oldraw; cannot invent contact impulse cause",
+      "sources": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00000.npz",
+          "samples": 400,
+          "sha256": "8c20edeb163eba628d4a669fc5bc98a129b158978acad0f37aaace057e8412cc"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00001.npz",
+          "samples": 400,
+          "sha256": "f373df59c422d7bba78dc2697055103d8a760ce62c62dd6a1fe8f3efe18bd244"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00002.npz",
+          "samples": 400,
+          "sha256": "c5fc082e851b9f12f1f7c0a36b592aed259140e28433c88a79b1e11166f0ac5c"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00003.npz",
+          "samples": 400,
+          "sha256": "751ceb214b25d4cd0de7374e19d7881fcc9e70b4fb841627ae206af5a0c6b309"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00004.npz",
+          "samples": 400,
+          "sha256": "6b2f1fab3525b0584a268756183070d2165443c6445e803b8b9f18a5b4b61e16"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00005.npz",
+          "samples": 400,
+          "sha256": "56ee85001a2406258acc2879c655e34f60c6c2e86442a9e6e88db5eba6a1730b"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00006.npz",
+          "samples": 400,
+          "sha256": "1f7c84ed518d72d0505ef1003fdde76c0f10b3639fb06264a37fcf9bf787a8a1"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00007.npz",
+          "samples": 400,
+          "sha256": "a415e39aeaf9d56a9a0425334b9b0fe19529ac2f7443e9705ad73d1c37725829"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00008.npz",
+          "samples": 400,
+          "sha256": "a412d38d313161f99e6ba60d2ab4372fcc32f6fbe1dfe275d779b4c27dd8901a"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00009.npz",
+          "samples": 400,
+          "sha256": "cf4c05448109f17d512631e3dbb93ffcbf04c0dd0157341d7d19c95473e59214"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00010.npz",
+          "samples": 400,
+          "sha256": "aab0dd03fd35034f5f075a5ac0c9eab2b9ec561a25d52f4aca35c9a6c28ff3a2"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00011.npz",
+          "samples": 400,
+          "sha256": "07315fed15a47cc8703ac51b09014502518779331ca61c619cea2b120e3347f1"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00012.npz",
+          "samples": 400,
+          "sha256": "c125a711dbca409a953bee3ed41029f51ee07f24d28586a12283a5fe405da6ab"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00013.npz",
+          "samples": 400,
+          "sha256": "777de690305a15bfb13e4b1e085c152fdcea7ed95692333bc8543e0a009e92b6"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00014.npz",
+          "samples": 400,
+          "sha256": "24935da75ea01aa723d386e5a66c00926439481596c9236cb4bd2fa7e5ba8de7"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00015.npz",
+          "samples": 400,
+          "sha256": "3bf59e483428a6b91681a2667b1e9a41924263d6818dba04f905a29820fdbb7d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00016.npz",
+          "samples": 400,
+          "sha256": "6a4da3b189003d81756405dc5620feb0fe0267e4a3a20e31dd76973bef601cfb"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00017.npz",
+          "samples": 400,
+          "sha256": "e5d67e5df39847d9ee84432412b3efa9f34da28bac52f626093f3fb7b5a111ed"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00018.npz",
+          "samples": 400,
+          "sha256": "b6236907cd13860c8fab0f7847d4b70eeba225d0f432e1b20b02b64b8c155245"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00019.npz",
+          "samples": 400,
+          "sha256": "3960535f169ecb4dc9d5fd863a42581a986286f86c3f822921417115ddfe7444"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00020.npz",
+          "samples": 400,
+          "sha256": "2cb91485d419c5dcb9190a9656254e8790d26358510aa1760930f8cffa685ddd"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00021.npz",
+          "samples": 400,
+          "sha256": "c207562864725329639d9c2fc56fc3070a7b512a2b649ecb7861d176597a9541"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00022.npz",
+          "samples": 400,
+          "sha256": "1f7deb942699b477324625f3a4a24fed407ee47d27bc82a40b76bac98a42dec5"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00023.npz",
+          "samples": 400,
+          "sha256": "5ef85df8d7574a81967d3e7c7d87a50db6f98ef05b9d5eb619e2af87dd7edd65"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00024.npz",
+          "samples": 400,
+          "sha256": "2bd8eb8ea8d09e0158dcd301e4015aa2adf9b8cc1ee4780a84a91eb57302396e"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00025.npz",
+          "samples": 400,
+          "sha256": "5fa6158476e3215e1f072f87ad0d8f3ecbdf90b8bc12007e4f53918ded1efd99"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00026.npz",
+          "samples": 400,
+          "sha256": "672dddcd382ece6644ce372bb160cf5f2d1073014218628ecec54e9ba56a10b0"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00027.npz",
+          "samples": 400,
+          "sha256": "66e1b21d3b41c9d19592706b989c861f7cd59a395d8935699f9e3266772d5628"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00028.npz",
+          "samples": 400,
+          "sha256": "77691d0182edba53f9baa3949a10c18206475c326d0076ba6141c80efe412a65"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00029.npz",
+          "samples": 400,
+          "sha256": "e27d14d4a62b3c3ce2a5955f30b30aee94eeda47f8de973fa0ec359fb52168dc"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00030.npz",
+          "samples": 400,
+          "sha256": "f7204d3b3001bb1e6c79db87a5d31a485e77bd11de8d0c14d635cbd7613752dc"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00031.npz",
+          "samples": 400,
+          "sha256": "64df5e42473849c091c48788b8de937c5027d2c47b51eee896ca09ba6316b9ac"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00032.npz",
+          "samples": 400,
+          "sha256": "6adaeebf7316437d805c3f4a787704c6c9bf2c0401d7f7da748f9e0652071cd5"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00033.npz",
+          "samples": 400,
+          "sha256": "5ff3425794d1e4426214f596e01fc7ba40c6363594f607df6579d1cc02cc0393"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00034.npz",
+          "samples": 400,
+          "sha256": "0efca26f5e1ec884939e31cdcf23b0a3ba5b0c8c91cdacc06fd58607195555ae"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00035.npz",
+          "samples": 400,
+          "sha256": "664cf2cf05748d6547271ae8620149fe0e3e760108b7c6af969c204d4c7f4f34"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00036.npz",
+          "samples": 400,
+          "sha256": "342bd6623d25bda9eefe007967a8bbd09c81ea616ede25b4c8fb57a844ef1cb1"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00037.npz",
+          "samples": 400,
+          "sha256": "0a105f4e326522279688acb3ba2c1aa74b5ba9f69c1abbd6b4169f2f42308e71"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00038.npz",
+          "samples": 400,
+          "sha256": "4b540bed0271c1bcd260a5df77266452a2ac12bc4fcf29a2a931998a399ae435"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00039.npz",
+          "samples": 400,
+          "sha256": "543774aaa84d1d0f17e9d4ca9b236546623a48cb22b46ef36539ffec4f7ad05d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00040.npz",
+          "samples": 400,
+          "sha256": "b43132782dd9bcc1b877f921969828d1c7f79e05a91df993ff3bf18139ff183f"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00041.npz",
+          "samples": 400,
+          "sha256": "07f9f298d0bb21208b0ba91501762fe7ffe689cbd19e03a923cac16653c251e9"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00042.npz",
+          "samples": 400,
+          "sha256": "5f6419e104fd070522c1a27e1f6d15f7699c97055e0389fdb2b5893d9f77b927"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00043.npz",
+          "samples": 400,
+          "sha256": "ced79a83e1a1516e970bef9b4db555afc70e51483322a7eb4a9a1cfad0b43e38"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00044.npz",
+          "samples": 400,
+          "sha256": "506a9c3ce487581052964bd381dab02d1390d3cdd944fcfc80b01fd499da74e1"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00045.npz",
+          "samples": 400,
+          "sha256": "204d5916012db129f58edee94ea8452b7cf53ea38c9c5d4070283d66099096b9"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00046.npz",
+          "samples": 400,
+          "sha256": "effae23349987aece40c63f8ddae1fa51d646e5c2cea9a9bc2ef52a9cab01ac7"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00047.npz",
+          "samples": 400,
+          "sha256": "fecdb2381758bccdafa474023c400a650bf5dd1b708bb867e10380b033c15d6d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00048.npz",
+          "samples": 400,
+          "sha256": "26843518b1f4e6efb74541e61a88f4eadbcc82a0a3d4a204c28ef25a3825b28e"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00049.npz",
+          "samples": 400,
+          "sha256": "eb5f03bed3d2dbaf4dd60eae94ed2491368c05629c184c76635d42289184e0a8"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00050.npz",
+          "samples": 400,
+          "sha256": "60eec2d9478fb93a474e07512e8d0a686ddcbfe788e455a7ced2e16c7e89dc44"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00051.npz",
+          "samples": 400,
+          "sha256": "22aee7dbe3dca7e5324f1a29a351933734bf03b305b8fccf8cb9243f354523a3"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00052.npz",
+          "samples": 400,
+          "sha256": "e63d3f6de50d829d678eb055b9d9115106185b4645ef191a6b7e612e339abb1b"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00053.npz",
+          "samples": 400,
+          "sha256": "9be441524949b51a10d8c7e7101f975f6212f6e3b9d6d090a7d61f18e61a7b71"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00054.npz",
+          "samples": 400,
+          "sha256": "ccd13d1c16b18a80cd06f0ec000d0b7400e539b3bfaf2f35e4950fd57d6ee48d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00055.npz",
+          "samples": 400,
+          "sha256": "2a849f1ea476f7cd930c37d018464c463d64a2df9df48a545749ac3aebeae764"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00056.npz",
+          "samples": 400,
+          "sha256": "eb7207a2cfda26426bbb57300821569105284d685d724ff9dedd2b635680d3cf"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00057.npz",
+          "samples": 400,
+          "sha256": "25c95a60d3cf76b9e53e5523ebb8aed4fa8635c5426985f9d3fa2044ca35f796"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00058.npz",
+          "samples": 400,
+          "sha256": "df77ca5badfad1a825cb7bac64dbfbb36dec008e324f51dc5b0de106868cb9d5"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00059.npz",
+          "samples": 400,
+          "sha256": "0c536df1a39a96d30fa86e442b5a1b4fb039a20f16db4a7aca10926af06f71fb"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00060.npz",
+          "samples": 400,
+          "sha256": "90c7cab1f5488c8e7e126ff188784ee35315d45e1f5ee7ecd8b01bdfa7fd778f"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00061.npz",
+          "samples": 400,
+          "sha256": "8a861c39cd6e9d9794592f4b3d76cd05d7e2232e2216d8a117a3b172ccc3da33"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00062.npz",
+          "samples": 400,
+          "sha256": "d529fea4c0884c0dc72a778615b3bf733c2b26b31a09fff25409e30b9a9ec5b3"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00063.npz",
+          "samples": 400,
+          "sha256": "6a776dd791e88045e15aa77a8216f59060cd64aa413373978d42f6c085ac1140"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00064.npz",
+          "samples": 400,
+          "sha256": "b2287ef01dc3a49c9d85539a5fe220bceac6196ad9ef4de20f9aa492693fed58"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00065.npz",
+          "samples": 400,
+          "sha256": "9f3fdde1eb2fa97455e9e8f9db795873ed9d08413e793bdc7a0814a5a532a516"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00066.npz",
+          "samples": 400,
+          "sha256": "2e057a8275548e67cc4f8fdc9e49c96703394a471e15a00c78767504fbcc676e"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00067.npz",
+          "samples": 400,
+          "sha256": "ce1e11c57744362883a2594160b9c579f03a9e04d01e0e802151be43be047524"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00068.npz",
+          "samples": 400,
+          "sha256": "5da63eee993246b3d77e8df9757d236aa703698c2892ea1e376d972ab484a6b0"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00069.npz",
+          "samples": 400,
+          "sha256": "f3176b972be9fed16e8a299c76e463e5738986d33f0a2c75ec8cbc29853c1f34"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00070.npz",
+          "samples": 400,
+          "sha256": "c2af9b87eb38ba2e5c6298257c4222f02cee4491f4836db7f94204f61034a7b0"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00071.npz",
+          "samples": 400,
+          "sha256": "c6562c63b0a54fe78dd688114ec764000b0e85ad8ce282cd08dac807b05ea55d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00072.npz",
+          "samples": 400,
+          "sha256": "685c3ff09dac003983c66cfcd2139b3c3a85c43d28cfe0f5decb493e40dd901f"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00073.npz",
+          "samples": 400,
+          "sha256": "21318d8351a49b8a3db20808ad946e068e9b72d12d5d2f5ba3c8e372616c37c3"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00074.npz",
+          "samples": 400,
+          "sha256": "e52313fb4d6c0bba2e5b1fa187a16977e8577163f86c522b24dc60ce21f0c9cd"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00075.npz",
+          "samples": 400,
+          "sha256": "e6f6d5a59eee07fabb597e3ac42cbcc59bdfe40437375b40ff85a904b15e22c4"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00076.npz",
+          "samples": 400,
+          "sha256": "f109f5e65b8823844e32d79c40afb3dc3410d0784700dd9410cb5a23d9799466"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00077.npz",
+          "samples": 400,
+          "sha256": "005d4984f14e750e957bd5eb0f24583a45dbe16b623a9e80df9c406e35dc00bc"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00078.npz",
+          "samples": 400,
+          "sha256": "40bfce78c0c4dd6b2f9051bc653c99d68ac731d414b7016943902828afde1141"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00079.npz",
+          "samples": 400,
+          "sha256": "498af3595107ebc8ec761c0b358e8d31d054b4af6fb6644a43168f6b4cc14a47"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00080.npz",
+          "samples": 400,
+          "sha256": "46113b627be4dcece768d71917ee179e3ecf23c8f4fecdeae270935c51c64cd3"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00081.npz",
+          "samples": 400,
+          "sha256": "b24cccfabe4dd94c743cc63721aec733f85e93bc3c152c1772587e5a5a0c7721"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00082.npz",
+          "samples": 400,
+          "sha256": "819082b4c7d8944c184cb535e60253bf44b0a9b459a80a7722a366be7054f767"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00083.npz",
+          "samples": 400,
+          "sha256": "7b605f2ff9ef3f5b25dbfc51022809e1488d7bdbbc2ddd1642ba4a35be54300b"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00084.npz",
+          "samples": 400,
+          "sha256": "6815b4712e4598c94fe71dc5695aa7d6b78658daf903e7ae75efd08ec71e53f3"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00085.npz",
+          "samples": 400,
+          "sha256": "36f8629926b4c7e9b952c2f1d817627ea6d9823d423052bb8c0678e63007399d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00086.npz",
+          "samples": 400,
+          "sha256": "02501581fdaed525c9d9048063e63ac313f289fea5ef1b35ef05f7bafd96cd48"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00087.npz",
+          "samples": 400,
+          "sha256": "cee7aaa9c6e2b5eb614edafb63e2a3769f246fe7ce61cdf7ab380e06318b3469"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00088.npz",
+          "samples": 400,
+          "sha256": "9a98a9380a4f8a628b7d7e15656a651b7152708789d58203cc544799e02f9d37"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00089.npz",
+          "samples": 400,
+          "sha256": "3ad05f52279454c88d1c1e430d76fabc0b756cbee3aeed046bf79d34b5307de4"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00090.npz",
+          "samples": 400,
+          "sha256": "4db4505992c8a3582aabd9e056ec4aff355497c7d11897e2061a1c129d526bd7"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00091.npz",
+          "samples": 400,
+          "sha256": "75becb806cb6da238c6c96b0239ad8db8bb9e497dc69e7eb0d9f026271b0f85a"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00092.npz",
+          "samples": 400,
+          "sha256": "b07b6b9f3fb9c67616096ab1a22b33fbda2f67345b1f99e0c22e8155e99e3659"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00093.npz",
+          "samples": 400,
+          "sha256": "6b7f507f8e6ecbd7829c0486a2d9dc57d2b4f98009a84fcf5f6d403e636a3291"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00094.npz",
+          "samples": 400,
+          "sha256": "b9b8dd76604dd345f8505e58d09caa9e1909c91914af7e92439907b771e94f65"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00095.npz",
+          "samples": 400,
+          "sha256": "b06ddb71a389d351b7d63fc4215600301f0905cfa9cf6b2b9d44da26cd33ddae"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00096.npz",
+          "samples": 400,
+          "sha256": "4d09fddf12456b2748f8a1eca3b3b1d60da784c64e2d05d9eb519da9ead2cefa"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00097.npz",
+          "samples": 400,
+          "sha256": "0337def6b435c37c4b8f9f051eaf4bb6e2976980abf1cef2d46cc8759a15101f"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00098.npz",
+          "samples": 400,
+          "sha256": "952b9a73ced5f8dfcf99567b0bcc6ff22019078f614a64d4b58fb16015d670b7"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00099.npz",
+          "samples": 400,
+          "sha256": "b0f2547a3e0d6d0512fe95ac39e0fcec5caed4c0b2a437156effa6464291c45d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00100.npz",
+          "samples": 400,
+          "sha256": "c0aaeca0cc20b40d16bd7aa7e4497f17f83c0ade7c970b1f4fbe1ef3569cf598"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00101.npz",
+          "samples": 400,
+          "sha256": "7428adab652fc527fb38871f1a06bd62ebbf353e9198ab92c1b3e633859ff3c3"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00102.npz",
+          "samples": 400,
+          "sha256": "938f6259d3f8e68a87a2c83714b8978dc30c2a94086c671d3c14e0898970c4f0"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00103.npz",
+          "samples": 400,
+          "sha256": "1472997e928c529a6e03b3972907c5be5fd72676e514388fb2e20baf1586d3dc"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00104.npz",
+          "samples": 400,
+          "sha256": "2081ae70f21612b7a496cedb06ae8f846de01de8a6778ad87e6ee2a0e2a97eb6"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00105.npz",
+          "samples": 400,
+          "sha256": "ec38de3ac677cd15520746915cd64d1be36c8f2d90088db4d6591b77b014fca0"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00106.npz",
+          "samples": 400,
+          "sha256": "75f75c8fa7aea12218e773650e8d2bdb8cbf4630741b4525d13d61ea7f0e9b0b"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00107.npz",
+          "samples": 400,
+          "sha256": "9889a224b684d4976747322a9a99321385fb7e738666f9147511f920391b7d4f"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00108.npz",
+          "samples": 400,
+          "sha256": "eedb600f30303d68249b5f89edf1d46d0d2e266be8f4adcac3bc10035dd10b61"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00109.npz",
+          "samples": 400,
+          "sha256": "6f2a635bd4d20df005617dbf8def6ecc399c60502430f552572e3355a7af45f8"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00110.npz",
+          "samples": 400,
+          "sha256": "df6c3074a713aeeda574259a18c7dd2bbaae5f99fe0413e5941f771729a2f442"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00111.npz",
+          "samples": 400,
+          "sha256": "63e4551915f6af670714961afe4625af216ca654b4dcb31f30894a105ca643b6"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00112.npz",
+          "samples": 400,
+          "sha256": "4275e0ea510923d3f1acd3b9171112b1e2dcc4b3cf7f960f9cc1d721e2bb2a42"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00113.npz",
+          "samples": 400,
+          "sha256": "86c2d39eebec4bee4fb38d16658f3c96170dfeac40009e035f6201c968639879"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00114.npz",
+          "samples": 400,
+          "sha256": "e740471d12410f74f7f408e38ef21412c8530ef91eb39838fad71b0377e5d32d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00115.npz",
+          "samples": 400,
+          "sha256": "e817597614048c142b2647e50908eed92ae77d26b5aa5345d7406009a92b2e7d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00116.npz",
+          "samples": 400,
+          "sha256": "cd26c76ea8171c48dc620772d3b8fba2627bfa1849ad3fbeec69c172cf84f8d5"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00117.npz",
+          "samples": 400,
+          "sha256": "6ddc88284fcb5e77b85409f435130037d97ef0aaed2fa0c265950737213acbf7"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00118.npz",
+          "samples": 400,
+          "sha256": "e21e786c2a6f3e4c09e13440486d3579bb2688c88659b526dc4c634716bdd01f"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00119.npz",
+          "samples": 400,
+          "sha256": "3b2dc72ec0f1e6be2b1a878fc2820304bbbbaeb21dd85379939d3ab3cc708622"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00120.npz",
+          "samples": 400,
+          "sha256": "785de7ba07e2d70f9570409ca812f07e72dc50ae9ba7ef46a156ed3284dd835d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00121.npz",
+          "samples": 400,
+          "sha256": "b32693686d63ccaa7311e6b003303098d34c3fc7ed7189c75186962c1d0af468"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00122.npz",
+          "samples": 400,
+          "sha256": "6ec7120bc895c928782bd4bbe1d2bc6b9abfc65fb59c8083528f933ac776a244"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00123.npz",
+          "samples": 400,
+          "sha256": "2f65c0e64cb3cf0fcba60c78170c51dc266cfabd23ad98aaef6ac073b4d8c258"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00124.npz",
+          "samples": 400,
+          "sha256": "a71c501b9e52632c93dac1c76ab84131a7944621fe12141378da44b78bc03ff5"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00125.npz",
+          "samples": 400,
+          "sha256": "335e001e4fd571dddfc4c6cc025d2eaeb9436e1ac8a586a9e30aeabfb018127e"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00126.npz",
+          "samples": 400,
+          "sha256": "9ff558c9b8e7eb1565511cdf2867721037a27da23fe6be5b4fcc6ba2e6f6b9a9"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00127.npz",
+          "samples": 400,
+          "sha256": "33fa7ed07c65975c12dbf2ebd7836f88c973b7d841b795797e67c155a8bcef40"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00128.npz",
+          "samples": 400,
+          "sha256": "166ec28089c01cdc8541bc3d4d47def991964849abb2b5b5ba6ea77de708d3df"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00129.npz",
+          "samples": 400,
+          "sha256": "ec4c127913059119dec1a87e1390d4d462df09d368520b785ef32f7c78ea8fe0"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00130.npz",
+          "samples": 400,
+          "sha256": "e5122ec1edd21a10060a7d2df7223adbcf502b4f9e050265a636af8a5f68ea9e"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00131.npz",
+          "samples": 400,
+          "sha256": "8881a4c8bf0ef5aabd961bce98eaea5205e0f1c918271e94bd96d905ae49077b"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00132.npz",
+          "samples": 400,
+          "sha256": "f64d01358931f45b063b89da60c1df49b80b6ebc89bf2530004efc39212b54a2"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00133.npz",
+          "samples": 400,
+          "sha256": "9739ce9b6998a80354fb5098a2dbfeabf89b684de317c068e3eed29755e4fac2"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00134.npz",
+          "samples": 400,
+          "sha256": "ce0d19addebea56fc84c4b256bb7b9fd979d0495c17fecdb43a1d3d7cacdbf74"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00135.npz",
+          "samples": 400,
+          "sha256": "a503a8563b50a663279d6f612ae01e05720bc503525ac3bd8bb10d370e2d3d28"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00136.npz",
+          "samples": 400,
+          "sha256": "28009fadf45cfd3ba9796f24280426b775454b28a0e64e801c6f8f717bdcfcdf"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00137.npz",
+          "samples": 400,
+          "sha256": "3d1ce8816ceceb874c4b7f70455cd56f3bcc10e8f72507bb7f1bd04f6d01c979"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00138.npz",
+          "samples": 400,
+          "sha256": "6ef519d6f8a347583c198e5b38056c33a0d40abfc9c7d8f5d99c442b8f98a450"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00139.npz",
+          "samples": 400,
+          "sha256": "777634769798b0d9967eecf016536ee4203816e744d5cfb4440289698c191b1b"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00140.npz",
+          "samples": 400,
+          "sha256": "83cd042782c059dc74dce806b8d9788d43c7cc5266500b1cdf55005e32ef5afb"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00141.npz",
+          "samples": 400,
+          "sha256": "e9cbc832ad48bcd6d36b16cff84a8e4d273815e3e03f51fa0a89aedfb93cbb92"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00142.npz",
+          "samples": 400,
+          "sha256": "82b97a11e5034be199638c324bdb536b7843ceb9e882e9be19c434e72f63b0ab"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00143.npz",
+          "samples": 400,
+          "sha256": "09f459241ff07b955871b01a60a86b1f8695575bea3a381c83236bf079d09173"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00144.npz",
+          "samples": 400,
+          "sha256": "177a4c9a47bba9268d6cc0fff11998f2122d28d4be8c8b1270660f7b2686efff"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00145.npz",
+          "samples": 400,
+          "sha256": "898d736ea618115f922582b7238711d6731b96bfa5e4b6673f59af7863b5f85b"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00146.npz",
+          "samples": 400,
+          "sha256": "9f42d68705bfd2d805051af2d2693d400c8fe2a5ab463ca14772f4c9bad9318e"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00147.npz",
+          "samples": 400,
+          "sha256": "51208bbb495d86eb81232f32992a574a74761ccdfc08de74d1efd31b864016c6"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00148.npz",
+          "samples": 400,
+          "sha256": "48755ea1b6c6593f755d166f60ff64b1bfcbb3ea997a506df8d476d19636aa17"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00149.npz",
+          "samples": 400,
+          "sha256": "e69b68eadbc5028a69cef35b959197c861bff67b302da59096861930d711467f"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00150.npz",
+          "samples": 400,
+          "sha256": "e0f8e0736d76637a1f611a054b0cdbc2eebce0d8444222deba42c3e1ab596e3b"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00151.npz",
+          "samples": 400,
+          "sha256": "f878df3afbdcd0edeca0e653a84b699dde0a46e8fcfa7973c94a2ecfb9e412c8"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00152.npz",
+          "samples": 400,
+          "sha256": "cc04972b8b6effca75862fd10caeb9be6d4b18008fd84188c73d1224dab2e245"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00153.npz",
+          "samples": 400,
+          "sha256": "8fff03811ac4f3110ba620e34778cebd2d3bb430da737dfb1df5cd78f7e4fde8"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00154.npz",
+          "samples": 400,
+          "sha256": "5f057e5e73e6dd24115926e357a6eb2fc68b30d2e19fa42cb358601ad6226dec"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00155.npz",
+          "samples": 400,
+          "sha256": "bfb1933284433f5c4bb45a08bf73c8be42ad4f6ea22d12f834ebdd92e3ed914a"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00156.npz",
+          "samples": 400,
+          "sha256": "e28893c7a146b8fa2b5937f6b98facbbe18a438f7345e4601ff7cfedcdc13185"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00157.npz",
+          "samples": 400,
+          "sha256": "ed02b8f5ad8f813e1bb02fe5531f02a792d7c92cd51c9510063f188e8504987d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00158.npz",
+          "samples": 400,
+          "sha256": "4ebaa8c5535b71d1d5a858761ff1575fdeee0f16755f25e2022a2fdf7cc23e08"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00159.npz",
+          "samples": 400,
+          "sha256": "742c26f6e5ed76f9022909f513d884bdef4e32af2848ebe9186e4bf4f8015122"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00160.npz",
+          "samples": 400,
+          "sha256": "c310775a7f316fd3d997d323f660bc027ef43a37ba5052c8215a24484120019c"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00161.npz",
+          "samples": 400,
+          "sha256": "f4d7390e045ba94328bbf8d7d0391a895f4764bd4314b195aab39d1e69a4e028"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00162.npz",
+          "samples": 400,
+          "sha256": "07ab317dc60b753420cb8c9257de534fc9e95d259ed77075d074a106aab12ac8"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint_varied_force192/proprio_200hz/chunk_00163.npz",
+          "samples": 334,
+          "sha256": "8f4cc21e6f77fe6c7073447573b6969d57b2410979d4a204056a13c9413d6656"
+        }
+      ],
+      "conclusion": "Protected transient retained; pose difference not equal native solver velocity. Root cause unresolved, not evidence of severe whole-body instability. Candidate quarantined, original baseline independent."
+    },
+    {
+      "run": "foundation_v22_joint192_mass097",
+      "event": {
+        "env": 0,
+        "physics_step": 7118,
+        "reason": "JOINT_VELOCITY",
+        "joint": "left_ankle_roll_joint",
+        "joint_velocity_rad_s": -37.639503479003906,
+        "joint_limit_rad_s": 37.0,
+        "speed_ratio": 1.0172839164733887,
+        "phase_time_s": 35.58
+      },
+      "summary_sha256": "8dfd6abad9ce2af60cf6de2a98674dde25248cdcb03b8555adaffd66191f3397",
+      "native_limit_rad_s": 33.29999923706055,
+      "guard_note": "Original37rad/s motor contract; existing native guard uses1.01 tolerance=37.37, unchanged. Native solver limit tightened0.9 to33.3rad/s.",
+      "steps": [
+        7113,
+        7114,
+        7115,
+        7116,
+        7117,
+        7118,
+        7119
+      ],
+      "time_s": [
+        35.565,
+        35.57,
+        35.575,
+        35.58,
+        35.585,
+        35.59,
+        35.595
+      ],
+      "q": [
+        -0.00018978354637511075,
+        -0.0018278275383636355,
+        -0.0019526237156242132,
+        -0.0010554274776950479,
+        0.004286592360585928,
+        0.00680433539673686,
+        -0.003738824278116226
+      ],
+      "native_qdot": [
+        -0.3941161632537842,
+        -0.20071133971214294,
+        0.10020915418863297,
+        0.19985981285572052,
+        0.9438223242759705,
+        0.1797078400850296,
+        -37.639503479003906
+      ],
+      "backward_difference": [
+        -0.2248022705318588,
+        -0.32760880421830346,
+        -0.024959235452102768,
+        0.17943924758599628,
+        1.0684039443725841,
+        0.5035486072299289,
+        -2.1086320281047923
+      ],
+      "actor_joint_output": [
+        -0.005520947277545929,
+        -0.005520947277545929,
+        -0.005520947277545929,
+        -0.005520947277545929,
+        0.0559496209025383,
+        0.0559496209025383,
+        0.0559496209025383
+      ],
+      "pd_target": [
+        -0.0013802368193864822,
+        -0.0013802368193864822,
+        -0.0013802368193864822,
+        -0.0013802368193864822,
+        0.013987405225634575,
+        0.013987405225634575,
+        0.013987405225634575
+      ],
+      "applied_torque_proxy": [
+        -0.055289629846811295,
+        0.01560254953801632,
+        0.029022948816418648,
+        0.001426822505891323,
+        0.2808706760406494,
+        0.09963401407003403,
+        0.12569060921669006
+      ],
+      "explicit_pd_estimate_only": [
+        0.01560254953801632,
+        0.029022948816418648,
+        0.001426822505891323,
+        -0.026482168585062027,
+        0.09963401407003403,
+        0.12569060921669006,
+        4.118474960327148
+      ],
+      "pre_step_pd_estimate_only": [
+        -0.055289629846811295,
+        0.01560254953801632,
+        0.029022948816418648,
+        0.001426822505891323,
+        0.2808706760406494,
+        0.09963401407003403,
+        0.12569060921669006
+      ],
+      "effort_alignment_note": "IsaacLab implicit actuator applied_torque is a pre-solve PD proxy, not a measured native constraint impulse. Post-solve qdot may differ; both pre-step and post-step estimates retained.",
+      "episode_time_s": [
+        35.56,
+        35.56,
+        35.56,
+        35.56,
+        35.58,
+        35.58,
+        35.58
+      ],
+      "reset_within_window": false,
+      "reset_warning": "Training env resets after protected event; post-reset samples do not establish physical recovery.",
+      "root": [
+        [
+          -0.1419064998626709,
+          -0.1310654878616333,
+          0.7528365254402161,
+          0.9985100626945496,
+          -0.0039762938395142555,
+          -0.015371475368738174,
+          0.05220731347799301,
+          -0.009435516782104969,
+          0.16653558611869812,
+          0.05987728387117386,
+          -0.13996699452400208,
+          -0.04487615078687668,
+          -0.1754380613565445
+        ],
+        [
+          -0.14196185767650604,
+          -0.130143404006958,
+          0.7530060410499573,
+          0.9985317587852478,
+          -0.004479736089706421,
+          -0.015367208980023861,
+          0.05175016447901726,
+          -0.007919656112790108,
+          0.1694057732820511,
+          0.047716740518808365,
+          -0.21182601153850555,
+          0.018886102363467216,
+          -0.10220098495483398
+        ],
+        [
+          -0.14199243485927582,
+          -0.12916451692581177,
+          0.7530822157859802,
+          0.9985412359237671,
+          -0.005338313058018684,
+          -0.015133073553442955,
+          0.051555048674345016,
+          -0.012029511854052544,
+          0.16811621189117432,
+          0.024326127022504807,
+          -0.4004204273223877,
+          0.10870391875505447,
+          0.0044508082792162895
+        ],
+        [
+          -0.1420227587223053,
+          -0.12812480330467224,
+          0.7530274987220764,
+          0.9985378980636597,
+          -0.006648326758295298,
+          -0.01468877773731947,
+          0.05159498751163483,
+          -0.018322797492146492,
+          0.1658412367105484,
+          -0.003509672824293375,
+          -0.5723956227302551,
+          0.16523782908916473,
+          0.07487694174051285
+        ],
+        [
+          -0.1419602334499359,
+          -0.1272827684879303,
+          0.7527565956115723,
+          0.9986710548400879,
+          -0.006293446756899357,
+          -0.013604593463242054,
+          0.049309875816106796,
+          -0.020124239847064018,
+          0.18116526305675507,
+          -0.05970584601163864,
+          0.40178659558296204,
+          0.5606291890144348,
+          -1.332579493522644
+        ],
+        [
+          -0.14179575443267822,
+          -0.12645862996578217,
+          0.7521988153457642,
+          0.9988469481468201,
+          -0.005757611710578203,
+          -0.01228504441678524,
+          0.046051282435655594,
+          -0.002132450696080923,
+          0.1724843531847,
+          -0.12047170102596283,
+          -0.05102158710360527,
+          0.5095825791358948,
+          -1.156718373298645
+        ],
+        [
+          -0.14156951010227203,
+          -0.12547050416469574,
+          0.7513241171836853,
+          0.9989606142044067,
+          -0.006830151192843914,
+          -0.011150793172419071,
+          0.04366384446620941,
+          0.004685567691922188,
+          0.15813039243221283,
+          -0.18202829360961914,
+          -0.7485681176185608,
+          0.4964648187160492,
+          -0.5589271187782288
+        ]
+      ],
+      "ground_contact": "Per-foot force/time not recorded in oldraw; cannot invent contact impulse cause",
+      "sources": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/proprio_200hz/chunk_00000.npz",
+          "samples": 400,
+          "sha256": "66d4ba76b3507743b0928c7b179799d0189549be13ab284001b44213dfa18687"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/proprio_200hz/chunk_00001.npz",
+          "samples": 400,
+          "sha256": "14a42714fe2aeab0c0f06b052e0b0f99be04841a9799b5dfd89570d5fe812abb"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/proprio_200hz/chunk_00002.npz",
+          "samples": 400,
+          "sha256": "9f9f2c31be0e6e02e98a12a28b29ae05d5afc0e9ee6edfd957a33dd7536fa4bf"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/proprio_200hz/chunk_00003.npz",
+          "samples": 400,
+          "sha256": "f3bd9ac07608671edfb84ce13237202c0e3bed8a86e5a35d416a100d41c89f1a"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/proprio_200hz/chunk_00004.npz",
+          "samples": 400,
+          "sha256": "e8ff1f7996e250de124d29650e5d9baff9a661aa6e6daaafcb4ee1c8a90ef873"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/proprio_200hz/chunk_00005.npz",
+          "samples": 400,
+          "sha256": "740f28b0dbd85932eb63a59522e6ac20e2255976423de36b70ea8d0b98c0eaa2"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/proprio_200hz/chunk_00006.npz",
+          "samples": 400,
+          "sha256": "46d71578c5079e047d1f148a10a457e450b403ff627ceb12d5812d01e7727be5"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/proprio_200hz/chunk_00007.npz",
+          "samples": 400,
+          "sha256": "dd2ad3bcef7ca2e0736df1e542e66ddc8880589a1a9ad9a02010082019f1837c"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/proprio_200hz/chunk_00008.npz",
+          "samples": 400,
+          "sha256": "d4acdcf28acdeb8349f8c19b46a60899dfb6fd567d1c16250b0851a195e7a4b6"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/proprio_200hz/chunk_00009.npz",
+          "samples": 400,
+          "sha256": "58b5c973e0a7661da1b6f1a4d9e8e96ee9e1e9cfe1c739e6ca1892b36433ac9a"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/proprio_200hz/chunk_00010.npz",
+          "samples": 400,
+          "sha256": "cdd266b0545ca9c6965b0701cfd14e590fafe361a004e51e39b039bf779001a8"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/proprio_200hz/chunk_00011.npz",
+          "samples": 400,
+          "sha256": "ed7ec616b1380ea2369cc46de4b4e5e9008ed928650708e836025e23bdfae641"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/proprio_200hz/chunk_00012.npz",
+          "samples": 400,
+          "sha256": "3d53d075cbcd98bb62caefea781f426fa3cb04dd9e010493598479818ee92ef2"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/proprio_200hz/chunk_00013.npz",
+          "samples": 400,
+          "sha256": "990c6ae8f389d73b732c6b68f7c5c721fd16bb4b4970cfa02d72c25400de010c"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/proprio_200hz/chunk_00014.npz",
+          "samples": 400,
+          "sha256": "00a32a8a5d2b4a5e38566cd4725b0a920433708be1661f252fba198469ca141c"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/proprio_200hz/chunk_00015.npz",
+          "samples": 400,
+          "sha256": "b5fae49038ff5fe76afc93c5c72d7e5cb275ae22e1835c2998ca2ebdd1395feb"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/proprio_200hz/chunk_00016.npz",
+          "samples": 400,
+          "sha256": "0e0e3812c742303c72ced433c0d794bec2a41b27c713b29aee7302a3fc8f3eed"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/foundation_v22_joint192_mass097/proprio_200hz/chunk_00017.npz",
+          "samples": 319,
+          "sha256": "d79290faf751f00f674a32584764c819c24772d317ee52f682938e931fdfe967"
+        }
+      ],
+      "conclusion": "Protected transient retained; pose difference not equal native solver velocity. Root cause unresolved, not evidence of severe whole-body instability. Candidate quarantined, original baseline independent."
+    }
+  ],
+  "hand_failures": [
+    {
+      "run": "foundation_v26_original_contact_normal_6300",
+      "physics_time_s": 27.11,
+      "completed_step": 5422,
+      "phase": "retract",
+      "source_velocity_point": "Existing guard uses native rubber-hand LINK ORIGIN; loggedpalm velocity is convex-centroid v+omega cross r. Neither replaced.",
+      "guard_link_velocity": [
+        [
+          -0.20296524465084076,
+          0.08428756892681122,
+          0.14777804911136627
+        ],
+        [
+          -0.0291836429387331,
+          0.030596723780035973,
+          0.1301073580980301
+        ]
+      ],
+      "centroid_velocity": [
+        [
+          -0.20807072520256042,
+          0.09887684136629105,
+          0.15468910336494446
+        ],
+        [
+          -0.04013071209192276,
+          0.03813851624727249,
+          0.14183683693408966
+        ]
+      ],
+      "centroid_position_difference_velocity": [
+        [
+          -0.2050161361694744,
+          0.07776245474816916,
+          0.126028060913111
+        ],
+        [
+          -0.04152059555054537,
+          0.02110004425049248,
+          0.11174678802492458
+        ]
+      ],
+      "root_velocity": [
+        -0.06783728301525116,
+        -0.04479101672768593,
+        0.07279007881879807
+      ],
+      "commands": [
+        [
+          -0.019985517486929893,
+          0.0007609853055328131,
+          -0.0061511266976594925
+        ],
+        [
+          -0.019975755363702774,
+          0.0009844658197835088,
+          -0.004151126369833946
+        ],
+        [
+          -0.019975755363702774,
+          0.0009844658197835088,
+          -0.004151126369833946
+        ],
+        [
+          -0.019975755363702774,
+          0.0009844658197835088,
+          -0.004151126369833946
+        ],
+        [
+          -0.019975755363702774,
+          0.0009844658197835088,
+          -0.004151126369833946
+        ],
+        [
+          -0.019970091059803963,
+          0.0010933526791632175,
+          -0.0061511266976594925
+        ],
+        [
+          -0.019970091059803963,
+          0.0010933526791632175,
+          -0.0061511266976594925
+        ],
+        [
+          -0.019970091059803963,
+          0.0010933526791632175,
+          -0.0061511266976594925
+        ],
+        [
+          -0.019970091059803963,
+          0.0010933526791632175,
+          -0.0061511266976594925
+        ],
+        [
+          -0.019965827465057373,
+          0.00116863998118788,
+          -0.008151127025485039
+        ],
+        [
+          -0.019965827465057373,
+          0.00116863998118788,
+          -0.008151127025485039
+        ]
+      ],
+      "upper_reference_change_max_rad": 0.0,
+      "injected_force": [
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "reference_retraction": "No separate armretract reference. Bodyback triggers gait; cannot infer cloth rebound without true empty paired trial.",
+      "physical_result_sha256": "f7ef91470b7da53b2dc497e09c367cad106b1301e7c45738c4ad31b0c01851f9"
+    },
+    {
+      "run": "foundation_v26_original_contact_normal_6301",
+      "physics_time_s": 27.11,
+      "completed_step": 5422,
+      "phase": "retract",
+      "source_velocity_point": "Existing guard uses native rubber-hand LINK ORIGIN; loggedpalm velocity is convex-centroid v+omega cross r. Neither replaced.",
+      "guard_link_velocity": [
+        [
+          -0.20791080594062805,
+          0.07349187880754471,
+          0.1533719003200531
+        ],
+        [
+          -0.035324666649103165,
+          -0.01789986900985241,
+          0.11351671069860458
+        ]
+      ],
+      "centroid_velocity": [
+        [
+          -0.21479633450508118,
+          0.08664228767156601,
+          0.16196808218955994
+        ],
+        [
+          -0.04225720465183258,
+          -0.018582865595817566,
+          0.12136074900627136
+        ]
+      ],
+      "centroid_position_difference_velocity": [
+        [
+          -0.2077579498291429,
+          0.062272697687161434,
+          0.13003349304201806
+        ],
+        [
+          -0.04639625549317329,
+          -0.03492236137390831,
+          0.09257793426515513
+        ]
+      ],
+      "root_velocity": [
+        -0.061657801270484924,
+        -0.05005454644560814,
+        0.07471496611833572
+      ],
+      "commands": [
+        [
+          -0.019962115213274956,
+          0.0012304082047194242,
+          -0.03077964298427105
+        ],
+        [
+          -0.01994900591671467,
+          0.0014272707048803568,
+          -0.03277964144945145
+        ],
+        [
+          -0.01994900591671467,
+          0.0014272707048803568,
+          -0.03277964144945145
+        ],
+        [
+          -0.01994900591671467,
+          0.0014272707048803568,
+          -0.03277964144945145
+        ],
+        [
+          -0.01994900591671467,
+          0.0014272707048803568,
+          -0.03277964144945145
+        ],
+        [
+          -0.01994178630411625,
+          0.001524841645732522,
+          -0.03477964177727699
+        ],
+        [
+          -0.01994178630411625,
+          0.001524841645732522,
+          -0.03477964177727699
+        ],
+        [
+          -0.01994178630411625,
+          0.001524841645732522,
+          -0.03477964177727699
+        ],
+        [
+          -0.01994178630411625,
+          0.001524841645732522,
+          -0.03477964177727699
+        ],
+        [
+          -0.019931919872760773,
+          0.001648793462663889,
+          -0.03677964210510254
+        ],
+        [
+          -0.019931919872760773,
+          0.001648793462663889,
+          -0.03677964210510254
+        ]
+      ],
+      "upper_reference_change_max_rad": 0.0,
+      "injected_force": [
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "reference_retraction": "No separate armretract reference. Bodyback triggers gait; cannot infer cloth rebound without true empty paired trial.",
+      "physical_result_sha256": "5fe5e4dbb37b4f7b95e09c496b85811b94090dd39c11873e92fb3f315c4ec704"
+    },
+    {
+      "run": "foundation_v26_original_contact_heavy_6302",
+      "physics_time_s": 27.150000000000002,
+      "completed_step": 5430,
+      "phase": "retract",
+      "source_velocity_point": "Existing guard uses native rubber-hand LINK ORIGIN; loggedpalm velocity is convex-centroid v+omega cross r. Neither replaced.",
+      "guard_link_velocity": [
+        [
+          -0.20590557157993317,
+          0.17237408459186554,
+          0.027228333055973053
+        ],
+        [
+          -0.022413233295083046,
+          0.0627082958817482,
+          0.1081722304224968
+        ]
+      ],
+      "centroid_velocity": [
+        [
+          -0.18829554319381714,
+          0.23257368803024292,
+          0.007902029901742935
+        ],
+        [
+          -0.03293059393763542,
+          0.0704776793718338,
+          0.11919227242469788
+        ]
+      ],
+      "centroid_position_difference_velocity": [
+        [
+          -0.18292665481558024,
+          0.22209733724582753,
+          -0.020360946655263022
+        ],
+        [
+          -0.03317594528196545,
+          0.056654214858979805,
+          0.0966072082519037
+        ]
+      ],
+      "root_velocity": [
+        -0.09116702526807785,
+        -0.05648522451519966,
+        0.079191654920578
+      ],
+      "commands": [
+        [
+          -0.01996045745909214,
+          0.0012570329708978534,
+          -0.01599999889731407
+        ],
+        [
+          -0.019953783601522446,
+          0.0013588694855570793,
+          -0.017999999225139618
+        ],
+        [
+          -0.019953783601522446,
+          0.0013588694855570793,
+          -0.017999999225139618
+        ],
+        [
+          -0.019953783601522446,
+          0.0013588694855570793,
+          -0.017999999225139618
+        ],
+        [
+          -0.019953783601522446,
+          0.0013588694855570793,
+          -0.017999999225139618
+        ],
+        [
+          -0.019943488761782646,
+          0.0015024164458736777,
+          -0.019999999552965164
+        ],
+        [
+          -0.019943488761782646,
+          0.0015024164458736777,
+          -0.019999999552965164
+        ],
+        [
+          -0.019943488761782646,
+          0.0015024164458736777,
+          -0.019999999552965164
+        ],
+        [
+          -0.019943488761782646,
+          0.0015024164458736777,
+          -0.019999999552965164
+        ],
+        [
+          -0.01993837021291256,
+          0.0015688827261328697,
+          -0.02199999988079071
+        ],
+        [
+          -0.01993837021291256,
+          0.0015688827261328697,
+          -0.02199999988079071
+        ]
+      ],
+      "upper_reference_change_max_rad": 0.0,
+      "injected_force": [
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "reference_retraction": "No separate armretract reference. Bodyback triggers gait; cannot infer cloth rebound without true empty paired trial.",
+      "physical_result_sha256": "b99d399edd29a33d22688800716cc89dfd5fb4c08f76dcbf10138e85c33cd7f7"
+    },
+    {
+      "run": "foundation_v26_original_contact_rigid_6303",
+      "physics_time_s": 0.05,
+      "completed_step": 10,
+      "phase": "settle",
+      "source_velocity_point": "Existing guard uses native rubber-hand LINK ORIGIN; loggedpalm velocity is convex-centroid v+omega cross r. Neither replaced.",
+      "guard_link_velocity": [
+        [
+          -0.20257343351840973,
+          0.08954442292451859,
+          -0.0480627715587616
+        ],
+        [
+          -0.0407995842397213,
+          0.059128537774086,
+          0.10715635865926743
+        ]
+      ],
+      "centroid_velocity": [
+        [
+          -0.1908535361289978,
+          0.03614038974046707,
+          -0.10470897704362869
+        ],
+        [
+          0.0031787827610969543,
+          0.021224725991487503,
+          0.06507691740989685
+        ]
+      ],
+      "centroid_position_difference_velocity": [
+        [
+          -0.4011154174804684,
+          0.10805726051330557,
+          -0.02472400665283201
+        ],
+        [
+          -0.0007152557373046868,
+          0.04634857177734371,
+          0.03571510314941403
+        ]
+      ],
+      "root_velocity": [
+        -0.12868312001228333,
+        -0.0029486841522157192,
+        -0.016596559435129166
+      ],
+      "commands": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "upper_reference_change_max_rad": 0.003000020980834961,
+      "injected_force": [
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "reference_retraction": "No separate armretract reference. Bodyback triggers gait; cannot infer cloth rebound without true empty paired trial.",
+      "physical_result_sha256": "3625b74de9b343000570bfde882d707043d95e239f7d25a832fb2b237735b2f5"
+    }
+  ],
+  "no_protected_limits_changed": true,
+  "checkpoint192_quarantined": true,
+  "installed_packages": {
+    "isaacsim": "5.1.0.0",
+    "isaaclab": "0.48.0",
+    "torch": "2.7.0+cu128",
+    "numpy": "1.26.0"
+  },
+  "physx_extensions": {
+    "/home/ivy/miniconda3/envs/falcon_isaaclab/lib/python3.11/site-packages/isaacsim/extscache/omni.physx-107.3.26+107.3.3.lx64.r.cp311.u353/config/extension.toml": "[package]\ntitle = \"PhysX Core\"\ndescription=\"PhysX 5 integration code.\"\n\nversion = \"107.3.26\"\nauthors = [\"NVIDIA\"]\n\nrepository = \"\"\nkeywords = [\"physics\", \"physx\"]\ncategory = \"simulation\"\n\nicon = \"data/icon.png\"\npreview_image = \"data/preview.png\"\nchangelog=\"docs/CHANGELOG.md\"\nreadme  = \"docs/README.md\"\nsupport_level = \"Core\"\n\n[package.writeTarget]\nkit = true\npython = true\nusd = true\n\n[dependencies]\n\"omni.usd.libs\" = {}\n\"omni.usd.schema.physx\" = { version = \"107.3.26\", exact = true }\n\"omni.usdphysics\" = { version = \"107.3.26\", exact = true }\n\"usdrt.scenegraph\" = {}\n\"omni.gpucompute.plugins\" = {}\n\"omni.physx.cooking\" = { version = \"107.3.26\", exact = true }\n\"omni.physx.foundation\" = { version = \"107.3.26\", exact = true }\n\n[[python.module]]\nname = \"omni.physx\"\n\n[[python.module]]\nname = \"omni.physx.scripts\"\n\n[[native.plugin]]\npath = \"bin/omni.physx.plugin\"\n\n[[test]]\ndependencies = [\n   \"omni.usd\"\n]\nwaiver = \"PhysX tests are running in a separate CI pipeline. Tests are in separate extensions.\"\n"
+  },
+  "actual_usd_limits_readback": {
+    "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ankle_usd_limits_v27.json",
+    "sha256": "0bfd0879f67f41639abdbbfe9c2a0ce86c34e52bb7a51585b7e52f9b9fe539e6",
+    "values": [
+      {
+        "path": "/World/envs/env_0/Robot/joints/left_ankle_roll_joint",
+        "attrs": {
+          "drive:angular:physics:damping": "0.001745329238474369",
+          "drive:angular:physics:maxForce": "50.0",
+          "drive:angular:physics:stiffness": "0.01745329238474369",
+          "drive:angular:physics:targetVelocity": "0.0",
+          "isaac:physics:AccelerationLimit": "None",
+          "isaac:physics:JerkLimit": "None",
+          "physics:breakForce": "3.4028234663852886e+38",
+          "physics:lowerLimit": "-15.000033378601074",
+          "physics:upperLimit": "15.000033378601074",
+          "physxJoint:maxJointVelocity": "2119.94384765625"
+        }
+      },
+      {
+        "path": "/World/envs/env_1/Robot/joints/left_ankle_roll_joint",
+        "attrs": {
+          "drive:angular:physics:damping": "0.001745329238474369",
+          "drive:angular:physics:maxForce": "50.0",
+          "drive:angular:physics:stiffness": "0.01745329238474369",
+          "drive:angular:physics:targetVelocity": "0.0",
+          "isaac:physics:AccelerationLimit": "None",
+          "isaac:physics:JerkLimit": "None",
+          "physics:breakForce": "3.4028234663852886e+38",
+          "physics:lowerLimit": "-15.000033378601074",
+          "physics:upperLimit": "15.000033378601074",
+          "physxJoint:maxJointVelocity": "2119.94384765625"
+        }
+      },
+      {
+        "path": "/World/envs/env_2/Robot/joints/left_ankle_roll_joint",
+        "attrs": {
+          "drive:angular:physics:damping": "0.001745329238474369",
+          "drive:angular:physics:maxForce": "50.0",
+          "drive:angular:physics:stiffness": "0.01745329238474369",
+          "drive:angular:physics:targetVelocity": "0.0",
+          "isaac:physics:AccelerationLimit": "None",
+          "isaac:physics:JerkLimit": "None",
+          "physics:breakForce": "3.4028234663852886e+38",
+          "physics:lowerLimit": "-15.000033378601074",
+          "physics:upperLimit": "15.000033378601074",
+          "physxJoint:maxJointVelocity": "2119.94384765625"
+        }
+      },
+      {
+        "path": "/World/envs/env_3/Robot/joints/left_ankle_roll_joint",
+        "attrs": {
+          "drive:angular:physics:damping": "0.001745329238474369",
+          "drive:angular:physics:maxForce": "50.0",
+          "drive:angular:physics:stiffness": "0.01745329238474369",
+          "drive:angular:physics:targetVelocity": "0.0",
+          "isaac:physics:AccelerationLimit": "None",
+          "isaac:physics:JerkLimit": "None",
+          "physics:breakForce": "3.4028234663852886e+38",
+          "physics:lowerLimit": "-15.000033378601074",
+          "physics:upperLimit": "15.000033378601074",
+          "physxJoint:maxJointVelocity": "2119.94384765625"
+        }
+      },
+      {
+        "path": "/World/envs/env_4/Robot/joints/left_ankle_roll_joint",
+        "attrs": {
+          "drive:angular:physics:damping": "0.001745329238474369",
+          "drive:angular:physics:maxForce": "50.0",
+          "drive:angular:physics:stiffness": "0.01745329238474369",
+          "drive:angular:physics:targetVelocity": "0.0",
+          "isaac:physics:AccelerationLimit": "None",
+          "isaac:physics:JerkLimit": "None",
+          "physics:breakForce": "3.4028234663852886e+38",
+          "physics:lowerLimit": "-15.000033378601074",
+          "physics:upperLimit": "15.000033378601074",
+          "physxJoint:maxJointVelocity": "2119.94384765625"
+        }
+      },
+      {
+        "path": "/World/envs/env_5/Robot/joints/left_ankle_roll_joint",
+        "attrs": {
+          "drive:angular:physics:damping": "0.001745329238474369",
+          "drive:angular:physics:maxForce": "50.0",
+          "drive:angular:physics:stiffness": "0.01745329238474369",
+          "drive:angular:physics:targetVelocity": "0.0",
+          "isaac:physics:AccelerationLimit": "None",
+          "isaac:physics:JerkLimit": "None",
+          "physics:breakForce": "3.4028234663852886e+38",
+          "physics:lowerLimit": "-15.000033378601074",
+          "physics:upperLimit": "15.000033378601074",
+          "physxJoint:maxJointVelocity": "2119.94384765625"
+        }
+      }
+    ]
+  }
+}

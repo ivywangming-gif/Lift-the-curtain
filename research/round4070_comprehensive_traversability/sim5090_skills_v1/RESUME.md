@@ -1,3 +1,11 @@
+## 当前恢复点：Stage 1技术修复与独立RGB-D（2026-11-30）
+
+最新结果见[真实技术/RGB-D报告](STAGE1_TECHNICAL_RGBD_RESULTS_ZH.md)和[实际checkpoint](STAGE1_TECHNICAL_RESULTS.json)。下面旧恢复说明按原时间点保留。
+
+当前执行清单为 `skill_queue_v37.json`；16次新Kit初始化、59,618个真实物理步、370帧RGB-D，新增PPO为0。原FALCON＋新参考优先，192隔离。空场前进和撤回已有无保护的运行，但STOP/恢复漂移及左侧RGB-D遮挡未闭合，Stage2未启动。服务有限队列已结束且无剩余任务，**不是研究完成**。累计108/108启动、1418/1472更新（54未用）。没有新的人工审批要求，也不能在没有新修正任务ID/增量账本时反复重启旧队列。
+
+只读状态命令：`systemctl --user status sim5090-falcon-skills.service --no-pager`。实际运行日志及不可覆盖源码保留在 `outputs/round4070_comprehensive_traversability/sim5090_skills_v1`；Native物理中途状态不支持恢复。重新导出本轮结果使用 `scripts/round4070_g/report_sim5090_technical_revalidation.py` 和 `analyze_sim5090_rgbd_diagnostics.py`，具体命令见新报告。
+
 # FALCON技能阶段续跑
 
 当前优先级已切换为基础运动预训练与RGB-D技能，最新执行清单是`skill_queue_v26.json`，沿用同一进度账本及独立服务。首先读取[当前真实执行报告](STAGE1_RGBD_EXECUTION_REPORT_ZH.md)及[时间戳快照](STAGE1_RGBD_LIVE_SNAPSHOT.json)。本轮已经完成原演员/upper112配对评价、双Actor联合192次训练及未见配置配对评价；累计真实更新1418。Stage1尚未整体通过，Stage2未实际训练；不是继续等待192训练完成。新结果和剩余ID以outputs中的`PROGRESS_CHECKPOINT.json`为准。
