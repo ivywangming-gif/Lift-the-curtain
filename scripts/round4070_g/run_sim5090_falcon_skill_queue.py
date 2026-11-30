@@ -140,9 +140,29 @@ def contact_gate(required_jobs,completed):
     return bool(evidence and all(r['gate'] for r in evidence)),dict(native_contact_evaluations=evidence)
 
 
+def standing_motion_gate(required_jobs,completed):
+    """Require actual safe extension/retraction before matched mechanism trials."""
+    import numpy as np
+    evidence=[]
+    for name in required_jobs:
+        run=OUT/'queue'/name
+        row=next((r for r in completed if r['id']==name),{})
+        result=read(run/'standing_result.json') if (run/'standing_result.json').exists() else {}
+        phases=set(np.load(run/'standing_trace.npz')['phase'].tolist()) if (run/'standing_trace.npz').exists() else set()
+        safe=bool(row.get('status')=='COMPLETED' and result.get('program_complete')
+                  and not result.get('physical_error') and not result.get('failures')
+                  and not result.get('technical_incomplete_reason')
+                  and {'extend','retract','recovered'}<=phases)
+        evidence.append(dict(job=name,gate=safe,actual_phases=sorted(phases),
+                             physical_error=result.get('physical_error')))
+    return bool(evidence and all(r['gate'] for r in evidence)),dict(actual_standing_motion=evidence)
+
+
 def report(state):
     p=ROOT/'research/round4070_comprehensive_traversability/sim5090_skills_v1'
     p.mkdir(exist_ok=True)
+    schema=state.get('queue_schema','SIM5090_SKILLS_LEGACY')
+    version=schema.rsplit('_V',1)[-1] if '_V' in schema else 'LEGACY'
     done=state.get('completed',[])
     content=['# FALCON 技能阶段自动执行状态','',f'更新时间：{now()}',
         f'状态：{state["status"]}；当前任务：{state.get("current_job")}',
@@ -151,7 +171,7 @@ def report(state):
     content += [f'| {r["id"]} | {r["status"]} | {r.get("actual_updates",0)} | {r.get("reason","")} |' for r in done]
     content += ['', '普通帘幕左右通过必须有实际全身碰撞几何与原始覆盖范围证据；空场 reward 不构成通过证明。',
         '完整 checkpoint、剩余任务和日志保存在 outputs/.../sim5090_skills_v1；旧 Natural V5 队列仍暂停。','']
-    (p/'LIVE_STATUS_ZH.md').write_text('\n'.join(content))
+    (p/f'LIVE_STATUS_{version}_ZH.md').write_text('\n'.join(content))
     comparisons=[]
     for record in done:
         metric_path=OUT/'queue'/record['id']/'capability_metrics.json'
@@ -160,7 +180,10 @@ def report(state):
         for row in read(metric_path)['rows']:
             comparisons.append(dict(job=record['id'],**row))
     if comparisons:
-        write_comparison_csv(p/'BASELINE_VS_ADAPTATION.csv',comparisons)
+        try:
+            write_comparison_csv(p/f'BASELINE_VS_ADAPTATION_{version}.csv',comparisons)
+        except (OSError,ValueError) as exc:
+            state['report_error']=f'{type(exc).__name__}: {exc}'
 
 
 def main():
@@ -179,7 +202,8 @@ def main():
     manifest=register()
     state=read(statepath) if statepath.exists() else dict(completed=[],launches=[])
     def save(status,**extra):
-        state.update(status=status,pid=os.getpid(),heartbeat_utc=now(),**extra)
+        state.update(status=status,pid=os.getpid(),heartbeat_utc=now(),
+                     queue_schema=manifest.get('schema'),**extra)
         state['remaining_jobs']=[j['id'] for j in manifest['jobs'] if j['id'] not in {r['id'] for r in state['completed']}]
         write(statepath,state);report(state)
     while True:
@@ -194,6 +218,13 @@ def main():
         changed=[name for name,digest in manifest['sources'].items() if sha(ROOT/name)!=digest]
         if changed:
             save('EXECUTION_SNAPSHOT_HASH_MISMATCH',current_job=None,changed_sources=changed);return
+        if job.get('requires_standing_motion_jobs'):
+            valid,evidence=standing_motion_gate(job['requires_standing_motion_jobs'],state['completed'])
+            write(OUT/(job['id']+'_standing_motion_gate.json'),evidence)
+            if not valid:
+                state['completed'].append(dict(id=job['id'],status='DEFERRED_STANDING_TECHNICAL_PREREQUISITE',
+                                              reason=evidence,actual_updates=0,native_physics_steps=0))
+                save('ISOLATING_UNVERIFIED_STANDING_BRANCH',current_job=None);continue
         if job.get('requires_foundation_jobs'):
             valid,evidence=foundation_gate(job['requires_foundation_jobs'],state['completed'],
                 contact_evaluation_only=bool(job.get('contact_evaluation_readiness_only')))
@@ -286,7 +317,7 @@ def main():
         options['seed']=options.pop('seed_override',options['seed'])
         options['perturbation_n']=options.pop('perturbation_override',options['perturbation_n'])
         for key in ('num_envs','height','episode_s','perturbation_n','seed','checkpoint','updates','rollout','task','side','swept_width_m','robot_mass_scale','solver_position_iterations','solver_velocity_iterations','sim_velocity_scale','physics_dt','command_speed_scale','cloth_stand_off_m','initial_pose','arm_task','hand_speed_penalty','normal_hand_speed_penalty','velocity_tracking_weight','velocity_tracking_scale','upper_target_rate','upper_tracking_weight','upper_residual_bound','upper_exploration_std','actor_learning_rate','cloth_reward_version','motion_profile','upper_anchor_coef','foundation_bank','foundation_criteria','foundation_level','force_profile_offset','rgbd_config','foundation_contact','scene_config','diagnostic_revision','visual_validation','standing_test','standing_protocol'):
-            if key in options:
+            if key in options and options[key] is not None:
                 argv += ['--'+key.replace('_','-'),str(options[key])]
         if job['record']:
             argv.append('--record')

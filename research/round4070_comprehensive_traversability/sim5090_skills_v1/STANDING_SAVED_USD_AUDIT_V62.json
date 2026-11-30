@@ -1,0 +1,245 @@
+{
+  "rows": [
+    {
+      "id": "standing_v61_E4_left_fixed",
+      "source_sha256": "48a1ab47bc62d34b853138ba3dea5d9756e2b03311a2fd8d5ec7c6700a486c68",
+      "composition_opened": true,
+      "primitive_count": 301,
+      "native_physics_restarted": false,
+      "note": "Installed USD libraries only; remote ground decoration and preexisting IMU/D435 visual references emit composition warnings. Physical prim attributes are inspected, not a new dynamics run.",
+      "scene_id": "BI_C_LEFT_EDGE_FIXED",
+      "actual_wall_contract": null,
+      "cloth_attributes": {
+        "/World/Bimanual/sheet_00/Sheet": {
+          "omniphysics:vertexVelocityDamping": "0.05000000074505806",
+          "physics:collisionEnabled": "True"
+        }
+      }
+    },
+    {
+      "id": "standing_v61_E4_right_fixed",
+      "source_sha256": "10a27e5061ac9e8596586a93743c75f63573a50039274c9e7dca9fca34127e34",
+      "composition_opened": true,
+      "primitive_count": 301,
+      "native_physics_restarted": false,
+      "note": "Installed USD libraries only; remote ground decoration and preexisting IMU/D435 visual references emit composition warnings. Physical prim attributes are inspected, not a new dynamics run.",
+      "scene_id": "BI_C_RIGHT_EDGE_FIXED",
+      "actual_wall_contract": null,
+      "cloth_attributes": {
+        "/World/Bimanual/sheet_00/Sheet": {
+          "omniphysics:vertexVelocityDamping": "0.05000000074505806",
+          "physics:collisionEnabled": "True"
+        }
+      }
+    },
+    {
+      "id": "standing_v61_E4_rigid",
+      "source_sha256": "5faec7accfd08fe87291916420ea529f2daa194b6091b34491ecb55848a89db6",
+      "composition_opened": true,
+      "primitive_count": 169,
+      "native_physics_restarted": false,
+      "note": "Installed USD libraries only; remote ground decoration and preexisting IMU/D435 visual references emit composition warnings. Physical prim attributes are inspected, not a new dynamics run.",
+      "barrier_world_aabb": [
+        [
+          0.7000000290572643,
+          -0.5999999865889549,
+          2.2351741790771484e-08
+        ],
+        [
+          0.7400000281631947,
+          0.5999999865889549,
+          1.9999999776482582
+        ]
+      ],
+      "barrier_collision_attributes": {
+        "physics:collisionEnabled": true,
+        "physxCollision:contactOffset": 0.004999999888241291,
+        "physxCollision:restOffset": 0.0
+      },
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "actual_wall_contract": null,
+      "cloth_attributes": {}
+    },
+    {
+      "id": "standing_v61_E5_nowall_control",
+      "source_sha256": "2ded3542a54c46a4072d9b2c44c08dd404072480d180d5d5b177cb3b84c03ee7",
+      "composition_opened": true,
+      "primitive_count": 173,
+      "native_physics_restarted": false,
+      "note": "Installed USD libraries only; remote ground decoration and preexisting IMU/D435 visual references emit composition warnings. Physical prim attributes are inspected, not a new dynamics run.",
+      "scene_id": "BI_B_WALL_NOWALL",
+      "actual_wall_contract": null,
+      "cloth_attributes": {
+        "/World/Bimanual/sheet_00/Sheet": {
+          "omniphysics:vertexVelocityDamping": "0.05000000074505806",
+          "physics:collisionEnabled": "True"
+        }
+      }
+    },
+    {
+      "id": "standing_v61_E5_wall02",
+      "source_sha256": "24550f09bc4f3bc78364763911e99dd4ad792d005627956f5e1f59d2379d07de",
+      "composition_opened": true,
+      "primitive_count": 176,
+      "native_physics_restarted": false,
+      "note": "Installed USD libraries only; remote ground decoration and preexisting IMU/D435 visual references emit composition warnings. Physical prim attributes are inspected, not a new dynamics run.",
+      "barrier_world_aabb": [
+        [
+          0.7399999909102917,
+          -0.5999999865889549,
+          2.2351741790771484e-08
+        ],
+        [
+          0.779999990016222,
+          0.5999999865889549,
+          1.9999999776482582
+        ]
+      ],
+      "barrier_collision_attributes": {
+        "physics:collisionEnabled": true,
+        "physxCollision:contactOffset": 0.004999999888241291,
+        "physxCollision:restOffset": 0.0
+      },
+      "scene_id": "BI_B_WALL_02CM",
+      "actual_wall_contract": {
+        "bottom_z_m": 0.0,
+        "center_y_m": 0.0,
+        "fixed": true,
+        "height_m": 2.0,
+        "initial_gap_m": 0.02,
+        "thickness_m": 0.04,
+        "width_m": 1.2
+      },
+      "cloth_attributes": {
+        "/World/Bimanual/sheet_00/Sheet": {
+          "omniphysics:vertexVelocityDamping": "0.05000000074505806",
+          "physics:collisionEnabled": "True"
+        }
+      }
+    },
+    {
+      "id": "standing_v61_E5_wall04",
+      "source_sha256": "e30498d47b0f3e0501b6f3320f2a7022c8fd5c7db32abb032be8372044066919",
+      "composition_opened": true,
+      "primitive_count": 176,
+      "native_physics_restarted": false,
+      "note": "Installed USD libraries only; remote ground decoration and preexisting IMU/D435 visual references emit composition warnings. Physical prim attributes are inspected, not a new dynamics run.",
+      "barrier_world_aabb": [
+        [
+          0.7599999718368053,
+          -0.5999999865889549,
+          2.2351741790771484e-08
+        ],
+        [
+          0.7999999709427357,
+          0.5999999865889549,
+          1.9999999776482582
+        ]
+      ],
+      "barrier_collision_attributes": {
+        "physics:collisionEnabled": true,
+        "physxCollision:contactOffset": 0.004999999888241291,
+        "physxCollision:restOffset": 0.0
+      },
+      "scene_id": "BI_B_WALL_04CM",
+      "actual_wall_contract": {
+        "bottom_z_m": 0.0,
+        "center_y_m": 0.0,
+        "fixed": true,
+        "height_m": 2.0,
+        "initial_gap_m": 0.04,
+        "thickness_m": 0.04,
+        "width_m": 1.2
+      },
+      "cloth_attributes": {
+        "/World/Bimanual/sheet_00/Sheet": {
+          "omniphysics:vertexVelocityDamping": "0.05000000074505806",
+          "physics:collisionEnabled": "True"
+        }
+      }
+    },
+    {
+      "id": "standing_v61_E5_wall06",
+      "source_sha256": "d12fa98120298f0e33b272b78de695129b7a6e879d2725e8163236b1461249ae",
+      "composition_opened": true,
+      "primitive_count": 176,
+      "native_physics_restarted": false,
+      "note": "Installed USD libraries only; remote ground decoration and preexisting IMU/D435 visual references emit composition warnings. Physical prim attributes are inspected, not a new dynamics run.",
+      "barrier_world_aabb": [
+        [
+          0.7800000123679638,
+          -0.5999999865889549,
+          2.2351741790771484e-08
+        ],
+        [
+          0.8200000114738941,
+          0.5999999865889549,
+          1.9999999776482582
+        ]
+      ],
+      "barrier_collision_attributes": {
+        "physics:collisionEnabled": true,
+        "physxCollision:contactOffset": 0.004999999888241291,
+        "physxCollision:restOffset": 0.0
+      },
+      "scene_id": "BI_B_WALL_06CM",
+      "actual_wall_contract": {
+        "bottom_z_m": 0.0,
+        "center_y_m": 0.0,
+        "fixed": true,
+        "height_m": 2.0,
+        "initial_gap_m": 0.06,
+        "thickness_m": 0.04,
+        "width_m": 1.2
+      },
+      "cloth_attributes": {
+        "/World/Bimanual/sheet_00/Sheet": {
+          "omniphysics:vertexVelocityDamping": "0.05000000074505806",
+          "physics:collisionEnabled": "True"
+        }
+      }
+    },
+    {
+      "id": "standing_v61_E5_wall08",
+      "source_sha256": "d3d3faae6f563b111a669d8c77a7e6c8dc75f18627d9ae5919a00cf14b3bd496",
+      "composition_opened": true,
+      "primitive_count": 176,
+      "native_physics_restarted": false,
+      "note": "Installed USD libraries only; remote ground decoration and preexisting IMU/D435 visual references emit composition warnings. Physical prim attributes are inspected, not a new dynamics run.",
+      "barrier_world_aabb": [
+        [
+          0.7999999932944775,
+          -0.5999999865889549,
+          2.2351741790771484e-08
+        ],
+        [
+          0.8399999924004078,
+          0.5999999865889549,
+          1.9999999776482582
+        ]
+      ],
+      "barrier_collision_attributes": {
+        "physics:collisionEnabled": true,
+        "physxCollision:contactOffset": 0.004999999888241291,
+        "physxCollision:restOffset": 0.0
+      },
+      "scene_id": "BI_B_WALL_08CM",
+      "actual_wall_contract": {
+        "bottom_z_m": 0.0,
+        "center_y_m": 0.0,
+        "fixed": true,
+        "height_m": 2.0,
+        "initial_gap_m": 0.08,
+        "thickness_m": 0.04,
+        "width_m": 1.2
+      },
+      "cloth_attributes": {
+        "/World/Bimanual/sheet_00/Sheet": {
+          "omniphysics:vertexVelocityDamping": "0.05000000074505806",
+          "physics:collisionEnabled": "True"
+        }
+      }
+    }
+  ],
+  "scope": "Read-only local USD composition, zero Kit launches"
+}

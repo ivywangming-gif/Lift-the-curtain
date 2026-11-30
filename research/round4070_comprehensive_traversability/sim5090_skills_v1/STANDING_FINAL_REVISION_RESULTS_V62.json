@@ -1,0 +1,4249 @@
+{
+  "schema": "SIM5090_STANDING_FINAL_REVISION_ACTUAL_V62",
+  "utc": "2026-11-30T09:06:44.663482+00:00",
+  "starts": [
+    {
+      "id": "standing_v57_E1_baseline_pose_empty",
+      "run_config_sha256": "0d15ad22fcea24dcd4bdd98b7b43a9f77fd6840e417482231931935e9f9d5095",
+      "native_physics_steps": 0,
+      "classification": "PRESTEP_FAILURE"
+    },
+    {
+      "id": "standing_v57_E1_flexed_start_empty",
+      "run_config_sha256": "bdf8a45280161ec546451a7e6d64418d96f59499ca173e0d230aaab27fabb965",
+      "native_physics_steps": 0,
+      "classification": "PRESTEP_FAILURE"
+    },
+    {
+      "id": "standing_v57_E3_rgbd_tracked_dock",
+      "run_config_sha256": "20228e957cd65b6572e64b652b7a0b883735f8a2de7857a44114280fbba14a9b",
+      "native_physics_steps": 0,
+      "classification": "PRESTEP_FAILURE"
+    },
+    {
+      "id": "standing_v57_E4_empty_pair",
+      "run_config_sha256": "e1586b895fc85596a91bec28a8da6f3b091605e32b3a6f3c0a96dd8bd6e084d7",
+      "native_physics_steps": 0,
+      "classification": "PRESTEP_FAILURE"
+    },
+    {
+      "id": "standing_v57_E4_left_fixed",
+      "run_config_sha256": "1f0d4bc062b009e04688dba52c9cb4b61b4ba1689eab7f080d10578bbd346115",
+      "native_physics_steps": 0,
+      "classification": "PRESTEP_FAILURE"
+    },
+    {
+      "id": "standing_v57_E4_normal_curtain",
+      "run_config_sha256": "c2d256e7cb345d67e007d0f96532f3b267f4462e84a43f418424eba679a0c04e",
+      "native_physics_steps": 0,
+      "classification": "PRESTEP_FAILURE"
+    },
+    {
+      "id": "standing_v57_E4_right_fixed",
+      "run_config_sha256": "6600cb3b66f65489c711822209f97db39bdd71630c22ed9fee50329a52c04e30",
+      "native_physics_steps": 0,
+      "classification": "PRESTEP_FAILURE"
+    },
+    {
+      "id": "standing_v57_E4_rigid_board",
+      "run_config_sha256": "55cd7abe9d511dbeb9888f88b5dcffb4e0ffaf05456b24693a3148ccbd7b7d03",
+      "native_physics_steps": 0,
+      "classification": "PRESTEP_FAILURE"
+    },
+    {
+      "id": "standing_v57_E5_bi_b_wall_02cm",
+      "run_config_sha256": "f42eb733e74dfca4c72857aa7db88ad51dcda061d4c7786eff886b9f0b4750a3",
+      "native_physics_steps": 0,
+      "classification": "PRESTEP_FAILURE"
+    },
+    {
+      "id": "standing_v57_E5_bi_b_wall_04cm",
+      "run_config_sha256": "f265e45640ec7f57c8723c0f128053c91e900c6dd346c7983928540fb244cd96",
+      "native_physics_steps": 0,
+      "classification": "PRESTEP_FAILURE"
+    },
+    {
+      "id": "standing_v57_E5_bi_b_wall_06cm",
+      "run_config_sha256": "b922d3cc41cdbc9084110808dfc74b6e3bec02c36f7cd8b02eab37942123fedb",
+      "native_physics_steps": 0,
+      "classification": "PRESTEP_FAILURE"
+    },
+    {
+      "id": "standing_v57_E5_bi_b_wall_08cm",
+      "run_config_sha256": "978c765cf6b402589507d4080b473ace261f2869ff9d5568c9bd1420a4d2d930",
+      "native_physics_steps": 0,
+      "classification": "PRESTEP_FAILURE"
+    },
+    {
+      "id": "standing_v57_E5_bi_b_wall_nowall",
+      "run_config_sha256": "0123c4abc23843a2a2bf116adf32228db075d9f74ce04217e54d912a809a5118",
+      "native_physics_steps": 0,
+      "classification": "PRESTEP_FAILURE"
+    },
+    {
+      "id": "standing_v57_E5_nowall_repeat_seed7121",
+      "run_config_sha256": "f7e87d75942ef4cb7c3359e4cac53196ba2a5edfdda2dfda89b92da0c69fa392",
+      "native_physics_steps": 0,
+      "classification": "PRESTEP_FAILURE"
+    },
+    {
+      "id": "standing_v57_E5_wall02_repeat_seed7121",
+      "run_config_sha256": "60b52af7db2cd981b7cad614aa082e508ddcd816e5b188a661d5e0531e7bf59e",
+      "native_physics_steps": 0,
+      "classification": "PRESTEP_FAILURE"
+    },
+    {
+      "id": "standing_v58_E1_baseline_pose_empty",
+      "run_config_sha256": "ad26f5bdc51ec1f534de964efe617e949eab4bacc20e0e2ff73b640ba30f00d9",
+      "native_physics_steps": 0,
+      "classification": "PRESTEP_FAILURE"
+    },
+    {
+      "id": "standing_v58_E1_flexed_start_empty",
+      "run_config_sha256": "6f6c52e1a78e77ddefd3e00799b3a2d997d404cccfae2216a479567b111267f3",
+      "native_physics_steps": 0,
+      "classification": "PRESTEP_FAILURE"
+    },
+    {
+      "id": "standing_v58_E3_rgbd_tracked_dock",
+      "run_config_sha256": "0a60d3f8d3c26b7307d99042a627a25dd26e1000058f820f9f9ed8f430960ae1",
+      "native_physics_steps": 3461,
+      "classification": "PHYSICS_STEPPED"
+    },
+    {
+      "id": "standing_v58_E4_empty_pair",
+      "run_config_sha256": "cc1e9aefd3079e927ce3698fa50eeb529abb04ea9a4dd2360f4fe63e577840db",
+      "native_physics_steps": 0,
+      "classification": "PRESTEP_FAILURE"
+    },
+    {
+      "id": "standing_v58_E4_left_fixed",
+      "run_config_sha256": "4455bbed522fee79bc3f974ec8f98c8124c1f4f802d6d35c2931f4a5c4b01898",
+      "native_physics_steps": 1,
+      "classification": "PHYSICS_STEPPED"
+    },
+    {
+      "id": "standing_v58_E4_normal_curtain",
+      "run_config_sha256": "624ad92512416557b3bd18892839aeb177cdcace9c8f37110ad7b11c58511c73",
+      "native_physics_steps": 1,
+      "classification": "PHYSICS_STEPPED"
+    },
+    {
+      "id": "standing_v58_E4_rigid_board",
+      "run_config_sha256": "41e62e32db29990eb52541865fbccd8027b25145594b7a59fcd038461b27c9fa",
+      "native_physics_steps": 2,
+      "classification": "PHYSICS_STEPPED"
+    },
+    {
+      "id": "standing_v60_E1_baseline_empty",
+      "run_config_sha256": "08f9e0887f9b513be06bf9b96f695a778dcfb909214d528372ab988eccc448a0",
+      "native_physics_steps": 7600,
+      "classification": "PHYSICS_STEPPED"
+    },
+    {
+      "id": "standing_v60_E1_flexed_empty",
+      "run_config_sha256": "86f6259a401879cd374697fe07e78b7416c39de3c8cb2b3f9708bdaa9134dc46",
+      "native_physics_steps": 7600,
+      "classification": "PHYSICS_STEPPED"
+    },
+    {
+      "id": "standing_v61_E4_left_fixed",
+      "run_config_sha256": "55592217ca58a43249142650981f77e5389b6685ddad72c9af04991df81b7aa7",
+      "native_physics_steps": 3930,
+      "classification": "PHYSICS_STEPPED"
+    },
+    {
+      "id": "standing_v61_E4_right_fixed",
+      "run_config_sha256": "2d1a3bd3486cf15b077233593ca01f09c356d0856266629f60d597c63373dba1",
+      "native_physics_steps": 134,
+      "classification": "PHYSICS_STEPPED"
+    },
+    {
+      "id": "standing_v61_E4_rigid",
+      "run_config_sha256": "3d5831ab146555b3f9171a9080d1cf7591da7521813c29b449240863c01a00f6",
+      "native_physics_steps": 1122,
+      "classification": "PHYSICS_STEPPED"
+    },
+    {
+      "id": "standing_v61_E5_nowall_control",
+      "run_config_sha256": "6e480ad438a26119640c76354b467d81fc151d8dbe8c2f997493adaa581ae8d0",
+      "native_physics_steps": 7004,
+      "classification": "PHYSICS_STEPPED"
+    },
+    {
+      "id": "standing_v61_E5_wall02",
+      "run_config_sha256": "86347d3c474244c4eec006870d79980ab90baa9e4fbe741ab156cdad276048ec",
+      "native_physics_steps": 3,
+      "classification": "PHYSICS_STEPPED"
+    },
+    {
+      "id": "standing_v61_E5_wall04",
+      "run_config_sha256": "7c36e2c96423a05e80dd253f8179cce35c1a33419ad3f9fb554060ad7d0e10d5",
+      "native_physics_steps": 3215,
+      "classification": "PHYSICS_STEPPED"
+    },
+    {
+      "id": "standing_v61_E5_wall06",
+      "run_config_sha256": "2f730ffe994e151f7fad00c090102c90ef283c061c994e33c26e1ad8134b1855",
+      "native_physics_steps": 3538,
+      "classification": "PHYSICS_STEPPED"
+    },
+    {
+      "id": "standing_v61_E5_wall08",
+      "run_config_sha256": "7305e6ae6ad222d687a32718a23e088841a2d17e2b2d2594817fd08d4d6f70b9",
+      "native_physics_steps": 3820,
+      "classification": "PHYSICS_STEPPED"
+    }
+  ],
+  "counts": {
+    "new_process_attempts": 32,
+    "real_physics_runs": 14,
+    "zero_step_failures": 18,
+    "actual_native_physics_steps": 41431,
+    "motion_program_completions": 3,
+    "new_PPO_updates": 0
+  },
+  "rows": {
+    "standing_v58_E3_rgbd_tracked_dock": {
+      "id": "standing_v58_E3_rgbd_tracked_dock",
+      "task": "dock",
+      "native_physics_steps": 3461,
+      "motion_program_complete": false,
+      "physical_error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "classification": "PHYSICAL_PROTECTION_STOP",
+      "controlled_initial_stance": false,
+      "no_traversability_label_generated": true,
+      "start_height_command_m": 0.75,
+      "actual_phases": {
+        "approach": 3.305,
+        "settle": 14.0
+      },
+      "source": {
+        "run_config_sha256": "0a60d3f8d3c26b7307d99042a627a25dd26e1000058f820f9f9ed8f430960ae1",
+        "result_sha256": "c626c11c2327cff6159daa5158749d655b3cba8d0099f90efff2fdcdd173ba2d",
+        "trace_sha256": "afddde5e1febbb0123967e15a2000810260115c0d7c0119310abe10613bfce31",
+        "raw_index_sha256": "28527c76a27f6791a4c07f9aa0482927d426dd1b8ae820d4884678728febc05d",
+        "native_usd_sha256": "e70be398f1f6797a2421af9e7dc8dcf56841d2e632ec50de373947820ad56308",
+        "chunks": {
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v58_E3_rgbd_tracked_dock/proprio_200hz/chunk_00000.npz": {
+            "sha256": "6ee80060df372d9eb1beed714235808f155eea53f2b91f7208f2b2e60724e6e5",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v58_E3_rgbd_tracked_dock/proprio_200hz/chunk_00001.npz": {
+            "sha256": "dafe05a1be7222d6f27c606cc21d729cf9de0eb4f1940d68a8368712ce526807",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v58_E3_rgbd_tracked_dock/proprio_200hz/chunk_00002.npz": {
+            "sha256": "d7a91f2197c9867c7dd749964eddbd5f6690a9f07952e59afe4ff707a7ad3e7c",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v58_E3_rgbd_tracked_dock/proprio_200hz/chunk_00003.npz": {
+            "sha256": "3847a9c511ab49a30c63707db59a381bf81d4376c046d2ed2567616be8460209",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v58_E3_rgbd_tracked_dock/proprio_200hz/chunk_00004.npz": {
+            "sha256": "ad636bc546137b9d3a06627f7099f82312ac3dbdf68e26955827ee9184325e3f",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v58_E3_rgbd_tracked_dock/proprio_200hz/chunk_00005.npz": {
+            "sha256": "ff4975fb978a63e6674d8d5b85429c5260caad7ea8dfe740c412b5a0051202b1",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v58_E3_rgbd_tracked_dock/proprio_200hz/chunk_00006.npz": {
+            "sha256": "f21aa4eebc7ea70d07c420313f3161da793f7b5ad94785db1f1406c0617ee2bb",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v58_E3_rgbd_tracked_dock/proprio_200hz/chunk_00007.npz": {
+            "sha256": "a549b1526e1668057994e4f79d3f600240843f0bfea0efed7a81f16ddf1d5c13",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v58_E3_rgbd_tracked_dock/proprio_200hz/chunk_00008.npz": {
+            "sha256": "135f07a55851113192926acd38d40fb4e7139153ad7985a4776e21c910cc4cd9",
+            "verified": true
+          }
+        },
+        "initial_pose_sha256": "5d093ee2f3021f5afcdb5ce20b01066d5b97b635258586379778f9e78190604f",
+        "protocol_sha256": "a0290b3414594ae6bf300c4cacd4c213ddd91e61f77739d7ed5d4d3fe6c811b0"
+      },
+      "actual_timestamps_continuous_200hz": true,
+      "failure_exact": {
+        "time_s": 17.305,
+        "phase": "approach",
+        "hand": 0,
+        "hand_surface_max_abs_x_speed_mps": [
+          0.3174605965614319,
+          0.24750728905200958
+        ],
+        "hand_surface_max_speed_mps": [
+          0.35259920358657837,
+          0.3278172016143799
+        ],
+        "root_state": [
+          0.14895929396152496,
+          -0.10570544004440308,
+          0.7488205432891846,
+          0.998703122138977,
+          0.017702914774417877,
+          -0.012680104933679104,
+          -0.04602069407701492,
+          0.23840071260929108,
+          -0.13362173736095428,
+          0.017366668209433556,
+          -0.055672936141490936,
+          0.04147699475288391,
+          0.48656150698661804
+        ]
+      },
+      "board_contact_records": 0,
+      "resource_peak": {
+        "gpu_mib": 12370,
+        "rss_mib": 7779.99609375,
+        "available_ram_mib": 25964.33984375,
+        "disk_gib": 875.4191246032715
+      },
+      "envelope_10hz": {
+        "sample_hz": 10,
+        "scope": "Observed extend phase, otherwise recorded initialization only; not continuous-time certification",
+        "limiting_nonhand_part": "left_wrist_yaw_link",
+        "min_nonhand_plane_gap_m": 0.20924412207044873,
+        "min_knee_plane_gap_m": 0.3467293711304706,
+        "min_each_hand_lead_over_nonhand_m": [
+          0.056307905839666036,
+          -0.023047959624232006
+        ]
+      },
+      "phase_metrics": {
+        "approach": {
+          "fixed_tip_delta_x_each_m": [
+            0.6115881204605103,
+            0.6192258596420288
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            -0.14877855777740479,
+            -0.19876301288604736
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            0.760366678237915,
+            0.8179888725280762
+          ],
+          "pelvis_delta_m": [
+            0.6334871053695679,
+            -0.1077360063791275,
+            -0.0002765655517578125
+          ],
+          "pelvis_mean_m": 0.7458810210227966,
+          "knee_mean_rad": [
+            0.9078638553619385,
+            0.9318773150444031
+          ],
+          "palm_gap_mean_m": 0.411471426486969,
+          "tracking_rms_each_rad": [
+            0.0370108038187027,
+            0.03860306739807129
+          ],
+          "effort_peak_each_fraction": [
+            0.2920805811882019,
+            0.30448323488235474
+          ]
+        },
+        "settle": {
+          "fixed_tip_delta_x_each_m": [
+            -0.0643998458981514,
+            -0.08328893780708313
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            -0.6904821395874023,
+            -0.7346709966659546
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            0.6959570050239563,
+            0.7346884608268738
+          ],
+          "pelvis_delta_m": [
+            -0.004551529884338379,
+            0.0019904403015971184,
+            -0.005946099758148193
+          ],
+          "pelvis_mean_m": 0.7459852695465088,
+          "knee_mean_rad": [
+            0.7374810576438904,
+            0.7629209756851196
+          ],
+          "palm_gap_mean_m": 0.41530343890190125,
+          "tracking_rms_each_rad": [
+            0.03679519519209862,
+            0.037336282432079315
+          ],
+          "effort_peak_each_fraction": [
+            0.22857992351055145,
+            0.22741390764713287
+          ]
+        }
+      },
+      "failure_window_500ms": {
+        "tracking_peak_each_rad": [
+          0.05160131677985191,
+          0.0464533194899559
+        ],
+        "effort_peak_each_fraction": [
+          0.27820026874542236,
+          0.2915746569633484
+        ],
+        "actor_max_step": 1.488757610321045,
+        "reference_max_step_rad": 0.0,
+        "pd_target_max_step_rad": 0.005000002682209015
+      },
+      "cloth_motion_10hz": {
+        "recorded_samples": 173,
+        "first_time_s": 0.1,
+        "last_time_s": 17.3,
+        "max_node_delta_from_preprobe_m": 0.00018313623149879277,
+        "max_node_x_delta_from_preprobe_m": 0.0,
+        "nearest_recorded_node_to_fixed_tip_each_m": [
+          0.1531984806060791,
+          0.2023487538099289
+        ],
+        "preprobe_baseline_available": true,
+        "limitations": "Node distances are sampled/coarse, not exact surface clearance or causal proof of contact. Runs ending before13.9s lack a true preprobe baseline.",
+        "sha256": "b197a470977e91dd3fd65bec027657c52aca793159ab9e75bca9c6dd54bbf066"
+      },
+      "cloth_guard": {
+        "schema": "SIM5090_V4_ONLINE_NATIVE_CLOTH_GUARD_V1",
+        "library_sha256": "8baeec922acf936d16ece36d3a931788c976aa39a294b96d4cbe0518ce75bcd9",
+        "strict_tolerance_m": 0.005,
+        "counts": {
+          "checked_samples": 3461,
+          "narrow_phase_tests": 0
+        },
+        "failures": [],
+        "scope": "Sampled safety check, not continuous-time certification or a traversability label"
+      }
+    },
+    "standing_v58_E4_left_fixed": {
+      "id": "standing_v58_E4_left_fixed",
+      "task": "contact",
+      "native_physics_steps": 1,
+      "motion_program_complete": false,
+      "physical_error": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+      "classification": "PHYSICAL_PROTECTION_STOP",
+      "controlled_initial_stance": true,
+      "no_traversability_label_generated": true,
+      "start_height_command_m": 0.75,
+      "actual_phases": {
+        "settle": 0.005
+      },
+      "source": {
+        "run_config_sha256": "4455bbed522fee79bc3f974ec8f98c8124c1f4f802d6d35c2931f4a5c4b01898",
+        "result_sha256": "430aa3e8c4d11aea1f34e5e4de1506eaebd40a04571326e083cf58447dc87f0c",
+        "trace_sha256": "3c064145436a3f63c430442bd052b8423ee4068116eca14bafb4888875cc0d26",
+        "raw_index_sha256": "ae9a3b00b1a980cadb51bf6f902b4aa281abc28aded7f8b290e87c99d4123729",
+        "native_usd_sha256": "48a1ab47bc62d34b853138ba3dea5d9756e2b03311a2fd8d5ec7c6700a486c68",
+        "chunks": {
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v58_E4_left_fixed/proprio_200hz/chunk_00000.npz": {
+            "sha256": "847c5d17c4f4e8be1833f56889b11aea21c4b7a4c02b0d36cdf504d71106e1b5",
+            "verified": true
+          }
+        },
+        "initial_pose_sha256": "5d093ee2f3021f5afcdb5ce20b01066d5b97b635258586379778f9e78190604f",
+        "protocol_sha256": "3386a282088e01cc46efcb7eb4b800b18ab6de3377ec3e2f9891fc6f473e97cd"
+      },
+      "actual_timestamps_continuous_200hz": true,
+      "failure_exact": {
+        "time_s": 0.005,
+        "phase": "settle",
+        "hand": null,
+        "hand_surface_max_abs_x_speed_mps": [
+          0.03334441035985947,
+          0.1328302025794983
+        ],
+        "hand_surface_max_speed_mps": [
+          0.04660698026418686,
+          0.20582464337348938
+        ],
+        "root_state": [
+          0.2799990475177765,
+          -4.1012128349393606e-05,
+          0.7550143003463745,
+          0.9987796545028687,
+          0.0018548787338659167,
+          0.02439451403915882,
+          -0.042903125286102295,
+          -0.0002908104797825217,
+          0.007845362648367882,
+          -0.00738346204161644,
+          0.10908596962690353,
+          0.06514409184455872,
+          -0.10662238299846649
+        ]
+      },
+      "board_contact_records": 0,
+      "resource_peak": {
+        "gpu_mib": 6371,
+        "rss_mib": 6421.98828125,
+        "available_ram_mib": 26108.36328125,
+        "disk_gib": 875.1646156311035
+      },
+      "envelope_10hz": {
+        "sample_hz": 10,
+        "scope": "Observed extend phase, otherwise recorded initialization only; not continuous-time certification",
+        "limiting_nonhand_part": "left_wrist_yaw_link",
+        "min_nonhand_plane_gap_m": 0.04497547985055639,
+        "min_knee_plane_gap_m": 0.2363476210737243,
+        "min_each_hand_lead_over_nonhand_m": [
+          0.10980303233976807,
+          0.07049723302685407
+        ]
+      },
+      "phase_metrics": {
+        "settle": {
+          "fixed_tip_delta_x_each_m": [
+            0.0,
+            0.0
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            0.064827561378479,
+            0.02552175521850586
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            -0.064827561378479,
+            -0.02552175521850586
+          ],
+          "pelvis_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pelvis_mean_m": 0.7550143003463745,
+          "knee_mean_rad": [
+            0.6546182036399841,
+            0.6858124136924744
+          ],
+          "palm_gap_mean_m": 0.4036991000175476,
+          "tracking_rms_each_rad": [
+            0.04058288410305977,
+            0.041784174740314484
+          ],
+          "effort_peak_each_fraction": [
+            0.18253369629383087,
+            0.18358156085014343
+          ]
+        }
+      }
+    },
+    "standing_v58_E4_normal_curtain": {
+      "id": "standing_v58_E4_normal_curtain",
+      "task": "contact",
+      "native_physics_steps": 1,
+      "motion_program_complete": false,
+      "physical_error": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+      "classification": "PHYSICAL_PROTECTION_STOP",
+      "controlled_initial_stance": true,
+      "no_traversability_label_generated": true,
+      "start_height_command_m": 0.75,
+      "actual_phases": {
+        "settle": 0.005
+      },
+      "source": {
+        "run_config_sha256": "624ad92512416557b3bd18892839aeb177cdcace9c8f37110ad7b11c58511c73",
+        "result_sha256": "c107437dbb6d8ba5c56d841fbee95120e9fd386894d68632199be4c6ffe05e40",
+        "trace_sha256": "d39532b608c553f81d0ed8bf052cb296f01b5fe74a16f02c956afc0e8b5c9033",
+        "raw_index_sha256": "d8da1abb350fccd17b57899522ed67f48777e84b9bf934607a330d9fb025f42d",
+        "native_usd_sha256": "45f18d9abd0dc7ff7a807d497efd925181ec13a9e26885587497e80d844eb692",
+        "chunks": {
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v58_E4_normal_curtain/proprio_200hz/chunk_00000.npz": {
+            "sha256": "3b0a2d1b695730fb5825e6bc67af6dd1b0df73b56824caad892ce96e30cb8777",
+            "verified": true
+          }
+        },
+        "initial_pose_sha256": "5d093ee2f3021f5afcdb5ce20b01066d5b97b635258586379778f9e78190604f",
+        "protocol_sha256": "3386a282088e01cc46efcb7eb4b800b18ab6de3377ec3e2f9891fc6f473e97cd"
+      },
+      "actual_timestamps_continuous_200hz": true,
+      "failure_exact": {
+        "time_s": 0.005,
+        "phase": "settle",
+        "hand": null,
+        "hand_surface_max_abs_x_speed_mps": [
+          0.025519579648971558,
+          0.15560638904571533
+        ],
+        "hand_surface_max_speed_mps": [
+          0.03972871974110603,
+          0.23705385625362396
+        ],
+        "root_state": [
+          0.28000664710998535,
+          4.069352871738374e-05,
+          0.755005955696106,
+          0.9987670183181763,
+          0.0013191013131290674,
+          0.024335620924830437,
+          -0.04324888065457344,
+          -0.00737400446087122,
+          -0.0015837306855246425,
+          -0.004865387920290232,
+          0.035145822912454605,
+          0.10070981085300446,
+          -0.040002647787332535
+        ]
+      },
+      "board_contact_records": 0,
+      "resource_peak": {
+        "gpu_mib": 6371,
+        "rss_mib": 6455.3046875,
+        "available_ram_mib": 26090.8359375,
+        "disk_gib": 875.1668663024902
+      },
+      "envelope_10hz": {
+        "sample_hz": 10,
+        "scope": "Observed extend phase, otherwise recorded initialization only; not continuous-time certification",
+        "limiting_nonhand_part": "left_wrist_yaw_link",
+        "min_nonhand_plane_gap_m": 0.04527255807675368,
+        "min_knee_plane_gap_m": 0.23583731500288746,
+        "min_each_hand_lead_over_nonhand_m": [
+          0.10992482842722784,
+          0.06981837616198172
+        ]
+      },
+      "phase_metrics": {
+        "settle": {
+          "fixed_tip_delta_x_each_m": [
+            0.0,
+            0.0
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            0.0646522045135498,
+            0.024545788764953613
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            -0.0646522045135498,
+            -0.024545788764953613
+          ],
+          "pelvis_delta_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pelvis_mean_m": 0.755005955696106,
+          "knee_mean_rad": [
+            0.6552256345748901,
+            0.6845734119415283
+          ],
+          "palm_gap_mean_m": 0.40452420711517334,
+          "tracking_rms_each_rad": [
+            0.041533101350069046,
+            0.0414583757519722
+          ],
+          "effort_peak_each_fraction": [
+            0.18577037751674652,
+            0.1866777092218399
+          ]
+        }
+      }
+    },
+    "standing_v58_E4_rigid_board": {
+      "id": "standing_v58_E4_rigid_board",
+      "task": "contact",
+      "native_physics_steps": 2,
+      "motion_program_complete": false,
+      "physical_error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "classification": "PHYSICAL_PROTECTION_STOP",
+      "controlled_initial_stance": true,
+      "no_traversability_label_generated": true,
+      "start_height_command_m": 0.75,
+      "actual_phases": {
+        "settle": 0.01
+      },
+      "source": {
+        "run_config_sha256": "41e62e32db29990eb52541865fbccd8027b25145594b7a59fcd038461b27c9fa",
+        "result_sha256": "27ab636161491ca916df14334f93000bb9dc9627902d4a1b0a14c6d4cce0e70a",
+        "trace_sha256": "9179f3c0a6fdacaa65fd8386137e8d684e12b8b98e3be67e38c3fb30776a9942",
+        "raw_index_sha256": "7d8bfc18e05625821f5e8d2252fd18131ff296347f7993805b130f7cc7718e01",
+        "native_usd_sha256": "5faec7accfd08fe87291916420ea529f2daa194b6091b34491ecb55848a89db6",
+        "chunks": {
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v58_E4_rigid_board/proprio_200hz/chunk_00000.npz": {
+            "sha256": "fa2193eb86f2bdc96230ced1f3b7ba40a38ed1026b36a27007a528e84a91117a",
+            "verified": true
+          }
+        },
+        "initial_pose_sha256": "5d093ee2f3021f5afcdb5ce20b01066d5b97b635258586379778f9e78190604f",
+        "protocol_sha256": "3386a282088e01cc46efcb7eb4b800b18ab6de3377ec3e2f9891fc6f473e97cd"
+      },
+      "actual_timestamps_continuous_200hz": true,
+      "failure_exact": {
+        "time_s": 0.01,
+        "phase": "settle",
+        "hand": 1,
+        "hand_surface_max_abs_x_speed_mps": [
+          0.12416402995586395,
+          0.24356353282928467
+        ],
+        "hand_surface_max_speed_mps": [
+          0.3036882281303406,
+          0.5098767876625061
+        ],
+        "root_state": [
+          0.2797001600265503,
+          7.176710641942918e-05,
+          0.7548847198486328,
+          0.9987770318984985,
+          0.0013585970737040043,
+          0.023458855226635933,
+          -0.043500784784555435,
+          -0.04023464396595955,
+          0.00794084370136261,
+          -0.03371012583374977,
+          0.003136079991236329,
+          -0.2526138126850128,
+          -0.12280625849962234
+        ]
+      },
+      "board_contact_records": 0,
+      "resource_peak": {
+        "gpu_mib": 5527,
+        "rss_mib": 6417.59765625,
+        "available_ram_mib": 26038.33203125,
+        "disk_gib": 875.165828704834
+      },
+      "envelope_10hz": {
+        "sample_hz": 10,
+        "scope": "Observed extend phase, otherwise recorded initialization only; not continuous-time certification",
+        "limiting_nonhand_part": "left_wrist_yaw_link",
+        "min_nonhand_plane_gap_m": 0.047184082489127865,
+        "min_knee_plane_gap_m": 0.23587050771780688,
+        "min_each_hand_lead_over_nonhand_m": [
+          0.10964835030119002,
+          0.06968861440586571
+        ]
+      },
+      "phase_metrics": {
+        "settle": {
+          "fixed_tip_delta_x_each_m": [
+            -0.0022716522216796875,
+            -0.002353489398956299
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            0.062464237213134766,
+            0.02250450849533081
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            -0.062464237213134766,
+            -0.02250450849533081
+          ],
+          "pelvis_delta_m": [
+            -0.0002339184284210205,
+            2.555461833253503e-05,
+            -0.00016415119171142578
+          ],
+          "pelvis_mean_m": 0.7549667954444885,
+          "knee_mean_rad": [
+            0.6556510925292969,
+            0.6850883960723877
+          ],
+          "palm_gap_mean_m": 0.40540051460266113,
+          "tracking_rms_each_rad": [
+            0.044422123581171036,
+            0.0449981614947319
+          ],
+          "effort_peak_each_fraction": [
+            0.2835097014904022,
+            0.2636805772781372
+          ]
+        }
+      }
+    },
+    "standing_v60_E1_baseline_empty": {
+      "id": "standing_v60_E1_baseline_empty",
+      "task": "reach",
+      "native_physics_steps": 7600,
+      "motion_program_complete": true,
+      "physical_error": null,
+      "classification": "MOTION_PROGRAM_COMPLETE_NOT_STAGE_CERTIFICATION",
+      "controlled_initial_stance": false,
+      "no_traversability_label_generated": true,
+      "start_height_command_m": 0.75,
+      "actual_phases": {
+        "extend": 8.0,
+        "hold": 3.0,
+        "recovered": 5.0,
+        "retract": 8.0,
+        "settle": 14.0
+      },
+      "source": {
+        "run_config_sha256": "08f9e0887f9b513be06bf9b96f695a778dcfb909214d528372ab988eccc448a0",
+        "result_sha256": "f63a545be7e27bc86fc0008ffccc331c4fef1ff62a49bd954b856bcb819382fc",
+        "trace_sha256": "6f901cb1fd2491a27a9bff6777a0db5318d6f226cb4b0d62d62ff6420c85823f",
+        "raw_index_sha256": "04d63c281cf5c208f20446cd674631ba9d0e4089d73610bbf35a71933296ba4b",
+        "native_usd_sha256": "5361efdb80b6bcd376f03ca30e7dc1d8a7fec34b668afa260d3b3eb87959cb7c",
+        "chunks": {
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_baseline_empty/proprio_200hz/chunk_00000.npz": {
+            "sha256": "6c2a2c6d756beafb13f7752c8d931311d3110b0ebe9e9502c62d7916b33d681f",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_baseline_empty/proprio_200hz/chunk_00001.npz": {
+            "sha256": "faf6a819654a490a99e37e92a33a221a9a30a39ec2f18d1e17c9a5e1e3b41a0c",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_baseline_empty/proprio_200hz/chunk_00002.npz": {
+            "sha256": "17a4144773d4c1f4166817808918b7a1362841fa740f3e1853e52a0c9cf9c6f4",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_baseline_empty/proprio_200hz/chunk_00003.npz": {
+            "sha256": "904297e3f38d565e43e426858c944430715cf8407630bef14c778bbe44315acc",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_baseline_empty/proprio_200hz/chunk_00004.npz": {
+            "sha256": "72620dfd7824f88fa71ba2c698b134ed6670bbd7a61e44b033ae95534016423e",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_baseline_empty/proprio_200hz/chunk_00005.npz": {
+            "sha256": "9b1d4238852fa86c66a6943695a45892c4e20787dfd2e152b9c9334ccf4a8b50",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_baseline_empty/proprio_200hz/chunk_00006.npz": {
+            "sha256": "1469f1f054c61979e3199556a5ee83168fe4a233041fc908800996bae4ac3796",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_baseline_empty/proprio_200hz/chunk_00007.npz": {
+            "sha256": "e596336186563b9b82b89e9738c68cc98ed8c5806ff0fce0ce9cf5e3bbe9d890",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_baseline_empty/proprio_200hz/chunk_00008.npz": {
+            "sha256": "8bc284eee5cc47ebaf695bcae0fe8876956b75f2b8aff9f4be21540b9cfb32f4",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_baseline_empty/proprio_200hz/chunk_00009.npz": {
+            "sha256": "ad6842cd70c4a1a2eae0229d43429f98f3ddfd1ff32c1f27caaddacc30f54ff3",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_baseline_empty/proprio_200hz/chunk_00010.npz": {
+            "sha256": "edb70031c6ae7310b7965b6c15768f569c58190fafe1264d6ae865a15a7bdf15",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_baseline_empty/proprio_200hz/chunk_00011.npz": {
+            "sha256": "598ab6804a663ae311743052b3fc9084c0e60100c573c27475b886af2f7b2d12",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_baseline_empty/proprio_200hz/chunk_00012.npz": {
+            "sha256": "420c64f55c15402804fbc7c9fdb678ca39eb183e68c192cea16e7a61110d0de9",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_baseline_empty/proprio_200hz/chunk_00013.npz": {
+            "sha256": "7a98a88b01a06ba891e93a3c2643e82fd1adaac98d1e9de1d9129f682e2ff101",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_baseline_empty/proprio_200hz/chunk_00014.npz": {
+            "sha256": "7a2837d94ee81975b998da09d4468a4632196208ba0082f4afaeef64568f852c",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_baseline_empty/proprio_200hz/chunk_00015.npz": {
+            "sha256": "0a36d0d5ee98c3e3768b378bc4059b7c62b99b4fba63d58925276c430c1d8b7c",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_baseline_empty/proprio_200hz/chunk_00016.npz": {
+            "sha256": "d41dd13c037c21984258eed90efa6e6069bdca8a94fd7670d4bb258cb0bf0f53",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_baseline_empty/proprio_200hz/chunk_00017.npz": {
+            "sha256": "f150c34c8d47d3155411af9a845ae9f9e850fcc62b09c621f7fe21f616e4c350",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_baseline_empty/proprio_200hz/chunk_00018.npz": {
+            "sha256": "35c88da4bb272efac4ac44f39892306eebe52280f02d71e8bd82b5bb8f181f20",
+            "verified": true
+          }
+        },
+        "initial_pose_sha256": "5d093ee2f3021f5afcdb5ce20b01066d5b97b635258586379778f9e78190604f",
+        "protocol_sha256": "5230549acf004867b68c98f985e4d499a53bbb7e0bc16401eae79f7d6ae74cc1"
+      },
+      "actual_timestamps_continuous_200hz": true,
+      "failure_exact": {
+        "time_s": null,
+        "phase": null,
+        "hand": null,
+        "hand_surface_max_abs_x_speed_mps": null,
+        "hand_surface_max_speed_mps": null,
+        "root_state": null
+      },
+      "board_contact_records": 0,
+      "resource_peak": {
+        "gpu_mib": 4015,
+        "rss_mib": 3722.296875,
+        "available_ram_mib": 29235.6171875,
+        "disk_gib": 875.1931114196777
+      },
+      "envelope_10hz": {
+        "sample_hz": 10,
+        "scope": "Observed extend phase, otherwise recorded initialization only; not continuous-time certification",
+        "limiting_nonhand_part": "left_wrist_yaw_link",
+        "min_nonhand_plane_gap_m": 0.008715264372549658,
+        "min_knee_plane_gap_m": 0.2267299848090778,
+        "min_each_hand_lead_over_nonhand_m": [
+          0.07385872236424063,
+          0.02575694301310738
+        ]
+      },
+      "phase_metrics": {
+        "extend": {
+          "fixed_tip_delta_x_each_m": [
+            0.09961569309234619,
+            0.1069636344909668
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            0.11107844114303589,
+            0.060804665088653564
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            8.940696716308594e-06,
+            0.0481107234954834
+          ],
+          "pelvis_delta_m": [
+            -0.021279335021972656,
+            0.002766018034890294,
+            0.002451658248901367
+          ],
+          "pelvis_mean_m": 0.750227689743042,
+          "knee_mean_rad": [
+            0.6901770234107971,
+            0.7250515222549438
+          ],
+          "palm_gap_mean_m": 0.43498221039772034,
+          "tracking_rms_each_rad": [
+            0.04138911888003349,
+            0.04216727241873741
+          ],
+          "effort_peak_each_fraction": [
+            0.2527924180030823,
+            0.2567765712738037
+          ]
+        },
+        "hold": {
+          "fixed_tip_delta_x_each_m": [
+            -0.00024360418319702148,
+            -0.00019091367721557617
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            0.09958773851394653,
+            0.058841824531555176
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            -0.09958773851394653,
+            -0.058841824531555176
+          ],
+          "pelvis_delta_m": [
+            0.0013211965560913086,
+            -0.0002700621262192726,
+            -0.0001799464225769043
+          ],
+          "pelvis_mean_m": 0.7513230443000793,
+          "knee_mean_rad": [
+            0.6710370779037476,
+            0.7145968079566956
+          ],
+          "palm_gap_mean_m": 0.3991706967353821,
+          "tracking_rms_each_rad": [
+            0.04907165467739105,
+            0.04865678772330284
+          ],
+          "effort_peak_each_fraction": [
+            0.2502635717391968,
+            0.25228291749954224
+          ]
+        },
+        "recovered": {
+          "fixed_tip_delta_x_each_m": [
+            0.0004985928535461426,
+            0.0003458261489868164
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            -7.164478302001953e-05,
+            -0.0481950044631958
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            0.0006009340286254883,
+            0.04855823516845703
+          ],
+          "pelvis_delta_m": [
+            0.00035059452056884766,
+            -3.528909292072058e-05,
+            -2.294778823852539e-05
+          ],
+          "pelvis_mean_m": 0.7490237355232239,
+          "knee_mean_rad": [
+            0.7139657735824585,
+            0.7379196286201477
+          ],
+          "palm_gap_mean_m": 0.4032474756240845,
+          "tracking_rms_each_rad": [
+            0.0323406457901001,
+            0.033729977905750275
+          ],
+          "effort_peak_each_fraction": [
+            0.17857463657855988,
+            0.17634916305541992
+          ]
+        },
+        "retract": {
+          "fixed_tip_delta_x_each_m": [
+            -0.09994858503341675,
+            -0.10721296072006226
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            0.10793405771255493,
+            0.0586506724357605
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            -0.09934335947036743,
+            -0.0586506724357605
+          ],
+          "pelvis_delta_m": [
+            0.019511401653289795,
+            -0.00244968943297863,
+            -0.002246260643005371
+          ],
+          "pelvis_mean_m": 0.7505027651786804,
+          "knee_mean_rad": [
+            0.686636209487915,
+            0.7232629656791687
+          ],
+          "palm_gap_mean_m": 0.4372044503688812,
+          "tracking_rms_each_rad": [
+            0.0444401390850544,
+            0.04525405541062355
+          ],
+          "effort_peak_each_fraction": [
+            0.2503320574760437,
+            0.2524513900279999
+          ]
+        },
+        "settle": {
+          "fixed_tip_delta_x_each_m": [
+            -0.06481289863586426,
+            -0.07328462600708008
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            0.06915289163589478,
+            0.025175869464874268
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            -0.0648038387298584,
+            -0.025173842906951904
+          ],
+          "pelvis_delta_m": [
+            -0.0026227235794067383,
+            0.0012236619368195534,
+            -0.005986154079437256
+          ],
+          "pelvis_mean_m": 0.7455343008041382,
+          "knee_mean_rad": [
+            0.7418793439865112,
+            0.7669735550880432
+          ],
+          "palm_gap_mean_m": 0.4102157950401306,
+          "tracking_rms_each_rad": [
+            0.035303033888339996,
+            0.036415547132492065
+          ],
+          "effort_peak_each_fraction": [
+            0.2313288450241089,
+            0.22948400676250458
+          ]
+        }
+      },
+      "failure_window_500ms": {
+        "tracking_peak_each_rad": [
+          0.03234349936246872,
+          0.0337333008646965
+        ],
+        "effort_peak_each_fraction": [
+          0.17833858728408813,
+          0.17617036402225494
+        ],
+        "actor_max_step": 0.00020265579223632812,
+        "reference_max_step_rad": 0.0,
+        "pd_target_max_step_rad": 6.794929504394531e-06
+      }
+    },
+    "standing_v60_E1_flexed_empty": {
+      "id": "standing_v60_E1_flexed_empty",
+      "task": "reach",
+      "native_physics_steps": 7600,
+      "motion_program_complete": true,
+      "physical_error": null,
+      "classification": "MOTION_PROGRAM_COMPLETE_NOT_STAGE_CERTIFICATION",
+      "controlled_initial_stance": false,
+      "no_traversability_label_generated": true,
+      "start_height_command_m": 0.75,
+      "actual_phases": {
+        "extend": 8.0,
+        "hold": 3.0,
+        "recovered": 5.0,
+        "retract": 8.0,
+        "settle": 14.0
+      },
+      "source": {
+        "run_config_sha256": "86f6259a401879cd374697fe07e78b7416c39de3c8cb2b3f9708bdaa9134dc46",
+        "result_sha256": "f63a545be7e27bc86fc0008ffccc331c4fef1ff62a49bd954b856bcb819382fc",
+        "trace_sha256": "05fdbf8e3c64f4fce5515ab8c6bf3e2c69b51818cc50779c00b0a46effeab25b",
+        "raw_index_sha256": "1e941354c7a98d1e14023e0fdac3742c17b0bea538c46221af024178bd573716",
+        "native_usd_sha256": "5361efdb80b6bcd376f03ca30e7dc1d8a7fec34b668afa260d3b3eb87959cb7c",
+        "chunks": {
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_flexed_empty/proprio_200hz/chunk_00000.npz": {
+            "sha256": "18ce8189882c6d95517ac53cf74ae0244e6bd10d0cfb6968847521733be79a37",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_flexed_empty/proprio_200hz/chunk_00001.npz": {
+            "sha256": "5a818d93bac22e7490499e8ed59c71d6cfeb90dfe44ea062b55c82c54320e67a",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_flexed_empty/proprio_200hz/chunk_00002.npz": {
+            "sha256": "84f396a22dda93f10d0d2c644e4a37696b8f2860fae60cf84b35f02160822902",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_flexed_empty/proprio_200hz/chunk_00003.npz": {
+            "sha256": "ebaef9eb3c556aa1931042008642b11e746b051a348270fa5a14225cb6b2a4b3",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_flexed_empty/proprio_200hz/chunk_00004.npz": {
+            "sha256": "d7d7aa8975ccf5bd46d24fc5b7cda6a24b4ffa2a21930105068f80bb9d800d9b",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_flexed_empty/proprio_200hz/chunk_00005.npz": {
+            "sha256": "e1c112d454bd24b368b95f4521e87675afbb2126c46c3e28ef5b3563d8c2c79e",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_flexed_empty/proprio_200hz/chunk_00006.npz": {
+            "sha256": "a845017cfcc70698aaf51d20a9cde94acb4fad61c7fa17a0e31857d096bcd5a8",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_flexed_empty/proprio_200hz/chunk_00007.npz": {
+            "sha256": "37488a424653d008d2438715e61e5650f1476ca4088660cb20c8cb1a71cef96a",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_flexed_empty/proprio_200hz/chunk_00008.npz": {
+            "sha256": "87a77f5a2b045e1bcfde58eff2123a828a48d0fccb2ca5383817c9a610507808",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_flexed_empty/proprio_200hz/chunk_00009.npz": {
+            "sha256": "c4f7ba0647617dcb160172abbd160bdf4aa1d17efa8e16834e6d6e0858c7f01d",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_flexed_empty/proprio_200hz/chunk_00010.npz": {
+            "sha256": "20f43000107c237d58df72e86bc6e824fbee0c412275d42afd393578087e3ea9",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_flexed_empty/proprio_200hz/chunk_00011.npz": {
+            "sha256": "a6cfb016424486e21cfefad49b6c2e65f6efc7b115c42b90772ef0f4b97dc48c",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_flexed_empty/proprio_200hz/chunk_00012.npz": {
+            "sha256": "1431c76141b1f4d5330d11ecaff6e7deee45e7088c1a9638be993b88e5e602ec",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_flexed_empty/proprio_200hz/chunk_00013.npz": {
+            "sha256": "b748ab4ab38050ae90935995527aebec03e7f2cf451898c6c49ab641d14d8d0b",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_flexed_empty/proprio_200hz/chunk_00014.npz": {
+            "sha256": "ff9022390045619071ce694191305affe512dcec499373c13982d6f1a07832a2",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_flexed_empty/proprio_200hz/chunk_00015.npz": {
+            "sha256": "4567767eebc51a00611d0d96d547fa49bc2794f43db99cea47572c68d9408f8a",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_flexed_empty/proprio_200hz/chunk_00016.npz": {
+            "sha256": "cba1f753a62e9c2c3c20873281e648d31ac5440e19872c2347201dabf01d18c8",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_flexed_empty/proprio_200hz/chunk_00017.npz": {
+            "sha256": "abc4a625abf867975936e6b166ad6af3a56d8b0335b27bd9e055aca2d5eafa4e",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_flexed_empty/proprio_200hz/chunk_00018.npz": {
+            "sha256": "99ecd3099c65201bd48e68361c44bee3775ca7270c0e76ead3aa4b30673e67aa",
+            "verified": true
+          }
+        },
+        "initial_pose_sha256": "5d093ee2f3021f5afcdb5ce20b01066d5b97b635258586379778f9e78190604f",
+        "protocol_sha256": "3386a282088e01cc46efcb7eb4b800b18ab6de3377ec3e2f9891fc6f473e97cd"
+      },
+      "actual_timestamps_continuous_200hz": true,
+      "failure_exact": {
+        "time_s": null,
+        "phase": null,
+        "hand": null,
+        "hand_surface_max_abs_x_speed_mps": null,
+        "hand_surface_max_speed_mps": null,
+        "root_state": null
+      },
+      "board_contact_records": 0,
+      "resource_peak": {
+        "gpu_mib": 4015,
+        "rss_mib": 3725.25,
+        "available_ram_mib": 29204.5078125,
+        "disk_gib": 875.1808052062988
+      },
+      "envelope_10hz": {
+        "sample_hz": 10,
+        "scope": "Observed extend phase, otherwise recorded initialization only; not continuous-time certification",
+        "limiting_nonhand_part": "left_wrist_yaw_link",
+        "min_nonhand_plane_gap_m": 0.007889936656180763,
+        "min_knee_plane_gap_m": 0.2268193065830476,
+        "min_each_hand_lead_over_nonhand_m": [
+          0.062415050343720635,
+          0.004269385869381859
+        ]
+      },
+      "phase_metrics": {
+        "extend": {
+          "fixed_tip_delta_x_each_m": [
+            0.10810452699661255,
+            0.11926889419555664
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            0.11072945594787598,
+            0.06116211414337158
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            -3.892183303833008e-05,
+            0.05810678005218506
+          ],
+          "pelvis_delta_m": [
+            -0.01967814564704895,
+            0.002805482130497694,
+            0.0025946497917175293
+          ],
+          "pelvis_mean_m": 0.7502444386482239,
+          "knee_mean_rad": [
+            0.6892169713973999,
+            0.7249845266342163
+          ],
+          "palm_gap_mean_m": 0.43275687098503113,
+          "tracking_rms_each_rad": [
+            0.039729200303554535,
+            0.040682170540094376
+          ],
+          "effort_peak_each_fraction": [
+            0.2501957416534424,
+            0.25290462374687195
+          ]
+        },
+        "hold": {
+          "fixed_tip_delta_x_each_m": [
+            -0.009201347827911377,
+            -0.0026862025260925293
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            0.10811793804168701,
+            0.06116950511932373
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            -0.10811793804168701,
+            -0.061163365840911865
+          ],
+          "pelvis_delta_m": [
+            0.0012752413749694824,
+            -0.0006657666526734829,
+            -0.00021392107009887695
+          ],
+          "pelvis_mean_m": 0.7514297366142273,
+          "knee_mean_rad": [
+            0.6686462163925171,
+            0.7131705284118652
+          ],
+          "palm_gap_mean_m": 0.3998386859893799,
+          "tracking_rms_each_rad": [
+            0.04843337833881378,
+            0.04828990250825882
+          ],
+          "effort_peak_each_fraction": [
+            0.2523142695426941,
+            0.2545524537563324
+          ]
+        },
+        "recovered": {
+          "fixed_tip_delta_x_each_m": [
+            -0.018137097358703613,
+            -0.012826800346374512
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            0.01813352108001709,
+            -0.04524827003479004
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            -0.01813352108001709,
+            0.04524827003479004
+          ],
+          "pelvis_delta_m": [
+            0.0014284849166870117,
+            -9.749119635671377e-05,
+            -0.00032979249954223633
+          ],
+          "pelvis_mean_m": 0.7490196824073792,
+          "knee_mean_rad": [
+            0.714102029800415,
+            0.7373540997505188
+          ],
+          "palm_gap_mean_m": 0.39896607398986816,
+          "tracking_rms_each_rad": [
+            0.032767537981271744,
+            0.03299160674214363
+          ],
+          "effort_peak_each_fraction": [
+            0.1912849396467209,
+            0.19080500304698944
+          ]
+        },
+        "retract": {
+          "fixed_tip_delta_x_each_m": [
+            -0.08067959547042847,
+            -0.1036226749420166
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            0.10810697078704834,
+            0.05885809659957886
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            -0.09891587495803833,
+            -0.05847799777984619
+          ],
+          "pelvis_delta_m": [
+            0.016942083835601807,
+            -0.002077936427667737,
+            -0.002071976661682129
+          ],
+          "pelvis_mean_m": 0.7506436109542847,
+          "knee_mean_rad": [
+            0.6840330362319946,
+            0.7219764590263367
+          ],
+          "palm_gap_mean_m": 0.44080567359924316,
+          "tracking_rms_each_rad": [
+            0.04564489796757698,
+            0.04584917798638344
+          ],
+          "effort_peak_each_fraction": [
+            0.2504313588142395,
+            0.2525647282600403
+          ]
+        },
+        "settle": {
+          "fixed_tip_delta_x_each_m": [
+            -0.06477010250091553,
+            -0.08328646421432495
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            0.06970047950744629,
+            0.02521336078643799
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            -0.06480956077575684,
+            -0.025180160999298096
+          ],
+          "pelvis_delta_m": [
+            -0.004369467496871948,
+            0.001670281169936061,
+            -0.006017625331878662
+          ],
+          "pelvis_mean_m": 0.7458603382110596,
+          "knee_mean_rad": [
+            0.738261342048645,
+            0.7636988759040833
+          ],
+          "palm_gap_mean_m": 0.4152080714702606,
+          "tracking_rms_each_rad": [
+            0.036795876920223236,
+            0.0373435840010643
+          ],
+          "effort_peak_each_fraction": [
+            0.22872205078601837,
+            0.22652646899223328
+          ]
+        }
+      },
+      "failure_window_500ms": {
+        "tracking_peak_each_rad": [
+          0.032354678958654404,
+          0.032753247767686844
+        ],
+        "effort_peak_each_fraction": [
+          0.18897294998168945,
+          0.18928581476211548
+        ],
+        "actor_max_step": 0.0027922093868255615,
+        "reference_max_step_rad": 0.0,
+        "pd_target_max_step_rad": 0.00014519691467285156
+      }
+    },
+    "standing_v61_E4_left_fixed": {
+      "id": "standing_v61_E4_left_fixed",
+      "task": "contact",
+      "native_physics_steps": 3930,
+      "motion_program_complete": false,
+      "physical_error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "classification": "PHYSICAL_PROTECTION_STOP",
+      "controlled_initial_stance": true,
+      "no_traversability_label_generated": true,
+      "start_height_command_m": 0.75,
+      "actual_phases": {
+        "extend": 5.65,
+        "settle": 14.0
+      },
+      "source": {
+        "run_config_sha256": "55592217ca58a43249142650981f77e5389b6685ddad72c9af04991df81b7aa7",
+        "result_sha256": "c9dc418b6bdb1b6d3daeda552ddb63688d3c63aaf2525573f72a279f547d6c18",
+        "trace_sha256": "22230573473818ad4d71d0e226da50f4953f42f72385aa8397f0117dcb4a06d6",
+        "raw_index_sha256": "20a991099df331f6d2affcb80a96103bc41045061e6cd6cbc75a324f9bd97061",
+        "native_usd_sha256": "48a1ab47bc62d34b853138ba3dea5d9756e2b03311a2fd8d5ec7c6700a486c68",
+        "chunks": {
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E4_left_fixed/proprio_200hz/chunk_00000.npz": {
+            "sha256": "1f76a983128812a8f281974bf6344ae8ac849bfc6c707f94b1a5e990b8ae6af5",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E4_left_fixed/proprio_200hz/chunk_00001.npz": {
+            "sha256": "3596349ea1bd6b9f8804026728cee0d096ede027bb1ec1d99b4ff8e900c2de42",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E4_left_fixed/proprio_200hz/chunk_00002.npz": {
+            "sha256": "cb7b7e24901c43341c31979d31a980516eb48ac8741210b1a9ba38f828bf3a30",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E4_left_fixed/proprio_200hz/chunk_00003.npz": {
+            "sha256": "dd8676f5a1c39ad4ebe54d96dc9efafb50fc62dd1de700b7688eba2733035e09",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E4_left_fixed/proprio_200hz/chunk_00004.npz": {
+            "sha256": "62df7e0d00f9a65bd16e9e258fb9bbef5401f2fc1f2b849a5fb64b5a709aca0d",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E4_left_fixed/proprio_200hz/chunk_00005.npz": {
+            "sha256": "e5cbea4c6e96f05e0ad34b67ca08f6b1f0bda327427f7b1bcb548b92c26dcca5",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E4_left_fixed/proprio_200hz/chunk_00006.npz": {
+            "sha256": "6a7ebd3d75f7ef9bdd5cf28b60c868268364db17ce52c528fc38c18465f4d68c",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E4_left_fixed/proprio_200hz/chunk_00007.npz": {
+            "sha256": "5cecad3ec00d5b7beb81ec3fdd411ac5b3596bc8c8c3a500850d4758ec1bd471",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E4_left_fixed/proprio_200hz/chunk_00008.npz": {
+            "sha256": "9235ce45f44d026df9beda7b3034f9fe7e855797762d48436c34d061324874e1",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E4_left_fixed/proprio_200hz/chunk_00009.npz": {
+            "sha256": "9ecebb36fb80d97d4aa40793d9763bfb9f561278c93877c7f87e8c03e9af91f7",
+            "verified": true
+          }
+        },
+        "initial_pose_sha256": "f2e564b869ccde31006a47bab5e0ec11502212e2495411e880accc5e7ac06c3b",
+        "protocol_sha256": "3386a282088e01cc46efcb7eb4b800b18ab6de3377ec3e2f9891fc6f473e97cd"
+      },
+      "actual_timestamps_continuous_200hz": true,
+      "failure_exact": {
+        "time_s": 19.650000000000002,
+        "phase": "extend",
+        "hand": 0,
+        "hand_surface_max_abs_x_speed_mps": [
+          0.20456844568252563,
+          0.057556506246328354
+        ],
+        "hand_surface_max_speed_mps": [
+          0.32681402564048767,
+          0.10848527401685715
+        ],
+        "root_state": [
+          0.22001008689403534,
+          0.002724928315728903,
+          0.7498284578323364,
+          0.9983028769493103,
+          0.005102307535707951,
+          0.009783228859305382,
+          -0.057179808616638184,
+          -0.02729860693216324,
+          -0.006165985483676195,
+          0.020062321797013283,
+          -0.006354993209242821,
+          -0.12027809768915176,
+          -0.040502529591321945
+        ]
+      },
+      "board_contact_records": 0,
+      "resource_peak": {
+        "gpu_mib": 7189,
+        "rss_mib": 6735.0390625,
+        "available_ram_mib": 25938.921875,
+        "disk_gib": 875.1449851989746
+      },
+      "envelope_10hz": {
+        "sample_hz": 10,
+        "scope": "Observed extend phase, otherwise recorded initialization only; not continuous-time certification",
+        "limiting_nonhand_part": "left_wrist_yaw_link",
+        "min_nonhand_plane_gap_m": 0.0327679851303847,
+        "min_knee_plane_gap_m": 0.24536481270159083,
+        "min_each_hand_lead_over_nonhand_m": [
+          0.0641893223658947,
+          0.0051682798166018395
+        ]
+      },
+      "phase_metrics": {
+        "extend": {
+          "fixed_tip_delta_x_each_m": [
+            0.0649295449256897,
+            0.07261711359024048
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            0.07842087745666504,
+            0.012081623077392578
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            0.018020570278167725,
+            0.0770416259765625
+          ],
+          "pelvis_delta_m": [
+            -0.03496794402599335,
+            0.0025697664823383093,
+            0.0008240938186645508
+          ],
+          "pelvis_mean_m": 0.7497349977493286,
+          "knee_mean_rad": [
+            0.6924899816513062,
+            0.7295728921890259
+          ],
+          "palm_gap_mean_m": 0.43478259444236755,
+          "tracking_rms_each_rad": [
+            0.050612568855285645,
+            0.038190748542547226
+          ],
+          "effort_peak_each_fraction": [
+            0.31544777750968933,
+            0.25486859679222107
+          ]
+        },
+        "settle": {
+          "fixed_tip_delta_x_each_m": [
+            -0.0018585920333862305,
+            -0.0024127960205078125
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            -0.015146911144256592,
+            -0.07456856966018677
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            0.016162633895874023,
+            0.07462853193283081
+          ],
+          "pelvis_delta_m": [
+            -0.005018264055252075,
+            0.00018639299378264695,
+            4.953145980834961e-05
+          ],
+          "pelvis_mean_m": 0.7454071640968323,
+          "knee_mean_rad": [
+            0.7409517765045166,
+            0.7665806412696838
+          ],
+          "palm_gap_mean_m": 0.3984474539756775,
+          "tracking_rms_each_rad": [
+            0.04020116105675697,
+            0.03274146094918251
+          ],
+          "effort_peak_each_fraction": [
+            0.20946021378040314,
+            0.20172561705112457
+          ]
+        }
+      },
+      "failure_window_500ms": {
+        "tracking_peak_each_rad": [
+          0.09010515362024307,
+          0.04513759911060333
+        ],
+        "effort_peak_each_fraction": [
+          0.31544777750968933,
+          0.25486859679222107
+        ],
+        "actor_max_step": 0.10239505767822266,
+        "reference_max_step_rad": 0.0029999911785125732,
+        "pd_target_max_step_rad": 0.003457576036453247
+      },
+      "cloth_motion_10hz": {
+        "recorded_samples": 196,
+        "first_time_s": 0.1,
+        "last_time_s": 19.6,
+        "max_node_delta_from_preprobe_m": 1.3590142726898193,
+        "max_node_x_delta_from_preprobe_m": 0.2786056697368622,
+        "nearest_recorded_node_to_fixed_tip_each_m": [
+          0.024370703846216202,
+          0.04674060642719269
+        ],
+        "preprobe_baseline_available": true,
+        "limitations": "Node distances are sampled/coarse, not exact surface clearance or causal proof of contact. Runs ending before13.9s lack a true preprobe baseline.",
+        "sha256": "85602bcddaa703489a9e0f5309984ccf27bbe3049212d44c472642bbf3bea20b"
+      },
+      "cloth_guard": {
+        "schema": "SIM5090_V4_ONLINE_NATIVE_CLOTH_GUARD_V1",
+        "library_sha256": "8baeec922acf936d16ece36d3a931788c976aa39a294b96d4cbe0518ce75bcd9",
+        "strict_tolerance_m": 0.005,
+        "counts": {
+          "checked_samples": 3930,
+          "narrow_phase_tests": 0
+        },
+        "failures": [],
+        "scope": "Sampled safety check, not continuous-time certification or a traversability label"
+      }
+    },
+    "standing_v61_E4_right_fixed": {
+      "id": "standing_v61_E4_right_fixed",
+      "task": "contact",
+      "native_physics_steps": 134,
+      "motion_program_complete": false,
+      "physical_error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "classification": "PHYSICAL_PROTECTION_STOP",
+      "controlled_initial_stance": true,
+      "no_traversability_label_generated": true,
+      "start_height_command_m": 0.75,
+      "actual_phases": {
+        "settle": 0.67
+      },
+      "source": {
+        "run_config_sha256": "2d1a3bd3486cf15b077233593ca01f09c356d0856266629f60d597c63373dba1",
+        "result_sha256": "097e967dd6aa16079666e68a20b04ba51046940241b646448c3b06b0d7af21dc",
+        "trace_sha256": "c2011556902d21ffe25ca92a3a320314c11dea580906ef3d3d5b31bce3708330",
+        "raw_index_sha256": "b053852fda853db1b740ce71960cd0182df1343b959b2dae67a1e768f04da979",
+        "native_usd_sha256": "10a27e5061ac9e8596586a93743c75f63573a50039274c9e7dca9fca34127e34",
+        "chunks": {
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E4_right_fixed/proprio_200hz/chunk_00000.npz": {
+            "sha256": "4550a0f002c0be34e25141da152b3dfca7d074dc31411ba721851f0b5a4932ad",
+            "verified": true
+          }
+        },
+        "initial_pose_sha256": "f2e564b869ccde31006a47bab5e0ec11502212e2495411e880accc5e7ac06c3b",
+        "protocol_sha256": "3386a282088e01cc46efcb7eb4b800b18ab6de3377ec3e2f9891fc6f473e97cd"
+      },
+      "actual_timestamps_continuous_200hz": true,
+      "failure_exact": {
+        "time_s": 0.67,
+        "phase": "settle",
+        "hand": 0,
+        "hand_surface_max_abs_x_speed_mps": [
+          0.23381228744983673,
+          0.0035661887377500534
+        ],
+        "hand_surface_max_speed_mps": [
+          0.28318607807159424,
+          0.027613094076514244
+        ],
+        "root_state": [
+          0.25340938568115234,
+          0.002340845763683319,
+          0.7429314851760864,
+          0.997782289981842,
+          -0.00031427969224750996,
+          0.014989949762821198,
+          -0.06485025584697723,
+          -0.000672288762871176,
+          0.0001874595182016492,
+          0.021033233031630516,
+          -0.004521702416241169,
+          -0.025439264252781868,
+          -0.017894260585308075
+        ]
+      },
+      "board_contact_records": 0,
+      "resource_peak": {
+        "gpu_mib": 6371,
+        "rss_mib": 6464.90234375,
+        "available_ram_mib": 26203.29296875,
+        "disk_gib": 875.1351051330566
+      },
+      "envelope_10hz": {
+        "sample_hz": 10,
+        "scope": "Observed extend phase, otherwise recorded initialization only; not continuous-time certification",
+        "limiting_nonhand_part": "left_wrist_yaw_link",
+        "min_nonhand_plane_gap_m": 0.07774059097259034,
+        "min_knee_plane_gap_m": 0.2364426585515293,
+        "min_each_hand_lead_over_nonhand_m": [
+          0.06177503918754712,
+          -0.001466137203136486
+        ]
+      },
+      "failure_velocity_decomposition": {
+        "hand": 0,
+        "vertex": 11,
+        "native_link_mps": [
+          -0.09002512693405151,
+          0.014124131761491299,
+          0.0954878181219101
+        ],
+        "native_angular_rad_s": [
+          -0.24218320846557617,
+          -1.1082876920700073,
+          -0.21915557980537415
+        ],
+        "rotational_offset_velocity_mps": [
+          -0.14378716051578522,
+          0.024169673211872578,
+          0.036667466163635254
+        ],
+        "exact_surface_velocity_mps": [
+          -0.23381228744983673,
+          0.038293804973363876,
+          0.13215528428554535
+        ],
+        "same_recorded_time": true
+      },
+      "phase_metrics": {
+        "settle": {
+          "fixed_tip_delta_x_each_m": [
+            -0.0038270950317382812,
+            -0.007626652717590332
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            -0.015148758888244629,
+            -0.07456839084625244
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            0.016162633895874023,
+            0.07462853193283081
+          ],
+          "pelvis_delta_m": [
+            -0.006587117910385132,
+            0.002372113987803459,
+            -0.0060231685638427734
+          ],
+          "pelvis_mean_m": 0.7439125180244446,
+          "knee_mean_rad": [
+            0.7576406598091125,
+            0.779761791229248
+          ],
+          "palm_gap_mean_m": 0.39584532380104065,
+          "tracking_rms_each_rad": [
+            0.039805684238672256,
+            0.03281594067811966
+          ],
+          "effort_peak_each_fraction": [
+            0.20455780625343323,
+            0.20171590149402618
+          ]
+        }
+      },
+      "failure_window_500ms": {
+        "tracking_peak_each_rad": [
+          0.05496127903461456,
+          0.03379468247294426
+        ],
+        "effort_peak_each_fraction": [
+          0.20455780625343323,
+          0.2015979140996933
+        ],
+        "actor_max_step": 0.1778983324766159,
+        "reference_max_step_rad": 0.0,
+        "pd_target_max_step_rad": 0.005000002682209015
+      },
+      "cloth_motion_10hz": {
+        "recorded_samples": 6,
+        "first_time_s": 0.1,
+        "last_time_s": 0.6,
+        "max_node_delta_from_preprobe_m": 0.5850456357002258,
+        "max_node_x_delta_from_preprobe_m": 0.10156846046447754,
+        "nearest_recorded_node_to_fixed_tip_each_m": [
+          0.02849707379937172,
+          0.07609858363866806
+        ],
+        "preprobe_baseline_available": false,
+        "limitations": "Node distances are sampled/coarse, not exact surface clearance or causal proof of contact. Runs ending before13.9s lack a true preprobe baseline.",
+        "sha256": "6fdb985426cf3bf364d2e76693702a9ecfd7f00d35fb59736c0b7778f1fd88df"
+      },
+      "cloth_guard": {
+        "schema": "SIM5090_V4_ONLINE_NATIVE_CLOTH_GUARD_V1",
+        "library_sha256": "8baeec922acf936d16ece36d3a931788c976aa39a294b96d4cbe0518ce75bcd9",
+        "strict_tolerance_m": 0.005,
+        "counts": {
+          "checked_samples": 134,
+          "narrow_phase_tests": 0
+        },
+        "failures": [],
+        "scope": "Sampled safety check, not continuous-time certification or a traversability label"
+      }
+    },
+    "standing_v61_E4_rigid": {
+      "id": "standing_v61_E4_rigid",
+      "task": "contact",
+      "native_physics_steps": 1122,
+      "motion_program_complete": false,
+      "physical_error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "classification": "PHYSICAL_PROTECTION_STOP",
+      "controlled_initial_stance": true,
+      "no_traversability_label_generated": true,
+      "start_height_command_m": 0.75,
+      "actual_phases": {
+        "settle": 5.61
+      },
+      "source": {
+        "run_config_sha256": "3d5831ab146555b3f9171a9080d1cf7591da7521813c29b449240863c01a00f6",
+        "result_sha256": "782599002a9965883b98ba6bde29800ffd88342b0a0e01bbc45bf6a8f8468b99",
+        "trace_sha256": "52a5e49abfc93aa25a8b7c2317f0f8ab362160b69c7f417a853c9bea1f0b8289",
+        "raw_index_sha256": "f524569e5099b5e461e0b2306bb3579c1ab73f2f10f5603dd6b917d62976f442",
+        "native_usd_sha256": "5faec7accfd08fe87291916420ea529f2daa194b6091b34491ecb55848a89db6",
+        "chunks": {
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E4_rigid/proprio_200hz/chunk_00000.npz": {
+            "sha256": "59d999d63bc2d6d6187b291eabef6744c4e2e6fbdfbb576f16ab6cfc30a66744",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E4_rigid/proprio_200hz/chunk_00001.npz": {
+            "sha256": "26bad0fa48116a0ae2ded72b09f4f0bc0ceb776fc5039fc806cd1c11cc3aba53",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E4_rigid/proprio_200hz/chunk_00002.npz": {
+            "sha256": "9377bb2e87408898db0b767a8f903f2e5076e6b88ab22dc91373f9db32563b48",
+            "verified": true
+          }
+        },
+        "initial_pose_sha256": "f2e564b869ccde31006a47bab5e0ec11502212e2495411e880accc5e7ac06c3b",
+        "protocol_sha256": "3386a282088e01cc46efcb7eb4b800b18ab6de3377ec3e2f9891fc6f473e97cd"
+      },
+      "actual_timestamps_continuous_200hz": true,
+      "failure_exact": {
+        "time_s": 5.61,
+        "phase": "settle",
+        "hand": 0,
+        "hand_surface_max_abs_x_speed_mps": [
+          0.06770069152116776,
+          0.06876023858785629
+        ],
+        "hand_surface_max_speed_mps": [
+          0.5029124021530151,
+          0.39047232270240784
+        ],
+        "root_state": [
+          0.32092541456222534,
+          -0.006590437609702349,
+          0.7422590255737305,
+          0.9980854392051697,
+          -0.00012076761777279899,
+          0.025933006778359413,
+          -0.05614980682730675,
+          -0.008685450069606304,
+          0.0711321085691452,
+          -0.018730418756604195,
+          -0.013585125096142292,
+          -0.14765536785125732,
+          0.19701820611953735
+        ]
+      },
+      "board_contact_records": 0,
+      "resource_peak": {
+        "gpu_mib": 6229,
+        "rss_mib": 6612.72265625,
+        "available_ram_mib": 26041.421875,
+        "disk_gib": 875.1480827331543
+      },
+      "envelope_10hz": {
+        "sample_hz": 10,
+        "scope": "Observed extend phase, otherwise recorded initialization only; not continuous-time certification",
+        "limiting_nonhand_part": "left_wrist_pitch_link",
+        "min_nonhand_plane_gap_m": 0.019998078983353595,
+        "min_knee_plane_gap_m": 0.20069887033773248,
+        "min_each_hand_lead_over_nonhand_m": [
+          -1.9220106325379405e-06,
+          -0.0362500222232538
+        ]
+      },
+      "phase_metrics": {
+        "settle": {
+          "fixed_tip_delta_x_each_m": [
+            -0.001798868179321289,
+            0.05377840995788574
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            -0.01819711923599243,
+            -0.019997596740722656
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            0.01819711923599243,
+            0.07377684116363525
+          ],
+          "pelvis_delta_m": [
+            0.06091684103012085,
+            -0.006600259803235531,
+            -0.006688475608825684
+          ],
+          "pelvis_mean_m": 0.7402951121330261,
+          "knee_mean_rad": [
+            0.8075380921363831,
+            0.8014914393424988
+          ],
+          "palm_gap_mean_m": 0.38425466418266296,
+          "tracking_rms_each_rad": [
+            0.1635732799768448,
+            0.03357114642858505
+          ],
+          "effort_peak_each_fraction": [
+            0.4110599160194397,
+            0.21873703598976135
+          ]
+        }
+      },
+      "failure_window_500ms": {
+        "tracking_peak_each_rad": [
+          0.2245185375213623,
+          0.03763260692358017
+        ],
+        "effort_peak_each_fraction": [
+          0.4110599160194397,
+          0.21873703598976135
+        ],
+        "actor_max_step": 0.27758920192718506,
+        "reference_max_step_rad": 0.0,
+        "pd_target_max_step_rad": 0.005000002682209015
+      }
+    },
+    "standing_v61_E5_nowall_control": {
+      "id": "standing_v61_E5_nowall_control",
+      "task": "contact",
+      "native_physics_steps": 7004,
+      "motion_program_complete": true,
+      "physical_error": null,
+      "classification": "MOTION_PROGRAM_COMPLETE_NOT_STAGE_CERTIFICATION",
+      "controlled_initial_stance": true,
+      "no_traversability_label_generated": true,
+      "start_height_command_m": 0.75,
+      "actual_phases": {
+        "complete": 0.02,
+        "extend": 8.0,
+        "hold": 2.0,
+        "recovered": 3.0,
+        "retract": 8.0,
+        "settle": 14.0
+      },
+      "source": {
+        "run_config_sha256": "6e480ad438a26119640c76354b467d81fc151d8dbe8c2f997493adaa581ae8d0",
+        "result_sha256": "073f1700a0ba8abc2e2279ad29b2f0e3ca819dc96718416f56a1489210ef7d10",
+        "trace_sha256": "f637b1bcbffa649e68432f8cf41aef75871c71747740db63b7c4f9d44aecd279",
+        "raw_index_sha256": "79482ecca5da9ecba32bc7e84ceebfc94a76742b1ff22eeef84ca78d9297a045",
+        "native_usd_sha256": "2ded3542a54c46a4072d9b2c44c08dd404072480d180d5d5b177cb3b84c03ee7",
+        "chunks": {
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_nowall_control/proprio_200hz/chunk_00000.npz": {
+            "sha256": "73ca95eab2e3e35f461cd0842af79455612deb03d4c0e9a2effcb39076799341",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_nowall_control/proprio_200hz/chunk_00001.npz": {
+            "sha256": "23ffdca8c2481c38d633a1e38fe729d4d6db9054fb6019f3a56251f73cd01bc5",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_nowall_control/proprio_200hz/chunk_00002.npz": {
+            "sha256": "e4eec3b43c16879dcab14712cbaf1fc8a2a60458282b69c2d6741a178b8a0895",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_nowall_control/proprio_200hz/chunk_00003.npz": {
+            "sha256": "5006f16a0d1a80c662198cae71d13f709af3527c3f25e979531f991d370e06e4",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_nowall_control/proprio_200hz/chunk_00004.npz": {
+            "sha256": "89dc8c3ee6a556339eecb2daf50c63f23a2feb10a2eb762601b3d39c004604d9",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_nowall_control/proprio_200hz/chunk_00005.npz": {
+            "sha256": "655d3c3a9604b6fec35d34580d66d475e5a7ec80569858a94ae11b2dfaa127bc",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_nowall_control/proprio_200hz/chunk_00006.npz": {
+            "sha256": "9e6389f4c092815c2f65c7304da7c5225eb5727707be9b17659845e892ec3988",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_nowall_control/proprio_200hz/chunk_00007.npz": {
+            "sha256": "28108def67fd16f18d64203a4b879f0f1d0017c81f35ddaf8ad63874c72c3c3d",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_nowall_control/proprio_200hz/chunk_00008.npz": {
+            "sha256": "3fff85121517b84153577004db93e6801f59729ad02152e9c0473206cc3aca64",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_nowall_control/proprio_200hz/chunk_00009.npz": {
+            "sha256": "52685c7f119af43ff6cc00cf947b9dd058d17d9b0deb5d577d4484d58884058b",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_nowall_control/proprio_200hz/chunk_00010.npz": {
+            "sha256": "2d25670ca1f53c4efca91b7fa1fa1f9df80bef020585bdd7658eb81b87f8f7c8",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_nowall_control/proprio_200hz/chunk_00011.npz": {
+            "sha256": "c44bbba2dbbba01e0ddc912c5ed1ff8b902b53001628cd633a9d524fa735b568",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_nowall_control/proprio_200hz/chunk_00012.npz": {
+            "sha256": "08217ff4c5efc81465db60511d34ce5dc08a79c06c44c43be0daa612f4b0340f",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_nowall_control/proprio_200hz/chunk_00013.npz": {
+            "sha256": "08c83731407c68bc99794e52638bf15abdc1f4172389448345ef8f02ef4e56ac",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_nowall_control/proprio_200hz/chunk_00014.npz": {
+            "sha256": "2db6dde21791991b793dbab41cdb49b12e1602255ebc2520fa85275f24a1a262",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_nowall_control/proprio_200hz/chunk_00015.npz": {
+            "sha256": "994051e76dd22a271a10ea7c635cd6082becdc7376ed316d2c01f2a15787e8f6",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_nowall_control/proprio_200hz/chunk_00016.npz": {
+            "sha256": "53cc67976d47c4f630f2ac40dc26e4a78d6a4d9719345bd58cf84f316afbb8e0",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_nowall_control/proprio_200hz/chunk_00017.npz": {
+            "sha256": "4c690be76ac846ef3cb56481e6de0af626b0b567256e7ada47685c80460b9551",
+            "verified": true
+          }
+        },
+        "initial_pose_sha256": "f2e564b869ccde31006a47bab5e0ec11502212e2495411e880accc5e7ac06c3b",
+        "protocol_sha256": "3386a282088e01cc46efcb7eb4b800b18ab6de3377ec3e2f9891fc6f473e97cd"
+      },
+      "actual_timestamps_continuous_200hz": true,
+      "failure_exact": {
+        "time_s": null,
+        "phase": null,
+        "hand": null,
+        "hand_surface_max_abs_x_speed_mps": null,
+        "hand_surface_max_speed_mps": null,
+        "root_state": null
+      },
+      "board_contact_records": 0,
+      "resource_peak": {
+        "gpu_mib": 7073,
+        "rss_mib": 6733.484375,
+        "available_ram_mib": 26149.63671875,
+        "disk_gib": 875.1623497009277
+      },
+      "envelope_10hz": {
+        "sample_hz": 10,
+        "scope": "Observed extend phase, otherwise recorded initialization only; not continuous-time certification",
+        "limiting_nonhand_part": "left_wrist_yaw_link",
+        "min_nonhand_plane_gap_m": 0.018857706094742133,
+        "min_knee_plane_gap_m": 0.2419221347749595,
+        "min_each_hand_lead_over_nonhand_m": [
+          0.06235148536266977,
+          0.003994113352304263
+        ]
+      },
+      "phase_metrics": {
+        "complete": {
+          "fixed_tip_delta_x_each_m": [
+            5.543231964111328e-06,
+            5.424022674560547e-06
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            -0.01564842462539673,
+            -0.07399314641952515
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            0.01565396785736084,
+            0.07399857044219971
+          ],
+          "pelvis_delta_m": [
+            6.884336471557617e-06,
+            -1.9686995074152946e-06,
+            -5.364418029785156e-07
+          ],
+          "pelvis_mean_m": 0.7489023208618164,
+          "knee_mean_rad": [
+            0.7149270176887512,
+            0.7383512258529663
+          ],
+          "palm_gap_mean_m": 0.39807718992233276,
+          "tracking_rms_each_rad": [
+            0.032320160418748856,
+            0.03270725905895233
+          ],
+          "effort_peak_each_fraction": [
+            0.18885891139507294,
+            0.1892194151878357
+          ]
+        },
+        "extend": {
+          "fixed_tip_delta_x_each_m": [
+            0.11265385150909424,
+            0.1261698603630066
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            0.10013049840927124,
+            0.052609026432037354
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            0.015548527240753174,
+            0.07390588521957397
+          ],
+          "pelvis_delta_m": [
+            -0.010234341025352478,
+            0.0024391752667725086,
+            0.00263214111328125
+          ],
+          "pelvis_mean_m": 0.750202476978302,
+          "knee_mean_rad": [
+            0.6951745748519897,
+            0.7269985675811768
+          ],
+          "palm_gap_mean_m": 0.432783305644989,
+          "tracking_rms_each_rad": [
+            0.03232206404209137,
+            0.038019970059394836
+          ],
+          "effort_peak_each_fraction": [
+            0.24643531441688538,
+            0.257071316242218
+          ]
+        },
+        "hold": {
+          "fixed_tip_delta_x_each_m": [
+            -0.006142079830169678,
+            -0.004707694053649902
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            0.09706711769104004,
+            0.052249789237976074
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            -0.09706711769104004,
+            -0.052249789237976074
+          ],
+          "pelvis_delta_m": [
+            -0.004587337374687195,
+            -0.0008943139109760523,
+            0.00011289119720458984
+          ],
+          "pelvis_mean_m": 0.7514525651931763,
+          "knee_mean_rad": [
+            0.6728643178939819,
+            0.7157946825027466
+          ],
+          "palm_gap_mean_m": 0.4072135090827942,
+          "tracking_rms_each_rad": [
+            0.04654495045542717,
+            0.048340801149606705
+          ],
+          "effort_peak_each_fraction": [
+            0.26035550236701965,
+            0.26168274879455566
+          ]
+        },
+        "recovered": {
+          "fixed_tip_delta_x_each_m": [
+            -0.0018012523651123047,
+            -0.001954197883605957
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            -0.013854265213012695,
+            -0.07204580307006836
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            0.013854265213012695,
+            0.07204580307006836
+          ],
+          "pelvis_delta_m": [
+            0.0003764927387237549,
+            0.0001682364963926375,
+            -0.00010460615158081055
+          ],
+          "pelvis_mean_m": 0.7489026784896851,
+          "knee_mean_rad": [
+            0.7148480415344238,
+            0.7383931279182434
+          ],
+          "palm_gap_mean_m": 0.398108571767807,
+          "tracking_rms_each_rad": [
+            0.032388702034950256,
+            0.03274638205766678
+          ],
+          "effort_peak_each_fraction": [
+            0.19001920521259308,
+            0.19017130136489868
+          ]
+        },
+        "retract": {
+          "fixed_tip_delta_x_each_m": [
+            -0.10466945171356201,
+            -0.1194753646850586
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            0.09168201684951782,
+            0.04754155874252319
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            -0.09092652797698975,
+            -0.04754155874252319
+          ],
+          "pelvis_delta_m": [
+            0.014415308833122253,
+            -0.0016890993574634194,
+            -0.002635061740875244
+          ],
+          "pelvis_mean_m": 0.7505114674568176,
+          "knee_mean_rad": [
+            0.6856555342674255,
+            0.724080502986908
+          ],
+          "palm_gap_mean_m": 0.43772414326667786,
+          "tracking_rms_each_rad": [
+            0.04457086697220802,
+            0.044995907694101334
+          ],
+          "effort_peak_each_fraction": [
+            0.2622849941253662,
+            0.25698068737983704
+          ]
+        },
+        "settle": {
+          "fixed_tip_delta_x_each_m": [
+            0.0002288222312927246,
+            -0.00012826919555664062
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            -0.015173077583312988,
+            -0.07377707958221436
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            0.01577746868133545,
+            0.07377743721008301
+          ],
+          "pelvis_delta_m": [
+            8.574128150939941e-05,
+            0.0005074124783277512,
+            -4.982948303222656e-05
+          ],
+          "pelvis_mean_m": 0.745369017124176,
+          "knee_mean_rad": [
+            0.7442247867584229,
+            0.7670378684997559
+          ],
+          "palm_gap_mean_m": 0.39749425649642944,
+          "tracking_rms_each_rad": [
+            0.03240283206105232,
+            0.03271022066473961
+          ],
+          "effort_peak_each_fraction": [
+            0.1952778846025467,
+            0.20159600675106049
+          ]
+        }
+      },
+      "failure_window_500ms": {
+        "tracking_peak_each_rad": [
+          0.03236774355173111,
+          0.032738424837589264
+        ],
+        "effort_peak_each_fraction": [
+          0.18891997635364532,
+          0.18930701911449432
+        ],
+        "actor_max_step": 0.0021135807037353516,
+        "reference_max_step_rad": 0.0,
+        "pd_target_max_step_rad": 2.8252601623535156e-05
+      },
+      "cloth_motion_10hz": {
+        "recorded_samples": 350,
+        "first_time_s": 0.1,
+        "last_time_s": 35.0,
+        "max_node_delta_from_preprobe_m": 0.1224723681807518,
+        "max_node_x_delta_from_preprobe_m": 0.12240344285964966,
+        "nearest_recorded_node_to_fixed_tip_each_m": [
+          0.02194712497293949,
+          0.02075440250337124
+        ],
+        "preprobe_baseline_available": true,
+        "limitations": "Node distances are sampled/coarse, not exact surface clearance or causal proof of contact. Runs ending before13.9s lack a true preprobe baseline.",
+        "sha256": "ee97413e254904e9646dbbb414916bf2d79b3e49fcc3f7a7b8eb791e55f9126f"
+      },
+      "cloth_guard": {
+        "schema": "SIM5090_V4_ONLINE_NATIVE_CLOTH_GUARD_V1",
+        "library_sha256": "8baeec922acf936d16ece36d3a931788c976aa39a294b96d4cbe0518ce75bcd9",
+        "strict_tolerance_m": 0.005,
+        "counts": {
+          "checked_samples": 7004,
+          "narrow_phase_tests": 0
+        },
+        "failures": [],
+        "scope": "Sampled safety check, not continuous-time certification or a traversability label"
+      }
+    },
+    "standing_v61_E5_wall02": {
+      "id": "standing_v61_E5_wall02",
+      "task": "contact",
+      "native_physics_steps": 3,
+      "motion_program_complete": false,
+      "physical_error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "classification": "PHYSICAL_PROTECTION_STOP",
+      "controlled_initial_stance": true,
+      "no_traversability_label_generated": true,
+      "start_height_command_m": 0.75,
+      "actual_phases": {
+        "settle": 0.015
+      },
+      "source": {
+        "run_config_sha256": "86347d3c474244c4eec006870d79980ab90baa9e4fbe741ab156cdad276048ec",
+        "result_sha256": "c1ed277e0da12f75c977d76460d5f6cd4ecf372b78d55079f1fdbeb81d6e04d0",
+        "trace_sha256": "9762f1269c43702d3e11384904bc2f6d680b510ab6862d676ed04a153594533b",
+        "raw_index_sha256": "b58d5d9ec06c0a948a7d051ad032812782dcc69aaec2f74accc7e4fb1298793c",
+        "native_usd_sha256": "24550f09bc4f3bc78364763911e99dd4ad792d005627956f5e1f59d2379d07de",
+        "chunks": {
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall02/proprio_200hz/chunk_00000.npz": {
+            "sha256": "0e88fbfb9e15f7939b7dc711a53a2fbc5127c166c3ecb15d090051426f4cd1c4",
+            "verified": true
+          }
+        },
+        "initial_pose_sha256": "f2e564b869ccde31006a47bab5e0ec11502212e2495411e880accc5e7ac06c3b",
+        "protocol_sha256": "3386a282088e01cc46efcb7eb4b800b18ab6de3377ec3e2f9891fc6f473e97cd"
+      },
+      "actual_timestamps_continuous_200hz": true,
+      "failure_exact": {
+        "time_s": 0.015,
+        "phase": "settle",
+        "hand": 0,
+        "hand_surface_max_abs_x_speed_mps": [
+          0.20323023200035095,
+          0.007847871631383896
+        ],
+        "hand_surface_max_speed_mps": [
+          0.21536482870578766,
+          0.030238209292292595
+        ],
+        "root_state": [
+          0.2599625885486603,
+          1.802867336664349e-05,
+          0.7487310767173767,
+          0.9981525540351868,
+          0.00045972748193889856,
+          0.017074313014745712,
+          -0.058307453989982605,
+          -0.0038068231660872698,
+          0.0009550374816171825,
+          -0.0082622729241848,
+          0.004582007881253958,
+          -0.017957603558897972,
+          -0.05086936056613922
+        ]
+      },
+      "board_contact_records": 0,
+      "resource_peak": {
+        "gpu_mib": 6371,
+        "rss_mib": 6409.0234375,
+        "available_ram_mib": 26215.58984375,
+        "disk_gib": 875.1330490112305
+      },
+      "envelope_10hz": {
+        "sample_hz": 10,
+        "scope": "Observed extend phase, otherwise recorded initialization only; not continuous-time certification",
+        "limiting_nonhand_part": "left_wrist_yaw_link",
+        "min_nonhand_plane_gap_m": 0.07836820839603131,
+        "min_knee_plane_gap_m": 0.24206469823854165,
+        "min_each_hand_lead_over_nonhand_m": [
+          0.062427964615252796,
+          0.004591143786628948
+        ]
+      },
+      "failure_velocity_decomposition": {
+        "hand": 0,
+        "vertex": 11,
+        "native_link_mps": [
+          -0.07847258448600769,
+          -0.011534247547388077,
+          0.03638722002506256
+        ],
+        "native_angular_rad_s": [
+          0.11719541996717453,
+          -0.9433302283287048,
+          -0.2346741408109665
+        ],
+        "rotational_offset_velocity_mps": [
+          -0.12475764751434326,
+          -0.018881987780332565,
+          0.013597261160612106
+        ],
+        "exact_surface_velocity_mps": [
+          -0.20323023200035095,
+          -0.030416235327720642,
+          0.04998448118567467
+        ],
+        "same_recorded_time": true
+      },
+      "phase_metrics": {
+        "settle": {
+          "fixed_tip_delta_x_each_m": [
+            -0.0014524459838867188,
+            -1.6927719116210938e-05
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            -0.01594024896621704,
+            -0.07377701997756958
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            0.01594024896621704,
+            0.07377707958221436
+          ],
+          "pelvis_delta_m": [
+            -4.5299530029296875e-05,
+            1.0289077181369066e-05,
+            -0.00021517276763916016
+          ],
+          "pelvis_mean_m": 0.7488451600074768,
+          "knee_mean_rad": [
+            0.7154331207275391,
+            0.7386763691902161
+          ],
+          "palm_gap_mean_m": 0.3982834815979004,
+          "tracking_rms_each_rad": [
+            0.031052401289343834,
+            0.03132867440581322
+          ],
+          "effort_peak_each_fraction": [
+            0.18850843608379364,
+            0.18071244657039642
+          ]
+        }
+      }
+    },
+    "standing_v61_E5_wall04": {
+      "id": "standing_v61_E5_wall04",
+      "task": "contact",
+      "native_physics_steps": 3215,
+      "motion_program_complete": false,
+      "physical_error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "classification": "PHYSICAL_PROTECTION_STOP",
+      "controlled_initial_stance": true,
+      "no_traversability_label_generated": true,
+      "start_height_command_m": 0.75,
+      "actual_phases": {
+        "extend": 2.075,
+        "settle": 14.0
+      },
+      "source": {
+        "run_config_sha256": "7c36e2c96423a05e80dd253f8179cce35c1a33419ad3f9fb554060ad7d0e10d5",
+        "result_sha256": "e2df6fbb6960534aba51b8f6ab0c20b9665fd9c9401ea0bca802251b3258a2d2",
+        "trace_sha256": "d91783face308d827c25e77cabc752ec87144613316326fae6a1b313191c0313",
+        "raw_index_sha256": "e224eb55dcca9790e9cbf9f24be37d6378e37832e0ec597cd4a0dde1bd24d7fc",
+        "native_usd_sha256": "e30498d47b0f3e0501b6f3320f2a7022c8fd5c7db32abb032be8372044066919",
+        "chunks": {
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall04/proprio_200hz/chunk_00000.npz": {
+            "sha256": "73ca95eab2e3e35f461cd0842af79455612deb03d4c0e9a2effcb39076799341",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall04/proprio_200hz/chunk_00001.npz": {
+            "sha256": "23ffdca8c2481c38d633a1e38fe729d4d6db9054fb6019f3a56251f73cd01bc5",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall04/proprio_200hz/chunk_00002.npz": {
+            "sha256": "e4eec3b43c16879dcab14712cbaf1fc8a2a60458282b69c2d6741a178b8a0895",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall04/proprio_200hz/chunk_00003.npz": {
+            "sha256": "5006f16a0d1a80c662198cae71d13f709af3527c3f25e979531f991d370e06e4",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall04/proprio_200hz/chunk_00004.npz": {
+            "sha256": "89dc8c3ee6a556339eecb2daf50c63f23a2feb10a2eb762601b3d39c004604d9",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall04/proprio_200hz/chunk_00005.npz": {
+            "sha256": "655d3c3a9604b6fec35d34580d66d475e5a7ec80569858a94ae11b2dfaa127bc",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall04/proprio_200hz/chunk_00006.npz": {
+            "sha256": "9e6389f4c092815c2f65c7304da7c5225eb5727707be9b17659845e892ec3988",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall04/proprio_200hz/chunk_00007.npz": {
+            "sha256": "276bc093f6f7954d15f3e519448fd4e8cee9e049076a34c90415ad55f3a95ae1",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall04/proprio_200hz/chunk_00008.npz": {
+            "sha256": "c28321a478d8af037b41a6ecd42c47b594f6844ae937e49566503cd4837b12c8",
+            "verified": true
+          }
+        },
+        "initial_pose_sha256": "f2e564b869ccde31006a47bab5e0ec11502212e2495411e880accc5e7ac06c3b",
+        "protocol_sha256": "3386a282088e01cc46efcb7eb4b800b18ab6de3377ec3e2f9891fc6f473e97cd"
+      },
+      "actual_timestamps_continuous_200hz": true,
+      "failure_exact": {
+        "time_s": 16.075,
+        "phase": "extend",
+        "hand": 0,
+        "hand_surface_max_abs_x_speed_mps": [
+          0.20480197668075562,
+          0.1155034676194191
+        ],
+        "hand_surface_max_speed_mps": [
+          0.20637649297714233,
+          0.12929996848106384
+        ],
+        "root_state": [
+          0.277656614780426,
+          -0.0031207099091261625,
+          0.7464087605476379,
+          0.9976242780685425,
+          -0.001957733416929841,
+          0.020413938909769058,
+          -0.06576669216156006,
+          0.06302221864461899,
+          -0.014898454770445824,
+          0.014294732362031937,
+          0.0018481235019862652,
+          0.03699599578976631,
+          -0.031061900779604912
+        ]
+      },
+      "board_contact_records": 0,
+      "resource_peak": {
+        "gpu_mib": 7073,
+        "rss_mib": 6715.90234375,
+        "available_ram_mib": 26258.12890625,
+        "disk_gib": 875.1318359375
+      },
+      "envelope_10hz": {
+        "sample_hz": 10,
+        "scope": "Observed extend phase, otherwise recorded initialization only; not continuous-time certification",
+        "limiting_nonhand_part": "left_wrist_yaw_link",
+        "min_nonhand_plane_gap_m": 0.05291739526403472,
+        "min_knee_plane_gap_m": 0.23018284683821605,
+        "min_each_hand_lead_over_nonhand_m": [
+          0.05791391290393888,
+          0.003994113352304263
+        ]
+      },
+      "failure_velocity_decomposition": {
+        "hand": 0,
+        "vertex": 11,
+        "native_link_mps": [
+          0.13685719668865204,
+          -0.03613857552409172,
+          -0.003475186415016651
+        ],
+        "native_angular_rad_s": [
+          -0.09147670120000839,
+          0.530922532081604,
+          0.036111265420913696
+        ],
+        "rotational_offset_velocity_mps": [
+          0.06794477999210358,
+          0.012022111564874649,
+          -0.004636918194591999
+        ],
+        "exact_surface_velocity_mps": [
+          0.20480197668075562,
+          -0.02411646395921707,
+          -0.00811210460960865
+        ],
+        "same_recorded_time": true
+      },
+      "phase_metrics": {
+        "extend": {
+          "fixed_tip_delta_x_each_m": [
+            0.02495431900024414,
+            0.05338704586029053
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            0.009405791759490967,
+            -0.020518839359283447
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            0.015548527240753174,
+            0.07390588521957397
+          ],
+          "pelvis_delta_m": [
+            0.017563194036483765,
+            -0.003635918255895376,
+            -0.002487659454345703
+          ],
+          "pelvis_mean_m": 0.7487390637397766,
+          "knee_mean_rad": [
+            0.7181405425071716,
+            0.7387682795524597
+          ],
+          "palm_gap_mean_m": 0.40691182017326355,
+          "tracking_rms_each_rad": [
+            0.05107029527425766,
+            0.033182866871356964
+          ],
+          "effort_peak_each_fraction": [
+            0.2585788369178772,
+            0.20867913961410522
+          ]
+        },
+        "settle": {
+          "fixed_tip_delta_x_each_m": [
+            0.0002288222312927246,
+            -0.00012826919555664062
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            -0.015173077583312988,
+            -0.07377707958221436
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            0.01577746868133545,
+            0.07377743721008301
+          ],
+          "pelvis_delta_m": [
+            8.574128150939941e-05,
+            0.0005074124783277512,
+            -4.982948303222656e-05
+          ],
+          "pelvis_mean_m": 0.745369017124176,
+          "knee_mean_rad": [
+            0.7442247867584229,
+            0.7670378684997559
+          ],
+          "palm_gap_mean_m": 0.39749425649642944,
+          "tracking_rms_each_rad": [
+            0.03240283206105232,
+            0.03271022066473961
+          ],
+          "effort_peak_each_fraction": [
+            0.1952778846025467,
+            0.20159600675106049
+          ]
+        }
+      },
+      "failure_window_500ms": {
+        "tracking_peak_each_rad": [
+          0.12137091159820557,
+          0.03510691598057747
+        ],
+        "effort_peak_each_fraction": [
+          0.2585788369178772,
+          0.20867913961410522
+        ],
+        "actor_max_step": 0.1539546251296997,
+        "reference_max_step_rad": 0.003000020980834961,
+        "pd_target_max_step_rad": 0.005000002682209015
+      },
+      "cloth_motion_10hz": {
+        "recorded_samples": 160,
+        "first_time_s": 0.1,
+        "last_time_s": 16.0,
+        "max_node_delta_from_preprobe_m": 0.019703255966305733,
+        "max_node_x_delta_from_preprobe_m": 0.019347727298736572,
+        "nearest_recorded_node_to_fixed_tip_each_m": [
+          0.02194712497293949,
+          0.03770207613706589
+        ],
+        "preprobe_baseline_available": true,
+        "limitations": "Node distances are sampled/coarse, not exact surface clearance or causal proof of contact. Runs ending before13.9s lack a true preprobe baseline.",
+        "sha256": "a170826fa0484123c31bbd7f318a1a6980c6418db76cf12cc7a2e95dc3296bf7"
+      },
+      "cloth_guard": {
+        "schema": "SIM5090_V4_ONLINE_NATIVE_CLOTH_GUARD_V1",
+        "library_sha256": "8baeec922acf936d16ece36d3a931788c976aa39a294b96d4cbe0518ce75bcd9",
+        "strict_tolerance_m": 0.005,
+        "counts": {
+          "checked_samples": 3215,
+          "narrow_phase_tests": 0
+        },
+        "failures": [],
+        "scope": "Sampled safety check, not continuous-time certification or a traversability label"
+      }
+    },
+    "standing_v61_E5_wall06": {
+      "id": "standing_v61_E5_wall06",
+      "task": "contact",
+      "native_physics_steps": 3538,
+      "motion_program_complete": false,
+      "physical_error": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+      "classification": "PHYSICAL_PROTECTION_STOP",
+      "controlled_initial_stance": true,
+      "no_traversability_label_generated": true,
+      "start_height_command_m": 0.75,
+      "actual_phases": {
+        "extend": 3.54,
+        "hold": 0.15,
+        "settle": 14.0
+      },
+      "source": {
+        "run_config_sha256": "2f730ffe994e151f7fad00c090102c90ef283c061c994e33c26e1ad8134b1855",
+        "result_sha256": "02ebe2233433a5c5159d646c7b77eda067c620f8242ec206f13257ac498cba9b",
+        "trace_sha256": "22de787c6f0b0f754b21c52b97d70180a19506825288804e162b06da24014043",
+        "raw_index_sha256": "9fa1cd1951705e1cfe687d5a3031dc84fb921300f74b5b4e935167bcf106af17",
+        "native_usd_sha256": "d12fa98120298f0e33b272b78de695129b7a6e879d2725e8163236b1461249ae",
+        "chunks": {
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall06/proprio_200hz/chunk_00000.npz": {
+            "sha256": "73ca95eab2e3e35f461cd0842af79455612deb03d4c0e9a2effcb39076799341",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall06/proprio_200hz/chunk_00001.npz": {
+            "sha256": "23ffdca8c2481c38d633a1e38fe729d4d6db9054fb6019f3a56251f73cd01bc5",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall06/proprio_200hz/chunk_00002.npz": {
+            "sha256": "e4eec3b43c16879dcab14712cbaf1fc8a2a60458282b69c2d6741a178b8a0895",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall06/proprio_200hz/chunk_00003.npz": {
+            "sha256": "5006f16a0d1a80c662198cae71d13f709af3527c3f25e979531f991d370e06e4",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall06/proprio_200hz/chunk_00004.npz": {
+            "sha256": "89dc8c3ee6a556339eecb2daf50c63f23a2feb10a2eb762601b3d39c004604d9",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall06/proprio_200hz/chunk_00005.npz": {
+            "sha256": "655d3c3a9604b6fec35d34580d66d475e5a7ec80569858a94ae11b2dfaa127bc",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall06/proprio_200hz/chunk_00006.npz": {
+            "sha256": "9e6389f4c092815c2f65c7304da7c5225eb5727707be9b17659845e892ec3988",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall06/proprio_200hz/chunk_00007.npz": {
+            "sha256": "ef50151e6f324b390472885491990cb6063bb6822cc99ff47de2fd391b5fa06c",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall06/proprio_200hz/chunk_00008.npz": {
+            "sha256": "0246bbd4a2ead5f9e94e837c3cd16c8f84c65f679239312cd98975da152dd987",
+            "verified": true
+          }
+        },
+        "initial_pose_sha256": "f2e564b869ccde31006a47bab5e0ec11502212e2495411e880accc5e7ac06c3b",
+        "protocol_sha256": "3386a282088e01cc46efcb7eb4b800b18ab6de3377ec3e2f9891fc6f473e97cd"
+      },
+      "actual_timestamps_continuous_200hz": true,
+      "failure_exact": {
+        "time_s": 17.69,
+        "phase": "hold",
+        "hand": null,
+        "hand_surface_max_abs_x_speed_mps": [
+          0.025977030396461487,
+          0.01817501336336136
+        ],
+        "hand_surface_max_speed_mps": [
+          0.041701797395944595,
+          0.025703376159071922
+        ],
+        "root_state": [
+          0.3050825893878937,
+          -0.0067282868549227715,
+          0.744854748249054,
+          0.9965908527374268,
+          0.0065274047665297985,
+          0.030751826241612434,
+          -0.07627832144498825,
+          0.05788575857877731,
+          0.022739602252840996,
+          0.02079344354569912,
+          -0.049617949873209,
+          -0.054071471095085144,
+          -0.06373792886734009
+        ]
+      },
+      "board_contact_records": 0,
+      "resource_peak": {
+        "gpu_mib": 7073,
+        "rss_mib": 6716.58984375,
+        "available_ram_mib": 26267.3125,
+        "disk_gib": 875.1249351501465
+      },
+      "envelope_10hz": {
+        "sample_hz": 10,
+        "scope": "Observed extend phase, otherwise recorded initialization only; not continuous-time certification",
+        "limiting_nonhand_part": "left_wrist_yaw_link",
+        "min_nonhand_plane_gap_m": 0.006638074345971745,
+        "min_knee_plane_gap_m": 0.21679846803175695,
+        "min_each_hand_lead_over_nonhand_m": [
+          0.06235148536266977,
+          0.003994113352304263
+        ]
+      },
+      "failure_velocity_decomposition": {
+        "hand": 0,
+        "vertex": 2,
+        "native_link_mps": [
+          0.024536367505788803,
+          0.018213562667369843,
+          0.020497895777225494
+        ],
+        "native_angular_rad_s": [
+          0.4407472610473633,
+          -0.15538658201694489,
+          -0.08214569836854935
+        ],
+        "rotational_offset_velocity_mps": [
+          0.0014406628906726837,
+          0.0009758062660694122,
+          0.0058839526027441025
+        ],
+        "exact_surface_velocity_mps": [
+          0.025977030396461487,
+          0.019189368933439255,
+          0.026381848379969597
+        ],
+        "same_recorded_time": true
+      },
+      "phase_metrics": {
+        "extend": {
+          "fixed_tip_delta_x_each_m": [
+            0.07554847002029419,
+            0.09391516447067261
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            0.0600016713142395,
+            0.020009279251098633
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            0.015548527240753174,
+            0.07390588521957397
+          ],
+          "pelvis_delta_m": [
+            0.03909823298454285,
+            -0.010672521777451038,
+            -0.004082143306732178
+          ],
+          "pelvis_mean_m": 0.7482343912124634,
+          "knee_mean_rad": [
+            0.7239227890968323,
+            0.7432774901390076
+          ],
+          "palm_gap_mean_m": 0.41947871446609497,
+          "tracking_rms_each_rad": [
+            0.08074714988470078,
+            0.036340437829494476
+          ],
+          "effort_peak_each_fraction": [
+            0.3053036630153656,
+            0.2549751400947571
+          ]
+        },
+        "hold": {
+          "fixed_tip_delta_x_each_m": [
+            -1.6689300537109375e-06,
+            8.52346420288086e-06
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            0.059999823570251465,
+            0.02001851797103882
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            -0.05999946594238281,
+            -0.020009934902191162
+          ],
+          "pelvis_delta_m": [
+            0.005747735500335693,
+            0.0033523477613925934,
+            5.1915645599365234e-05
+          ],
+          "pelvis_mean_m": 0.7447940111160278,
+          "knee_mean_rad": [
+            0.7628542184829712,
+            0.776313841342926
+          ],
+          "palm_gap_mean_m": 0.43925395607948303,
+          "tracking_rms_each_rad": [
+            0.15755297243595123,
+            0.11046978086233139
+          ],
+          "effort_peak_each_fraction": [
+            0.32814502716064453,
+            0.2526070475578308
+          ]
+        },
+        "settle": {
+          "fixed_tip_delta_x_each_m": [
+            0.0002288222312927246,
+            -0.00012826919555664062
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            -0.015173077583312988,
+            -0.07377707958221436
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            0.01577746868133545,
+            0.07377743721008301
+          ],
+          "pelvis_delta_m": [
+            8.574128150939941e-05,
+            0.0005074124783277512,
+            -4.982948303222656e-05
+          ],
+          "pelvis_mean_m": 0.745369017124176,
+          "knee_mean_rad": [
+            0.7442247867584229,
+            0.7670378684997559
+          ],
+          "palm_gap_mean_m": 0.39749425649642944,
+          "tracking_rms_each_rad": [
+            0.03240283206105232,
+            0.03271022066473961
+          ],
+          "effort_peak_each_fraction": [
+            0.1952778846025467,
+            0.20159600675106049
+          ]
+        }
+      },
+      "failure_window_500ms": {
+        "tracking_peak_each_rad": [
+          0.1637747883796692,
+          0.13013964891433716
+        ],
+        "effort_peak_each_fraction": [
+          0.32814502716064453,
+          0.2549751400947571
+        ],
+        "actor_max_step": 0.15297341346740723,
+        "reference_max_step_rad": 0.003000020980834961,
+        "pd_target_max_step_rad": 0.005000002682209015
+      },
+      "cloth_motion_10hz": {
+        "recorded_samples": 176,
+        "first_time_s": 0.1,
+        "last_time_s": 17.6,
+        "max_node_delta_from_preprobe_m": 0.05790599808096886,
+        "max_node_x_delta_from_preprobe_m": 0.05680960416793823,
+        "nearest_recorded_node_to_fixed_tip_each_m": [
+          0.005329168401658535,
+          0.02497950941324234
+        ],
+        "preprobe_baseline_available": true,
+        "limitations": "Node distances are sampled/coarse, not exact surface clearance or causal proof of contact. Runs ending before13.9s lack a true preprobe baseline.",
+        "sha256": "a848ae9ae6b5251e11a1684b02739ac573cf4b13426befb89b95df08d13cc4e9"
+      },
+      "cloth_guard": {
+        "schema": "SIM5090_V4_ONLINE_NATIVE_CLOTH_GUARD_V1",
+        "library_sha256": "8baeec922acf936d16ece36d3a931788c976aa39a294b96d4cbe0518ce75bcd9",
+        "strict_tolerance_m": 0.005,
+        "counts": {
+          "checked_samples": 3537,
+          "narrow_phase_tests": 110,
+          "EXCLUDES_PENETRATION_BEYOND_TOLERANCE": 110,
+          "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN": 1
+        },
+        "failures": [
+          {
+            "step": 3538,
+            "body": "left_rubber_hand",
+            "face": 699,
+            "status": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+            "inner_witness_clearance_m": 0.005005686702210868
+          }
+        ],
+        "scope": "Sampled safety check, not continuous-time certification or a traversability label"
+      }
+    },
+    "standing_v61_E5_wall08": {
+      "id": "standing_v61_E5_wall08",
+      "task": "contact",
+      "native_physics_steps": 3820,
+      "motion_program_complete": false,
+      "physical_error": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+      "classification": "PHYSICAL_PROTECTION_STOP",
+      "controlled_initial_stance": true,
+      "no_traversability_label_generated": true,
+      "start_height_command_m": 0.75,
+      "actual_phases": {
+        "extend": 4.24,
+        "hold": 0.22,
+        "retract": 0.64,
+        "settle": 14.0
+      },
+      "source": {
+        "run_config_sha256": "7305e6ae6ad222d687a32718a23e088841a2d17e2b2d2594817fd08d4d6f70b9",
+        "result_sha256": "4a0a65793bc449acb370406079ff4d5eb62b2b67e1f84a367a81b762aa014f2e",
+        "trace_sha256": "36b02eb0113ff60be48908ebaa8f8fb76e59b8a2dcb292c2b6f77dd5b2fe5049",
+        "raw_index_sha256": "853700f013e875f4c7ecd88e6bc9304e59f9038ca06bc3678b5f6266a18a8ece",
+        "native_usd_sha256": "d3d3faae6f563b111a669d8c77a7e6c8dc75f18627d9ae5919a00cf14b3bd496",
+        "chunks": {
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall08/proprio_200hz/chunk_00000.npz": {
+            "sha256": "73ca95eab2e3e35f461cd0842af79455612deb03d4c0e9a2effcb39076799341",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall08/proprio_200hz/chunk_00001.npz": {
+            "sha256": "23ffdca8c2481c38d633a1e38fe729d4d6db9054fb6019f3a56251f73cd01bc5",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall08/proprio_200hz/chunk_00002.npz": {
+            "sha256": "e4eec3b43c16879dcab14712cbaf1fc8a2a60458282b69c2d6741a178b8a0895",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall08/proprio_200hz/chunk_00003.npz": {
+            "sha256": "5006f16a0d1a80c662198cae71d13f709af3527c3f25e979531f991d370e06e4",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall08/proprio_200hz/chunk_00004.npz": {
+            "sha256": "89dc8c3ee6a556339eecb2daf50c63f23a2feb10a2eb762601b3d39c004604d9",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall08/proprio_200hz/chunk_00005.npz": {
+            "sha256": "655d3c3a9604b6fec35d34580d66d475e5a7ec80569858a94ae11b2dfaa127bc",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall08/proprio_200hz/chunk_00006.npz": {
+            "sha256": "9e6389f4c092815c2f65c7304da7c5225eb5727707be9b17659845e892ec3988",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall08/proprio_200hz/chunk_00007.npz": {
+            "sha256": "28108def67fd16f18d64203a4b879f0f1d0017c81f35ddaf8ad63874c72c3c3d",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall08/proprio_200hz/chunk_00008.npz": {
+            "sha256": "7c0450ede5b81f3cfc6965f3970186427d2b1ea97c9c9a8edd4b490d889e902f",
+            "verified": true
+          },
+          "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall08/proprio_200hz/chunk_00009.npz": {
+            "sha256": "ab3882e0cd0ba62eb75f8ad65021a343e6bb3c928478d54f0262c6e7fa8e6871",
+            "verified": true
+          }
+        },
+        "initial_pose_sha256": "f2e564b869ccde31006a47bab5e0ec11502212e2495411e880accc5e7ac06c3b",
+        "protocol_sha256": "3386a282088e01cc46efcb7eb4b800b18ab6de3377ec3e2f9891fc6f473e97cd"
+      },
+      "actual_timestamps_continuous_200hz": true,
+      "failure_exact": {
+        "time_s": 19.1,
+        "phase": "retract",
+        "hand": null,
+        "hand_surface_max_abs_x_speed_mps": [
+          0.0136598264798522,
+          0.03544478863477707
+        ],
+        "hand_surface_max_speed_mps": [
+          0.1094609722495079,
+          0.07443900406360626
+        ],
+        "root_state": [
+          0.33810749650001526,
+          0.024324489757418633,
+          0.7344825267791748,
+          0.9971468448638916,
+          -0.013977154158055782,
+          0.014156410470604897,
+          -0.07281723618507385,
+          0.0541212260723114,
+          0.060724709182977676,
+          -0.011773129925131798,
+          -0.052106719464063644,
+          -0.04206794127821922,
+          0.03840764984488487
+        ]
+      },
+      "board_contact_records": 0,
+      "resource_peak": {
+        "gpu_mib": 7073,
+        "rss_mib": 6721.19921875,
+        "available_ram_mib": 26202.85546875,
+        "disk_gib": 875.1084365844727
+      },
+      "envelope_10hz": {
+        "sample_hz": 10,
+        "scope": "Observed extend phase, otherwise recorded initialization only; not continuous-time certification",
+        "limiting_nonhand_part": "left_wrist_yaw_link",
+        "min_nonhand_plane_gap_m": 0.0036637336935804177,
+        "min_knee_plane_gap_m": 0.2221367233932935,
+        "min_each_hand_lead_over_nonhand_m": [
+          0.06235148536266977,
+          0.003994113352304263
+        ]
+      },
+      "failure_velocity_decomposition": {
+        "hand": 1,
+        "vertex": 5,
+        "native_link_mps": [
+          0.03198402374982834,
+          0.06065484881401062,
+          0.012392483651638031
+        ],
+        "native_angular_rad_s": [
+          0.4776787757873535,
+          -0.29395943880081177,
+          -0.29652515053749084
+        ],
+        "rotational_offset_velocity_mps": [
+          0.0034607648849487305,
+          -0.002093106508255005,
+          0.007650015875697136
+        ],
+        "exact_surface_velocity_mps": [
+          0.03544478863477707,
+          0.058561742305755615,
+          0.020042499527335167
+        ],
+        "same_recorded_time": true
+      },
+      "phase_metrics": {
+        "extend": {
+          "fixed_tip_delta_x_each_m": [
+            0.09554886817932129,
+            0.10808390378952026
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            0.08000057935714722,
+            0.03417801856994629
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            0.015548527240753174,
+            0.07390588521957397
+          ],
+          "pelvis_delta_m": [
+            0.031158357858657837,
+            -0.006923520006239414,
+            -0.0027170777320861816
+          ],
+          "pelvis_mean_m": 0.748711884021759,
+          "knee_mean_rad": [
+            0.7170663475990295,
+            0.7394694089889526
+          ],
+          "palm_gap_mean_m": 0.42524975538253784,
+          "tracking_rms_each_rad": [
+            0.06773019582033157,
+            0.03701385110616684
+          ],
+          "effort_peak_each_fraction": [
+            0.280032217502594,
+            0.22616037726402283
+          ]
+        },
+        "hold": {
+          "fixed_tip_delta_x_each_m": [
+            5.960464477539062e-07,
+            0.005579769611358643
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            0.08000427484512329,
+            0.04003024101257324
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            -0.08000010251998901,
+            -0.0344504714012146
+          ],
+          "pelvis_delta_m": [
+            0.012187600135803223,
+            0.0022895541042089462,
+            -0.0014548897743225098
+          ],
+          "pelvis_mean_m": 0.7455540299415588,
+          "knee_mean_rad": [
+            0.7590134143829346,
+            0.7683995962142944
+          ],
+          "palm_gap_mean_m": 0.4461287558078766,
+          "tracking_rms_each_rad": [
+            0.15038546919822693,
+            0.11160951852798462
+          ],
+          "effort_peak_each_fraction": [
+            0.34230226278305054,
+            0.30775073170661926
+          ]
+        },
+        "retract": {
+          "fixed_tip_delta_x_each_m": [
+            -2.2649765014648438e-06,
+            0.0001532435417175293
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            0.0800057053565979,
+            0.04018998146057129
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            -0.08000165224075317,
+            -0.04003673791885376
+          ],
+          "pelvis_delta_m": [
+            0.034128010272979736,
+            0.02831929549574852,
+            -0.010169804096221924
+          ],
+          "pelvis_mean_m": 0.741670548915863,
+          "knee_mean_rad": [
+            0.8110303282737732,
+            0.7657495737075806
+          ],
+          "palm_gap_mean_m": 0.4422243535518646,
+          "tracking_rms_each_rad": [
+            0.19764724373817444,
+            0.23746059834957123
+          ],
+          "effort_peak_each_fraction": [
+            0.3958560526371002,
+            0.423761248588562
+          ]
+        },
+        "settle": {
+          "fixed_tip_delta_x_each_m": [
+            0.0002288222312927246,
+            -0.00012826919555664062
+          ],
+          "fixed_tip_max_depth_from_nominal_plane_each_m": [
+            -0.015173077583312988,
+            -0.07377707958221436
+          ],
+          "fixed_tip_gap_at_start_each_m": [
+            0.01577746868133545,
+            0.07377743721008301
+          ],
+          "pelvis_delta_m": [
+            8.574128150939941e-05,
+            0.0005074124783277512,
+            -4.982948303222656e-05
+          ],
+          "pelvis_mean_m": 0.745369017124176,
+          "knee_mean_rad": [
+            0.7442247867584229,
+            0.7670378684997559
+          ],
+          "palm_gap_mean_m": 0.39749425649642944,
+          "tracking_rms_each_rad": [
+            0.03240283206105232,
+            0.03271022066473961
+          ],
+          "effort_peak_each_fraction": [
+            0.1952778846025467,
+            0.20159600675106049
+          ]
+        }
+      },
+      "failure_window_500ms": {
+        "tracking_peak_each_rad": [
+          0.22718560695648193,
+          0.29363998770713806
+        ],
+        "effort_peak_each_fraction": [
+          0.3958560526371002,
+          0.423761248588562
+        ],
+        "actor_max_step": 0.14061212539672852,
+        "reference_max_step_rad": 0.0005428791046142578,
+        "pd_target_max_step_rad": 0.005000002682209015
+      },
+      "cloth_motion_10hz": {
+        "recorded_samples": 191,
+        "first_time_s": 0.1,
+        "last_time_s": 19.1,
+        "max_node_delta_from_preprobe_m": 0.07710515707731247,
+        "max_node_x_delta_from_preprobe_m": 0.07684212923049927,
+        "nearest_recorded_node_to_fixed_tip_each_m": [
+          0.010028993710875511,
+          0.02104773186147213
+        ],
+        "preprobe_baseline_available": true,
+        "limitations": "Node distances are sampled/coarse, not exact surface clearance or causal proof of contact. Runs ending before13.9s lack a true preprobe baseline.",
+        "sha256": "fcb7c74333b901e3076dad1e1ae22fd8cbbf1927a4467d65536dccb570e27190"
+      },
+      "cloth_guard": {
+        "schema": "SIM5090_V4_ONLINE_NATIVE_CLOTH_GUARD_V1",
+        "library_sha256": "8baeec922acf936d16ece36d3a931788c976aa39a294b96d4cbe0518ce75bcd9",
+        "strict_tolerance_m": 0.005,
+        "counts": {
+          "checked_samples": 3819,
+          "narrow_phase_tests": 130,
+          "EXCLUDES_PENETRATION_BEYOND_TOLERANCE": 130,
+          "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN": 1
+        },
+        "failures": [
+          {
+            "step": 3820,
+            "body": "left_rubber_hand",
+            "face": 748,
+            "status": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+            "inner_witness_clearance_m": 0.005186509728639519
+          }
+        ],
+        "scope": "Sampled safety check, not continuous-time certification or a traversability label"
+      }
+    }
+  },
+  "hidden_wall_comparisons": [
+    {
+      "id": "standing_v61_E5_wall02",
+      "analysis_thresholds": {
+        "tip_m": 0.005,
+        "tracking_rad": 0.01,
+        "effort_fraction": 0.05,
+        "sustain_s": 0.1
+      },
+      "probe_observed": false,
+      "comparison_end_s": 0.015,
+      "nominal_initial_pose_matched": true,
+      "protocol_matched": true,
+      "interpretation": "One run per condition, all wall trials censored by protection; exploratory response only, not passage certification or proof of general discriminability."
+    },
+    {
+      "id": "standing_v61_E5_wall04",
+      "analysis_thresholds": {
+        "tip_m": 0.005,
+        "tracking_rad": 0.01,
+        "effort_fraction": 0.05,
+        "sustain_s": 0.1
+      },
+      "probe_observed": true,
+      "comparison_end_s": 16.075,
+      "nominal_initial_pose_matched": true,
+      "protocol_matched": true,
+      "interpretation": "One run per condition, all wall trials censored by protection; exploratory response only, not passage certification or proof of general discriminability.",
+      "probe_onset_difference_each_m": [
+        0.0,
+        0.0
+      ],
+      "first_sustained_divergence_after_probe_s": {
+        "tip": [
+          1.4399999999999995,
+          1.8000000000000007
+        ],
+        "tracking": [
+          1.5250000000000004,
+          null
+        ],
+        "effort": [
+          null,
+          null
+        ]
+      },
+      "preprobe_root_difference_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "preprobe_max_native_q_difference_rad": 0.0,
+      "preprobe_max_native_q_cmd_difference_rad": 0.0
+    },
+    {
+      "id": "standing_v61_E5_wall06",
+      "analysis_thresholds": {
+        "tip_m": 0.005,
+        "tracking_rad": 0.01,
+        "effort_fraction": 0.05,
+        "sustain_s": 0.1
+      },
+      "probe_observed": true,
+      "comparison_end_s": 17.69,
+      "nominal_initial_pose_matched": true,
+      "protocol_matched": true,
+      "interpretation": "One run per condition, all wall trials censored by protection; exploratory response only, not passage certification or proof of general discriminability.",
+      "probe_onset_difference_each_m": [
+        0.0,
+        0.0
+      ],
+      "first_sustained_divergence_after_probe_s": {
+        "tip": [
+          2.164999999999999,
+          2.530000000000001
+        ],
+        "tracking": [
+          2.205000000000002,
+          2.8999999999999986
+        ],
+        "effort": [
+          2.8099999999999987,
+          null
+        ]
+      },
+      "preprobe_root_difference_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "preprobe_max_native_q_difference_rad": 0.0,
+      "preprobe_max_native_q_cmd_difference_rad": 0.0
+    },
+    {
+      "id": "standing_v61_E5_wall08",
+      "analysis_thresholds": {
+        "tip_m": 0.005,
+        "tracking_rad": 0.01,
+        "effort_fraction": 0.05,
+        "sustain_s": 0.1
+      },
+      "probe_observed": true,
+      "comparison_end_s": 19.1,
+      "nominal_initial_pose_matched": true,
+      "protocol_matched": true,
+      "interpretation": "One run per condition, all wall trials censored by protection; exploratory response only, not passage certification or proof of general discriminability.",
+      "probe_onset_difference_each_m": [
+        0.0,
+        0.0
+      ],
+      "first_sustained_divergence_after_probe_s": {
+        "tip": [
+          2.9250000000000007,
+          3.3599999999999994
+        ],
+        "tracking": [
+          2.9250000000000007,
+          3.9450000000000003
+        ],
+        "effort": [
+          4.234999999999999,
+          4.414999999999999
+        ]
+      },
+      "preprobe_root_difference_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "preprobe_max_native_q_difference_rad": 0.0,
+      "preprobe_max_native_q_cmd_difference_rad": 0.0
+    }
+  ],
+  "rgbd": {
+    "id": "standing_v58_E3_rgbd_tracked_dock",
+    "frames": 180,
+    "mask_sources": {
+      "DINO_SAM_RELOCALIZE": 1,
+      "DEPTH_PLANE_TRACK": 179
+    },
+    "frontal_fresh_frames": 179,
+    "full_edge_valid_frames": 180,
+    "warm_processing_median_s": 0.060731619130820036,
+    "warm_processing_p95_s": 0.09629427054896951,
+    "processing_under030_fraction": 0.9944444444444445,
+    "physical_image_interval_median_s": 0.03999999999999915,
+    "observed_wall_fps": 4.3941345447704006,
+    "wall_frame_age_median_s": 0.0607515552546829,
+    "encoder_torso_fk_error_median_m": 3.446653243948423e-08,
+    "depth_world_plane_abs_error_median_m": 0.0012920394222690201,
+    "robot_pixels_removed_total": 0,
+    "events": [
+      {
+        "time_s": 14.0,
+        "previous": "settle",
+        "phase": "approach",
+        "reason": "FRESH_ONBOARD_RGBD",
+        "odometry": [
+          [
+            0.9908005762530148,
+            0.13533003397874666,
+            0.0,
+            0.006722084288777533
+          ],
+          [
+            -0.13533003397874702,
+            0.9908005762530178,
+            0.0,
+            0.006940434108138763
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "filtered_velocity": [
+          -0.00047752889837333174,
+          0.00043179376837125484
+        ],
+        "vision_gap_each_m": [
+          0.7681429555250081,
+          0.826325964525798
+        ]
+      }
+    ],
+    "stop_intervals": [],
+    "last_real_frame": {
+      "step": 3456,
+      "simulation_time_s": 17.28,
+      "wall_time_s": 2260234.103867844,
+      "rgb_mean": 153.6246408420139,
+      "rgb_std": 49.10188195866553,
+      "finite_depth_fraction": 0.9432194010416667,
+      "mask_pixels": 189387,
+      "capture_latency_s": 0.008769693784415722,
+      "inference_latency_s": 0.08283169521018863,
+      "total_latency_s": 0.10558614088222384,
+      "valid": true,
+      "reason": "RGBD_PARTIAL_VISIBLE_SURFACE_ONLY",
+      "edges": {
+        "left_robot_m": null,
+        "right_robot_m": [
+          0.6274913971468181,
+          -0.7111361044101208,
+          -0.7369850274816712
+        ],
+        "width_m": null,
+        "uncertainty_m": 0.01
+      },
+      "mask_source": "DEPTH_PLANE_TRACK",
+      "simulation_frame_age_s": 0.04,
+      "wall_frame_age_s": 0.10559169063344598,
+      "removed_robot_pixels": 0,
+      "box_candidates": [
+        {
+          "box": [
+            91.91427612304688,
+            0.04872322082519531,
+            415.4404296875,
+            332.3739318847656
+          ],
+          "score": 0.7400075197219849,
+          "accepted": true
+        }
+      ],
+      "native_audit_fk_position_error_m": 0.183968617563175,
+      "native_audit_fk_rotation_error_rad": 0.1360723584976476,
+      "sensor_pose_view_audit_only": {
+        "native_pos": [
+          0.0760364979505539,
+          0.0,
+          1.0740000009536743
+        ],
+        "fk_predicted_pos": [
+          0.21373016849304044,
+          -0.11087515346277113,
+          1.0230921853921138
+        ],
+        "note": "Camera XForm view may be stale under Fabric; not used by perception/control or certification"
+      },
+      "encoder_torso_fk_position_error_m": 7.576231392866491e-08,
+      "encoder_torso_fk_rotation_error_rad": 4.881137272234697e-07,
+      "depth_plane_audit_median_abs_error_m": 0.0005567606925523938,
+      "evidence": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v58_E3_rgbd_tracked_dock/rgbd_frames/00000179.npz",
+      "condition21": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "docking_surface_fresh": true,
+      "docking_gap_each_m": [
+        0.1573364409587245,
+        0.2052949630609589
+      ],
+      "visible_plane": {
+        "point": [
+          0.5722655364524767,
+          0.12303756465818046,
+          0.12989721351448502
+        ],
+        "normal": [
+          -0.9948725978692925,
+          -0.0964523376785975,
+          0.03042138335347134
+        ],
+        "visible_samples": 4000,
+        "residual_p95_m": 0.0007715770213312754
+      },
+      "phase": "approach"
+    },
+    "note": "simulation_frame_age_s in this snapshot is capture interval, not actual age. Read physical capture timestamps and dock_decisions image_sim_age_s. Paused inference does not advance physics.",
+    "source_sha256": "bd9c789d20003a5676650c063b5bc71d4f2e3805b7eaf6efc4fdca8d9eb5b94b"
+  },
+  "source_manifests": {
+    "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/skill_queue_v60.json": {
+      "sha256": "c0d5bebedac88b9f07ffcf988b96b026e82b3209c11754a0391e735eb76ac0c3",
+      "source_snapshot": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue_sources_v60",
+      "all_snapshot_sha256_valid": true
+    },
+    "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/skill_queue_v61.json": {
+      "sha256": "230b0185cba7afb389aecb8b5e56aba0581410a37ab788c61c3f7bac0aa0dbc9",
+      "source_snapshot": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue_sources_v61",
+      "all_snapshot_sha256_valid": true
+    },
+    "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/skill_queue_v62.json": {
+      "sha256": "c940ff0174f170b856cd388214c23fbfeb0c5c8e750127106ff2eadef52ef275",
+      "source_snapshot": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue_sources_v62",
+      "all_snapshot_sha256_valid": true
+    }
+  },
+  "all_raw_chunk_sha256_valid": true,
+  "original_dirty_scene_hashes_preserved": {
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_REAL_CLOTH.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_LEFT_EDGE_FIXED.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_LEFT_OPEN.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_THREE_MISSING_BOTTOM_LEFT.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_B_WALL_08CM.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_LEFT_BOTTOM_CORNER.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_PVC_SPACING_VARIANT.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_D_INITIAL_TENSIONED.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_THREE_MISSING_BOTTOM_RIGHT.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_F_CENTER_SPLIT_MOVABLE.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_A02_RIGID_BOARD.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_REAL_MESH.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_F_TOP_RAIL.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_PVC_OVERLAP_PROXY.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_D_DENSITY_VERY_HIGH.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_BOTH_BOTTOM_CORNERS.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_PVC_THICKNESS_VARIANT.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_D_THICKNESS_HIGH.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_B_WALL_04CM.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_DENSE_MESH_PROXY.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_D_HEM_MASS.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_REAL_PVC.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_D_DENSITY_ORDINARY.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_G_DOOR_MEDIUM.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_RIGHT_OPEN.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_G_DOOR_ORDINARY.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_G_DOOR_HIGH.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_B_WALL_06CM.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_F_INDEPENDENT_RINGS.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_D_BEND_HIGH.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_RIGHT_EDGE_FIXED.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_FULL_PERIMETER.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_RIGHT_BOTTOM_CORNER.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_B_WALL_02CM.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_G_DOOR_NONPUSHABLE.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_OPEN_MESH_PROXY.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_B_WALL_NOWALL.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_PVC_INDEPENDENT_PROXY.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_F_LEFT_OPEN_MOVABLE.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_FOUR_CORNERS.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_D_DENSITY_HIGH.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_D_STRETCH_HIGH.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_THREE_MISSING_TOP_LEFT.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_D_FRICTION_HIGH.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_A03_EMPTY_CONTROL.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_D_PLEAT_LARGE.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_PVC_WIDTH_VARIANT.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_A01_BASIC_CLOTH.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_D_DAMPING_HIGH.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_DOUBLE_CENTER_OPENING.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_TOP_PLUS_BOTTOM_CORNERS.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_F_RIGHT_OPEN_MOVABLE.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_E_CLOTH_PROXY.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_D_INITIAL_RELAXED.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_C_THREE_MISSING_TOP_RIGHT.json": true,
+    "research/round4070_comprehensive_traversability/bimanual_v1_assets/dynamic_scene_plans/BI_D_PLEAT_GENTLE.json": true
+  },
+  "actor_onnx_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+  "cumulative_charged_attempts": 163,
+  "budget_ceiling": 163,
+  "budget_ledger_sha256": "751716df87ab37790a83cccfe65640488065398a699744dd76aac98c1e319fde",
+  "queue_checkpoint": {
+    "source_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/PROGRESS_CHECKPOINT.json",
+    "source_sha256": "a0c9ba3abf501ff0814c4dfc162f7b22e7a9b12406d82fcd9c3fb181d5efde74",
+    "current": {
+      "status": "FINITE_QUEUE_ENDED_SKILLS_NOT_AUTOMATICALLY_CERTIFIED",
+      "pid": 1386938,
+      "heartbeat_utc": "2026-11-30T08:46:00.427743+00:00",
+      "current_job": null,
+      "child_pid": null,
+      "remaining_jobs": [],
+      "research_complete": false,
+      "supervised_acquisition_paused": true,
+      "queue_schema": "SIM5090_STANDING_V62"
+    },
+    "completed_records_including_prior_history": 184,
+    "revision_dispositions": [
+      {
+        "id": "standing_v57_E1_baseline_pose_empty",
+        "returncode": 0,
+        "status": "TECHNICAL_FAILURE",
+        "actual_updates": 0,
+        "reason": "[Errno 2] No such file or directory: 'None'",
+        "native_physics_steps": null,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v57_E1_baseline_pose_empty/summary.json"
+      },
+      {
+        "id": "standing_v57_E1_flexed_start_empty",
+        "returncode": 0,
+        "status": "TECHNICAL_FAILURE",
+        "actual_updates": 0,
+        "reason": "[Errno 2] No such file or directory: 'None'",
+        "native_physics_steps": null,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v57_E1_flexed_start_empty/summary.json"
+      },
+      {
+        "id": "standing_v57_E3_rgbd_tracked_dock",
+        "returncode": 0,
+        "status": "TECHNICAL_FAILURE",
+        "actual_updates": 0,
+        "reason": "[Errno 2] No such file or directory: 'None'",
+        "native_physics_steps": null,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v57_E3_rgbd_tracked_dock/summary.json"
+      },
+      {
+        "id": "standing_v57_E4_empty_pair",
+        "returncode": 0,
+        "status": "TECHNICAL_FAILURE",
+        "actual_updates": 0,
+        "reason": "[Errno 2] No such file or directory: 'None'",
+        "native_physics_steps": null,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v57_E4_empty_pair/summary.json"
+      },
+      {
+        "id": "standing_v57_E4_normal_curtain",
+        "returncode": 0,
+        "status": "TECHNICAL_FAILURE",
+        "actual_updates": 0,
+        "reason": "[Errno 2] No such file or directory: 'None'",
+        "native_physics_steps": null,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v57_E4_normal_curtain/summary.json"
+      },
+      {
+        "id": "standing_v57_E4_rigid_board",
+        "returncode": 0,
+        "status": "TECHNICAL_FAILURE",
+        "actual_updates": 0,
+        "reason": "[Errno 2] No such file or directory: 'None'",
+        "native_physics_steps": null,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v57_E4_rigid_board/summary.json"
+      },
+      {
+        "id": "standing_v57_E4_left_fixed",
+        "returncode": 0,
+        "status": "TECHNICAL_FAILURE",
+        "actual_updates": 0,
+        "reason": "[Errno 2] No such file or directory: 'None'",
+        "native_physics_steps": null,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v57_E4_left_fixed/summary.json"
+      },
+      {
+        "id": "standing_v57_E4_right_fixed",
+        "returncode": 0,
+        "status": "TECHNICAL_FAILURE",
+        "actual_updates": 0,
+        "reason": "[Errno 2] No such file or directory: 'None'",
+        "native_physics_steps": null,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v57_E4_right_fixed/summary.json"
+      },
+      {
+        "id": "standing_v57_E5_bi_b_wall_nowall",
+        "returncode": 0,
+        "status": "TECHNICAL_FAILURE",
+        "actual_updates": 0,
+        "reason": "[Errno 2] No such file or directory: 'None'",
+        "native_physics_steps": null,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v57_E5_bi_b_wall_nowall/summary.json"
+      },
+      {
+        "id": "standing_v57_E5_bi_b_wall_02cm",
+        "returncode": 0,
+        "status": "TECHNICAL_FAILURE",
+        "actual_updates": 0,
+        "reason": "[Errno 2] No such file or directory: 'None'",
+        "native_physics_steps": null,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v57_E5_bi_b_wall_02cm/summary.json"
+      },
+      {
+        "id": "standing_v57_E5_bi_b_wall_04cm",
+        "returncode": 0,
+        "status": "TECHNICAL_FAILURE",
+        "actual_updates": 0,
+        "reason": "[Errno 2] No such file or directory: 'None'",
+        "native_physics_steps": null,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v57_E5_bi_b_wall_04cm/summary.json"
+      },
+      {
+        "id": "standing_v57_E5_bi_b_wall_06cm",
+        "returncode": 0,
+        "status": "TECHNICAL_FAILURE",
+        "actual_updates": 0,
+        "reason": "[Errno 2] No such file or directory: 'None'",
+        "native_physics_steps": null,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v57_E5_bi_b_wall_06cm/summary.json"
+      },
+      {
+        "id": "standing_v57_E5_bi_b_wall_08cm",
+        "returncode": 0,
+        "status": "TECHNICAL_FAILURE",
+        "actual_updates": 0,
+        "reason": "[Errno 2] No such file or directory: 'None'",
+        "native_physics_steps": null,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v57_E5_bi_b_wall_08cm/summary.json"
+      },
+      {
+        "id": "standing_v57_E5_nowall_repeat_seed7121",
+        "returncode": 0,
+        "status": "TECHNICAL_FAILURE",
+        "actual_updates": 0,
+        "reason": "[Errno 2] No such file or directory: 'None'",
+        "native_physics_steps": null,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v57_E5_nowall_repeat_seed7121/summary.json"
+      },
+      {
+        "id": "standing_v57_E5_wall02_repeat_seed7121",
+        "returncode": 0,
+        "status": "TECHNICAL_FAILURE",
+        "actual_updates": 0,
+        "reason": "[Errno 2] No such file or directory: 'None'",
+        "native_physics_steps": null,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v57_E5_wall02_repeat_seed7121/summary.json"
+      },
+      {
+        "id": "standing_v58_E1_baseline_pose_empty",
+        "returncode": 0,
+        "status": "TECHNICAL_FAILURE",
+        "actual_updates": 0,
+        "reason": "'StandingProbeSkills' object has no attribute 'asset'",
+        "native_physics_steps": null,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v58_E1_baseline_pose_empty/summary.json"
+      },
+      {
+        "id": "standing_v58_E1_flexed_start_empty",
+        "returncode": 0,
+        "status": "TECHNICAL_FAILURE",
+        "actual_updates": 0,
+        "reason": "'StandingProbeSkills' object has no attribute 'asset'",
+        "native_physics_steps": null,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v58_E1_flexed_start_empty/summary.json"
+      },
+      {
+        "id": "standing_v58_E3_rgbd_tracked_dock",
+        "returncode": 0,
+        "status": "TECHNICAL_CONTROL_FAILURE",
+        "actual_updates": 0,
+        "reason": [
+          {
+            "env": 0,
+            "policy_steps": 866,
+            "time_s": 17.31999969482422,
+            "height": 0.7699999809265137,
+            "pitch": -0.7703061699867249,
+            "pitch_right": -0.7801593542098999,
+            "planned_reach_pitch": -1.0,
+            "technical_failure": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+            "completed_motion_program": false,
+            "final_root": [
+              0.14895929396152496,
+              -0.10570544004440308,
+              0.7488205432891846
+            ],
+            "lateral_error_m": 0.10570544004440308
+          }
+        ],
+        "native_physics_steps": 3461,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v58_E3_rgbd_tracked_dock/summary.json",
+        "control_failure_count": 1,
+        "motion_profiles_pass": 0
+      },
+      {
+        "id": "standing_v58_E4_empty_pair",
+        "returncode": 0,
+        "status": "TECHNICAL_FAILURE",
+        "actual_updates": 0,
+        "reason": "'StandingProbeSkills' object has no attribute 'asset'",
+        "native_physics_steps": null,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v58_E4_empty_pair/summary.json"
+      },
+      {
+        "id": "standing_v60_E1_baseline_empty",
+        "returncode": 0,
+        "status": "COMPLETED",
+        "actual_updates": 0,
+        "reason": null,
+        "native_physics_steps": 7600,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_baseline_empty/summary.json",
+        "control_failure_count": 0,
+        "motion_profiles_pass": 0
+      },
+      {
+        "id": "standing_v60_E1_flexed_empty",
+        "returncode": 0,
+        "status": "COMPLETED",
+        "actual_updates": 0,
+        "reason": null,
+        "native_physics_steps": 7600,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v60_E1_flexed_empty/summary.json",
+        "control_failure_count": 0,
+        "motion_profiles_pass": 0
+      },
+      {
+        "id": "standing_v58_E4_normal_curtain",
+        "returncode": 0,
+        "status": "TECHNICAL_CONTROL_FAILURE",
+        "actual_updates": 0,
+        "reason": [
+          {
+            "env": 0,
+            "policy_steps": 1,
+            "time_s": 0.019999999552965164,
+            "height": 0.75,
+            "pitch": -0.8668311834335327,
+            "pitch_right": -0.8840199112892151,
+            "planned_reach_pitch": -1.0,
+            "technical_failure": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+            "completed_motion_program": false,
+            "final_root": [
+              0.28000664710998535,
+              4.069352871738374e-05,
+              0.755005955696106
+            ],
+            "lateral_error_m": -4.069352871738374e-05
+          }
+        ],
+        "native_physics_steps": 1,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v58_E4_normal_curtain/summary.json",
+        "control_failure_count": 1,
+        "motion_profiles_pass": 0
+      },
+      {
+        "id": "standing_v58_E4_rigid_board",
+        "returncode": 0,
+        "status": "TECHNICAL_CONTROL_FAILURE",
+        "actual_updates": 0,
+        "reason": [
+          {
+            "env": 0,
+            "policy_steps": 1,
+            "time_s": 0.019999999552965164,
+            "height": 0.75,
+            "pitch": -0.8668311834335327,
+            "pitch_right": -0.8840199112892151,
+            "planned_reach_pitch": -1.0,
+            "technical_failure": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+            "completed_motion_program": false,
+            "final_root": [
+              0.2797001600265503,
+              7.176710641942918e-05,
+              0.7548847198486328
+            ],
+            "lateral_error_m": -7.176710641942918e-05
+          }
+        ],
+        "native_physics_steps": 2,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v58_E4_rigid_board/summary.json",
+        "control_failure_count": 1,
+        "motion_profiles_pass": 0
+      },
+      {
+        "id": "standing_v58_E4_left_fixed",
+        "returncode": 0,
+        "status": "TECHNICAL_CONTROL_FAILURE",
+        "actual_updates": 0,
+        "reason": [
+          {
+            "env": 0,
+            "policy_steps": 1,
+            "time_s": 0.019999999552965164,
+            "height": 0.75,
+            "pitch": -0.8668311834335327,
+            "pitch_right": -0.8840199112892151,
+            "planned_reach_pitch": -1.0,
+            "technical_failure": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+            "completed_motion_program": false,
+            "final_root": [
+              0.2799990475177765,
+              -4.1012128349393606e-05,
+              0.7550143003463745
+            ],
+            "lateral_error_m": 4.1012128349393606e-05
+          }
+        ],
+        "native_physics_steps": 1,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v58_E4_left_fixed/summary.json",
+        "control_failure_count": 1,
+        "motion_profiles_pass": 0
+      },
+      {
+        "id": "standing_v58_E4_right_fixed",
+        "status": "SUPERSEDED_UNSTARTED_INITIAL_STATE_FIX",
+        "reason": "Replace8 unstarted unsafe-initialization slots after actual first-step overlap in ordinary and left-fixed curtains, and initial rigid speed guard. Use an actual stable13.5s empty-trial state with preserved q/qdot/q_cmd/root-z/orientation, audit all native collider envelopes before standard curriculum x/y relocation, stand-off.46m. Drop unstarted repeats to prioritize no-wall and2/4/6/8cm mechanisms, rigid and mirrored anchors within the unchanged163 ceiling. No old run is replayed, relabeled or deleted; prior unstarted IDs receive explicit technical supersession records.",
+        "actual_updates": 0,
+        "native_physics_steps": 0,
+        "native_launch_occurred": false,
+        "superseding_manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/skill_queue_v61.json"
+      },
+      {
+        "id": "standing_v58_E5_bi_b_wall_nowall",
+        "status": "SUPERSEDED_UNSTARTED_INITIAL_STATE_FIX",
+        "reason": "Replace8 unstarted unsafe-initialization slots after actual first-step overlap in ordinary and left-fixed curtains, and initial rigid speed guard. Use an actual stable13.5s empty-trial state with preserved q/qdot/q_cmd/root-z/orientation, audit all native collider envelopes before standard curriculum x/y relocation, stand-off.46m. Drop unstarted repeats to prioritize no-wall and2/4/6/8cm mechanisms, rigid and mirrored anchors within the unchanged163 ceiling. No old run is replayed, relabeled or deleted; prior unstarted IDs receive explicit technical supersession records.",
+        "actual_updates": 0,
+        "native_physics_steps": 0,
+        "native_launch_occurred": false,
+        "superseding_manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/skill_queue_v61.json"
+      },
+      {
+        "id": "standing_v58_E5_bi_b_wall_02cm",
+        "status": "SUPERSEDED_UNSTARTED_INITIAL_STATE_FIX",
+        "reason": "Replace8 unstarted unsafe-initialization slots after actual first-step overlap in ordinary and left-fixed curtains, and initial rigid speed guard. Use an actual stable13.5s empty-trial state with preserved q/qdot/q_cmd/root-z/orientation, audit all native collider envelopes before standard curriculum x/y relocation, stand-off.46m. Drop unstarted repeats to prioritize no-wall and2/4/6/8cm mechanisms, rigid and mirrored anchors within the unchanged163 ceiling. No old run is replayed, relabeled or deleted; prior unstarted IDs receive explicit technical supersession records.",
+        "actual_updates": 0,
+        "native_physics_steps": 0,
+        "native_launch_occurred": false,
+        "superseding_manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/skill_queue_v61.json"
+      },
+      {
+        "id": "standing_v58_E5_bi_b_wall_04cm",
+        "status": "SUPERSEDED_UNSTARTED_INITIAL_STATE_FIX",
+        "reason": "Replace8 unstarted unsafe-initialization slots after actual first-step overlap in ordinary and left-fixed curtains, and initial rigid speed guard. Use an actual stable13.5s empty-trial state with preserved q/qdot/q_cmd/root-z/orientation, audit all native collider envelopes before standard curriculum x/y relocation, stand-off.46m. Drop unstarted repeats to prioritize no-wall and2/4/6/8cm mechanisms, rigid and mirrored anchors within the unchanged163 ceiling. No old run is replayed, relabeled or deleted; prior unstarted IDs receive explicit technical supersession records.",
+        "actual_updates": 0,
+        "native_physics_steps": 0,
+        "native_launch_occurred": false,
+        "superseding_manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/skill_queue_v61.json"
+      },
+      {
+        "id": "standing_v58_E5_bi_b_wall_06cm",
+        "status": "SUPERSEDED_UNSTARTED_INITIAL_STATE_FIX",
+        "reason": "Replace8 unstarted unsafe-initialization slots after actual first-step overlap in ordinary and left-fixed curtains, and initial rigid speed guard. Use an actual stable13.5s empty-trial state with preserved q/qdot/q_cmd/root-z/orientation, audit all native collider envelopes before standard curriculum x/y relocation, stand-off.46m. Drop unstarted repeats to prioritize no-wall and2/4/6/8cm mechanisms, rigid and mirrored anchors within the unchanged163 ceiling. No old run is replayed, relabeled or deleted; prior unstarted IDs receive explicit technical supersession records.",
+        "actual_updates": 0,
+        "native_physics_steps": 0,
+        "native_launch_occurred": false,
+        "superseding_manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/skill_queue_v61.json"
+      },
+      {
+        "id": "standing_v58_E5_bi_b_wall_08cm",
+        "status": "SUPERSEDED_UNSTARTED_INITIAL_STATE_FIX",
+        "reason": "Replace8 unstarted unsafe-initialization slots after actual first-step overlap in ordinary and left-fixed curtains, and initial rigid speed guard. Use an actual stable13.5s empty-trial state with preserved q/qdot/q_cmd/root-z/orientation, audit all native collider envelopes before standard curriculum x/y relocation, stand-off.46m. Drop unstarted repeats to prioritize no-wall and2/4/6/8cm mechanisms, rigid and mirrored anchors within the unchanged163 ceiling. No old run is replayed, relabeled or deleted; prior unstarted IDs receive explicit technical supersession records.",
+        "actual_updates": 0,
+        "native_physics_steps": 0,
+        "native_launch_occurred": false,
+        "superseding_manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/skill_queue_v61.json"
+      },
+      {
+        "id": "standing_v58_E5_nowall_repeat_seed7121",
+        "status": "SUPERSEDED_UNSTARTED_INITIAL_STATE_FIX",
+        "reason": "Replace8 unstarted unsafe-initialization slots after actual first-step overlap in ordinary and left-fixed curtains, and initial rigid speed guard. Use an actual stable13.5s empty-trial state with preserved q/qdot/q_cmd/root-z/orientation, audit all native collider envelopes before standard curriculum x/y relocation, stand-off.46m. Drop unstarted repeats to prioritize no-wall and2/4/6/8cm mechanisms, rigid and mirrored anchors within the unchanged163 ceiling. No old run is replayed, relabeled or deleted; prior unstarted IDs receive explicit technical supersession records.",
+        "actual_updates": 0,
+        "native_physics_steps": 0,
+        "native_launch_occurred": false,
+        "superseding_manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/skill_queue_v61.json"
+      },
+      {
+        "id": "standing_v58_E5_wall02_repeat_seed7121",
+        "status": "SUPERSEDED_UNSTARTED_INITIAL_STATE_FIX",
+        "reason": "Replace8 unstarted unsafe-initialization slots after actual first-step overlap in ordinary and left-fixed curtains, and initial rigid speed guard. Use an actual stable13.5s empty-trial state with preserved q/qdot/q_cmd/root-z/orientation, audit all native collider envelopes before standard curriculum x/y relocation, stand-off.46m. Drop unstarted repeats to prioritize no-wall and2/4/6/8cm mechanisms, rigid and mirrored anchors within the unchanged163 ceiling. No old run is replayed, relabeled or deleted; prior unstarted IDs receive explicit technical supersession records.",
+        "actual_updates": 0,
+        "native_physics_steps": 0,
+        "native_launch_occurred": false,
+        "superseding_manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/skill_queue_v61.json"
+      },
+      {
+        "id": "standing_v61_E5_nowall_control",
+        "returncode": 0,
+        "status": "COMPLETED",
+        "actual_updates": 0,
+        "reason": null,
+        "native_physics_steps": 7004,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_nowall_control/summary.json",
+        "control_failure_count": 0,
+        "motion_profiles_pass": 0
+      },
+      {
+        "id": "standing_v61_E4_rigid",
+        "returncode": 0,
+        "status": "TECHNICAL_CONTROL_FAILURE",
+        "actual_updates": 0,
+        "reason": [
+          {
+            "env": 0,
+            "policy_steps": 281,
+            "time_s": 5.619999885559082,
+            "height": 0.75,
+            "pitch": -0.7703061699867249,
+            "pitch_right": -0.7801593542098999,
+            "planned_reach_pitch": -1.0,
+            "technical_failure": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+            "completed_motion_program": false,
+            "final_root": [
+              0.32092541456222534,
+              -0.006590437609702349,
+              0.7422590255737305
+            ],
+            "lateral_error_m": 0.006590437609702349
+          }
+        ],
+        "native_physics_steps": 1122,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E4_rigid/summary.json",
+        "control_failure_count": 1,
+        "motion_profiles_pass": 0
+      },
+      {
+        "id": "standing_v61_E4_left_fixed",
+        "returncode": 0,
+        "status": "TECHNICAL_CONTROL_FAILURE",
+        "actual_updates": 0,
+        "reason": [
+          {
+            "env": 0,
+            "policy_steps": 983,
+            "time_s": 19.65999984741211,
+            "height": 0.7699999809265137,
+            "pitch": -1.2486038208007812,
+            "pitch_right": -1.337584137916565,
+            "planned_reach_pitch": -1.0,
+            "technical_failure": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+            "completed_motion_program": false,
+            "final_root": [
+              0.22001008689403534,
+              0.002724928315728903,
+              0.7498284578323364
+            ],
+            "lateral_error_m": -0.002724928315728903
+          }
+        ],
+        "native_physics_steps": 3930,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E4_left_fixed/summary.json",
+        "control_failure_count": 1,
+        "motion_profiles_pass": 0
+      },
+      {
+        "id": "standing_v61_E4_right_fixed",
+        "returncode": 0,
+        "status": "TECHNICAL_CONTROL_FAILURE",
+        "actual_updates": 0,
+        "reason": [
+          {
+            "env": 0,
+            "policy_steps": 34,
+            "time_s": 0.6800000071525574,
+            "height": 0.75,
+            "pitch": -0.7703061699867249,
+            "pitch_right": -0.7801593542098999,
+            "planned_reach_pitch": -1.0,
+            "technical_failure": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+            "completed_motion_program": false,
+            "final_root": [
+              0.25340938568115234,
+              0.002340845763683319,
+              0.7429314851760864
+            ],
+            "lateral_error_m": -0.002340845763683319
+          }
+        ],
+        "native_physics_steps": 134,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E4_right_fixed/summary.json",
+        "control_failure_count": 1,
+        "motion_profiles_pass": 0
+      },
+      {
+        "id": "standing_v61_E5_wall02",
+        "returncode": 0,
+        "status": "TECHNICAL_CONTROL_FAILURE",
+        "actual_updates": 0,
+        "reason": [
+          {
+            "env": 0,
+            "policy_steps": 1,
+            "time_s": 0.019999999552965164,
+            "height": 0.75,
+            "pitch": -0.7703061699867249,
+            "pitch_right": -0.7801593542098999,
+            "planned_reach_pitch": -1.0,
+            "technical_failure": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+            "completed_motion_program": false,
+            "final_root": [
+              0.2599625885486603,
+              1.802867336664349e-05,
+              0.7487310767173767
+            ],
+            "lateral_error_m": -1.802867336664349e-05
+          }
+        ],
+        "native_physics_steps": 3,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall02/summary.json",
+        "control_failure_count": 1,
+        "motion_profiles_pass": 0
+      },
+      {
+        "id": "standing_v61_E5_wall04",
+        "returncode": 0,
+        "status": "TECHNICAL_CONTROL_FAILURE",
+        "actual_updates": 0,
+        "reason": [
+          {
+            "env": 0,
+            "policy_steps": 804,
+            "time_s": 16.079999923706055,
+            "height": 0.7699999809265137,
+            "pitch": -0.8518577814102173,
+            "pitch_right": -0.8963822722434998,
+            "planned_reach_pitch": -1.0,
+            "technical_failure": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+            "completed_motion_program": false,
+            "final_root": [
+              0.277656614780426,
+              -0.0031207099091261625,
+              0.7464087605476379
+            ],
+            "lateral_error_m": 0.0031207099091261625
+          }
+        ],
+        "native_physics_steps": 3215,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall04/summary.json",
+        "control_failure_count": 1,
+        "motion_profiles_pass": 0
+      },
+      {
+        "id": "standing_v61_E5_wall06",
+        "returncode": 0,
+        "status": "TECHNICAL_CONTROL_FAILURE",
+        "actual_updates": 0,
+        "reason": [
+          {
+            "env": 0,
+            "policy_steps": 885,
+            "time_s": 17.69999885559082,
+            "height": 0.7699999809265137,
+            "pitch": -0.9157047271728516,
+            "pitch_right": -1.0696617364883423,
+            "planned_reach_pitch": -1.0,
+            "technical_failure": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+            "completed_motion_program": false,
+            "final_root": [
+              0.3050825893878937,
+              -0.0067282868549227715,
+              0.744854748249054
+            ],
+            "lateral_error_m": 0.0067282868549227715
+          }
+        ],
+        "native_physics_steps": 3538,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall06/summary.json",
+        "control_failure_count": 1,
+        "motion_profiles_pass": 0
+      },
+      {
+        "id": "standing_v61_E5_wall08",
+        "returncode": 0,
+        "status": "TECHNICAL_CONTROL_FAILURE",
+        "actual_updates": 0,
+        "reason": [
+          {
+            "env": 0,
+            "policy_steps": 955,
+            "time_s": 19.100000381469727,
+            "height": 0.7699999809265137,
+            "pitch": -0.9956587553024292,
+            "pitch_right": -1.1553831100463867,
+            "planned_reach_pitch": -1.0,
+            "technical_failure": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+            "completed_motion_program": false,
+            "final_root": [
+              0.33810749650001526,
+              0.024324489757418633,
+              0.7344825267791748
+            ],
+            "lateral_error_m": -0.024324489757418633
+          }
+        ],
+        "native_physics_steps": 3820,
+        "summary": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v61_E5_wall08/summary.json",
+        "control_failure_count": 1,
+        "motion_profiles_pass": 0
+      }
+    ]
+  },
+  "stage1_certified": false,
+  "stage2_contact_training_enabled": false,
+  "formal_supervised_acquisition_enabled": false,
+  "representative_videos": 4,
+  "video_quota": 8,
+  "residual_technical_blocks": [
+    "Autonomous dock guard before brake",
+    "Rigid and mirrored curtain safe STOP/retract unproved",
+    "2cm wall initialization transient",
+    "6/8cm cloth-envelope overlap unknown",
+    "12-15cm bilateral actual tip workspace unproved"
+  ]
+}

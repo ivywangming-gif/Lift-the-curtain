@@ -67,11 +67,14 @@ class RGBDValidationSkills(FoundationContactSkills):
         rgb=self.camera.data.output['rgb'][0,:,:,:3].cpu().numpy().copy()
         depth=self.camera.data.output['distance_to_image_plane'][0].cpu().numpy().squeeze().copy()
         k=self.camera.data.intrinsic_matrices[0].cpu().numpy().copy();poses=self.encoder_poses();fk=self.camera_extrinsic(poses[c['parent_link']])
-        acquired=time.monotonic();mask=np.zeros(depth.shape,bool);error=None
+        acquired=time.monotonic();mask=np.zeros(depth.shape,bool);error=None;mask_source='DINO_SAM'
         joints=dict(zip(self.robot.joint_names,self.robot.data.joint_pos[0].cpu().numpy()))
         try:
             selector=self.self_mask.box_selector(depth,k,fk,joints) if getattr(self,'filter_robot_detections',False) else None
-            mask=self.masker(rgb,depth,box_filter=selector) if selector is not None else self.masker(rgb,depth)
+            if hasattr(self,'select_current_mask'):
+                mask,mask_source=self.select_current_mask(rgb,depth,k,fk,joints,selector)
+            else:
+                mask=self.masker(rgb,depth,box_filter=selector) if selector is not None else self.masker(rgb,depth)
         except Exception as exc:error=f'{type(exc).__name__}: {exc}'
         raw_sam_mask=mask.copy();removed_robot_pixels=0
         if hasattr(self,'self_mask'):
@@ -87,10 +90,11 @@ class RGBDValidationSkills(FoundationContactSkills):
         predicted_pos=root[:3]+root_rot@fk[:3,3];predicted_rot=root_rot@fk[:3,:3]
         frame_id=len(self.visual_records);directory=self.args.run_root/'rgbd_frames'
         evidence=directory/f'{frame_id:08d}.npz'
-        meta=dict(capture_monotonic_s=t0,simulation_time_s=self.elapsed*self.dt,physics_step=self.elapsed,
+        meta=dict(capture_monotonic_s=t0,capture_complete_monotonic_s=time.monotonic(),
+            simulation_time_s=self.elapsed*self.dt,physics_step=self.elapsed,
             joint_pos=self.robot.data.joint_pos[0].cpu().numpy().copy(),joint_names=np.array(self.robot.joint_names),
             valid=visual.valid,reason=error or visual.reason,robot_to_odometry=self.odom.pose.copy(),
-            raw_sam_mask=raw_sam_mask,removed_robot_pixels=removed_robot_pixels)
+            raw_sam_mask=raw_sam_mask,removed_robot_pixels=removed_robot_pixels,mask_source=mask_source)
         # PNG/NPZ compression is not permitted to hold a motion command stale.
         # Only copied CPU sensor arrays are passed to the single writer thread.
         def save_images():
@@ -113,7 +117,10 @@ class RGBDValidationSkills(FoundationContactSkills):
         self.visual_records.append(dict(step=self.elapsed,simulation_time_s=self.elapsed*self.dt,wall_time_s=t0,
             rgb_mean=float(rgb.mean()),rgb_std=float(rgb.std()),finite_depth_fraction=float(np.isfinite(depth).mean()),mask_pixels=int(mask.sum()),
             capture_latency_s=acquired-t0,inference_latency_s=inference-acquired,total_latency_s=time.monotonic()-t0,
-            valid=visual.valid,reason=error or visual.reason,edges=edges,
+            valid=visual.valid,reason=error or visual.reason,edges=edges,mask_source=mask_source,
+            simulation_frame_age_s=0.,  # Synchronous capture/inference does not step PhysX.
+            simulation_capture_interval_s=max(0.,(self.elapsed-self.last_capture)*self.dt) if self.last_capture>=0 else None,
+            wall_frame_age_s=max(0.,time.monotonic()-t0),
             removed_robot_pixels=removed_robot_pixels,
             box_candidates=getattr(self.masker,'last_box_candidates',None),
             native_audit_fk_position_error_m=float(np.linalg.norm(predicted_pos-native_pos)),

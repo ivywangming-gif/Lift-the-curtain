@@ -13,8 +13,16 @@ class StandingProbeSkills(FoundationContactSkills):
         self.filter_robot_detections=True;self.lightweight_progress=True
         self.ready=False;self.reached=False;self.test_error=None
         self.blocked_upper=None;self.motor_baseline=None
+        self.isolated_contact=bool(self.args.standing_test=='contact' and self.protocol.get('isolated_stationary_contact',False))
+        self.vision_goal=None;self.odom=None;self.latest_vision_valid=False
+        self.visual_records=[];self.dock_events=[];self.dock_decisions=[];self.stop_info={}
+        self.last_capture=-10000;self.last_capture_wall=0.;self.last_vision_step=-1;self.last_vision_wall=0.
+        self.filtered_velocity=np.zeros(2);self.stable_duration=0.;self.response_duration=np.zeros(2)
+        self.blocked_each=np.zeros(2,bool);self.probe_end_reference=None
+        self.fresh_duration=0.;self.approach_resumes=0
         super().build_task(stage)
-        self.vision_enabled=self.args.standing_test in ('dock','contact')
+        self.vision_enabled=self.args.standing_test in ('dock','contact') and not self.isolated_contact
+        self.rgbd_enabled=self.vision_enabled
         if self.vision_enabled:self.build_vision()
     def build_vision(self):
         from concurrent.futures import ThreadPoolExecutor
@@ -32,6 +40,8 @@ class StandingProbeSkills(FoundationContactSkills):
             offset=CameraCfg.OffsetCfg(pos=tuple(c['position_link_m']),rot=tuple(c['orientation_world_convention_wxyz']),convention='world'),
             spawn=PinholeCameraCfg(focal_length=c['focal_length_mm'],horizontal_aperture=c['horizontal_aperture_mm'],clipping_range=tuple(c['clipping_range_m'])),update_latest_camera_pose=True))
         self.vision_goal=None;self.last_vision_step=-1;self.last_vision_wall=0.;self.initial_visible_plane_odom=None
+        self.tracked_plane_odom=None
+        self.detected_region_odom=None
         self.latest_vision_valid=False
         self.phase='settle';self.dock_events=[];self.probe_origin=None;self.blocked_each=np.zeros(2,bool)
         self.probe_end_reference=None
@@ -44,6 +54,24 @@ class StandingProbeSkills(FoundationContactSkills):
     def camera_extrinsic(self,pose):
         from sim5090_falcon_rgbd_skills import RGBDClothSkills
         return RGBDClothSkills.camera_extrinsic(self,pose)
+    def select_current_mask(self,rgb,depth,k,extrinsic,joints,selector):
+        from sim5090_standing_surface import tracked_plane_mask
+        tracked=self.tracked_plane_odom
+        region=getattr(self,'detected_region_odom',None)
+        if (tracked is not None and region is not None and self.elapsed-tracked['step']<=40
+                and time.monotonic()-tracked['wall_time_s']<=.30):
+            robot_to_odom=self.odom.pose
+            rotation=robot_to_odom[:3,:3]
+            point_robot=rotation.T@(tracked['point']-robot_to_odom[:3,3])
+            normal_robot=rotation.T@tracked['normal']
+            mask=tracked_plane_mask(depth,k,extrinsic,point_robot,normal_robot,
+                region_robot_to_frame=robot_to_odom,region_bounds_m=region)
+            if mask is not None:
+                self.current_mask_source='DEPTH_PLANE_TRACK'
+                return mask,self.current_mask_source
+        mask=self.masker(rgb,depth,box_filter=selector) if selector is not None else self.masker(rgb,depth)
+        self.current_mask_source='DINO_SAM_RELOCALIZE'
+        return mask,self.current_mask_source
     def capture(self):
         from sim5090_rgbd_validation import RGBDValidationSkills
         RGBDValidationSkills.capture(self)
@@ -75,14 +103,34 @@ class StandingProbeSkills(FoundationContactSkills):
     def observe_surface(self,depth,k,extrinsic,mask):
         from sim5090_standing_surface import visible_plane
         self.frontal_observation=visible_plane(depth,k,extrinsic,mask)
+        if self.frontal_observation is not None:
+            point=self.frontal_observation['point'];normal=self.frontal_observation['normal']
+            rotation=self.odom.pose[:3,:3];translation=self.odom.pose[:3,3]
+            self.tracked_plane_odom=dict(point=rotation@point+translation,normal=rotation@normal,
+                                         step=self.elapsed,wall_time_s=time.monotonic())
+            if getattr(self,'current_mask_source',None)=='DINO_SAM_RELOCALIZE':
+                y,x=np.where(mask & np.isfinite(depth) & (depth>.1) & (depth<8.))
+                d=depth[y,x];camera=np.c_[(x-k[0,2])*d/k[0,0],(y-k[1,2])*d/k[1,1],d]
+                robot=camera@extrinsic[:3,:3].T+extrinsic[:3,3]
+                observed=robot@rotation.T+translation
+                self.detected_region_odom=np.array([observed.min(0),observed.max(0)])
     def transition(self,phase,reason):
         self.dock_events.append(dict(time_s=self.elapsed*self.dt,previous=self.phase,phase=phase,reason=reason,
-            odometry=self.odom.pose.tolist(),filtered_velocity=self.filtered_velocity.tolist(),
+            odometry=None if self.odom is None else self.odom.pose.tolist(),filtered_velocity=self.filtered_velocity.tolist(),
             vision_gap_each_m=None if self.vision_goal is None else self.vision_goal['gap_each_m'].tolist()))
         self.phase=phase;self.phase_entered=self.elapsed*self.dt
     def initialize_task(self,stage):
         super().initialize_task(stage)
         self.target_height=float(self.args.height);self.heights[:]=.75
+        if self.isolated_contact:
+            from sim5090_standing_surface import controlled_initial_clearance
+            wall=self.bundle.evaluation_metadata.get('wall') if self.kind!='empty' else None
+            barrier_front=None if wall is None else wall['center_xyz'][0]-wall['size_xyz'][0]/2
+            gaps=controlled_initial_clearance(self.initial_pose or {},self.args.cloth_stand_off_m,
+                self.plane,barrier_front)
+            write(self.args.run_root/'controlled_initial_clearance.json',dict(
+                gap_each_native_body_m=gaps,barrier_front_m=barrier_front,
+                source_initialization_sha256=sha(self.args.initial_pose),scope='Controlled initialization audit only'))
         self.initial_reference=self.torch.tensor(self.protocol['initial_upper_reference'],device=self.device)
         self.end_reference=self.torch.tensor(self.protocol['extended_upper_reference'],device=self.device)
         lib=read(ROOT/'outputs/round4070_comprehensive_traversability/sim5090_v2/native_calibration01/native_collision_library_5090.json')
@@ -108,8 +156,9 @@ class StandingProbeSkills(FoundationContactSkills):
         if not self.ready:return super().commands()
         t=self.elapsed*self.dt
         if t>=6:self.heights+=(self.target_height-self.heights).clamp(-.0001,.0001)
-        if self.vision_enabled:return self.docking_commands()
         desired=self.initial_reference
+        if self.vision_enabled or self.isolated_contact:
+            return self.docking_commands()
         if self.args.standing_test=='reach':
             alpha=np.clip((t-14)/8,0,1) if t<25 else 1-np.clip((t-25)/8,0,1)
             alpha=alpha*alpha*(3-2*alpha)
@@ -132,12 +181,12 @@ class StandingProbeSkills(FoundationContactSkills):
     def docking_commands(self):
         t=self.elapsed*self.dt;duration=t-self.phase_entered
         moving_phase=self.phase in ('settle','approach','brake','docked')
-        if t>=10 and (self.elapsed-self.last_capture>=20 or (moving_phase and time.monotonic()-self.last_capture_wall>=.20)) and len(self.visual_records)<1000:
+        if self.rgbd_enabled and t>=10 and (self.elapsed-self.last_capture>=20 or (moving_phase and time.monotonic()-self.last_capture_wall>=.20)) and len(self.visual_records)<1000:
             self.capture()
         goal=self.vision_goal
-        fresh=bool(self.latest_vision_valid and goal is not None and self.last_vision_step==self.elapsed and time.monotonic()-goal['wall_time_s']<=.30)
+        fresh=bool(self.rgbd_enabled and self.latest_vision_valid and goal is not None and self.last_vision_step==self.elapsed and time.monotonic()-goal['wall_time_s']<=.30)
         # Between images, use only odometry-propagated recent local estimates.
-        if self.latest_vision_valid and goal is not None and self.elapsed-self.last_vision_step<=40 and time.monotonic()-self.last_vision_wall<=.30:
+        if self.rgbd_enabled and self.latest_vision_valid and goal is not None and self.elapsed-self.last_vision_step<=40 and time.monotonic()-self.last_vision_wall<=.30:
             fresh=True
             relative=np.linalg.inv(self.odom.pose)@goal['capture_odometry']
             point=relative[:3,:3]@goal['point']+relative[:3,3];normal=relative[:3,:3]@goal['normal']
@@ -166,16 +215,20 @@ class StandingProbeSkills(FoundationContactSkills):
                 gap=float(np.min(goal['gap_each_m']))
                 # Original ordinary walking request, never a tiny crawl. Stop
                 # before contact with measured velocity, latency and margin.
-                speed=max(0.,self.filtered_velocity[0]);age=time.monotonic()-goal['wall_time_s']
-                if 'measured_tip_braking_bound_m_at_022' in self.protocol:
-                    # Bound includes actual tip travel caused by body balance.
-                    # Local same-frame depth/FK distance does not accumulate
-                    # global odometry drift; only propagation since that image
-                    # needs an additional short-horizon motion uncertainty.
-                    propagation_uncertainty=.005+.02*speed*age
-                    braking=self.protocol['measured_tip_braking_bound_m_at_022']*(speed/.22)**2+speed*age+.015+propagation_uncertainty
-                else:braking=speed*.50+speed*age+.04+self.odom.uncertainty_m
-                if gap<=braking+.025:self.transition('brake','PREDICTED_BRAKING_DISTANCE')
+                from sim5090_standing_surface import docking_stop_terms
+                speed=max(0.,float(self.filtered_velocity[0]))
+                image_wall_age=max(0.,time.monotonic()-goal['wall_time_s'])
+                image_sim_age=max(0.,t-goal['sim_time_s'])
+                terms=docking_stop_terms(speed,
+                    self.protocol.get('measured_tip_braking_bound_m_at_022',.065),.22,
+                    future_control_delay_s=self.protocol.get('future_control_delay_s',.02),
+                    uncertainty_margin_m=self.protocol.get('stop_uncertainty_margin_m',.005)+self.odom.uncertainty_m,
+                    target_gap_m=self.protocol.get('target_stand_off_gap_m',.025))
+                decision=dict(time_s=t,current_gap_m=gap,speed_mps=speed,
+                    image_wall_age_s=image_wall_age,image_sim_age_s=image_sim_age,
+                    already_observed_odometry_propagated=True,**terms)
+                self.dock_decisions.append(decision)
+                if gap<=terms['stop_threshold_m']:self.transition('brake','PREDICTED_BRAKING_DISTANCE')
                 else:
                     vx=.22
                     normal=goal['normal'];heading_error=float(np.arctan2(-normal[1],-normal[0]))
@@ -212,9 +265,9 @@ class StandingProbeSkills(FoundationContactSkills):
                     if blocked and not self.blocked_each[h]:
                         self.blocked_each[h]=True;self.blocked_upper[h*7:h*7+7]=self.upper[0,h*7:h*7+7]
                     if self.blocked_each[h]:desired[h*7:h*7+7]=self.blocked_upper[h*7:h*7+7]
-                if self.blocked_each.any():
+                if self.blocked_each.all():
                     self.probe_end_reference=self.upper[0].clone();desired=self.probe_end_reference.clone()
-                    self.transition('hold','MOTOR_RESPONSE_STOP_NO_TRAVERSABILITY_LABEL')
+                    self.transition('hold','BOTH_HANDS_MOTOR_RESPONSE_STOP_NO_TRAVERSABILITY_LABEL')
             if self.phase=='extend' and t-self.phase_entered>=8:
                 self.probe_end_reference=self.upper[0].clone();self.transition('hold','BOUNDED_REFERENCE_OR_SIDE_STOP')
             elif self.phase=='hold' and t-self.phase_entered>=(.20 if self.blocked_each.any() else 2):self.transition('retract','BOUNDED_PROBE_END')
@@ -232,7 +285,10 @@ class StandingProbeSkills(FoundationContactSkills):
         return self.command
     def task_safety(self):
         error=super().task_safety()
-        if error or not self.ready:return error
+        if error:
+            if getattr(self,'ready',False):self.capture_surface_failure(error)
+            return error
+        if not self.ready:return error
         # Keep the original link guard and also cover native surface rotation
         # and offsets. Native geometry is safety/evaluation only.
         from isaaclab.utils.math import quat_apply
@@ -246,8 +302,35 @@ class StandingProbeSkills(FoundationContactSkills):
                 if velocity[:,0].abs().max()>.20 or velocity.norm(dim=-1).max()>.50:
                     self.physical_error='HAND_SURFACE_NEARFIELD_SPEED_LIMIT'
                     self.failure_sample=dict(completed_physics_step=self.elapsed+1,reason=self.physical_error,hand=int(h),surface_velocity_mps=velocity.cpu().tolist())
+                    self.capture_surface_failure(self.physical_error,hand=h,surface_velocity=velocity)
                     return self.physical_error
         return None
+    def capture_surface_failure(self,reason,hand=None,surface_velocity=None):
+        from isaaclab.utils.math import quat_apply
+        d=self.robot.data;body=d.body_link_pos_w[0,self.hands];quat=d.body_link_quat_w[0,self.hands]
+        vertices=[];velocities=[]
+        for h,body_id in enumerate(self.hands):
+            local=self.torch.tensor(self.hand_vertices[h],device=self.device,dtype=body.dtype)
+            offset=quat_apply(quat[h].expand(len(local),4),local)
+            vertices.append(body[h]+offset)
+            velocities.append(d.body_link_lin_vel_w[0,body_id]+self.torch.cross(
+                d.body_link_ang_vel_w[0,body_id].expand_as(offset),offset,dim=-1))
+        sample=dict(completed_physics_step=self.elapsed+1,time_s=(self.elapsed+1)*self.dt,reason=reason,
+            hand=hand,root_state=d.root_state_w[0].cpu().tolist(),
+            hand_link_pos_w=body.cpu().tolist(),hand_link_quat_w=quat.cpu().tolist(),
+            hand_surface_vertices_w=[v.cpu().tolist() for v in vertices],
+            hand_surface_velocity_mps=[v.cpu().tolist() for v in velocities],
+            hand_surface_max_speed_mps=[float(v.norm(dim=-1).max()) for v in velocities],
+            hand_surface_max_abs_x_speed_mps=[float(v[:,0].abs().max()) for v in velocities],
+            q=d.joint_pos[0].cpu().tolist(),qdot=d.joint_vel[0].cpu().tolist(),
+            q_cmd=self.target[0,self.to_isaac].cpu().tolist(),
+            applied_torque=d.applied_torque[0,self.to_official].cpu().tolist(),
+            policy_action=None if getattr(self,'current_policy_action',None) is None else self.current_policy_action[0].cpu().tolist(),
+            base_command=self.command[0].cpu().tolist(),phase=self.phase,
+            phase_elapsed_s=(self.elapsed*self.dt-self.phase_entered),upper_reference=self.upper[0].cpu().tolist(),
+            reference_local=self.reference_local[0].cpu().tolist())
+        if surface_velocity is not None:sample['trigger_surface_velocity_mps']=surface_velocity.cpu().tolist()
+        self.failure_sample=_finite_json(sample)
     def record_physics_sample(self):
         FoundationSkills.record_physics_sample(self)
         if not self.ready:return
@@ -266,19 +349,23 @@ class StandingProbeSkills(FoundationContactSkills):
             command=self.command[0].cpu().numpy().copy(),walk=float(self.walk[0]),
             knees=d.body_link_pos_w[0,self.knee_indices].cpu().numpy(),feet=d.body_link_pos_w[0,self.foot_indices].cpu().numpy(),
             body_pos=d.body_link_pos_w[0].cpu().numpy(),body_quat=d.body_link_quat_w[0].cpu().numpy(),
+            hand_link_velocity=d.body_link_lin_vel_w[0,self.hands].cpu().numpy(),
+            hand_link_angular_velocity=d.body_link_ang_vel_w[0,self.hands].cpu().numpy(),
             tilt=float(d.projected_gravity_b[0,:2].norm())))
     def step(self,action,training=False):
+        self.current_policy_action=action.detach().clone()
         result=FoundationSkills.step(self,action,training=False);reward,done,bad,reasons=result
-        end=60 if self.vision_enabled else 38 if self.args.standing_test=='reach' else 24
-        if self.vision_enabled and self.elapsed*self.dt>=min(end,self.args.episode_s) and self.phase not in ('complete','aborted'):
+        programmed=self.vision_enabled or self.isolated_contact
+        end=60 if programmed else 38 if self.args.standing_test=='reach' else 24
+        if programmed and self.elapsed*self.dt>=min(end,self.args.episode_s) and self.phase not in ('complete','aborted'):
             self.test_error='STANDING_PROGRAM_TIME_BUDGET';self.transition('aborted',self.test_error)
-        if (self.elapsed*self.dt>=end or (self.vision_enabled and self.phase in ('complete','aborted'))) and not bad.any():
+        if (self.elapsed*self.dt>=end or (programmed and self.phase in ('complete','aborted'))) and not bad.any():
             done[:]=True;self.terminal=True
             self.episode_results.append(dict(env=0,policy_steps=int(self.age[0]),time_s=self.elapsed*self.dt,
                 technical_failure=self.test_error,completed_motion_program=self.phase!='aborted',interpretation='Actual standing evaluation; see independent standing metrics'))
         return reward,done,bad,reasons
     def save_task(self):
-        if self.vision_enabled:
+        if self.rgbd_enabled:
             self.evidence_writer.shutdown(wait=True)
             for job in self.evidence_jobs:job.result()
             write(self.args.run_root/'standing_rgbd_result.json',_finite_json(dict(records=self.visual_records,events=self.dock_events,
@@ -292,5 +379,8 @@ class StandingProbeSkills(FoundationContactSkills):
             np.savez_compressed(self.args.run_root/'standing_trace.npz',**{k:np.asarray([r[k] for r in self.standing_rows]) for k in self.standing_rows[0]})
         write(self.args.run_root/'standing_result.json',_finite_json(dict(test=self.args.standing_test,
             native_steps=self.elapsed,physical_error=self.physical_error,failures=self.failures,
-            full_task_certified=False,program_complete=bool(self.phase=='complete' if self.vision_enabled else self.elapsed*self.dt>=24),
-            technical_incomplete_reason=self.test_error,root_z_modified_after_reset=False,no_PPO=True,no_traversability_model=True)))
+            full_task_certified=False,program_complete=bool(self.phase=='complete' if (self.vision_enabled or self.isolated_contact) else self.elapsed*self.dt>=24),
+            technical_incomplete_reason=self.test_error,failure_sample=self.failure_sample,
+            board_contact_records=self.board_contacts,
+            dock_events=self.dock_events,dock_decisions=self.dock_decisions,
+            root_z_modified_after_reset=False,no_PPO=True,no_traversability_model=True)))

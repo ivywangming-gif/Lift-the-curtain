@@ -1,0 +1,150 @@
+{
+  "runs": [
+    {
+      "id": "standing_v44_E4_left_fixed",
+      "source_result_sha256": "a06666adf8b9fd9ffe5b4faefed5cd34803b802317aaa1601d0c0eceb79814e0",
+      "raw_index_sha256": "0daf42242924b36564fdf187174932faf69cbbd9fd054f175dceb73dca6a7bc0",
+      "raw_chunk_sha256_valid": true,
+      "terminal_time_s": 20.61,
+      "terminal_phase": "extend",
+      "phase_window": [
+        "extend"
+      ],
+      "surface_fd_abs_x_peak_each_mps": [
+        0.12137006619901394,
+        0.19892502547880644
+      ],
+      "angular_fd_norm_peak_each_rad_s": [
+        0.26762668637203496,
+        0.6704091403551811
+      ],
+      "tracking_rms_peak_each_rad": [
+        0.04929064214229584,
+        0.09037719666957855
+      ],
+      "effort_proxy_peak_each_fraction": [
+        0.2620158791542053,
+        0.3178982436656952
+      ],
+      "top_native_qdot_joint": "right_wrist_pitch_joint",
+      "top_native_qdot_peak_rad_s": 0.5525681376457214,
+      "actor_output_delta_peak": 0.20261985063552856,
+      "upper_reference_step_peak_rad": 0.003000020980834961,
+      "actual_target_step_peak_rad": 0.005437135696411133,
+      "body_command_peak_mps": 0.0,
+      "exact_guard_sample_saved": false,
+      "failure": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "limitation": "Old surface/rotation values are 5ms recorded-pose finite differences, not replacement native guard values; no samples after protection exist. New V58 exact native surface failure snapshot is separate."
+    },
+    {
+      "id": "standing_v44_E4_rigid",
+      "source_result_sha256": "26f22f72f8bf53e03bf0756d5552864ff7c7de12bc5fcdc9cbf363c2734be375",
+      "raw_index_sha256": "14c79cb4b8e209a20730b9a253937ae2984fddd0b964c71e5bc4432795850eae",
+      "raw_chunk_sha256_valid": true,
+      "terminal_time_s": 17.075,
+      "terminal_phase": "extend",
+      "phase_window": [
+        "extend"
+      ],
+      "surface_fd_abs_x_peak_each_mps": [
+        0.16635189544309892,
+        0.13228893126784608
+      ],
+      "angular_fd_norm_peak_each_rad_s": [
+        1.9594737251750973,
+        2.3117522415151357
+      ],
+      "tracking_rms_peak_each_rad": [
+        0.23156623542308807,
+        0.11847224831581116
+      ],
+      "effort_proxy_peak_each_fraction": [
+        0.4122709631919861,
+        0.23486974835395813
+      ],
+      "top_native_qdot_joint": "right_wrist_pitch_joint",
+      "top_native_qdot_peak_rad_s": 1.5764907598495483,
+      "actor_output_delta_peak": 0.33781030774116516,
+      "upper_reference_step_peak_rad": 0.003000020980834961,
+      "actual_target_step_peak_rad": 0.019999999552965164,
+      "body_command_peak_mps": 0.0,
+      "exact_guard_sample_saved": false,
+      "failure": "HAND_NEARFIELD_SPEED_LIMIT",
+      "limitation": "Old surface/rotation values are 5ms recorded-pose finite differences, not replacement native guard values; no samples after protection exist. New V58 exact native surface failure snapshot is separate."
+    },
+    {
+      "id": "standing_v53_E4_rigid_response_stop",
+      "source_result_sha256": "1cd84d3c3bb7d24e5702250290957158d7029594280c294deb034d6a0d800e77",
+      "raw_index_sha256": "9bd2cff66d933329760cb84a1996f954cb567b99d60dd46cbca696cb79e122f2",
+      "raw_chunk_sha256_valid": true,
+      "terminal_time_s": 18.14,
+      "terminal_phase": "retract",
+      "phase_window": [
+        "retract"
+      ],
+      "surface_fd_abs_x_peak_each_mps": [
+        0.08842620310889526,
+        0.0918722005383696
+      ],
+      "angular_fd_norm_peak_each_rad_s": [
+        1.5262485551272793,
+        0.6800215670810982
+      ],
+      "tracking_rms_peak_each_rad": [
+        0.20881672203540802,
+        0.03731043264269829
+      ],
+      "effort_proxy_peak_each_fraction": [
+        0.3390650153160095,
+        0.18333089351654053
+      ],
+      "top_native_qdot_joint": "left_wrist_yaw_joint",
+      "top_native_qdot_peak_rad_s": 1.7078464031219482,
+      "actor_output_delta_peak": 0.2477933168411255,
+      "upper_reference_step_peak_rad": 0.0003281831741333008,
+      "actual_target_step_peak_rad": 0.015569023787975311,
+      "body_command_peak_mps": 0.0,
+      "exact_guard_sample_saved": false,
+      "failure": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "limitation": "Old surface/rotation values are 5ms recorded-pose finite differences, not replacement native guard values; no samples after protection exist. New V58 exact native surface failure snapshot is separate."
+    },
+    {
+      "id": "standing_v54_E4_left_fixed_response_stop",
+      "source_result_sha256": "63937f76a74b50a67445fc19a7d1ab6c06e794612fd848e96d4aa057c2403b82",
+      "raw_index_sha256": "f690be1d782fb918049cfe774d38ba74ae79ac6ffb7d1501660f48e664aee4fb",
+      "raw_chunk_sha256_valid": true,
+      "terminal_time_s": 20.395,
+      "terminal_phase": "retract",
+      "phase_window": [
+        "hold",
+        "retract"
+      ],
+      "surface_fd_abs_x_peak_each_mps": [
+        0.14319212070890458,
+        0.20469495776163518
+      ],
+      "angular_fd_norm_peak_each_rad_s": [
+        0.3016454409818927,
+        0.7276832270015565
+      ],
+      "tracking_rms_peak_each_rad": [
+        0.05008915066719055,
+        0.10223624855279922
+      ],
+      "effort_proxy_peak_each_fraction": [
+        0.2555669844150543,
+        0.3110777735710144
+      ],
+      "top_native_qdot_joint": "right_wrist_pitch_joint",
+      "top_native_qdot_peak_rad_s": 0.3650181293487549,
+      "actor_output_delta_peak": 0.15593242645263672,
+      "upper_reference_step_peak_rad": 0.0004044771194458008,
+      "actual_target_step_peak_rad": 0.008609361946582794,
+      "body_command_peak_mps": 0.0,
+      "exact_guard_sample_saved": false,
+      "failure": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "limitation": "Old surface/rotation values are 5ms recorded-pose finite differences, not replacement native guard values; no samples after protection exist. New V58 exact native surface failure snapshot is separate."
+    }
+  ],
+  "all_raw_sha256_valid": true
+}

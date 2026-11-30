@@ -30,16 +30,34 @@ from lift_curtain.control.falcon_contract import (
 
 
 def contact_asset(source, kind, plane):
-    """Independent ordinary scene copy; only heavy density is doubled."""
+    """Clone a bounded ordinary curtain or matched hidden-wall scene."""
     if kind not in ('normal', 'heavy', 'rigid'):
         raise ValueError('foundation_contact must be normal, heavy, or rigid')
     asset = copy.deepcopy(source)
     spec = asset['scene_config']
-    if (asset['scene_id'] != 'BI_A01_BASIC_CLOTH'
-            or spec['geometry']['kind'] != 'surface' or spec.get('sheets')
-            or spec.get('wall') or spec['topology']['kind'] != 'TOP_EDGE'
-            or spec['topology']['suspension'] != 'STATIC'):
-        raise ValueError('Foundation contact requires ordinary top-fixed free-bottom cloth')
+    scene_id=asset.get('scene_id')
+    ordinary_ids={'BI_A01_BASIC_CLOTH','BI_B_WALL_NOWALL'}
+    wall_gaps={'BI_B_WALL_02CM':.02,'BI_B_WALL_04CM':.04,
+               'BI_B_WALL_06CM':.06,'BI_B_WALL_08CM':.08}
+    allowed=ordinary_ids|set(wall_gaps)
+    if scene_id not in allowed or spec.get('scene_id')!=scene_id:
+        raise ValueError('Contact accepts only the original ordinary curtain and matched hidden-wall scene IDs')
+    if scene_id!='BI_A01_BASIC_CLOTH' and kind!='normal':
+        raise ValueError('Matched hidden-wall mechanism trials require normal cloth physics')
+    baseline=read(ROOT/'research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs/BI_A01_BASIC_CLOTH.json')['scene_config']
+    geometry=copy.deepcopy(spec.get('geometry',{}));base_geometry=copy.deepcopy(baseline['geometry'])
+    geometry.pop('center_x_m',None);base_geometry.pop('center_x_m',None)
+    if (geometry!=base_geometry or spec.get('physics')!=baseline['physics']
+            or spec.get('topology')!=baseline['topology'] or spec.get('sheets')!=[]):
+        raise ValueError('Hidden-wall trial must preserve the ordinary cloth geometry, physics and topology')
+    if scene_id in ordinary_ids:
+        if spec.get('wall') is not None:
+            raise ValueError('No-wall control unexpectedly contains a wall')
+    else:
+        expected={'bottom_z_m':0.,'center_y_m':0.,'fixed':True,'height_m':2.,
+                  'initial_gap_m':wall_gaps[scene_id],'thickness_m':.04,'width_m':1.2}
+        if spec.get('wall')!=expected:
+            raise ValueError('Hidden-wall geometry does not match its registered gap contract')
     density = float(spec['physics']['density_kg_m3'])
     if not np.isfinite(density) or not 0 < density <= 500:
         raise ValueError('Ordinary source density must be finite in (0,500] kg/m3')
@@ -248,8 +266,10 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
             stage.GetRootLayer().Export(str(self.args.run_root/'g1_safety_scene.usd'))
             from sim5090_v4_cloth_guard import NativeClothGuard
             self.guard = NativeClothGuard(self.args.run_root, self.bundle)
-        elif self.kind=='rigid':
+        if self.kind=='rigid' or getattr(self,'asset',{}).get('scene_id','').startswith('BI_B_WALL_'):
             # NativeSkills' callback still enforces the unchanged 5mm limit.
+            # The same listener records real hand/wall contacts in E5; it is
+            # diagnostic evidence only and never steers the probe.
             from omni.physx import get_physx_simulation_interface
             from pxr import PhysicsSchemaTools
             def board_contact(headers, data):

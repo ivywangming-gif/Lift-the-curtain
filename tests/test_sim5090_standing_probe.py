@@ -31,7 +31,8 @@ class CPUStandingProbe(probe.StandingProbeSkills):
         self.torch, self.device, self.n = torch, 'cpu', 1
         self.dt, self.elapsed = .005, 4000  # 20s, after seven seconds of approach
         self.phase, self.phase_entered = 'approach', 13.
-        self.ready, self.vision_enabled = True, True
+        self.ready, self.vision_enabled, self.rgbd_enabled = True, True, True
+        self.isolated_contact = False
         self.args = SimpleNamespace(standing_test='contact', episode_s=42., run_root=Path('/unused'))
         self.protocol = {}
         self.initial_reference, self.end_reference = torch.zeros(14), torch.full((14,), .3)
@@ -55,7 +56,7 @@ class CPUStandingProbe(probe.StandingProbeSkills):
         self.initial_visible_plane_odom = None
         self.guidance = SimpleNamespace(live=None)
         self.frontal_observation = None
-        self.dock_events, self.stop_info, self.episode_results = [], {}, []
+        self.dock_events, self.dock_decisions, self.stop_info, self.episode_results = [], [], {}, []
         self.motor_baseline = np.zeros(2)
         self.stable_duration, self.fresh_duration, self.approach_resumes = 0., 0., 0
         self.test_error = self.probe_origin = self.probe_end_reference = self.blocked_upper = None
@@ -159,6 +160,7 @@ def test_plane_propagation_detects_current_near_gap_without_a_new_frame(task):
     # robot 0.55m farther forward: only 0.05m remains, requiring braking.
     task.odom.pose[0, 3] = .55
     task.last_vision_step -= 4
+    task.filtered_velocity[:] = [.1,0.]
     assert torch.count_nonzero(task.docking_commands()) == 0
     assert task.phase == 'brake'
     assert task.dock_events[-1]['reason'] == 'PREDICTED_BRAKING_DISTANCE'
@@ -174,9 +176,8 @@ def test_stationary_probe_with_invalid_vision_uses_motor_stop_then_retract(task)
     assert torch.count_nonzero(task.docking_commands()) == 0
     assert task.phase == 'extend' and torch.all(task.upper > before)
     assert not task.walk.any()
-    # A sustained response from only one hand stops the probe via legal motor
-    # feedback. Imperfect near-field images alone must not authorize leg motion
-    # or force early retreat from this already stationary bounded probe.
+    # One hand freezes at its response point while its free counterpart keeps
+    # exploring. Both stopping remains a valid bounded termination condition.
     task.robot.data.applied_torque[0, 15:22] = .8
     for _ in range(4):
         task.elapsed += 4  # one 50Hz command interval
@@ -187,8 +188,16 @@ def test_stationary_probe_with_invalid_vision_uses_motor_stop_then_retract(task)
     task.elapsed += 4
     task.last_capture = task.elapsed
     assert torch.count_nonzero(task.docking_commands()) == 0
-    assert task.phase == 'hold' and task.blocked_each.tolist() == [True, False]
-    torch.testing.assert_close(task.upper, before_stop, rtol=0, atol=0)
+    assert task.phase == 'extend' and task.blocked_each.tolist() == [True, False]
+    assert task.upper[0,:7].tolist() == before_stop[0,:7].tolist()
+    assert not torch.equal(task.upper[0,7:],before_stop[0,7:])
+    task.robot.data.applied_torque[0, 22:29] = .8
+    for _ in range(5):
+        task.elapsed += 4
+        task.last_capture = task.elapsed
+        task.docking_commands()
+    assert task.phase == 'hold' and task.blocked_each.tolist() == [True, True]
+    before_stop = task.upper.clone()
     task.elapsed += 44  # bounded hold, then start withdrawing
     task.last_capture = task.elapsed
     assert torch.count_nonzero(task.docking_commands()) == 0
@@ -202,6 +211,8 @@ def test_stationary_probe_with_invalid_vision_uses_motor_stop_then_retract(task)
 
 def test_isolated_e4_allows_bounded_extension_without_fresh_vision(task):
     task.protocol['isolated_stationary_contact'] = True
+    task.isolated_contact = True
+    task.vision_enabled = task.rgbd_enabled = False
     task.phase, task.phase_entered = 'settle', 0.
     task.latest_vision_valid, task.vision_goal = False, None
     assert torch.count_nonzero(task.docking_commands()) == 0
@@ -212,6 +223,18 @@ def test_isolated_e4_allows_bounded_extension_without_fresh_vision(task):
     assert torch.count_nonzero(task.docking_commands()) == 0
     assert task.upper.max() > 0 and task.phase == 'extend'
     assert task.test_error is None
+
+
+def test_isolated_contact_transition_does_not_require_rgbd_or_odometry(task):
+    task.protocol['isolated_stationary_contact'] = True
+    task.isolated_contact = True
+    task.vision_enabled = task.rgbd_enabled = False
+    task.odom = None
+    task.phase, task.phase_entered = 'settle', 0.
+    task.elapsed = 2800
+    assert torch.count_nonzero(task.docking_commands()) == 0
+    assert task.phase == 'extend'
+    assert task.dock_events[-1]['odometry'] is None
 
 
 def test_episode_deadline_records_incomplete_instead_of_a_success(task, monkeypatch):

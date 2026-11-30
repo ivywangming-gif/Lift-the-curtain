@@ -1,0 +1,213 @@
+{
+  "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v55_E3_measured_brake_contact",
+  "source_sha256": "7c78fce41b6d455cca58a22c2bea64b5bf8a0df4b631c1c67b20fc554460f987",
+  "interpretation": "Counterfactual threshold arithmetic over saved frames with explicit fixed speed assumptions. It does not prove a revised dock would succeed. Latest V58 physical test stopped on actual surface speed before braking.",
+  "delay_unit_cases": [
+    {
+      "wall_delay_s": 0.0,
+      "captured_gap_m": 0.3,
+      "observed_displacement_m": 0.06,
+      "current_gap_m": 0.24,
+      "double_compensated_incorrect_gap_m": 0.24,
+      "stale_frame": false,
+      "simulated_motion_during_paused_inference_m": 0.0
+    },
+    {
+      "wall_delay_s": 0.1,
+      "captured_gap_m": 0.3,
+      "observed_displacement_m": 0.06,
+      "current_gap_m": 0.24,
+      "double_compensated_incorrect_gap_m": 0.218,
+      "stale_frame": false,
+      "simulated_motion_during_paused_inference_m": 0.0
+    },
+    {
+      "wall_delay_s": 0.5,
+      "captured_gap_m": 0.3,
+      "observed_displacement_m": 0.06,
+      "current_gap_m": 0.24,
+      "double_compensated_incorrect_gap_m": 0.13,
+      "stale_frame": true,
+      "simulated_motion_during_paused_inference_m": 0.0
+    },
+    {
+      "wall_delay_s": 2.0,
+      "captured_gap_m": 0.3,
+      "observed_displacement_m": 0.06,
+      "current_gap_m": 0.24,
+      "double_compensated_incorrect_gap_m": -0.2,
+      "stale_frame": true,
+      "simulated_motion_during_paused_inference_m": 0.0
+    }
+  ],
+  "old_frame_examples": [
+    {
+      "step": 2296,
+      "sim_time_s": 11.48,
+      "measured_captured_gap_each_m": [
+        0.767686154112909,
+        0.8163362759061915
+      ],
+      "wall_processing_s": 0.20215346198529005,
+      "old_speed_times_wall_age_term_m": 0.04447376163676381,
+      "old_threshold_at_assumed022_m": 0.15536323686949907,
+      "corrected_threshold_at_assumed022_m": 0.1144,
+      "assumed_speed_mps": 0.22,
+      "not_a_reexecuted_robot": true
+    },
+    {
+      "step": 2592,
+      "sim_time_s": 12.96,
+      "measured_captured_gap_each_m": [
+        0.7676114851516646,
+        0.8162854968798886
+      ],
+      "wall_processing_s": 0.20483188889920712,
+      "old_speed_times_wall_age_term_m": 0.04506301555782557,
+      "old_threshold_at_assumed022_m": 0.15596427586898207,
+      "corrected_threshold_at_assumed022_m": 0.1144,
+      "assumed_speed_mps": 0.22,
+      "not_a_reexecuted_robot": true
+    },
+    {
+      "step": 2888,
+      "sim_time_s": 14.44,
+      "measured_captured_gap_each_m": [
+        0.7655295492932149,
+        0.8196063405138929
+      ],
+      "wall_processing_s": 0.20002404460683465,
+      "old_speed_times_wall_age_term_m": 0.04400528981350362,
+      "old_threshold_at_assumed022_m": 0.15488539560977369,
+      "corrected_threshold_at_assumed022_m": 0.1144,
+      "assumed_speed_mps": 0.22,
+      "not_a_reexecuted_robot": true
+    },
+    {
+      "step": 3184,
+      "sim_time_s": 15.92,
+      "measured_captured_gap_each_m": [
+        0.7667517142951702,
+        0.8178950971745612
+      ],
+      "wall_processing_s": 0.19881552271544933,
+      "old_speed_times_wall_age_term_m": 0.043739414997398855,
+      "old_threshold_at_assumed022_m": 0.15461420329734682,
+      "corrected_threshold_at_assumed022_m": 0.1144,
+      "assumed_speed_mps": 0.22,
+      "not_a_reexecuted_robot": true
+    },
+    {
+      "step": 3480,
+      "sim_time_s": 17.400000000000002,
+      "measured_captured_gap_each_m": [
+        0.7047400903689469,
+        0.7562470881740005
+      ],
+      "wall_processing_s": 0.20175572205334902,
+      "old_speed_times_wall_age_term_m": 0.04438625885173678,
+      "old_threshold_at_assumed022_m": 0.1552739840287715,
+      "corrected_threshold_at_assumed022_m": 0.1144,
+      "assumed_speed_mps": 0.22,
+      "not_a_reexecuted_robot": true
+    },
+    {
+      "step": 3776,
+      "sim_time_s": 18.88,
+      "measured_captured_gap_each_m": [
+        0.7071681388584008,
+        0.7565608116701699
+      ],
+      "wall_processing_s": 0.20023254491388798,
+      "old_speed_times_wall_age_term_m": 0.04405115988105535,
+      "old_threshold_at_assumed022_m": 0.15493218307867643,
+      "corrected_threshold_at_assumed022_m": 0.1144,
+      "assumed_speed_mps": 0.22,
+      "not_a_reexecuted_robot": true
+    },
+    {
+      "step": 4072,
+      "sim_time_s": 20.36,
+      "measured_captured_gap_each_m": [
+        0.6851916325121635,
+        0.6910569678632906
+      ],
+      "wall_processing_s": 0.2049255040474236,
+      "old_speed_times_wall_age_term_m": 0.045083610890433196,
+      "old_threshold_at_assumed022_m": 0.15598528310824183,
+      "corrected_threshold_at_assumed022_m": 0.1144,
+      "assumed_speed_mps": 0.22,
+      "not_a_reexecuted_robot": true
+    },
+    {
+      "step": 4368,
+      "sim_time_s": 21.84,
+      "measured_captured_gap_each_m": [
+        0.36226249083701917,
+        0.3797556970871792
+      ],
+      "wall_processing_s": 0.22118632774800062,
+      "old_speed_times_wall_age_term_m": 0.04866099210456014,
+      "old_threshold_at_assumed022_m": 0.15963421194665134,
+      "corrected_threshold_at_assumed022_m": 0.1144,
+      "assumed_speed_mps": 0.22,
+      "not_a_reexecuted_robot": true
+    },
+    {
+      "step": 4664,
+      "sim_time_s": 23.32,
+      "measured_captured_gap_each_m": [
+        0.1931638536177472,
+        0.20823951199170637
+      ],
+      "wall_processing_s": 0.28228465002030134,
+      "old_speed_times_wall_age_term_m": 0.0621026230044663,
+      "old_threshold_at_assumed022_m": 0.17334467546455562,
+      "corrected_threshold_at_assumed022_m": 0.1144,
+      "assumed_speed_mps": 0.22,
+      "not_a_reexecuted_robot": true
+    },
+    {
+      "step": 4960,
+      "sim_time_s": 24.8,
+      "measured_captured_gap_each_m": [
+        0.18986833444717277,
+        0.20314915950313056
+      ],
+      "wall_processing_s": 0.2858709008432925,
+      "old_speed_times_wall_age_term_m": 0.06289159818552434,
+      "old_threshold_at_assumed022_m": 0.1741494301492348,
+      "corrected_threshold_at_assumed022_m": 0.1144,
+      "assumed_speed_mps": 0.22,
+      "not_a_reexecuted_robot": true
+    },
+    {
+      "step": 5256,
+      "sim_time_s": 26.28,
+      "measured_captured_gap_each_m": [
+        0.1894276759315369,
+        0.20321333443681677
+      ],
+      "wall_processing_s": 0.28345214994624257,
+      "old_speed_times_wall_age_term_m": 0.06235947298817337,
+      "old_threshold_at_assumed022_m": 0.17360666244793682,
+      "corrected_threshold_at_assumed022_m": 0.1144,
+      "assumed_speed_mps": 0.22,
+      "not_a_reexecuted_robot": true
+    },
+    {
+      "step": 5552,
+      "sim_time_s": 27.76,
+      "measured_captured_gap_each_m": [
+        0.18905323136208382,
+        0.20277997857782848
+      ],
+      "wall_processing_s": 0.2843980216421187,
+      "old_speed_times_wall_age_term_m": 0.06256756476126611,
+      "old_threshold_at_assumed022_m": 0.17381891605649147,
+      "corrected_threshold_at_assumed022_m": 0.1144,
+      "assumed_speed_mps": 0.22,
+      "not_a_reexecuted_robot": true
+    }
+  ]
+}

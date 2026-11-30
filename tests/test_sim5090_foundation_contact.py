@@ -52,6 +52,29 @@ def test_scene_copy_preserves_source_and_only_heavy_mass_changes(kind, density, 
     assert source == before
 
 
+@pytest.mark.parametrize('scene_id,gap', [
+    ('BI_B_WALL_NOWALL', None), ('BI_B_WALL_02CM', .02), ('BI_B_WALL_04CM', .04),
+    ('BI_B_WALL_06CM', .06), ('BI_B_WALL_08CM', .08)])
+def test_matched_hidden_wall_scene_clone_preserves_gap_and_source(scene_id,gap):
+    import json
+    path=ROOT/'research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs'/f'{scene_id}.json'
+    source=json.loads(path.read_text());before=copy.deepcopy(source)
+    result=contact_asset(source,'normal',.72)
+    assert source==before
+    assert result['scene_id']==scene_id
+    assert result['scene_config']['geometry']['center_x_m']==.72
+    assert result['scene_config']['wall'] is None if gap is None else result['scene_config']['wall']['initial_gap_m']==gap
+    assert result['physical_config_id']!=source['physical_config_id']
+
+
+def test_hidden_wall_clone_rejects_unmatched_cloth_physics():
+    import json
+    path=ROOT/'research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs/BI_B_WALL_04CM.json'
+    source=json.loads(path.read_text());source['scene_config']['physics']['density_kg_m3']=300
+    with pytest.raises(ValueError,match='preserve the ordinary cloth'):
+        contact_asset(source,'normal',.72)
+
+
 def test_motor_stop_is_sustained_and_body_retreat_is_bounded():
     p = ContactProgram(phase='probe', forward_origin=1.)
     for n in range(19):

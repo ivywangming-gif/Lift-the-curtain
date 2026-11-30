@@ -1,0 +1,20 @@
+{
+  "schema": "SIM5090_POSTRUN_PERCEPTION_FIX_V63",
+  "parent_actual_snapshot": "queue_sources_v62",
+  "additional_native_calls": 0,
+  "additional_PPO_updates": 0,
+  "native_actuation_validated": false,
+  "purpose": "Restrict depth tracking to the last real DINO/SAM target region; correct frame-age metadata; reject controlled initialization whose native envelope lacks10mm clearance to the actual rigid front.",
+  "source_sha256": {
+    "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_standing_surface.py": "5c86ddc57464980d4bc3d259e94f6d68efb9c69623efcbcbbabfb1a17b4d2e99",
+    "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_standing_probe.py": "54dcfad6e78b287432c0739f3c605cbfc392138b6300c2192f7c1332efdb9f39",
+    "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_rgbd_validation.py": "0d120c56991da0a6a980caf4a5a192fdc4af238a887bf8587321b8211c6311b4"
+  },
+  "actual_old_snapshots_unchanged": true,
+  "not_automatically_added_to_native_queue": true,
+  "retained_frame_ROI_replay": {
+    "valid": 179,
+    "total": 179,
+    "sha256": "81beb7861e2274d9111aec21ce4018c1e240a02cecafaab68902198432cd3289"
+  }
+}

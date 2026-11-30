@@ -1,0 +1,67 @@
+{
+  "rows": [
+    {
+      "frame": 0,
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v55_E3_measured_brake_contact/rgbd_frames/00000000.npz",
+      "sha256": "aa5366951cbeb7955d5515c07be425d27b0eb797df1294ca7f31067d92147a04",
+      "candidate_pixels": 79603,
+      "fitted_visible_plane_valid": true,
+      "residual_p95_m": 0.0022472159917983356,
+      "note": "Offline long-baseline match to the first visible plane; deployed tracker uses consecutive current images and self-pixel exclusion. No fabricated frame."
+    },
+    {
+      "frame": 25,
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v55_E3_measured_brake_contact/rgbd_frames/00000025.npz",
+      "sha256": "900494b142cbc4d5750b900b7c475df27ed0a3249a10a9ff89f631202f41864f",
+      "candidate_pixels": 79643,
+      "fitted_visible_plane_valid": true,
+      "residual_p95_m": 0.0019756812170316444,
+      "note": "Offline long-baseline match to the first visible plane; deployed tracker uses consecutive current images and self-pixel exclusion. No fabricated frame."
+    },
+    {
+      "frame": 100,
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v55_E3_measured_brake_contact/rgbd_frames/00000100.npz",
+      "sha256": "adcdf5b6eeb31cc5426a13809b693bef814b26ef5d4d4e4df37588cd188bdd30",
+      "candidate_pixels": 79645,
+      "fitted_visible_plane_valid": true,
+      "residual_p95_m": 0.004141176401685034,
+      "note": "Offline long-baseline match to the first visible plane; deployed tracker uses consecutive current images and self-pixel exclusion. No fabricated frame."
+    },
+    {
+      "frame": 250,
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v55_E3_measured_brake_contact/rgbd_frames/00000250.npz",
+      "sha256": "c053998a9feed4c4408c7281922a4e6b08fe855bd27d50595299471d2f368683",
+      "candidate_pixels": 72646,
+      "fitted_visible_plane_valid": true,
+      "residual_p95_m": 0.007853602516093015,
+      "note": "Offline long-baseline match to the first visible plane; deployed tracker uses consecutive current images and self-pixel exclusion. No fabricated frame."
+    },
+    {
+      "frame": 500,
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v55_E3_measured_brake_contact/rgbd_frames/00000500.npz",
+      "sha256": "0532fb55818f1bcc9e2d76a99007da2de84d7d2a574a1d46b4a4b976e9d32d37",
+      "candidate_pixels": 7596,
+      "fitted_visible_plane_valid": true,
+      "residual_p95_m": 0.024627014242050656,
+      "note": "Offline long-baseline match to the first visible plane; deployed tracker uses consecutive current images and self-pixel exclusion. No fabricated frame."
+    },
+    {
+      "frame": 700,
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v55_E3_measured_brake_contact/rgbd_frames/00000700.npz",
+      "sha256": "24079da6b48e4715951a225da4a95c624273b7e80c4ae50b4e51d989c3db2897",
+      "candidate_pixels": 8041,
+      "fitted_visible_plane_valid": false,
+      "residual_p95_m": null,
+      "note": "Offline long-baseline match to the first visible plane; deployed tracker uses consecutive current images and self-pixel exclusion. No fabricated frame."
+    },
+    {
+      "frame": 800,
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v55_E3_measured_brake_contact/rgbd_frames/00000800.npz",
+      "sha256": "00145ea262787e5522016376d598ae4d90a13a27243bde00c11fc3001e1dae8f",
+      "candidate_pixels": 11340,
+      "fitted_visible_plane_valid": false,
+      "residual_p95_m": null,
+      "note": "Offline long-baseline match to the first visible plane; deployed tracker uses consecutive current images and self-pixel exclusion. No fabricated frame."
+    }
+  ]
+}
