@@ -1,0 +1,31 @@
+{
+  "utc": "2026-11-30T01:12:44.672520+00:00",
+  "checkpoint": "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/cloth_right_progressv2_sweep76_pilot32/checkpoint_000032.pt",
+  "checkpoint_sha256": "5b046080e34c3fb2d26ed0161cb5de3d1a5b352e9ea688363a759227ca0f7a0d",
+  "starting_actor_checkpoint_sha256": "647b01a89f191097ab207a53facf3d06a2752f8010237ca1b1c69df7d2ced391",
+  "actual_update_iterations": 32,
+  "lower_bitwise_matches_start": true,
+  "lower_bitwise_matches_frozen": true,
+  "upper_changed": true,
+  "upper_max_abs_parameter_change": 6.896257400512695e-05,
+  "exploration_std_changed": false,
+  "critic_different_from_old": true,
+  "warmstart": {
+    "raw_two_branch_max_abs_error": 2.384185791015625e-06,
+    "checked_observations": 32,
+    "original_optimizer_restored": false,
+    "original_critic_restored": false,
+    "upper_output": "Original official residual upper actor preserved; bounded by new task protections",
+    "architecture": "Original separate 575-512-256-128-15/14 ELU MLPs",
+    "lower_actor_bitwise_matches_frozen": true,
+    "adaptation": "Upper residual only; lower deterministic and frozen",
+    "skill_optimizer_restored": false,
+    "weights_only_warmstart": true,
+    "new_critic_for_revised_reward": true,
+    "skill_optimizer_reset_for_upper_only": true
+  },
+  "actor_step_rejected_iterations": 5,
+  "recorded_control_failures": 0,
+  "maximum_retained_logged_minibatch_kl": 0.019198661670088768,
+  "physics_midstate_restored": false
+}
