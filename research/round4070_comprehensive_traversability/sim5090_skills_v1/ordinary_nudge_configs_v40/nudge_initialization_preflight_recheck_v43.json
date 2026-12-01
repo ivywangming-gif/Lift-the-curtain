@@ -1,0 +1,19 @@
+{
+  "checks": [
+    {
+      "id": "ordinary_v42_knee_control_right_nudge_s7362",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_falcon_skills.py\", line 1003, in <module>\n    main()\n  File \"/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_falcon_skills.py\", line 957, in main\n    validate_ordinary_arguments(args)\n  File \"/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_ordinary_skills.py\", line 46, in validate_ordinary_arguments\n    if initial_gap<.008:raise ValueError('INITIAL_NATIVE_ENVELOPE_OVERLAPS_OR_LACKS_MARGIN:'+str(initial_gap))\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: INITIAL_NATIVE_ENVELOPE_OVERLAPS_OR_LACKS_MARGIN:-0.03474771490292794\n",
+      "no_native_launch": true
+    },
+    {
+      "id": "ordinary_v43_knee_control_right_settled_nudge_s7362",
+      "returncode": 0,
+      "stdout": "PREFLIGHT_OK_NO_KIT\n",
+      "stderr": "",
+      "no_native_launch": true
+    }
+  ],
+  "scope": "Read-only input/import validation of old rejected and new recorded initialization; no native trial executed or overwritten"
+}

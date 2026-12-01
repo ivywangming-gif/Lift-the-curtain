@@ -27,6 +27,7 @@ def render(args, app):
     feedback=read(args.source/'feedback_navigation.json') if (args.source/'feedback_navigation.json').exists() else {}
     vision=read(args.source/'standing_rgbd_result.json')['records'] if (args.source/'standing_rgbd_result.json').exists() else []
     vision=[v for v in vision if v.get('evidence')]
+    nudge_plan=read(args.source/'nudge_ik_plan.json') if (args.source/'nudge_ik_plan.json').exists() else None
     command_times=np.array([c['time_s'] for c in ordinary_commands])
     if not open_stage(str(args.source/'scene.usd')):
         raise RuntimeError('NATIVE_USD_REOPEN_FAILED')
@@ -159,6 +160,11 @@ def render(args, app):
                         maps=[m for m in history if m['source_step']<=record['step']]
                         actual_map=maps[-1] if maps else (feedback.get('map') if not history else None)
                         display_picture=annotate(picture,saved_frame,saved_command,actual_map)
+                        if control_protocol.get('single_hand_nudge_v40'):
+                            from sim5090_passage_video_overlay import annotate_nudge
+                            # Operation goal is shown only after its actual planning step.
+                            began=next((v['time_s'] for v in ordinary_commands if v['phase']=='nudge'),float('inf'))
+                            display_picture=annotate_nudge(picture,saved_frame,saved_command,actual_map,nudge_plan if record['simulation_time_s']>=began else None)
                     canvas[650:920,1420:1900]=cv2.resize(display_picture,(480,270))
                     cv2.putText(canvas,f'ACTUAL RGB-D t={record["simulation_time_s"]:.2f}s',
                         (1420,645),cv2.FONT_HERSHEY_SIMPLEX,.6,(255,255,255),2)
@@ -225,6 +231,11 @@ def render(args, app):
                               'Extra hand speed gates: diagnostic only; native motor/physical guards retained',
                               ('ACTUAL TECHNICAL STOP: '+str(error)) if error else 'POST-RUN: program='+str(ordinary.get('phase'))+' / all-body clearance='+str(bool(ordinary.get('full_body_passage_records'))),
                               'POST-RUN wall conservative gap='+str(audit.get('min_wall_aabb_clearance_m'))+'m / contacts='+str(audit.get('native_sidewall_contact_points','not recorded'))]
+
+                    if control_protocol.get('single_hand_nudge_v40'):
+                        width=read(config['scene_config'])['scene_config']['geometry']['width_m']
+                        text[4]=f'FROZEN FALCON + TASKSPACE IK / NO PPO | width={width:.2f}m | 500g/m2'
+                        text.append('CONTROLLED CANDIDATE START (not autonomous side navigation)' if control_protocol.get('nudge_controlled_start') else 'ACTUAL RGB-D side navigation + single-hand nudge')
 
                     if ordinary_commands:text.append(f'Reference progress={command.get("alpha",0):.3f} | executed body command='+str(np.round(command.get('body_command',[0,0,0]),3)))
                 else:text.append('POST-RUN OUTCOME: '+str(standing_result.get('physical_error') or standing_result.get('technical_incomplete_reason') or ('motion program complete; verify actual retreat' if standing_result['program_complete'] else 'incomplete')))

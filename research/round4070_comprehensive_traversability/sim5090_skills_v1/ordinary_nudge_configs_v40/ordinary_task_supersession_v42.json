@@ -1,0 +1,22 @@
+{
+  "schema": "SIM5090_UNSTARTED_TASK_SUPERSESSION_V42",
+  "utc": "2026-12-01T13:31:11.897620+00:00",
+  "superseded_ids": [
+    "ordinary_v41_knee_rgbd_left_nudge_s7362",
+    "ordinary_v41_knee_rgbd_right_direct_s7362",
+    "ordinary_v41_long_rgbd_right_nudge_s7362",
+    "ordinary_v41_knee_w120_rgbd_right_nudge_s7362"
+  ],
+  "replacement_ids": [
+    "ordinary_v42_knee_control_right_nudge_s7362",
+    "ordinary_v42_knee_control_right_direct_s7362",
+    "ordinary_v42_knee_control_left_nudge_s7362",
+    "ordinary_v42_knee_rgbd_right_nudge_s7362",
+    "ordinary_v42_knee_rgbd_left_nudge_s7362",
+    "ordinary_v42_long_rgbd_right_nudge_s7362",
+    "ordinary_v42_knee_w120_rgbd_right_nudge_s7362"
+  ],
+  "checkpoint_before_sha256": "50082930c9daa13f82f1c1a708ddc252f300a66b0e4dd22848759c564a01d87f",
+  "reason": "Actual V40 nudge stayed8.4cm short of cloth. V41 RGBD switched from central curtain to coplanar sidewall front, moving target lateral1.2m; affected untouched air-nudge tasks superseded. Implement trusted obstacle depth/edge association+projected SAM prompt; closer operating stance retains same certified arm path. No failed run replay or physical threshold change.",
+  "evidence_sha256": "f57d5fe6da3ce771f55bfc676e0c9edfe268a09d8448295a50fd7c1490294597"
+}

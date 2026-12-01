@@ -18,3 +18,34 @@ def annotate(picture,frame,command,map_record):
     cv2.putText(image,'SAVED RGB-D BODY TARGET / OWN ODOM',(10,h-35),cv2.FONT_HERSHEY_SIMPLEX,.48,(0,0,255),2)
     cv2.putText(image,f"visible width={map_record['width_m']:.2f}m; side allowance={map_record['allowance_m']:.2f}m",(10,h-12),cv2.FONT_HERSHEY_SIMPLEX,.43,(0,255,255),1)
     return image
+
+
+def annotate_nudge(picture,frame,command,map_record,ik_plan):
+    """Observed edge/wall boundaries and saved encoder-IK goal, never truth."""
+    import cv2
+    result=annotate(picture,frame,command,map_record)
+    camera=frame['camera_to_robot'];odom=frame['robot_to_odometry']
+    tilt=np.asarray(command.get('body_to_gravity',np.eye(3)))
+    h,w=result.shape[:2];k=frame['intrinsic']
+    def project_body(point):
+        q=np.linalg.inv(camera)@np.r_[point,1.]
+        if q[2]<=.05:return None
+        uv=k@q[:3];uv=uv[:2]/uv[2]
+        if np.any(uv<0)or uv[0]>=w or uv[1]>=h:return None
+        return tuple(np.rint(uv).astype(int))
+    if map_record:
+        for sign,word in ((-1,'R WALL EDGE'),(1,'L WALL EDGE')):
+            point=np.array(map_record['point'])+sign*map_record['width_m']/2*np.array(map_record['tangent'])
+            point[2]=.05
+            body=np.linalg.inv(odom)@np.r_[point,1.];body[:3]=tilt.T@body[:3]
+            xy=project_body(body[:3])
+            if xy:
+                cv2.drawMarker(result,xy,(0,255,255),cv2.MARKER_DIAMOND,18,2)
+                cv2.putText(result,word,(max(1,xy[0]-35),max(12,xy[1]-12)),cv2.FONT_HERSHEY_SIMPLEX,.35,(0,255,255),1)
+    if ik_plan and ik_plan.get('fit'):
+        goal=np.asarray(ik_plan['fit'][-1]['target_root_m'])
+        xy=project_body(goal)
+        if xy:
+            cv2.drawMarker(result,xy,(255,100,255),cv2.MARKER_TILTED_CROSS,22,2)
+            cv2.putText(result,'SAVED IK GOAL / '+ik_plan['hand'].upper(),(max(1,xy[0]-60),max(15,xy[1]-15)),cv2.FONT_HERSHEY_SIMPLEX,.38,(255,100,255),1)
+    return result

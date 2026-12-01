@@ -28,7 +28,7 @@ def hand_speed_violation(env, points, velocities):
     if policy=='ordinary_known_cloth_diagnostic_v34':
         # Owner-authorized known ordinary cloth simulation ONLY. Native motor,
         # fall, rigid collision and deformable guards still run independently.
-        if not protocol.get('feedback_passage_v34') or env.kind!='normal':
+        if not protocol.get('feedback_passage_v34') or (env.kind!='normal' and not (protocol.get('single_hand_nudge_v40') and env.kind=='empty')):
             raise ValueError('DIAGNOSTIC_HAND_SPEED_REQUIRES_KNOWN_CLOTH_V34')
         speed=float(np.max(np.linalg.norm(velocities,axis=-1)))
         forward=float(np.max(np.abs(velocities[...,0])))

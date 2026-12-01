@@ -195,7 +195,7 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
             self.asset=copy.deepcopy(read(source));spec=self.asset['scene_config'];spec['geometry']['center_x_m']=self.plane;spec['geometry']['center_y_m']=0.
             import hashlib
             self.asset['physical_config_id']=spec['physical_config_id']=hashlib.sha256(json.dumps(spec,sort_keys=True).encode()).hexdigest()[:16]
-        elif getattr(a,'task','')=='ordinary_skills' and read(source)['scene_config'].get('diagnostic_short_curtain'):
+        elif getattr(a,'task','')=='ordinary_skills' and (read(source)['scene_config'].get('diagnostic_short_curtain') or read(source)['scene_config'].get('diagnostic_width_nudge_v40')):
             self.asset=copy.deepcopy(read(source));self.asset['scene_config']['geometry']['center_x_m']=self.plane
         else:self.asset = contact_asset(read(source), self.kind, self.plane)
         from bimanual_dynamic_scene_builder import BimanualSceneComposer
@@ -411,6 +411,9 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
             else:
                 drift = self.bundle.constraint_drifts(nodes, self.rest)
                 stretch = self.bundle.max_neighbor_stretch(nodes, self.rest)
+                if self.protocol.get('single_hand_nudge_v40') if hasattr(self,'protocol') else False:
+                    from sim5090_cloth_step_diagnostics import record_cloth_guard
+                    record_cloth_guard(self,nodes,velocity,drift,stretch)
                 if max(drift) > .02 or stretch > 3 or np.linalg.norm(velocity, axis=1).max() > 5:
                     self.physical_error = 'CLOTH_ATTACHMENT_STRETCH_OR_SPEED'
                 failure = self.guard.check(self.elapsed + 1, nodes,

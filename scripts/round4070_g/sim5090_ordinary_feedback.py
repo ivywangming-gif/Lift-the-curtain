@@ -46,7 +46,7 @@ class FeedbackPassageSkills(OrdinarySkills):
         self.side_reached=False;self.start_audit_root=None;self.stop_window=[];self.stop_window_records=[];self.sidewall_contacts=[];self.refined_wall_min=np.inf
         # Actual visible, fixed colliders; their transforms are NEVER controller inputs.
         from pxr import UsdGeom,UsdPhysics,Gf
-        w=1.2;self.wall_inner_y=w/2
+        w=float(read(self.args.scene_config)['scene_config']['geometry']['width_m']) if self.protocol.get('single_hand_nudge_v40') and self.args.scene_config else 1.2;self.wall_inner_y=w/2
         for sign,name in ((-1,'Right'),(1,'Left')):
             wall=UsdGeom.Cube.Define(stage,'/World/OrdinarySideWall'+name)
             wall.CreateSizeAttr(1.)
@@ -68,7 +68,7 @@ class FeedbackPassageSkills(OrdinarySkills):
                 for i in range(h.contact_data_offset,h.contact_data_offset+h.num_contact_data):
                     self.sidewall_contacts.append(dict(step=int(self.elapsed),actors=actors,separation_m=float(data[i].separation),impulse=np.asarray(data[i].impulse).tolist()))
         self.wall_contact_subscription=get_physx_simulation_interface().subscribe_contact_report_events(wall_contact)
-        write(self.args.run_root/'side_wall_construction.json',dict(inner_y_m=[-.6,.6],x_extent_m=[self.plane-.08,self.plane+.08],height_m=2.1,cloth_side_anchors_added=False,control_reads_wall_truth=False))
+        write(self.args.run_root/'side_wall_construction.json',dict(inner_y_m=[-self.wall_inner_y,self.wall_inner_y],x_extent_m=[self.plane-.08,self.plane+.08],height_m=2.1,cloth_side_anchors_added=False,control_reads_wall_truth=False))
 
     def initialize_task(self,stage):
         super().initialize_task(stage)
@@ -78,7 +78,7 @@ class FeedbackPassageSkills(OrdinarySkills):
         from lift_curtain.perception.rgbd_skill_targets import extract_edges
         mask,source=super().select_current_mask(rgb,depth,k,extrinsic,joints,selector)
         edge=extract_edges(rgb,depth,k,extrinsic,mask,now=0,stamp=0)
-        if edge.valid and .95<float(edge.width_m or 0)<1.4:return mask,source
+        if edge.valid and .95<float(edge.width_m or 0)<(1.75 if self.protocol.get('single_hand_nudge_v40') else 1.4) and (not hasattr(self,'edge_matches_tracked_obstacle') or self.edge_matches_tracked_obstacle(edge)):return mask,source
         # The task explicitly instructs the central visible corridor. A 2D
         # central image point is an image-only SAM prompt, not scene geometry.
         # DINO's side-wall false detection is preserved in the raw evidence.
@@ -87,13 +87,14 @@ class FeedbackPassageSkills(OrdinarySkills):
         if self.masker.loaded is None:raise RuntimeError('SAM_NOT_LOADED')
         _,_,processor,sam=self.masker.loaded
         h,w=depth.shape
-        inputs=processor(images=Image.fromarray(rgb),input_points=[[[w*.5,h*.375]]],input_labels=[[1]],return_tensors='pt').to(self.masker.vision_device)
+        prompt=self.tracked_obstacle_prompt(k,extrinsic,w,h) if hasattr(self,'tracked_obstacle_prompt') else [w*.5,h*.375]
+        inputs=processor(images=Image.fromarray(rgb),input_points=[[prompt]],input_labels=[[1]],return_tensors='pt').to(self.masker.vision_device)
         with torch.no_grad():output=sam(**inputs)
         masks=processor.image_processor.post_process_masks(output.pred_masks.cpu(),inputs['original_sizes'].cpu(),inputs['reshaped_input_sizes'].cpu())[0]
         for index in output.iou_scores[0,0].argsort(descending=True).cpu().tolist():
             candidate=masks[0,index].numpy().astype(bool)
             e=extract_edges(rgb,depth,k,extrinsic,candidate,now=0,stamp=0)
-            if e.valid and .95<float(e.width_m or 0)<1.4:
+            if e.valid and .95<float(e.width_m or 0)<(1.75 if self.protocol.get('single_hand_nudge_v40') else 1.4) and (not hasattr(self,'edge_matches_tracked_obstacle') or self.edge_matches_tracked_obstacle(e)):
                 self.current_mask_source='SAM_TASK_DIRECTION_IMAGE_POINT_AFTER_DINO_EDGE_REJECTION'
                 return candidate,self.current_mask_source
         return mask,source
@@ -123,7 +124,7 @@ class FeedbackPassageSkills(OrdinarySkills):
         wall_left=pc[frontal&(lateral>hi+.025)&(lateral<hi+.65)]
         if min(len(wall_right),len(wall_left))<8:return
         width=float(hi-lo)
-        if not .95<width<1.4:return
+        if not .95<width<(1.75 if self.protocol.get('single_hand_nudge_v40') else 1.4):return
         transform=self.odom.pose.copy()
         tilt=np.eye(3)
         if self.protocol.get('gravity_aligned_foot_odometry_v37'):
@@ -144,18 +145,21 @@ class FeedbackPassageSkills(OrdinarySkills):
             half=self.args.swept_width_m/2+self.args.candidate_margin_m+.025+float(edge.uncertainty_m)
             wall_allowance=min(float(center@tangent)-observed_right-half,observed_left-float(center@tangent)-half)
             allowance=min(allowance,wall_allowance)
+        if self.protocol.get('single_hand_nudge_v40'):allowance=max(0.,allowance-.04)*self.protocol.get('candidate_fraction',.5)
         if allowance<=.02:return
         # Freeze a real visible map before contact; update in far-field stand.
         refresh=(self.protocol.get('live_visual_map_feedback_v37') and float(center[0])>.45)
         if self.visual_map is None or self.phase=='settle' or refresh:
-            self.visual_map=dict(point=point.tolist(),normal=n.tolist(),tangent=tan.tolist(),width_m=width,allowance_m=allowance,wall_points_right=len(wall_right),wall_points_left=len(wall_left),wall_right_inner_projection_m=float(np.max(wall_right@tangent)),wall_left_inner_projection_m=float(np.min(wall_left@tangent)),source_step=self.elapsed,source_rgbd=str(self.args.run_root/'rgbd_frames'/f'{len(self.visual_records)-1:08d}.npz'),capture_odometry=transform.tolist(),source='Actual onboard RGBD/DINO/SAM/depth + encoder FK/IMU/foot odometry; no simulator truth')
+            candidate=dict(point=point.tolist(),normal=n.tolist(),tangent=tan.tolist(),width_m=width,allowance_m=allowance,wall_points_right=len(wall_right),wall_points_left=len(wall_left),wall_right_inner_projection_m=float(np.max(wall_right@tangent)),wall_left_inner_projection_m=float(np.min(wall_left@tangent)),source_step=self.elapsed,source_rgbd=str(self.args.run_root/'rgbd_frames'/f'{len(self.visual_records)-1:08d}.npz'),capture_odometry=transform.tolist(),source='Actual onboard RGBD/DINO/SAM/depth + encoder FK/IMU/foot odometry; no simulator truth')
+            if hasattr(self,'accept_visual_map_candidate') and not self.accept_visual_map_candidate(candidate):return
+            self.visual_map=candidate
             self.map_history.append(dict(self.visual_map))
             if refresh and self.feedback_target is not None:
                 self.refresh_feedback_target()
 
     def refresh_feedback_target(self):
         m=self.visual_map;point=np.array(m['point']);normal=np.array(m['normal']);tan=np.array(m['tangent'])
-        side=-m['allowance_m'] if self.protocol['passage_side']=='right' else 0.
+        side=(-1 if self.protocol['passage_side']=='right' else 1 if self.protocol.get('single_hand_nudge_v40') and self.protocol['passage_side']=='left' else 0)*m['allowance_m']
         if self.feedback_leg=='side':target=point+normal*self.side_normal_offset+tan*side
         else:target=point-normal*self.protocol['goal_behind_visible_plane_m']+tan*side
         self.feedback_target=target[:2]
@@ -163,7 +167,7 @@ class FeedbackPassageSkills(OrdinarySkills):
 
     def set_feedback_target(self,which):
         m=self.visual_map;point=np.array(m['point']);normal=np.array(m['normal']);tan=np.array(m['tangent'])
-        side=-m['allowance_m'] if self.protocol['passage_side']=='right' else 0.
+        side=(-1 if self.protocol['passage_side']=='right' else 1 if self.protocol.get('single_hand_nudge_v40') and self.protocol['passage_side']=='left' else 0)*m['allowance_m']
         if which=='side':
             # Keep current forward distance while moving to the visual centerline.
             offset=float((self.odom.pose[:3,3]-point)@normal)
@@ -181,7 +185,7 @@ class FeedbackPassageSkills(OrdinarySkills):
         if self.phase=='settle':
             if t>=10 and self.elapsed-self.last_capture>=40:self.capture()
             if t>=p.get('settle_s',14.):
-                if self.visual_map is not None:self.set_feedback_target('side' if p['passage_side']=='right' else 'pass')
+                if self.visual_map is not None:self.set_feedback_target('side' if p['passage_side']=='right' or (p.get('single_hand_nudge_v40') and p['passage_side']=='left') else 'pass')
                 elif t>23:self.abort('NO_VALID_RGBD_CURTAIN_AND_TWO_WALLS_MAP')
         if self.phase in ('normal_side_tap','normal_pass_tap'):
             walk=True
@@ -200,7 +204,7 @@ class FeedbackPassageSkills(OrdinarySkills):
                 self.feedback_settle=0.;self.stop_window=[]
             elif t-self.phase_entered>35:self.abort('FEEDBACK_LEG_TIME_BUDGET')
             else:velocity=feedback_command(error,self.filtered_velocity,vyaw,self.odom.last_yaw_rate,rot,self.previous_feedback,p)
-            self.feedback_rows.append(dict(time_s=t,phase=self.phase,target_odom_m=self.feedback_target.tolist(),position_odom_m=pos.tolist(),error_odom_m=error.tolist(),yaw_error_rad=vyaw,velocity_odom_mps=self.filtered_velocity.tolist(),yaw_rate_rad_s=self.odom.last_yaw_rate,braking_boundary_m=boundary,command=velocity.tolist(),map_source_step=self.visual_map['source_step']))
+            self.feedback_rows.append(dict(time_s=t,phase=self.phase,target_odom_m=self.feedback_target.tolist(),position_odom_m=pos.tolist(),error_odom_m=error.tolist(),yaw_error_rad=vyaw,velocity_odom_mps=self.filtered_velocity.tolist(),yaw_rate_rad_s=self.odom.last_yaw_rate,braking_boundary_m=boundary,command=velocity.tolist(),map_source_step=None if self.visual_map is None else self.visual_map['source_step']))
         if self.phase=='normal_brake':
             velocity=self.previous_feedback+np.clip(-self.previous_feedback,-.04,.04)
             walk=bool(np.linalg.norm(velocity)>.001)
@@ -224,7 +228,7 @@ class FeedbackPassageSkills(OrdinarySkills):
         if self.phase in ('aborted','complete'):velocity[:]=0.;walk=False
         self.previous_feedback=velocity.copy()
         # Exactly the already successful initial bent-elbow reference.
-        desired=np.asarray(p['initial_upper_reference'])
+        desired=np.asarray(self.desired_upper_reference() if hasattr(self,'desired_upper_reference') else p['initial_upper_reference'])
         self.upper+=(self.torch.tensor(desired,device=self.device)[None]-self.upper).clamp(-.003,.003)
         old=self.reference_local.clone();self.reference_local[:]=self.torch.tensor(self._fk(self.upper[0].cpu().numpy()),device=self.device)
         self.reference_velocity_local=(self.reference_local-old)/.02
@@ -247,11 +251,11 @@ class FeedbackPassageSkills(OrdinarySkills):
         bounds=[world_aabb(x['geometry']['aabb'],rr[x['body_index']],pos[x['body_index']]) for x in self.parts]
         # Only rigid wall x/z span matters, not an infinite plane in free space.
         relevant=[b for b in bounds if b[1][0]>=self.plane-.08 and b[0][0]<=self.plane+.08 and b[1][2]>=0 and b[0][2]<=2.1]
-        clearance=min([min(.6-b[1][1],b[0][1]+.6) for b in relevant],default=np.inf)
+        clearance=min([min(self.wall_inner_y-b[1][1],b[0][1]+self.wall_inner_y) for b in relevant],default=np.inf)
         self.wall_min_clearance=min(self.wall_min_clearance,clearance)
         if clearance<.025:
             from sim5090_sidewall_geometry import exact_wall_clearance
-            refined,witness=exact_wall_clearance(self.parts,pos,quat,self.plane)
+            refined,witness=exact_wall_clearance(self.parts,pos,quat,self.plane,inner=self.wall_inner_y)
             self.refined_wall_min=min(self.refined_wall_min,refined)
             if refined<.005:
                 self.wall_audit.append(dict(time_s=self.elapsed*self.dt,refined_clearance_m=refined,witness=witness,reason='CONSERVATIVE_WALL_MARGIN_STOP_NOT_BLOCKED_LABEL'))

@@ -1,0 +1,34 @@
+"""Derived nudge outcome audit; never rewrites trials or drives the controller."""
+import argparse,json
+from pathlib import Path
+import numpy as np
+from scipy.spatial.transform import Rotation
+from run_sim5090_v1 import ROOT,read,write,sha
+OUT=ROOT/'outputs/round4070_comprehensive_traversability/sim5090_skills_v1'
+REP=ROOT/'research/round4070_comprehensive_traversability/sim5090_skills_v1'
+
+def audit(run):
+    r=read(run/'ordinary_skill_result.json');c=read(run/'run_config.json');p=read(c['standing_protocol']);h=0 if p['passage_side']=='right'else 1
+    item=dict(id=run.name,width_m=read(c['scene_config'])['scene_config']['geometry']['width_m'],contact=c['foundation_contact'],side=p['passage_side'],controlled_start=p['nudge_controlled_start'],nudge_enabled=p['nudge_enabled'],physics_steps=r.get('native_steps',r.get('physics_steps',r.get('native_physics_steps'))),phase=r['phase'],acceptance=r['acceptance'],physical_error=r.get('physical_error'),technical_error=r.get('technical_error') or next((f.get('technical_failure')for f in r.get('failures',[])if f.get('technical_failure')),None),result_sha256=sha(run/'ordinary_skill_result.json'),all_body_crossed=bool(r.get('full_body_passage_records')))
+    with np.load(run/'standing_trace.npz')as a:
+        t=a['time_s'];tip=a['tip'];root=a['root'];phase=a['phase'];rot=Rotation.from_quat(root[:,[4,5,6,3]]).as_matrix()
+        local=np.einsum('tji,thj->thi',rot,tip-root[:,:3,None].transpose(0,2,1))
+        mask=phase=='nudge'
+        if mask.any():
+            v=local[mask,h];item['active_tip_root_delta_m']=(np.mean(v[-min(80,len(v)):],axis=0)-np.mean(v[:min(20,len(v))],axis=0)).tolist()
+            item['active_tip_world_delta_m']=(np.mean(tip[mask,h][-min(80,len(v)):],axis=0)-np.mean(tip[mask,h][:min(20,len(v))],axis=0)).tolist()
+        item['max_tilt_rad']=float(a['tilt'].max());item['pelvis_height_range_m']=[float(root[:,2].min()),float(root[:,2].max())];item['elapsed_s']=float(t[-1]);item['native_root_lateral_displacement_m']=float(root[-1,1]-root[0,1])
+    nav=read(run/'feedback_navigation.json');m=nav.get('map');item['visual_map']=m;item['min_wall_gap_lower_m']=r.get('feedback_v34',{}).get('min_wall_aabb_clearance_m');item['wall_contacts']=len(nav.get('sidewall_contacts',[]))
+    if m and (run/'ordinary_commands.json').exists():
+        rows=read(run/'ordinary_commands.json')['rows'];s=[v for v in rows if v['phase']=='normal_side_move']
+        if s:
+            a=np.asarray(s[0]['odometry'])[:3,3];b=np.asarray(s[-1]['odometry'])[:3,3];item['actual_side_leg_own_odom_delta_m']=(b-a).tolist();item['side_leg_tangent_displacement_m']=float((b-a)@np.asarray(m['tangent']))
+    chunks=sorted((run/'cloth_guard_200hz').glob('chunk_*.npz'))
+    if chunks:
+        arrays=[dict(np.load(f))for f in chunks];item['cloth_guard_samples']=sum(len(a['step'])for a in arrays);item['max_native_cloth_speed_mps']=float(max(a['speed_mps'].max()for a in arrays));item['max_neighbor_stretch']=float(max(a['stretch'].max()for a in arrays));item['max_top_drift_m']=float(max(a['drift_top_m'].max()for a in arrays));f=run/'cloth_guard_200hz/trigger.json';item['trigger']=read(f)if f.exists()else None
+    return item
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser();parser.add_argument('--prefix',default='ordinary_v40');parser.add_argument('--output',type=Path,required=True);a=parser.parse_args()
+    rows=[audit(run)for run in sorted((OUT/'ordinary_skills_queue').glob(a.prefix+'*'))if(run/'ordinary_skill_result.json').exists()]
+    write(a.output,dict(schema='SIM5090_NUDGE_ACTUAL_AUDIT_V40',trials=rows,no_new_labels=True,no_PPO=True));print([(r['id'],r['phase'],r['physical_error'],r.get('active_tip_root_delta_m'))for r in rows])

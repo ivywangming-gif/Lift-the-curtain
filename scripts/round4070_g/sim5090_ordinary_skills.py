@@ -40,6 +40,10 @@ def validate_ordinary_arguments(a):
             or (q<JOINT_POS_LOWER[15:]+.025).any() or (q>JOINT_POS_UPPER[15:]-.025).any()):
         raise ValueError('ORDINARY_REFERENCE_PATH_INVALID')
     initial=read(a.initial_pose);bank=read(a.foundation_bank)
+    if p.get('single_hand_nudge_v40') and p.get('nudge_controlled_start') and a.foundation_contact=='normal':
+        if not all(k in initial for k in ('minimum_initial_clearance_m','chosen_stand_off_m')):raise ValueError('MISSING_RECORDED_NATIVE_INITIAL_ENVELOPE_AUDIT')
+        initial_gap=initial['minimum_initial_clearance_m']+a.cloth_stand_off_m-initial['chosen_stand_off_m']
+        if initial_gap<.008:raise ValueError('INITIAL_NATIVE_ENVELOPE_OVERLAPS_OR_LACKS_MARGIN:'+str(initial_gap))
     for key,shape in (('q',(29,)),('qdot',(29,)),('q_cmd',(29,)),('upper_reference',(14,)),('root_state',(13,))):
         v=np.asarray(initial[key])
         if v.shape!=shape or not np.isfinite(v).all():raise ValueError('INVALID_RECORDED_INITIAL_STATE_'+key)
@@ -66,6 +70,13 @@ def validate_ordinary_arguments(a):
     if a.scene_config:
         source=read(a.scene_config);s=source['scene_config']
         if source['scene_id']!='BI_A01_BASIC_CLOTH' or s.get('wall') is not None:raise ValueError('ORDINARY_FREE_CURTAIN_ONLY')
+        if s.get('diagnostic_width_nudge_v40'):
+            if not p.get('single_hand_nudge_v40'):raise ValueError('WIDTH_ASSET_REQUIRES_NEW_NUDGE_PROTOCOL')
+            base=read(ROOT/'research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs/BI_A01_BASIC_CLOTH.json')['scene_config']
+            if s['physics']!=base['physics'] or s['topology']!=base['topology']:raise ValueError('WIDTH_MATERIAL_OR_TOPOLOGY_CHANGED')
+            g=s['geometry']
+            if not 1.2<=g['width_m']<=1.6 or abs(g['height_m']+g['bottom_z_m']-2.02)>1e-8 or not .01<=g['bottom_z_m']<=.65:raise ValueError('WIDTH_GEOMETRY_INVALID')
+            return
         if s.get('diagnostic_short_curtain'):
             base=read(ROOT/'research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs/BI_A01_BASIC_CLOTH.json')['scene_config']
             if s['physics']!=base['physics'] or s['topology']!=base['topology']:raise ValueError('SHORT_CURTAIN_MATERIAL_TOPOLOGY_CHANGED')
@@ -367,7 +378,8 @@ class OrdinarySkills(StandingProbeSkills):
             d=self.robot.data;pos=d.body_link_pos_w[0].cpu().numpy();quat=d.body_link_quat_w[0].cpu().numpy()
             clearance=actual_collider_min_world_x(self.parts,pos,quat,expected_body_indices=self.library['expected_collision_body_indices'])
             rr,_=_rotations(quat,1e-4);bounds=[world_aabb(x['geometry']['aabb'],rr[x['body_index']],pos[x['body_index']]) for x in self.parts]
-            inside=min(x[0][1] for x in bounds)>=-self.args.visible_width_m/2+self.args.candidate_margin_m and max(x[1][1] for x in bounds)<=self.args.visible_width_m/2-self.args.candidate_margin_m
+            audit_width=2*self.wall_inner_y if self.protocol.get('single_hand_nudge_v40') else self.args.visible_width_m
+            inside=min(x[0][1] for x in bounds)>=-audit_width/2+self.args.candidate_margin_m and max(x[1][1] for x in bounds)<=audit_width/2-self.args.candidate_margin_m
             ok=clearance['min_world_x_m']>=self.plane+.10 and inside and float(d.projected_gravity_b[0,:2].norm())<.12
             self.pass_stable=self.pass_stable+1 if ok else 0
             if self.pass_stable==100:self.pass_records.append(dict(step=self.elapsed+1,native_all_body_min_x=clearance['min_world_x_m'],inside_original_width=True,full_body=True,stable_settle_s=.5))
