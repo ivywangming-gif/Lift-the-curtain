@@ -1,0 +1,42 @@
+{
+  "right_stop_unload_rule_max_error_rad": 3.9291381925821156e-08,
+  "retract_v68_encoder_rule_max_error_rad": 6.030230847997586e-08,
+  "retract_rule_updates_per_hand": 454,
+  "retreat_goal_distances_m": [
+    0.17284992382538,
+    0.1690001760804834
+  ],
+  "retreat_goals_encoder_frame_m": [
+    [
+      0.3073160541936169,
+      0.25919725723828096,
+      0.3707458972283351
+    ],
+    [
+      0.3534979380377911,
+      -0.13540189371023886,
+      0.1946336663903282
+    ]
+  ],
+  "maximum_delta_abs_rad": 0.04,
+  "orientation_error_to_frozen_retreat_goal_at_26.005s_deg": [
+    13.845746839220906,
+    29.75951530547491
+  ],
+  "orientation_error_to_frozen_retreat_goal_at_28.005s_deg": [
+    37.717606688805404,
+    52.400959597999304
+  ],
+  "orientation_error_to_frozen_retreat_goal_at_30.005s_deg": [
+    59.76936543582294,
+    67.29010439253932
+  ],
+  "orientation_error_to_frozen_retreat_goal_at_32.005s_deg": [
+    88.98772649977059,
+    86.43414418395973
+  ],
+  "orientation_error_to_frozen_retreat_goal_at_33.625s_deg": [
+    111.58125699320821,
+    85.71937867880473
+  ]
+}

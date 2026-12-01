@@ -134,11 +134,11 @@ def render(args, app):
             lateral_end=float(config['episode_s'])-4 if config.get('goal_feedback') else 38.
             phase = 'EXTEND' if t < 12 else 'FORWARD' if t < 18 else 'STOP' if t < 21 else 'BACKWARD' if t < 26 else 'STOP' if t < 29 else 'GOAL-LATERAL' if t < lateral_end else 'STOP'
             standing_line=None
-            if config.get('task')=='standing_probe':
+            if config.get('task') in ('standing_probe','ordinary_skills'):
                 if 'standing_trace' not in locals():standing_trace=np.load(args.source/'standing_trace.npz')
                 si=int(np.argmin(abs(standing_trace['time_s']-t)));phase=str(standing_trace['phase'][si]).upper()
                 standing_line=f'Height command={standing_trace["height_command"][si]:.3f}m | measured pelvis={standing_trace["root"][si,2]:.3f}m'
-            if cloth_states is not None and config.get('task')!='standing_probe':
+            if cloth_states is not None and config.get('task') not in ('standing_probe','ordinary_skills'):
                 phase='NEAR-CANDIDATE EXTEND' if t<12 else 'GUARDED FORWARD / CLOTH INTERACTION'
             nearby = [r for r in telemetry if r['env'] == args.env and abs(r['time_s']-t) < .06]
             line = nearby[0] if nearby else None
@@ -156,11 +156,15 @@ def render(args, app):
             if standing_line:
                 if cloth_states is not None:text[2]='Actual synchronized robot + cloth | standing contact diagnostic; no passage test'
                 text.append(standing_line)
-                text.append('STANDING PROTOCOL DIAGNOSTIC | 10cm / docking success only if independently verified')
+                text.append('ORDINARY CURTAIN: XYZ + orientation reference / original residual / commanded full return' if config.get('task')=='ordinary_skills' else 'STANDING PROTOCOL DIAGNOSTIC | 10cm / docking success only if independently verified')
                 depth=100*(standing_trace['tip'][si,:,0]-.72)
                 text.append(f'Offline fixed-tip depth vs x=.720m: L={depth[0]:+.2f}cm R={depth[1]:+.2f}cm')
                 if 'standing_result' not in locals():standing_result=read(args.source/'standing_result.json')
-                text.append('POST-RUN OUTCOME: '+str(standing_result.get('physical_error') or standing_result.get('technical_incomplete_reason') or ('motion program complete; verify actual retreat' if standing_result['program_complete'] else 'incomplete')))
+                if config.get('task')=='ordinary_skills':
+                    ordinary=read(args.source/'ordinary_skill_result.json')
+                    text.append('POST-RUN: '+str(ordinary.get('physical_error') or ordinary.get('technical_error') or 'motion ended; see measured skill checks'))
+                    text.append('PARTIAL WORKFLOW / CONTROLLED INITIALIZATION / NOT AUTONOMOUS DOCK OR PASSAGE')
+                else:text.append('POST-RUN OUTCOME: '+str(standing_result.get('physical_error') or standing_result.get('technical_incomplete_reason') or ('motion program complete; verify actual retreat' if standing_result['program_complete'] else 'incomplete')))
             for j, message in enumerate(text):
                 cv2.putText(canvas, message, (25, 45+30*j), cv2.FONT_HERSHEY_SIMPLEX, .65, (255,255,255), 2, cv2.LINE_AA)
             writer.write(canvas)

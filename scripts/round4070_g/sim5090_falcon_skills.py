@@ -660,6 +660,9 @@ def execute(args):
     elif args.task == 'rgbd_validate':
         from sim5090_rgbd_validation import RGBDValidationSkills
         env = RGBDValidationSkills(args)
+    elif args.task == 'ordinary_skills':
+        from sim5090_ordinary_skills import OrdinarySkills
+        env = OrdinarySkills(args)
     elif args.task == 'standing_probe':
         from sim5090_standing_probe import StandingProbeSkills
         env = StandingProbeSkills(args)
@@ -842,7 +845,8 @@ def main():
     p.add_argument('--height', type=float, default=.75)
     p.add_argument('--fixed-height', action='store_true')
     p.add_argument('--actuator-mode', choices=('implicit', 'explicit'), default='implicit')
-    p.add_argument('--task', choices=('empty', 'cloth','foundation','foundation_contact','rgbd_cloth','rgbd_validate','standing_probe'), default='empty')
+    p.add_argument('--task', choices=('empty', 'cloth','foundation','foundation_contact','rgbd_cloth','rgbd_validate','standing_probe','ordinary_skills'), default='empty')
+    p.add_argument('--ordinary-test',choices=('reach','virtual_approach','dock','side','pass'),default='reach')
     p.add_argument('--standing-test',choices=('height','reach','dock','contact'),default='height')
     p.add_argument('--standing-protocol',type=Path)
     p.add_argument('--foundation-contact',choices=('normal','heavy','rigid','empty'),default='normal')
@@ -923,12 +927,15 @@ def main():
         p.error('Actor learning rate outside bounded skill adaptation range')
     if args.weights_only_warmstart and not args.checkpoint:
         p.error('Actor-only warm start requires an actual saved checkpoint')
-    max_standoff=1.60 if args.task=='standing_probe' else 1.20 if args.task=='rgbd_validate' or args.diagnostic_revision in ('v27','v31') else .65
+    max_standoff=1.60 if args.task in ('standing_probe','ordinary_skills') else 1.20 if args.task=='rgbd_validate' or args.diagnostic_revision in ('v27','v31') else .65
     if not .35<=args.cloth_stand_off_m<=max_standoff:
         p.error('Stand-off outside the versioned task range')
     if args.task=='standing_probe':
         from sim5090_standing_preflight import validate_standing_arguments
         validate_standing_arguments(args)
+    if args.task=='ordinary_skills':
+        from sim5090_ordinary_skills import validate_ordinary_arguments
+        validate_ordinary_arguments(args)
     if args.preflight_only:
         print('PREFLIGHT_OK_NO_KIT',flush=True)
         return
@@ -952,7 +959,7 @@ def main():
         if not args.disable_periodic_stack_dump:
             faulthandler.dump_traceback_later(90, repeat=True)
         from isaaclab.app import AppLauncher
-        app = AppLauncher(headless=True, device='cuda:0', multi_gpu=False,enable_cameras=args.task in ('rgbd_cloth','rgbd_validate') or (args.task=='standing_probe' and args.standing_test in ('dock','contact'))).app
+        app = AppLauncher(headless=True, device='cuda:0', multi_gpu=False,enable_cameras=(args.task=='ordinary_skills' and args.ordinary_test in ('dock','side')) or args.task in ('rgbd_cloth','rgbd_validate') or (args.task=='standing_probe' and args.standing_test in ('dock','contact'))).app
         try:
             execute(args)
         except BaseException as exc:

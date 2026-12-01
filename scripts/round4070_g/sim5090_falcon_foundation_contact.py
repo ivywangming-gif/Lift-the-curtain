@@ -165,7 +165,7 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
                 or not a.record_200hz or a.perturbation_n != 0
                 or a.foundation_old_reference or a.episode_s < 36
                 or a.arm_task != 'reach' or not .25 <= a.command_speed_scale <= 1
-                or not (.35 if getattr(a,'task','')=='standing_probe' else .47) <= a.cloth_stand_off_m <= (1.60 if getattr(a,'task','')=='standing_probe' else 1.20 if getattr(a,'task','')=='rgbd_validate' or getattr(a,'diagnostic_revision','legacy') in ('v27','v35','v37') else .50)):
+                or not (.35 if getattr(a,'task','') in ('standing_probe','ordinary_skills') else .47) <= a.cloth_stand_off_m <= (1.60 if getattr(a,'task','') in ('standing_probe','ordinary_skills') else 1.20 if getattr(a,'task','')=='rgbd_validate' or getattr(a,'diagnostic_revision','legacy') in ('v27','v35','v37') else .50)):
             raise ValueError('Contact requires eval, one env, raw200Hz, zero injected force, '
                              'nominal reach, >=36s, speed scale [.25,1], stand-off [.47,.50]m')
         FoundationSkills.build_task(self, stage)
@@ -191,10 +191,12 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
                 comparison='True empty-scene paired control; same robot, commands, guards, state and physical parameters'))
             return
         source = a.scene_config or ROOT/'research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs/BI_A01_BASIC_CLOTH.json'
-        if getattr(a,'task','')=='standing_probe' and read(source)['scene_id'] in ('BI_C_LEFT_EDGE_FIXED','BI_C_RIGHT_EDGE_FIXED'):
+        if getattr(a,'task','') in ('standing_probe','ordinary_skills') and read(source)['scene_id'] in ('BI_C_LEFT_EDGE_FIXED','BI_C_RIGHT_EDGE_FIXED'):
             self.asset=copy.deepcopy(read(source));spec=self.asset['scene_config'];spec['geometry']['center_x_m']=self.plane;spec['geometry']['center_y_m']=0.
             import hashlib
             self.asset['physical_config_id']=spec['physical_config_id']=hashlib.sha256(json.dumps(spec,sort_keys=True).encode()).hexdigest()[:16]
+        elif getattr(a,'task','')=='ordinary_skills' and read(source)['scene_config'].get('diagnostic_short_curtain'):
+            self.asset=copy.deepcopy(read(source));self.asset['scene_config']['geometry']['center_x_m']=self.plane
         else:self.asset = contact_asset(read(source), self.kind, self.plane)
         from bimanual_dynamic_scene_builder import BimanualSceneComposer
         from physics_scene_builder import serialize_bundle
