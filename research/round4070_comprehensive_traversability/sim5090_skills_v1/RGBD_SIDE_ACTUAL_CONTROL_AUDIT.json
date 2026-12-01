@@ -45,6 +45,21 @@
       "native_net_lateral_movement_audit_m": 0.1742156995460391,
       "directed_closed_loop_lateral_demonstrated": true,
       "scope": "Candidate arrival includes approach/tapping drift; it is not evidence of a lateral servo when directed command count is zero. No contact or passage certification."
+    },
+    {
+      "id": "ordinary_v25_rgbd_lateral_s7357_mass097",
+      "source_result_sha256": "9c7abda206aaf895527e7ca12d664ca0624a5430772a580b3a10028f8d1c3768",
+      "source_commands_sha256": "b71fa9c178dbc82cf89b2a7edf9a913a03244f610a3e77e24624d0d39475359e",
+      "worker_side_accepted": true,
+      "clean_complete": true,
+      "directed_side_control_samples": 14,
+      "directed_side_control_duration_nominal_s": 0.28,
+      "initial_current_visual_error_m": -0.06877536688862927,
+      "last_current_visual_error_m": -0.019129741199658268,
+      "native_nominal_candidate_error_audit_m": 0.010653239968755501,
+      "native_net_lateral_movement_audit_m": 0.1798110706731677,
+      "directed_closed_loop_lateral_demonstrated": true,
+      "scope": "Candidate arrival includes approach/tapping drift; it is not evidence of a lateral servo when directed command count is zero. No contact or passage certification."
     }
   ],
   "repeated_skill_certified": false,

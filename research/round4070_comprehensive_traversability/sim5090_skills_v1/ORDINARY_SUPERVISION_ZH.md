@@ -47,7 +47,7 @@ cd /home/ivy/curtein/round4070-g-5090
 systemctl --user status sim5090-ordinary-rolling.service sim5090-ordinary-supervision.service --no-pager
 systemctl --user start sim5090-ordinary-rolling.service
 # 手动恢复仅在服务停止、无重复runner时使用；不会重放已处置ID：
-/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python scripts/round4070_g/run_sim5090_ordinary_skills_queue.py --manifest outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v21.json --recover
+/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python scripts/round4070_g/run_sim5090_ordinary_skills_queue.py --manifest outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v26.json --recover
 ```
 
 [逐条真实结果](ORDINARY_CURTAIN_SKILLS_RESULTS_ZH.md)；[视频06及真实性说明](ORDINARY_CURTAIN_VIDEO_INDEX.md)。视频仍6/8，新完整流程未完成，不用小修改消耗07名额。所有新实验明确NO TRAVERSABILITY MODEL。暂不push。
@@ -125,6 +125,16 @@ V24真实8092步完整安全结束，实际到右候选位置并停稳，原生�
 另已准备镜像左候选任务ordinary_v26_rgbd_mirrored_lateral_s7358，从当前初始偏右状态需要实际横移修正。边界登记服务sim5090-side-confirmation-register.service只等现有队列锁释放后登记这一个明确任务，最多等1800s，不启动第二个Kit、不重放任务、不无限追加预算；随后由同一个普通滚动服务执行。镜像任务未完成不补造结果。[真实指令与位置审计](RGBD_SIDE_ACTUAL_CONTROL_AUDIT.json)。
 
 当前优先任务仍是RGB-D有效停靠及基础执行器，不扩大通行性判断模型。专项训练已结束且未证实收益，0.97/镜像侧位复验属于独立真实物理评价，接触瞬态仍隔离为未解决问题。视频仍6/8，短帘和长帘尚无完整通过成功；所有结果NO TRAVERSABILITY MODEL。
+
+## 最新实际状态（2026-12-01 15:30香港时间快照）
+
+- V25名义质量初值7356：真实6488步、无保护完整停止，12个非零横移控制样本，视觉侧向误差约6.54→1.51cm，原生事后目标误差1.37cm。
+- V25质量0.97初值7357：真实6472步、无保护完整停止，14个非零横移控制样本，视觉侧向误差约6.88→1.91cm，原生事后目标误差1.07cm。
+- 两项均为正常步态下的短距离候选位置修正及停稳，不代表长距离横移、全参数鲁棒性、接触或全身通过已验证。V24零定向命令的偶然到位不计上述两个修正样本。
+- 镜像左侧V26已在15:29:37自动完成边界登记，并由唯一普通滚动Kit worker实际启动；当前ID为ordinary_v26_rgbd_mirrored_lateral_s7358。其结果未完成，不补写成功。
+- 专项PPO服务已结束，原FALCON保持首选；普通执行与监督服务仍active。所有旧数据和失败保留，GPU训练与RGB-D采集串行，视频仍6/8，暂不push。
+
+准确续跑使用`systemctl --user start sim5090-ordinary-rolling.service`；仅在服务停止且无重复runner时，才用最新ordinary_skill_queue_v26.json配合--recover。实时状态以ORDINARY_SKILLS_CHECKPOINT.json为准，本报告快照不会假装持续实时更新。
 
 ## 历史V1–V13监督记录（旧32次与15:02窗口已由负责人新指令替代）
 

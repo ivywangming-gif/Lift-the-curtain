@@ -1,39 +1,39 @@
 {
   "schema": "SIM5090_ORDINARY_CURTAIN_ACTUAL_AUDIT_V1",
-  "generated_utc": "2026-12-01T07:28:03.569232+00:00",
-  "generated_hkt": "2026-12-01T15:28:03.569338+08:00",
+  "generated_utc": "2026-12-01T07:29:54.909442+00:00",
+  "generated_hkt": "2026-12-01T15:29:54.909551+08:00",
   "analyzer_sha256": "5fb2bd4d19e2d84dffeb16b6d6cb34674695d444a6603d653320954716d46947",
   "checkpoint_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ORDINARY_SKILLS_CHECKPOINT.json",
-  "checkpoint_sha256": "13dc743c4a6feb829e4c65aafe0373ea0c0b769b60cf6e3ca75e526d09d63103",
-  "manifest_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v25.json",
-  "manifest_sha256": "d0607a8c5fd2f90c88b7d2b73e9eb3dbb06e44be9fc7aaddc4536d3a08753338",
+  "checkpoint_sha256": "dcf6ca681bc3152eed8a04ab180a5f5924ef59e501880436a5b7fd8d04f20463",
+  "manifest_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v26.json",
+  "manifest_sha256": "1fd3f56c42156551fbbbbd32f2bd18417579ea2f14e99b6a8fe67b8a9bd2210f",
   "manifest_matches_checkpoint_hash": true,
   "checkpoint_capture_note": "Checkpoint bytes captured once before scanning results; a running service may advance afterward",
   "checkpoint_snapshot": {
-    "heartbeat_utc": "2026-12-01T07:27:55.012858+00:00",
+    "heartbeat_utc": "2026-12-01T07:29:46.332468+00:00",
     "status": "RUNNING",
-    "current_job": "ordinary_v25_rgbd_lateral_s7357_mass097",
-    "worker_pid": 2398604,
-    "runner_pid": 2395638,
+    "current_job": "ordinary_v26_rgbd_mirrored_lateral_s7358",
+    "worker_pid": 2401652,
+    "runner_pid": 2401636,
     "remaining_jobs": [
-      "ordinary_v25_rgbd_lateral_s7357_mass097"
+      "ordinary_v26_rgbd_mirrored_lateral_s7358"
     ],
-    "manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v25.json",
-    "manifest_sha256": "d0607a8c5fd2f90c88b7d2b73e9eb3dbb06e44be9fc7aaddc4536d3a08753338",
-    "native_invocations_used": 48,
-    "native_physics_steps": 3000,
+    "manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v26.json",
+    "manifest_sha256": "1fd3f56c42156551fbbbbd32f2bd18417579ea2f14e99b6a8fe67b8a9bd2210f",
+    "native_invocations_used": 49,
+    "native_physics_steps": 0,
     "research_complete": false
   },
   "night_service": {
     "service": "sim5090-ordinary-rolling.service",
     "checkpoint_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ORDINARY_NIGHT_CHECKPOINT.json",
-    "checkpoint_sha256": "e2d266ff9f857ea560f2ee5b0f7e95079fcbb48d71f708c6ba071ca72dd08102",
+    "checkpoint_sha256": "dd1aaeb9fbf62e46a816ee1c515d306c04e66636855fd71cd4ef25ec939c9001",
     "snapshot": {
       "status": "ROLLING_IMPLEMENTED_PHYSICS_QUEUE",
       "pid": 2348146,
-      "child_pid": 2395638,
-      "manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v25.json",
-      "heartbeat_utc": "2026-12-01T07:27:53.282287+00:00",
+      "child_pid": 2401636,
+      "manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v26.json",
+      "heartbeat_utc": "2026-12-01T07:29:45.357207+00:00",
       "research_complete": false,
       "fixed_campaign_deadline": false
     },
@@ -119,11 +119,11 @@
       "dependency_not_accepted_count": 5
     },
     "side": {
-      "actual_result_count": 3,
-      "motion_program_complete_count": 2,
-      "worker_acceptance_with_valid_completed_evidence_count": 2,
+      "actual_result_count": 4,
+      "motion_program_complete_count": 3,
+      "worker_acceptance_with_valid_completed_evidence_count": 3,
       "worker_motion_quality_true_with_valid_completed_evidence_count": 0,
-      "recorded_physics_steps": 20100,
+      "recorded_physics_steps": 26572,
       "queued_not_disposed_count": 1,
       "dependency_not_accepted_count": 4
     },
@@ -176,24 +176,24 @@
   "budget": {
     "initial_native_allocation": 24,
     "conditional_native_reserve_authorized": 8,
-    "total_native_allocation": 49,
+    "total_native_allocation": 50,
     "reserve_released": true,
-    "released_reserve_calls": 25,
-    "registered_physical_tasks": 67,
-    "latest_manifest_version": 25,
-    "parent_registered_tasks": 65,
-    "latest_appended_tasks": 2,
+    "released_reserve_calls": 26,
+    "registered_physical_tasks": 68,
+    "latest_manifest_version": 26,
+    "parent_registered_tasks": 67,
+    "latest_appended_tasks": 1,
     "reserved_video_render_calls": 1,
     "documented_render_native_calls": 1,
     "verified_video_count": 1,
-    "registered_tasks_plus_reserved_render": 68,
+    "registered_tasks_plus_reserved_render": 69,
     "registration_within_allocation": true,
     "invocation_accounting_at_registration": {
-      "used_physics": 46,
-      "pending_physics": 2,
+      "used_physics": 48,
+      "pending_physics": 1,
       "reserved_renderer": 1,
-      "projected_native_calls": 49,
-      "disposed_task_ids": 65
+      "projected_native_calls": 50,
+      "disposed_task_ids": 67
     },
     "continuation_window": null,
     "prior_deadline_history": [
@@ -210,36 +210,36 @@
         }
       }
     ],
-    "actual_queue_physics_native_invocations": 48,
-    "saved_actual_result_count": 46,
-    "checkpoint_disposed_count": 66,
-    "actual_queue_plus_documented_render_calls": 49,
+    "actual_queue_physics_native_invocations": 49,
+    "saved_actual_result_count": 47,
+    "checkpoint_disposed_count": 67,
+    "actual_queue_plus_documented_render_calls": 50,
     "authorized_PPO_updates_unused": 54,
     "actual_PPO_updates_from_saved_summaries": 0,
     "note": "Task IDs, physics invocations, result files, dependency skips and native rendering are separate counts; registered tasks are not completed successes",
     "budget_event": {
-      "version": 87,
-      "utc": "2026-12-01T07:23:24.867063+00:00",
-      "additional_native_invocations": 2,
-      "new_total_native_invocations": 246,
+      "version": 88,
+      "utc": "2026-12-01T07:29:37.262435+00:00",
+      "additional_native_invocations": 1,
+      "new_total_native_invocations": 247,
       "additional_training_updates": 0,
       "new_total_training_updates": 1488,
-      "used_native_invocations_before_increment": 241,
+      "used_native_invocations_before_increment": 243,
       "used_training_updates_before_increment": 1478,
       "historical_usage_note": "Legacy events retained; ordinary attempt usage is in ORDINARY_SKILLS_CHECKPOINT.json",
       "queue_family": "ordinary_skills",
-      "ordinary_version": 25,
-      "ordinary_native_allocation": 49,
+      "ordinary_version": 26,
+      "ordinary_native_allocation": 50,
       "repair_reason": null,
       "invocation_accounting": {
-        "used_physics": 46,
-        "pending_physics": 2,
+        "used_physics": 48,
+        "pending_physics": 1,
         "reserved_renderer": 1,
-        "projected_native_calls": 49,
-        "disposed_task_ids": 65
+        "projected_native_calls": 50,
+        "disposed_task_ids": 67
       },
       "authorization": "2026-12-01 owner explicitly authorized rolling ordinary-curtain simulation/targeted training; no fixed32-call or short-window stop",
-      "reason": "V24 actual8092steps clean RGBD far-field right-side stop,19.09cm lateral motion,2.93cm independent target audit error. Two independent initial/robot-mass repeats without changing controller, mask filter, thresholds or geometry. Not cloth contact/passage; preserve V23 mask failure."
+      "reason": "V24 right-side candidate arrival was real but no directed side command: approach/tapping already placed body within target tolerance. New mirrored left goal using identical current-visual servo requires actual lateral correction from the observed negative-Y body bias; task side is instructed, no traversability decision. Existing V25 right-side initial/mass repeats continue independently."
     }
   },
   "capability_summary": {
@@ -273,7 +273,7 @@
       "empty_reach": 5,
       "virtual_approach": 0,
       "dock": 0,
-      "side": 2,
+      "side": 3,
       "pass": 0,
       "ordinary_probe": 5,
       "empty_protected_advance": 0,
@@ -285,18 +285,17 @@
     "interpretation": "Normal-residual controlled full return is demonstrated in listed actual episodes. Future queued RGBD/side/pass tasks do not constitute success."
   },
   "repair_validation": {
-    "manifest_version": 25,
-    "source_snapshot": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_sources_v25__77inf6m",
-    "registration_reason": "V24 actual8092steps clean RGBD far-field right-side stop,19.09cm lateral motion,2.93cm independent target audit error. Two independent initial/robot-mass repeats without changing controller, mask filter, thresholds or geometry. Not cloth contact/passage; preserve V23 mask failure.",
+    "manifest_version": 26,
+    "source_snapshot": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_sources_v26_ixh3y9xv",
+    "registration_reason": "V24 right-side candidate arrival was real but no directed side command: approach/tapping already placed body within target tolerance. New mirrored left goal using identical current-visual servo requires actual lateral correction from the observed negative-Y body bias; task side is instructed, no traversability decision. Existing V25 right-side initial/mass repeats continue independently.",
     "repair_reserve_release_reason": null,
     "status": "ASSESS_PER_COMPONENT_AND_ACTUAL_ID; no blanket fixed claim",
-    "latest_append_status": "SEE_SAVED_PER_TASK_RESULTS",
-    "intended_change": "V24 actual8092steps clean RGBD far-field right-side stop,19.09cm lateral motion,2.93cm independent target audit error. Two independent initial/robot-mass repeats without changing controller, mask filter, thresholds or geometry. Not cloth contact/passage; preserve V23 mask failure.",
+    "latest_append_status": "NO_SAVED_RESULT",
+    "intended_change": "V24 right-side candidate arrival was real but no directed side command: approach/tapping already placed body within target tolerance. New mirrored left goal using identical current-visual servo requires actual lateral correction from the observed negative-Y body bias; task side is instructed, no traversability decision. Existing V25 right-side initial/mass repeats continue independently.",
     "component_selection_scope": "All registered and saved actual IDs; protocol schema/fields and scene distinguish coordinate, governor, heading and matched empty controls",
     "validation_note": "Registration/source changes express intended behavior, not demonstrated repair effectiveness",
     "appended_job_ids": [
-      "ordinary_v25_rgbd_lateral_s7356_mass100",
-      "ordinary_v25_rgbd_lateral_s7357_mass097"
+      "ordinary_v26_rgbd_mirrored_lateral_s7358"
     ],
     "controlled_pass_dependencies": [
       {
@@ -1961,12 +1960,20 @@
       "id": "ordinary_v25_rgbd_lateral_s7357_mass097",
       "stage": "side",
       "requires_acceptance": [],
+      "saved_result": true,
+      "checkpoint_status": "COMPLETED",
+      "current": false
+    },
+    {
+      "id": "ordinary_v26_rgbd_mirrored_lateral_s7358",
+      "stage": "side",
+      "requires_acceptance": [],
       "saved_result": false,
       "checkpoint_status": null,
       "current": true
     }
   ],
-  "resume_command": "/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python /home/ivy/curtein/round4070-g-5090/scripts/round4070_g/run_sim5090_ordinary_skills_queue.py --manifest /home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v25.json --recover",
+  "resume_command": "/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python /home/ivy/curtein/round4070-g-5090/scripts/round4070_g/run_sim5090_ordinary_skills_queue.py --manifest /home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v26.json --recover",
   "automatic_certification": false,
   "new_labels": false,
   "precision_note": "毫米为保存仿真状态的计算单位；微米级数值回位不代表传感器或硬件精度。",
@@ -2392,6 +2399,10 @@
       {
         "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/sim5090-ordinary-supervision.service",
         "sha256": "f799d020cca71cfaa571b8762f60b110427da02159f4456cc7a0e590e2cb8c9e"
+      },
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/sim5090-side-confirmation-register.service",
+        "sha256": "ae4938c4a454656449f467d124df86e6e55b2d12bf8acc9e4acf4c865740f9a1"
       }
     ]
   },
@@ -9083,6 +9094,271 @@
           }
         ],
         "trace_sha256": "7b736cc7012b8d323667eb87c886ab3c64e1900c255cc63dc565559ed504024e",
+        "trace_matches_raw_step_time_root": true
+      },
+      "metric_disposition": "CENSORED_NO_EXTEND; no recorded extension or independent return measurement"
+    },
+    {
+      "id": "ordinary_v25_rgbd_lateral_s7357_mass097",
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v25_rgbd_lateral_s7357_mass097",
+      "stage": "side",
+      "ordinary_test": "side",
+      "foundation_contact": "normal",
+      "seed": 7357,
+      "result_sha256": "9c7abda206aaf895527e7ca12d664ca0624a5430772a580b3a10028f8d1c3768",
+      "native_steps": 6472,
+      "phase": "complete",
+      "checkpoint_status": "COMPLETED",
+      "physical_error": null,
+      "technical_error": null,
+      "result_technical_error": null,
+      "failures": [],
+      "technical_error_source": null,
+      "worker_reported_max_depth_cm": null,
+      "checkpoint_reason": null,
+      "native_status": "COMPLETED",
+      "native_resources": {
+        "gpu_mib": 12370,
+        "rss_mib": 7796.94140625,
+        "available_ram_mib": 29653.9765625,
+        "disk_gib": 859.2994079589844
+      },
+      "actual_PPO_updates": 0,
+      "worker_reported_acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": true,
+        "virtual_approach": false,
+        "docking": false,
+        "side": true,
+        "passage": false
+      },
+      "certification_assigned": false,
+      "worker_reported_motion_quality": false,
+      "acceptance_basis": "Saved worker fields only; legacy reach/full_return does not establish motion_quality",
+      "new_labels_assigned": false,
+      "cohort_completed": true,
+      "metrics": null,
+      "control_observations": {
+        "source_file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v25_rgbd_lateral_s7357_mass097/ordinary_commands.json",
+        "sha256": "b71fa9c178dbc82cf89b2a7edf9a913a03244f610a3e77e24624d0d39475359e",
+        "command_rows": 1619,
+        "motion_rows_with_governor_scale": 0,
+        "motion_governor_scale_min": null,
+        "motion_governor_scale_max": null,
+        "motion_governor_below_one_count": 0,
+        "governor_interpretation": "Assess recorded activation separately from task acceptance",
+        "stop_info": {
+          "stop_command_time_s": 20.02,
+          "stop_command_odom": [
+            [
+              0.9788690932728545,
+              -0.20448789263708939,
+              0.0,
+              0.4445582520117245
+            ],
+            [
+              0.20448789263709055,
+              0.97886909327286,
+              0.0,
+              0.0017585726044332005
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "visual_body_gap_at_stop_m": 1.2751426675037363,
+          "stopped_sim_time_s": 23.64,
+          "stopped_odom": [
+            [
+              0.9643136472984821,
+              -0.2647625155377526,
+              0.0,
+              0.47807059663424645
+            ],
+            [
+              0.2647625155377547,
+              0.9643136472984851,
+              0.0,
+              -0.013947384895570014
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "stop_command_odom_heading_rad": 0.20594051639012745,
+        "approach_body_command_min": null,
+        "approach_body_command_max": null,
+        "max_abs_body_command_after_stop": [
+          0.031599716211258067,
+          0.24871851639911793,
+          0.08
+        ],
+        "final_body_command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "terminal_event": {
+          "time_s": 32.34,
+          "previous": "normal_stand",
+          "phase": "complete",
+          "reason": "VISUAL_SIDE_POSITION_SETTLED",
+          "odometry": [
+            [
+              0.9411731766840461,
+              -0.3379246239776435,
+              0.0,
+              0.47445129983435896
+            ],
+            [
+              0.33792462397764583,
+              0.9411731766840491,
+              0.0,
+              -0.0768066044795347
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "filtered_velocity": [
+            0.00029731941008629846,
+            -8.861673000497356e-05
+          ],
+          "vision_gap_each_m": [
+            1.0904009485730828,
+            1.0336155458062282
+          ]
+        },
+        "stop_tail_window_s": 0.5,
+        "stop_tail_max_root_linear_speed_mps": 0.38983376561250904,
+        "stop_tail_max_abs_root_yaw_rate_radps": 1.418802261352539
+      },
+      "integrity": {
+        "valid": true,
+        "samples": 6472,
+        "physics_hz": 200,
+        "interval_check": "PASS",
+        "first_time_s": 0.005,
+        "last_time_s": 32.36,
+        "chunks": [
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v25_rgbd_lateral_s7357_mass097/proprio_200hz/chunk_00000.npz",
+            "sha256": "32db7ad71b47df8666e990481b078d5c0cf0299ae19bc29ff1d7d9c5e9139ca3",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v25_rgbd_lateral_s7357_mass097/proprio_200hz/chunk_00001.npz",
+            "sha256": "6339c6bc989595d09dc66001a193e9c3573416ab62d8c1586043eb7ad0c764d7",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v25_rgbd_lateral_s7357_mass097/proprio_200hz/chunk_00002.npz",
+            "sha256": "75ce2821265528beb120762abef889812b5c5a5930a865de825fff02a9fe475c",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v25_rgbd_lateral_s7357_mass097/proprio_200hz/chunk_00003.npz",
+            "sha256": "5df6876eb8a91d9c55bba3db765ff7d35f34ed119d9157c6676ad0be6f55d562",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v25_rgbd_lateral_s7357_mass097/proprio_200hz/chunk_00004.npz",
+            "sha256": "9d4db644b442b327742909ca4ce0b0b91ba35e57fd212d6594b5991dd28896a0",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v25_rgbd_lateral_s7357_mass097/proprio_200hz/chunk_00005.npz",
+            "sha256": "b1755637888e8541e3c0d8d58aba659ca6e51d468bed721eb51ebe93aecaed75",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v25_rgbd_lateral_s7357_mass097/proprio_200hz/chunk_00006.npz",
+            "sha256": "faa2158cae9f7f765f169d93c3702da43868db5dd0e345cbac838fe1e949a167",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v25_rgbd_lateral_s7357_mass097/proprio_200hz/chunk_00007.npz",
+            "sha256": "a20aad77a60c48a22ed6ca5c37e819641ebf8b348c9b6d090ff07bb62e7e07fe",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v25_rgbd_lateral_s7357_mass097/proprio_200hz/chunk_00008.npz",
+            "sha256": "adc23338f68cea6b1222445bd439aa71dcfc5b2ad478141bc96e25ec2f6fddee",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v25_rgbd_lateral_s7357_mass097/proprio_200hz/chunk_00009.npz",
+            "sha256": "9f3897a6b811ccef2aa973a38c07405290901b44c3ba894de529093d482b877b",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v25_rgbd_lateral_s7357_mass097/proprio_200hz/chunk_00010.npz",
+            "sha256": "14adfae8c23f188fb940c01267150ea54d82656329e0787fe17f2b309a794f4b",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v25_rgbd_lateral_s7357_mass097/proprio_200hz/chunk_00011.npz",
+            "sha256": "a67c4611c7c7bf6bb1650524a9b34ab443df86e7383be14e22a1b6e53041b441",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v25_rgbd_lateral_s7357_mass097/proprio_200hz/chunk_00012.npz",
+            "sha256": "d06caf1d9fc4aa838ad1b10a580d87d333a4fa22fda98287095d446ccf351f3b",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v25_rgbd_lateral_s7357_mass097/proprio_200hz/chunk_00013.npz",
+            "sha256": "d6cda449409d8263b1a36641a9ad9dcb8a0787d56daa39a0f2a79adbff2b0c52",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v25_rgbd_lateral_s7357_mass097/proprio_200hz/chunk_00014.npz",
+            "sha256": "9ef24695869a266695067985ba9f17f574a793403a089a421236760ace8ceaef",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v25_rgbd_lateral_s7357_mass097/proprio_200hz/chunk_00015.npz",
+            "sha256": "7e54bc1e83e3847fa80dd999a4bf36fcf69e82b8115a305201f71bd7be1ac23c",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v25_rgbd_lateral_s7357_mass097/proprio_200hz/chunk_00016.npz",
+            "sha256": "06ef894085bde681d90b7690a6a9a754455d379b69a1ab10276c8b37c50b8d6d",
+            "samples": 72
+          }
+        ],
+        "trace_sha256": "6c5360255cb786e2e8883ab2bc90fd7852207840a1c36b5a2806fa9171498d04",
         "trace_matches_raw_step_time_root": true
       },
       "metric_disposition": "CENSORED_NO_EXTEND; no recorded extension or independent return measurement"
