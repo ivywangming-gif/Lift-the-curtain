@@ -1,0 +1,37 @@
+{
+  "schema": "NORMAL_GAIT_ACTUAL_RESULTS_V1",
+  "checkpoint_status": "RUNNING_REAL_GAIT_TRAINING",
+  "current_job": "gait_v1_original_pilot8",
+  "results": [
+    {
+      "id": "gait_v1_original_baseline_s7360",
+      "mode": "eval",
+      "actual_updates": 0,
+      "transitions": 1130,
+      "native_steps": 4522,
+      "status": "TECHNICAL_STOP",
+      "failures": 1,
+      "summary_sha256": "330464bbb6b9fa03098f68851b3e37ca4c5d0d419602b19d055acc7cf802f1d0",
+      "capability_accepted": false,
+      "actual_forward_displacement_m": 1.2614145278930664,
+      "free_observed_samples": 1000,
+      "free_native_root_speed_rms_mps": 0.24524228274822235,
+      "free_actual_displacement_xy_m": [
+        1.0378488302230835,
+        -0.4090057611465454
+      ],
+      "free_palm_speed_peak_mps": 0.7855321764945984,
+      "near_observed_samples": 323,
+      "near_native_root_speed_rms_mps": 0.16251343488693237,
+      "near_actual_displacement_xy_m": [
+        0.1498098373413086,
+        -0.14132198691368103
+      ],
+      "near_palm_speed_peak_mps": 0.670493483543396,
+      "capability_scope": "Empty forward normal/near gait and settled-stop screen only; not target-position, cloth interaction, return-probe or full-body passage certification"
+    }
+  ],
+  "research_complete": false,
+  "policy_selection": "Original frozen FALCON remains primary until independent task evidence demonstrates improvement",
+  "checkpoint192": "Quarantined, never loaded by this curriculum"
+}

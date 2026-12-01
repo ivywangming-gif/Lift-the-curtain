@@ -1,0 +1,21 @@
+[Unit]
+Description=SIM5090 targeted original-FALCON gait pilot and independent evaluation
+After=default.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/ivy/curtein/round4070-g-5090
+Environment=PYTHONUNBUFFERED=1
+Environment=OPENBLAS_NUM_THREADS=1
+Environment=OMP_NUM_THREADS=1
+Environment=MKL_NUM_THREADS=1
+ExecStart=/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u /home/ivy/curtein/round4070-g-5090/scripts/round4070_g/run_sim5090_normal_gait.py
+StandardOutput=append:/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/normal_gait_driver.log
+StandardError=append:/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/normal_gait_driver.log
+KillMode=mixed
+TimeoutStopSec=60
+MemoryMax=36G
+Restart=no
+
+[Install]
+WantedBy=default.target

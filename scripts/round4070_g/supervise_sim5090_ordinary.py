@@ -49,9 +49,11 @@ def main():
         if not acceptance['side']:blockers.append('RGBD_SIDE_POSITION_NOT_VALIDATED')
         if not acceptance['passage']:blockers.append('FULL_BODY_PASSAGE_NOT_VALIDATED')
         if any(r['status']=='PHYSICAL_PROTECTION_STOP' for r in completed):blockers.append('PHYSICAL_PROTECTION_FAILURES_REMAIN')
-        if remaining_calls==0:blockers.append('CURRENT_NATIVE_ALLOCATION_EXHAUSTED')
+        rolling=state.get('execution_policy',{}).get('mode')=='OWNER_ROLLING_20261201'
+        if remaining_calls==0:blockers.append('REGISTERED_TASK_CAPACITY_USED' if rolling else 'CURRENT_NATIVE_ALLOCATION_EXHAUSTED')
         if status=='ZERO_STEP_CIRCUIT_BREAKER':blockers.append('LAUNCH_FAULT_REQUIRES_IMPLEMENTED_REPAIR')
         next_action=('REVIEW_SAVED_FAILURES_AND_VERSION_NEXT_MINIMAL_VALIDATION; NO_AUTOMATIC_RESTART_OR_BUDGET_GRANT' if ended else 'OBSERVE_IMPLEMENTED_BOUNDED_TASK_AND_RETAIN_REAL_RESULT')
+        if rolling and ended:next_action='IMPLEMENT_NEXT_TECHNICAL_TASK_USING_OWNER_ROLLING_AUTHORIZATION; DO_NOT_REPLAY_DISPOSED_FAILURES'
         snapshot=dict(schema='SIM5090_ORDINARY_SUPERVISION_V1',captured_utc=datetime.now(timezone.utc).isoformat(),supervisor_pid=os.getpid(),executor_status=status,current_job=job,worker_pid=pid,worker_alive=live(pid),runner_pid=runner,runner_alive=live(runner),executor_heartbeat_age_s=now-heartbeat,actual_recorded_steps_current_job=raw_step,completed_actual_runs=len(actual),completed_actual_steps=sum(r['native_physics_steps'] for r in actual),charged_physics_calls=state.get('native_invocations_used'),reserved_or_used_render_calls=1,native_allocation=state.get('native_allocation'),remaining_job_ids=state.get('remaining_jobs'),verified_worker_acceptance_counts=acceptance,resources=state.get('resources'),issues=issues,deadline_epoch=state['deadline_epoch'],research_complete=False,queue_ended=ended,automatic_code_changes=False,automatic_training=False)
         snapshot.update(remaining_native_invocations_including_reserved_render=remaining_calls,research_blockers=blockers,next_action=next_action)
         write(OUT/'ORDINARY_SUPERVISION_STATUS.json',snapshot)
@@ -71,7 +73,7 @@ def main():
             previous=signature
             if ended:
                 subprocess.run(['/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python',str(ROOT/'scripts/round4070_g/analyze_sim5090_ordinary_skills.py')],cwd=ROOT,capture_output=True,timeout=120)
-        if a.once or (now>=state['deadline_epoch'] and not job):return
+        if a.once or (not rolling and now>=state['deadline_epoch'] and not job):return
         time.sleep(30)
 
 if __name__=='__main__':main()

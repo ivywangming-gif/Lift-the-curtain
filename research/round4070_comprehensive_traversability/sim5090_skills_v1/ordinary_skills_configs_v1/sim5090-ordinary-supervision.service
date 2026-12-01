@@ -13,4 +13,4 @@ StandardError=append:/home/ivy/curtein/round4070-g-5090/outputs/round4070_compre
 Restart=on-failure
 RestartSec=30
 MemoryMax=2G
-RuntimeMaxSec=3h
+RuntimeMaxSec=infinity

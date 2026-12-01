@@ -1,3 +1,71 @@
+# 普通帘幕基础能力滚动执行与实际结果
+
+2026-12-01：继承58f8a92，原始FALCON及56份已有本地场景修改全部保留。负责人已明确取消32次整轮调用和短时研究窗口限制；旧账本不重置。以下是实际完成结果与正在运行任务，研究未完成。
+
+|能力|本轮实际证据|当前边界|
+|---|---|---|
+|普通帘幕站立探测及收回|新增seed7341，11200步、9.83/11.61cm、完整回位，无保护；累计普通布料5条探测验收、6条完整回位|不是5个独立物理配置；新估计governor始终1，不能归因其成功|
+|正常起步、前进、后退及双向横移|V14单条10024步正常二值walk，完成动作与停止，无保护|目标位置误差19–64cm，里程计闭环尚未通过；不是鲁棒性已确立|
+|RGB-D正常接近、提前停止及站立前伸返回|V16单条15812步，实际RGB-D、提前制动、停稳、前伸、回位，全程无保护|左/右仅1.14/12.37cm，尚未达到双手有效停靠；航向偏斜是实测问题|
+|腰部短帘前进|V16起步成功，5468步、27.34s时接近帘面触发原手部表面速度保护|未全身通过；技术停止不产生BLOCKED或其他监督标签|
+|专项PPO|本轮0更新，未加载隔离checkpoint192|先验证正常接口及明确修复，不以迭代数代替能力|
+|完整连续流程、靠侧、全身通过|尚未验收|不把受控初始化、部分动作或拼接视频计为成功|
+
+V17历史启动时：可见帘面航向对齐＋停靠目标修正；独立的0.18m/s近场前进空场／短帘配对。后者保留0.25m/s正常接近，不提高任何保护阈值；0.18低于官方非零采样范围，明确作为实际兼容性诊断，不能声称属于已训练能力。空场不通过则不启动对应短帘任务。每条新任务有独立ID、实际源码快照及输入哈希，已处置ID不再执行。
+
+## 真实修复与未解决事项
+
+- 原官方训练源码`humanoidverse/envs/decoupled_locomotion/decoupled_locomotion_stand_height_waist_wbc_ma.py`使用二值walk/tapping，线速度范数不超过0.2采样清零，高度随机量只在站立加入。新版本恢复正常步态、0.75m行走高度，允许接近时收手，停稳后才换成功的探测参考；不修改ONNX。
+- 旧0.10m/s＋连续walk观测插值不再继续。正常接口一次空场安全运行已成立，目标位置精度仍需解决。
+- V15行走姿态实际手部过于前伸，在身体制动前先进入近场保护带。V16收手后正常接近和回位成立，但停止及抬手后的航向从约+0.09漂至+0.20rad，初始手指间隙21.44/9.75cm；不是布料受阻后的左右不对称。V17用当前RGB-D法向闭环对齐，再停止抬手，保留成功探测动作。
+- 旧seed7341瞬态的原生右手表面X速0.20056m/s，原控制时估计约0.07849；同步编码器qdot＋IMU重算0.19768。该估计含站立足部约束假设，不认证真实速度，独立原生保护保留。V15成功时估计未触发限幅，因此未证实控制收益。
+- V14物理动作已完成后，runner漏加locomotion结果映射导致KeyError；已修复并仅恢复保存结果，未重复物理调用。原journal及raw保留。
+- 目前不训练通行性模型，不生成正式监督标签，不扩展刚板/隐藏墙实验。原研究及模型全部保留。
+
+[真实成功站位与非手部碰撞包络校准](ORDINARY_DOCK_TARGET_CALIBRATION.json)（混合原生精确几何及外包络，保守下界，不夸称全部精确）；[同步速度重算](ORDINARY_INSTANTANEOUS_RATE_AUDIT.json)；[速度曲线](ORDINARY_SKILL_FIGURES/INSTANTANEOUS_RATE_AUDIT.png)。
+
+## 持续执行与恢复
+
+实际执行服务`sim5090-ordinary-rolling.service`已启动，逐条执行已实现、登记的真实物理任务，任务边界采用最新manifest。无固定整轮截止。监督服务`sim5090-ordinary-supervision.service`独立每30秒核对实际物理步、心跳和结果SHA256。
+
+GPU24576MiB、RSS36864MiB、可用RAM至少4096MiB、空闲磁盘至少80GiB；单任务异常超时1830s；全局Kit/队列锁避免重复worker。相同指纹启动故障不重试、零步故障熔断，单任务物理失败只隔离相关分支。服务不会自行写代码或编造训练任务，具体任务耗尽时显示WAITING_FOR_NEXT_IMPLEMENTED_TASK，不宣称科研完成。
+
+V14–V17按实际已实现任务增加1、3、3、2次登记容量，历史32保留，V17容量41；最新V21容量45（含原1次视频渲染），另已登记4项专项步态对照/训练/评价，所有旧用量保留。这是滚动登记容量，不是永久研究上限。最新实际用量以[实时监督状态](/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ORDINARY_SUPERVISION_STATUS_ZH.md)及[原始执行checkpoint](/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ORDINARY_SKILLS_CHECKPOINT.json)为准。历史54次未用PPO不作为永久上限；新训练必须有具体任务与版本化transition账本。
+
+```bash
+cd /home/ivy/curtein/round4070-g-5090
+systemctl --user status sim5090-ordinary-rolling.service sim5090-ordinary-supervision.service --no-pager
+systemctl --user start sim5090-ordinary-rolling.service
+# 手动恢复仅在服务停止、无重复runner时使用；不会重放已处置ID：
+/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python scripts/round4070_g/run_sim5090_ordinary_skills_queue.py --manifest outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v21.json --recover
+```
+
+[逐条真实结果](ORDINARY_CURTAIN_SKILLS_RESULTS_ZH.md)；[视频06及真实性说明](ORDINARY_CURTAIN_VIDEO_INDEX.md)。视频仍6/8，新完整流程未完成，不用小修改消耗07名额。所有新实验明确NO TRAVERSABILITY MODEL。暂不push。
+
+## V17–V21实际续跑与专项步态分支（更新于2026-12-01）
+
+- V17视觉方向虽接近目标，但把tapping瞬时角速度作为停稳条件，导致8s对齐超时并漂移；V18改为接近前实用方向容差，停止阶段仍二值stand。未声称转向步态本身被证明有错。
+- V17空场0.18m/s及V20空场40cm参考均触发原近场表面X速度保护（分别5663、5431步）。短帘依赖任务均未启动。不是布料缠绕；不再通过不断降低速度重复试验。
+- V18在制动阶段5036步触发原保护，实测表面前缘距帘14.54cm、X速0.2093m/s；V19仅把行走肘参考0.35改0.75，自己URDF与原生顶点FK前缘缩回约9.4cm，探测姿态不变。V19无物理保护，但5904步因一次视觉时效失效制动终止，随后传感记录实际恢复有效。
+- V21保持视觉时效300ms和失效立即制动，在停稳后允许最多2次、每次需500ms有效观测的静止重定位，然后重新测距接近。不用失效帧盲进。当前结果以实时checkpoint为准。
+- 由于正确接口和不同已验证上肢参考下的空场近场运动仍失败，已实际实现原FALCON两Actor专项PPO。新增独立服务`sim5090-normal-gait-training.service`串行等待Kit锁；首批原策略评价→8环境×8更新×256rollout（最多16384 transitions）→同初值及0.97质量独立评价。8更新使用已剩余额度，新增4次Native登记；不重置旧账本，不加载checkpoint192。
+- 这是空场起停/手部表面动态专项：Actor仍575D原命令及本体历史；真实根状态和手部表面速度仅进奖励/评价。训练保留原电机、地面/原生碰撞及稳定保护；空场虚拟近场0.20/0.50m/s附加验收用于确定性评价，不把训练reward、checkpoint存在或空场推进视为布料通行。继续训练必须根据真实独立评价决定。
+
+实时专项状态：`outputs/round4070_comprehensive_traversability/sim5090_skills_v1/NORMAL_GAIT_TRAINING_CHECKPOINT.json`。准确恢复：
+
+```bash
+systemctl --user status sim5090-normal-gait-training.service --no-pager
+systemctl --user start sim5090-normal-gait-training.service
+```
+
+## V21已完成与真实训练启动
+
+V21已经实际完成6824个物理步，RGB-D正常接近并于30.16s发停止命令、33.54s判为停稳；在34.12s抬手准备阶段触发原手部表面速度保护。未进入正式探测，不算有效停靠。此前V16完整安全动作仍是部分成功，不能被新失败覆盖。V21并未触发重定位分支，因此不能宣称本次已经实证重定位修复有效。
+
+专项原FALCON对照实际4522步，22.62s触发同一空场近场手速保护；正常自由前进速度RMS约0.245m/s、近场段0.163m/s，但手部动态仍失败。8环境专项PPO已经真正启动，服务不是只读监督。请查看[专项实时/实际结果](NORMAL_GAIT_RESULTS_ZH.md)及[机器表](NORMAL_GAIT_ACTUAL_RESULTS.json)。暂无证据证明该微调有效，原FALCON保持首选。
+
+## 历史V1–V13监督记录（旧32次与15:02窗口已由负责人新指令替代）
+
 # 普通帘幕基础技能持续监督
 
 负责人2026-12-01要求持续组织监督。以下为实际执行和保存的监督记录。

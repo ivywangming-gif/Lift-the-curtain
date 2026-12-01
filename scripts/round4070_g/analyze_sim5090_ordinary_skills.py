@@ -17,10 +17,10 @@ from scipy.spatial import cKDTree
 
 ROOT = Path(__file__).resolve().parents[2]
 REL = Path('round4070_comprehensive_traversability/sim5090_skills_v1')
-STAGES = ('empty_reach', 'virtual_approach', 'dock', 'side', 'pass', 'ordinary_probe', 'empty_protected_advance')
+STAGES = ('empty_reach', 'virtual_approach', 'dock', 'side', 'pass', 'ordinary_probe', 'empty_protected_advance','locomotion','workflow')
 ACCEPTANCE_FIELDS = dict(empty_reach='reach', virtual_approach='virtual_approach',
                          dock='docking', side='side', **{'pass': 'passage'}, ordinary_probe='ordinary_probe',
-                         empty_protected_advance='passage')
+                         empty_protected_advance='passage',locomotion='locomotion',workflow='passage')
 
 
 def read(path, default=None):
@@ -506,8 +506,8 @@ def generate(root, report):
             flat['resources_json'] = json.dumps(row['native_resources']); writer.writerow(flat)
     lines = ['# 普通帘幕技能实际结果（CPU只读分析）', '', f'生成HKT：{local_timestamp}；UTC：{timestamp}；队列checkpoint心跳：{checkpoint.get("heartbeat_utc")}。',
              f'当前状态：{checkpoint.get("status")}；任务：{checkpoint.get("current_job")}；待执行：{checkpoint.get("remaining_jobs")}。这是当前队列快照，未完成阶段不外推。', '',
-             f'Native总额度{allocation}＝初始{initial_allocation}＋已释放条件修复{budget["released_reserve_calls"]}；条件预留释放={budget["reserve_released"]}。54个PPO更新额度未用，保存summary的实际PPO更新总数={budget["actual_PPO_updates_from_saved_summaries"]}。模型比较不属本阶段；不自动认证、不新增监督标签。', '',
-             f'夜间主服务sim5090-ordinary-skills-night.service：PID={night.get("pid")}，状态={night.get("status")}，心跳UTC={night.get("heartbeat_utc")}；runner PID={checkpoint.get("runner_pid")}，worker PID={checkpoint.get("worker_pid")}，当前记录物理步={checkpoint.get("native_physics_steps")}。来源两份服务checkpoint；截止HKT={deadline_hkt}。',
+             f'Native当前登记容量{allocation}；历史初始{initial_allocation}及条件修复额度保留，新增容量逐版本登记，不重置旧调用。执行政策={manifest.get("execution_policy",{}).get("mode","LEGACY_BOUNDED")}。历史剩余54个PPO更新不作为永久上限；保存summary的实际PPO更新总数={budget["actual_PPO_updates_from_saved_summaries"]}。模型比较不属本阶段；不自动认证、不新增监督标签。', '',
+             f'当前执行服务checkpoint：PID={night.get("pid")}，状态={night.get("status")}，心跳UTC={night.get("heartbeat_utc")}；runner PID={checkpoint.get("runner_pid")}，worker PID={checkpoint.get("worker_pid")}，当前记录物理步={checkpoint.get("native_physics_steps")}。OWNER_ROLLING政策采用sim5090-ordinary-rolling.service，无固定整轮截止；历史截止HKT={deadline_hkt}仅保留旧账本语义。',
              f'当前manifest V{manifest.get("version")}：累计登记任务ID {len(jobs)}（父版本{len(parent_ids)}＋本次追加{len(new_jobs)}），保留所有未启动依赖跳过ID。登记当时的调用核算（历史快照，不是当前待运行数）：{budget["invocation_accounting_at_registration"]}；在总额度{allocation}内={budget["registration_within_allocation"]}。登记数不等于调用数或完成数；当前剩余队列见上方checkpoint。',
              f'本次登记追加Native额度={(manifest.get("budget_event") or {}).get("additional_native_invocations")}；变更范围直接读取manifest.reason：{repairs["intended_change"]}。',
              f'已用队列物理Native调用={budget["actual_queue_physics_native_invocations"]}；另有记录的视频Native渲染={render_calls}，其中已验证视频={budget["verified_video_count"]}；合计调用={budget["actual_queue_plus_documented_render_calls"]}。保存实际结果={len(rows)}，checkpoint已处置={len(completed)}，依赖跳过不算物理成功。',

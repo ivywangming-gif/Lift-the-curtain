@@ -49,7 +49,14 @@ def validate_ordinary_arguments(a):
     if p.get('controlled_load_release',False) or p.get('encoder_cartesian_retract',False):
         raise ValueError('QUARANTINED_CONTROLLER_FORBIDDEN')
     if not .75<=a.height<=.77 or not .35<=a.cloth_stand_off_m<=1.60:raise ValueError('ORDINARY_TASK_RANGE')
-    if a.ordinary_test in ('dock','side') and (a.rgbd_config is None or not a.rgbd_config.is_file()):raise ValueError('RGBD_CONFIGURATION_REQUIRED')
+    if a.ordinary_test in ('dock','side','workflow') and (a.rgbd_config is None or not a.rgbd_config.is_file()):raise ValueError('RGBD_CONFIGURATION_REQUIRED')
+    if p.get('normal_gait_navigation'):
+        if p.get('walk_observation_transition_s',0)!=0 or not .21<=p['normal_speed_mps']<=.4:
+            raise ValueError('NORMAL_GAIT_REQUIRES_BINARY_WALK_AND_TRAINED_SPEED')
+        if len(p['walking_upper_reference'])!=14 or not np.isfinite(p['walking_upper_reference']).all():raise ValueError('INVALID_WALK_REFERENCE')
+        wr=np.asarray(p['walking_upper_reference'])
+        if (wr<JOINT_POS_LOWER[15:]+.025).any() or (wr>JOINT_POS_UPPER[15:]-.025).any():raise ValueError('WALK_REFERENCE_OUTSIDE_LIMITS')
+        if a.ordinary_test=='locomotion' and a.foundation_contact!='empty':raise ValueError('LOCOMOTION_VALIDATION_EMPTY_ONLY')
     if a.scene_config:
         source=read(a.scene_config);s=source['scene_config']
         if source['scene_id']!='BI_A01_BASIC_CLOTH' or s.get('wall') is not None:raise ValueError('ORDINARY_FREE_CURTAIN_ONLY')
@@ -117,7 +124,7 @@ class OrdinarySkills(StandingProbeSkills):
     def current_visible_goal(self):
         if self.vision_enabled:
             t=self.elapsed*self.dt
-            if t>=10 and (self.elapsed-self.last_capture>=20 or time.monotonic()-self.last_capture_wall>=.20) and len(self.visual_records)<1600:
+            if t>=10 and (self.elapsed-self.last_capture>=20 or time.monotonic()-self.last_capture_wall>=.20) and len(self.visual_records)<self.protocol.get('max_visual_frames',1600):
                 self.capture()
             goal=self.vision_goal
             if (not self.latest_vision_valid or goal is None or self.elapsed-self.last_vision_step>40
@@ -144,6 +151,12 @@ class OrdinarySkills(StandingProbeSkills):
         return self.reference_path[i]*(1-(index-i))+self.reference_path[i+1]*(index-i)
 
     def commands(self):
+        if self.ready and self.protocol.get('normal_gait_navigation'):
+            from sim5090_ordinary_navigation import navigation_commands
+            return navigation_commands(self)
+        return self.legacy_commands()
+
+    def legacy_commands(self):
         if not self.ready:return super().commands()
         t=self.elapsed*self.dt;p=self.protocol;test=self.args.ordinary_test
         vx=vy=yawrate=0.;alpha=0.;goal=None
@@ -299,6 +312,10 @@ class OrdinarySkills(StandingProbeSkills):
             self.odom.update_proprioception(feet,d.root_ang_vel_b[0].cpu().numpy(),d.projected_gravity_b[0].cpu().numpy(),self.command[0].cpu().numpy(),self.dt)
             self.filtered_velocity=.98*self.filtered_velocity+.02*(self.odom.pose[:2,3]-before[:2,3])/self.dt
             self.legal_surface_velocity.update(poses,self.odom.pose,d.projected_gravity_b[0].cpu().numpy(),self.dt)
+            if self.protocol.get('instantaneous_qdot_surface_estimate') and float(self.command.abs().max())<.003 and float(self.walk[0])<.5:
+                from sim5090_ordinary_rate_kinematics import instantaneous_surface_velocity
+                vx,vnorm=instantaneous_surface_velocity(self.kinematics,dict(zip(self.robot.joint_names,d.joint_pos[0].cpu().numpy())),dict(zip(self.robot.joint_names,d.joint_vel[0].cpu().numpy())),self.hand_vertices,d.root_ang_vel_b[0].cpu().numpy(),d.projected_gravity_b[0].cpu().numpy(),self.odom.pose)
+                self.legal_surface_velocity.max_abs_x=vx;self.legal_surface_velocity.max_norm=vnorm
         if self.ready and self.elapsed%4==0:
             poses=self.encoder_poses();points=[]
             for h,side in enumerate(('left','right')):
@@ -314,7 +331,7 @@ class OrdinarySkills(StandingProbeSkills):
     def task_safety(self):
         error=super().task_safety()
         if error or not self.ready:return error
-        if self.args.ordinary_test=='pass' and self.cloth is not None:
+        if self.args.ordinary_test in ('pass','workflow') and self.cloth is not None:
             from collision_clearance import actual_collider_min_world_x,_rotations
             from audit_sim5090_cloth import world_aabb
             d=self.robot.data;pos=d.body_link_pos_w[0].cpu().numpy();quat=d.body_link_quat_w[0].cpu().numpy()
@@ -358,4 +375,7 @@ class OrdinarySkills(StandingProbeSkills):
         clean=bool(self.phase=='complete' and not self.physical_error and not self.failures and not self.test_error)
         result['acceptance'].update(docking=bool(clean and self.stop_info.get('stopped_sim_time_s') is not None and result['acceptance'].get('ordinary_probe',False)),side=bool(self.args.ordinary_test=='side' and clean),passage=bool(clean and self.pass_records))
         result['motion_quality_requires_3d_orientation_review']=True
+        if self.protocol.get('normal_gait_navigation'):
+            from sim5090_ordinary_navigation import save_navigation
+            save_navigation(self,result)
         write(self.args.run_root/'ordinary_skill_result.json',_finite_json(result))

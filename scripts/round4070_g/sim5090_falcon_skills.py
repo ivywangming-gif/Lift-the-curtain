@@ -605,7 +605,7 @@ def execute(args):
     expand_condition_input(actor,extra_dim)
     frozen_actor = frozen_copy(actor)
     teacher = frozen_copy(actor)
-    grouped=args.task=='foundation'
+    grouped=args.task in ('foundation','normal_gait')
     critic = mlp(2 if grouped else 1,575+extra_dim).to('cuda:0')
     optimizer = torch.optim.Adam(actor.parameters(), lr=args.actor_learning_rate)
     critic_optimizer = torch.optim.Adam(critic.parameters(), lr=1.e-4)
@@ -651,7 +651,10 @@ def execute(args):
         new_critic_for_revised_reward=bool(args.weights_only_warmstart),
         skill_optimizer_reset_for_upper_only=bool(args.freeze_lower and args.checkpoint and not skill_optimizer_restored))
     write(args.run_root/'warmstart.json', parity)
-    if args.task == 'foundation':
+    if args.task == 'normal_gait':
+        from sim5090_falcon_normal_gait import NormalGaitSkills
+        env = NormalGaitSkills(args)
+    elif args.task == 'foundation':
         from sim5090_falcon_foundation import FoundationSkills
         env = FoundationSkills(args)
     elif args.task == 'foundation_contact':
@@ -845,8 +848,9 @@ def main():
     p.add_argument('--height', type=float, default=.75)
     p.add_argument('--fixed-height', action='store_true')
     p.add_argument('--actuator-mode', choices=('implicit', 'explicit'), default='implicit')
-    p.add_argument('--task', choices=('empty', 'cloth','foundation','foundation_contact','rgbd_cloth','rgbd_validate','standing_probe','ordinary_skills'), default='empty')
-    p.add_argument('--ordinary-test',choices=('reach','virtual_approach','dock','side','pass'),default='reach')
+    p.add_argument('--task', choices=('empty', 'cloth','foundation','foundation_contact','normal_gait','rgbd_cloth','rgbd_validate','standing_probe','ordinary_skills'), default='empty')
+    p.add_argument('--normal-gait-config',type=Path)
+    p.add_argument('--ordinary-test',choices=('reach','virtual_approach','dock','side','pass','locomotion','workflow'),default='reach')
     p.add_argument('--standing-test',choices=('height','reach','dock','contact'),default='height')
     p.add_argument('--standing-protocol',type=Path)
     p.add_argument('--foundation-contact',choices=('normal','heavy','rigid','empty'),default='normal')
@@ -936,6 +940,10 @@ def main():
     if args.task=='ordinary_skills':
         from sim5090_ordinary_skills import validate_ordinary_arguments
         validate_ordinary_arguments(args)
+    if args.task=='normal_gait':
+        if args.normal_gait_config is None or not args.normal_gait_config.is_file() or args.foundation_bank is None:
+            p.error('Normal gait requires the versioned curriculum and existing reference bank')
+        if args.mode=='eval' and args.num_envs!=1:p.error('Guarded normal-gait evaluation uses isolated single environments')
     if args.preflight_only:
         print('PREFLIGHT_OK_NO_KIT',flush=True)
         return
@@ -959,7 +967,7 @@ def main():
         if not args.disable_periodic_stack_dump:
             faulthandler.dump_traceback_later(90, repeat=True)
         from isaaclab.app import AppLauncher
-        app = AppLauncher(headless=True, device='cuda:0', multi_gpu=False,enable_cameras=(args.task=='ordinary_skills' and args.ordinary_test in ('dock','side')) or args.task in ('rgbd_cloth','rgbd_validate') or (args.task=='standing_probe' and args.standing_test in ('dock','contact'))).app
+        app = AppLauncher(headless=True, device='cuda:0', multi_gpu=False,enable_cameras=(args.task=='ordinary_skills' and args.ordinary_test in ('dock','side','workflow')) or args.task in ('rgbd_cloth','rgbd_validate') or (args.task=='standing_probe' and args.standing_test in ('dock','contact'))).app
         try:
             execute(args)
         except BaseException as exc:

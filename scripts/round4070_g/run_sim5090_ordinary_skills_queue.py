@@ -66,7 +66,7 @@ ONNX_SHA256 = "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0"
 INITIAL_GRANT, REPAIR_GRANT = 24, 8
 WALL_S, WORKER_S, GRACE_S = 7 * 3600, 1830, 10
 HEARTBEAT_S = 5
-TESTS = {"reach", "virtual_approach", "dock", "side", "pass"}
+TESTS = {"reach", "virtual_approach", "dock", "side", "pass", "locomotion", "workflow"}
 PATH_OPTIONS = {"standing_protocol", "initial_pose", "scene_config", "rgbd_config",
                 "foundation_bank", "foundation_criteria"}
 VALUE_OPTIONS = PATH_OPTIONS | {
@@ -277,7 +277,7 @@ def finish_registration():
     journal.unlink()
 
 
-def register(manifest_jobs, reason, *, repair_reason=None, continuation_hours=None):
+def register(manifest_jobs, reason, *, repair_reason=None, continuation_hours=None, rolling=False):
     """Explicit metadata-only append. Initial grant=24, optional repair grant=8 once.
 
     manifest_jobs contains NEW IDs only; existing ordinary jobs are carried into
@@ -296,6 +296,7 @@ def register(manifest_jobs, reason, *, repair_reason=None, continuation_hours=No
         finish_registration()
         prior_paths = versions()
         prior = read(prior_paths[-1]) if prior_paths else None
+        rolling=bool(rolling or (prior and prior.get('execution_policy',{}).get('mode')=='OWNER_ROLLING_20261201'))
         if not manifest_jobs and repair_reason and (prior is None or all(sha(p)==prior['sources'].get(p.relative_to(ROOT).as_posix()) for p in source_files())):
             raise ValueError('Source-only repair requires changed execution source and prior manifest')
         if continuation_hours is not None and prior is None:
@@ -316,7 +317,8 @@ def register(manifest_jobs, reason, *, repair_reason=None, continuation_hours=No
             raise ValueError("Expected preserved legacy baseline 186 native / 1472 PPO, 1418 used")
         reserve_released = bool((prior and prior["repair_reserve_released"]) or repair_reason)
         grant = INITIAL_GRANT if not prior else REPAIR_GRANT if repair_reason and not prior["repair_reserve_released"] else 0
-        allowance = INITIAL_GRANT + (REPAIR_GRANT if reserve_released else 0)
+        allowance = prior['native_allocation'] if prior else INITIAL_GRANT
+        allowance=max(allowance,INITIAL_GRANT + (REPAIR_GRANT if reserve_released else 0))
         # Disposed dependency skips used no Native invocation. Preserve those
         # IDs while assigning their unused capacity to explicit repair tasks.
         checkpoint=safe_read(OUT/'ORDINARY_SKILLS_CHECKPOINT.json')
@@ -324,6 +326,12 @@ def register(manifest_jobs, reason, *, repair_reason=None, continuation_hours=No
         used=checkpoint.get('native_invocations_used',0)
         pending=sum(j['id'] not in disposed for j in jobs)
         projected=used+pending+1  # One representative Native renderer reserved.
+        if rolling:
+            # Owner 2026-12-01: capacity follows concrete implemented task IDs,
+            # never resets historical use and has no fixed campaign deadline.
+            expanded=max(allowance,projected)
+            grant+=expanded-allowance
+            allowance=expanded
         if projected > allowance:
             raise ValueError(f"Finite allocation {allowance}: used {used} + pending {pending} + render1 = {projected}")
         model = ROOT / "external_inputs/falcon/g1_29dof.onnx"
@@ -352,6 +360,7 @@ def register(manifest_jobs, reason, *, repair_reason=None, continuation_hours=No
             ordinary_native_allocation=allowance, repair_reason=repair_reason,
             invocation_accounting=dict(used_physics=used,pending_physics=pending,reserved_renderer=1,projected_native_calls=projected,disposed_task_ids=len(disposed)),
             authorization="Owner ordinary-curtain finite 24 + conditional 8 technical repair calls", reason=reason)
+        if rolling:event['authorization']='2026-12-01 owner explicitly authorized rolling ordinary-curtain simulation/targeted training; no fixed32-call or short-window stop'
         window=None
         if continuation_hours is not None:
             if not checkpoint or time.time()<checkpoint['deadline_epoch'] or checkpoint.get('current_job'):
@@ -369,6 +378,7 @@ def register(manifest_jobs, reason, *, repair_reason=None, continuation_hours=No
             wall_s=WALL_S, worker_wall_s=WORKER_S,
             resource_limits=dict(gpu_mib=24576, rss_mib=36864, available_ram_mib=4096, disk_gib=80))
         if window is not None:manifest['continuation_window']=window
+        if rolling:manifest['execution_policy']=dict(mode='OWNER_ROLLING_20261201',fixed_campaign_deadline=False,capacity_for_registered_tasks_only=True,authorization=event['authorization'])
         after = dict(ledger, events=ledger["events"] + [event])
         target = OUT / f"ordinary_skill_queue_v{version}.json"
         write(OUT / "ORDINARY_SKILLS_REGISTRATION_PENDING.json", dict(manifest_path=str(target),
@@ -387,7 +397,8 @@ def validate_manifest(path):
     normalize_jobs(manifest["jobs"])
     if manifest["budget_event"] not in read(OUT / "budget_ledger.json")["events"]:
         raise ValueError("Ordinary allocation event absent from preserved ledger")
-    expected = INITIAL_GRANT + (REPAIR_GRANT if manifest["repair_reserve_released"] else 0)
+    rolling=manifest.get('execution_policy',{}).get('mode')=='OWNER_ROLLING_20261201'
+    expected = manifest['budget_event']['ordinary_native_allocation'] if rolling else INITIAL_GRANT + (REPAIR_GRANT if manifest["repair_reserve_released"] else 0)
     accounting=manifest['budget_event'].get('invocation_accounting')
     projected=(accounting['used_physics']+accounting['pending_physics']+accounting['reserved_renderer']) if accounting else len(manifest['jobs'])
     if manifest["native_allocation"] != expected or projected > expected:
@@ -576,7 +587,8 @@ def classify_ordinary_result(job, attempt, observed, actual, summary, failure):
     required = {
         "reach": ("full_return", "ordinary_probe" if job.get("foundation_contact") == "normal" else "reach"),
         "virtual_approach": ("virtual_approach",),
-        "dock": ("docking",), "side": ("side",), "pass": ("passage",),
+        "dock": ("docking",), "side": ("side",), "pass": ("safe_advance" if job.get('foundation_contact')=='empty' else "passage",),
+        "locomotion": ("locomotion",), "workflow": ("docking","side","passage"),
     }[job["ordinary_test"]]
     acceptance = actual.get("acceptance")
     if isinstance(acceptance, dict):
@@ -611,6 +623,10 @@ def run_queue(manifest_path, *, max_jobs=None, recover=False):
             raise ValueError("Recovery cannot remove/revise previously registered IDs")
         state.update(manifest=str(Path(manifest_path).resolve()), manifest_sha256=sha(manifest_path),
                      manifest_jobs=manifest["jobs"], native_allocation=manifest["native_allocation"])
+        rolling=manifest.get('execution_policy',{}).get('mode')=='OWNER_ROLLING_20261201'
+        state['execution_policy']=manifest.get('execution_policy',{})
+        def window_exceeded():
+            return not rolling and time.time()+WORKER_S+GRACE_S>state['deadline_epoch']
         stopped = False
 
         def stop(signum, frame):
@@ -721,7 +737,7 @@ def run_queue(manifest_path, *, max_jobs=None, recover=False):
                 if stopped or (max_jobs is not None and admitted >= max_jobs):
                     save("PAUSED_AT_JOB_BOUNDARY", current_job=None, worker_pid=None)
                     return
-                if time.time() + WORKER_S + GRACE_S > state["deadline_epoch"]:
+                if window_exceeded():
                     save("WALLTIME_BOUNDARY", current_job=None, worker_pid=None)
                     return
                 for job in pending:
@@ -777,7 +793,7 @@ def run_queue(manifest_path, *, max_jobs=None, recover=False):
                         save("PREFLIGHT_STOP_NO_NATIVE_CHARGE", current_job=None, worker_pid=None)
                         return
                     continue
-                if stopped or time.time() + WORKER_S + GRACE_S > state["deadline_epoch"]:
+                if stopped or window_exceeded():
                     continue  # Recheck at the boundary, never launch after SIGTERM.
                 if not kit_available():
                     continue
@@ -815,6 +831,7 @@ def main():
     parser.add_argument("--reason")
     parser.add_argument("--repair-reason", help="Explicit technical problem and implemented fix; releases at most eight extra calls once")
     parser.add_argument('--continuation-hours',type=float,help='Explicit versioned window after prior deadline expired; never changes invocation or PPO allowance')
+    parser.add_argument('--rolling',action='store_true',help='Owner20261201 rolling policy; append exact registered capacity and preserve prior usage/deadlines as history')
     args = parser.parse_args()
     if args.status:
         path = OUT / "ORDINARY_SKILLS_CHECKPOINT.json"
@@ -829,7 +846,7 @@ def main():
             parser.error("--register needs --reason and cannot be combined with --recover")
         payload = read(args.manifest)
         jobs = payload["jobs"] if isinstance(payload, dict) else payload
-        print(register(jobs, args.reason, repair_reason=args.repair_reason,continuation_hours=args.continuation_hours)["manifest_path"])
+        print(register(jobs, args.reason, repair_reason=args.repair_reason,continuation_hours=args.continuation_hours,rolling=args.rolling)["manifest_path"])
     else:
         if args.reason or args.repair_reason or args.continuation_hours is not None:
             parser.error("Reasons apply only to explicit --register")

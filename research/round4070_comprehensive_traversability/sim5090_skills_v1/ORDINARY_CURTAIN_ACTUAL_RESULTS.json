@@ -1,59 +1,45 @@
 {
   "schema": "SIM5090_ORDINARY_CURTAIN_ACTUAL_AUDIT_V1",
-  "generated_utc": "2026-12-01T05:04:52.046848+00:00",
-  "generated_hkt": "2026-12-01T13:04:52.046964+08:00",
-  "analyzer_sha256": "7b16e64f4b06a37387287c3ff81e043e06711e7533c328ff25a014e067ca4a2d",
+  "generated_utc": "2026-12-01T06:37:50.850273+00:00",
+  "generated_hkt": "2026-12-01T14:37:50.850391+08:00",
+  "analyzer_sha256": "d7a656e9a8327bc500c2468fa9f6ad55ce577d90fd7643109dc1e2a8c57cd6ff",
   "checkpoint_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ORDINARY_SKILLS_CHECKPOINT.json",
-  "checkpoint_sha256": "12caf19638146e33e8243ae8674cb146f705b8944687770cccd0a6e3719b00c7",
-  "manifest_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v13.json",
-  "manifest_sha256": "f5c2143c3d57f777b1f9247a4b77dd157fa668918d0defeeedf326d4e0fecac3",
+  "checkpoint_sha256": "359e4f7b087305caa892d7c2300f07b00283a974d75d5c6af77ab29e079a0278",
+  "manifest_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v21.json",
+  "manifest_sha256": "cdaf0ba2f194da3e95ecc9a7e69512a8ecf32784e9012e64db18f97960354429",
   "manifest_matches_checkpoint_hash": true,
   "checkpoint_capture_note": "Checkpoint bytes captured once before scanning results; a running service may advance afterward",
   "checkpoint_snapshot": {
-    "heartbeat_utc": "2026-12-01T04:58:18.857067+00:00",
+    "heartbeat_utc": "2026-12-01T06:35:52.715944+00:00",
     "status": "FINITE_QUEUE_ENDED",
     "current_job": null,
     "worker_pid": null,
-    "runner_pid": 2256177,
+    "runner_pid": 2348151,
     "remaining_jobs": [],
-    "manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v13.json",
-    "manifest_sha256": "f5c2143c3d57f777b1f9247a4b77dd157fa668918d0defeeedf326d4e0fecac3",
-    "native_invocations_used": 31,
+    "manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v21.json",
+    "manifest_sha256": "cdaf0ba2f194da3e95ecc9a7e69512a8ecf32784e9012e64db18f97960354429",
+    "native_invocations_used": 43,
     "native_physics_steps": 0,
     "research_complete": false
   },
   "night_service": {
     "service": "sim5090-ordinary-skills-night.service",
     "checkpoint_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ORDINARY_NIGHT_CHECKPOINT.json",
-    "checkpoint_sha256": "0592373bdddd05261fd49359a951a0d2183f07e928780a3fc642478e531915ef",
+    "checkpoint_sha256": "15f375a368b6e6121d5d27b13550a342364d71ca75e1544b566afe29b88a6135",
     "snapshot": {
-      "status": "QUEUE_PROCESS_ENDED",
-      "pid": 2256170,
-      "started_utc": "2026-12-01T04:55:47.011409+00:00",
-      "manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v13.json",
+      "status": "WAITING_FOR_NEXT_IMPLEMENTED_TASK",
+      "pid": 2348146,
+      "manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v21.json",
+      "pending": [],
+      "heartbeat_utc": "2026-12-01T06:37:33.126659+00:00",
       "research_complete": false,
-      "heartbeat_utc": "2026-12-01T04:58:22.285566+00:00",
-      "child_pid": null,
-      "argv": [
-        "/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python",
-        "-u",
-        "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/run_sim5090_ordinary_skills_queue.py",
-        "--manifest",
-        "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v13.json",
-        "--max-jobs",
-        "24",
-        "--recover"
-      ],
-      "log": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_overnight_service.log",
-      "last_returncode": 0,
-      "queue_returncode": 0,
-      "queue_status": "FINITE_QUEUE_ENDED"
+      "fixed_campaign_deadline": false
     },
     "deadline_hkt": "2026-12-01T15:02:22.301780+08:00",
     "video06_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/06_ordinary_curtain_original_falcon_return.mp4",
     "video06_file_exists": true,
     "video06_reserved_native_calls": 1,
-    "current_state_from_checkpoint": "QUEUE_PROCESS_ENDED",
+    "current_state_from_checkpoint": "WAITING_FOR_NEXT_IMPLEMENTED_TASK",
     "video06": {
       "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/06_ordinary_curtain_original_falcon_return.mp4",
       "sidecar_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/06_ordinary_curtain_original_falcon_return.json",
@@ -122,13 +108,13 @@
       "dependency_not_accepted_count": 0
     },
     "dock": {
-      "actual_result_count": 2,
-      "motion_program_complete_count": 1,
+      "actual_result_count": 8,
+      "motion_program_complete_count": 2,
       "worker_acceptance_with_valid_completed_evidence_count": 0,
-      "worker_motion_quality_true_with_valid_completed_evidence_count": 1,
-      "recorded_physics_steps": 22276,
+      "worker_motion_quality_true_with_valid_completed_evidence_count": 2,
+      "recorded_physics_steps": 67147,
       "queued_not_disposed_count": 0,
-      "dependency_not_accepted_count": 3
+      "dependency_not_accepted_count": 5
     },
     "side": {
       "actual_result_count": 0,
@@ -140,29 +126,47 @@
       "dependency_not_accepted_count": 4
     },
     "pass": {
-      "actual_result_count": 5,
+      "actual_result_count": 7,
       "motion_program_complete_count": 0,
       "worker_acceptance_with_valid_completed_evidence_count": 0,
       "worker_motion_quality_true_with_valid_completed_evidence_count": 0,
-      "recorded_physics_steps": 59709,
+      "recorded_physics_steps": 68564,
       "queued_not_disposed_count": 0,
-      "dependency_not_accepted_count": 7
+      "dependency_not_accepted_count": 9
     },
     "ordinary_probe": {
-      "actual_result_count": 9,
-      "motion_program_complete_count": 5,
-      "worker_acceptance_with_valid_completed_evidence_count": 4,
-      "worker_motion_quality_true_with_valid_completed_evidence_count": 5,
-      "recorded_physics_steps": 70098,
+      "actual_result_count": 10,
+      "motion_program_complete_count": 6,
+      "worker_acceptance_with_valid_completed_evidence_count": 5,
+      "worker_motion_quality_true_with_valid_completed_evidence_count": 6,
+      "recorded_physics_steps": 81298,
       "queued_not_disposed_count": 0,
       "dependency_not_accepted_count": 0
     },
     "empty_protected_advance": {
-      "actual_result_count": 3,
+      "actual_result_count": 5,
       "motion_program_complete_count": 0,
       "worker_acceptance_with_valid_completed_evidence_count": 0,
       "worker_motion_quality_true_with_valid_completed_evidence_count": 0,
-      "recorded_physics_steps": 38230,
+      "recorded_physics_steps": 49324,
+      "queued_not_disposed_count": 0,
+      "dependency_not_accepted_count": 0
+    },
+    "locomotion": {
+      "actual_result_count": 1,
+      "motion_program_complete_count": 1,
+      "worker_acceptance_with_valid_completed_evidence_count": 0,
+      "worker_motion_quality_true_with_valid_completed_evidence_count": 0,
+      "recorded_physics_steps": 10024,
+      "queued_not_disposed_count": 0,
+      "dependency_not_accepted_count": 0
+    },
+    "workflow": {
+      "actual_result_count": 0,
+      "motion_program_complete_count": 0,
+      "worker_acceptance_with_valid_completed_evidence_count": 0,
+      "worker_motion_quality_true_with_valid_completed_evidence_count": 0,
+      "recorded_physics_steps": 0,
       "queued_not_disposed_count": 0,
       "dependency_not_accepted_count": 0
     }
@@ -170,24 +174,24 @@
   "budget": {
     "initial_native_allocation": 24,
     "conditional_native_reserve_authorized": 8,
-    "total_native_allocation": 32,
+    "total_native_allocation": 45,
     "reserve_released": true,
-    "released_reserve_calls": 8,
-    "registered_physical_tasks": 45,
-    "latest_manifest_version": 13,
-    "parent_registered_tasks": 44,
+    "released_reserve_calls": 21,
+    "registered_physical_tasks": 61,
+    "latest_manifest_version": 21,
+    "parent_registered_tasks": 60,
     "latest_appended_tasks": 1,
     "reserved_video_render_calls": 1,
     "documented_render_native_calls": 1,
     "verified_video_count": 1,
-    "registered_tasks_plus_reserved_render": 46,
+    "registered_tasks_plus_reserved_render": 62,
     "registration_within_allocation": true,
     "invocation_accounting_at_registration": {
-      "used_physics": 30,
+      "used_physics": 42,
       "pending_physics": 1,
       "reserved_renderer": 1,
-      "projected_native_calls": 32,
-      "disposed_task_ids": 44
+      "projected_native_calls": 44,
+      "disposed_task_ids": 60
     },
     "continuation_window": null,
     "prior_deadline_history": [
@@ -204,42 +208,44 @@
         }
       }
     ],
-    "actual_queue_physics_native_invocations": 31,
-    "saved_actual_result_count": 30,
-    "checkpoint_disposed_count": 45,
-    "actual_queue_plus_documented_render_calls": 32,
+    "actual_queue_physics_native_invocations": 43,
+    "saved_actual_result_count": 42,
+    "checkpoint_disposed_count": 61,
+    "actual_queue_plus_documented_render_calls": 44,
     "authorized_PPO_updates_unused": 54,
     "actual_PPO_updates_from_saved_summaries": 0,
     "note": "Task IDs, physics invocations, result files, dependency skips and native rendering are separate counts; registered tasks are not completed successes",
     "budget_event": {
-      "version": 71,
-      "utc": "2026-12-01T04:55:45.868642+00:00",
+      "version": 79,
+      "utc": "2026-12-01T06:30:27.337792+00:00",
       "additional_native_invocations": 0,
-      "new_total_native_invocations": 218,
+      "new_total_native_invocations": 231,
       "additional_training_updates": 0,
       "new_total_training_updates": 1472,
-      "used_native_invocations_before_increment": 216,
+      "used_native_invocations_before_increment": 228,
       "used_training_updates_before_increment": 1418,
       "historical_usage_note": "Legacy events retained; ordinary attempt usage is in ORDINARY_SKILLS_CHECKPOINT.json",
       "queue_family": "ordinary_skills",
-      "ordinary_version": 13,
-      "ordinary_native_allocation": 32,
+      "ordinary_version": 21,
+      "ordinary_native_allocation": 45,
       "repair_reason": null,
       "invocation_accounting": {
-        "used_physics": 30,
+        "used_physics": 42,
         "pending_physics": 1,
         "reserved_renderer": 1,
-        "projected_native_calls": 32,
-        "disposed_task_ids": 44
+        "projected_native_calls": 44,
+        "disposed_task_ids": 60
       },
-      "authorization": "Owner ordinary-curtain finite 24 + conditional 8 technical repair calls",
-      "reason": "Owner continuous organization/supervision; V12 finite queue closed30calls without reliable contact or gait. Final remaining invocation is targeted empty counterpart of V10 cloth seed7341, identical protocol bytes, initialstate/seed/standoff/actor/motor+surface guards, remove cloth only. V12 source adds walkhelper but protocolwalkblend0 preserves same behavior; source identity difference explicitly retained, no strictbyteidenticalsolver claim.30used+1pending+1render=32; no newgrant/PPO/window extension, do not repeat disposed gait failures."
+      "authorization": "2026-12-01 owner explicitly authorized rolling ordinary-curtain simulation/targeted training; no fixed32-call or short-window stop",
+      "reason": "V19 kept physical guards clean and braked on visual-age loss, despite valid subsequent frames. New version adds bounded stationary reacquisition, keeping300ms freshness and original probe. Independent original-two-actor gait training entry added but NOT invoked by ordinary queue. Preserve all raw failures and old source hashes."
     }
   },
   "capability_summary": {
     "full_return_demonstrated_ids": [
       "ordinary_v10_surface_probe_s7340",
       "ordinary_v13_empty_contact_pair_s7341",
+      "ordinary_v15_instant_surface_probe_s7341",
+      "ordinary_v16_rgbd_retracted_dock_s7351",
       "ordinary_v2_empty_encoderfix_s7300",
       "ordinary_v3_empty_coordinated_s7300",
       "ordinary_v3_empty_coordinated_s7301",
@@ -255,6 +261,7 @@
     ],
     "ordinary_cloth_full_return_ids": [
       "ordinary_v10_surface_probe_s7340",
+      "ordinary_v15_instant_surface_probe_s7341",
       "ordinary_v3_long_probe_s7300",
       "ordinary_v4_short_probe_s7310",
       "ordinary_v5_long_bent_governed_s7320",
@@ -266,25 +273,27 @@
       "dock": 0,
       "side": 0,
       "pass": 0,
-      "ordinary_probe": 4,
-      "empty_protected_advance": 0
+      "ordinary_probe": 5,
+      "empty_protected_advance": 0,
+      "locomotion": 0,
+      "workflow": 0
     },
     "automatic_certification": false,
     "model_comparison_in_scope": false,
     "interpretation": "Normal-residual controlled full return is demonstrated in listed actual episodes. Future queued RGBD/side/pass tasks do not constitute success."
   },
   "repair_validation": {
-    "manifest_version": 13,
-    "source_snapshot": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_sources_v13_7z4e4e83",
-    "registration_reason": "Owner continuous organization/supervision; V12 finite queue closed30calls without reliable contact or gait. Final remaining invocation is targeted empty counterpart of V10 cloth seed7341, identical protocol bytes, initialstate/seed/standoff/actor/motor+surface guards, remove cloth only. V12 source adds walkhelper but protocolwalkblend0 preserves same behavior; source identity difference explicitly retained, no strictbyteidenticalsolver claim.30used+1pending+1render=32; no newgrant/PPO/window extension, do not repeat disposed gait failures.",
+    "manifest_version": 21,
+    "source_snapshot": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_sources_v21_yt0kkroq",
+    "registration_reason": "V19 kept physical guards clean and braked on visual-age loss, despite valid subsequent frames. New version adds bounded stationary reacquisition, keeping300ms freshness and original probe. Independent original-two-actor gait training entry added but NOT invoked by ordinary queue. Preserve all raw failures and old source hashes.",
     "repair_reserve_release_reason": null,
     "status": "ASSESS_PER_COMPONENT_AND_ACTUAL_ID; no blanket fixed claim",
     "latest_append_status": "SEE_SAVED_PER_TASK_RESULTS",
-    "intended_change": "Owner continuous organization/supervision; V12 finite queue closed30calls without reliable contact or gait. Final remaining invocation is targeted empty counterpart of V10 cloth seed7341, identical protocol bytes, initialstate/seed/standoff/actor/motor+surface guards, remove cloth only. V12 source adds walkhelper but protocolwalkblend0 preserves same behavior; source identity difference explicitly retained, no strictbyteidenticalsolver claim.30used+1pending+1render=32; no newgrant/PPO/window extension, do not repeat disposed gait failures.",
+    "intended_change": "V19 kept physical guards clean and braked on visual-age loss, despite valid subsequent frames. New version adds bounded stationary reacquisition, keeping300ms freshness and original probe. Independent original-two-actor gait training entry added but NOT invoked by ordinary queue. Preserve all raw failures and old source hashes.",
     "component_selection_scope": "All registered and saved actual IDs; protocol schema/fields and scene distinguish coordinate, governor, heading and matched empty controls",
     "validation_note": "Registration/source changes express intended behavior, not demonstrated repair effectiveness",
     "appended_job_ids": [
-      "ordinary_v13_empty_contact_pair_s7341"
+      "ordinary_v21_rgbd_stop_reacquire_dock_s7351"
     ],
     "controlled_pass_dependencies": [
       {
@@ -656,6 +665,120 @@
         "integrity_valid": null,
         "motion_governor_scale_min": null,
         "motion_governor_below_one_count": null
+      },
+      {
+        "id": "ordinary_v15_short_right_normal_pass_s7352",
+        "stage": "pass",
+        "foundation_contact": "normal",
+        "seed": 7352,
+        "protocol_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_protocol_v15_short_pass.json",
+        "protocol_sha256": "b87b5bc7b454def3b13f25e725c56b33d496c6122f05099cada098345b50a75f",
+        "protocol_schema": "SIM5090_ORDINARY_NORMAL_SHORT_PASS_V15",
+        "parent_protocol_sha256": "55261decb0a11af3a5425aafdc78b366131158d060910595e1ef2da6f57460c5",
+        "heading_rate_cap_rad_s": null,
+        "legal_velocity_reference_governor": true,
+        "requires_acceptance": [],
+        "saved_result": true,
+        "status": "PHYSICAL_PROTECTION_STOP",
+        "physical_error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+        "technical_error": null,
+        "worker_reported_acceptance": {
+          "motion_quality": false,
+          "full_return": false,
+          "reach": false,
+          "ordinary_probe": false,
+          "approach_stop": false,
+          "virtual_approach": false,
+          "docking": false,
+          "side": false,
+          "passage": false
+        },
+        "integrity_valid": true,
+        "motion_governor_scale_min": 0.0,
+        "motion_governor_below_one_count": 143
+      },
+      {
+        "id": "ordinary_v16_short_right_direct_pass_s7352",
+        "stage": "pass",
+        "foundation_contact": "normal",
+        "seed": 7352,
+        "protocol_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_protocol_v16_short_known_free_pass.json",
+        "protocol_sha256": "70c9d08243d9e382093c35e75215bf27f98c60cfede636415b20b6ef33c7b77c",
+        "protocol_schema": "SIM5090_ORDINARY_CONTROLLED_SHORT_PASS_V16",
+        "parent_protocol_sha256": "55261decb0a11af3a5425aafdc78b366131158d060910595e1ef2da6f57460c5",
+        "heading_rate_cap_rad_s": null,
+        "legal_velocity_reference_governor": true,
+        "requires_acceptance": [],
+        "saved_result": true,
+        "status": "PHYSICAL_PROTECTION_STOP",
+        "physical_error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+        "technical_error": null,
+        "worker_reported_acceptance": {
+          "motion_quality": false,
+          "full_return": false,
+          "reach": false,
+          "ordinary_probe": false,
+          "approach_stop": false,
+          "virtual_approach": false,
+          "docking": false,
+          "side": false,
+          "passage": false
+        },
+        "integrity_valid": true,
+        "motion_governor_scale_min": null,
+        "motion_governor_below_one_count": 0
+      },
+      {
+        "id": "ordinary_v17_short_nearfield_pass_s7354",
+        "stage": "pass",
+        "foundation_contact": "normal",
+        "seed": 7354,
+        "protocol_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_protocol_v17_nearfield_normal_gait.json",
+        "protocol_sha256": "eb911d82d1425b0f6975dd5201e80ca2b4d904444f46e85dc862871d9b8e22aa",
+        "protocol_schema": "SIM5090_ORDINARY_CONTACT_SPEED_DIAGNOSTIC_V17",
+        "parent_protocol_sha256": "55261decb0a11af3a5425aafdc78b366131158d060910595e1ef2da6f57460c5",
+        "heading_rate_cap_rad_s": null,
+        "legal_velocity_reference_governor": true,
+        "requires_acceptance": [
+          {
+            "id": "ordinary_v17_empty_nearfield_advance_s7354",
+            "field": "safe_advance"
+          }
+        ],
+        "saved_result": false,
+        "status": "DEPENDENCY_NOT_ACCEPTED",
+        "physical_error": null,
+        "technical_error": null,
+        "worker_reported_acceptance": null,
+        "integrity_valid": null,
+        "motion_governor_scale_min": null,
+        "motion_governor_below_one_count": null
+      },
+      {
+        "id": "ordinary_v20_40cm_reference_short_pass_s7356",
+        "stage": "pass",
+        "foundation_contact": "normal",
+        "seed": 7356,
+        "protocol_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_protocol_v20_40cm_known_free_advance.json",
+        "protocol_sha256": "91ccefe34e0cc4f3275aa86e799306d221910b598c25f57db2ead567efee6859",
+        "protocol_schema": "SIM5090_KNOWN_FREE_40CM_REFERENCE_PASS_V20",
+        "parent_protocol_sha256": "55261decb0a11af3a5425aafdc78b366131158d060910595e1ef2da6f57460c5",
+        "heading_rate_cap_rad_s": null,
+        "legal_velocity_reference_governor": true,
+        "requires_acceptance": [
+          {
+            "id": "ordinary_v20_40cm_reference_empty_advance_s7356",
+            "field": "safe_advance"
+          }
+        ],
+        "saved_result": false,
+        "status": "DEPENDENCY_NOT_ACCEPTED",
+        "physical_error": null,
+        "technical_error": null,
+        "worker_reported_acceptance": null,
+        "integrity_valid": null,
+        "motion_governor_scale_min": null,
+        "motion_governor_below_one_count": null
       }
     ],
     "virtual_frame_correction": [
@@ -856,6 +979,37 @@
         "integrity_valid": true,
         "motion_governor_scale_min": 0.7293606668679322,
         "motion_governor_below_one_count": 10
+      },
+      {
+        "id": "ordinary_v15_instant_surface_probe_s7341",
+        "stage": "ordinary_probe",
+        "foundation_contact": "normal",
+        "seed": 7341,
+        "protocol_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_protocol_v15_qdot_probe.json",
+        "protocol_sha256": "fc9ce04e82e85e82ee148bf875f618eb2f5f99e901ebdf9a47a95535f38da444",
+        "protocol_schema": "SIM5090_ORDINARY_INSTANT_QDOT_V15",
+        "parent_protocol_sha256": "55261decb0a11af3a5425aafdc78b366131158d060910595e1ef2da6f57460c5",
+        "heading_rate_cap_rad_s": null,
+        "legal_velocity_reference_governor": true,
+        "requires_acceptance": [],
+        "saved_result": true,
+        "status": "COMPLETED",
+        "physical_error": null,
+        "technical_error": null,
+        "worker_reported_acceptance": {
+          "motion_quality": true,
+          "full_return": true,
+          "reach": true,
+          "ordinary_probe": true,
+          "approach_stop": false,
+          "virtual_approach": false,
+          "docking": false,
+          "side": false,
+          "passage": false
+        },
+        "integrity_valid": true,
+        "motion_governor_scale_min": 1.0,
+        "motion_governor_below_one_count": 0
       }
     ],
     "heading_command_calibration": [
@@ -1606,9 +1760,157 @@
       "saved_result": true,
       "checkpoint_status": "COMPLETED",
       "current": false
+    },
+    {
+      "id": "ordinary_v14_normal_gait_sequence_s7350",
+      "stage": "locomotion",
+      "requires_acceptance": [],
+      "saved_result": true,
+      "checkpoint_status": "TASK_INCOMPLETE",
+      "current": false
+    },
+    {
+      "id": "ordinary_v15_rgbd_normal_dock_s7351",
+      "stage": "dock",
+      "requires_acceptance": [],
+      "saved_result": true,
+      "checkpoint_status": "PHYSICAL_PROTECTION_STOP",
+      "current": false
+    },
+    {
+      "id": "ordinary_v15_instant_surface_probe_s7341",
+      "stage": "ordinary_probe",
+      "requires_acceptance": [],
+      "saved_result": true,
+      "checkpoint_status": "COMPLETED",
+      "current": false
+    },
+    {
+      "id": "ordinary_v15_short_right_normal_pass_s7352",
+      "stage": "pass",
+      "requires_acceptance": [],
+      "saved_result": true,
+      "checkpoint_status": "PHYSICAL_PROTECTION_STOP",
+      "current": false
+    },
+    {
+      "id": "ordinary_v16_rgbd_retracted_dock_s7351",
+      "stage": "dock",
+      "requires_acceptance": [],
+      "saved_result": true,
+      "checkpoint_status": "TASK_INCOMPLETE",
+      "current": false
+    },
+    {
+      "id": "ordinary_v16_short_right_direct_pass_s7352",
+      "stage": "pass",
+      "requires_acceptance": [],
+      "saved_result": true,
+      "checkpoint_status": "PHYSICAL_PROTECTION_STOP",
+      "current": false
+    },
+    {
+      "id": "ordinary_v16_rgbd_retracted_dock_s7353",
+      "stage": "dock",
+      "requires_acceptance": [
+        {
+          "id": "ordinary_v16_rgbd_retracted_dock_s7351",
+          "field": "docking"
+        }
+      ],
+      "saved_result": false,
+      "checkpoint_status": "DEPENDENCY_NOT_ACCEPTED",
+      "current": false
+    },
+    {
+      "id": "ordinary_v17_rgbd_visual_heading_dock_s7351",
+      "stage": "dock",
+      "requires_acceptance": [],
+      "saved_result": true,
+      "checkpoint_status": "TASK_INCOMPLETE",
+      "current": false
+    },
+    {
+      "id": "ordinary_v17_empty_nearfield_advance_s7354",
+      "stage": "empty_protected_advance",
+      "requires_acceptance": [],
+      "saved_result": true,
+      "checkpoint_status": "PHYSICAL_PROTECTION_STOP",
+      "current": false
+    },
+    {
+      "id": "ordinary_v17_short_nearfield_pass_s7354",
+      "stage": "pass",
+      "requires_acceptance": [
+        {
+          "id": "ordinary_v17_empty_nearfield_advance_s7354",
+          "field": "safe_advance"
+        }
+      ],
+      "saved_result": false,
+      "checkpoint_status": "DEPENDENCY_NOT_ACCEPTED",
+      "current": false
+    },
+    {
+      "id": "ordinary_v18_rgbd_visual_prealign_dock_s7351",
+      "stage": "dock",
+      "requires_acceptance": [],
+      "saved_result": true,
+      "checkpoint_status": "PHYSICAL_PROTECTION_STOP",
+      "current": false
+    },
+    {
+      "id": "ordinary_v19_rgbd_dock_retracted_elbow_s7351",
+      "stage": "dock",
+      "requires_acceptance": [],
+      "saved_result": true,
+      "checkpoint_status": "TASK_INCOMPLETE",
+      "current": false
+    },
+    {
+      "id": "ordinary_v20_40cm_reference_empty_advance_s7356",
+      "stage": "empty_protected_advance",
+      "requires_acceptance": [],
+      "saved_result": true,
+      "checkpoint_status": "PHYSICAL_PROTECTION_STOP",
+      "current": false
+    },
+    {
+      "id": "ordinary_v20_40cm_reference_short_pass_s7356",
+      "stage": "pass",
+      "requires_acceptance": [
+        {
+          "id": "ordinary_v20_40cm_reference_empty_advance_s7356",
+          "field": "safe_advance"
+        }
+      ],
+      "saved_result": false,
+      "checkpoint_status": "DEPENDENCY_NOT_ACCEPTED",
+      "current": false
+    },
+    {
+      "id": "ordinary_v20_rgbd_dock_independent_s7357",
+      "stage": "dock",
+      "requires_acceptance": [
+        {
+          "id": "ordinary_v19_rgbd_dock_retracted_elbow_s7351",
+          "field": "docking"
+        }
+      ],
+      "saved_result": false,
+      "checkpoint_status": "DEPENDENCY_NOT_ACCEPTED",
+      "current": false
+    },
+    {
+      "id": "ordinary_v21_rgbd_stop_reacquire_dock_s7351",
+      "stage": "dock",
+      "requires_acceptance": [],
+      "saved_result": true,
+      "checkpoint_status": "PHYSICAL_PROTECTION_STOP",
+      "current": false
     }
   ],
-  "resume_command": "/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python /home/ivy/curtein/round4070-g-5090/scripts/round4070_g/run_sim5090_ordinary_skills_queue.py --manifest /home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v13.json --recover",
+  "resume_command": "/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python /home/ivy/curtein/round4070-g-5090/scripts/round4070_g/run_sim5090_ordinary_skills_queue.py --manifest /home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v21.json --recover",
   "automatic_certification": false,
   "new_labels": false,
   "precision_note": "毫米为保存仿真状态的计算单位；微米级数值回位不代表传感器或硬件精度。",
@@ -1639,6 +1941,14 @@
   "config_backup": {
     "directory": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1",
     "files": [
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/normal_gait_adaptation_v1.json",
+        "sha256": "0a9d03c77f50ca36dcaacc030581026b184727f284afad71b2b0655bbafa6a6d"
+      },
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/normal_gait_curriculum_v1.json",
+        "sha256": "df4f73f5304657fb08c5fa37e709e40cc95d1077bac34397d0b0f1e223f5aa58"
+      },
       {
         "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_T1_long_center_protocol_v1.json",
         "sha256": "7f1a9080189dcb348be666ba18f623ce68940ccae0954e8337e3bd82a7e3b358"
@@ -1680,6 +1990,10 @@
         "sha256": "348b90f62950a8246794b54a64a48fc8ee30faab47d16c87ac38883f160431f0"
       },
       {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_normal_gait_request_v14.json",
+        "sha256": "83c3b71719fc8bc8f982ed0be12fabb1a56c368a1eeab2fbc57453aa8ea3c385"
+      },
+      {
         "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_overnight_tasks_request_v1.json",
         "sha256": "974373e927bad8d0e5e243ccebf52d2efeba860b43be139dde031c1334499a55"
       },
@@ -1704,8 +2018,56 @@
         "sha256": "5f0497645976ca5dcabe56d29f1b73b9fe541734048ed76e9aaf5864804a80fc"
       },
       {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_protocol_v14_normal_locomotion.json",
+        "sha256": "816355b18b1e49c6f9da2cc4336dee9d1fa0a895d1d800184bf5c021fed5836b"
+      },
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_protocol_v15_qdot_probe.json",
+        "sha256": "fc9ce04e82e85e82ee148bf875f618eb2f5f99e901ebdf9a47a95535f38da444"
+      },
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_protocol_v15_rgbd_normal.json",
+        "sha256": "70e2979e02c58f8b3a41b122286c434a0cab3e969ce1b2a6b6526b6ac915cb2f"
+      },
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_protocol_v15_short_pass.json",
+        "sha256": "b87b5bc7b454def3b13f25e725c56b33d496c6122f05099cada098345b50a75f"
+      },
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_protocol_v16_rgbd_retracted_walk.json",
+        "sha256": "6e8e88c0f362e3c27218be2235cd6a4a6507ee48be550af9de63d4ea8dcd77d5"
+      },
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_protocol_v16_short_known_free_pass.json",
+        "sha256": "70c9d08243d9e382093c35e75215bf27f98c60cfede636415b20b6ef33c7b77c"
+      },
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_protocol_v17_nearfield_normal_gait.json",
+        "sha256": "eb911d82d1425b0f6975dd5201e80ca2b4d904444f46e85dc862871d9b8e22aa"
+      },
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_protocol_v17_rgbd_heading.json",
+        "sha256": "f0198f981135fe1f479d9352340571658c8ec7255d1e77c52c5acdae69a6bf94"
+      },
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_protocol_v18_rgbd_prealign.json",
+        "sha256": "185e6a0f445d74ccd18ecbf057930fa4b70f3e0df52651694955354e34c1991d"
+      },
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_protocol_v19_retracted_elbow_dock.json",
+        "sha256": "e58fa96fbc2b3acd24ea3a66d0c4c0c232e58cfc37601b3f351cd42c4ab3ad51"
+      },
+      {
         "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_protocol_v2.json",
         "sha256": "6c06ad2abe4ba06ab3e1105cddc8616b43d62db11a6be773ac0b0b82dc7d4e53"
+      },
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_protocol_v20_40cm_known_free_advance.json",
+        "sha256": "91ccefe34e0cc4f3275aa86e799306d221910b598c25f57db2ead567efee6859"
+      },
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_protocol_v21_stationary_visual_reacquire.json",
+        "sha256": "a236591965deb5a33703105172a531a1e2682b73b7fa40ac6b791aff6294951d"
       },
       {
         "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_protocol_v3_bent_approach.json",
@@ -1760,6 +2122,34 @@
         "sha256": "ff7a75af72ad527f1caa7b293e3de19a0fd80bfdf35fa66b2d3e9ca83deb8acb"
       },
       {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_rolling_request_v15.json",
+        "sha256": "e097589ec5e60ab15950e406a61940627d3aebfb7fd34cdf78b46581a3401bee"
+      },
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_rolling_request_v16.json",
+        "sha256": "eafe59accedf8cd78d8f920ce6e7aeeabc619d2094a8e073cf794b8bf127cf92"
+      },
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_rolling_request_v17.json",
+        "sha256": "7953236c76410e976248f943d013de2468f255284b735c26e642fd70e8f5e7a3"
+      },
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_rolling_request_v18.json",
+        "sha256": "d22dd8cd1c6c03fa23ad5c75cf93604484112b091c28e15c11e4fe3bf126ee91"
+      },
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_rolling_request_v19.json",
+        "sha256": "90798e538710bbbbe017c96b18b0a2f2fd1e8e9271a049afcb52b8f6f3cbd777"
+      },
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_rolling_request_v20.json",
+        "sha256": "fc51363cfeeda243419d6361352878e35649debade0e373bb876ba2472fba75e"
+      },
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_rolling_request_v21.json",
+        "sha256": "c050d57118bbf3a952f38f43b815987d427648032d8792a34b26ad3e76258b61"
+      },
+      {
         "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_short_waist_diagnostic_v1.json",
         "sha256": "e37a651417ca6aadf36672e2e9b8c2a750aad855449388023d86d1964edb3411"
       },
@@ -1778,6 +2168,38 @@
       {
         "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_skill_queue_v13.json",
         "sha256": "f5c2143c3d57f777b1f9247a4b77dd157fa668918d0defeeedf326d4e0fecac3"
+      },
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_skill_queue_v14.json",
+        "sha256": "c2cecb9fb6bcd76c32dc23442744fa3ecc25eabf8379584f52b2b89385473be2"
+      },
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_skill_queue_v15.json",
+        "sha256": "c68ff92f8b160d6ff258fd86962f97dd32cf42fff54fb4922c7b890db4f0205e"
+      },
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_skill_queue_v16.json",
+        "sha256": "c10191b05c7196f83c4e75a60f91e7799c28446dba5cce9886d94d899a8f5847"
+      },
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_skill_queue_v17.json",
+        "sha256": "cd8112aa8b8c5f8ba3cdb624281d7057724ca90f0e229856b171a4951183612c"
+      },
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_skill_queue_v18.json",
+        "sha256": "43f5a2ad179311fab087fec32ab4eeb4f850b698f44f977860f85850aa75a323"
+      },
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_skill_queue_v19.json",
+        "sha256": "7009fb2f80af8880cc36986f6d34a8c7c37d21176cbc2acfa0fabb8674315760"
+      },
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_skill_queue_v20.json",
+        "sha256": "fb6a5ccc10a121dbd6c47a02eac2eb65b333ef6f56fb3631af3f9e8b1a6a17a2"
+      },
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_skill_queue_v21.json",
+        "sha256": "cdaf0ba2f194da3e95ecc9a7e69512a8ecf32784e9012e64db18f97960354429"
       },
       {
         "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_skill_queue_v5.json",
@@ -1840,12 +2262,20 @@
         "sha256": "5151e592ea89fbfc96fd3939e5cff5e1b424223c30e2256b55e4bdd36c002978"
       },
       {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/sim5090-normal-gait-training.service",
+        "sha256": "b986f35ac9f61d552305220ba057746f14cd4a3794ca067a79526e793606f671"
+      },
+      {
+        "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/sim5090-ordinary-rolling.service",
+        "sha256": "d98d5372e05445c9f4cab4ae150affc1a11dcd508bcef5dc5556be581cd817bf"
+      },
+      {
         "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/sim5090-ordinary-skills-night.service",
         "sha256": "1fa8c5e54f874769caf4495c6e6edb5122373e06064c12117eefd2e7615afb17"
       },
       {
         "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/sim5090-ordinary-supervision.service",
-        "sha256": "69445d231244d07c3b470b391fbb08ba2e5a35d369a2cac107450342322d0a92"
+        "sha256": "f799d020cca71cfaa571b8762f60b110427da02159f4456cc7a0e590e2cb8c9e"
       }
     ]
   },
@@ -1856,7 +2286,9 @@
     "side",
     "pass",
     "ordinary_probe",
-    "empty_protected_advance"
+    "empty_protected_advance",
+    "locomotion",
+    "workflow"
   ],
   "runs": [
     {
@@ -3895,6 +4327,2798 @@
       }
     },
     {
+      "id": "ordinary_v14_normal_gait_sequence_s7350",
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v14_normal_gait_sequence_s7350",
+      "stage": "locomotion",
+      "ordinary_test": "locomotion",
+      "foundation_contact": "empty",
+      "seed": 7350,
+      "result_sha256": "1942360b47b6ba247701a29c799531be2602cc2555c93028cb2fe1a395f94cc1",
+      "native_steps": 10024,
+      "phase": "complete",
+      "checkpoint_status": "TASK_INCOMPLETE",
+      "physical_error": null,
+      "technical_error": null,
+      "result_technical_error": null,
+      "failures": [],
+      "technical_error_source": null,
+      "worker_reported_max_depth_cm": null,
+      "checkpoint_reason": "ACCEPTANCE_NOT_MET: locomotion",
+      "native_status": "COMPLETED",
+      "native_resources": {
+        "gpu_mib": 4015,
+        "rss_mib": 3750.1796875,
+        "available_ram_mib": 32330.5703125,
+        "disk_gib": 870.2575912475586
+      },
+      "actual_PPO_updates": 0,
+      "worker_reported_acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false,
+        "locomotion": false
+      },
+      "certification_assigned": false,
+      "worker_reported_motion_quality": false,
+      "acceptance_basis": "Saved worker fields only; legacy reach/full_return does not establish motion_quality",
+      "new_labels_assigned": false,
+      "cohort_completed": true,
+      "metrics": null,
+      "control_observations": {
+        "source_file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v14_normal_gait_sequence_s7350/ordinary_commands.json",
+        "sha256": "219b0b92100044e7332e3a26c0ca98f1cc42fcd7d3a98adbd18f1347f13719f1",
+        "command_rows": 2507,
+        "motion_rows_with_governor_scale": 0,
+        "motion_governor_scale_min": null,
+        "motion_governor_scale_max": null,
+        "motion_governor_below_one_count": 0,
+        "governor_interpretation": "Assess recorded activation separately from task acceptance",
+        "stop_info": {},
+        "stop_command_odom_heading_rad": null,
+        "approach_body_command_min": null,
+        "approach_body_command_max": null,
+        "max_abs_body_command_after_stop": null,
+        "final_body_command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "terminal_event": {
+          "time_s": 50.1,
+          "previous": "normal_stand",
+          "phase": "complete",
+          "reason": "NORMAL_MOVEMENT_AND_SETTLED_STOP_SEQUENCE_FINISHED",
+          "odometry": [
+            [
+              0.9865311456973994,
+              -0.1635735264917955,
+              0.0,
+              0.08470937443846091
+            ],
+            [
+              0.16357352649179688,
+              0.9865311456974064,
+              0.0,
+              -0.099097924160611
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "filtered_velocity": [
+            0.0004191196429509734,
+            -0.00015381455621384484
+          ],
+          "vision_gap_each_m": null
+        }
+      },
+      "integrity": {
+        "valid": true,
+        "samples": 10024,
+        "physics_hz": 200,
+        "interval_check": "PASS",
+        "first_time_s": 0.005,
+        "last_time_s": 50.120000000000005,
+        "chunks": [
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v14_normal_gait_sequence_s7350/proprio_200hz/chunk_00000.npz",
+            "sha256": "4dcfc8d637103e4f52e89829daa3a77adca51905400e2af9c110188343002bfb",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v14_normal_gait_sequence_s7350/proprio_200hz/chunk_00001.npz",
+            "sha256": "15a52ccc36d4d11e2b9e8e6040728abb80ff10a19876d03c0837d6c5dbdcdf9e",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v14_normal_gait_sequence_s7350/proprio_200hz/chunk_00002.npz",
+            "sha256": "d36d417ba97b3559ebffe1f6089ab830eb7b932bb1b542ad10938fe43ba875b4",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v14_normal_gait_sequence_s7350/proprio_200hz/chunk_00003.npz",
+            "sha256": "15ff12f1af382e7500536b89171e57b84f70eff8479e0c610ac78142db056eda",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v14_normal_gait_sequence_s7350/proprio_200hz/chunk_00004.npz",
+            "sha256": "8b756acdef752d5d39f6ff0720cb9fbbd09edb9dfe978a14fc21fd015bb939de",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v14_normal_gait_sequence_s7350/proprio_200hz/chunk_00005.npz",
+            "sha256": "7c433f7760adf04e94f5256cc3c561d08b38fbfc0211a920340785e93886724a",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v14_normal_gait_sequence_s7350/proprio_200hz/chunk_00006.npz",
+            "sha256": "a6d06096cb72b8472d7e5507806aa2020eaf36498d8946fb586a5ab5b6999c56",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v14_normal_gait_sequence_s7350/proprio_200hz/chunk_00007.npz",
+            "sha256": "909bdc9eea0b8ef855b156fc33755177cf24145187e64503a52bc211f9865249",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v14_normal_gait_sequence_s7350/proprio_200hz/chunk_00008.npz",
+            "sha256": "939f69337ba8b199f63dca043f16cd3a050f38741fd245205aae2aac52822a8f",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v14_normal_gait_sequence_s7350/proprio_200hz/chunk_00009.npz",
+            "sha256": "d769a9517f82c18297273be9869afec5ae8fb769c1142bb832f372e6ae5d24fd",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v14_normal_gait_sequence_s7350/proprio_200hz/chunk_00010.npz",
+            "sha256": "cfa360855a9e7131ed7b4f187d0a99590d0a0bfcb3c30a571140537eb9db67ac",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v14_normal_gait_sequence_s7350/proprio_200hz/chunk_00011.npz",
+            "sha256": "89030a6c05fe3fa3cc5b7328299b93f8ae4de4831d9227d498a7531e37296bf0",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v14_normal_gait_sequence_s7350/proprio_200hz/chunk_00012.npz",
+            "sha256": "0a02ab7c2a6a5b634fe384fdcca29d21f2b0f51608c3653c999c6c7f1e9cb492",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v14_normal_gait_sequence_s7350/proprio_200hz/chunk_00013.npz",
+            "sha256": "b0870cef0ec2935b2c0478cc4a159b76cd878d966c44894eb3bdbe96632a3faf",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v14_normal_gait_sequence_s7350/proprio_200hz/chunk_00014.npz",
+            "sha256": "d3cc238aed57defa04d6f5b94bda707782dd205bdd0010c1ba3e918584cb9365",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v14_normal_gait_sequence_s7350/proprio_200hz/chunk_00015.npz",
+            "sha256": "e67a7566ec716e36835997374818386ff867df4866297a5a24dadf16e4fc0861",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v14_normal_gait_sequence_s7350/proprio_200hz/chunk_00016.npz",
+            "sha256": "f179c7d65e77c233d3afbc4561a5473c5bfe99249e738f8779fd471e70e1e6d3",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v14_normal_gait_sequence_s7350/proprio_200hz/chunk_00017.npz",
+            "sha256": "3843c1795e0314776403bf566ec75e3f18e65558b1cadd7ca4f63ce26502996a",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v14_normal_gait_sequence_s7350/proprio_200hz/chunk_00018.npz",
+            "sha256": "825e132e6a0520e495c93f5eec1e5bab68b84a8a5e0446c129dac501e864a4ce",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v14_normal_gait_sequence_s7350/proprio_200hz/chunk_00019.npz",
+            "sha256": "65595d38ad072671df13bf43d5db73e6a65376114e5668bb659356afa1f8de4c",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v14_normal_gait_sequence_s7350/proprio_200hz/chunk_00020.npz",
+            "sha256": "0f858dc3654ff8b7bef4026cbc6d1b6895d2837e066bcf1ca67f7ed85cbd0d93",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v14_normal_gait_sequence_s7350/proprio_200hz/chunk_00021.npz",
+            "sha256": "6f6eafd2c0899b49a0f920b892c1d78abec87311bcb0840018d08608d8396479",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v14_normal_gait_sequence_s7350/proprio_200hz/chunk_00022.npz",
+            "sha256": "0790a30d6270f3fa6ab6bc76f80ec3ea66fd7b28742f9334d27201b27716a2c7",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v14_normal_gait_sequence_s7350/proprio_200hz/chunk_00023.npz",
+            "sha256": "c0f08d8bcfe26e03d8bf67d8a617e36f598c33fe44385a1405a66fcbd6681d53",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v14_normal_gait_sequence_s7350/proprio_200hz/chunk_00024.npz",
+            "sha256": "fb8f86e5a5a6e2c9a5e5374194aad027c8fa5b145f4e920369fd426039c2ce3f",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v14_normal_gait_sequence_s7350/proprio_200hz/chunk_00025.npz",
+            "sha256": "b60295b1f76676aca5c4994405b731c084b3031b10c9fda8852aabfaa8a39b98",
+            "samples": 24
+          }
+        ],
+        "trace_sha256": "6ff638a54dfa4c899549cc94d114f143eeefebcc0ff9d37399366885e1882a84",
+        "trace_matches_raw_step_time_root": true
+      },
+      "metric_disposition": "CENSORED_NO_EXTEND; no recorded extension or independent return measurement"
+    },
+    {
+      "id": "ordinary_v15_instant_surface_probe_s7341",
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341",
+      "stage": "ordinary_probe",
+      "ordinary_test": "reach",
+      "foundation_contact": "normal",
+      "seed": 7341,
+      "result_sha256": "b0a053a83db9586b79252ebfef4eaba94155399c287cfc0658e51aca57041de6",
+      "native_steps": 11200,
+      "phase": "complete",
+      "checkpoint_status": "COMPLETED",
+      "physical_error": null,
+      "technical_error": null,
+      "result_technical_error": null,
+      "failures": [],
+      "technical_error_source": null,
+      "worker_reported_max_depth_cm": [
+        9.825855493545532,
+        11.607027053833008
+      ],
+      "checkpoint_reason": null,
+      "native_status": "COMPLETED",
+      "native_resources": {
+        "gpu_mib": 4889,
+        "rss_mib": 3824.3046875,
+        "available_ram_mib": 32142.59375,
+        "disk_gib": 869.8633689880371
+      },
+      "actual_PPO_updates": 0,
+      "worker_reported_acceptance": {
+        "motion_quality": true,
+        "full_return": true,
+        "reach": true,
+        "ordinary_probe": true,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "certification_assigned": false,
+      "worker_reported_motion_quality": true,
+      "acceptance_basis": "Saved worker fields only; legacy reach/full_return does not establish motion_quality",
+      "new_labels_assigned": false,
+      "cohort_completed": true,
+      "metrics": {
+        "motion_origin_s": 14.0,
+        "initial_tip_world_m": [
+          [
+            0.6021117562055588,
+            0.23756754733622074,
+            1.0831783670186996
+          ],
+          [
+            0.6174989324808121,
+            -0.14082164905965328,
+            1.0886724752187729
+          ]
+        ],
+        "extension_world_travel_mm": [
+          216.14682734012604,
+          218.57136666774747
+        ],
+        "hand_height_span_mm": [
+          30.786396026611328,
+          35.409568786621094
+        ],
+        "pelvis_xyz_span_mm": [
+          26.628822088241577,
+          7.92619027197361,
+          6.802022457122803
+        ],
+        "pd_tracking_rms_each_arm_rad": [
+          0.03568658605217934,
+          0.037609778344631195
+        ],
+        "return_3d_mm": [
+          0.2619848165265763,
+          0.3012124889919541
+        ],
+        "return_orientation_world_deg": [
+          0.007814695267738859,
+          0.0100687317584619
+        ],
+        "return_orientation_torso_deg": [
+          0.006397126131747653,
+          0.008353479453051475
+        ],
+        "body_indices": [
+          37,
+          38
+        ],
+        "final_mean_window_samples": 100,
+        "max_depth_behind_initial_plane_cm": [
+          9.825855493545532,
+          11.607027053833008
+        ],
+        "phases": {
+          "extend": {
+            "time_s": [
+              14.005,
+              32.0
+            ],
+            "tip_delta_xyz_mm": [
+              [
+                215.13914489746094,
+                16.167253494262695,
+                23.032188415527344
+              ],
+              [
+                217.51487731933594,
+                -3.4949631690979004,
+                12.774229049682617
+              ]
+            ]
+          },
+          "hold": {
+            "time_s": [
+              32.005,
+              34.0
+            ],
+            "tip_delta_xyz_mm": [
+              [
+                -1.0797381401062012,
+                -1.5276074409484863,
+                -2.704620361328125
+              ],
+              [
+                -1.047968864440918,
+                -1.4283061027526855,
+                -5.4035186767578125
+              ]
+            ]
+          },
+          "retract": {
+            "time_s": [
+              34.005,
+              51.980000000000004
+            ],
+            "tip_delta_xyz_mm": [
+              [
+                -214.27517700195312,
+                -14.764174461364746,
+                -20.24388313293457
+              ],
+              [
+                -216.68743896484375,
+                4.7767014503479,
+                -7.310628890991211
+              ]
+            ]
+          },
+          "final_settle": {
+            "time_s": [
+              51.985,
+              55.980000000000004
+            ],
+            "tip_delta_xyz_mm": [
+              [
+                -0.05227327346801758,
+                0.0702589750289917,
+                -0.05066394805908203
+              ],
+              [
+                -0.07778406143188477,
+                0.07684528827667236,
+                -0.017642974853515625
+              ]
+            ]
+          }
+        },
+        "initial_plane_world_x_m": 0.7200000286102295,
+        "max_wrist_rotation_from_initial_deg": [
+          47.997225621520414,
+          56.12565848997217
+        ],
+        "return_last_sample_3d_mm": [
+          0.26205156526370876,
+          0.30063381124328553
+        ],
+        "worker_reported_return_mm": [
+          0.2621186140459031,
+          0.3015344846062362
+        ],
+        "return_difference_from_worker_mm": [
+          -0.00013379751932679484,
+          -0.0003219956142821445
+        ]
+      },
+      "control_observations": {
+        "source_file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/ordinary_commands.json",
+        "sha256": "b5cd0a0489c1f4556dfdb70b3e047511da10785cd38a26e5984ee2877502c20c",
+        "command_rows": 2801,
+        "motion_rows_with_governor_scale": 2099,
+        "motion_governor_scale_min": 1.0,
+        "motion_governor_scale_max": 1.0,
+        "motion_governor_below_one_count": 0,
+        "governor_interpretation": "No recorded governor intervention; no admittance/governor benefit demonstrated",
+        "stop_info": {},
+        "stop_command_odom_heading_rad": null,
+        "approach_body_command_min": null,
+        "approach_body_command_max": null,
+        "max_abs_body_command_after_stop": null,
+        "final_body_command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "terminal_event": {
+          "time_s": 55.980000000000004,
+          "previous": "final_settle",
+          "phase": "complete",
+          "reason": "COMMANDED_FULL_REFERENCE_RETURN_FINISHED",
+          "odometry": [
+            [
+              0.9990131538269059,
+              -0.04441529557219362,
+              0.0,
+              -0.00881713996476869
+            ],
+            [
+              0.044415295572194015,
+              0.9990131538269368,
+              0.0,
+              0.012578679133623956
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "filtered_velocity": [
+            6.152004792249542e-07,
+            -8.868420276212431e-07
+          ],
+          "vision_gap_each_m": null
+        }
+      },
+      "integrity": {
+        "valid": true,
+        "samples": 11200,
+        "physics_hz": 200,
+        "interval_check": "PASS",
+        "first_time_s": 0.005,
+        "last_time_s": 56.0,
+        "chunks": [
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/proprio_200hz/chunk_00000.npz",
+            "sha256": "b8539efd666bb78f2a70141c26d80560d72d07f6f81ad65f66f7aada04feb07e",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/proprio_200hz/chunk_00001.npz",
+            "sha256": "9e3e7f479a447f247419a8ed211f352611c060abac1ba192ebc77c7147578ea1",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/proprio_200hz/chunk_00002.npz",
+            "sha256": "6c9b0050879ce5bc7567e1af9ecff0fd0fbf97ad7d22a5e7d4f6bf79feb38006",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/proprio_200hz/chunk_00003.npz",
+            "sha256": "26384b8ac6ace7e24eabd9914628bb77a0868334828e250bcb3a82ce9ff8b6e3",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/proprio_200hz/chunk_00004.npz",
+            "sha256": "c9161626984182067813b682f70157747210bb597ea754934a8a1cae5b4862cd",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/proprio_200hz/chunk_00005.npz",
+            "sha256": "e0be593fbfbe044566ada205f2524113d5de0a42ec64e864311a6a8b0364796a",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/proprio_200hz/chunk_00006.npz",
+            "sha256": "c84e47c690c5e76c1735685a87d3ccd392519640b0db77e30143f94a7245bd88",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/proprio_200hz/chunk_00007.npz",
+            "sha256": "db3d3ff023d6f05da6f46348f3fa42f085ff9da749b316ade38a3483ceb45e10",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/proprio_200hz/chunk_00008.npz",
+            "sha256": "fe27fb2b8724ea58c2b3484c303c9286921acba1a3c5c6edc706a7c1ac16805d",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/proprio_200hz/chunk_00009.npz",
+            "sha256": "9ed2f015cf1af94f8785a862372c3c1dc2566f612db1a8ec0a6bb7359e7ee885",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/proprio_200hz/chunk_00010.npz",
+            "sha256": "77b7260561afa4999c76aa5d41d353206ccda62aa71ec90d0ad3b12bd2227986",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/proprio_200hz/chunk_00011.npz",
+            "sha256": "e01c3db893bce5d15aa90ff57816614c2cb3ef3ac0ff909d3de8fe43fc547a3c",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/proprio_200hz/chunk_00012.npz",
+            "sha256": "c2fec083c6c1bc1e5e9fa50b443a8ca093d9039cfce34cdfef7afd6834acdd90",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/proprio_200hz/chunk_00013.npz",
+            "sha256": "48ad561b0b8bef086140c1cd4053050d468924d02f32b16236a3e3d1f70a74ea",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/proprio_200hz/chunk_00014.npz",
+            "sha256": "d2456556783d25b7eb717f3798bd58de71bccca1025f52903f42a4c01186e214",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/proprio_200hz/chunk_00015.npz",
+            "sha256": "612ae72c19be8639b9fb779f145b0c72a7deeecf20b73c6838a64f30e3700ee9",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/proprio_200hz/chunk_00016.npz",
+            "sha256": "1f6ec302f080463784aada2c8577e193baa4e7bc6c6f82f6e84666b3476700ea",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/proprio_200hz/chunk_00017.npz",
+            "sha256": "9eb937e11a11d4d9002c2572a3414786e8ae2d1a05687512994ad3ae29db16b3",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/proprio_200hz/chunk_00018.npz",
+            "sha256": "846f8cfc3de1c61a122fc0c2aef4d6122e48c748022661eec34ae67ad52a1da0",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/proprio_200hz/chunk_00019.npz",
+            "sha256": "6da8f944556715c0eecc1c530a693fa6d10d5a7df6dc0846b5ce75599d80ba08",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/proprio_200hz/chunk_00020.npz",
+            "sha256": "10d1ab348f40cf18b6165ed1c2773acb2ca405a1d9ef72e495c791de9ea21eb4",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/proprio_200hz/chunk_00021.npz",
+            "sha256": "e7dd2a8705e7c1c283dee07c90e94fa5c4b8ffcc990ffe30c853ac874f33f0d1",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/proprio_200hz/chunk_00022.npz",
+            "sha256": "170acffdf1b4b171ce3d4cfc847a74976c6318452e6fa8536cfdaade2006ce44",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/proprio_200hz/chunk_00023.npz",
+            "sha256": "624a5c3c3a1117f1737f6aaf2d16a1f55aaa589428835afdc169dd4b7c86c232",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/proprio_200hz/chunk_00024.npz",
+            "sha256": "015b397e273d128aa207224c4d59334449428543c5d5c99a215d86e8616f7aee",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/proprio_200hz/chunk_00025.npz",
+            "sha256": "4900e42241a4dd52725a01cc0129c4b2ce8eeec04b61300d57eba43846f7cc19",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/proprio_200hz/chunk_00026.npz",
+            "sha256": "6a257a7e6634e7590608dcb5a53942edf9f25615f1116779b0533b8a460717a5",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/proprio_200hz/chunk_00027.npz",
+            "sha256": "ccd984487fbfe75cf9ee73501617fd1b5248a712a99b1d24832b6c7f6ce2b81e",
+            "samples": 400
+          }
+        ],
+        "trace_sha256": "37ea06cfc53e17a355b04ef341624665ca631b73feffa73f1286e2d1ba24a428",
+        "trace_matches_raw_step_time_root": true
+      },
+      "cloth": {
+        "available": true,
+        "usable": true,
+        "baseline_time_s": 14.0,
+        "baseline_age_from_14_s": 0.0,
+        "frame_count": 200,
+        "matched_frames": 560,
+        "unmatched_frames": 0,
+        "extend_hold_time_s": [
+          14.1,
+          34.0
+        ],
+        "max_node_displacement_mm": 139.49472619002455,
+        "max_abs_node_xyz_displacement_mm": [
+          139.245867729187,
+          51.980435848236084,
+          15.346579253673553
+        ],
+        "final_mean_node_delta_xyz_mm": [
+          51.475544842806734,
+          0.3347898442222107,
+          3.2251571570381974
+        ],
+        "final_node_displacement_p95_mm": 114.29643957996703,
+        "nearest_actual_tip_to_node_mm": [
+          23.674962798481356,
+          24.370409773739073
+        ],
+        "nearest_sampled_native_hand_vertex_to_node_mm": [
+          21.460828840403703,
+          22.624982242025567
+        ],
+        "distance_definition": "Discrete recorded node/hand-point distances; not continuous mesh separation or contact detection",
+        "interpretation": "Gravity sag, body motion and contact may all deform cloth; deformation/proximity alone does not establish contact or traversability",
+        "source_file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_instant_surface_probe_s7341/cloth_states.npz",
+        "sha256": "ac704e4507e0a63df4246661b9f5e8c8e23751d1f5d836aabcdcc3708fb15d36"
+      }
+    },
+    {
+      "id": "ordinary_v15_rgbd_normal_dock_s7351",
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_rgbd_normal_dock_s7351",
+      "stage": "dock",
+      "ordinary_test": "dock",
+      "foundation_contact": "normal",
+      "seed": 7351,
+      "result_sha256": "53dde73b966889e3969cfb3c4e66d2ef736f7d55d49c11e615623409f8271207",
+      "native_steps": 4659,
+      "phase": "normal_approach",
+      "checkpoint_status": "PHYSICAL_PROTECTION_STOP",
+      "physical_error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "technical_error": null,
+      "result_technical_error": null,
+      "failures": [
+        {
+          "env": 0,
+          "policy_steps": 1165,
+          "time_s": 23.299999237060547,
+          "height": 0.75,
+          "pitch": -0.15000000596046448,
+          "pitch_right": -0.15000000596046448,
+          "planned_reach_pitch": -1.0,
+          "technical_failure": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+          "completed_motion_program": false,
+          "final_root": [
+            0.20137831568717957,
+            -0.18899813294410706,
+            0.7438535094261169
+          ],
+          "lateral_error_m": 0.18899813294410706
+        }
+      ],
+      "technical_error_source": null,
+      "worker_reported_max_depth_cm": null,
+      "checkpoint_reason": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "native_status": "TECHNICAL_STOP",
+      "native_resources": {
+        "gpu_mib": 12372,
+        "rss_mib": 7797.85546875,
+        "available_ram_mib": 29171.73046875,
+        "disk_gib": 870.232536315918
+      },
+      "actual_PPO_updates": 0,
+      "worker_reported_acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "certification_assigned": false,
+      "worker_reported_motion_quality": false,
+      "acceptance_basis": "Saved worker fields only; legacy reach/full_return does not establish motion_quality",
+      "new_labels_assigned": false,
+      "cohort_completed": false,
+      "metrics": null,
+      "control_observations": {
+        "source_file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_rgbd_normal_dock_s7351/ordinary_commands.json",
+        "sha256": "3cb937f62362e8f2b15a154a814f74dd00a69601edd5ef881e7165a439bcf509",
+        "command_rows": 1165,
+        "motion_rows_with_governor_scale": 0,
+        "motion_governor_scale_min": null,
+        "motion_governor_scale_max": null,
+        "motion_governor_below_one_count": 0,
+        "governor_interpretation": "Assess recorded activation separately from task acceptance",
+        "stop_info": {},
+        "stop_command_odom_heading_rad": null,
+        "approach_body_command_min": null,
+        "approach_body_command_max": null,
+        "max_abs_body_command_after_stop": null,
+        "final_body_command": [
+          0.25,
+          -0.019008839962861773,
+          -0.02626071999412213
+        ],
+        "terminal_event": {
+          "time_s": 18.0,
+          "previous": "normal_tap",
+          "phase": "normal_approach",
+          "reason": "NORMAL_TRAINING_RANGE_COMMAND",
+          "odometry": [
+            [
+              0.9985925767290121,
+              -0.05303645634562126,
+              0.0,
+              0.04596050230305698
+            ],
+            [
+              0.05303645634562145,
+              0.9985925767290186,
+              0.0,
+              -0.013200946475695672
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "filtered_velocity": [
+            -0.041214398759805544,
+            0.01312773569216283
+          ],
+          "vision_gap_each_m": [
+            1.298499754408955,
+            1.3231693843167924
+          ]
+        }
+      },
+      "integrity": {
+        "valid": true,
+        "samples": 4659,
+        "physics_hz": 200,
+        "interval_check": "PASS",
+        "first_time_s": 0.005,
+        "last_time_s": 23.295,
+        "chunks": [
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_rgbd_normal_dock_s7351/proprio_200hz/chunk_00000.npz",
+            "sha256": "a5a95b087fda64a680848df2cfc686646a4a3f9942fbc64cf6d38e1a42dc9a6c",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_rgbd_normal_dock_s7351/proprio_200hz/chunk_00001.npz",
+            "sha256": "cada3a75f40ac35d77569d52db5fbc4b4acf3388cf1ba33eeb765f0854192f01",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_rgbd_normal_dock_s7351/proprio_200hz/chunk_00002.npz",
+            "sha256": "a95013aa6c15bf1a93d592cf469b4646ab7b106d9eb4999814e58bb2d752fb99",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_rgbd_normal_dock_s7351/proprio_200hz/chunk_00003.npz",
+            "sha256": "eccd4de323f5c6680f22076a9e2fdf01329fd11c97b5e71147902c34cd26a519",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_rgbd_normal_dock_s7351/proprio_200hz/chunk_00004.npz",
+            "sha256": "84c12860760d88f864d1e2d0270aa35e624a0787c7318c9999333ca4d534184a",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_rgbd_normal_dock_s7351/proprio_200hz/chunk_00005.npz",
+            "sha256": "d494ba1f1bf56db04e8d1297b095ad6643bfc99663b61f1b890ba5de4c5cfe0f",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_rgbd_normal_dock_s7351/proprio_200hz/chunk_00006.npz",
+            "sha256": "523472b779bff078e8708a5c1311fbff4a8afae7393a3f71ddf49dc8950a8cbc",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_rgbd_normal_dock_s7351/proprio_200hz/chunk_00007.npz",
+            "sha256": "3cfd612cea640a2c8a1937d44bcaa8d75038367e3c11cbeaaa6067bc88670185",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_rgbd_normal_dock_s7351/proprio_200hz/chunk_00008.npz",
+            "sha256": "142eb0b3443bd04377154e537e8b8352a0f8f1406956e7e35569512d4f51fa4f",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_rgbd_normal_dock_s7351/proprio_200hz/chunk_00009.npz",
+            "sha256": "4d030107fbf0e901dcea406cbbc02888ebda681bdf2186c7f70a8b55d42a34f4",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_rgbd_normal_dock_s7351/proprio_200hz/chunk_00010.npz",
+            "sha256": "27d9d61a3b9cce871b75269891c9743808c0ab26f093ce5d4c4d03e2b9d502f7",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_rgbd_normal_dock_s7351/proprio_200hz/chunk_00011.npz",
+            "sha256": "c1a5e3260f7e123d9d8226953efb7be654252ae33efbfbf897a7fd93bccd12fa",
+            "samples": 259
+          }
+        ],
+        "trace_sha256": "d046a3f00c7e5028e38a7451cfa6835ac05d35585a228b519a8660b9fa5bf10d",
+        "trace_matches_raw_step_time_root": true
+      },
+      "metric_disposition": "CENSORED_NO_EXTEND; no recorded extension or independent return measurement"
+    },
+    {
+      "id": "ordinary_v15_short_right_normal_pass_s7352",
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_short_right_normal_pass_s7352",
+      "stage": "pass",
+      "ordinary_test": "pass",
+      "foundation_contact": "normal",
+      "seed": 7352,
+      "result_sha256": "6e2eb93e58135821d1a35de1916d1c7ef4d6c6e45d64ea066f01c24bde8f8d9e",
+      "native_steps": 3387,
+      "phase": "extend",
+      "checkpoint_status": "PHYSICAL_PROTECTION_STOP",
+      "physical_error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "technical_error": null,
+      "result_technical_error": null,
+      "failures": [
+        {
+          "env": 0,
+          "policy_steps": 847,
+          "time_s": 16.940000534057617,
+          "height": 0.7699999809265137,
+          "pitch": -0.05000000074505806,
+          "pitch_right": -0.3895845115184784,
+          "planned_reach_pitch": -1.0,
+          "technical_failure": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+          "completed_motion_program": false,
+          "final_root": [
+            0.23873835802078247,
+            -0.13894519209861755,
+            0.7359560132026672
+          ],
+          "lateral_error_m": 0.13894519209861755
+        }
+      ],
+      "technical_error_source": null,
+      "worker_reported_max_depth_cm": [
+        -0.3256797790527344,
+        -1.4377892017364502
+      ],
+      "checkpoint_reason": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "native_status": "TECHNICAL_STOP",
+      "native_resources": {
+        "gpu_mib": 4889,
+        "rss_mib": 3773.86328125,
+        "available_ram_mib": 32075.984375,
+        "disk_gib": 869.8342971801758
+      },
+      "actual_PPO_updates": 0,
+      "worker_reported_acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "certification_assigned": false,
+      "worker_reported_motion_quality": false,
+      "acceptance_basis": "Saved worker fields only; legacy reach/full_return does not establish motion_quality",
+      "new_labels_assigned": false,
+      "cohort_completed": false,
+      "metrics": {
+        "motion_origin_s": 14.0,
+        "initial_tip_world_m": [
+          [
+            0.6556479692459106,
+            -0.017438486237078905,
+            0.6481959643959999
+          ],
+          [
+            0.6156979531049729,
+            -0.3529703439772129,
+            0.648963825404644
+          ]
+        ],
+        "extension_world_travel_mm": [
+          61.095261573791525,
+          89.92418348789211
+        ],
+        "hand_height_span_mm": [
+          301.8813781738281,
+          392.83953857421875
+        ],
+        "pelvis_xyz_span_mm": [
+          85.31546592712402,
+          22.007733583450317,
+          13.446688652038574
+        ],
+        "pd_tracking_rms_each_arm_rad": [
+          0.0449884794652462,
+          0.04483378306031227
+        ],
+        "return_3d_mm": null,
+        "return_orientation_world_deg": null,
+        "return_orientation_torso_deg": null,
+        "body_indices": [
+          37,
+          38
+        ],
+        "final_mean_window_samples": 0,
+        "max_depth_behind_initial_plane_cm": [
+          -0.3256797790527344,
+          -1.4377892017364502
+        ],
+        "phases": {
+          "extend": {
+            "time_s": [
+              14.005,
+              16.935
+            ],
+            "tip_delta_xyz_mm": [
+              [
+                -20.353078842163086,
+                115.48558807373047,
+                301.8813781738281
+              ],
+              [
+                -41.06354522705078,
+                -35.347015380859375,
+                392.83953857421875
+              ]
+            ]
+          }
+        },
+        "initial_plane_world_x_m": 0.7200000286102295,
+        "max_wrist_rotation_from_initial_deg": [
+          63.598441405387284,
+          76.49159639694193
+        ]
+      },
+      "control_observations": {
+        "source_file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_short_right_normal_pass_s7352/ordinary_commands.json",
+        "sha256": "572206390bd516a79011a0b311c9e8299e6a9c56b7b98906108a030d5388d7dc",
+        "command_rows": 847,
+        "motion_rows_with_governor_scale": 147,
+        "motion_governor_scale_min": 0.0,
+        "motion_governor_scale_max": 1.0,
+        "motion_governor_below_one_count": 143,
+        "governor_interpretation": "Assess recorded activation separately from task acceptance",
+        "stop_info": {},
+        "stop_command_odom_heading_rad": null,
+        "approach_body_command_min": null,
+        "approach_body_command_max": null,
+        "max_abs_body_command_after_stop": null,
+        "final_body_command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "terminal_event": {
+          "time_s": 14.0,
+          "previous": "settle",
+          "phase": "extend",
+          "reason": "PREDEFINED_TASK_EXTEND_HOLD_FULL_RETURN",
+          "odometry": [
+            [
+              0.9999452716974576,
+              -0.01046200792814943,
+              0.0,
+              0.004099161148953138
+            ],
+            [
+              0.010462007928149464,
+              0.9999452716974607,
+              0.0,
+              0.002803070702307794
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "filtered_velocity": [
+            3.1547531213751995e-06,
+            0.00013068738593542497
+          ],
+          "vision_gap_each_m": null
+        }
+      },
+      "integrity": {
+        "valid": true,
+        "samples": 3387,
+        "physics_hz": 200,
+        "interval_check": "PASS",
+        "first_time_s": 0.005,
+        "last_time_s": 16.935,
+        "chunks": [
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_short_right_normal_pass_s7352/proprio_200hz/chunk_00000.npz",
+            "sha256": "87a000c65e7fb57264d5913fd577bc8b97cfe8e89cee0fa007d3e72daf57b9b1",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_short_right_normal_pass_s7352/proprio_200hz/chunk_00001.npz",
+            "sha256": "504623935dc2326cb69c274443d72a4eb62cf79dc436dc86928d7909513b01b7",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_short_right_normal_pass_s7352/proprio_200hz/chunk_00002.npz",
+            "sha256": "058ef90784dff2c623687507e144c4bbfe2dea2af87b32cf0aa776328eb869b5",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_short_right_normal_pass_s7352/proprio_200hz/chunk_00003.npz",
+            "sha256": "659e998a3fd4fcb821f89e3b3329c31a2de34f5c399a993da692da944c895e95",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_short_right_normal_pass_s7352/proprio_200hz/chunk_00004.npz",
+            "sha256": "6fe6a7fd54b9a39210b09485ab90ed9dba7e0cc9ca3ac063a74e23758ce9e15b",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_short_right_normal_pass_s7352/proprio_200hz/chunk_00005.npz",
+            "sha256": "4b5d0c6a1f10175cfc5b5fec856a0dcd1901a715ad26c6a2efeeee2f2773bb46",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_short_right_normal_pass_s7352/proprio_200hz/chunk_00006.npz",
+            "sha256": "9d7c576c647baa4592e3aeb6a2b6f597e96689cfc41e8a6f969a3877d91feea1",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_short_right_normal_pass_s7352/proprio_200hz/chunk_00007.npz",
+            "sha256": "72113323c1aef88f86f8c181d6a5bd84a6d53b759f259383edd1251099298e78",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_short_right_normal_pass_s7352/proprio_200hz/chunk_00008.npz",
+            "sha256": "6a3a4a383147317972d29885360575c2ff449534654675c8593b8557fd9c39e2",
+            "samples": 187
+          }
+        ],
+        "trace_sha256": "941c1cafcd86760cc602037b20059e27cb215814a318a36a3b983a3c076f36ac",
+        "trace_matches_raw_step_time_root": true
+      },
+      "cloth": {
+        "available": true,
+        "usable": true,
+        "baseline_time_s": 14.0,
+        "baseline_age_from_14_s": 0.0,
+        "frame_count": 29,
+        "matched_frames": 169,
+        "unmatched_frames": 0,
+        "extend_hold_time_s": [
+          14.1,
+          16.9
+        ],
+        "max_node_displacement_mm": 3.8134641542853336,
+        "max_abs_node_xyz_displacement_mm": [
+          3.8085579872131348,
+          0.46002864837646484,
+          0.15032291412353516
+        ],
+        "final_mean_node_delta_xyz_mm": [
+          -0.04058792477562314,
+          -0.023139935597425523,
+          0.00648362295968192
+        ],
+        "final_node_displacement_p95_mm": 1.7146869330467995,
+        "nearest_actual_tip_to_node_mm": [
+          45.28626203010121,
+          37.29769986959797
+        ],
+        "nearest_sampled_native_hand_vertex_to_node_mm": [
+          28.106749285648785,
+          25.35369476166192
+        ],
+        "distance_definition": "Discrete recorded node/hand-point distances; not continuous mesh separation or contact detection",
+        "interpretation": "Gravity sag, body motion and contact may all deform cloth; deformation/proximity alone does not establish contact or traversability",
+        "source_file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v15_short_right_normal_pass_s7352/cloth_states.npz",
+        "sha256": "54a6a91f1c8c46e9f66882eb079dd1f5160d27073ea59ac0092a307f26245c0c"
+      }
+    },
+    {
+      "id": "ordinary_v16_rgbd_retracted_dock_s7351",
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351",
+      "stage": "dock",
+      "ordinary_test": "dock",
+      "foundation_contact": "normal",
+      "seed": 7351,
+      "result_sha256": "1ef7cf446e5ace9ed8beef0a5fee02cdf952d37b82d646269844963541fa6a1a",
+      "native_steps": 15812,
+      "phase": "complete",
+      "checkpoint_status": "TASK_INCOMPLETE",
+      "physical_error": null,
+      "technical_error": null,
+      "result_technical_error": null,
+      "failures": [],
+      "technical_error_source": null,
+      "worker_reported_max_depth_cm": [
+        1.1434316635131836,
+        12.36722469329834
+      ],
+      "checkpoint_reason": "ACCEPTANCE_NOT_MET: docking",
+      "native_status": "COMPLETED",
+      "native_resources": {
+        "gpu_mib": 12370,
+        "rss_mib": 7941.86328125,
+        "available_ram_mib": 29084.01953125,
+        "disk_gib": 869.8161964416504
+      },
+      "actual_PPO_updates": 0,
+      "worker_reported_acceptance": {
+        "motion_quality": true,
+        "full_return": true,
+        "reach": true,
+        "ordinary_probe": false,
+        "approach_stop": true,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "certification_assigned": false,
+      "worker_reported_motion_quality": true,
+      "acceptance_basis": "Saved worker fields only; legacy reach/full_return does not establish motion_quality",
+      "new_labels_assigned": false,
+      "cohort_completed": true,
+      "metrics": {
+        "motion_origin_s": 37.04,
+        "initial_tip_world_m": [
+          [
+            0.5056491804122925,
+            0.18571238562464715,
+            1.085387247800827
+          ],
+          [
+            0.6225277918577194,
+            -0.17527434624731542,
+            1.091735206246376
+          ]
+        ],
+        "extension_world_travel_mm": [
+          225.78516483306888,
+          221.14448368549344
+        ],
+        "hand_height_span_mm": [
+          14.565229415893555,
+          26.40366554260254
+        ],
+        "pelvis_xyz_span_mm": [
+          16.660481691360474,
+          14.206811785697937,
+          5.569875240325928
+        ],
+        "pd_tracking_rms_each_arm_rad": [
+          0.03906714916229248,
+          0.03929058834910393
+        ],
+        "return_3d_mm": [
+          0.004061548976488688,
+          0.004035421900647558
+        ],
+        "return_orientation_world_deg": [
+          0.0004315248875971149,
+          0.0005219700040109542
+        ],
+        "return_orientation_torso_deg": [
+          6.814684413464271e-05,
+          0.0001338260259139626
+        ],
+        "body_indices": [
+          37,
+          38
+        ],
+        "final_mean_window_samples": 100,
+        "max_depth_behind_initial_plane_cm": [
+          1.1434316635131836,
+          12.36722469329834
+        ],
+        "phases": {
+          "extend": {
+            "time_s": [
+              37.045,
+              55.06
+            ],
+            "tip_delta_xyz_mm": [
+              [
+                221.9130401611328,
+                53.2853889465332,
+                11.441349983215332
+              ],
+              [
+                218.49053955078125,
+                30.75212287902832,
+                -3.3452510833740234
+              ]
+            ]
+          },
+          "hold": {
+            "time_s": [
+              55.065,
+              57.06
+            ],
+            "tip_delta_xyz_mm": [
+              [
+                3.625631332397461,
+                -1.6395747661590576,
+                0.038623809814453125
+              ],
+              [
+                2.4983882904052734,
+                -0.4667937755584717,
+                -0.34797191619873047
+              ]
+            ]
+          },
+          "retract": {
+            "time_s": [
+              57.065,
+              75.04
+            ],
+            "tip_delta_xyz_mm": [
+              [
+                -225.49879455566406,
+                -51.697628021240234,
+                -11.435270309448242
+              ],
+              [
+                -220.92478942871094,
+                -30.345142364501953,
+                3.7050247192382812
+              ]
+            ]
+          },
+          "final_settle": {
+            "time_s": [
+              75.045,
+              79.04
+            ],
+            "tip_delta_xyz_mm": [
+              [
+                -0.06699562072753906,
+                0.05672872066497803,
+                -0.039577484130859375
+              ],
+              [
+                -0.08744001388549805,
+                0.056862831115722656,
+                -0.007033348083496094
+              ]
+            ]
+          }
+        },
+        "initial_plane_world_x_m": 0.7200000286102295,
+        "max_wrist_rotation_from_initial_deg": [
+          49.22017477477899,
+          57.672263212132144
+        ],
+        "return_last_sample_3d_mm": [
+          0.0026886699638971564,
+          0.0031194941958953633
+        ],
+        "worker_reported_return_mm": [
+          0.0037146655813558027,
+          0.0041220232560590375
+        ],
+        "return_difference_from_worker_mm": [
+          0.0003468833951328857,
+          -8.660135541147928e-05
+        ]
+      },
+      "control_observations": {
+        "source_file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/ordinary_commands.json",
+        "sha256": "d507c63510bb3cb5617d91174cd512bb5e4b3448b482a2e5a1c1d361b14124ec",
+        "command_rows": 3954,
+        "motion_rows_with_governor_scale": 2100,
+        "motion_governor_scale_min": 1.0,
+        "motion_governor_scale_max": 1.0,
+        "motion_governor_below_one_count": 0,
+        "governor_interpretation": "No recorded governor intervention; no admittance/governor benefit demonstrated",
+        "stop_info": {
+          "stop_command_time_s": 24.080000000000002,
+          "stop_command_odom": [
+            [
+              0.9805307813117569,
+              -0.1963654422247959,
+              0.0,
+              1.4375010255528038
+            ],
+            [
+              0.19636544222479785,
+              0.9805307813117633,
+              0.0,
+              0.07711607550747301
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "visual_body_gap_at_stop_m": 0.47302668545854243,
+          "stopped_sim_time_s": 27.04,
+          "stopped_odom": [
+            [
+              0.9597385593304044,
+              -0.2808948161401154,
+              0.0,
+              1.4781323939723459
+            ],
+            [
+              0.28089481614011735,
+              0.9597385593304105,
+              0.0,
+              0.06654852041966909
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "stop_command_odom_heading_rad": 0.19764981065687298,
+        "approach_body_command_min": null,
+        "approach_body_command_max": null,
+        "max_abs_body_command_after_stop": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "final_body_command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "terminal_event": {
+          "time_s": 79.04,
+          "previous": "final_settle",
+          "phase": "complete",
+          "reason": "COMMANDED_FULL_REFERENCE_RETURN_FINISHED",
+          "odometry": [
+            [
+              0.9512230324997983,
+              -0.30850403958762956,
+              0.0,
+              1.4686630725823393
+            ],
+            [
+              0.3085040395876281,
+              0.9512230324997987,
+              0.0,
+              0.07625318107303626
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "filtered_velocity": [
+            3.7983511017026624e-06,
+            9.614997170950597e-07
+          ],
+          "vision_gap_each_m": [
+            0.05585293303269757,
+            -0.015105876031716538
+          ]
+        },
+        "stop_tail_window_s": 0.5,
+        "stop_tail_max_root_linear_speed_mps": 0.07764815295434767,
+        "stop_tail_max_abs_root_yaw_rate_radps": 0.09632182866334915
+      },
+      "integrity": {
+        "valid": true,
+        "samples": 15812,
+        "physics_hz": 200,
+        "interval_check": "PASS",
+        "first_time_s": 0.005,
+        "last_time_s": 79.06,
+        "chunks": [
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00000.npz",
+            "sha256": "67c3e8b544c60022c0999a95c93e91eb0e5efd36e8564adeec24fea5b89e8b9c",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00001.npz",
+            "sha256": "43daab4b44d1339f585bf7e6ce09a6ca1d87e4d0103b2332fce9a2ca2ea498bc",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00002.npz",
+            "sha256": "b568150d86b5940887e13b0b005f0d7cd489dcb067b19a61b1fa210fd3ba6b6a",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00003.npz",
+            "sha256": "541f96b9ef259631d949556aeb9017706dc5881009996881d06d06facabea444",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00004.npz",
+            "sha256": "7fade138338010cbf5f63a2c3e3404a680018ced6e4e544489543a5be547643c",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00005.npz",
+            "sha256": "72c0a7ce0638a43ee5b6f839b35cd4ece03186f00f5f056c26127fd49ec61b74",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00006.npz",
+            "sha256": "a8c248d618c18705dca4e5f3a94471af62f3b869f8b17475f30c49f801deb3b4",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00007.npz",
+            "sha256": "d41856ecf0dea8fc53acb851d584aca848ae74412fd6bf7afb68da276e1d821c",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00008.npz",
+            "sha256": "3f3eec45b67c1a628ddcb1db143dd8271db101c1f5f536546a9376d4ed1cd866",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00009.npz",
+            "sha256": "3df02548c70f7bd621e13040570188f59ffc13f40904c16c2a17066c791a4d72",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00010.npz",
+            "sha256": "df8a333dc5f23eb307b853c8e4f749935b28f1fc0d386815779f9702b66e2911",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00011.npz",
+            "sha256": "60ab5fe76331283114fdf1fc42af71aa4e144b685446fc46747d1bc099aecf81",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00012.npz",
+            "sha256": "a472ac854e0599c3772e4abc47e6a4de9e1537d345def450d0ffa7a1e034db6f",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00013.npz",
+            "sha256": "0f8d7add847696a8ea39e4f6f1aa77d1c96a49fbe619a5e42ee0329c4c9ef9b1",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00014.npz",
+            "sha256": "246bafbbf9c3a6a3017b8829b9a4010713d52dc77f4cfa546b41b702f8c49ccf",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00015.npz",
+            "sha256": "c9ca76278129e4e0b4f6038120e9abd195e66672179f0f9de66f143ef3a81d18",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00016.npz",
+            "sha256": "a8e85c1687e2cc6185e30389093953cf742bad899e56509716650353213c74e3",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00017.npz",
+            "sha256": "6c9593b168712903eb0cf62eb73252e2d20b7e5c1c2033cadd0fb1323f157c76",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00018.npz",
+            "sha256": "6b0724b97684b37e815849f613da1135121c25cf227fd5d1d86bf00b5ff2ada6",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00019.npz",
+            "sha256": "68963722cd152ed1b53502999ab22ac36f8b442ea31c46db0591434751a91d70",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00020.npz",
+            "sha256": "3b8ce770d5917f2e127886613248dbdd3eb41c79581909c6a36993d181badc2a",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00021.npz",
+            "sha256": "6b0e5a9cc91f79010f375433b2621dcd6eec4882ce863b202dc09ffd00cc3cc4",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00022.npz",
+            "sha256": "e9a028b8b2f6ebcab5b29e32e3fcba8e356136ad337643f26111ed7b811e07a9",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00023.npz",
+            "sha256": "70db9434cb76fc1ea307db21620e5fcb66d90d2fd636f1efc6d76acdd764293f",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00024.npz",
+            "sha256": "31cd3edccadcb983ed414a6e6093660c7edede7751641f9fd69cabd0c6107f5a",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00025.npz",
+            "sha256": "0887b665b43d29a18004ee350787b77ce86a1224a91e8bd0e6c64dd9896ba1e2",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00026.npz",
+            "sha256": "a0ac0382c307bc1a9bdf8c81b38dff22ff9ff42ea557cd68e3229a0b0c86293e",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00027.npz",
+            "sha256": "2ec0000acb057c2159267b03b3c4ff1fdd92433de27e144aa2e957038089ea92",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00028.npz",
+            "sha256": "a9c42562cd1c49b66dabdd86f13fe3eb4aafa97ed78591cfabdad2adde1041a7",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00029.npz",
+            "sha256": "844eada6c4541f2a9f7187db5e228e0369a6f26c6f23acc05bd2a26545ab0c0a",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00030.npz",
+            "sha256": "58f25481eec1c2601c236fbb2f18a32d34bb7c46560414e6d436477ee2634d18",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00031.npz",
+            "sha256": "b1616a89d25cb8d63a349b7b7ae12f4ccf59156b3fac4bc6a2a4177835c8ae00",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00032.npz",
+            "sha256": "264d45df6cf93fef23ff7a985e219b26350619506032cf168973242184771f60",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00033.npz",
+            "sha256": "a77da6b2421bc7302f797ee88fa986d9638cde102db20241e733493909089469",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00034.npz",
+            "sha256": "8f4d3c3a0c54f5a2002deb692502103bf2c205e12e5a7a38aec8b2e79ab0ad95",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00035.npz",
+            "sha256": "60a3af0fab07a9f78c15c563b225eb16f073c5ee9584c7f2af0f66dbc7995cff",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00036.npz",
+            "sha256": "6db60534ebdc02b147f211bc995c34db0a73480455fcf1077cbd0c745ebf2ddf",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00037.npz",
+            "sha256": "677dafc4c804eb1086c494af1e4a05814bf37a0c8ed54dfcd8f630223392857c",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00038.npz",
+            "sha256": "cc9b8e31101e249350f69ce3ac41ed3044d52ff245313856e86eb5a5421c22db",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/proprio_200hz/chunk_00039.npz",
+            "sha256": "3f39ba2f2747bb82e4ee9567f9eb3caddc8f648d1144afdb7d2fa19fd4e60743",
+            "samples": 212
+          }
+        ],
+        "trace_sha256": "f2abfc88f0e89a0bab8bd772b51b49c016d4716f1824d16b8e15a7cd411358c6",
+        "trace_matches_raw_step_time_root": true
+      },
+      "cloth": {
+        "available": true,
+        "usable": true,
+        "baseline_time_s": 14.0,
+        "baseline_age_from_14_s": 0.0,
+        "frame_count": 200,
+        "matched_frames": 790,
+        "unmatched_frames": 0,
+        "extend_hold_time_s": [
+          37.1,
+          57.0
+        ],
+        "max_node_displacement_mm": 155.9020386350958,
+        "max_abs_node_xyz_displacement_mm": [
+          153.5915732383728,
+          75.05738735198975,
+          15.64827561378479
+        ],
+        "final_mean_node_delta_xyz_mm": [
+          42.698453122919254,
+          2.3982882236861274,
+          -2.6171830702911727
+        ],
+        "final_node_displacement_p95_mm": 136.3646887927599,
+        "nearest_actual_tip_to_node_mm": [
+          29.42647836452092,
+          28.544305407289688
+        ],
+        "nearest_sampled_native_hand_vertex_to_node_mm": [
+          25.41735447286045,
+          20.799734051814003
+        ],
+        "distance_definition": "Discrete recorded node/hand-point distances; not continuous mesh separation or contact detection",
+        "interpretation": "Gravity sag, body motion and contact may all deform cloth; deformation/proximity alone does not establish contact or traversability",
+        "source_file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_rgbd_retracted_dock_s7351/cloth_states.npz",
+        "sha256": "372a304689c64af6d3b3e81757181212091a951cc79e8e2cd73fccec245bbf31"
+      }
+    },
+    {
+      "id": "ordinary_v16_short_right_direct_pass_s7352",
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_short_right_direct_pass_s7352",
+      "stage": "pass",
+      "ordinary_test": "pass",
+      "foundation_contact": "normal",
+      "seed": 7352,
+      "result_sha256": "745cf09dceed29ebcb26bb15eedb55a25e713f370661a78214d6347801fba4df",
+      "native_steps": 5468,
+      "phase": "normal_pass_advance",
+      "checkpoint_status": "PHYSICAL_PROTECTION_STOP",
+      "physical_error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "technical_error": null,
+      "result_technical_error": null,
+      "failures": [
+        {
+          "env": 0,
+          "policy_steps": 1367,
+          "time_s": 27.34000015258789,
+          "height": 0.75,
+          "pitch": -0.05000000074505806,
+          "pitch_right": -0.37630051374435425,
+          "planned_reach_pitch": -1.0,
+          "technical_failure": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+          "completed_motion_program": false,
+          "final_root": [
+            0.2362036556005478,
+            -0.21655982732772827,
+            0.7461373805999756
+          ],
+          "lateral_error_m": 0.21655982732772827
+        }
+      ],
+      "technical_error_source": null,
+      "worker_reported_max_depth_cm": null,
+      "checkpoint_reason": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "native_status": "TECHNICAL_STOP",
+      "native_resources": {
+        "gpu_mib": 4889,
+        "rss_mib": 3754.375,
+        "available_ram_mib": 32122.40625,
+        "disk_gib": 867.7022132873535
+      },
+      "actual_PPO_updates": 0,
+      "worker_reported_acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "certification_assigned": false,
+      "worker_reported_motion_quality": false,
+      "acceptance_basis": "Saved worker fields only; legacy reach/full_return does not establish motion_quality",
+      "new_labels_assigned": false,
+      "cohort_completed": false,
+      "metrics": null,
+      "control_observations": {
+        "source_file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_short_right_direct_pass_s7352/ordinary_commands.json",
+        "sha256": "2021f8975e897e897493e55b82ec45c8328af5fce77ce134c11dd7fea7fb3ea7",
+        "command_rows": 1367,
+        "motion_rows_with_governor_scale": 0,
+        "motion_governor_scale_min": null,
+        "motion_governor_scale_max": null,
+        "motion_governor_below_one_count": 0,
+        "governor_interpretation": "Assess recorded activation separately from task acceptance",
+        "stop_info": {},
+        "stop_command_odom_heading_rad": null,
+        "approach_body_command_min": null,
+        "approach_body_command_max": null,
+        "max_abs_body_command_after_stop": null,
+        "final_body_command": [
+          0.22,
+          0.0,
+          -0.2
+        ],
+        "terminal_event": {
+          "time_s": 25.0,
+          "previous": "normal_pass_tap",
+          "phase": "normal_pass_advance",
+          "reason": "PROTECTIVE_BENT_ELBOWS_NORMAL_WALK",
+          "odometry": [
+            [
+              0.9838479565040644,
+              -0.17900614090787798,
+              0.0,
+              0.017200905389846113
+            ],
+            [
+              0.17900614090788147,
+              0.9838479565040853,
+              0.0,
+              -0.013704191225694277
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "filtered_velocity": [
+            -0.02092518447631446,
+            0.019902314266947604
+          ],
+          "vision_gap_each_m": null
+        }
+      },
+      "integrity": {
+        "valid": true,
+        "samples": 5468,
+        "physics_hz": 200,
+        "interval_check": "PASS",
+        "first_time_s": 0.005,
+        "last_time_s": 27.34,
+        "chunks": [
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_short_right_direct_pass_s7352/proprio_200hz/chunk_00000.npz",
+            "sha256": "959e891f8c8c34d25c058243618616cd761d834d9d05d74723a60e35b6d23d74",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_short_right_direct_pass_s7352/proprio_200hz/chunk_00001.npz",
+            "sha256": "d8ef7354589a86311a5dcb2bed0fc9afb29af14819076a10a095b4310617a9a5",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_short_right_direct_pass_s7352/proprio_200hz/chunk_00002.npz",
+            "sha256": "1a701f9bff5829aaa4d9256eb975c02d71155a8ae1813a7c36cf490494f316f6",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_short_right_direct_pass_s7352/proprio_200hz/chunk_00003.npz",
+            "sha256": "dfad4eed4eb4c19b689a0d6a09a1a6fa2e48e796a5bf0f43bd42dbd48ebcc2ba",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_short_right_direct_pass_s7352/proprio_200hz/chunk_00004.npz",
+            "sha256": "d4ffe5ef72c86ad26b25814b0771eab1993bbedd744415bc9cbbfc2593ccf9f3",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_short_right_direct_pass_s7352/proprio_200hz/chunk_00005.npz",
+            "sha256": "74300663e236e44b6f08eb588f8473c6915d6903b1e2056c724ac12942853472",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_short_right_direct_pass_s7352/proprio_200hz/chunk_00006.npz",
+            "sha256": "3315374673bebc449965205afb9e21da6d86a666ce6134ebbcd3fd77e3a85699",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_short_right_direct_pass_s7352/proprio_200hz/chunk_00007.npz",
+            "sha256": "72d1ffd0c0b2f7a69d40c198277065f80caafcd05d2d9a0d4ab56a9b39760c13",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_short_right_direct_pass_s7352/proprio_200hz/chunk_00008.npz",
+            "sha256": "730ed58f08bd8234978e382f1aa1b15736c3a9cb5b84df25d3cf35b931699861",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_short_right_direct_pass_s7352/proprio_200hz/chunk_00009.npz",
+            "sha256": "f0dad194be29e5cb058d58a24b82b2de7f757a4879e3f468e0b21e076bc76487",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_short_right_direct_pass_s7352/proprio_200hz/chunk_00010.npz",
+            "sha256": "ed22bd594a6f69c12f11999241564472ce6c996cb99fe64b96f0efa3da68b14b",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_short_right_direct_pass_s7352/proprio_200hz/chunk_00011.npz",
+            "sha256": "ae068c4ffd3766aa4ca93e8f38d2c9c74f65b5ab6471d03cdc07bb3247dbf35c",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_short_right_direct_pass_s7352/proprio_200hz/chunk_00012.npz",
+            "sha256": "fa511b5a8540a64fd37df0658683474421ba6a47196f1d30e3db8960a2bce7c7",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v16_short_right_direct_pass_s7352/proprio_200hz/chunk_00013.npz",
+            "sha256": "6f06b86e79415d0398fd57c8352ec6f999d2475d77361947929fb1265b0d6a53",
+            "samples": 268
+          }
+        ],
+        "trace_sha256": "57679795793e98060b17bf33f9680eb7897232184d32fa8dcae02b194bee9751",
+        "trace_matches_raw_step_time_root": true
+      },
+      "metric_disposition": "CENSORED_NO_EXTEND; no recorded extension or independent return measurement"
+    },
+    {
+      "id": "ordinary_v17_empty_nearfield_advance_s7354",
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_empty_nearfield_advance_s7354",
+      "stage": "empty_protected_advance",
+      "ordinary_test": "pass",
+      "foundation_contact": "empty",
+      "seed": 7354,
+      "result_sha256": "bea59c4961ff3f8471962abdebbf051d2e2511a20775461ec12cab6ee7242f3e",
+      "native_steps": 5663,
+      "phase": "normal_pass_advance",
+      "checkpoint_status": "PHYSICAL_PROTECTION_STOP",
+      "physical_error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "technical_error": null,
+      "result_technical_error": null,
+      "failures": [
+        {
+          "env": 0,
+          "policy_steps": 1416,
+          "time_s": 28.31999969482422,
+          "height": 0.75,
+          "pitch": -0.05000000074505806,
+          "pitch_right": -0.37630051374435425,
+          "planned_reach_pitch": -1.0,
+          "technical_failure": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+          "completed_motion_program": false,
+          "final_root": [
+            0.26018694043159485,
+            -0.2648918330669403,
+            0.7477008700370789
+          ],
+          "lateral_error_m": 0.2648918330669403
+        }
+      ],
+      "technical_error_source": null,
+      "worker_reported_max_depth_cm": null,
+      "checkpoint_reason": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "native_status": "TECHNICAL_STOP",
+      "native_resources": {
+        "gpu_mib": 4015,
+        "rss_mib": 3717.1796875,
+        "available_ram_mib": 32156.8203125,
+        "disk_gib": 866.9252014160156
+      },
+      "actual_PPO_updates": 0,
+      "worker_reported_acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false,
+        "safe_advance": false
+      },
+      "certification_assigned": false,
+      "worker_reported_motion_quality": false,
+      "acceptance_basis": "Saved worker fields only; legacy reach/full_return does not establish motion_quality",
+      "new_labels_assigned": false,
+      "cohort_completed": false,
+      "metrics": null,
+      "control_observations": {
+        "source_file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_empty_nearfield_advance_s7354/ordinary_commands.json",
+        "sha256": "90572e1e49e027f6ede9144294dba72150324e5cece0374a06fdc2d9e2632073",
+        "command_rows": 1416,
+        "motion_rows_with_governor_scale": 0,
+        "motion_governor_scale_min": null,
+        "motion_governor_scale_max": null,
+        "motion_governor_below_one_count": 0,
+        "governor_interpretation": "Assess recorded activation separately from task acceptance",
+        "stop_info": {},
+        "stop_command_odom_heading_rad": null,
+        "approach_body_command_min": null,
+        "approach_body_command_max": null,
+        "max_abs_body_command_after_stop": null,
+        "final_body_command": [
+          0.18,
+          0.0,
+          -0.19719160358992605
+        ],
+        "terminal_event": {
+          "time_s": 25.0,
+          "previous": "normal_pass_tap",
+          "phase": "normal_pass_advance",
+          "reason": "PROTECTIVE_BENT_ELBOWS_NORMAL_WALK",
+          "odometry": [
+            [
+              0.9823723187297931,
+              -0.18693482124368327,
+              0.0,
+              0.01840894333603115
+            ],
+            [
+              0.18693482124368585,
+              0.9823723187298089,
+              0.0,
+              -0.01530505739771479
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "filtered_velocity": [
+            -0.018326200888234816,
+            0.019781772729934817
+          ],
+          "vision_gap_each_m": null
+        }
+      },
+      "integrity": {
+        "valid": true,
+        "samples": 5663,
+        "physics_hz": 200,
+        "interval_check": "PASS",
+        "first_time_s": 0.005,
+        "last_time_s": 28.315,
+        "chunks": [
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_empty_nearfield_advance_s7354/proprio_200hz/chunk_00000.npz",
+            "sha256": "c5337fefe5525f16924baeba818dbbbfe7ea763d7075172e44b2378e5677574b",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_empty_nearfield_advance_s7354/proprio_200hz/chunk_00001.npz",
+            "sha256": "5fd4cf426a69ec0238bb19c09aff2f89429993391cbe13753ce3b2b1e266fd97",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_empty_nearfield_advance_s7354/proprio_200hz/chunk_00002.npz",
+            "sha256": "19f00d51e6ee7b5cc4996f61e6aa8d01ef663a95bd466d337a6302a3221b891c",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_empty_nearfield_advance_s7354/proprio_200hz/chunk_00003.npz",
+            "sha256": "457a8cf73c2311efb82a9b9b73fffb43d9dd441002766571daec219124b6983c",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_empty_nearfield_advance_s7354/proprio_200hz/chunk_00004.npz",
+            "sha256": "95c50649f9f1b371cb16ffd863d86ea191b8701335b08c665099c5d6cc2b2946",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_empty_nearfield_advance_s7354/proprio_200hz/chunk_00005.npz",
+            "sha256": "20cbc7f137bc4b084bca7772c562d0d6e0917f3d627e650394ecc8aa669de375",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_empty_nearfield_advance_s7354/proprio_200hz/chunk_00006.npz",
+            "sha256": "4f89b9c5f3c7f2d658b9b8f7782d7d541a1a0fb6f993bcdaf8c6cf1e72432109",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_empty_nearfield_advance_s7354/proprio_200hz/chunk_00007.npz",
+            "sha256": "277307da8c6a2109d0c518f5c91e2ab0e7228acbdf0cf779501ff60ff91545ba",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_empty_nearfield_advance_s7354/proprio_200hz/chunk_00008.npz",
+            "sha256": "530fb232aec092dd20c2cf1a0c5e2e521e45501070086a267cabf4543ce2d522",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_empty_nearfield_advance_s7354/proprio_200hz/chunk_00009.npz",
+            "sha256": "2f5496a4d467d5800011f3f7e5969339df0fc868400dd2b35509bda38def1064",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_empty_nearfield_advance_s7354/proprio_200hz/chunk_00010.npz",
+            "sha256": "0dc2dcf6c6e0fe03a3a1daaa05f09807cc3176909679b8f993c7cc3f058bfbfa",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_empty_nearfield_advance_s7354/proprio_200hz/chunk_00011.npz",
+            "sha256": "7058236214d3c5d247ef131ef6d3ef5fab20c3a1fcc222ad876c52a16abf4a4b",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_empty_nearfield_advance_s7354/proprio_200hz/chunk_00012.npz",
+            "sha256": "648a7f51c5c8598d2f0918148b2b6ff28cc7827ee34039e1a37314482a4b3e53",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_empty_nearfield_advance_s7354/proprio_200hz/chunk_00013.npz",
+            "sha256": "31f70dd3da31ccc287c8e81a22e2d4ff3b97c3fdb42f35e35026254c81a1b4e7",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_empty_nearfield_advance_s7354/proprio_200hz/chunk_00014.npz",
+            "sha256": "2bf4e4a8998bcc02338722bd4924cf2ddd8895fe874d6266511eaa991d69b7b4",
+            "samples": 63
+          }
+        ],
+        "trace_sha256": "5e4cfd538c4e4686abb5ce082ce049cb67a298a013dab7aeb8c4b1f86ad5bad8",
+        "trace_matches_raw_step_time_root": true
+      },
+      "metric_disposition": "CENSORED_NO_EXTEND; no recorded extension or independent return measurement"
+    },
+    {
+      "id": "ordinary_v17_rgbd_visual_heading_dock_s7351",
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_rgbd_visual_heading_dock_s7351",
+      "stage": "dock",
+      "ordinary_test": "dock",
+      "foundation_contact": "normal",
+      "seed": 7351,
+      "result_sha256": "5aeb39c052127bdaf4d28bed708bf34cda2dd9905bf7a8da7be55f56e976d8d3",
+      "native_steps": 6636,
+      "phase": "aborted",
+      "checkpoint_status": "TASK_INCOMPLETE",
+      "physical_error": null,
+      "technical_error": "VISUAL_HEADING_ALIGNMENT_TIME_BUDGET",
+      "result_technical_error": "VISUAL_HEADING_ALIGNMENT_TIME_BUDGET",
+      "failures": [],
+      "technical_error_source": "ordinary_skill_result.json",
+      "worker_reported_max_depth_cm": null,
+      "checkpoint_reason": "VISUAL_HEADING_ALIGNMENT_TIME_BUDGET",
+      "native_status": "COMPLETED",
+      "native_resources": {
+        "gpu_mib": 12372,
+        "rss_mib": 7871.75390625,
+        "available_ram_mib": 29135.29296875,
+        "disk_gib": 867.6881790161133
+      },
+      "actual_PPO_updates": 0,
+      "worker_reported_acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "certification_assigned": false,
+      "worker_reported_motion_quality": false,
+      "acceptance_basis": "Saved worker fields only; legacy reach/full_return does not establish motion_quality",
+      "new_labels_assigned": false,
+      "cohort_completed": false,
+      "metrics": null,
+      "control_observations": {
+        "source_file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_rgbd_visual_heading_dock_s7351/ordinary_commands.json",
+        "sha256": "45dee49b1924473b554c120ec9005690a5db152b7016f7d17af67b22f0005f8e",
+        "command_rows": 1660,
+        "motion_rows_with_governor_scale": 0,
+        "motion_governor_scale_min": null,
+        "motion_governor_scale_max": null,
+        "motion_governor_below_one_count": 0,
+        "governor_interpretation": "Assess recorded activation separately from task acceptance",
+        "stop_info": {
+          "stop_command_time_s": 24.16,
+          "stop_command_odom": [
+            [
+              0.999212246996572,
+              -0.039684826471031526,
+              0.0,
+              1.4418087570626785
+            ],
+            [
+              0.03968482647103175,
+              0.9992122469965817,
+              0.0,
+              0.13762090145060688
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "visual_body_gap_at_stop_m": 0.4437493864853766
+        },
+        "stop_command_odom_heading_rad": 0.03969525036943663,
+        "approach_body_command_min": null,
+        "approach_body_command_max": null,
+        "max_abs_body_command_after_stop": [
+          0.0,
+          0.0,
+          0.11257985461671763
+        ],
+        "final_body_command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "terminal_event": {
+          "time_s": 33.160000000000004,
+          "previous": "normal_visual_align",
+          "phase": "aborted",
+          "reason": "VISUAL_HEADING_ALIGNMENT_TIME_BUDGET",
+          "odometry": [
+            [
+              0.9998209315608491,
+              -0.018923657489257506,
+              0.0,
+              1.4615121918301281
+            ],
+            [
+              0.018923657489257423,
+              0.9998209315608584,
+              0.0,
+              6.395791625533366e-05
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "filtered_velocity": [
+            -0.044889364151531726,
+            0.03550492728836649
+          ],
+          "vision_gap_each_m": [
+            0.5791453515464895,
+            0.6090892280661926
+          ]
+        }
+      },
+      "integrity": {
+        "valid": true,
+        "samples": 6636,
+        "physics_hz": 200,
+        "interval_check": "PASS",
+        "first_time_s": 0.005,
+        "last_time_s": 33.18,
+        "chunks": [
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_rgbd_visual_heading_dock_s7351/proprio_200hz/chunk_00000.npz",
+            "sha256": "67c3e8b544c60022c0999a95c93e91eb0e5efd36e8564adeec24fea5b89e8b9c",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_rgbd_visual_heading_dock_s7351/proprio_200hz/chunk_00001.npz",
+            "sha256": "43daab4b44d1339f585bf7e6ce09a6ca1d87e4d0103b2332fce9a2ca2ea498bc",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_rgbd_visual_heading_dock_s7351/proprio_200hz/chunk_00002.npz",
+            "sha256": "b568150d86b5940887e13b0b005f0d7cd489dcb067b19a61b1fa210fd3ba6b6a",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_rgbd_visual_heading_dock_s7351/proprio_200hz/chunk_00003.npz",
+            "sha256": "541f96b9ef259631d949556aeb9017706dc5881009996881d06d06facabea444",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_rgbd_visual_heading_dock_s7351/proprio_200hz/chunk_00004.npz",
+            "sha256": "7fade138338010cbf5f63a2c3e3404a680018ced6e4e544489543a5be547643c",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_rgbd_visual_heading_dock_s7351/proprio_200hz/chunk_00005.npz",
+            "sha256": "72c0a7ce0638a43ee5b6f839b35cd4ece03186f00f5f056c26127fd49ec61b74",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_rgbd_visual_heading_dock_s7351/proprio_200hz/chunk_00006.npz",
+            "sha256": "a8c248d618c18705dca4e5f3a94471af62f3b869f8b17475f30c49f801deb3b4",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_rgbd_visual_heading_dock_s7351/proprio_200hz/chunk_00007.npz",
+            "sha256": "d41856ecf0dea8fc53acb851d584aca848ae74412fd6bf7afb68da276e1d821c",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_rgbd_visual_heading_dock_s7351/proprio_200hz/chunk_00008.npz",
+            "sha256": "3f3eec45b67c1a628ddcb1db143dd8271db101c1f5f536546a9376d4ed1cd866",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_rgbd_visual_heading_dock_s7351/proprio_200hz/chunk_00009.npz",
+            "sha256": "36d0f0bd82ce0707e2f161b34c08c2928b5c3a731dd598c7b4356a4c5d2e5808",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_rgbd_visual_heading_dock_s7351/proprio_200hz/chunk_00010.npz",
+            "sha256": "4512623c0abf9e0056b576a1d56a0b4d802e7dec28dcf05872eadf53e0a15e7c",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_rgbd_visual_heading_dock_s7351/proprio_200hz/chunk_00011.npz",
+            "sha256": "13793057f8d175143f9e043535d9cb07ad4c18e0d696d752298f055273004067",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_rgbd_visual_heading_dock_s7351/proprio_200hz/chunk_00012.npz",
+            "sha256": "9f287c729217189eb6925fc795ad19419adbe992f519a9897fcf7d3be9e1c57f",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_rgbd_visual_heading_dock_s7351/proprio_200hz/chunk_00013.npz",
+            "sha256": "676ad8c7311ed9718a577a7bf969018fdcebc046620c429ab08eb85e3608f2d7",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_rgbd_visual_heading_dock_s7351/proprio_200hz/chunk_00014.npz",
+            "sha256": "37608eba6dfa426eaffd89cdb56725044b790ac63996c3ac6262205be0237d79",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_rgbd_visual_heading_dock_s7351/proprio_200hz/chunk_00015.npz",
+            "sha256": "2fdcd75f2c263bb317cff2b3d165217234cbd745cfedc2433e3ef6118ae45e9c",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v17_rgbd_visual_heading_dock_s7351/proprio_200hz/chunk_00016.npz",
+            "sha256": "8c0b8d66a1390058e13c0a4e12d905fa940d60d07be27941607ad0065efe1a94",
+            "samples": 236
+          }
+        ],
+        "trace_sha256": "ebd1646efcdacf4318ddb235a719dbd5539f8b45037f5d2edc1c204e6b2eaa98",
+        "trace_matches_raw_step_time_root": true
+      },
+      "metric_disposition": "CENSORED_NO_EXTEND; no recorded extension or independent return measurement"
+    },
+    {
+      "id": "ordinary_v18_rgbd_visual_prealign_dock_s7351",
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v18_rgbd_visual_prealign_dock_s7351",
+      "stage": "dock",
+      "ordinary_test": "dock",
+      "foundation_contact": "normal",
+      "seed": 7351,
+      "result_sha256": "9ab0cbac99289527fbc4b113c828497ed522ffd7251cff4c42f1ac6d5fcd37b8",
+      "native_steps": 5036,
+      "phase": "normal_brake",
+      "checkpoint_status": "PHYSICAL_PROTECTION_STOP",
+      "physical_error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "technical_error": null,
+      "result_technical_error": null,
+      "failures": [
+        {
+          "env": 0,
+          "policy_steps": 1259,
+          "time_s": 25.18000030517578,
+          "height": 0.75,
+          "pitch": 0.3499999940395355,
+          "pitch_right": 0.3499999940395355,
+          "planned_reach_pitch": -1.0,
+          "technical_failure": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+          "completed_motion_program": false,
+          "final_root": [
+            0.32357051968574524,
+            -0.019207729026675224,
+            0.7407299876213074
+          ],
+          "lateral_error_m": 0.019207729026675224
+        }
+      ],
+      "technical_error_source": null,
+      "worker_reported_max_depth_cm": null,
+      "checkpoint_reason": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "native_status": "TECHNICAL_STOP",
+      "native_resources": {
+        "gpu_mib": 12370,
+        "rss_mib": 7774.03125,
+        "available_ram_mib": 29192.890625,
+        "disk_gib": 866.9116859436035
+      },
+      "actual_PPO_updates": 0,
+      "worker_reported_acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "certification_assigned": false,
+      "worker_reported_motion_quality": false,
+      "acceptance_basis": "Saved worker fields only; legacy reach/full_return does not establish motion_quality",
+      "new_labels_assigned": false,
+      "cohort_completed": false,
+      "metrics": null,
+      "control_observations": {
+        "source_file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v18_rgbd_visual_prealign_dock_s7351/ordinary_commands.json",
+        "sha256": "e2bf34ff291152009873ecfa11ba1f906deefc0ae9bd6dc712b3dd13b9d7e544",
+        "command_rows": 1259,
+        "motion_rows_with_governor_scale": 0,
+        "motion_governor_scale_min": null,
+        "motion_governor_scale_max": null,
+        "motion_governor_below_one_count": 0,
+        "governor_interpretation": "Assess recorded activation separately from task acceptance",
+        "stop_info": {
+          "stop_command_time_s": 24.42,
+          "stop_command_odom": [
+            [
+              0.9983884505786726,
+              0.05674946476484676,
+              0.0,
+              1.4574573249039025
+            ],
+            [
+              -0.05674946476484704,
+              0.9983884505786829,
+              0.0,
+              0.14046437075838197
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "visual_body_gap_at_stop_m": 0.4378899366518236
+        },
+        "stop_command_odom_heading_rad": -0.05677996928527094,
+        "approach_body_command_min": null,
+        "approach_body_command_max": null,
+        "max_abs_body_command_after_stop": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "final_body_command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "terminal_event": {
+          "time_s": 24.42,
+          "previous": "normal_approach",
+          "phase": "normal_brake",
+          "reason": "RGBD_BODY_TARGET_AND_MEASURED_SPEED_BRAKE",
+          "odometry": [
+            [
+              0.9983884505786726,
+              0.05674946476484676,
+              0.0,
+              1.4574573249039025
+            ],
+            [
+              -0.05674946476484704,
+              0.9983884505786829,
+              0.0,
+              0.14046437075838197
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "filtered_velocity": [
+            0.24224338991569294,
+            0.0294240908059098
+          ],
+          "vision_gap_each_m": [
+            0.2412453732395476,
+            0.2915718036893336
+          ]
+        }
+      },
+      "integrity": {
+        "valid": true,
+        "samples": 5036,
+        "physics_hz": 200,
+        "interval_check": "PASS",
+        "first_time_s": 0.005,
+        "last_time_s": 25.18,
+        "chunks": [
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v18_rgbd_visual_prealign_dock_s7351/proprio_200hz/chunk_00000.npz",
+            "sha256": "67c3e8b544c60022c0999a95c93e91eb0e5efd36e8564adeec24fea5b89e8b9c",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v18_rgbd_visual_prealign_dock_s7351/proprio_200hz/chunk_00001.npz",
+            "sha256": "43daab4b44d1339f585bf7e6ce09a6ca1d87e4d0103b2332fce9a2ca2ea498bc",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v18_rgbd_visual_prealign_dock_s7351/proprio_200hz/chunk_00002.npz",
+            "sha256": "b568150d86b5940887e13b0b005f0d7cd489dcb067b19a61b1fa210fd3ba6b6a",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v18_rgbd_visual_prealign_dock_s7351/proprio_200hz/chunk_00003.npz",
+            "sha256": "541f96b9ef259631d949556aeb9017706dc5881009996881d06d06facabea444",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v18_rgbd_visual_prealign_dock_s7351/proprio_200hz/chunk_00004.npz",
+            "sha256": "7fade138338010cbf5f63a2c3e3404a680018ced6e4e544489543a5be547643c",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v18_rgbd_visual_prealign_dock_s7351/proprio_200hz/chunk_00005.npz",
+            "sha256": "72c0a7ce0638a43ee5b6f839b35cd4ece03186f00f5f056c26127fd49ec61b74",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v18_rgbd_visual_prealign_dock_s7351/proprio_200hz/chunk_00006.npz",
+            "sha256": "a8c248d618c18705dca4e5f3a94471af62f3b869f8b17475f30c49f801deb3b4",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v18_rgbd_visual_prealign_dock_s7351/proprio_200hz/chunk_00007.npz",
+            "sha256": "d41856ecf0dea8fc53acb851d584aca848ae74412fd6bf7afb68da276e1d821c",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v18_rgbd_visual_prealign_dock_s7351/proprio_200hz/chunk_00008.npz",
+            "sha256": "3f3eec45b67c1a628ddcb1db143dd8271db101c1f5f536546a9376d4ed1cd866",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v18_rgbd_visual_prealign_dock_s7351/proprio_200hz/chunk_00009.npz",
+            "sha256": "15927c0e7bd6bceb2a515b8a6339d50efb2ed6ac960a94cedb84ec614421076b",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v18_rgbd_visual_prealign_dock_s7351/proprio_200hz/chunk_00010.npz",
+            "sha256": "bb72770c2ce9e16575a22f8932ff367c48d455d6deb276597abd5a3229fc5e5b",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v18_rgbd_visual_prealign_dock_s7351/proprio_200hz/chunk_00011.npz",
+            "sha256": "f6ecd41dcd024f729bbcd16e3c8992e0f417046c7b8d1004c3b06eaf3fb49a86",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v18_rgbd_visual_prealign_dock_s7351/proprio_200hz/chunk_00012.npz",
+            "sha256": "c2ce651361e2181c68a162cdb29672c0008955478863a07628e59764aa6d1dbb",
+            "samples": 236
+          }
+        ],
+        "trace_sha256": "97ae14237d74a10b1cc654f63d610600b689fa403c4b1f1bd2e6da70d20415d5",
+        "trace_matches_raw_step_time_root": true
+      },
+      "metric_disposition": "CENSORED_NO_EXTEND; no recorded extension or independent return measurement"
+    },
+    {
+      "id": "ordinary_v19_rgbd_dock_retracted_elbow_s7351",
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v19_rgbd_dock_retracted_elbow_s7351",
+      "stage": "dock",
+      "ordinary_test": "dock",
+      "foundation_contact": "normal",
+      "seed": 7351,
+      "result_sha256": "1576162708c1f763d6c4f4337c4a3be14f99dcfd521bf76b28bc88bb2bf3ac08",
+      "native_steps": 5904,
+      "phase": "aborted",
+      "checkpoint_status": "TASK_INCOMPLETE",
+      "physical_error": null,
+      "technical_error": "VISION_LOST_BRAKED_NO_BLIND_FORWARD",
+      "result_technical_error": "VISION_LOST_BRAKED_NO_BLIND_FORWARD",
+      "failures": [],
+      "technical_error_source": "ordinary_skill_result.json",
+      "worker_reported_max_depth_cm": null,
+      "checkpoint_reason": "VISION_LOST_BRAKED_NO_BLIND_FORWARD",
+      "native_status": "COMPLETED",
+      "native_resources": {
+        "gpu_mib": 12372,
+        "rss_mib": 7818.57421875,
+        "available_ram_mib": 29040.6015625,
+        "disk_gib": 866.4612503051758
+      },
+      "actual_PPO_updates": 0,
+      "worker_reported_acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "certification_assigned": false,
+      "worker_reported_motion_quality": false,
+      "acceptance_basis": "Saved worker fields only; legacy reach/full_return does not establish motion_quality",
+      "new_labels_assigned": false,
+      "cohort_completed": false,
+      "metrics": null,
+      "control_observations": {
+        "source_file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v19_rgbd_dock_retracted_elbow_s7351/ordinary_commands.json",
+        "sha256": "d7ea412851492d5c38120ce3327b7425974c4697ec68067560b75631b3660ea7",
+        "command_rows": 1477,
+        "motion_rows_with_governor_scale": 0,
+        "motion_governor_scale_min": null,
+        "motion_governor_scale_max": null,
+        "motion_governor_below_one_count": 0,
+        "governor_interpretation": "Assess recorded activation separately from task acceptance",
+        "stop_info": {},
+        "stop_command_odom_heading_rad": null,
+        "approach_body_command_min": null,
+        "approach_body_command_max": null,
+        "max_abs_body_command_after_stop": null,
+        "final_body_command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "terminal_event": {
+          "time_s": 29.5,
+          "previous": "normal_stand",
+          "phase": "aborted",
+          "reason": "VISION_LOST_BRAKED_NO_BLIND_FORWARD",
+          "odometry": [
+            [
+              0.973252165148404,
+              -0.22973946773232165,
+              0.0,
+              1.1907651002066026
+            ],
+            [
+              0.22973946773232096,
+              0.9732521651484052,
+              0.0,
+              0.15750339881623052
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "filtered_velocity": [
+            0.0008685773472990764,
+            0.0001447563655307354
+          ],
+          "vision_gap_each_m": [
+            1.1460489852728046,
+            1.1425515044856487
+          ]
+        }
+      },
+      "integrity": {
+        "valid": true,
+        "samples": 5904,
+        "physics_hz": 200,
+        "interval_check": "PASS",
+        "first_time_s": 0.005,
+        "last_time_s": 29.52,
+        "chunks": [
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v19_rgbd_dock_retracted_elbow_s7351/proprio_200hz/chunk_00000.npz",
+            "sha256": "e856efd5cedae587bc932b376deb646b8a6fc4f282654106b8262e46f80b9851",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v19_rgbd_dock_retracted_elbow_s7351/proprio_200hz/chunk_00001.npz",
+            "sha256": "b781b099f4be600d002ed254da04730e25321f56fd1c2b2652f20609161dc281",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v19_rgbd_dock_retracted_elbow_s7351/proprio_200hz/chunk_00002.npz",
+            "sha256": "5a251576d27f97360851ff225cb90f25ee1433eace4bfaff2d5840b2c3800ca3",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v19_rgbd_dock_retracted_elbow_s7351/proprio_200hz/chunk_00003.npz",
+            "sha256": "953c772bbbc090b03637e984748143cd01b544ff28e8fcbea830b2b3a5f32d72",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v19_rgbd_dock_retracted_elbow_s7351/proprio_200hz/chunk_00004.npz",
+            "sha256": "b91879dd4984d510528e612ffdf09a7b406c03ab3d52d6bad95f3feffc645597",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v19_rgbd_dock_retracted_elbow_s7351/proprio_200hz/chunk_00005.npz",
+            "sha256": "50b7b9f36a12abae842ac368e07d00a4c5e5f78614b0c2556fc7bdab49d2cebe",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v19_rgbd_dock_retracted_elbow_s7351/proprio_200hz/chunk_00006.npz",
+            "sha256": "26ccdb67eb65b11c8923699cb4259418e1149c265dfe0b61655548f3a782e92f",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v19_rgbd_dock_retracted_elbow_s7351/proprio_200hz/chunk_00007.npz",
+            "sha256": "79b547319966c20caffbcf62fd2b79744e1019960fec25f4354aff7493c8d3bf",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v19_rgbd_dock_retracted_elbow_s7351/proprio_200hz/chunk_00008.npz",
+            "sha256": "de073c2850bc433f75539d7fd0df8614ac536c1272dd82c396b72de58c608f26",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v19_rgbd_dock_retracted_elbow_s7351/proprio_200hz/chunk_00009.npz",
+            "sha256": "22aa75d2bfad1aa4cc579260b452d0881d934e411e0dc9c9d2746dcbf597048d",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v19_rgbd_dock_retracted_elbow_s7351/proprio_200hz/chunk_00010.npz",
+            "sha256": "6c81406be1d236e33de7390ab03dd841c1b22d367a2335a2f8e2e2161ad7b0ea",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v19_rgbd_dock_retracted_elbow_s7351/proprio_200hz/chunk_00011.npz",
+            "sha256": "48ef39da16bf90404c08e2445db729d39f4b6a070d63013669e665e6d6dc8019",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v19_rgbd_dock_retracted_elbow_s7351/proprio_200hz/chunk_00012.npz",
+            "sha256": "daf314f4bcd3b81f590bd2e2270fac2db4f2ac62b24f7c429b1bf3f62fa53f2a",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v19_rgbd_dock_retracted_elbow_s7351/proprio_200hz/chunk_00013.npz",
+            "sha256": "6fe1c4cf7f6bec62d7d078bd78d236b80e4edd24edf3b592620b1771afc73800",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v19_rgbd_dock_retracted_elbow_s7351/proprio_200hz/chunk_00014.npz",
+            "sha256": "774d1781045f82811ed0ef3146dbdfb0f9b967eda548c9f682e000514e610c81",
+            "samples": 304
+          }
+        ],
+        "trace_sha256": "001c096dc903d9a92f4657edff268b99c07202567accafb10057c080848b0692",
+        "trace_matches_raw_step_time_root": true
+      },
+      "metric_disposition": "CENSORED_NO_EXTEND; no recorded extension or independent return measurement"
+    },
+    {
       "id": "ordinary_v1_empty_orientation_return_s7300",
       "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v1_empty_orientation_return_s7300",
       "stage": "empty_reach",
@@ -3965,6 +7189,497 @@
         "trace_matches_raw_step_time_root": true
       },
       "metric_disposition": "CENSORED_NO_EXTEND; one-step technical failure retained"
+    },
+    {
+      "id": "ordinary_v20_40cm_reference_empty_advance_s7356",
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v20_40cm_reference_empty_advance_s7356",
+      "stage": "empty_protected_advance",
+      "ordinary_test": "pass",
+      "foundation_contact": "empty",
+      "seed": 7356,
+      "result_sha256": "04349251c21bbb5cf1bdbb3414b680c40ad1e056b460345f0f7dad1184bc6118",
+      "native_steps": 5431,
+      "phase": "normal_pass_advance",
+      "checkpoint_status": "PHYSICAL_PROTECTION_STOP",
+      "physical_error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "technical_error": null,
+      "result_technical_error": null,
+      "failures": [
+        {
+          "env": 0,
+          "policy_steps": 1358,
+          "time_s": 27.15999984741211,
+          "height": 0.75,
+          "pitch": -0.8698312044143677,
+          "pitch_right": -0.88701993227005,
+          "planned_reach_pitch": -1.0,
+          "technical_failure": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+          "completed_motion_program": false,
+          "final_root": [
+            0.09407313913106918,
+            -0.27613359689712524,
+            0.7450990676879883
+          ],
+          "lateral_error_m": 0.27613359689712524
+        }
+      ],
+      "technical_error_source": null,
+      "worker_reported_max_depth_cm": null,
+      "checkpoint_reason": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "native_status": "TECHNICAL_STOP",
+      "native_resources": {
+        "gpu_mib": 4015,
+        "rss_mib": 3712.6796875,
+        "available_ram_mib": 32035.01171875,
+        "disk_gib": 865.8418083190918
+      },
+      "actual_PPO_updates": 0,
+      "worker_reported_acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false,
+        "safe_advance": false
+      },
+      "certification_assigned": false,
+      "worker_reported_motion_quality": false,
+      "acceptance_basis": "Saved worker fields only; legacy reach/full_return does not establish motion_quality",
+      "new_labels_assigned": false,
+      "cohort_completed": false,
+      "metrics": null,
+      "control_observations": {
+        "source_file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v20_40cm_reference_empty_advance_s7356/ordinary_commands.json",
+        "sha256": "618a9ed92aac5fab1ccbb8f02ba77c9bdbd8cf583a59a4e9a0e35b4102913036",
+        "command_rows": 1358,
+        "motion_rows_with_governor_scale": 0,
+        "motion_governor_scale_min": null,
+        "motion_governor_scale_max": null,
+        "motion_governor_below_one_count": 0,
+        "governor_interpretation": "Assess recorded activation separately from task acceptance",
+        "stop_info": {},
+        "stop_command_odom_heading_rad": null,
+        "approach_body_command_min": null,
+        "approach_body_command_max": null,
+        "max_abs_body_command_after_stop": null,
+        "final_body_command": [
+          0.18,
+          0.0,
+          0.006734868318752374
+        ],
+        "terminal_event": {
+          "time_s": 25.0,
+          "previous": "normal_pass_tap",
+          "phase": "normal_pass_advance",
+          "reason": "PROTECTIVE_BENT_ELBOWS_NORMAL_WALK",
+          "odometry": [
+            [
+              0.9989730908390609,
+              0.04530743624886793,
+              0.0,
+              0.07414482819643309
+            ],
+            [
+              -0.045307436248868446,
+              0.998973090839068,
+              0.0,
+              0.011931423087628054
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "filtered_velocity": [
+            0.04775137371217953,
+            -0.0010649379169989
+          ],
+          "vision_gap_each_m": null
+        }
+      },
+      "integrity": {
+        "valid": true,
+        "samples": 5431,
+        "physics_hz": 200,
+        "interval_check": "PASS",
+        "first_time_s": 0.005,
+        "last_time_s": 27.155,
+        "chunks": [
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v20_40cm_reference_empty_advance_s7356/proprio_200hz/chunk_00000.npz",
+            "sha256": "a1e77255ec7e7b6a165fa19e458158f616bf9ff99196f0076a691d443cf893af",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v20_40cm_reference_empty_advance_s7356/proprio_200hz/chunk_00001.npz",
+            "sha256": "5517d01f12a581f0fc09d5354f6c48df49b30988e509841d7e31cbe9c690291c",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v20_40cm_reference_empty_advance_s7356/proprio_200hz/chunk_00002.npz",
+            "sha256": "dc0ca12389e2d20683d46ffe64a716adcec37393b4ee2ee2eca73d7062d026f2",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v20_40cm_reference_empty_advance_s7356/proprio_200hz/chunk_00003.npz",
+            "sha256": "e667d57de5ae3eb80ab90bd12f818cd155ca187978e086398c7ddc711e77b4df",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v20_40cm_reference_empty_advance_s7356/proprio_200hz/chunk_00004.npz",
+            "sha256": "9af3ada4b541a134ac5709072ad42b6b3710750841ac66f5a6c4de21beff4658",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v20_40cm_reference_empty_advance_s7356/proprio_200hz/chunk_00005.npz",
+            "sha256": "0a33d2d67323f75923a2dbaa3bf0665f6be4dae2fdcfe212d0d8d84df9e32187",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v20_40cm_reference_empty_advance_s7356/proprio_200hz/chunk_00006.npz",
+            "sha256": "0cc73a8987f9ab3124e00ddc5cf9e1061850a2c9a75023065f5b288c082a2f7e",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v20_40cm_reference_empty_advance_s7356/proprio_200hz/chunk_00007.npz",
+            "sha256": "2661b187fcdb334c45709600d40075ae6a57a8063e11f5bef9fb6acf747b34b5",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v20_40cm_reference_empty_advance_s7356/proprio_200hz/chunk_00008.npz",
+            "sha256": "904a19e1d71f5ba727a89bca856820086706d1cf69e856c57474babd36ac8e67",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v20_40cm_reference_empty_advance_s7356/proprio_200hz/chunk_00009.npz",
+            "sha256": "5d27e9c79a4b63bd6891327f3aae9f57dcbbf6e7f377d4a78cf7728850a6e290",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v20_40cm_reference_empty_advance_s7356/proprio_200hz/chunk_00010.npz",
+            "sha256": "2bb98858e7f2c683665d4261722c0e7846088f16e2f755da25241b877d268a9c",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v20_40cm_reference_empty_advance_s7356/proprio_200hz/chunk_00011.npz",
+            "sha256": "0ed7fbe5195d5136e320d376120199deb6e5448d8e91c35522ae94b99037b662",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v20_40cm_reference_empty_advance_s7356/proprio_200hz/chunk_00012.npz",
+            "sha256": "96a632f7cd0cc844289e9aba9e84069a125bf2515be0220e27adb5ebfdb8def0",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v20_40cm_reference_empty_advance_s7356/proprio_200hz/chunk_00013.npz",
+            "sha256": "7bf06273887e3f5950d6098a0c67f1c45db4f21463a447507a3fbcd5cd4100a8",
+            "samples": 231
+          }
+        ],
+        "trace_sha256": "de79e950466bfcdfb87818b82d91df96a22fdfb112d40c083d99ba2192a1545d",
+        "trace_matches_raw_step_time_root": true
+      },
+      "metric_disposition": "CENSORED_NO_EXTEND; no recorded extension or independent return measurement"
+    },
+    {
+      "id": "ordinary_v21_rgbd_stop_reacquire_dock_s7351",
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v21_rgbd_stop_reacquire_dock_s7351",
+      "stage": "dock",
+      "ordinary_test": "dock",
+      "foundation_contact": "normal",
+      "seed": 7351,
+      "result_sha256": "cf13897a75cf230f688c918f9df73f35de79be708e6e8e859138378984b927ae",
+      "native_steps": 6824,
+      "phase": "normal_probe_prepare",
+      "checkpoint_status": "PHYSICAL_PROTECTION_STOP",
+      "physical_error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "technical_error": null,
+      "result_technical_error": null,
+      "failures": [
+        {
+          "env": 0,
+          "policy_steps": 1706,
+          "time_s": 34.119998931884766,
+          "height": 0.7699999809265137,
+          "pitch": 0.2630002498626709,
+          "pitch_right": 0.2630002498626709,
+          "planned_reach_pitch": -1.0,
+          "technical_failure": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+          "completed_motion_program": false,
+          "final_root": [
+            0.3499055802822113,
+            0.009208531118929386,
+            0.7465865612030029
+          ],
+          "lateral_error_m": -0.009208531118929386
+        }
+      ],
+      "technical_error_source": null,
+      "worker_reported_max_depth_cm": null,
+      "checkpoint_reason": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "native_status": "TECHNICAL_STOP",
+      "native_resources": {
+        "gpu_mib": 12372,
+        "rss_mib": 7832.0078125,
+        "available_ram_mib": 28957.37109375,
+        "disk_gib": 865.8285598754883
+      },
+      "actual_PPO_updates": 0,
+      "worker_reported_acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "certification_assigned": false,
+      "worker_reported_motion_quality": false,
+      "acceptance_basis": "Saved worker fields only; legacy reach/full_return does not establish motion_quality",
+      "new_labels_assigned": false,
+      "cohort_completed": false,
+      "metrics": null,
+      "control_observations": {
+        "source_file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v21_rgbd_stop_reacquire_dock_s7351/ordinary_commands.json",
+        "sha256": "c7daa4eeee2102d679766878b0b4d3e256726b8abed4cce77b5135d4471e48e7",
+        "command_rows": 1706,
+        "motion_rows_with_governor_scale": 0,
+        "motion_governor_scale_min": null,
+        "motion_governor_scale_max": null,
+        "motion_governor_below_one_count": 0,
+        "governor_interpretation": "Assess recorded activation separately from task acceptance",
+        "stop_info": {
+          "stop_command_time_s": 30.16,
+          "stop_command_odom": [
+            [
+              0.9942874472235321,
+              -0.10673552498440385,
+              0.0,
+              1.999300928953756
+            ],
+            [
+              0.10673552498440268,
+              0.9942874472235339,
+              0.0,
+              0.3015227190494257
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "visual_body_gap_at_stop_m": 0.431191284833304,
+          "stopped_sim_time_s": 33.54,
+          "stopped_odom": [
+            [
+              0.9888035627868252,
+              -0.14922303515229793,
+              0.0,
+              2.060528648320976
+            ],
+            [
+              0.14922303515229624,
+              0.9888035627868275,
+              0.0,
+              0.2962583601500582
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "stop_command_odom_heading_rad": 0.10693923464790703,
+        "approach_body_command_min": null,
+        "approach_body_command_max": null,
+        "max_abs_body_command_after_stop": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "final_body_command": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "terminal_event": {
+          "time_s": 33.54,
+          "previous": "normal_stand",
+          "phase": "normal_probe_prepare",
+          "reason": "BODY_SETTLED_BEFORE_REFERENCE_CHANGE",
+          "odometry": [
+            [
+              0.9888035627868252,
+              -0.14922303515229793,
+              0.0,
+              2.060528648320976
+            ],
+            [
+              0.14922303515229624,
+              0.9888035627868275,
+              0.0,
+              0.2962583601500582
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "filtered_velocity": [
+            4.009226837186029e-05,
+            -0.0005592886813995425
+          ],
+          "vision_gap_each_m": [
+            0.31311888372098856,
+            0.3476772283352982
+          ]
+        },
+        "stop_tail_window_s": 0.5,
+        "stop_tail_max_root_linear_speed_mps": 0.04230586737191429,
+        "stop_tail_max_abs_root_yaw_rate_radps": 0.03398815914988518
+      },
+      "integrity": {
+        "valid": true,
+        "samples": 6824,
+        "physics_hz": 200,
+        "interval_check": "PASS",
+        "first_time_s": 0.005,
+        "last_time_s": 34.12,
+        "chunks": [
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v21_rgbd_stop_reacquire_dock_s7351/proprio_200hz/chunk_00000.npz",
+            "sha256": "e856efd5cedae587bc932b376deb646b8a6fc4f282654106b8262e46f80b9851",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v21_rgbd_stop_reacquire_dock_s7351/proprio_200hz/chunk_00001.npz",
+            "sha256": "b781b099f4be600d002ed254da04730e25321f56fd1c2b2652f20609161dc281",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v21_rgbd_stop_reacquire_dock_s7351/proprio_200hz/chunk_00002.npz",
+            "sha256": "5a251576d27f97360851ff225cb90f25ee1433eace4bfaff2d5840b2c3800ca3",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v21_rgbd_stop_reacquire_dock_s7351/proprio_200hz/chunk_00003.npz",
+            "sha256": "953c772bbbc090b03637e984748143cd01b544ff28e8fcbea830b2b3a5f32d72",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v21_rgbd_stop_reacquire_dock_s7351/proprio_200hz/chunk_00004.npz",
+            "sha256": "b91879dd4984d510528e612ffdf09a7b406c03ab3d52d6bad95f3feffc645597",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v21_rgbd_stop_reacquire_dock_s7351/proprio_200hz/chunk_00005.npz",
+            "sha256": "50b7b9f36a12abae842ac368e07d00a4c5e5f78614b0c2556fc7bdab49d2cebe",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v21_rgbd_stop_reacquire_dock_s7351/proprio_200hz/chunk_00006.npz",
+            "sha256": "26ccdb67eb65b11c8923699cb4259418e1149c265dfe0b61655548f3a782e92f",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v21_rgbd_stop_reacquire_dock_s7351/proprio_200hz/chunk_00007.npz",
+            "sha256": "79b547319966c20caffbcf62fd2b79744e1019960fec25f4354aff7493c8d3bf",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v21_rgbd_stop_reacquire_dock_s7351/proprio_200hz/chunk_00008.npz",
+            "sha256": "de073c2850bc433f75539d7fd0df8614ac536c1272dd82c396b72de58c608f26",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v21_rgbd_stop_reacquire_dock_s7351/proprio_200hz/chunk_00009.npz",
+            "sha256": "22aa75d2bfad1aa4cc579260b452d0881d934e411e0dc9c9d2746dcbf597048d",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v21_rgbd_stop_reacquire_dock_s7351/proprio_200hz/chunk_00010.npz",
+            "sha256": "b8316933c945f15b20b98b3dd3c562b0f1f772f663c857aa9294957a6af0b826",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v21_rgbd_stop_reacquire_dock_s7351/proprio_200hz/chunk_00011.npz",
+            "sha256": "65cf4dae639dd0861cab187a2df7ca4aafeec7c5626c8db55bf9317cbc2a9db5",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v21_rgbd_stop_reacquire_dock_s7351/proprio_200hz/chunk_00012.npz",
+            "sha256": "0743796f971caeed6ceb0c997c215db796ba1a80a53a96b1a733f3ba4984bdd0",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v21_rgbd_stop_reacquire_dock_s7351/proprio_200hz/chunk_00013.npz",
+            "sha256": "14a106ad7899d8ac490a943d1488cb8bf780a02b0d28f8608945e6f8da38c2cb",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v21_rgbd_stop_reacquire_dock_s7351/proprio_200hz/chunk_00014.npz",
+            "sha256": "c1930478b5c10281b222594a149bff30eddb478b011a277d3b469f45cff314c7",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v21_rgbd_stop_reacquire_dock_s7351/proprio_200hz/chunk_00015.npz",
+            "sha256": "bca71d936ff57a36981ee62827aed52cbcadc4dccb0b840f5e961418812329d8",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v21_rgbd_stop_reacquire_dock_s7351/proprio_200hz/chunk_00016.npz",
+            "sha256": "6a97a9a32ca01444ab43e04c60509478f39cc1d09cb664c54b24badf348bbb76",
+            "samples": 400
+          },
+          {
+            "file": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v21_rgbd_stop_reacquire_dock_s7351/proprio_200hz/chunk_00017.npz",
+            "sha256": "7ffb74e86f5f91e82a42beb8f7e886bf7b330b790b250cb005c8c2322af2dc26",
+            "samples": 24
+          }
+        ],
+        "trace_sha256": "5810a880405ebc9910f9e5f78cccf769dd1770935a8cb19b49b8548ce460f02e",
+        "trace_matches_raw_step_time_root": true
+      },
+      "metric_disposition": "CENSORED_NO_EXTEND; no recorded extension or independent return measurement"
     },
     {
       "id": "ordinary_v2_empty_encoderfix_s7300",

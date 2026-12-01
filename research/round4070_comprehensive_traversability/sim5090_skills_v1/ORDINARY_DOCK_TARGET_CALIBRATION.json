@@ -1,0 +1,138 @@
+{
+  "schema": "ORDINARY_REAL_DOCK_CALIBRATION_V1",
+  "parameter_definition": "cloth_stand_off_m=.72-initial root X; not hand gap. Actual settled gap is measured separately.",
+  "control_target_body_gap_m": 0.39,
+  "control_source": "Onboard RGBD plane in own encoder/IMU frame",
+  "truth_scope": "Retrospective calibration only; native root and scene geometry excluded from deployment inputs",
+  "rows": [
+    {
+      "id": "ordinary_v5_long_bent_governed_s7320",
+      "run_config_sha256": "2a6b1080d50101d767f1edb93913a84822ed54b6b363cfe9ffda2e2f5158d304",
+      "trace_sha256": "586a2b4b1544b2dba76a8e169ba6966a60aa1f2b5d5523688595e7cd02ca5d35",
+      "initialization_parameter_m": 0.405,
+      "actual_body_to_initial_plane_m": 0.4127465498447418,
+      "actual_initial_tip_gap_m": [
+        0.11674398183822632,
+        0.1017296314239502
+      ],
+      "actual_initial_pelvis_height_m": 0.7468656301498413,
+      "actual_initial_yaw_rad": -0.0644999933103186,
+      "actual_extension_world_travel_m": [
+        0.21622490882873535,
+        0.21942293643951416
+      ],
+      "actual_peak_depth_behind_initial_plane_m": [
+        0.09948092699050903,
+        0.11769330501556396
+      ],
+      "sampled_nonhand_surface_gap_lower_bound_m": 0.15146711604615393,
+      "nonhand_witnesses": [
+        "right_wrist_yaw_link"
+      ],
+      "sampled_knee_surface_gap_lower_bound_m": 0.194116690153897,
+      "sampled_core_surface_gap_lower_bound_m": 0.32328139182895643,
+      "support_evidence": [
+        "CONSERVATIVE_LOWER_BOUND"
+      ],
+      "native_shape_count": 37,
+      "scope": "13\u201314s initialization samples, 10Hz; not continuous collision certification"
+    },
+    {
+      "id": "ordinary_v8_long_probe_s7340",
+      "run_config_sha256": "ae059a1a200f420c7fb6ba76e47ac56df56f9e823b42ceb3bfa9fc44df96f04f",
+      "trace_sha256": "8e418034b1edb9550a7952f8836ebe143f9deaff318c268af350ba9d6bd4e64f",
+      "initialization_parameter_m": 0.405,
+      "actual_body_to_initial_plane_m": 0.41309586286544797,
+      "actual_initial_tip_gap_m": [
+        0.11790871620178223,
+        0.10147428512573242
+      ],
+      "actual_initial_pelvis_height_m": 0.7468512058258057,
+      "actual_initial_yaw_rad": -0.06125966167815537,
+      "actual_extension_world_travel_m": [
+        0.21644526720046997,
+        0.2190314531326294
+      ],
+      "actual_peak_depth_behind_initial_plane_m": [
+        0.09853655099868774,
+        0.11755716800689697
+      ],
+      "sampled_nonhand_surface_gap_lower_bound_m": 0.15104036029978862,
+      "nonhand_witnesses": [
+        "right_wrist_yaw_link"
+      ],
+      "sampled_knee_surface_gap_lower_bound_m": 0.19521114157733988,
+      "sampled_core_surface_gap_lower_bound_m": 0.32357448341420547,
+      "support_evidence": [
+        "CONSERVATIVE_LOWER_BOUND"
+      ],
+      "native_shape_count": 37,
+      "scope": "13\u201314s initialization samples, 10Hz; not continuous collision certification"
+    },
+    {
+      "id": "ordinary_v10_surface_probe_s7340",
+      "run_config_sha256": "860d0a8cbe3b6afd98af0432d0fbd48acd9a1712c5089e44f0e76ebbf1740818",
+      "trace_sha256": "1afee172980c43d0b219d8f2943011cad6729e7f38895853aa6b76724312242d",
+      "initialization_parameter_m": 0.405,
+      "actual_body_to_initial_plane_m": 0.413212479352951,
+      "actual_initial_tip_gap_m": [
+        0.11802560091018677,
+        0.10160458087921143
+      ],
+      "actual_initial_pelvis_height_m": 0.7468538880348206,
+      "actual_initial_yaw_rad": -0.061274319166101876,
+      "actual_extension_world_travel_m": [
+        0.21691548824310303,
+        0.22033482789993286
+      ],
+      "actual_peak_depth_behind_initial_plane_m": [
+        0.09888988733291626,
+        0.11873024702072144
+      ],
+      "sampled_nonhand_surface_gap_lower_bound_m": 0.15116697636569076,
+      "nonhand_witnesses": [
+        "right_wrist_yaw_link"
+      ],
+      "sampled_knee_surface_gap_lower_bound_m": 0.1952876516069353,
+      "sampled_core_surface_gap_lower_bound_m": 0.32369518210870274,
+      "support_evidence": [
+        "CONSERVATIVE_LOWER_BOUND"
+      ],
+      "native_shape_count": 37,
+      "scope": "13\u201314s initialization samples, 10Hz; not continuous collision certification"
+    },
+    {
+      "id": "ordinary_v15_instant_surface_probe_s7341",
+      "run_config_sha256": "1edd631cded8bb34c3b870bdfc73af2a9e2ac471b4df64c4f85b25c4cc337d41",
+      "trace_sha256": "37ea06cfc53e17a355b04ef341624665ca631b73feffa73f1286e2d1ba24a428",
+      "initialization_parameter_m": 0.405,
+      "actual_body_to_initial_plane_m": 0.4136600804328918,
+      "actual_initial_tip_gap_m": [
+        0.11788785457611084,
+        0.10250121355056763
+      ],
+      "actual_initial_pelvis_height_m": 0.7468196749687195,
+      "actual_initial_yaw_rad": -0.06390950017891232,
+      "actual_extension_world_travel_m": [
+        0.21614640951156616,
+        0.2185714840888977
+      ],
+      "actual_peak_depth_behind_initial_plane_m": [
+        0.09825855493545532,
+        0.11607027053833008
+      ],
+      "sampled_nonhand_surface_gap_lower_bound_m": 0.15219856972979973,
+      "nonhand_witnesses": [
+        "right_wrist_yaw_link"
+      ],
+      "sampled_knee_surface_gap_lower_bound_m": 0.1952769011346307,
+      "sampled_core_surface_gap_lower_bound_m": 0.3242030517222287,
+      "support_evidence": [
+        "CONSERVATIVE_LOWER_BOUND"
+      ],
+      "native_shape_count": 37,
+      "scope": "13\u201314s initialization samples, 10Hz; not continuous collision certification"
+    }
+  ],
+  "native_library_sha256": "8baeec922acf936d16ece36d3a931788c976aa39a294b96d4cbe0518ce75bcd9"
+}

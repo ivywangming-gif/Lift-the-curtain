@@ -1,0 +1,815 @@
+{
+  "schema": "ORDINARY_SURFACE_RATE_REPLAY_V1",
+  "source_id": "ordinary_v10_surface_probe_s7341",
+  "trace_sha256": "2c6353df2616a7fb6af5c58e89e35431f71d523fc0fd1451bbd2e0b9acf470d5",
+  "limitation": "Offline estimator replay; stationary-foot assumption. No counterfactual closed-loop success or replacement of native protection.",
+  "measurement_dt_s": 0.005,
+  "policy_dt_s": 0.02,
+  "rows": [
+    {
+      "time_s": 21.8,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.10118785526747195,
+        0.09977948187706642
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.10357051345524758,
+        0.10084627455006485
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.043593564009922633,
+        0.03940400998057671
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.10423095791957221,
+        0.10122539014897272
+      ],
+      "native_surface_norm_audit_mps": [
+        0.10606118733096097,
+        0.10436117214174215
+      ]
+    },
+    {
+      "time_s": 21.805,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.10263246473625616,
+        0.1001447935937787
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.104784664078959,
+        0.10123508670970525
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.043593564009922633,
+        0.03940400998057671
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.10544494454740193,
+        0.1015762512396793
+      ],
+      "native_surface_norm_audit_mps": [
+        0.10750998177110035,
+        0.10475207872599308
+      ]
+    },
+    {
+      "time_s": 21.81,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.1052337565206273,
+        0.10477812419264833
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.10786252092172441,
+        0.10659373253919689
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.043593564009922633,
+        0.03940400998057671
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.10824403628053887,
+        0.10626151256886299
+      ],
+      "native_surface_norm_audit_mps": [
+        0.11076499372956006,
+        0.11027313958678775
+      ]
+    },
+    {
+      "time_s": 21.815,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.10685886185956689,
+        0.10829017608717796
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.11001516008388833,
+        0.11077168155916424
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.043593564009922633,
+        0.03940400998057671
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.10989672166582469,
+        0.10956976490361306
+      ],
+      "native_surface_norm_audit_mps": [
+        0.1128719873722073,
+        0.11457576848016139
+      ]
+    },
+    {
+      "time_s": 21.82,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.10694991764451753,
+        0.10915643318575305
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.11041546150330257,
+        0.11201085530727273
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.04578733760179698,
+        0.04631563246517185
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.10986949209677367,
+        0.11017588825190826
+      ],
+      "native_surface_norm_audit_mps": [
+        0.11317543826421798,
+        0.11581135971798848
+      ]
+    },
+    {
+      "time_s": 21.825,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.1073170260517737,
+        0.10841168310898903
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.11069633902320297,
+        0.11109572861607594
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.04578733760179698,
+        0.04631563246517185
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.10999996101478839,
+        0.10952305511770748
+      ],
+      "native_surface_norm_audit_mps": [
+        0.11358196515281226,
+        0.11476837949757618
+      ]
+    },
+    {
+      "time_s": 21.830000000000002,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.1094092810550755,
+        0.11132802659850072
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.11346949880590959,
+        0.11448440842703217
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.04578733760179698,
+        0.04631563246517185
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.11215063594698256,
+        0.11227685366207762
+      ],
+      "native_surface_norm_audit_mps": [
+        0.11629266728308453,
+        0.11819312208780439
+      ]
+    },
+    {
+      "time_s": 21.835,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.11088025597721239,
+        0.11364851583322608
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.11566417623156884,
+        0.11728711178825128
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.04578733760179698,
+        0.04631563246517185
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.1137094697255151,
+        0.11463835454138768
+      ],
+      "native_surface_norm_audit_mps": [
+        0.11845976154946622,
+        0.12098880870244207
+      ]
+    },
+    {
+      "time_s": 21.84,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.11098172748528305,
+        0.11518965960255056
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.11628814149962922,
+        0.11940717949851201
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.04766727538174281,
+        0.05047650362496363
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.11388408031391926,
+        0.11624098075918596
+      ],
+      "native_surface_norm_audit_mps": [
+        0.11913525854002067,
+        0.12317366065740509
+      ]
+    },
+    {
+      "time_s": 21.845,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.11221921041343381,
+        0.11557786222095735
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.11767185185122689,
+        0.1198734429257147
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.04766727538174281,
+        0.05047650362496363
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.11481957555164177,
+        0.11652234312399815
+      ],
+      "native_surface_norm_audit_mps": [
+        0.12058975156883997,
+        0.1235249974504641
+      ]
+    },
+    {
+      "time_s": 21.85,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.11485701011462103,
+        0.11955727606002471
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.12109115682707502,
+        0.12463542211151779
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.04766727538174281,
+        0.05047650362496363
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.11756058087912571,
+        0.1204241290004718
+      ],
+      "native_surface_norm_audit_mps": [
+        0.12402825339619969,
+        0.1283626193578969
+      ]
+    },
+    {
+      "time_s": 21.855,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.11663123219312714,
+        0.1226622787831468
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.1236309049925886,
+        0.12852730102522825
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.04766727538174281,
+        0.05047650362496363
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.11944963196548275,
+        0.12366232518000222
+      ],
+      "native_surface_norm_audit_mps": [
+        0.12658548263869074,
+        0.13225111556003677
+      ]
+    },
+    {
+      "time_s": 21.86,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.11762230019318393,
+        0.12430718323570343
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.1251124563682072,
+        0.13069938574746612
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.049305487609565185,
+        0.05494012287202146
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.12017153640231071,
+        0.12511393630470663
+      ],
+      "native_surface_norm_audit_mps": [
+        0.127851354232477,
+        0.13420729540156592
+      ]
+    },
+    {
+      "time_s": 21.865000000000002,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.11929938038019658,
+        0.12471620205857334
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.12717543302436643,
+        0.13153995308931363
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.049305487609565185,
+        0.05494012287202146
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.12186722310132818,
+        0.1259211504271036
+      ],
+      "native_surface_norm_audit_mps": [
+        0.13018623546680788,
+        0.1350488903740895
+      ]
+    },
+    {
+      "time_s": 21.87,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.12280021621457535,
+        0.1295133837243205
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.1316678917357987,
+        0.13728867813880322
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.049305487609565185,
+        0.05494012287202146
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.12537906623551748,
+        0.13064259193828198
+      ],
+      "native_surface_norm_audit_mps": [
+        0.13460427121620913,
+        0.14073068547727016
+      ]
+    },
+    {
+      "time_s": 21.875,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.12546570787136632,
+        0.13271705625545824
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.13541915766897147,
+        0.14127175118499724
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.049305487609565185,
+        0.05494012287202146
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.12814151076843194,
+        0.13388474492572516
+      ],
+      "native_surface_norm_audit_mps": [
+        0.1383525587950473,
+        0.14477426390604495
+      ]
+    },
+    {
+      "time_s": 21.88,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.12649127661819523,
+        0.13401617275673144
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.13713253007792117,
+        0.14311334430790681
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.0535005352842449,
+        0.060568738009925474
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.12910448609332056,
+        0.1351511322037754
+      ],
+      "native_surface_norm_audit_mps": [
+        0.14007870794874042,
+        0.14661495002077846
+      ]
+    },
+    {
+      "time_s": 21.885,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.12829595496468837,
+        0.13359619314081708
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.13915646474377422,
+        0.14296874560228398
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.0535005352842449,
+        0.060568738009925474
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.13060969612197343,
+        0.13474393543041613
+      ],
+      "native_surface_norm_audit_mps": [
+        0.14201958346370605,
+        0.14618767987451417
+      ]
+    },
+    {
+      "time_s": 21.89,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.13074534395910722,
+        0.13683247057888492
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.1423980653989273,
+        0.14701126519975347
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.0535005352842449,
+        0.060568738009925474
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.13312253952045303,
+        0.1378675987549829
+      ],
+      "native_surface_norm_audit_mps": [
+        0.14521986633609205,
+        0.1502971238786158
+      ]
+    },
+    {
+      "time_s": 21.895,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.13233284531965606,
+        0.13914676553244842
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.14463758473054522,
+        0.1501230975356193
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.0535005352842449,
+        0.060568738009925474
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.13466214048712083,
+        0.140095087591962
+      ],
+      "native_surface_norm_audit_mps": [
+        0.14736983656819966,
+        0.1533353319416588
+      ]
+    },
+    {
+      "time_s": 21.900000000000002,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.13226284803666383,
+        0.1394434069902004
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.14503122994022682,
+        0.15115132977018916
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.0586634566899703,
+        0.0654812366244498
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.13474801702764716,
+        0.14057846918581654
+      ],
+      "native_surface_norm_audit_mps": [
+        0.1478338942237823,
+        0.15442560761070245
+      ]
+    },
+    {
+      "time_s": 21.905,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.13326806373878322,
+        0.1389605050904468
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.14595680592831287,
+        0.15106011026929841
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.0586634566899703,
+        0.0654812366244498
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.13533895410960034,
+        0.14000343805204957
+      ],
+      "native_surface_norm_audit_mps": [
+        0.14852147084545236,
+        0.15393453804114587
+      ]
+    },
+    {
+      "time_s": 21.91,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.13478759127029036,
+        0.14216860699361564
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.14814074234238298,
+        0.1555236039445743
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.0586634566899703,
+        0.0654812366244498
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.13707196205117264,
+        0.14340041109552049
+      ],
+      "native_surface_norm_audit_mps": [
+        0.15077720836253247,
+        0.15846911342805917
+      ]
+    },
+    {
+      "time_s": 21.915,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.13479366211542967,
+        0.14478923434872945
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.1484830764280967,
+        0.15918066162448055
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.0586634566899703,
+        0.0654812366244498
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.13719069966665765,
+        0.14595784665808334
+      ],
+      "native_surface_norm_audit_mps": [
+        0.15112476721639329,
+        0.16220950692374966
+      ]
+    },
+    {
+      "time_s": 21.92,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.1361428422446082,
+        0.11071467981231889
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.15043902558318092,
+        0.1170478539784159
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.06120820189537226,
+        0.061377719164237586
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.13855076692620014,
+        0.11193892394198027
+      ],
+      "native_surface_norm_audit_mps": [
+        0.1529767038337088,
+        0.12003437717872055
+      ]
+    },
+    {
+      "time_s": 21.925,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.1342466258760137,
+        0.1250918289633664
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.14763644832799389,
+        0.13485249090272583
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.06120820189537226,
+        0.061377719164237586
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.13642963359734195,
+        0.12609973761314874
+      ],
+      "native_surface_norm_audit_mps": [
+        0.15007160652248494,
+        0.137715750234273
+      ]
+    },
+    {
+      "time_s": 21.93,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.13372483385924958,
+        0.1383088190729588
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.1469288714271481,
+        0.15134896400081965
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.06120820189537226,
+        0.061377719164237586
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.13598884736188768,
+        0.13916245467284732
+      ],
+      "native_surface_norm_audit_mps": [
+        0.14941900822731594,
+        0.15433798868670956
+      ]
+    },
+    {
+      "time_s": 21.935,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.13276875657643694,
+        0.1479951021222863
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.14586001161353432,
+        0.16408960390704222
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.06120820189537226,
+        0.061377719164237586
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.13512922124776283,
+        0.14891936322533655
+      ],
+      "native_surface_norm_audit_mps": [
+        0.14843927152745473,
+        0.16713780628018407
+      ]
+    },
+    {
+      "time_s": 21.94,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.13120620848182538,
+        0.1538840029845033
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.14389905548307458,
+        0.17235593376214725
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.05953306184107258,
+        0.0707633513916549
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.13329536253439062,
+        0.15469619297535633
+      ],
+      "native_surface_norm_audit_mps": [
+        0.14645111925805746,
+        0.17529959858857597
+      ]
+    },
+    {
+      "time_s": 21.945,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.13138304399907946,
+        0.156074702695784
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.14361337135654947,
+        0.17678617431951302
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.05953306184107258,
+        0.0707633513916549
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.1334278491029207,
+        0.15717883580296355
+      ],
+      "native_surface_norm_audit_mps": [
+        0.14610395113112898,
+        0.1795245499414561
+      ]
+    },
+    {
+      "time_s": 21.95,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.13220973842291373,
+        0.16185821161513292
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.14415671094870633,
+        0.18476185775412118
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.05953306184107258,
+        0.0707633513916549
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.13379778983366747,
+        0.16244984382375266
+      ],
+      "native_surface_norm_audit_mps": [
+        0.14640113453757156,
+        0.18734180842061268
+      ]
+    },
+    {
+      "time_s": 21.955000000000002,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.1341750442725685,
+        0.14678284648690199
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.14676467692784462,
+        0.16630125059073994
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.05953306184107258,
+        0.0707633513916549
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.1357855542017365,
+        0.1473334994034609
+      ],
+      "native_surface_norm_audit_mps": [
+        0.14913681302830378,
+        0.1690329075149759
+      ]
+    },
+    {
+      "time_s": 21.96,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.12980651245902552,
+        0.1621191362438738
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.14140999256545664,
+        0.18819307799464202
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.05557864651640736,
+        0.07849144289614465
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.13153854871450066,
+        0.16354119135065487
+      ],
+      "native_surface_norm_audit_mps": [
+        0.14398084246913384,
+        0.19081480077367804
+      ]
+    },
+    {
+      "time_s": 21.965,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.12404989971707676,
+        0.1858743539581446
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.1335100802052096,
+        0.2211192607027174
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.05557864651640736,
+        0.07849144289614465
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.12552182762053135,
+        0.1877611768189447
+      ],
+      "native_surface_norm_audit_mps": [
+        0.13585596469813782,
+        0.22333735506405378
+      ]
+    },
+    {
+      "time_s": 21.97,
+      "new_qdot_imu_estimate_abs_x_mps": [
+        0.1198699005891881,
+        0.19767790969041257
+      ],
+      "new_qdot_imu_estimate_norm_mps": [
+        0.12805787363396695,
+        0.23951108049477343
+      ],
+      "old_50Hz_command_estimate_abs_x_mps": [
+        0.05557864651640736,
+        0.07849144289614465
+      ],
+      "native_surface_abs_x_audit_mps": [
+        0.12122280410680218,
+        0.2005617842938247
+      ],
+      "native_surface_norm_audit_mps": [
+        0.13043920422315586,
+        0.24139882635214893
+      ]
+    }
+  ]
+}

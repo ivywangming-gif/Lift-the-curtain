@@ -11,11 +11,52 @@ from run_sim5090_v1 import ROOT,read,write,sha
 from run_sim5090_ordinary_skills_queue import OUT,HERE,runtime_environment,resources
 
 
+def rolling_execution(manifest_path):
+    """Execute implemented versions serially; preserve faults/IDs, await next work.
+
+    No fixed campaign call/window ceiling. Registration still records exact
+    task capacity; no unknown code, tasks, or training are invented here.
+    """
+    from run_sim5090_ordinary_skills_queue import versions
+    cp=OUT/'ORDINARY_NIGHT_CHECKPOINT.json';stopped=False
+    def stop(sig,frame):
+        nonlocal stopped
+        stopped=True
+    for sig in (signal.SIGTERM,signal.SIGINT):signal.signal(sig,stop)
+    lock=(OUT/'ordinary_night.lock').open('a+');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    while not stopped:
+        paths=versions();path=paths[-1] if paths else manifest_path
+        manifest=read(path);state=read(OUT/'ORDINARY_SKILLS_CHECKPOINT.json')
+        if manifest.get('execution_policy',{}).get('mode')!='OWNER_ROLLING_20261201':raise RuntimeError('ROLLING_POLICY_REQUIRED')
+        disposed={x['id'] for x in state.get('completed',[])}
+        pending=[j['id'] for j in manifest['jobs'] if j['id'] not in disposed]
+        write(cp,dict(status='ROLLING_PENDING' if pending else 'WAITING_FOR_NEXT_IMPLEMENTED_TASK',pid=os.getpid(),manifest=str(path),pending=pending,heartbeat_utc=datetime.now(timezone.utc).isoformat(),research_complete=False,fixed_campaign_deadline=False))
+        if pending or state.get('current_job'):
+            command=[sys.executable,'-u',str(HERE/'run_sim5090_ordinary_skills_queue.py'),'--manifest',str(path),'--recover']
+            with (OUT/'ordinary_rolling_service.log').open('a') as log:
+                process=subprocess.Popen(command,cwd=ROOT,env=runtime_environment(),stdout=log,stderr=subprocess.STDOUT)
+                sent=False
+                while process.poll() is None:
+                    write(cp,dict(status='ROLLING_IMPLEMENTED_PHYSICS_QUEUE',pid=os.getpid(),child_pid=process.pid,manifest=str(path),heartbeat_utc=datetime.now(timezone.utc).isoformat(),research_complete=False,fixed_campaign_deadline=False))
+                    if stopped and not sent:process.send_signal(signal.SIGTERM);sent=True
+                    time.sleep(5)
+                code=process.wait()
+            state=read(OUT/'ORDINARY_SKILLS_CHECKPOINT.json')
+            if code or state.get('status') in ('ZERO_STEP_CIRCUIT_BREAKER','PREFLIGHT_STOP_NO_NATIVE_CHARGE','GLOBAL_RESOURCE_STOP'):
+                write(cp,dict(status='SPECIFIC_TECHNICAL_STOP',pid=os.getpid(),queue_returncode=code,executor_status=state.get('status'),heartbeat_utc=datetime.now(timezone.utc).isoformat(),research_complete=False))
+                return
+            analyzer=HERE/'analyze_sim5090_ordinary_skills.py'
+            subprocess.run([sys.executable,str(analyzer)],cwd=ROOT,env=runtime_environment(),capture_output=True,timeout=120)
+        else:time.sleep(15)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--manifest',type=Path,required=True)
     parser.add_argument('--wait-unit',default='sim5090-ordinary-workspace-v4.service')
     args=parser.parse_args();cp=OUT/'ORDINARY_NIGHT_CHECKPOINT.json'
+    if read(args.manifest).get('execution_policy',{}).get('mode')=='OWNER_ROLLING_20261201':
+        return rolling_execution(args.manifest)
     state=dict(status='STARTING',pid=os.getpid(),started_utc=datetime.now(timezone.utc).isoformat(),manifest=str(args.manifest),research_complete=False)
     stopped=False
     def save(status,**kw):

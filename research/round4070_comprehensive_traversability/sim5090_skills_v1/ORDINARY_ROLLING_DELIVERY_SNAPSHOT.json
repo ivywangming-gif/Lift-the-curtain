@@ -1,0 +1,32 @@
+{
+  "schema": "ORDINARY_ROLLING_DELIVERY_SNAPSHOT_V1",
+  "research_complete": false,
+  "latest_ordinary_manifest": "ordinary_skill_queue_v21.json",
+  "training_manifest": "normal_gait_adaptation_v1.json",
+  "snapshots": {
+    "ORDINARY_SKILLS_CHECKPOINT.json": {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ORDINARY_SKILLS_CHECKPOINT.json",
+      "sha256": "359e4f7b087305caa892d7c2300f07b00283a974d75d5c6af77ab29e079a0278",
+      "status": "FINITE_QUEUE_ENDED",
+      "current_job": null,
+      "native_invocations_used": 43,
+      "heartbeat_utc": "2026-12-01T06:35:52.715944+00:00"
+    },
+    "ORDINARY_NIGHT_CHECKPOINT.json": {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ORDINARY_NIGHT_CHECKPOINT.json",
+      "sha256": "15f375a368b6e6121d5d27b13550a342364d71ca75e1544b566afe29b88a6135",
+      "status": "WAITING_FOR_NEXT_IMPLEMENTED_TASK",
+      "current_job": null,
+      "native_invocations_used": null,
+      "heartbeat_utc": "2026-12-01T06:37:33.126659+00:00"
+    },
+    "NORMAL_GAIT_TRAINING_CHECKPOINT.json": {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/NORMAL_GAIT_TRAINING_CHECKPOINT.json",
+      "sha256": "ae232e42acf2fe2bda28d5ab9b6c39a7c76292e7c2de659b47971b02f7f8e67f",
+      "status": "RUNNING_REAL_GAIT_TRAINING",
+      "current_job": "gait_v1_original_pilot8",
+      "native_invocations_used": null,
+      "heartbeat_utc": "2026-12-01T06:37:44.847761+00:00"
+    }
+  }
+}
