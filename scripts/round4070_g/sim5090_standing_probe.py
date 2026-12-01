@@ -390,7 +390,8 @@ class StandingProbeSkills(FoundationContactSkills):
             world=d.body_link_pos_w[0,body]+offset
             if ((world[:,0]-self.plane).abs()<.15).any():
                 velocity=d.body_link_lin_vel_w[0,body]+self.torch.cross(d.body_link_ang_vel_w[0,body].expand_as(offset),offset,dim=-1)
-                if velocity[:,0].abs().max()>.20 or velocity.norm(dim=-1).max()>.50:
+                from sim5090_ordinary_speed_policy import hand_speed_violation
+                if hand_speed_violation(self,world.cpu().numpy(),velocity.cpu().numpy()):
                     self.physical_error='HAND_SURFACE_NEARFIELD_SPEED_LIMIT'
                     self.failure_sample=dict(completed_physics_step=self.elapsed+1,reason=self.physical_error,hand=int(h),surface_velocity_mps=velocity.cpu().tolist())
                     self.capture_surface_failure(self.physical_error,hand=h,surface_velocity=velocity)

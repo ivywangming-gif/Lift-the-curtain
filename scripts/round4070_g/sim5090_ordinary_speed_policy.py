@@ -1,0 +1,45 @@
+"""Opt-in software-only locomotion guard revision; old protocols unchanged.
+
+Stationary probing retains the absolute .20 m/s world-X and .50 m/s norm
+guards. Walking carries a fixed hand with the body: v_surface = v_base +
+omega_base x (p_surface-p_base) + v_relative. For instructed ordinary-curtain
+navigation only, test the .20 X bound on this relative component while keeping
+the independent absolute .50 surface norm guard. Native motor, penetration,
+cloth and stability protections continue to run in their existing owners.
+"""
+import numpy as np
+
+
+def hand_speed_violation(env, points, velocities):
+    points=np.asarray(points);velocities=np.asarray(velocities)
+    if not np.isfinite(points).all() or not np.isfinite(velocities).all():
+        return True
+    protocol=getattr(env,'protocol',{})
+    policy=protocol.get('hand_speed_policy','absolute_world_v1')
+    phase=getattr(env,'phase','')
+    moving=(phase.startswith(('normal_pass_','normal_side_')) or phase in
+            ('normal_gait_prepare','normal_tap','normal_move','normal_approach',
+             'normal_brake','normal_visual_align'))
+    if policy=='ordinary_locomotion_yield_v3':
+        # Raising arms and preparing gait while standing are not locomotion.
+        moving=phase in ('normal_tap','normal_move','normal_approach','normal_brake',
+                         'normal_visual_align','normal_side_tap','normal_side_move',
+                         'normal_pass_tap','normal_pass_advance')
+    relative=velocities
+    if policy in ('ordinary_locomotion_relative_v2','ordinary_locomotion_yield_v3') and moving:
+        # V2's historical approximation used mixed actor pose/COM velocity.
+        # V3 uses Isaac's explicit actor-link state for one consistent origin.
+        state=(env.robot.data.root_link_state_w if policy=='ordinary_locomotion_yield_v3'
+               else env.robot.data.root_state_w)
+        root=state[0].detach().cpu().numpy()
+        if not np.isfinite(root).all():return True
+        coherent=root[7:10]+np.cross(root[10:13],points-root[:3])
+        relative=velocities-coherent
+        if policy=='ordinary_locomotion_yield_v3':
+            # Passive backward yielding while the body advances is allowed.
+            # Limit additional FORWARD arm motion; absolute surface norm .50
+            # still limits backward/rotational motion and contact transients.
+            return bool(np.max(relative[...,0])>.20 or
+                        np.max(np.linalg.norm(velocities,axis=-1))>.50)
+    return bool(np.max(np.abs(relative[...,0]))>.20 or
+                np.max(np.linalg.norm(velocities,axis=-1))>.50)

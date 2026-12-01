@@ -145,7 +145,7 @@ def navigation_commands(e):
                     else:e.transition('normal_vision_reacquire','VISION_LOST_BODY_STOPPED_BEFORE_FRESH_RELOCALIZATION')
                 else:e.abort('VISION_LOST_BRAKED_NO_BLIND_FORWARD')
             elif e.navigation_after_stop=='side_done':
-                e.transition('normal_pass_prepare' if test=='workflow' else 'complete','VISUAL_SIDE_POSITION_SETTLED')
+                e.transition('normal_pass_prepare' if test=='workflow' or p.get('side_then_pass',False) else 'complete','VISUAL_SIDE_POSITION_SETTLED')
             elif e.navigation_after_stop=='pass_done':e.transition('complete','ODOMETRY_STOP_FINISHED_NATIVE_FULL_BODY_AUDIT_SEPARATE')
             else:
                 e.stop_info.update(stopped_sim_time_s=t,stopped_odom=e.odom.pose.tolist())
@@ -171,7 +171,10 @@ def navigation_commands(e):
             if goal is None:e.abort('NO_FRESH_RGBD_BEFORE_STATIONARY_PROBE')
             else:e.start_motion()
     if e.phase=='normal_side_prepare':
-        if goal is None:e.abort('NO_FRESH_RGBD_FOR_SIDE_TARGET')
+        # Remain stationary during a short, bounded fresh-frame recovery.
+        # No blind translation or rotation is permitted on visual loss.
+        if goal is None:
+            if t-e.phase_entered>5.:e.abort('NO_FRESH_RGBD_FOR_SIDE_TARGET')
         elif t-e.phase_entered>=4.:
             if p.get('current_rgbd_lateral_servo',False):
                 if current_visual_side_error(e,goal) is not None:e.transition('normal_side_tap','FRESH_VISIBLE_LATERAL_GOAL_NO_ACCUMULATED_ODOMETRY_TARGET')
@@ -201,8 +204,13 @@ def navigation_commands(e):
             elif t-e.phase_entered>20:e.abort('SIDE_NORMAL_GAIT_TIME_BUDGET')
             else:velocity[:2]=e.odom.pose[:2,:2].T@(delta/distance*p['normal_speed_mps'])
     if e.phase=='normal_pass_prepare' and t-e.phase_entered>=10.:
-        e.navigation_pass_start=e.odom.pose[:2,3].copy()
-        e.transition('normal_pass_tap','KNOWN_FREE_CURTAIN_INSTRUCTED_PASS_NOT_TRAVERSABILITY_DECISION')
+        target=np.asarray(p.get('pass_upper_reference',p['initial_upper_reference']))
+        arrived=np.max(np.abs(e.upper[0].cpu().numpy()-target))<.015
+        quiet=np.max(e.legal_surface_velocity.max_abs_x)<.10 and np.max(e.legal_surface_velocity.max_norm)<.20
+        if not p.get('governed_pass_preparation',False) or (arrived and quiet):
+            e.navigation_pass_start=e.odom.pose[:2,3].copy()
+            e.transition('normal_pass_tap','KNOWN_FREE_CURTAIN_INSTRUCTED_PASS_NOT_TRAVERSABILITY_DECISION')
+        elif t-e.phase_entered>40.:e.abort('PROTECTIVE_PASS_REFERENCE_NOT_SETTLED')
     if e.phase=='normal_pass_tap':
         walk=True
         if t-e.phase_entered>=1.:e.transition('normal_pass_advance','PROTECTIVE_BENT_ELBOWS_NORMAL_WALK')
@@ -215,13 +223,17 @@ def navigation_commands(e):
         else:velocity[0]=float(p.get('contact_walk_speed_mps',.22))
     # All native motor, contact, fall and near-surface guards remain in parents.
     if walk and velocity[2]==0:
-        velocity[2]=float(np.clip(-.8*np.arctan2(e.odom.pose[1,0],e.odom.pose[0,0]),-.2,.2)) if np.linalg.norm(velocity[:2]) else 0.
+        cap=float(p.get('pass_heading_cap_rad_s',.2)) if e.phase=='normal_pass_advance' else .2
+        velocity[2]=float(np.clip(-.8*np.arctan2(e.odom.pose[1,0],e.odom.pose[0,0]),-cap,cap)) if np.linalg.norm(velocity[:2]) else 0.
     if e.phase in ('aborted','complete'):velocity[:]=0.;walk=False
     protective=e.phase.startswith('normal_pass_')
     initial_pass=e.phase=='settle' and test=='pass'
-    desired=p['initial_upper_reference'] if e.phase in ('normal_probe_prepare','extend') or protective or initial_pass else p['walking_upper_reference']
+    desired=(p.get('pass_upper_reference',p['initial_upper_reference']) if protective or initial_pass
+             else p['initial_upper_reference'] if e.phase in ('normal_probe_prepare','extend')
+             else p['walking_upper_reference'])
     preparation_scale=1.
-    if e.phase=='normal_probe_prepare' and p.get('governed_probe_preparation',False):
+    if ((e.phase=='normal_probe_prepare' and p.get('governed_probe_preparation',False)) or
+        (e.phase=='normal_pass_prepare' and p.get('governed_pass_preparation',False))):
         # Synchronized own encoders/IMU/FK estimate; never native scene state.
         # This limits the previously uncovered raising transition only.
         vx=float(np.max(e.legal_surface_velocity.max_abs_x));speed=float(np.max(e.legal_surface_velocity.max_norm))

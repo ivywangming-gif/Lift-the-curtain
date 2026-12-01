@@ -50,6 +50,12 @@ def validate_ordinary_arguments(a):
         raise ValueError('QUARANTINED_CONTROLLER_FORBIDDEN')
     if not .75<=a.height<=.77 or not .35<=a.cloth_stand_off_m<=1.60:raise ValueError('ORDINARY_TASK_RANGE')
     if a.ordinary_test in ('dock','side','workflow') and (a.rgbd_config is None or not a.rgbd_config.is_file()):raise ValueError('RGBD_CONFIGURATION_REQUIRED')
+    if not p.get('isolated_stationary_contact',False) and (a.rgbd_config is None or not a.rgbd_config.is_file()):
+        raise ValueError('RGBD_CONFIG_REQUIRED_UNLESS_ISOLATED_STATIONARY_CONTACT')
+    if p.get('hand_speed_policy','absolute_world_v1') not in ('absolute_world_v1','ordinary_locomotion_relative_v2','ordinary_locomotion_yield_v3'):
+        raise ValueError('UNKNOWN_HAND_SPEED_POLICY')
+    if p.get('hand_speed_policy','').startswith('ordinary_locomotion_') and not p.get('normal_gait_navigation'):
+        raise ValueError('RELATIVE_LOCOMOTION_POLICY_REQUIRES_NORMAL_NAVIGATION')
     if p.get('normal_gait_navigation'):
         if p.get('walk_observation_transition_s',0)!=0 or not .21<=p['normal_speed_mps']<=.4:
             raise ValueError('NORMAL_GAIT_REQUIRES_BINARY_WALK_AND_TRAINED_SPEED')
@@ -77,6 +83,7 @@ class OrdinarySkills(StandingProbeSkills):
         self.pass_stable=0;self.candidate=None;self.stopped_duration=0.;self.approach_attempts=0
         self.motion_complete=False;self.virtual_plane=None;self.last_odom_update=-1
         self.phase_before_motion='settle'
+        self.goal_freshness_events=[]
         from sim5090_ordinary_odometry import FootConstrainedOdometry
         self.odom=FootConstrainedOdometry()
         if self.args.ordinary_test=='virtual_approach':
@@ -89,6 +96,14 @@ class OrdinarySkills(StandingProbeSkills):
 
     def initialize_task(self,stage):
         super().initialize_task(stage)
+        if self.protocol.get('task_space_reference_speed_mps'):
+            from sim5090_ordinary_path_timing import ReferencePathTiming
+            self.path_timing=ReferencePathTiming(self.reference_path,self.kinematics,
+                self.tip_offsets.cpu().numpy(),self.protocol['task_space_reference_speed_mps'],self.args.upper_target_rate)
+            write(self.args.run_root/'path_timing_contract.json',dict(schema='EXISTING_PATH_TIME_PARAMETERIZATION_V1',
+                speed_mps=self.path_timing.speed,effective_surface_arc_m=self.path_timing.length,duration_s=self.path_timing.duration,
+                spatial_path_unchanged=True,physical_motor_limits_unchanged=True,reference_joint_slew_rad_s=self.args.upper_target_rate,
+                note='Candidate reference speed, not certified actual speed.12cm orientation radius; half-cosine velocity ramps.'))
         from sim5090_ordinary_surface_velocity import HandSurfaceVelocity
         self.legal_surface_velocity=HandSurfaceVelocity(self.hand_vertices)
         self.settled=0
@@ -100,6 +115,9 @@ class OrdinarySkills(StandingProbeSkills):
             control_inputs='Onboard RGB-D, encoders, IMU and foot odometry only',
             geometric_truth='Initialization, unchanged safety and retrospective outcome audit only',
             controlled_initialization=self.args.ordinary_test in ('reach','pass'),
+            hand_speed_policy=self.protocol.get('hand_speed_policy','absolute_world_v1'),
+            stationary_hand_speed_caps='absolute world X .20m/s, total .50m/s unchanged',
+            native_joint_torque_contact_fall_guards_retained=True,
             no_traversability_model=True,no_supervised_labels=True,no_PPO=True))
 
     def reset(self,ids):
@@ -127,8 +145,18 @@ class OrdinarySkills(StandingProbeSkills):
             if t>=10 and (self.elapsed-self.last_capture>=20 or time.monotonic()-self.last_capture_wall>=.20) and len(self.visual_records)<self.protocol.get('max_visual_frames',1600):
                 self.capture()
             goal=self.vision_goal
+            age=time.monotonic()-self.last_vision_wall
+            if (self.protocol.get('bounded_fresh_goal_recapture',False) and
+                    getattr(self,'frontal_observation',None) is not None and age>.30):
+                # A bounded actual sensor refresh, not retimestamping old data.
+                # The existing .30s gate and no-blind-forward rule remain.
+                self.goal_freshness_events.append(dict(time_s=t,reason='ONE_ACTUAL_RGBD_RECAPTURE_BEFORE_CONTROL',prior_wall_age_s=age,prior_step_age=self.elapsed-self.last_vision_step))
+                self.capture();goal=self.vision_goal
             if (not self.latest_vision_valid or goal is None or self.elapsed-self.last_vision_step>40
-                    or time.monotonic()-self.last_vision_wall>.30):return None
+                    or time.monotonic()-self.last_vision_wall>.30):
+                if self.protocol.get('bounded_fresh_goal_recapture',False):
+                    self.goal_freshness_events.append(dict(time_s=t,reason='FRESHNESS_GATE_REJECT_STOP',wall_age_s=time.monotonic()-self.last_vision_wall,step_age=self.elapsed-self.last_vision_step,latest_plane_valid=bool(self.latest_vision_valid),frontal_plane_present=getattr(self,'frontal_observation',None)is not None))
+                return None
             relative=np.linalg.inv(self.odom.pose)@goal['capture_odometry']
             point=relative[:3,:3]@goal['point']+relative[:3,3];normal=relative[:3,:3]@goal['normal']
             q=dict(zip(self.robot.joint_names,self.robot.data.joint_pos[0].cpu().numpy()))
@@ -230,10 +258,11 @@ class OrdinarySkills(StandingProbeSkills):
                 self.motion_clock+=.02*self.governor_scale
                 d=self.motion_clock
             else:d=t-self.motion_origin
-            ext=p.get('probe_extension_s',14.);hold=p.get('hold_s',2.);ret=p.get('probe_retract_s',14.);end=ext+hold+ret
-            if d<ext:self.set_motion_phase('extend');alpha=self.smooth(d/ext)
+            ext=self.path_timing.duration if hasattr(self,'path_timing') else p.get('probe_extension_s',14.)
+            hold=p.get('hold_s',2.);ret=ext if hasattr(self,'path_timing') else p.get('probe_retract_s',14.);end=ext+hold+ret
+            if d<ext:self.set_motion_phase('extend');alpha=self.path_timing.progress(d) if hasattr(self,'path_timing') else self.smooth(d/ext)
             elif d<ext+hold:self.set_motion_phase('hold');alpha=1.
-            elif d<end:self.set_motion_phase('retract');alpha=1-self.smooth((d-ext-hold)/ret)
+            elif d<end:self.set_motion_phase('retract');alpha=self.path_timing.progress(d-ext-hold,reverse=True) if hasattr(self,'path_timing') else 1-self.smooth((d-ext-hold)/ret)
             elif d<end+p.get('final_settle_s',4.):self.set_motion_phase('final_settle');alpha=0.
             else:
                 self.motion_complete=True
@@ -262,7 +291,8 @@ class OrdinarySkills(StandingProbeSkills):
                 yawrate=float(np.clip(-.8*np.arctan2(self.odom.pose[1,0],self.odom.pose[0,0]),-.1,.1))
         self.alpha=alpha
         desired=self.torch.tensor(self.path_reference(alpha),device=self.device,dtype=self.upper.dtype)
-        self.upper+=(desired[None]-self.upper).clamp(-.003,.003)
+        slew=self.args.upper_target_rate*.02 if hasattr(self,'path_timing') else .003
+        self.upper+=(desired[None]-self.upper).clamp(-slew,slew)
         old=self.reference_local.clone();self.reference_local[:]=self.torch.tensor(self._fk(self.upper[0].cpu().numpy()),device=self.device)
         self.reference_velocity_local=(self.reference_local-old)/.02
         self.heights[:]=self.args.height
@@ -331,7 +361,7 @@ class OrdinarySkills(StandingProbeSkills):
     def task_safety(self):
         error=super().task_safety()
         if error or not self.ready:return error
-        if self.args.ordinary_test in ('pass','workflow') and self.cloth is not None:
+        if (self.args.ordinary_test in ('pass','workflow') or self.protocol.get('side_then_pass',False)) and self.cloth is not None:
             from collision_clearance import actual_collider_min_world_x,_rotations
             from audit_sim5090_cloth import world_aabb
             d=self.robot.data;pos=d.body_link_pos_w[0].cpu().numpy();quat=d.body_link_quat_w[0].cpu().numpy()
@@ -357,6 +387,8 @@ class OrdinarySkills(StandingProbeSkills):
     def save_task(self):
         super().save_task()
         write(self.args.run_root/'ordinary_commands.json',_finite_json(dict(rows=self.command_rows,events=self.dock_events)))
+        if self.protocol.get('bounded_fresh_goal_recapture',False):
+            write(self.args.run_root/'goal_freshness_events.json',_finite_json(dict(events=self.goal_freshness_events,wall_age_limit_s=.30,max_extra_capture_per_control_call=1,old_sensor_data_retimestamped=False)))
         rows=self.standing_rows;result=dict(schema='SIM5090_ORDINARY_SKILL_RESULT_V1',test=self.args.ordinary_test,native_steps=self.elapsed,phase=self.phase,physical_error=self.physical_error,failures=self.failures,technical_error=self.test_error,no_PPO=True,no_traversability_model=True,full_body_passage_records=self.pass_records,pass_audit=self.pass_audit,acceptance={})
         if rows:
             t=np.array([r['time_s'] for r in rows]);tip=np.array([r['tip'] for r in rows]);root=np.array([r['root'] for r in rows]);phase=np.array([r['phase'] for r in rows]);palm=np.array([r['palm'] for r in rows])

@@ -21,6 +21,12 @@ def render(args, app):
     config = read(args.source/'run_config.json')
     native = read(args.source/'native_contract.json')
     summary = read(args.source/'summary.json')
+    ordinary = read(args.source/'ordinary_skill_result.json') if (args.source/'ordinary_skill_result.json').exists() else None
+    ordinary_commands=read(args.source/'ordinary_commands.json')['rows'] if ordinary is not None else []
+    control_protocol=read(config['standing_protocol']) if ordinary is not None else {}
+    vision=read(args.source/'standing_rgbd_result.json')['records'] if (args.source/'standing_rgbd_result.json').exists() else []
+    vision=[v for v in vision if v.get('evidence')]
+    command_times=np.array([c['time_s'] for c in ordinary_commands])
     if not open_stage(str(args.source/'scene.usd')):
         raise RuntimeError('NATIVE_USD_REOPEN_FAILED')
     timeline = omni.timeline.get_timeline_interface()
@@ -86,7 +92,10 @@ def render(args, app):
     smooth = root0.copy()
     telemetry = read(args.source/'telemetry.json')
     black = 0
+    black_views = dict(main=0, front=0, hands=0)
     written = 0
+    qa_frames = []
+    qa_phases = set()
     start = time.monotonic()
     try:
         for frame_index, index in enumerate(selected):
@@ -110,7 +119,7 @@ def render(args, app):
             smooth += .2*(root-smooth)
             # Lateral following main view sees the entire robot, not its back.
             goals = dict(main=(smooth+[-.35, -3.1, 1.05], smooth+[.08, 0., -.02]),
-                         front=(root+[.25, -2.2, .9], root+[.1, 0., -.05]),
+                         front=(root+[1.2, -2.8, .9], root+[.1, 0., -.05]),
                          hands=(root+[.20, -.95, .65], root+[.40, 0., .30]))
             for name, (eye, target) in goals.items():
                 cameras[name][0].Set(Gf.Matrix4d().SetLookAt(
@@ -126,9 +135,23 @@ def render(args, app):
                 if pixels.size == 0:
                     raise RuntimeError('EMPTY_RGB_'+name)
                 views[name] = cv2.cvtColor(pixels[:, :, :3], cv2.COLOR_RGB2BGR)
+                black_views[name] += int(np.mean(views[name][::8, ::8].max(2) <= 2) > .98)
             canvas = views['main'].copy()
             canvas[50:320, 1420:1900] = views['front']
             canvas[340:610, 1420:1900] = views['hands']
+            preceding=[v for v in vision if v['simulation_time_s']<=t+1e-7]
+            if preceding:
+                record=preceding[-1];path=Path(record['evidence'])
+                if 'last_rgbd_path' not in locals() or last_rgbd_path!=path:
+                    with np.load(path,allow_pickle=False) as frame:
+                        picture=cv2.cvtColor(frame['rgb'],cv2.COLOR_RGB2BGR)
+                        mask=frame['mask'].astype(bool)
+                        picture[mask]=(picture[mask]*.5+np.array([0,255,0])*.5).astype(np.uint8)
+                    last_rgbd_path=path
+                if picture is not None:
+                    canvas[650:920,1420:1900]=cv2.resize(picture,(480,270))
+                    cv2.putText(canvas,f'ACTUAL RGB-D t={record["simulation_time_s"]:.2f}s',
+                        (1420,645),cv2.FONT_HERSHEY_SIMPLEX,.6,(255,255,255),2)
             if np.mean(canvas[::8, ::8].max(2) <= 2) > .98:
                 black += 1
             lateral_end=float(config['episode_s'])-4 if config.get('goal_feedback') else 38.
@@ -154,19 +177,47 @@ def render(args, app):
             if line:
                 text.append(f'Pelvis={line["pelvis_height_m"]:.3f}m | knees={line["knee_left_rad"]:.2f}/{line["knee_right_rad"]:.2f}rad | lateral error={line["lateral_error_m"]:+.3f}m')
             if standing_line:
-                if cloth_states is not None:text[2]='Actual synchronized robot + cloth | standing contact diagnostic; no passage test'
+                if cloth_states is not None:text[2]='Actual synchronized robot + cloth | result evaluated after run'
                 text.append(standing_line)
                 text.append('ORDINARY CURTAIN: XYZ + orientation reference / original residual / commanded full return' if config.get('task')=='ordinary_skills' else 'STANDING PROTOCOL DIAGNOSTIC | 10cm / docking success only if independently verified')
                 depth=100*(standing_trace['tip'][si,:,0]-.72)
                 text.append(f'Offline fixed-tip depth vs x=.720m: L={depth[0]:+.2f}cm R={depth[1]:+.2f}cm')
                 if 'standing_result' not in locals():standing_result=read(args.source/'standing_result.json')
                 if config.get('task')=='ordinary_skills':
-                    ordinary=read(args.source/'ordinary_skill_result.json')
-                    text.append('POST-RUN: '+str(ordinary.get('physical_error') or ordinary.get('technical_error') or 'motion ended; see measured skill checks'))
-                    text.append('PARTIAL WORKFLOW / CONTROLLED INITIALIZATION / NOT AUTONOMOUS DOCK OR PASSAGE')
+                    error=ordinary.get('physical_error') or ordinary.get('technical_error') or next((f.get('technical_failure') for f in ordinary.get('failures',[]) if f.get('technical_failure')),None)
+                    text.append(('TECHNICAL STOP: '+str(error)) if error else 'POST-RUN: '+str(ordinary.get('acceptance')))
+                    test=config.get('ordinary_test')
+                    text.append('CONTROLLED INITIAL STANCE' if test in ('reach','pass') else 'ONBOARD RGB-D NAVIGATION | actual same episode')
+                    timing=control_protocol.get('task_space_reference_speed_mps')
+                    policy=control_protocol.get('hand_speed_policy','absolute_world_v1')
+                    text.append(f'Test={test} | reference speed={timing if timing else "legacy timing"} m/s | guard={policy}')
+                    if ordinary_commands:
+                        command=ordinary_commands[max(0,min(np.searchsorted(command_times,t,side='right')-1,len(ordinary_commands)-1))]
+                        text.append(f'Reference progress={command.get("alpha",0):.3f} | body command='+str(np.round(command.get('body_command',[0,0,0]),3)))
+                    # Compact truthful labels leave the main body's head and
+                    # arms visible; details remain in the linked JSON evidence.
+                    text=[f'ORIGINAL FALCON | t={t:.2f}s | {phase}',
+                          'EPISODE: '+args.source.name,
+                          'NO TRAVERSABILITY MODEL | synchronized actual robot + cloth,10Hz',
+                          'CONTROLLED INITIAL STANCE' if test in ('reach','pass') else 'ONBOARD RGB-D APPROACH / same actual episode',
+                          f'Actual fixed-tip depth: L={depth[0]:+.2f}cm R={depth[1]:+.2f}cm',
+                          standing_line,
+                          f'Reference: {timing if timing else "legacy"}m/s | {policy}',
+                          ('TECHNICAL STOP: '+str(error)) if error else 'POST-RUN ACCEPTED: '+','.join(k for k,v in ordinary.get('acceptance',{}).items() if v)]
+                    if ordinary_commands:text.append(f'Reference progress={command.get("alpha",0):.3f} | executed body command='+str(np.round(command.get('body_command',[0,0,0]),3)))
                 else:text.append('POST-RUN OUTCOME: '+str(standing_result.get('physical_error') or standing_result.get('technical_incomplete_reason') or ('motion program complete; verify actual retreat' if standing_result['program_complete'] else 'incomplete')))
-            for j, message in enumerate(text):
-                cv2.putText(canvas, message, (25, 45+30*j), cv2.FONT_HERSHEY_SIMPLEX, .65, (255,255,255), 2, cv2.LINE_AA)
+            import textwrap
+            wrapped=[line for message in text for line in textwrap.wrap(message,width=90)]
+            for j, message in enumerate(wrapped):
+                pos=(25,35+26*j)
+                cv2.putText(canvas,message,pos,cv2.FONT_HERSHEY_SIMPLEX,.55,(0,0,0),3,cv2.LINE_AA)
+                cv2.putText(canvas,message,pos,cv2.FONT_HERSHEY_SIMPLEX,.55,(255,255,255),1,cv2.LINE_AA)
+            if (frame_index == 0 or frame_index == len(selected)-1 or
+                    (phase in ('HOLD','NORMAL_SIDE_MOVE','NORMAL_PASS_ADVANCE') and phase not in qa_phases)):
+                qa_path=args.output.with_name(args.output.stem+f'_qa_{frame_index:04d}.jpg')
+                if not cv2.imwrite(str(qa_path),canvas):raise RuntimeError('VIDEO_QA_IMAGE_WRITE_FAILED')
+                qa_frames.append(dict(path=str(qa_path),frame=frame_index,simulation_time_s=t,phase=phase))
+                qa_phases.add(phase)
             writer.write(canvas)
             written += 1
             if frame_index % 50 == 0:
@@ -190,14 +241,23 @@ def render(args, app):
             raise RuntimeError('WRONG_RESOLUTION')
         decoded += 1
     cap.release()
-    if decoded != written or black:
-        raise RuntimeError(f'VIDEO_VALIDATION_FAILED {decoded}/{written}, black={black}')
+    if decoded != written or black or any(black_views.values()):
+        raise RuntimeError(f'VIDEO_VALIDATION_FAILED {decoded}/{written}, black={black}, views={black_views}')
     write(args.output.with_suffix('.json'), dict(status='VERIFIED', frames=decoded, fps=10,
         duration_s=decoded/10, width=1920, height=1080, black_frames=black,
+        black_frames_each_native_view=black_views,
+        actual_frame_qa_images=qa_frames,
         source=str(args.source), source_states_sha256=sha(args.source/'native_states.npz'),
         source_summary_sha256=sha(args.source/'summary.json'), mp4_sha256=sha(args.output),
         temporal_interpolation=False, actual_physics_reexecuted=False,
         no_traversability_model=True, source_physics_status=summary['status']))
+    if ordinary is not None:
+        evidence=read(args.output.with_suffix('.json'))
+        evidence.update(source_ordinary_result_sha256=sha(args.source/'ordinary_skill_result.json'),
+            actual_skill_acceptance=ordinary.get('acceptance'),technical_stop=ordinary.get('physical_error') or ordinary.get('technical_error') or next((f.get('technical_failure') for f in ordinary.get('failures',[]) if f.get('technical_failure')),None),
+            controlled_initial_stance=config.get('ordinary_test') in ('reach','pass'),
+            source_standing_trace_sha256=sha(args.source/'standing_trace.npz'),renderer_sha256=sha(Path(__file__)))
+        write(args.output.with_suffix('.json'),evidence)
     if cloth_states is not None:
         evidence=read(args.output.with_suffix('.json'))
         evidence.update(source_cloth_states_sha256=sha(args.source/'cloth_states.npz'),

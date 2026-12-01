@@ -424,7 +424,8 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
         hands = self.robot.data.body_link_pos_w[0, self.hands].cpu().numpy()
         speed = self.robot.data.body_link_lin_vel_w[0, self.hands].cpu().numpy()
         if np.any(np.abs(hands[:, 0] - self.plane) < .15):
-            if np.max(np.abs(speed[:, 0])) > .20 or np.max(np.linalg.norm(speed, axis=1)) > .50:
+            from sim5090_ordinary_speed_policy import hand_speed_violation
+            if hand_speed_violation(self,hands,speed):
                 self.physical_error = 'HAND_NEARFIELD_SPEED_LIMIT'
         if self.physical_error and self.failure_sample is None:
             self.failure_sample = dict(completed_physics_step=self.elapsed + 1, reason=self.physical_error,

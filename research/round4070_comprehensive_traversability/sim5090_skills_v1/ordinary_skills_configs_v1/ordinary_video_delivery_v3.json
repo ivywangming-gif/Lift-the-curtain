@@ -1,0 +1,44 @@
+{
+  "id": "ordinary_video_delivery_07to11_owner20261201_v3",
+  "videos": [
+    {
+      "episode": "ordinary_v28_long_timed005_s7341",
+      "filename": "07_long_curtain_probe_return_multiview.mp4",
+      "preferred_episode": "ordinary_v30_rgbd_long_plus02_s7351",
+      "preferred_required": [
+        "full_return"
+      ]
+    },
+    {
+      "episode": "ordinary_v28_short_timed005_s7341",
+      "filename": "08_short_curtain_probe_return_multiview.mp4",
+      "preferred_episode": "ordinary_v30_rgbd_short_plus02_s7351",
+      "preferred_required": [
+        "full_return"
+      ]
+    },
+    {
+      "episode": "ordinary_v28_short_direct_pass_s7360",
+      "filename": "09_short_curtain_direct_traversal_multiview.mp4",
+      "preferred_episode": "ordinary_v30_short_protective_pass_s7361",
+      "prefer_actual_attempt": true
+    },
+    {
+      "episode": "ordinary_v28_long_direct_pass_s7360",
+      "filename": "10_long_curtain_direct_traversal_multiview.mp4",
+      "preferred_episode": "ordinary_v30_long_protective_pass_s7361",
+      "prefer_actual_attempt": true
+    },
+    {
+      "episode": "ordinary_v28_rgbd_right_then_short_pass_s7356",
+      "filename": "11_rgbd_right_reposition_traversal_multiview.mp4",
+      "preferred_episode": "ordinary_v30_rgbd_right_short_guarded_pass_s7356",
+      "prefer_actual_attempt": true
+    }
+  ],
+  "same_episode_only": true,
+  "interpolation": false,
+  "post_run_outcomes": true,
+  "former_eight_video_cap_explicitly_revoked": true,
+  "revision_reason": "Use final actual+2cm RGBD episodes for07/08 iffullreturn; depth failure remains onoverlay.09/10/11 use newest genuinelyexecuted passattempt ifexists, no fabricated success or concatenation."
+}

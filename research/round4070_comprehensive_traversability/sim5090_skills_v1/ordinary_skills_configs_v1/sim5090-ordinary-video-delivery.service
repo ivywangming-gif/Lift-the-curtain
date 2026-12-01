@@ -1,0 +1,16 @@
+[Unit]
+Description=SIM5090 five actual owner-requested multiview video deliveries and implemented continuation
+After=default.target
+[Service]
+Type=simple
+WorkingDirectory=/home/ivy/curtein/round4070-g-5090
+Environment=PYTHONUNBUFFERED=1
+Environment=OMP_NUM_THREADS=1
+Environment=OPENBLAS_NUM_THREADS=1
+ExecStart=/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u /home/ivy/curtein/round4070-g-5090/scripts/round4070_g/run_sim5090_ordinary_video_delivery.py --request /home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_video_delivery_v5.json
+MemoryMax=36G
+KillMode=mixed
+TimeoutStopSec=30
+Restart=no
+StandardOutput=append:/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_video_delivery_service.log
+StandardError=append:/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_video_delivery_service.log
