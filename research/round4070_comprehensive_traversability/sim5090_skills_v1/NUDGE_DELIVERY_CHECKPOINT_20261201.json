@@ -1,0 +1,96 @@
+{
+  "schema": "SIM5090_NUDGE_DELIVERY_ACTUAL_CHECKPOINT_20261201",
+  "utc": "2026-12-01T14:41:25.228424+00:00",
+  "report_sha256": "f058f31d3b62ead4a088837cea185df671ae6c97da8b5705656f7442b89f5097",
+  "actual_completed_runs": 17,
+  "actual_completed_physics_steps": 152709,
+  "all_body_crossing_runs": 9,
+  "complete_nudge_passage_release": 2,
+  "autonomous_rgbd_complete_nudge_runs": [
+    "ordinary_v44_knee_rgbd_right_nudge_release_s7363"
+  ],
+  "PPO_updates_this_stage": 0,
+  "current_job": "ordinary_v44_knee_rgbd_right_direct_release_s7363",
+  "registered_remaining_jobs": [
+    "ordinary_v44_knee_rgbd_right_direct_release_s7363",
+    "ordinary_v44_long_rgbd_right_nudge_release_s7363",
+    "ordinary_v44_knee_w155_rgbd_right_nudge_release_s7363",
+    "ordinary_v45_knee_rgbd_left_active_nudge_release_s7363",
+    "ordinary_v45_knee_rgbd_right_active_nudge_release_s7363"
+  ],
+  "manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v45.json",
+  "manifest_sha256": "4c5d5dc5ae1e14847ee6ba306760a4882d59919166627397113ecec972cd1407",
+  "worker_source_hash_mismatches": [],
+  "prepared_not_yet_run": {
+    "status": "WAITING_FOR_GENUINE_QUEUE_BOUNDARY",
+    "utc": "2026-12-01T14:15:58.015325+00:00",
+    "request": "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_nudge_request_v46.json",
+    "research_complete": false
+  },
+  "videos_verified": [
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/16_knee_rgbd_right_single_hand_nudge_multiview_audited.mp4",
+      "sha256": "a0c7c80055309efef4265d30e1654aedf5849ef39d5240558b38aa573b36b0c0",
+      "frames": 765
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/17_knee_rgbd_left_single_hand_nudge_multiview_audited.mp4",
+      "sha256": "1edcc3515b08a841be54401afd6e52a64d2e5f65c88c2d3b022869b6bacc8b07",
+      "frames": 676
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/18_long_rgbd_single_hand_nudge_diagnostic_multiview_audited.mp4",
+      "sha256": "b595448422d0be9e13c8cb24c19700932db5b08bc6bfe1b375d9b03fcb810c24",
+      "frames": 522
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/19_narrow120_rgbd_single_hand_nudge_multiview_audited.mp4",
+      "sha256": "ac1ac97ce34f26e7c7ef9801772b5b6062818f0d77ca1cb02d8d3aef5aca419c",
+      "frames": 687
+    }
+  ],
+  "systemd_actual_query": "MainPID=2812274\nId=sim5090-ordinary-rolling.service\nActiveState=active\n\nMainPID=2847502\nId=sim5090-nudge-report.service\nActiveState=active\n\nMainPID=2820062\nId=sim5090-nudge-continuation.service\nActiveState=active\n",
+  "original_onnx_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+  "old56_scene_files_changed": false,
+  "raw_trials_unmodified": true,
+  "budget_ledger": {
+    "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/budget_ledger.json",
+    "sha256": "3b2cad4fdf3aa054276528363d7e1aceca66a2073d479191e8ac3b21d7c74006",
+    "latest_event": {
+      "version": 111,
+      "utc": "2026-12-01T14:06:43.764927+00:00",
+      "additional_native_invocations": 1,
+      "new_total_native_invocations": 315,
+      "additional_training_updates": 0,
+      "new_total_training_updates": 1504,
+      "used_native_invocations_before_increment": 303,
+      "used_training_updates_before_increment": 1478,
+      "historical_usage_note": "Legacy events retained; ordinary attempt usage is in ORDINARY_SKILLS_CHECKPOINT.json",
+      "queue_family": "ordinary_skills",
+      "ordinary_version": 45,
+      "ordinary_native_allocation": 98,
+      "repair_reason": null,
+      "invocation_accounting": {
+        "used_physics": 88,
+        "pending_physics": 9,
+        "reserved_renderer": 1,
+        "projected_native_calls": 98,
+        "disposed_task_ids": 119
+      },
+      "authorization": "2026-12-01 owner explicitly authorized rolling ordinary-curtain simulation/targeted training; no fixed32-call or short-window stop",
+      "reason": "Owner mirrored nudge: actual left-side command/displacement acceptance repair, moderate65% legal interval,3cm side-task tolerance; same preserved physical guards and material. Replace untouched duplicate left task; add matched active-right validation. No claim old left had autonomous lateral motion."
+    },
+    "legacy_usage_reset": false
+  },
+  "resume_commands": [
+    "systemctl --user start sim5090-ordinary-rolling.service",
+    "systemctl --user start sim5090-nudge-report.service"
+  ],
+  "research_complete": false,
+  "limitations": [
+    "Single successful RGBD right initialization is not repeated reliability evidence",
+    "Lateral cloth displacement remains small; no demonstrated advantage over matched direct passage",
+    "Active visual left, unseen width and long-curtain completion require actual subsequent evaluation",
+    "Prepared continuation does not create missing research code or start PPO automatically"
+  ]
+}

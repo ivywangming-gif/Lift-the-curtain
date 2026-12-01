@@ -1,6 +1,6 @@
 {
   "schema": "SIM5090_NUDGE_REAL_OUTCOMES_V44",
-  "utc": "2026-12-01T14:19:13.827504+00:00",
+  "utc": "2026-12-01T14:41:25.007418+00:00",
   "trials": [
     {
       "id": "ordinary_v40_empty_left_s7362",
@@ -753,6 +753,13 @@
         "phase": "settle",
         "original_thresholds_unchanged": true
       },
+      "cloth_trigger_separation_diagnostic": {
+        "last_node_aabb_gap_at_most_5cm_s": 0.005,
+        "trigger_min_node_body_aabb_gap_m": 0.0,
+        "trailing_300ms_min_gap_m": 0.0,
+        "not_a_native_contact_or_exact_triangle_release_certificate": true,
+        "trigger_node_5ms_position_difference_speed_mps": null
+      },
       "complete_skill_with_release": false
     },
     {
@@ -826,6 +833,13 @@
         "phase": "settle",
         "original_thresholds_unchanged": true
       },
+      "cloth_trigger_separation_diagnostic": {
+        "last_node_aabb_gap_at_most_5cm_s": 0.005,
+        "trigger_min_node_body_aabb_gap_m": 0.0,
+        "trailing_300ms_min_gap_m": 0.0,
+        "not_a_native_contact_or_exact_triangle_release_certificate": true,
+        "trigger_node_5ms_position_difference_speed_mps": null
+      },
       "complete_skill_with_release": false
     },
     {
@@ -898,6 +912,13 @@
         ],
         "phase": "settle",
         "original_thresholds_unchanged": true
+      },
+      "cloth_trigger_separation_diagnostic": {
+        "last_node_aabb_gap_at_most_5cm_s": 0.005,
+        "trigger_min_node_body_aabb_gap_m": 0.0,
+        "trailing_300ms_min_gap_m": 0.0,
+        "not_a_native_contact_or_exact_triangle_release_certificate": true,
+        "trigger_node_5ms_position_difference_speed_mps": null
       },
       "complete_skill_with_release": false
     },
@@ -1534,6 +1555,13 @@
         "phase": "normal_brake",
         "original_thresholds_unchanged": true
       },
+      "cloth_trigger_separation_diagnostic": {
+        "last_node_aabb_gap_at_most_5cm_s": 51.745000000000005,
+        "trigger_min_node_body_aabb_gap_m": 0.6525339118254966,
+        "trailing_300ms_min_gap_m": 0.16838074778720297,
+        "not_a_native_contact_or_exact_triangle_release_certificate": true,
+        "trigger_node_5ms_position_difference_speed_mps": 5.0544410943984985
+      },
       "interaction_release_audit": {
         "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/nudge_derived_audits/ordinary_v42_long_rgbd_right_nudge_s7362_46c00418b973_6fb9d261.json",
         "sha256": "d098612c7412dff6110da05795a92f6e378c3a225ae947cf806095ec8109f92d",
@@ -1689,20 +1717,507 @@
       "complete_passage_and_release": true,
       "actual_pre_body_nudge_interaction": true,
       "complete_skill_with_release": true
+    },
+    {
+      "id": "ordinary_v43_knee_rgbd_right_direct_s7362",
+      "width_m": 1.4,
+      "contact": "normal",
+      "side": "right",
+      "controlled_start": false,
+      "nudge_enabled": false,
+      "physics_steps": 13352,
+      "phase": "complete",
+      "acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": true,
+        "passage": true,
+        "nudge": false
+      },
+      "physical_error": null,
+      "technical_error": null,
+      "result_sha256": "4d97fcb952678ec27da757224e4fac087d4cc5e83a8ab56529a0b0919b9d9274",
+      "all_body_crossed": true,
+      "resource_peak": {
+        "gpu_mib": 12490,
+        "rss_mib": 7913.99609375,
+        "available_ram_mib": 28144.578125,
+        "disk_gib": 842.0704078674316
+      },
+      "active_tip_root_delta_m": [
+        2.685738872715282e-05,
+        -5.8920614457724785e-06,
+        -2.6790505632812156e-05
+      ],
+      "active_tip_world_delta_m": [
+        0.0007020831108093262,
+        6.237626075744629e-05,
+        -2.3245811462402344e-05
+      ],
+      "max_tilt_rad": 0.13981088995933533,
+      "pelvis_height_range_m": [
+        0.6952411532402039,
+        0.7508633732795715
+      ],
+      "elapsed_s": 66.76,
+      "native_root_lateral_displacement_m": -0.40315794944763184,
+      "visual_map": {
+        "point": [
+          1.1513726283514292,
+          0.18602836188286048,
+          0.03020446500978491
+        ],
+        "normal": [
+          -0.9960898532854555,
+          -0.08834572059805607,
+          0.0001945090514339843
+        ],
+        "tangent": [
+          -0.08834572226928139,
+          0.996089872128378,
+          0.0
+        ],
+        "width_m": 1.2715674609921193,
+        "allowance_m": 0.06539186524802981,
+        "wall_points_right": 14,
+        "wall_points_left": 1768,
+        "wall_right_inner_projection_m": -0.49951497758732555,
+        "wall_left_inner_projection_m": 0.8245470261364223,
+        "source_step": 4508,
+        "source_rgbd": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v43_knee_rgbd_right_direct_s7362/rgbd_frames/00000042.npz",
+        "capture_odometry": [
+          [
+            0.9380758086719688,
+            -0.34643004659589344,
+            0.0,
+            0.3843957367747868
+          ],
+          [
+            0.3464300465958951,
+            0.9380758086719725,
+            0.0,
+            -0.045626507236181314
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source": "Actual onboard RGBD/DINO/SAM/depth + encoder FK/IMU/foot odometry; no simulator truth"
+      },
+      "min_wall_gap_lower_m": 0.3026312033437576,
+      "wall_contacts": 0,
+      "side_nonzero_translation_commands": 42,
+      "active_visual_side_motion_verified": true,
+      "actual_side_leg_own_odom_delta_m": [
+        0.003907837502046967,
+        -0.07087609107952803,
+        0.0
+      ],
+      "side_leg_tangent_displacement_m": -0.07094419722699566,
+      "cloth_guard_samples": 13352,
+      "max_native_cloth_speed_mps": 4.278631687164307,
+      "max_neighbor_stretch": 1.202115535736084,
+      "max_top_drift_m": 8.099393744487315e-05,
+      "trigger": null,
+      "interaction_release_audit": {
+        "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/nudge_derived_audits/ordinary_v43_knee_rgbd_right_direct_s7362_4d97fcb95267_6fb9d261.json",
+        "sha256": "9f20a5bb87ed674d9988813fdd3c6011162144fc05b930565a2363b0c4308198",
+        "actual_construction": {
+          "actual_rest_node_count": 812,
+          "actual_rest_width_m": 1.4076826572418213,
+          "actual_rest_height_m": 1.705352783203125,
+          "native_rest_sha256": "491bd4f0914bea77b0ed1f74cee5d16750c69dace6f4594de17fe0fb223da195",
+          "static_wall_collision_enabled": {
+            "Right": true,
+            "Left": true
+          },
+          "native_material_attributes": {
+            "/World/Bimanual/sheet_00/Sheet_PhysicsMaterial": {
+              "omniphysics:density": "250.0",
+              "omniphysics:dynamicFriction": "0.4000000059604645",
+              "omniphysics:staticFriction": "0.5",
+              "omniphysics:surfaceBendStiffness": "0.019999999552965164",
+              "omniphysics:surfaceShearStiffness": "250.0",
+              "omniphysics:surfaceStretchStiffness": "500.0",
+              "omniphysics:surfaceThickness": "0.0020000000949949026"
+            }
+          },
+          "source_material": {
+            "density_kg_m3": 250.0,
+            "thickness_m": 0.002,
+            "stretch_stiffness": 500.0,
+            "shear_stiffness": 250.0,
+            "bend_stiffness": 0.02,
+            "damping": 0.05,
+            "static_friction": 0.5,
+            "dynamic_friction": 0.4,
+            "hem_mass_kg": 0.0
+          }
+        },
+        "nudge_cloth_displacement": {
+          "max_norm_m": 0.020728114992380142,
+          "max_forward_x_m": 0.02051854133605957,
+          "max_left_y_m": 0.0058380961418151855,
+          "min_left_y_m": -0.005457639694213867
+        },
+        "pre_body_advance_nudge_contact_samples": 136,
+        "proximity_duration_sampled_s": 34.9,
+        "terminal_half_second_separated": true,
+        "terminal_half_second_all_body_past": true
+      },
+      "complete_passage_and_release": true,
+      "actual_pre_body_nudge_interaction": false,
+      "complete_skill_with_release": false
+    },
+    {
+      "id": "ordinary_v43_knee_w155_rgbd_right_nudge_s7362",
+      "width_m": 1.55,
+      "contact": "normal",
+      "side": "right",
+      "controlled_start": false,
+      "nudge_enabled": true,
+      "physics_steps": 3734,
+      "phase": "normal_pass_tap",
+      "acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false,
+        "nudge": false
+      },
+      "physical_error": null,
+      "technical_error": "JOINT_VELOCITY",
+      "result_sha256": "e37d723dcba832602e763fceacad53ead33e38c046beb6c5c75e893330366295",
+      "all_body_crossed": false,
+      "resource_peak": {
+        "gpu_mib": 12374,
+        "rss_mib": 7841.19921875,
+        "available_ram_mib": 28208.05859375,
+        "disk_gib": 841.7199363708496
+      },
+      "max_tilt_rad": 0.07823852449655533,
+      "pelvis_height_range_m": [
+        0.7224236130714417,
+        0.7508633732795715
+      ],
+      "elapsed_s": 18.67,
+      "native_root_lateral_displacement_m": -0.09169992804527283,
+      "visual_map": {
+        "point": [
+          1.1230779931821622,
+          0.13412072758726679,
+          0.3162990070125424
+        ],
+        "normal": [
+          -0.9941482465208962,
+          -0.1080220540669965,
+          -0.0007069473566586808
+        ],
+        "tangent": [
+          -0.1080220810603436,
+          0.9941484949460012,
+          0.0
+        ],
+        "width_m": 1.459458998434843,
+        "allowance_m": 0.11236474960871072,
+        "wall_points_right": 178,
+        "wall_points_left": 1704,
+        "wall_right_inner_projection_m": -0.7065772257558512,
+        "wall_left_inner_projection_m": 0.8040856416279154,
+        "source_step": 3160,
+        "source_rgbd": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v43_knee_w155_rgbd_right_nudge_s7362/rgbd_frames/00000025.npz",
+        "capture_odometry": [
+          [
+            0.9818956383198472,
+            -0.1894226898986776,
+            0.0,
+            -0.04063985818125208
+          ],
+          [
+            0.18942268989867883,
+            0.9818956383198552,
+            0.0,
+            -0.04684173779029383
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source": "Actual onboard RGBD/DINO/SAM/depth + encoder FK/IMU/foot odometry; no simulator truth"
+      },
+      "min_wall_gap_lower_m": null,
+      "wall_contacts": 0,
+      "side_nonzero_translation_commands": 46,
+      "active_visual_side_motion_verified": true,
+      "actual_side_leg_own_odom_delta_m": [
+        0.006493716387868158,
+        -0.10264093004703687,
+        0.0
+      ],
+      "side_leg_tangent_displacement_m": -0.10274179088415267,
+      "joint_speed_failure_audit": {
+        "joint": "left_ankle_roll_joint",
+        "time_s": 18.67,
+        "native_rad_s": 37.430843353271484,
+        "limit_rad_s": 37.0,
+        "ratio": 1.0116443634033203,
+        "position_difference_rad_s": -3.5721451044064367,
+        "source": "Unfiltered 200Hz Isaac joint order; deployment contract mapped by name",
+        "raw_index_sha256": "44ed32eb30f5a4c1538a895b6d2f20c5d66835e83c791f114e846bcc1da8e49d"
+      },
+      "cloth_guard_samples": 3734,
+      "max_native_cloth_speed_mps": 3.4509897232055664,
+      "max_neighbor_stretch": 1.204984188079834,
+      "max_top_drift_m": 8.071745105553418e-05,
+      "trigger": null,
+      "interaction_release_audit": {
+        "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/nudge_derived_audits/ordinary_v43_knee_w155_rgbd_right_nudge_s7362_e37d723dcba8_6fb9d261.json",
+        "sha256": "3c2bc1277a393a6fbcb52cee64dc6289b4d3f52274234e788a0105ce4dbc8bac",
+        "actual_construction": {
+          "actual_rest_node_count": 896,
+          "actual_rest_width_m": 1.5576988458633423,
+          "actual_rest_height_m": 1.70534348487854,
+          "native_rest_sha256": "643b328d55b62a8a297846aca1413183c971663b180e49c3d90b3f6fba370258",
+          "static_wall_collision_enabled": {
+            "Right": true,
+            "Left": true
+          },
+          "native_material_attributes": {
+            "/World/Bimanual/sheet_00/Sheet_PhysicsMaterial": {
+              "omniphysics:density": "250.0",
+              "omniphysics:dynamicFriction": "0.4000000059604645",
+              "omniphysics:staticFriction": "0.5",
+              "omniphysics:surfaceBendStiffness": "0.019999999552965164",
+              "omniphysics:surfaceShearStiffness": "250.0",
+              "omniphysics:surfaceStretchStiffness": "500.0",
+              "omniphysics:surfaceThickness": "0.0020000000949949026"
+            }
+          },
+          "source_material": {
+            "density_kg_m3": 250.0,
+            "thickness_m": 0.002,
+            "stretch_stiffness": 500.0,
+            "shear_stiffness": 250.0,
+            "bend_stiffness": 0.02,
+            "damping": 0.05,
+            "static_friction": 0.5,
+            "dynamic_friction": 0.4,
+            "hem_mass_kg": 0.0
+          }
+        },
+        "nudge_cloth_displacement": null,
+        "pre_body_advance_nudge_contact_samples": 0,
+        "proximity_duration_sampled_s": 0.0,
+        "terminal_half_second_separated": true,
+        "terminal_half_second_all_body_past": false
+      },
+      "complete_passage_and_release": false,
+      "actual_pre_body_nudge_interaction": false,
+      "complete_skill_with_release": false
+    },
+    {
+      "id": "ordinary_v44_knee_rgbd_right_nudge_release_s7363",
+      "width_m": 1.4,
+      "contact": "normal",
+      "side": "right",
+      "controlled_start": false,
+      "nudge_enabled": true,
+      "physics_steps": 18604,
+      "phase": "complete",
+      "acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": true,
+        "passage": true,
+        "nudge": true
+      },
+      "physical_error": null,
+      "technical_error": null,
+      "result_sha256": "e8ccd9d29a2faa1e12e15fbff377ab82234bde0861045f4526d9e37b02bdf8da",
+      "all_body_crossed": true,
+      "resource_peak": {
+        "gpu_mib": 12490,
+        "rss_mib": 8006.765625,
+        "available_ram_mib": 28303.36328125,
+        "disk_gib": 841.6657295227051
+      },
+      "active_tip_root_delta_m": [
+        0.1369061751673059,
+        0.20483060014320448,
+        0.0024351038675405334
+      ],
+      "active_tip_world_delta_m": [
+        0.08595198392868042,
+        0.20962974429130554,
+        -0.015332818031311035
+      ],
+      "max_tilt_rad": 0.13554558157920837,
+      "pelvis_height_range_m": [
+        0.7016751170158386,
+        0.7514179348945618
+      ],
+      "elapsed_s": 93.02,
+      "native_root_lateral_displacement_m": -0.14434422552585602,
+      "visual_map": {
+        "point": [
+          1.1384541207866707,
+          0.1897763213143393,
+          -0.025813180473552712
+        ],
+        "normal": [
+          -0.9945648533629889,
+          -0.10411892064586828,
+          5.309030824140702e-05
+        ],
+        "tangent": [
+          -0.10411892079260181,
+          0.9945648547646327,
+          0.0
+        ],
+        "width_m": 1.2579548118766453,
+        "allowance_m": 0.06198870296916131,
+        "wall_points_right": 11,
+        "wall_points_left": 1635,
+        "wall_right_inner_projection_m": -0.5760486237258372,
+        "wall_left_inner_projection_m": 0.802438453569597,
+        "source_step": 4376,
+        "source_rgbd": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v44_knee_rgbd_right_nudge_release_s7363/rgbd_frames/00000038.npz",
+        "capture_odometry": [
+          [
+            0.9303806154688856,
+            -0.36659502227897567,
+            0.0,
+            0.2805062447868954
+          ],
+          [
+            0.3665950222789794,
+            0.9303806154688982,
+            0.0,
+            -0.0492846814139357
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source": "Actual onboard RGBD/DINO/SAM/depth + encoder FK/IMU/foot odometry; no simulator truth"
+      },
+      "min_wall_gap_lower_m": 0.14573152665065003,
+      "wall_contacts": 0,
+      "side_nonzero_translation_commands": 39,
+      "active_visual_side_motion_verified": true,
+      "actual_side_leg_own_odom_delta_m": [
+        0.007903194173747526,
+        -0.06405664160639453,
+        0.0
+      ],
+      "side_leg_tangent_displacement_m": -0.06453135650415888,
+      "cloth_guard_samples": 18604,
+      "max_native_cloth_speed_mps": 4.254117488861084,
+      "max_neighbor_stretch": 1.202115535736084,
+      "max_top_drift_m": 8.121681457851082e-05,
+      "trigger": null,
+      "interaction_release_audit": {
+        "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/nudge_derived_audits/ordinary_v44_knee_rgbd_right_nudge_release_s7363_e8ccd9d29a2f_6fb9d261.json",
+        "sha256": "70f802e15b00620a6a1605f585ef4c098fd17072840b9765b83785a85e849f2c",
+        "actual_construction": {
+          "actual_rest_node_count": 812,
+          "actual_rest_width_m": 1.4076826572418213,
+          "actual_rest_height_m": 1.705352783203125,
+          "native_rest_sha256": "491bd4f0914bea77b0ed1f74cee5d16750c69dace6f4594de17fe0fb223da195",
+          "static_wall_collision_enabled": {
+            "Right": true,
+            "Left": true
+          },
+          "native_material_attributes": {
+            "/World/Bimanual/sheet_00/Sheet_PhysicsMaterial": {
+              "omniphysics:density": "250.0",
+              "omniphysics:dynamicFriction": "0.4000000059604645",
+              "omniphysics:staticFriction": "0.5",
+              "omniphysics:surfaceBendStiffness": "0.019999999552965164",
+              "omniphysics:surfaceShearStiffness": "250.0",
+              "omniphysics:surfaceStretchStiffness": "500.0",
+              "omniphysics:surfaceThickness": "0.0020000000949949026"
+            }
+          },
+          "source_material": {
+            "density_kg_m3": 250.0,
+            "thickness_m": 0.002,
+            "stretch_stiffness": 500.0,
+            "shear_stiffness": 250.0,
+            "bend_stiffness": 0.02,
+            "damping": 0.05,
+            "static_friction": 0.5,
+            "dynamic_friction": 0.4,
+            "hem_mass_kg": 0.0
+          }
+        },
+        "nudge_cloth_displacement": {
+          "max_norm_m": 0.05510920658707619,
+          "max_forward_x_m": 0.05436474084854126,
+          "max_left_y_m": 0.008747726678848267,
+          "min_left_y_m": -0.009213894605636597
+        },
+        "pre_body_advance_nudge_contact_samples": 213,
+        "proximity_duration_sampled_s": 34.800000000000004,
+        "terminal_half_second_separated": true,
+        "terminal_half_second_all_body_past": true
+      },
+      "complete_passage_and_release": true,
+      "actual_pre_body_nudge_interaction": true,
+      "complete_skill_with_release": true
     }
   ],
-  "physics_steps": 117019,
-  "actual_runs": 14,
-  "all_body_crossing_runs": 7,
-  "program_passage_acceptance": 6,
-  "complete_skill_with_release": 1,
+  "physics_steps": 152709,
+  "actual_runs": 17,
+  "all_body_crossing_runs": 9,
+  "program_passage_acceptance": 8,
+  "complete_skill_with_release": 2,
   "PPO_updates_this_stage": 0,
   "queue_status": "RUNNING",
-  "current_job": "ordinary_v43_knee_rgbd_right_direct_s7362",
+  "current_job": "ordinary_v44_knee_rgbd_right_direct_release_s7363",
   "remaining_jobs": [
-    "ordinary_v43_knee_rgbd_right_direct_s7362",
-    "ordinary_v43_knee_w155_rgbd_right_nudge_s7362",
-    "ordinary_v44_knee_rgbd_right_nudge_release_s7363",
     "ordinary_v44_knee_rgbd_right_direct_release_s7363",
     "ordinary_v44_long_rgbd_right_nudge_release_s7363",
     "ordinary_v44_knee_w155_rgbd_right_nudge_release_s7363",
@@ -1811,5 +2326,102 @@
     "research_complete": false
   },
   "original_onnx_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
-  "original56_scene_hash_changes": []
+  "original56_scene_hash_changes": [],
+  "matched_direct_nudge_comparisons": [
+    {
+      "pair": "controlled_far",
+      "nudge_id": "ordinary_v40_knee_control_right_nudge_s7362",
+      "direct_id": "ordinary_v41_knee_control_right_direct_s7362",
+      "scene_physics_and_geometry_equal": true,
+      "same_seed": true,
+      "same_initial_file_sha256": true,
+      "protocol_differences": {
+        "nudge_enabled": [
+          true,
+          false
+        ]
+      },
+      "initial_q_max_abs_difference_rad": 0.0,
+      "initial_qdot_max_abs_difference_rad_s": 0.0,
+      "initial_root_max_abs_difference": 0.0,
+      "n_pairs": 1,
+      "inference": "Descriptive paired run only; no statistical or causal advantage established; backend nondeterminism remains.",
+      "nudge": {
+        "episode": "ordinary_v40_knee_control_right_nudge_s7362",
+        "result_sha256": "3baa2e9be06e578e6ff677546afc378e8d8db48325e19bc109a61fdf71e46a27",
+        "all_body_crossed": true,
+        "complete_passage_and_release": true,
+        "actual_pre_body_nudge_interaction": false,
+        "proximity_duration_sampled_s": 15.600000000000001,
+        "elapsed_s": 57.36,
+        "max_tilt_rad": 0.128531351685524,
+        "min_wall_gap_lower_m": 0.2575232819357135,
+        "max_cloth_speed_mps": 3.856323003768921,
+        "physical_or_technical_stop": null
+      },
+      "direct": {
+        "episode": "ordinary_v41_knee_control_right_direct_s7362",
+        "result_sha256": "a0f58f6f202d623ead05b8b4667bd85f78772277cccbf2bf8f7d726dc0371a1e",
+        "all_body_crossed": true,
+        "complete_passage_and_release": true,
+        "actual_pre_body_nudge_interaction": false,
+        "proximity_duration_sampled_s": 13.0,
+        "elapsed_s": 53.620000000000005,
+        "max_tilt_rad": 0.13112512230873108,
+        "min_wall_gap_lower_m": 0.1612468738861047,
+        "max_cloth_speed_mps": 3.4650890827178955,
+        "physical_or_technical_stop": null
+      }
+    },
+    {
+      "pair": "rgbd_original_reference",
+      "nudge_id": "ordinary_v42_knee_rgbd_right_nudge_s7362",
+      "direct_id": "ordinary_v43_knee_rgbd_right_direct_s7362",
+      "scene_physics_and_geometry_equal": true,
+      "same_seed": true,
+      "same_initial_file_sha256": true,
+      "protocol_differences": {
+        "nudge_enabled": [
+          true,
+          false
+        ],
+        "protocol_revision": [
+          "V42_CONTACT_REACH_AND_SAME_OBSTACLE_RGBD_ASSOCIATION",
+          "V43_SAME_V42_ACTION_WITH_RECORDED_INIT_ENVELOPE_PREFLIGHT"
+        ]
+      },
+      "initial_q_max_abs_difference_rad": 0.0,
+      "initial_qdot_max_abs_difference_rad_s": 0.0,
+      "initial_root_max_abs_difference": 0.0,
+      "n_pairs": 1,
+      "inference": "Descriptive paired run only; no statistical or causal advantage established; backend nondeterminism remains.",
+      "nudge": {
+        "episode": "ordinary_v42_knee_rgbd_right_nudge_s7362",
+        "result_sha256": "5a58ebc0ee19dc1f989efee35c4d3b5aaa5eac4572befb50a0cd85c24ea6aad2",
+        "all_body_crossed": true,
+        "complete_passage_and_release": false,
+        "actual_pre_body_nudge_interaction": true,
+        "proximity_duration_sampled_s": 50.0,
+        "elapsed_s": 76.56,
+        "max_tilt_rad": 0.147286519408226,
+        "min_wall_gap_lower_m": 0.2104388450293832,
+        "max_cloth_speed_mps": 4.178737163543701,
+        "physical_or_technical_stop": null
+      },
+      "direct": {
+        "episode": "ordinary_v43_knee_rgbd_right_direct_s7362",
+        "result_sha256": "4d97fcb952678ec27da757224e4fac087d4cc5e83a8ab56529a0b0919b9d9274",
+        "all_body_crossed": true,
+        "complete_passage_and_release": true,
+        "actual_pre_body_nudge_interaction": false,
+        "proximity_duration_sampled_s": 34.9,
+        "elapsed_s": 66.76,
+        "max_tilt_rad": 0.13981088995933533,
+        "min_wall_gap_lower_m": 0.3026312033437576,
+        "max_cloth_speed_mps": 4.278631687164307,
+        "physical_or_technical_stop": null
+      }
+    }
+  ],
+  "pending_raw_audits": []
 }

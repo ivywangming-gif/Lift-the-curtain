@@ -1,0 +1,89 @@
+{
+  "actual_audit": {
+    "id": "ordinary_v42_knee_control_left_nudge_s7362",
+    "width_m": 1.4,
+    "contact": "normal",
+    "side": "left",
+    "controlled_start": true,
+    "nudge_enabled": true,
+    "physics_steps": 1,
+    "phase": "settle",
+    "acceptance": {
+      "approach_stop": false,
+      "virtual_approach": false,
+      "docking": false,
+      "side": false,
+      "passage": false,
+      "nudge": false
+    },
+    "physical_error": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+    "technical_error": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+    "result_sha256": "a47cd1685171c61be2323bd0159362a85e26845ffbaab4bf486599c032b1c5b4",
+    "all_body_crossed": false,
+    "resource_peak": {
+      "gpu_mib": 7229,
+      "rss_mib": 6563.78125,
+      "available_ram_mib": 27461.21484375,
+      "disk_gib": 843.8493003845215
+    },
+    "max_tilt_rad": 0.029602352529764175,
+    "pelvis_height_range_m": [
+      0.7479199767112732,
+      0.7479199767112732
+    ],
+    "elapsed_s": 0.005,
+    "native_root_lateral_displacement_m": 0.0,
+    "visual_map": null,
+    "min_wall_gap_lower_m": null,
+    "wall_contacts": 0,
+    "cloth_guard_samples": 1,
+    "max_native_cloth_speed_mps": 6.72814416885376,
+    "max_neighbor_stretch": 1.2021147012710571,
+    "max_top_drift_m": 7.057200855342671e-05,
+    "trigger": {
+      "step": 1,
+      "time_s": 0.005,
+      "node_speed_mps": 6.72814416885376,
+      "speed_node": 447,
+      "node_position_m": [
+        0.7527967691421509,
+        -0.09254010766744614,
+        1.0812859535217285
+      ],
+      "node_velocity_mps": [
+        6.711574554443359,
+        -0.2647220194339752,
+        -0.39065268635749817
+      ],
+      "neighbor_stretch": 1.2021147012710571,
+      "stretch_edge_vertex_indices": [
+        786,
+        787
+      ],
+      "attachment_drift_m": [
+        7.057200855342671e-05,
+        0.0
+      ],
+      "triggered": [
+        "speed_trigger"
+      ],
+      "phase": "settle",
+      "original_thresholds_unchanged": true
+    },
+    "cloth_trigger_separation_diagnostic": {
+      "last_node_aabb_gap_at_most_5cm_s": 0.005,
+      "trigger_min_node_body_aabb_gap_m": 0.0,
+      "trailing_300ms_min_gap_m": 0.0,
+      "not_a_native_contact_or_exact_triangle_release_certificate": true,
+      "trigger_node_5ms_position_difference_speed_mps": null
+    },
+    "complete_skill_with_release": false
+  },
+  "raw_evidence": {
+    "ordinary_skill_result.json": "a47cd1685171c61be2323bd0159362a85e26845ffbaab4bf486599c032b1c5b4",
+    "standing_trace.npz": "28fecdf4dbab227263f4f5525a7057f6ada863e7b45128d894aca61bc6e33489",
+    "proprio_200hz/index.json": "f4f310fec7e22173b6b9d959f6cfebe283a9eb354704e29a951d57f459c7c1d2",
+    "summary.json": "294ccb41533e7ef991def7e401c6b1f40939b6d827981ba251313fc111acbd74"
+  },
+  "raw_trial_modified": false
+}

@@ -1,0 +1,62 @@
+{
+  "actual_audit": {
+    "id": "ordinary_v40_empty_left_s7362",
+    "width_m": 1.4,
+    "contact": "empty",
+    "side": "left",
+    "controlled_start": true,
+    "nudge_enabled": true,
+    "physics_steps": 9100,
+    "phase": "complete",
+    "acceptance": {
+      "motion_quality": false,
+      "full_return": false,
+      "reach": false,
+      "ordinary_probe": false,
+      "approach_stop": false,
+      "virtual_approach": false,
+      "docking": false,
+      "side": true,
+      "passage": false,
+      "nudge": true
+    },
+    "physical_error": null,
+    "technical_error": null,
+    "result_sha256": "bb863570896aaa3e562ea28dc322fe1efedd6127407e11c958e7652b7597cba6",
+    "all_body_crossed": false,
+    "resource_peak": {
+      "gpu_mib": 11528,
+      "rss_mib": 7798.15625,
+      "available_ram_mib": 27654.54296875,
+      "disk_gib": 844.7596549987793
+    },
+    "active_tip_root_delta_m": [
+      0.08433761288058955,
+      -0.12823952118310217,
+      0.016945816997916252
+    ],
+    "active_tip_world_delta_m": [
+      0.06887894868850708,
+      -0.10155123472213745,
+      0.01030731201171875
+    ],
+    "max_tilt_rad": 0.03373656049370766,
+    "pelvis_height_range_m": [
+      0.7399713397026062,
+      0.7490477561950684
+    ],
+    "elapsed_s": 45.5,
+    "native_root_lateral_displacement_m": 0.023531697690486908,
+    "visual_map": null,
+    "min_wall_gap_lower_m": 0.34122909903887605,
+    "wall_contacts": 0,
+    "complete_skill_with_release": false
+  },
+  "raw_evidence": {
+    "ordinary_skill_result.json": "bb863570896aaa3e562ea28dc322fe1efedd6127407e11c958e7652b7597cba6",
+    "standing_trace.npz": "77fc46b9830b8e07215a87ada49d2fe3b3363b7ac86c8b09449f4d1940c5c0f4",
+    "proprio_200hz/index.json": "c24b2f75fa72d2a15192a6b2877ea0bb4bab7f1d78a6753b0f2d1b1174f45cbe",
+    "summary.json": "e022c5c1e25a53c465eef220a0703fe53636869ed04da3de85c69cee580f1c8a"
+  },
+  "raw_trial_modified": false
+}

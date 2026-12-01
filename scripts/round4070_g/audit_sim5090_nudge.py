@@ -39,6 +39,10 @@ def audit(run):
     chunks=sorted((run/'cloth_guard_200hz').glob('chunk_*.npz'))
     if chunks:
         arrays=[dict(np.load(f))for f in chunks];item['cloth_guard_samples']=sum(len(a['step'])for a in arrays);item['max_native_cloth_speed_mps']=float(max(a['speed_mps'].max()for a in arrays));item['max_neighbor_stretch']=float(max(a['stretch'].max()for a in arrays));item['max_top_drift_m']=float(max(a['drift_top_m'].max()for a in arrays));f=run/'cloth_guard_200hz/trigger.json';item['trigger']=read(f)if f.exists()else None
+        if item['trigger']:
+            v={k:np.concatenate([a[k]for a in arrays])for k in arrays[0]};gap=np.minimum.reduce([v[k]for k in ['hand_left_node_aabb_gap_m','hand_right_node_aabb_gap_m','other_body_node_aabb_gap_m']]);near=np.flatnonzero(gap<=.05)
+            item['cloth_trigger_separation_diagnostic']=dict(last_node_aabb_gap_at_most_5cm_s=float(v['time_s'][near[-1]])if len(near)else None,trigger_min_node_body_aabb_gap_m=float(gap[-1]),trailing_300ms_min_gap_m=float(gap[-60:].min()),not_a_native_contact_or_exact_triangle_release_certificate=True)
+            window=dict(np.load(run/'cloth_guard_200hz/trigger_window.npz'));node=item['trigger']['speed_node'];item['cloth_trigger_separation_diagnostic']['trigger_node_5ms_position_difference_speed_mps']=float(np.linalg.norm(window['positions'][-1,node]-window['positions'][-2,node])/.005)if len(window['positions'])>=2 else None
     return item
 
 if __name__=='__main__':

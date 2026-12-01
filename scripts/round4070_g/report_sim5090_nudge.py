@@ -11,9 +11,13 @@ def service(name):
     return subprocess.run(['systemctl','--user','is-active',name],capture_output=True,text=True).stdout.strip()
 
 def report():
-    rows=[];derived=OUT/'nudge_derived_audits';derived.mkdir(exist_ok=True)
+    rows=[];audit_pending=[];derived=OUT/'nudge_derived_audits';derived.mkdir(exist_ok=True)
     for run in sorted((OUT/'ordinary_skills_queue').glob('ordinary_v4*')):
         if not run.name.startswith(('ordinary_v40','ordinary_v41','ordinary_v42','ordinary_v43','ordinary_v44','ordinary_v45','ordinary_v46'))or not(run/'ordinary_skill_result.json').exists():continue
+        required=['summary.json','standing_trace.npz','feedback_navigation.json','run_config.json']
+        missing=[name for name in required if not(run/name).exists()]
+        if missing:
+            audit_pending.append(dict(episode=run.name,missing_raw_files=missing));continue
         r=audit(run);digest=sha(run/'ordinary_skill_result.json');path=derived/(run.name+'_'+digest[:12]+'_'+sha(HERE/'audit_sim5090_nudge_interaction.py')[:8]+'.json')
         if r['contact']=='normal' and r['physics_steps']>=100 and (run/'cloth_states.npz').exists():
             if not path.exists():
@@ -44,6 +48,7 @@ def report():
     provenance=read(REP/'ORDINARY_SKILLS_PROVENANCE.json')['preexisting_scene_files_sha256']
     results['original56_scene_hash_changes']=[name for name,digest in provenance.items()if sha(Path(name))!=digest]
     results['matched_direct_nudge_comparisons']=compare(rows)
+    results['pending_raw_audits']=audit_pending
     write_csv(REP/'NUDGE_VS_DIRECT_ACTUAL_COMPARISON.csv',results['matched_direct_nudge_comparisons'])
     write(REP/'NUDGE_SKILL_ACTUAL_RESULTS.json',results)
     table=['| 真实episode | 宽度m | 物理秒 | 全身越过 | 程序验收 | 通行及脱离 | 完整轻拨技能 | 墙距下界cm | 停止原因 |','|---|---:|---:|---|---|---|---|---:|---|']
@@ -69,6 +74,16 @@ def report():
     text='\n'.join(['# RGB-D单手轻拨与真实宽度：结果及限制',f"更新时间：{results['utc']}。本报告依据原始结果和独立离线审核生成，研究尚未整体完成。",f"本阶段真实运行{len(rows)}条、{results['physics_steps']}物理步；全身越过{results['all_body_crossing_runs']}条，程序通行验收{results['program_passage_acceptance']}条，保守完整脱离验收{results['complete_skill_with_release']}条。初值seed不冒充独立物理配置。",'',answers,'','## 真实逐条结果','']+table+['','## 数据与物理证据','','详表：`NUDGE_SKILL_ACTUAL_RESULTS.json`，含真实手端位移、倾斜、墙接触、200Hz节点保护峰值、触发节点及原始哈希、独立接触/脱离审核路径。全部原始trial保持不变。','材料密度250kg/m³、厚度2mm即500g/m²；宽度仅构建时改变真实网格、顶部固定跨度及可碰撞侧墙位置，总质量随面积变化；两侧与下摆自由，未运行时缩放rest shape。真实布料节点不进入控制器。','200Hz近邻诊断保存的是节点到原生碰撞局部AABB距离；离线10Hz三角面到5cm膨胀几何用于保守接触/脱离辅助，均不是精确接触力事件。布料保护用原生5ms速度而非10Hz差分。','','## 视频','']+video_lines+['','## 实际队列与恢复',f"物理状态：`{cp['status']}`；当前：`{cp.get('current_job')}`；剩余：`{cp.get('remaining_jobs')}`。",f"滚动物理服务：`{results['rolling_service']}`；四视频服务：`{results['video_service']}`。",'滚动恢复：`systemctl --user start sim5090-ordinary-rolling.service`。只继续已登记未处置ID，不重放旧任务。','视频恢复：`systemctl --user start sim5090-nudge-videos.service`。已验证视频按SHA跳过。','报告刷新：`OPENBLAS_NUM_THREADS=1 PYTHONPATH=.:scripts/round4070_g /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python scripts/round4070_g/report_sim5090_nudge.py`。','冻结原ONNX、旧56场景、原数据、失败证据与预算事件保留。所有预算追加登记，未重置旧账本。未push。'])
     (REP/'NUDGE_SKILL_RESULTS_ZH.md').write_text(text+'\n')
     with (REP/'NUDGE_SKILL_RESULTS_ZH.md').open('a')as f:f.write('\n'+'\n'.join(pair_lines)+'\n')
+    with (REP/'NUDGE_SKILL_RESULTS_ZH.md').open('a')as f:
+        f.write('\n## 实际轻拨证据的强弱\n\n通过完整轻拨程序和脱离审核，不等于已经形成足够横向开口；仍须看真实布料侧移及对照收益。\n')
+        for r in rows:
+            if r['complete_skill_with_release']:
+                d=r['interaction_release_audit']['nudge_cloth_displacement'];f.write(f"- `{r['id']}`：拨动阶段最大节点侧向位移{100*max(abs(d['max_left_y_m']),abs(d['min_left_y_m'])):.2f}cm，前向{100*d['max_forward_x_m']:.2f}cm；不能以手端横移代替真实开口。\n")
+        for r in rows:
+            if r.get('cloth_trigger_separation_diagnostic'):
+                d=r['cloth_trigger_separation_diagnostic'];f.write(f"- `{r['id']}`：速度触发前最后一次节点到身体AABB距离≤5cm发生于{d['last_node_aabb_gap_at_most_5cm_s']}s；触发时最近距离{d['trigger_min_node_body_aabb_gap_m']:.3f}m，末300ms最小{d['trailing_300ms_min_gap_m']:.3f}m。该近邻指标支持释放后自由布料运动解释，但不是原生接触回调，尚不足区分真实回弹与数值振荡。\n")
+            if r.get('joint_speed_failure_audit'):
+                d=r['joint_speed_failure_audit'];f.write(f"- `{r['id']}`：{d['time_s']:.3f}s，{d['joint']}原生{d['native_rad_s']:.4f}rad/s，合同限值{d['limit_rad_s']:.1f}rad/s；5ms位置差分{d['position_difference_rad_s']:.4f}rad/s。保留保护停止；两种读数不同不足以独断求解器错误或严重失稳。\n")
     print('NUDGE_ACTUAL_REPORT',results['utc'],len(rows),cp['status'],cp.get('current_job'),'videos',sum(v['verified']for v in videos),flush=True)
     return not cp.get('current_job')and not cp.get('remaining_jobs')and all(v['verified']for v in videos)
 

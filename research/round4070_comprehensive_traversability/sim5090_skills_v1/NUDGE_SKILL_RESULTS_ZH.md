@@ -1,6 +1,6 @@
 # RGB-D单手轻拨与真实宽度：结果及限制
-更新时间：2026-12-01T14:19:13.827504+00:00。本报告依据原始结果和独立离线审核生成，研究尚未整体完成。
-本阶段真实运行14条、117019物理步；全身越过7条，程序通行验收6条，保守完整脱离验收1条。初值seed不冒充独立物理配置。
+更新时间：2026-12-01T14:41:25.007418+00:00。本报告依据原始结果和独立离线审核生成，研究尚未整体完成。
+本阶段真实运行17条、152709物理步；全身越过9条，程序通行验收8条，保守完整脱离验收2条。初值seed不冒充独立物理配置。
 
 1. **简单IK：** 左右空场均已实际执行前伸约8–10cm、镜像横拨约10–13cm并返回。实体帘幕已出现真实形变；当前必须分别审核手部运动、布料侧移、全身越过与最终脱离，不能用前者替代后者。
 2. **PPO：** 本阶段实际新增0次更新。原FALCON已能执行任务空间参考，尚不能凭这些单初值试验证明必须PPO。先比较已登记的更充分但有界工作空间参考与帘后2.2m PointGoal；若仍持续缠绕/脱离失败，应针对真实接触技能训练，而不是追加空场手速pilot。
@@ -13,22 +13,25 @@
 
 ## 真实逐条结果
 
-| 真实episode | 宽度m | 物理秒 | 全身越过 | 程序验收 | 完整脱离审核 | 墙距下界cm | 停止原因 |
-|---|---:|---:|---|---|---|---:|---|
-|ordinary_v40_empty_left_s7362|1.4|45.500|否|未通过/不适用|未证实|34.12|程序完成|
-|ordinary_v40_empty_right_s7362|1.4|43.300|否|未通过/不适用|未证实|33.49|程序完成|
-|ordinary_v40_knee_control_right_direct_s7362|1.4|14.020|否|未通过/不适用|未证实|33.49|NO_VALID_CONTROLLED_START_RGBD_MAP|
-|ordinary_v40_knee_control_right_nudge_s7362|1.4|57.360|是|通过|未证实|25.75|程序完成|
-|ordinary_v41_knee_control_right_direct_s7362|1.4|53.620|是|通过|未证实|16.12|程序完成|
-|ordinary_v41_knee_rgbd_right_nudge_s7362|1.4|49.275|否|未通过/不适用|未证实|-45.90|SIDEWALL_NATIVE_GEOMETRY_MARGIN_STOP|
-|ordinary_v42_knee_control_left_nudge_s7362|1.4|0.005|否|未通过/不适用|未证实|—|OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN|
-|ordinary_v42_knee_control_right_direct_s7362|1.4|0.005|否|未通过/不适用|未证实|—|OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN|
-|ordinary_v42_knee_control_right_nudge_s7362|1.4|0.005|否|未通过/不适用|未证实|—|OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN|
-|ordinary_v42_knee_rgbd_left_nudge_s7362|1.4|67.620|是|通过|未证实|28.93|程序完成|
-|ordinary_v42_knee_rgbd_right_nudge_s7362|1.4|76.560|是|通过|未证实|21.04|程序完成|
-|ordinary_v42_knee_w120_rgbd_right_nudge_s7362|1.2|68.720|是|通过|未证实|10.05|程序完成|
-|ordinary_v42_long_rgbd_right_nudge_s7362|1.4|52.285|是|未通过/不适用|未证实|23.32|CLOTH_ATTACHMENT_STRETCH_OR_SPEED|
-|ordinary_v43_knee_control_right_settled_nudge_s7362|1.4|56.820|是|通过|通过|19.60|程序完成|
+| 真实episode | 宽度m | 物理秒 | 全身越过 | 程序验收 | 通行及脱离 | 完整轻拨技能 | 墙距下界cm | 停止原因 |
+|---|---:|---:|---|---|---|---|---:|---|
+|ordinary_v40_empty_left_s7362|1.4|45.500|否|未通过/不适用|未证实|未证实|34.12|程序完成|
+|ordinary_v40_empty_right_s7362|1.4|43.300|否|未通过/不适用|未证实|未证实|33.49|程序完成|
+|ordinary_v40_knee_control_right_direct_s7362|1.4|14.020|否|未通过/不适用|未证实|未证实|33.49|NO_VALID_CONTROLLED_START_RGBD_MAP|
+|ordinary_v40_knee_control_right_nudge_s7362|1.4|57.360|是|通过|通过|未证实|25.75|程序完成|
+|ordinary_v41_knee_control_right_direct_s7362|1.4|53.620|是|通过|通过|未证实|16.12|程序完成|
+|ordinary_v41_knee_rgbd_right_nudge_s7362|1.4|49.275|否|未通过/不适用|未证实|未证实|-45.90|SIDEWALL_NATIVE_GEOMETRY_MARGIN_STOP|
+|ordinary_v42_knee_control_left_nudge_s7362|1.4|0.005|否|未通过/不适用|未证实|未证实|—|OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN|
+|ordinary_v42_knee_control_right_direct_s7362|1.4|0.005|否|未通过/不适用|未证实|未证实|—|OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN|
+|ordinary_v42_knee_control_right_nudge_s7362|1.4|0.005|否|未通过/不适用|未证实|未证实|—|OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN|
+|ordinary_v42_knee_rgbd_left_nudge_s7362|1.4|67.620|是|通过|未证实|未证实|28.93|程序完成|
+|ordinary_v42_knee_rgbd_right_nudge_s7362|1.4|76.560|是|通过|未证实|未证实|21.04|程序完成|
+|ordinary_v42_knee_w120_rgbd_right_nudge_s7362|1.2|68.720|是|通过|未证实|未证实|10.05|程序完成|
+|ordinary_v42_long_rgbd_right_nudge_s7362|1.4|52.285|是|未通过/不适用|未证实|未证实|23.32|CLOTH_ATTACHMENT_STRETCH_OR_SPEED|
+|ordinary_v43_knee_control_right_settled_nudge_s7362|1.4|56.820|是|通过|通过|通过|19.60|程序完成|
+|ordinary_v43_knee_rgbd_right_direct_s7362|1.4|66.760|是|通过|通过|未证实|30.26|程序完成|
+|ordinary_v43_knee_w155_rgbd_right_nudge_s7362|1.55|18.670|否|未通过/不适用|未证实|未证实|—|JOINT_VELOCITY|
+|ordinary_v44_knee_rgbd_right_nudge_release_s7363|1.4|93.020|是|通过|通过|通过|14.57|程序完成|
 
 ## 数据与物理证据
 
@@ -44,9 +47,27 @@
 - [已验证：19_narrow120_rgbd_single_hand_nudge_multiview.mp4](/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/19_narrow120_rgbd_single_hand_nudge_multiview_audited.mp4) — `ordinary_v42_knee_w120_rgbd_right_nudge_s7362`，687帧，68.7秒，1920×1080/10fps。
 
 ## 实际队列与恢复
-物理状态：`RUNNING`；当前：`ordinary_v43_knee_rgbd_right_direct_s7362`；剩余：`['ordinary_v43_knee_rgbd_right_direct_s7362', 'ordinary_v43_knee_w155_rgbd_right_nudge_s7362', 'ordinary_v44_knee_rgbd_right_nudge_release_s7363', 'ordinary_v44_knee_rgbd_right_direct_release_s7363', 'ordinary_v44_long_rgbd_right_nudge_release_s7363', 'ordinary_v44_knee_w155_rgbd_right_nudge_release_s7363', 'ordinary_v45_knee_rgbd_left_active_nudge_release_s7363', 'ordinary_v45_knee_rgbd_right_active_nudge_release_s7363']`。
+物理状态：`RUNNING`；当前：`ordinary_v44_knee_rgbd_right_direct_release_s7363`；剩余：`['ordinary_v44_knee_rgbd_right_direct_release_s7363', 'ordinary_v44_long_rgbd_right_nudge_release_s7363', 'ordinary_v44_knee_w155_rgbd_right_nudge_release_s7363', 'ordinary_v45_knee_rgbd_left_active_nudge_release_s7363', 'ordinary_v45_knee_rgbd_right_active_nudge_release_s7363']`。
 滚动物理服务：`active`；四视频服务：`inactive`。
 滚动恢复：`systemctl --user start sim5090-ordinary-rolling.service`。只继续已登记未处置ID，不重放旧任务。
 视频恢复：`systemctl --user start sim5090-nudge-videos.service`。已验证视频按SHA跳过。
 报告刷新：`OPENBLAS_NUM_THREADS=1 PYTHONPATH=.:scripts/round4070_g /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python scripts/round4070_g/report_sim5090_nudge.py`。
 冻结原ONNX、旧56场景、原数据、失败证据与预算事件保留。所有预算追加登记，未重置旧账本。未push。
+
+## 同条件实际直接通行对照
+
+以下每组仅1对，不构成统计优势。接触时长为5cm膨胀原生包络几何近邻时长，不是接触力回调。完整配置差异及初始状态数值差保存在JSON；不能仅因seed相同宣称PhysX确定性。
+
+- `controlled_far`：同物理几何=True，同初值文件=True；轻拨/直接末尾完整脱离=True/True，几何近邻时长=15.600000000000001/13.0s，倾斜峰值=0.1285/0.1311。
+- `rgbd_original_reference`：同物理几何=True，同初值文件=True；轻拨/直接末尾完整脱离=False/True，几何近邻时长=50.0/34.9s，倾斜峰值=0.1473/0.1398。
+
+## 实际轻拨证据的强弱
+
+通过完整轻拨程序和脱离审核，不等于已经形成足够横向开口；仍须看真实布料侧移及对照收益。
+- `ordinary_v43_knee_control_right_settled_nudge_s7362`：拨动阶段最大节点侧向位移1.35cm，前向5.51cm；不能以手端横移代替真实开口。
+- `ordinary_v44_knee_rgbd_right_nudge_release_s7363`：拨动阶段最大节点侧向位移0.92cm，前向5.44cm；不能以手端横移代替真实开口。
+- `ordinary_v42_knee_control_left_nudge_s7362`：速度触发前最后一次节点到身体AABB距离≤5cm发生于0.005s；触发时最近距离0.000m，末300ms最小0.000m。该近邻指标支持释放后自由布料运动解释，但不是原生接触回调，尚不足区分真实回弹与数值振荡。
+- `ordinary_v42_knee_control_right_direct_s7362`：速度触发前最后一次节点到身体AABB距离≤5cm发生于0.005s；触发时最近距离0.000m，末300ms最小0.000m。该近邻指标支持释放后自由布料运动解释，但不是原生接触回调，尚不足区分真实回弹与数值振荡。
+- `ordinary_v42_knee_control_right_nudge_s7362`：速度触发前最后一次节点到身体AABB距离≤5cm发生于0.005s；触发时最近距离0.000m，末300ms最小0.000m。该近邻指标支持释放后自由布料运动解释，但不是原生接触回调，尚不足区分真实回弹与数值振荡。
+- `ordinary_v42_long_rgbd_right_nudge_s7362`：速度触发前最后一次节点到身体AABB距离≤5cm发生于51.745000000000005s；触发时最近距离0.653m，末300ms最小0.168m。该近邻指标支持释放后自由布料运动解释，但不是原生接触回调，尚不足区分真实回弹与数值振荡。
+- `ordinary_v43_knee_w155_rgbd_right_nudge_s7362`：18.670s，left_ankle_roll_joint原生37.4308rad/s，合同限值37.0rad/s；5ms位置差分-3.5721rad/s。保留保护停止；两种读数不同不足以独断求解器错误或严重失稳。
