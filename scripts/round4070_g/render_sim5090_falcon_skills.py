@@ -28,6 +28,10 @@ def render(args, app):
     vision=read(args.source/'standing_rgbd_result.json')['records'] if (args.source/'standing_rgbd_result.json').exists() else []
     vision=[v for v in vision if v.get('evidence')]
     nudge_plan=read(args.source/'nudge_ik_plan.json') if (args.source/'nudge_ik_plan.json').exists() else None
+    mechanism=None
+    if control_protocol.get('diagonal_contact_sweep_v47'):
+        candidates=list((args.source.parents[1]/'diagonal_derived_audits').glob(args.source.name+'_'+sha(args.source/'ordinary_skill_result.json')[:12]+'*.json'))
+        if candidates:mechanism=read(sorted(candidates,key=lambda p:p.stat().st_mtime)[-1])
     command_times=np.array([c['time_s'] for c in ordinary_commands])
     if not open_stage(str(args.source/'scene.usd')):
         raise RuntimeError('NATIVE_USD_REOPEN_FAILED')
@@ -123,6 +127,12 @@ def render(args, app):
             goals = dict(main=(smooth+[-.35, -3.1, 1.05], smooth+[.08, 0., -.02]),
                          front=(root+[1.2, -2.8, .9], root+[.1, 0., -.05]),
                          hands=(root+[.20, -.95, .65], root+[.40, 0., .30]))
+            if control_protocol.get('diagonal_contact_sweep_v47'):
+                # Real saved cloth and robot from above: exposes the inward
+                # reach, palm turn and lateral sweep without a cloth-front
+                # camera hiding the manipulating hand behind the fabric.
+                goals['front']=(root+[1.05,-1.6,1.65],root+[.25,0.,.20])
+                goals['hands']=(root+[.18,-.10,1.65],root+[.34,0.,.30])
             for name, (eye, target) in goals.items():
                 cameras[name][0].Set(Gf.Matrix4d().SetLookAt(
                     Gf.Vec3d(*eye), Gf.Vec3d(*target), Gf.Vec3d(0, 0, 1)).GetInverse())
@@ -236,6 +246,17 @@ def render(args, app):
                         width=read(config['scene_config'])['scene_config']['geometry']['width_m']
                         text[4]=f'FROZEN FALCON + TASKSPACE IK / NO PPO | width={width:.2f}m | 500g/m2'
                         text.append('CONTROLLED CANDIDATE START (not autonomous side navigation)' if control_protocol.get('nudge_controlled_start') else 'ACTUAL RGB-D side navigation + single-hand nudge')
+                    if control_protocol.get('diagonal_contact_sweep_v47'):
+                        text.append('V47 DIAGONAL CONTACT / PALM TURN / CONTINUOUS SWEEP / BODY-RELATIVE HOLD')
+                        if mechanism:
+                            n=mechanism['measures'].get('nudge',{})
+                            text.append(f"POST-RUN AUDIT: nudge cloth side={100*n.get('max_cloth_side_m',0):.2f}cm; forward={100*n.get('max_cloth_forward_m',0):.2f}cm")
+                            text.append(f"POST-RUN conservative body-corridor clear gain={mechanism['nudge_max_clear_gain_fraction']:.3f}; EFFECTIVE OPENING NOT ESTABLISHED")
+                        else:text.append('Opening benefit requires actual cloth/corridor audit; motion completion is insufficient')
+                        if control_protocol.get('diagonal_task_residual_v48'):
+                            text[4]=f'FROZEN FALCON + BOUNDED TASK-REFERENCE PPO | width={width:.2f}m | 500g/m2'
+                        cv2.putText(canvas,'OBLIQUE FULL BODY',(1420,45),cv2.FONT_HERSHEY_SIMPLEX,.52,(255,255,255),2)
+                        cv2.putText(canvas,'OVERHEAD HAND / CLOTH DIAGNOSTIC',(1420,335),cv2.FONT_HERSHEY_SIMPLEX,.48,(255,255,255),2)
 
                     if ordinary_commands:text.append(f'Reference progress={command.get("alpha",0):.3f} | executed body command='+str(np.round(command.get('body_command',[0,0,0]),3)))
                 else:text.append('POST-RUN OUTCOME: '+str(standing_result.get('physical_error') or standing_result.get('technical_incomplete_reason') or ('motion program complete; verify actual retreat' if standing_result['program_complete'] else 'incomplete')))

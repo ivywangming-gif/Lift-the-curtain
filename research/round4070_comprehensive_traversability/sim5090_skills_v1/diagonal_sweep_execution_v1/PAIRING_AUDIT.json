@@ -1,0 +1,61 @@
+{
+  "same_500g_material_and_true_geometry": true,
+  "same_starting_checkpoint_and_seed": true,
+  "actual_comparability": [
+    {
+      "method": "direct",
+      "episode": "ordinary_v47_knee_control_right_direct_s7370",
+      "same_scene_config_sha256": "634a09c13ba65e7ef156efd1a78d55dd571f56fb899c40b3a618b93070b13464",
+      "initial_pose_sha256": "ce5afb6b1a872973f1c95f0b86839884b3757bca93daa0a5a2ca79b63ca3e1bb",
+      "same_recorded_initial_robot_state": true,
+      "rest_node_max_difference_m": 0.0,
+      "native_root_difference_at_operation_start_max": 0.0,
+      "actual_operation_start_s": 14.005,
+      "actual_native_steps": 8923,
+      "resource_peak": {
+        "gpu_mib": 12490,
+        "rss_mib": 7860.67578125,
+        "available_ram_mib": 27703.3515625,
+        "disk_gib": 837.7737350463867
+      },
+      "result_sha256": "d94d1f22db594553444322f8556b1dc61afb43608d069c747378f882b0135721"
+    },
+    {
+      "method": "old",
+      "episode": "ordinary_v47_knee_control_right_old_s7370",
+      "same_scene_config_sha256": "634a09c13ba65e7ef156efd1a78d55dd571f56fb899c40b3a618b93070b13464",
+      "initial_pose_sha256": "ce5afb6b1a872973f1c95f0b86839884b3757bca93daa0a5a2ca79b63ca3e1bb",
+      "same_recorded_initial_robot_state": true,
+      "rest_node_max_difference_m": 0.0,
+      "native_root_difference_at_operation_start_max": 0.0,
+      "actual_operation_start_s": 14.005,
+      "actual_native_steps": 15496,
+      "resource_peak": {
+        "gpu_mib": 12490,
+        "rss_mib": 7922.2578125,
+        "available_ram_mib": 27846.6953125,
+        "disk_gib": 837.5216217041016
+      },
+      "result_sha256": "945c6965e71baddc1fa51bed409d7668371fbd5a058702ba9e017da050c19923"
+    },
+    {
+      "method": "diagonal",
+      "episode": "ordinary_v47_knee_control_right_diagonal_s7370",
+      "same_scene_config_sha256": "634a09c13ba65e7ef156efd1a78d55dd571f56fb899c40b3a618b93070b13464",
+      "initial_pose_sha256": "ce5afb6b1a872973f1c95f0b86839884b3757bca93daa0a5a2ca79b63ca3e1bb",
+      "same_recorded_initial_robot_state": true,
+      "rest_node_max_difference_m": 0.0,
+      "native_root_difference_at_operation_start_max": 0.0,
+      "actual_operation_start_s": 14.005,
+      "actual_native_steps": 8362,
+      "resource_peak": {
+        "gpu_mib": 12406,
+        "rss_mib": 7891.9140625,
+        "available_ram_mib": 27151.1484375,
+        "disk_gib": 838.2694435119629
+      },
+      "result_sha256": "23fe5783f0bc7530fe0105d6601ed416606aa7743ba604353489224f4d466423"
+    }
+  ],
+  "PhysX_internal_RNG_not_asserted": true
+}

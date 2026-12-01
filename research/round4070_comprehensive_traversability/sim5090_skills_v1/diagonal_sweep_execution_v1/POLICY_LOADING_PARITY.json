@@ -1,0 +1,46 @@
+{
+  "records": [
+    {
+      "episode": "ordinary_v48_ppo_b01_train_left_w140_s7385",
+      "checkpoint_sha256": "11d0b0bfc3b8b09f342f7066c1c4127d85492db63db6a3d8639f25871abfc936",
+      "loaded_update": 0,
+      "log_probability_error": 0.0,
+      "critic_value_error": 0.0,
+      "planned_contact_depth_m": 0.017025724455714195,
+      "action_implied_contact_depth_m": 0.017025724485945196,
+      "source_action_sha256": "32f27bcc3d8287f59fe9d954f35c42354385fda400cbe87aa873871c2116c241"
+    },
+    {
+      "episode": "ordinary_v48_ppo_b01_train_left_w155_s7387",
+      "checkpoint_sha256": "11d0b0bfc3b8b09f342f7066c1c4127d85492db63db6a3d8639f25871abfc936",
+      "loaded_update": 0,
+      "log_probability_error": 0.0,
+      "critic_value_error": 0.0,
+      "planned_contact_depth_m": 0.0268014096021652,
+      "action_implied_contact_depth_m": 0.026801410036303444,
+      "source_action_sha256": "ed9c849e2afbdb20dfef2f5abe19368e85e57b4cb1e9e858d294ea8491671a71"
+    },
+    {
+      "episode": "ordinary_v48_ppo_b01_train_right_w140_s7384",
+      "checkpoint_sha256": "11d0b0bfc3b8b09f342f7066c1c4127d85492db63db6a3d8639f25871abfc936",
+      "loaded_update": 0,
+      "log_probability_error": 0.0,
+      "critic_value_error": 0.0,
+      "planned_contact_depth_m": 0.010185539603233294,
+      "action_implied_contact_depth_m": 0.010185539398571074,
+      "source_action_sha256": "8cb2eae77c2089ee7309550172ba2f681e393b87770bf59f416e0a351092a9fc"
+    },
+    {
+      "episode": "ordinary_v48_ppo_b01_train_right_w155_s7386",
+      "checkpoint_sha256": "11d0b0bfc3b8b09f342f7066c1c4127d85492db63db6a3d8639f25871abfc936",
+      "loaded_update": 0,
+      "log_probability_error": 0.0,
+      "critic_value_error": 0.0,
+      "planned_contact_depth_m": 0.016008122295141234,
+      "action_implied_contact_depth_m": 0.016008122331888506,
+      "source_action_sha256": "263cf390e2b6080f0b5ab979fc0611ae60d708322a82001875f106e41d800185"
+    }
+  ],
+  "all_actual_saved_contexts_and_actions": true,
+  "optimizer_not_run_by_this_check": true
+}

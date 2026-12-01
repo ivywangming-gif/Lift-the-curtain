@@ -43,6 +43,12 @@ def annotate_nudge(picture,frame,command,map_record,ik_plan):
                 cv2.drawMarker(result,xy,(0,255,255),cv2.MARKER_DIAMOND,18,2)
                 cv2.putText(result,word,(max(1,xy[0]-35),max(12,xy[1]-12)),cv2.FONT_HERSHEY_SIMPLEX,.35,(0,255,255),1)
     if ik_plan and ik_plan.get('fit'):
+        if ik_plan.get('version')=='DIAGONAL_CONTACT_SWEEP_V47':
+            points=[project_body(np.asarray(v['target_root_m']))for v in ik_plan['fit']]
+            for a,b in zip(points[:-1],points[1:]):
+                if a and b:cv2.line(result,a,b,(255,100,255),2)
+            contact=project_body(np.asarray(ik_plan['contact']))
+            if contact:cv2.drawMarker(result,contact,(0,150,255),cv2.MARKER_CROSS,22,2)
         goal=np.asarray(ik_plan['fit'][-1]['target_root_m'])
         xy=project_body(goal)
         if xy:

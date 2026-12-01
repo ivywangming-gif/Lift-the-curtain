@@ -1,0 +1,51 @@
+{
+  "schema": "SIM5090_TASK_REFERENCE_PPO_MANIFEST_V48",
+  "utc": "2026-12-01T17:15:03.577346+00:00",
+  "budget": {
+    "id": "diagonal_task_reference_ppo_v48",
+    "max_ppo_updates": 4,
+    "max_training_episodes": 16,
+    "max_deterministic_evaluation_episodes": 2,
+    "one_policy_transition_per_full_contact_trajectory": true,
+    "parallel_Kit_environments": 1,
+    "reason": "Native cloth validated in isolated single scene; use single serialized environment, no unverified deformable multi-env reset",
+    "frozen_FALCON": true
+  },
+  "source_sha256": {
+    "train_sim5090_diagonal_residual.py": "9853d6554f4a4e48db4d130c2371d915d5d3e99a642fe1f2c59bd09265d60d67",
+    "sim5090_diagonal_residual_model.py": "e1468af1958749dc7a6c6f6cbaa064aa0a53be68eb9a3c694f1489adcba3278f",
+    "sim5090_diagonal_sweep.py": "14411e8c07730c44bff3e6e0c04925d882e8af5e01bb4458513a2ea4bd2adb17",
+    "prepare_sim5090_diagonal.py": "2e0c5cee544ebccbf8daaaa61d6ebe9d4971da88806264c42061d8bc20cc4996",
+    "audit_sim5090_diagonal.py": "ba811de4862de2550ca88b26cc8e03b08cfae9eab177fa9f5d0cd6b0502c1f8e",
+    "audit_sim5090_nudge_interaction.py": "6fb9d261af7cfa0307417db76bf467fbb2bd5c05832c1f533964fcec936f324a",
+    "sim5090_opening_reward.py": "1ee3f82519ef25db788e954143e0e9ca5cd25a74e9ec29727354fecfa451f4f7"
+  },
+  "task_action_names": [
+    "inward_contact_offset",
+    "contact_depth",
+    "sweep_lateral",
+    "palm_yaw",
+    "sweep_forward_support",
+    "release_progress",
+    "body_tangent_correction"
+  ],
+  "physical_delta_bounds": [
+    0.05,
+    0.015,
+    0.1,
+    0.3490658503988659,
+    0.015,
+    0.2,
+    0.04
+  ],
+  "context_dim": 31,
+  "reward": "Native all-X cloth/body-corridor space, all-body crossing, complete separation, wall margin; no hand-motion or deformation-amplitude reward",
+  "training_widths_m": [
+    1.4,
+    1.55
+  ],
+  "deterministic_diagnostic_evaluation_width_m": 1.45,
+  "original_FALCON_optimizer_restored": false,
+  "initial_policy": "New zero-mean bounded task-reference residual over V47, frozen FALCON unchanged",
+  "not_a_large_scale_skill_training_claim": true
+}

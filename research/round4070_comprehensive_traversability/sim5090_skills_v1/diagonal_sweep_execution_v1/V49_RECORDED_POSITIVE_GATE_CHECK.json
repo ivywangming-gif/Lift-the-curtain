@@ -1,0 +1,31 @@
+{
+  "test": "Recompute reward of actually recorded clean/all-body/separated trajectory, not synthetic data and not a new physics run",
+  "result": {
+    "episode": "ordinary_v47_knee_w155_control_right_diagonal_s7370",
+    "reward": 4.549966348807491,
+    "reward_terms": {
+      "nudge_opening": 0,
+      "maintained_space": 0.01291100267224352,
+      "all_body_pass": 1.5,
+      "complete_release": 3,
+      "wall_clearance": 0.03705534613524741,
+      "fault": 0,
+      "cloth_recoil_after_separation": 0.0
+    },
+    "actual_cloth_opening": 0.0,
+    "all_body_crossed": true,
+    "terminal_triangle_separated": true,
+    "program_clean": true,
+    "complete_release_eligible": true,
+    "reward_protocol": "V49_REQUIRE_EXISTING_FULL_BODY_PASSAGE_CERTIFICATE",
+    "error": null,
+    "cloth_body_penetration_status": "DISCRETE_10HZ_5MM_CLEAR",
+    "native_physics_steps": 16852,
+    "wall_gap_m": 0.014822138454098965,
+    "audit_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/diagonal_task_reference_ppo_v49/audits/ordinary_v47_knee_w155_control_right_diagonal_s7370.json",
+    "native_release_audit": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/diagonal_task_reference_ppo_v49/audits/ordinary_v47_knee_w155_control_right_diagonal_s7370_native_release.json",
+    "raw_result_sha256": "29b81893bf99d66b22b2518b285683da4cfa3fb18b0ab73fd8c3acbce92f0068"
+  },
+  "new_native_calls": 0,
+  "opening_not_established": true
+}

@@ -1,0 +1,35 @@
+{
+  "utc": "2026-12-01T17:59:43.202115+00:00",
+  "services": {
+    "sim5090-ordinary-rolling.service": {
+      "MainPID": "3030404",
+      "ActiveState": "active",
+      "SubState": "running"
+    },
+    "sim5090-diagonal-ppo-v49.service": {
+      "MainPID": "3030383",
+      "ActiveState": "active",
+      "SubState": "running"
+    },
+    "sim5090-diagonal-report-v49.service": {
+      "MainPID": "3031905",
+      "ActiveState": "active",
+      "SubState": "running"
+    }
+  },
+  "current_job": "ordinary_v49_ppo_b02_train_left_w140_s7389",
+  "native_progress": {
+    "physics_steps": 4600,
+    "time_s": 23.0,
+    "phase": "nudge",
+    "alpha": 0.0,
+    "wall_time_s": 1796147977.0797138,
+    "no_traversability_model": true
+  },
+  "pending_registered_ids": [
+    "ordinary_v49_ppo_b02_train_left_w140_s7389",
+    "ordinary_v49_ppo_b02_train_right_w155_s7390",
+    "ordinary_v49_ppo_b02_train_left_w155_s7391"
+  ],
+  "research_complete": false
+}

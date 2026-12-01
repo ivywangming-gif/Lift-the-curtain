@@ -85,7 +85,13 @@ def main():
             state['completed'].append(dict(episode=spec['episode'],status='VERIFIED' if valid else 'RENDER_TECHNICAL_FAILURE',returncode=code,evidence=str(evidence) if valid else None,utc=now()))
             save('VIDEO_TASK_ENDED',child_pid=None)
             subprocess.run([sys.executable,str(HERE/'report_sim5090_ordinary_delivery.py')],cwd=ROOT,check=False,timeout=120)
-        save('FIVE_VIDEO_DELIVERY_ENDED',all_verified=all(any(r.get('episode')==v['episode'] and r.get('status')=='VERIFIED' for r in state['completed']) for v in request['videos']))
+        # A preferred actual episode can replace the fallback. Verify each
+        # requested output, rather than testing the stale fallback ID.
+        requested_outputs=[]
+        for spec in request['videos']:
+            target=OUT/'videos'/spec['filename'];evidence=target.with_suffix('.json')
+            requested_outputs.append(dict(path=str(target),verified=target.exists()and evidence.exists()and read(evidence).get('mp4_sha256')==sha(target)))
+        save('VIDEO_DELIVERY_ENDED',all_verified=all(v['verified']for v in requested_outputs),requested_outputs=requested_outputs)
         if request.get('post_render_registration_request'):
             from run_sim5090_ordinary_skills_queue import register,versions
             payload=read(Path(request['post_render_registration_request']))

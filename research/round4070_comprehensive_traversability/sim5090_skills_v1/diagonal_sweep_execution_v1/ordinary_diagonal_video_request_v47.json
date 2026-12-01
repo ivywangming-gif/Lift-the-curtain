@@ -1,0 +1,28 @@
+{
+  "id": "v47_diagonal_actual_videos_20_21",
+  "budget_event_id": "v47_diagonal_actual_videos_20_21",
+  "authorization": "2026-12-02 owner section7 actual mirrored diagonal sweep videos, preserve failures; do not label success without physical opening",
+  "reason": "Two same-episode 1080p synchronized native robot+cloth and onboard RGBD recordings, high-oblique and overhead interaction diagnosis; 10Hz stays10fps.",
+  "videos": [
+    {
+      "episode": "ordinary_v47_knee_control_right_diagonal_s7370",
+      "filename": "20_right_diagonal_sweep_actual_diagnostic.mp4",
+      "preferred_candidates": [
+        "ordinary_v47_knee_w155_control_right_diagonal_s7370"
+      ],
+      "preferred_required": [
+        "nudge"
+      ]
+    },
+    {
+      "episode": "ordinary_v47_knee_control_left_diagonal_s7370",
+      "filename": "21_left_diagonal_sweep_actual_diagnostic.mp4",
+      "preferred_candidates": [
+        "ordinary_v47_knee_w155_control_left_diagonal_s7370"
+      ],
+      "preferred_required": [
+        "nudge"
+      ]
+    }
+  ]
+}

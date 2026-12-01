@@ -674,7 +674,10 @@ def execute(args):
         env = RGBDValidationSkills(args)
     elif args.task == 'ordinary_skills':
         from sim5090_ordinary_skills import OrdinarySkills
-        if read(args.standing_protocol).get('single_hand_nudge_v40'):
+        if read(args.standing_protocol).get('diagonal_contact_sweep_v47'):
+            from sim5090_diagonal_sweep import DiagonalSweepSkills
+            env = DiagonalSweepSkills(args)
+        elif read(args.standing_protocol).get('single_hand_nudge_v40'):
             from sim5090_single_hand_nudge import SingleHandNudgeSkills
             env = SingleHandNudgeSkills(args)
         elif read(args.standing_protocol).get('feedback_passage_v34'):

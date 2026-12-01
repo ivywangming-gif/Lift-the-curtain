@@ -1,0 +1,40 @@
+{
+  "utc": "2026-12-01T17:42:10.161376+00:00",
+  "update": 1,
+  "checkpoint_0001_sha256": "d7d670209d5d414d2d2e94a8ddbefae7c19d163d50e61310842c531500453a03",
+  "frozen_checkpoint_not_rewritten": true,
+  "withdrawn_history_fields": {
+    "native_rollout_wall_s": 21.05165329715237,
+    "actual_physics_steps_per_wall_s": 2114.845773468172
+  },
+  "reason": "Recovered batch was already physically completed before coordinator rejoined. Its21s wait/audit duration is not native rollout wall time. Use actual worker summaries instead.",
+  "actual_native_worker_wall_s": 1403.87981014885,
+  "actual_physics_steps": 44521,
+  "actual_physics_steps_per_native_worker_wall_s": 31.712828746557403,
+  "sources": [
+    {
+      "episode": "ordinary_v48_ppo_b01_train_right_w140_s7384",
+      "native_steps": 8259,
+      "native_worker_wall_s": 261.7463027215563,
+      "summary_sha256": "1b92f0221cd0b31665a53802092871f146e0d6e33961f25a9300a7ed17ac46ff"
+    },
+    {
+      "episode": "ordinary_v48_ppo_b01_train_left_w140_s7385",
+      "native_steps": 8765,
+      "native_worker_wall_s": 270.9768245629966,
+      "summary_sha256": "441f1743bfa8145170fa0f9ed795af78ab5ba21befd14a1770e9b0d6d091e39c"
+    },
+    {
+      "episode": "ordinary_v48_ppo_b01_train_right_w155_s7386",
+      "native_steps": 18092,
+      "native_worker_wall_s": 575.6249335673638,
+      "summary_sha256": "07795ce7a87807d3dab5e11bfbbb057672f3e64c9c75d0a80317a1c90fd78da9"
+    },
+    {
+      "episode": "ordinary_v48_ppo_b01_train_left_w155_s7387",
+      "native_steps": 9405,
+      "native_worker_wall_s": 295.5317492969334,
+      "summary_sha256": "70a75af44db6e457bb1cb02bafee14690e2b6e03e3c740e739093f8ff9029991"
+    }
+  ]
+}

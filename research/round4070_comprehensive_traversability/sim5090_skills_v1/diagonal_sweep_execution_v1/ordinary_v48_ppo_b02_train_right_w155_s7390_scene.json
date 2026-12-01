@@ -1,0 +1,100 @@
+{
+  "schema": "round4070-g.bimanual.scene.asset.v1",
+  "scene_id": "BI_A01_BASIC_CLOTH",
+  "physical_config_id": "83171b3cefca7c73",
+  "source_base_ref": "A01",
+  "category": "A_CONTROL",
+  "scene_config": {
+    "schema": "round4070-g.scene.v1",
+    "scene_id": "BI_A01_BASIC_CLOTH",
+    "family": "BI",
+    "name": "ordinary top-fixed free-bottom curtain",
+    "material_fidelity": "UNCALIBRATED_SURFACE_DEFORMABLE_PROXY",
+    "real_material_validated": false,
+    "geometry": {
+      "kind": "surface",
+      "width_m": 1.55,
+      "height_m": 1.6858964381242858,
+      "bottom_z_m": 0.33410356187571427,
+      "center_x_m": 0.85,
+      "center_y_m": 0.0,
+      "columns": 32,
+      "rows": 28,
+      "pleat_amplitude_m": 0.0,
+      "pleat_waves": 2,
+      "net_hole_period": 0,
+      "net_hole_size": 1
+    },
+    "physics": {
+      "density_kg_m3": 250.0,
+      "thickness_m": 0.002,
+      "stretch_stiffness": 500.0,
+      "shear_stiffness": 250.0,
+      "bend_stiffness": 0.02,
+      "damping": 0.05,
+      "static_friction": 0.5,
+      "dynamic_friction": 0.4,
+      "hem_mass_kg": 0.0
+    },
+    "topology": {
+      "kind": "TOP_EDGE",
+      "suspension": "STATIC",
+      "rail_limit_m": 0.3,
+      "ring_stride": 3,
+      "local_fixed_vertex_indices": null
+    },
+    "sheets": [],
+    "wall": null,
+    "scope": "BIMANUAL_V1_CANDIDATE",
+    "physical_config_id": "83171b3cefca7c73",
+    "bimanual_metadata": {
+      "base_ref": "A01",
+      "category": "A_CONTROL",
+      "target": 50,
+      "is_control": false,
+      "notes": ""
+    },
+    "diagnostic_short_curtain": true,
+    "diagnostic_knee_curtain_v34": true,
+    "knee_construction_evidence": {
+      "initial_state_sha256": "f3775d12dab64a8a121eda46af6fd97805c3a7446c73761950609decb3781d2c",
+      "urdf_sha256": "3a561056e659cdcaaadeee6e650c2cff7ad0a11f27a43c3909c98ccb31e06a1a",
+      "knee_origins_world_m": [
+        [
+          0.3742721381254658,
+          0.11035075793101534,
+          0.3396416675942341
+        ],
+        [
+          0.3249978897068577,
+          -0.1410601017501008,
+          0.32856545615719446
+        ]
+      ],
+      "method": "Actual recorded standing q/root transformed encoder knee-link FK; fixed knee collision geometry available in native library; lower edge at mean knee pivot height",
+      "native_library_sha256": "8baeec922acf936d16ece36d3a931788c976aa39a294b96d4cbe0518ce75bcd9"
+    },
+    "diagnostic_width_nudge_v40": true
+  },
+  "static_geometry_check": {
+    "status": "PASS_STATIC_ANALYTIC",
+    "errors": [],
+    "initial_clearance_m": null,
+    "sheet_count": 1,
+    "topology_vertex_count": 0
+  },
+  "static_obj_candidate": "research\\round4070_comprehensive_traversability\\bimanual_v1_assets\\static_obj_candidates\\BI_A01_BASIC_CLOTH.obj",
+  "asset_status": "STATIC_GEOMETRY_CANDIDATE_NOT_RUNTIME_BUILT",
+  "scene_build_status": "NOT_BUILT",
+  "overall_gate_status": "EXECUTION_BLOCKED",
+  "physics_status": "NOT_RUN_PAUSED",
+  "formal_use": "PROHIBITED_UNTIL_NATIVE_PHYSICS_VALIDATION_AND_BIMANUAL_SAFETY_CERTIFICATION",
+  "width_skill_provenance": {
+    "width_m": 1.55,
+    "construction_only": true,
+    "area_m2": 2.613139479092643,
+    "mass_kg": 1.3065697395463216,
+    "areal_density_kg_m2": 0.5,
+    "free_sides_bottom": true
+  }
+}

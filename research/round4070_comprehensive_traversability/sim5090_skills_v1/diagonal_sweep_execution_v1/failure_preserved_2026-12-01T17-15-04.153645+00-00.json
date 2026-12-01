@@ -1,0 +1,23 @@
+{
+  "schema": "SIM5090_TASK_REFERENCE_PPO_STATE_V48",
+  "status": "SPECIFIC_TECHNICAL_OR_PHYSICAL_STOP",
+  "utc": "2026-12-01T17:15:04.153645+00:00",
+  "PID": 2991574,
+  "actual_updates": 0,
+  "completed_update_attempts": 0,
+  "actual_high_level_transitions": 0,
+  "actual_native_steps": 0,
+  "history": [],
+  "research_complete": false,
+  "reason": "REAL_NATIVE_TASK_MISSING:ordinary_v48_ppo_b01_train_right_w140_s7384",
+  "budget": {
+    "id": "diagonal_task_reference_ppo_v48",
+    "max_ppo_updates": 4,
+    "max_training_episodes": 16,
+    "max_deterministic_evaluation_episodes": 2,
+    "one_policy_transition_per_full_contact_trajectory": true,
+    "parallel_Kit_environments": 1,
+    "reason": "Native cloth validated in isolated single scene; use single serialized environment, no unverified deformable multi-env reset",
+    "frozen_FALCON": true
+  }
+}
