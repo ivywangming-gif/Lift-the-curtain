@@ -1,0 +1,345 @@
+{
+  "scope": "Single initial-condition counterpart, not independent-configuration confirmation or scientific label collection",
+  "checks": {
+    "standing_protocol": {
+      "cloth": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_protocol_v10_surface_probe.json",
+      "empty": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_protocol_v10_surface_probe.json",
+      "captured_sha256": {
+        "cloth": "c10c05be043b215549ee153ac5e234fc44ccbfef015750ed9c77d79c3472f7aa",
+        "empty": "c10c05be043b215549ee153ac5e234fc44ccbfef015750ed9c77d79c3472f7aa"
+      },
+      "same_bytes": true
+    },
+    "initial_pose": {
+      "cloth": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/standing_native_tip_initial_v65.json",
+      "empty": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/standing_native_tip_initial_v65.json",
+      "captured_sha256": {
+        "cloth": "f3775d12dab64a8a121eda46af6fd97805c3a7446c73761950609decb3781d2c",
+        "empty": "f3775d12dab64a8a121eda46af6fd97805c3a7446c73761950609decb3781d2c"
+      },
+      "same_bytes": true
+    },
+    "foundation_bank": {
+      "cloth": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/foundation_reference_bank_v2.json",
+      "empty": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/foundation_reference_bank_v2.json",
+      "captured_sha256": {
+        "cloth": "f2b91c10e9dfce70a9bf7e2bf3650b40eade9d55ba0087289b9dec88bda19325",
+        "empty": "f2b91c10e9dfce70a9bf7e2bf3650b40eade9d55ba0087289b9dec88bda19325"
+      },
+      "same_bytes": true
+    },
+    "foundation_criteria": {
+      "cloth": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/foundation_acceptance_v2.json",
+      "empty": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/foundation_acceptance_v2.json",
+      "captured_sha256": {
+        "cloth": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca",
+        "empty": "b4f0082155e4d574119871ecf5952c8c360e73b57965ca57acd1630c3a28b3ca"
+      },
+      "same_bytes": true
+    },
+    "seed": {
+      "cloth": 7341,
+      "empty": 7341,
+      "equal": true
+    },
+    "cloth_stand_off_m": {
+      "cloth": 0.405,
+      "empty": 0.405,
+      "equal": true
+    },
+    "height": {
+      "cloth": 0.77,
+      "empty": 0.77,
+      "equal": true
+    },
+    "physics_dt": {
+      "cloth": 0.005,
+      "empty": 0.005,
+      "equal": true
+    },
+    "solver_position_iterations": {
+      "cloth": 32,
+      "empty": 32,
+      "equal": true
+    },
+    "solver_velocity_iterations": {
+      "cloth": 8,
+      "empty": 8,
+      "equal": true
+    },
+    "upper_target_rate": {
+      "cloth": 0.15,
+      "empty": 0.15,
+      "equal": true
+    },
+    "upper_residual_bound": {
+      "cloth": 0.12,
+      "empty": 0.12,
+      "equal": true
+    },
+    "official_upper_residual": {
+      "cloth": true,
+      "empty": true,
+      "equal": true
+    }
+  },
+  "source_difference": "V10 cloth vs V13/V12 empty execution snapshot; walk helper change is inactive under zero blend, but native nondeterminism and differing snapshot remain limitations.",
+  "source_hash_differences": {
+    "scripts/round4070_g/sim5090_ordinary_skills.py": {
+      "cloth": "9313bbc7ba2ff097e20348b757f1e56a1a2bfeaeb32fb5c154c7246166175e14",
+      "empty": "5af5a7669da5f00a800e0ea19b391a5f7a78b17ec17c7ec9b9fcba42f309702c"
+    },
+    "scripts/round4070_g/run_sim5090_ordinary_skills_queue.py": {
+      "cloth": "68f48dadbbdbceddbe2776ec68eaccf6513a1cc5c8eb2342dfaab6440fab5d75",
+      "empty": "b37354ac9bd7b5cd272f38a284d37699588ddcab0d98127d77ef2ad10e8cb456"
+    }
+  },
+  "captured_attempt_manifests": [
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v10.json",
+      "sha256": "97b7ce2aa5d2d6acd4f9b761bb2f5b96d4c7eacf703f6180b0af9dec075e2407"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v13.json",
+      "sha256": "f5c2143c3d57f777b1f9247a4b77dd157fa668918d0defeeedf326d4e0fecac3"
+    }
+  ],
+  "common_time_end_s": 21.97,
+  "raw_first_sample_q_max_abs_delta_rad": 0.0036048293113708496,
+  "raw_first_sample_root_max_abs_delta": 0.0007570721209049225,
+  "windows": [
+    {
+      "window_s": [
+        10.0,
+        14.0
+      ],
+      "matched_samples": 800,
+      "q_rms_delta": 6.096705328673124e-05,
+      "q_cmd_rms_delta": 0.00020280071476008743,
+      "effort_rms_delta": 0.006592494435608387,
+      "action_rms_delta": 0.0008112023351714015,
+      "upper_ref_rms_delta": 0.0
+    },
+    {
+      "window_s": [
+        14.0,
+        18.0
+      ],
+      "matched_samples": 800,
+      "q_rms_delta": 6.086728899390437e-05,
+      "q_cmd_rms_delta": 0.00020744072389788926,
+      "effort_rms_delta": 0.006980363745242357,
+      "action_rms_delta": 0.0008297633612528443,
+      "upper_ref_rms_delta": 0.0
+    },
+    {
+      "window_s": [
+        18.0,
+        21.0
+      ],
+      "matched_samples": 600,
+      "q_rms_delta": 0.0024526796769350767,
+      "q_cmd_rms_delta": 0.012032175436615944,
+      "effort_rms_delta": 0.3287604749202728,
+      "action_rms_delta": 0.06814375519752502,
+      "upper_ref_rms_delta": 0.0
+    },
+    {
+      "window_s": [
+        21.0,
+        22.0
+      ],
+      "matched_samples": 195,
+      "q_rms_delta": 0.016966937109827995,
+      "q_cmd_rms_delta": 0.03625240921974182,
+      "effort_rms_delta": 1.111668586730957,
+      "action_rms_delta": 0.5142355561256409,
+      "upper_ref_rms_delta": 0.0006649320130236447
+    }
+  ],
+  "arm_feedback": [
+    {
+      "window_s": [
+        14.0,
+        18.0
+      ],
+      "side": "left",
+      "joint_names": [
+        "left_shoulder_pitch_joint",
+        "left_shoulder_roll_joint",
+        "left_shoulder_yaw_joint",
+        "left_elbow_joint",
+        "left_wrist_roll_joint",
+        "left_wrist_pitch_joint",
+        "left_wrist_yaw_joint"
+      ],
+      "cloth_tracking_rmse_rad": 0.027149787172675133,
+      "cloth_applied_torque_rms_Nm": 1.2996716499328613,
+      "empty_tracking_rmse_rad": 0.027151182293891907,
+      "empty_applied_torque_rms_Nm": 1.299591302871704
+    },
+    {
+      "window_s": [
+        14.0,
+        18.0
+      ],
+      "side": "right",
+      "joint_names": [
+        "right_shoulder_pitch_joint",
+        "right_shoulder_roll_joint",
+        "right_shoulder_yaw_joint",
+        "right_elbow_joint",
+        "right_wrist_roll_joint",
+        "right_wrist_pitch_joint",
+        "right_wrist_yaw_joint"
+      ],
+      "cloth_tracking_rmse_rad": 0.028575435280799866,
+      "cloth_applied_torque_rms_Nm": 1.5961273908615112,
+      "empty_tracking_rmse_rad": 0.02857775241136551,
+      "empty_applied_torque_rms_Nm": 1.5962570905685425
+    },
+    {
+      "window_s": [
+        18.0,
+        21.0
+      ],
+      "side": "left",
+      "joint_names": [
+        "left_shoulder_pitch_joint",
+        "left_shoulder_roll_joint",
+        "left_shoulder_yaw_joint",
+        "left_elbow_joint",
+        "left_wrist_roll_joint",
+        "left_wrist_pitch_joint",
+        "left_wrist_yaw_joint"
+      ],
+      "cloth_tracking_rmse_rad": 0.033790163695812225,
+      "cloth_applied_torque_rms_Nm": 1.6386504173278809,
+      "empty_tracking_rmse_rad": 0.0341535247862339,
+      "empty_applied_torque_rms_Nm": 1.6356862783432007
+    },
+    {
+      "window_s": [
+        18.0,
+        21.0
+      ],
+      "side": "right",
+      "joint_names": [
+        "right_shoulder_pitch_joint",
+        "right_shoulder_roll_joint",
+        "right_shoulder_yaw_joint",
+        "right_elbow_joint",
+        "right_wrist_roll_joint",
+        "right_wrist_pitch_joint",
+        "right_wrist_yaw_joint"
+      ],
+      "cloth_tracking_rmse_rad": 0.032559335231781006,
+      "cloth_applied_torque_rms_Nm": 1.899500846862793,
+      "empty_tracking_rmse_rad": 0.035439714789390564,
+      "empty_applied_torque_rms_Nm": 1.9351228475570679
+    },
+    {
+      "window_s": [
+        21.0,
+        22.0
+      ],
+      "side": "left",
+      "joint_names": [
+        "left_shoulder_pitch_joint",
+        "left_shoulder_roll_joint",
+        "left_shoulder_yaw_joint",
+        "left_elbow_joint",
+        "left_wrist_roll_joint",
+        "left_wrist_pitch_joint",
+        "left_wrist_yaw_joint"
+      ],
+      "cloth_tracking_rmse_rad": 0.028189655393362045,
+      "cloth_applied_torque_rms_Nm": 1.749489188194275,
+      "empty_tracking_rmse_rad": 0.038623612374067307,
+      "empty_applied_torque_rms_Nm": 1.864798665046692
+    },
+    {
+      "window_s": [
+        21.0,
+        22.0
+      ],
+      "side": "right",
+      "joint_names": [
+        "right_shoulder_pitch_joint",
+        "right_shoulder_roll_joint",
+        "right_shoulder_yaw_joint",
+        "right_elbow_joint",
+        "right_wrist_roll_joint",
+        "right_wrist_pitch_joint",
+        "right_wrist_yaw_joint"
+      ],
+      "cloth_tracking_rmse_rad": 0.04459183290600777,
+      "cloth_applied_torque_rms_Nm": 1.7486108541488647,
+      "empty_tracking_rmse_rad": 0.040585435926914215,
+      "empty_applied_torque_rms_Nm": 2.182039737701416
+    }
+  ],
+  "outcome": [
+    {
+      "condition": "cloth",
+      "id": "ordinary_v10_surface_probe_s7341",
+      "steps": 4394,
+      "phase": "extend",
+      "physical_error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "technical_error": null,
+      "worker_acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "depth": [
+        0.06786614656448364,
+        0.08455508947372437
+      ],
+      "common_window_tip_x_range_m": [
+        0.1857982873916626,
+        0.18709957599639893
+      ],
+      "native_steps_with_hash_verified": 4394
+    },
+    {
+      "condition": "empty",
+      "id": "ordinary_v13_empty_contact_pair_s7341",
+      "steps": 11200,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "worker_acceptance": {
+        "motion_quality": true,
+        "full_return": true,
+        "reach": true,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "depth": [
+        0.09759747982025146,
+        0.10905206203460693
+      ],
+      "common_window_tip_x_range_m": [
+        0.13657957315444946,
+        0.13929647207260132
+      ],
+      "native_steps_with_hash_verified": 11200
+    }
+  ],
+  "figure": {
+    "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ORDINARY_SKILL_FIGURES/FINAL_EMPTY_CLOTH_PAIR.png",
+    "sha256": "c1f7b91a7c570e5d13768682a75ed7353f7b1387c3f3d238e8df9d633dfe7ae3"
+  },
+  "interpretation": "Similar pre-extension state and same intended references, then diverging feedback during cloth interaction. One empty completion does not prove contact is the unique cause, nor demonstrate a robust contact controller. Torque is applied-motor feedback, not a measured external contact force."
+}

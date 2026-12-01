@@ -1,46 +1,40 @@
 {
-  "captured_hkt": "2026-12-01T12:46:18.789776+08:00",
+  "captured_hkt": "2026-12-01T13:05:49.141517+08:00",
   "executor": {
-    "status": "RUNNING",
-    "current_job": "ordinary_v11_empty_walk_blend1000_s7340",
-    "runner_pid": 2247378,
-    "worker_pid": 2247399,
-    "heartbeat_utc": "2026-12-01T04:46:18.667254+00:00",
-    "native_invocations_used": 30,
-    "native_physics_steps": 4200,
-    "remaining_jobs": [
-      "ordinary_v11_empty_walk_blend1000_s7340",
-      "ordinary_v11_long_walk_blend1000_s7340"
-    ],
+    "status": "FINITE_QUEUE_ENDED",
+    "current_job": null,
+    "runner_pid": 2256177,
+    "worker_pid": null,
+    "heartbeat_utc": "2026-12-01T04:58:18.857067+00:00",
+    "native_invocations_used": 31,
+    "native_physics_steps": 0,
+    "remaining_jobs": [],
     "resources": {
       "gpu_mib": 4015,
-      "rss_mib": 3725.86328125,
-      "available_ram_mib": 32307.01171875,
-      "disk_gib": 870.3148765563965
+      "rss_mib": 3786.515625,
+      "available_ram_mib": 32151.98046875,
+      "disk_gib": 870.2841911315918
     },
     "deadline_epoch": 1796108542.3017802
   },
   "supervision": {
     "schema": "SIM5090_ORDINARY_SUPERVISION_V1",
-    "captured_utc": "2026-12-01T04:46:02.387357+00:00",
-    "supervisor_pid": 2238606,
-    "executor_status": "RUNNING",
-    "current_job": "ordinary_v11_empty_walk_blend1000_s7340",
-    "worker_pid": 2247399,
-    "worker_alive": true,
-    "runner_pid": 2247378,
-    "runner_alive": true,
-    "executor_heartbeat_age_s": 3.838322639465332,
-    "actual_recorded_steps_current_job": 3000,
-    "completed_actual_runs": 28,
-    "completed_actual_steps": 283917,
-    "charged_physics_calls": 30,
+    "captured_utc": "2026-12-01T05:05:31.967936+00:00",
+    "supervisor_pid": 2256929,
+    "executor_status": "FINITE_QUEUE_ENDED",
+    "current_job": null,
+    "worker_pid": null,
+    "worker_alive": false,
+    "runner_pid": 2256177,
+    "runner_alive": false,
+    "executor_heartbeat_age_s": 433.108882188797,
+    "actual_recorded_steps_current_job": 0,
+    "completed_actual_runs": 30,
+    "completed_actual_steps": 308510,
+    "charged_physics_calls": 31,
     "reserved_or_used_render_calls": 1,
     "native_allocation": 32,
-    "remaining_job_ids": [
-      "ordinary_v11_empty_walk_blend1000_s7340",
-      "ordinary_v11_long_walk_blend1000_s7340"
-    ],
+    "remaining_job_ids": [],
     "verified_worker_acceptance_counts": {
       "ordinary_probe": 4,
       "docking": 0,
@@ -49,17 +43,43 @@
     },
     "resources": {
       "gpu_mib": 4015,
-      "rss_mib": 3711.640625,
-      "available_ram_mib": 32241.29296875,
-      "disk_gib": 870.315673828125
+      "rss_mib": 3786.515625,
+      "available_ram_mib": 32151.98046875,
+      "disk_gib": 870.2841911315918
     },
     "issues": [],
     "deadline_epoch": 1796108542.3017802,
     "research_complete": false,
-    "queue_ended": false,
+    "queue_ended": true,
     "automatic_code_changes": false,
-    "automatic_training": false
+    "automatic_training": false,
+    "remaining_native_invocations_including_reserved_render": 0,
+    "research_blockers": [
+      "RGBD_USABLE_DOCK_NOT_VALIDATED",
+      "RGBD_SIDE_POSITION_NOT_VALIDATED",
+      "FULL_BODY_PASSAGE_NOT_VALIDATED",
+      "PHYSICAL_PROTECTION_FAILURES_REMAIN",
+      "CURRENT_NATIVE_ALLOCATION_EXHAUSTED"
+    ],
+    "next_action": "REVIEW_SAVED_FAILURES_AND_VERSION_NEXT_MINIMAL_VALIDATION; NO_AUTOMATIC_RESTART_OR_BUDGET_GRANT"
   },
+  "service_state": {
+    "sim5090-ordinary-skills-night.service": [
+      "MainPID=0",
+      "Result=success",
+      "ActiveState=inactive",
+      "SubState=dead"
+    ],
+    "sim5090-ordinary-supervision.service": [
+      "MainPID=2256929",
+      "Result=success",
+      "ActiveState=active",
+      "SubState=running"
+    ]
+  },
+  "completed_actual_runs": 30,
+  "completed_actual_physics_steps": 308510,
+  "actual_native_calls_including_video": 32,
   "research_complete": false,
   "actual_PPO_updates": 0,
   "representative_video_count": 6

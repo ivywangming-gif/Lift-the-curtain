@@ -43,13 +43,24 @@ def main():
         if live(runner) and now-heartbeat>90:issues.append('EXECUTOR_HEARTBEAT_STALE_90S')
         acceptance={k:sum(bool((r.get('acceptance') or {}).get(k)) and r['status'] in ('COMPLETED','TASK_INCOMPLETE') for r in verified) for k in ('ordinary_probe','docking','side','passage')}
         ended=not job and status in ('FINITE_QUEUE_ENDED','WALLTIME_BOUNDARY','NATIVE_BUDGET_EXHAUSTED','ZERO_STEP_CIRCUIT_BREAKER','PREFLIGHT_STOP_NO_NATIVE_CHARGE')
+        remaining_calls=max(0,state.get('native_allocation',0)-state.get('native_invocations_used',0)-1)
+        blockers=[]
+        if not acceptance['docking']:blockers.append('RGBD_USABLE_DOCK_NOT_VALIDATED')
+        if not acceptance['side']:blockers.append('RGBD_SIDE_POSITION_NOT_VALIDATED')
+        if not acceptance['passage']:blockers.append('FULL_BODY_PASSAGE_NOT_VALIDATED')
+        if any(r['status']=='PHYSICAL_PROTECTION_STOP' for r in completed):blockers.append('PHYSICAL_PROTECTION_FAILURES_REMAIN')
+        if remaining_calls==0:blockers.append('CURRENT_NATIVE_ALLOCATION_EXHAUSTED')
+        if status=='ZERO_STEP_CIRCUIT_BREAKER':blockers.append('LAUNCH_FAULT_REQUIRES_IMPLEMENTED_REPAIR')
+        next_action=('REVIEW_SAVED_FAILURES_AND_VERSION_NEXT_MINIMAL_VALIDATION; NO_AUTOMATIC_RESTART_OR_BUDGET_GRANT' if ended else 'OBSERVE_IMPLEMENTED_BOUNDED_TASK_AND_RETAIN_REAL_RESULT')
         snapshot=dict(schema='SIM5090_ORDINARY_SUPERVISION_V1',captured_utc=datetime.now(timezone.utc).isoformat(),supervisor_pid=os.getpid(),executor_status=status,current_job=job,worker_pid=pid,worker_alive=live(pid),runner_pid=runner,runner_alive=live(runner),executor_heartbeat_age_s=now-heartbeat,actual_recorded_steps_current_job=raw_step,completed_actual_runs=len(actual),completed_actual_steps=sum(r['native_physics_steps'] for r in actual),charged_physics_calls=state.get('native_invocations_used'),reserved_or_used_render_calls=1,native_allocation=state.get('native_allocation'),remaining_job_ids=state.get('remaining_jobs'),verified_worker_acceptance_counts=acceptance,resources=state.get('resources'),issues=issues,deadline_epoch=state['deadline_epoch'],research_complete=False,queue_ended=ended,automatic_code_changes=False,automatic_training=False)
+        snapshot.update(remaining_native_invocations_including_reserved_render=remaining_calls,research_blockers=blockers,next_action=next_action)
         write(OUT/'ORDINARY_SUPERVISION_STATUS.json',snapshot)
         lines=['# 普通帘幕实验实时监督', '',f'更新时间UTC：{snapshot["captured_utc"]}。监督进程PID={os.getpid()}。',
                f'执行状态：{status}；当前任务：{job}；worker PID={pid}，存活={live(pid)}；实际已记录步数={raw_step}。',
                f'已收尾真实运行={len(actual)}（含失败）；物理调用账本={state.get("native_invocations_used")}，另保留1次渲染；总额度={state.get("native_allocation")}。',
                f'结果文件SHA256核验={len(verified)}/{len(actual)}；已验证worker验收计数={acceptance}。计数不是独立配置数或正式监督标签数。',
-               f'监督发现：{issues or "未发现进程、心跳或结果哈希异常"}。资源={state.get("resources")}。',
+               f'运行完整性检查：{issues or "未发现进程、心跳或结果哈希异常"}。这不代表技能通过。最后执行器资源快照={state.get("resources")}。',
+               f'科研技术阻塞：{blockers}；扣除已用/预留渲染后剩余Native调用={remaining_calls}；下一步={next_action}。',
                f'待处置任务：{state.get("remaining_jobs")}。研究尚未完成；批次结束不等于能力完成。','',
                '|最近任务|状态|真实步数|停止原因|','|---|---|---:|---|']
         for row in completed[-8:]:lines.append(f'|{row["id"]}|{row["status"]}|{row.get("native_physics_steps",0)}|{row.get("reason") or "—"}|')

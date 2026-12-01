@@ -61,6 +61,7 @@
   "handoff_head": "4dfff170a62db8ffc8c347ec65dc0bcf682c2bee",
   "config_files_sha256": {
     "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_protocol_v10_surface_probe.json": "c10c05be043b215549ee153ac5e234fc44ccbfef015750ed9c77d79c3472f7aa",
+    "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_final_empty_pair_request_v13.json": "7665bccd60970ae3245e38d112cdc951b9d5eb01d8efd2041bdfc831b83b6b21",
     "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_empty_advance_request_v7.json": "d2de3482ee5822cab7a125ac1d7c9fbfe6e61f945dc383538e05fad989376761",
     "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_coordinated_request.json": "c23ed4ffc3402a47a4d1b6c5a3a17dfaebcb4e5397a6cb7c11543ba7e69d1de5",
     "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_protocol_v6_virtual_yaw30.json": "f0293a7169528a8ecd745a1d080cbb6523262973ccf65af0179513de74d314bf",
@@ -89,11 +90,12 @@
     "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_protocol_v10_bent_walk.json": "88ad52cb1b71df82c591656f371bf54d89e968ffb4b13536598a7bdb90bf478d",
     "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_protocol_v6_virtual_yaw20.json": "66a492858d8c173371786dd5def3a4b02b2601746388a49ef93d3e02719f0cf2",
     "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_skill_queue_v10.json": "97b7ce2aa5d2d6acd4f9b761bb2f5b96d4c7eacf703f6180b0af9dec075e2407",
+    "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_skill_queue_v13.json": "f5c2143c3d57f777b1f9247a4b77dd157fa668918d0defeeedf326d4e0fecac3",
     "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_skill_queue_v11.json": "71a76dd6cbddfd01f24ef841cc482f74085aa360ae60390a5fb50404f506e44d",
     "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_protocol_v8_rgbd.json": "c981e6b1a7acc891e222f873dba73cdb51a8e5d6feeea0202e0764441b359485",
     "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_protocol_v11_walk_blend500.json": "5f0497645976ca5dcabe56d29f1b73b9fe541734048ed76e9aaf5864804a80fc",
     "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_technical_heading_request_v6.json": "943f87824ec9aca8876639882c4364b4445ca12ff255b96ff4d808d1e3a35fdf",
-    "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/sim5090-ordinary-skills-night.service": "37d720f3cb532a5da929a2b2814cc4530b044537dac1d4c976bb43d5048e0e8b",
+    "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/sim5090-ordinary-skills-night.service": "1fa8c5e54f874769caf4495c6e6edb5122373e06064c12117eefd2e7615afb17",
     "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_T3_short_center_protocol_v1.json": "7f1a9080189dcb348be666ba18f623ce68940ccae0954e8337e3bd82a7e3b358",
     "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_protocol_v3_bent_approach.json": "95f8656bcf6cecad1d8d1ed619ddc557319bb87412386675c897942598ea1541",
     "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_overnight_tasks_request_v1.json": "974373e927bad8d0e5e243ccebf52d2efeba860b43be139dde031c1334499a55",
@@ -123,9 +125,10 @@
     "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/prepare_sim5090_ordinary_reference.py": "cd2db1381837d6071e7057bf6e3c6f276b0e3bdead0811f0a679e982055945da",
     "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_ordinary_odometry.py": "dac2d6d5128ee30c61de222cd4a53752cac13f22ab25e65788be03f80b8b52e9",
     "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/audit_sim5090_ordinary_odometry.py": "43fdf848bf2857bdd12ca27236bccbd36bc12ca88f0b83a7a8329c7608247a11",
-    "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/analyze_sim5090_ordinary_skills.py": "e1c327b8195454dad13bdbc2679d04a875da6e2e6cd00f8ca07fd451ae0fc514",
+    "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/analyze_sim5090_ordinary_skills.py": "7b16e64f4b06a37387287c3ff81e043e06711e7533c328ff25a014e067ca4a2d",
     "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_ordinary_surface_velocity.py": "9816f15f011a3e809442e88274ec7bac9331d4a340127f0f9609ee89f5c538a1",
-    "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/supervise_sim5090_ordinary.py": "f9ba8222df091bb2059c1ba4ec99f9c17648ed71867ac77b182730786cd62104"
+    "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/supervise_sim5090_ordinary.py": "f01c14d6998157de79d90bb6c99949a3ff45e6b324fe32594bed6d2906b9ffab",
+    "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/audit_sim5090_ordinary_contact_pair.py": "92fae8eceda02e05dcc247d19f58616eb0d29a48c1fd5f43d16ac60ea0dcab24"
   },
   "video06_evidence": {
     "status": "VERIFIED",
@@ -1085,20 +1088,44 @@
       },
       "authorization": "Owner ordinary-curtain finite 24 + conditional 8 technical repair calls",
       "reason": "Source-only first-frame repair after actual zero-step fuse. No new tasks/calls/deadline/PPO; retain failedblend500 ID and29chargedcalls. Resume only remainingblend1000 empty and conditional longcloth,29used+2pending+1render=32."
+    },
+    {
+      "version": 71,
+      "utc": "2026-12-01T04:55:45.868642+00:00",
+      "additional_native_invocations": 0,
+      "new_total_native_invocations": 218,
+      "additional_training_updates": 0,
+      "new_total_training_updates": 1472,
+      "used_native_invocations_before_increment": 216,
+      "used_training_updates_before_increment": 1418,
+      "historical_usage_note": "Legacy events retained; ordinary attempt usage is in ORDINARY_SKILLS_CHECKPOINT.json",
+      "queue_family": "ordinary_skills",
+      "ordinary_version": 13,
+      "ordinary_native_allocation": 32,
+      "repair_reason": null,
+      "invocation_accounting": {
+        "used_physics": 30,
+        "pending_physics": 1,
+        "reserved_renderer": 1,
+        "projected_native_calls": 32,
+        "disposed_task_ids": 44
+      },
+      "authorization": "Owner ordinary-curtain finite 24 + conditional 8 technical repair calls",
+      "reason": "Owner continuous organization/supervision; V12 finite queue closed30calls without reliable contact or gait. Final remaining invocation is targeted empty counterpart of V10 cloth seed7341, identical protocol bytes, initialstate/seed/standoff/actor/motor+surface guards, remove cloth only. V12 source adds walkhelper but protocolwalkblend0 preserves same behavior; source identity difference explicitly retained, no strictbyteidenticalsolver claim.30used+1pending+1render=32; no newgrant/PPO/window extension, do not repeat disposed gait failures."
     }
   ],
   "resume_service": "systemctl --user start sim5090-ordinary-skills-night.service",
   "latest_manifest": {
-    "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v12.json",
-    "sha256": "105942e96b289d006be85a1183cdeb66bc4d3029e9a3d7c75f3b6d6d255028fb",
-    "registered_ids": 44,
+    "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v13.json",
+    "sha256": "f5c2143c3d57f777b1f9247a4b77dd157fa668918d0defeeedf326d4e0fecac3",
+    "registered_ids": 45,
     "allocation": 32,
     "invocation_accounting": {
-      "used_physics": 29,
-      "pending_physics": 2,
+      "used_physics": 30,
+      "pending_physics": 1,
       "reserved_renderer": 1,
       "projected_native_calls": 32,
-      "disposed_task_ids": 42
+      "disposed_task_ids": 44
     }
   },
   "additional_execution_sources_sha256": {
@@ -1116,5 +1143,17 @@
     ],
     "motor_limits_changed": false,
     "PPO_updates": 0
+  },
+  "supervised_allocation_close": {
+    "captured_utc": "2026-12-01T05:05:49.142413+00:00",
+    "charged_experiment_calls": 31,
+    "video_render_calls": 1,
+    "actual_positive_step_runs": 30,
+    "physics_steps": 308510,
+    "remaining_native_calls": 0,
+    "actual_PPO_updates": 0,
+    "research_complete": false,
+    "final_pair_audit_sha256": "8113b4dd9378e5d9965f42ca602001b433f72d14c07e21e8a50af14ea5ed6b12",
+    "checkpoint_sha256": "12caf19638146e33e8243ae8674cb146f705b8944687770cccd0a6e3719b00c7"
   }
 }
