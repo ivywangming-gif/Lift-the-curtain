@@ -1,0 +1,1236 @@
+{
+  "updated_utc": "2026-12-01T11:31:52.070830+00:00",
+  "episodes": [
+    {
+      "episode": "ordinary_v34_knee_center_s7362",
+      "scene": "knee",
+      "side": "center",
+      "physics_steps": 6724,
+      "physics_s": 33.62,
+      "phase": "aborted",
+      "failure": "FEEDBACK_STOP_NOT_SETTLED",
+      "raw_acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "all_body_clearance_observed": true,
+      "full_body_events": [
+        {
+          "step": 4717,
+          "native_all_body_min_x": 0.8878557803496487,
+          "inside_original_width": true,
+          "full_body": true,
+          "stable_settle_s": 0.5
+        },
+        {
+          "step": 5145,
+          "native_all_body_min_x": 1.2293422767450053,
+          "inside_original_width": true,
+          "full_body": true,
+          "stable_settle_s": 0.5
+        }
+      ],
+      "clean_wall_passage": false,
+      "wall_conservative_min_m": 0.08150547956390108,
+      "wall_refined_audit": null,
+      "wall_native_contacts": null,
+      "wall_contact_certification": "NOT_CERTIFIED",
+      "actual_x_final_m": 1.0454498529434204,
+      "actual_y_final_m": -0.5253055095672607,
+      "actual_y_max_abs_m": 0.5713350176811218,
+      "actual_lateral_rms_m": 0.3557867407798767,
+      "actual_yaw_rms_rad": 0.37830108404159546,
+      "final_2s_net_displacement_m": 0.03742954507470131,
+      "final_2s_xy_range_m": [
+        0.06014084815979004,
+        0.04285842180252075
+      ],
+      "final_2s_yaw_change_rad": -0.021257013082504272,
+      "max_tilt_gravity_xy": 0.1344381421804428,
+      "native_speed_position_difference_p95_mps": 0.30511950329930554,
+      "cloth_max_normal_deformation_since_pre_walk_m": 1.2761139869689941,
+      "cloth_sampled_10hz_max_interval_speed_mps": 1.6727326810360312,
+      "cloth_sampled_speed_peak_interval_s": [
+        26.6,
+        26.7
+      ],
+      "failure_time_s": null,
+      "cloth_sampled_speed_near_failure_mps": null,
+      "cloth_sampled_interval_near_failure_s": null,
+      "cloth_speed_interpretation": "100ms saved-position difference is only a sampled interval average; it cannot exclude a >5m/s instantaneous 200Hz event and is not substituted for the native cloth guard.",
+      "initial_recorded_wall_interior_cloth_nodes": 1,
+      "initial_recorded_cloth_time_s": 0.1,
+      "raw_samples": 6724,
+      "raw_hashes_verified": true,
+      "raw_samples_equal_actual_steps": true,
+      "raw200hz_unfiltered": true,
+      "visual_map_updates": 0,
+      "side_reached": false,
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v34_knee_center_s7362",
+      "hashes": {
+        "ordinary_skill_result.json": "ae242bcafe730c37c4b7653981e93e3663295e1b4fa69f9fc7b12c7fa48e8d86",
+        "native_states.npz": "71c1f3d45ea38851faae02b565f276972afdbdfee74652193742de9b1e644b2e",
+        "cloth_states.npz": "4f0a595bd1bca48331b81f4190f518bb5799e407a4f403e643997b2779e7969c",
+        "standing_trace.npz": "1ab6b07a7f937744aa002debc6e80946d9cdbee62a0e77c1819be073dead2b6a",
+        "run_config.json": "cdff27d6dee087c3eab785d1bdf9d9ebe7e42c61404ea39462e1f84cc85990bc",
+        "feedback_navigation.json": "7e6f4aa1705a1aa563cf2b9849e63824f2b015504d5b778311344c3885325236"
+      }
+    },
+    {
+      "episode": "ordinary_v34_knee_right_s7362",
+      "scene": "knee",
+      "side": "right",
+      "physics_steps": 6844,
+      "physics_s": 34.22,
+      "phase": "complete",
+      "failure": null,
+      "raw_acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": true,
+        "passage": true
+      },
+      "all_body_clearance_observed": true,
+      "full_body_events": [
+        {
+          "step": 6473,
+          "native_all_body_min_x": 1.2330571788826832,
+          "inside_original_width": true,
+          "full_body": true,
+          "stable_settle_s": 0.5
+        }
+      ],
+      "clean_wall_passage": false,
+      "wall_conservative_min_m": -0.02031236437826245,
+      "wall_refined_audit": -1.5349071944559256e-06,
+      "wall_native_contacts": null,
+      "wall_contact_certification": "NOT_CERTIFIED",
+      "actual_x_final_m": 1.3211214542388916,
+      "actual_y_final_m": -0.4312742352485657,
+      "actual_y_max_abs_m": 0.4809279441833496,
+      "actual_lateral_rms_m": 0.3064652681350708,
+      "actual_yaw_rms_rad": 0.2949390113353729,
+      "final_2s_net_displacement_m": 0.11080828309059143,
+      "final_2s_xy_range_m": [
+        0.0328831672668457,
+        0.13930124044418335
+      ],
+      "final_2s_yaw_change_rad": 0.03669631481170654,
+      "max_tilt_gravity_xy": 0.1003146544098854,
+      "native_speed_position_difference_p95_mps": 0.2626983341491373,
+      "cloth_max_normal_deformation_since_pre_walk_m": 0.891309380531311,
+      "cloth_sampled_10hz_max_interval_speed_mps": 1.0347612202167364,
+      "cloth_sampled_speed_peak_interval_s": [
+        33.6,
+        33.7
+      ],
+      "failure_time_s": null,
+      "cloth_sampled_speed_near_failure_mps": null,
+      "cloth_sampled_interval_near_failure_s": null,
+      "cloth_speed_interpretation": "100ms saved-position difference is only a sampled interval average; it cannot exclude a >5m/s instantaneous 200Hz event and is not substituted for the native cloth guard.",
+      "initial_recorded_wall_interior_cloth_nodes": 1,
+      "initial_recorded_cloth_time_s": 0.1,
+      "raw_samples": 6844,
+      "raw_hashes_verified": true,
+      "raw_samples_equal_actual_steps": true,
+      "raw200hz_unfiltered": true,
+      "visual_map_updates": 0,
+      "side_reached": true,
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v34_knee_right_s7362",
+      "hashes": {
+        "ordinary_skill_result.json": "02f093fda9497e80b9e7f482e2ef3f9480b2641e83ed95b96e53034d904b5ea9",
+        "native_states.npz": "09b1c468c196bc4757d5f687cbeae9b913925fe36841e71c1d10fbcfa97dbbd4",
+        "cloth_states.npz": "93363160d485850649063938169b420b13df9cf1594357dbba823e81903bc404",
+        "standing_trace.npz": "ddf270a2bf358ff6c097efd06023252c298d92288c69862589940fbae3b53cc7",
+        "run_config.json": "ed599413e494bf34a49f87492df9a36fee97976f234e5ad36dd2559c0c5e92a2",
+        "feedback_navigation.json": "57c6bbf26a6a6c65a6e3f56184d7361f33c7a957499c611dad759acedbf7252b"
+      }
+    },
+    {
+      "episode": "ordinary_v34_long_center_s7362",
+      "scene": "long",
+      "side": "center",
+      "physics_steps": 6736,
+      "physics_s": 33.68,
+      "phase": "aborted",
+      "failure": "FEEDBACK_STOP_NOT_SETTLED",
+      "raw_acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "all_body_clearance_observed": true,
+      "full_body_events": [
+        {
+          "step": 4710,
+          "native_all_body_min_x": 0.9044956265691064,
+          "inside_original_width": true,
+          "full_body": true,
+          "stable_settle_s": 0.5
+        },
+        {
+          "step": 5518,
+          "native_all_body_min_x": 1.131807736356945,
+          "inside_original_width": true,
+          "full_body": true,
+          "stable_settle_s": 0.5
+        }
+      ],
+      "clean_wall_passage": false,
+      "wall_conservative_min_m": 0.07439310623906958,
+      "wall_refined_audit": null,
+      "wall_native_contacts": null,
+      "wall_contact_certification": "NOT_CERTIFIED",
+      "actual_x_final_m": 1.2179269790649414,
+      "actual_y_final_m": -0.21244719624519348,
+      "actual_y_max_abs_m": 0.2840941846370697,
+      "actual_lateral_rms_m": 0.20556774735450745,
+      "actual_yaw_rms_rad": 0.6008630990982056,
+      "final_2s_net_displacement_m": 0.03479313477873802,
+      "final_2s_xy_range_m": [
+        0.09038138389587402,
+        0.06210957467556
+      ],
+      "final_2s_yaw_change_rad": -0.006490588188171387,
+      "max_tilt_gravity_xy": 0.154643714427948,
+      "native_speed_position_difference_p95_mps": 0.3005015658471933,
+      "cloth_max_normal_deformation_since_pre_walk_m": 1.2309070825576782,
+      "cloth_sampled_10hz_max_interval_speed_mps": 1.8800082802772922,
+      "cloth_sampled_speed_peak_interval_s": [
+        26.900000000000002,
+        27.0
+      ],
+      "failure_time_s": null,
+      "cloth_sampled_speed_near_failure_mps": null,
+      "cloth_sampled_interval_near_failure_s": null,
+      "cloth_speed_interpretation": "100ms saved-position difference is only a sampled interval average; it cannot exclude a >5m/s instantaneous 200Hz event and is not substituted for the native cloth guard.",
+      "initial_recorded_wall_interior_cloth_nodes": 1,
+      "initial_recorded_cloth_time_s": 0.1,
+      "raw_samples": 6736,
+      "raw_hashes_verified": true,
+      "raw_samples_equal_actual_steps": true,
+      "raw200hz_unfiltered": true,
+      "visual_map_updates": 0,
+      "side_reached": false,
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v34_long_center_s7362",
+      "hashes": {
+        "ordinary_skill_result.json": "8bab389c6cede44c6e691f984bab761adafe83e101d9a756ba16b9d8f8097fdd",
+        "native_states.npz": "72bff1adc3f7a875b8f88394368af162b47d8965c0317a5798baa332b8e6be95",
+        "cloth_states.npz": "a145d268f638318f5cac5df9bd2c34c17a0150c8ad333742b68c109759f58185",
+        "standing_trace.npz": "f57c754f2e858cc2c36df82d2a29ba350e0ea01cf59f953d44112dd7d2d5af7f",
+        "run_config.json": "8b92b85577b9dfb694361cc519866c0fbbd8d5e82005124ccf7a52924fe3265a",
+        "feedback_navigation.json": "e49a674fb3915a2b2034eaa2029c284c8d63c98c48f6d8e9e05787ac117e52ea"
+      }
+    },
+    {
+      "episode": "ordinary_v34_long_center_strict_s7362",
+      "scene": "long",
+      "side": "center",
+      "physics_steps": 4608,
+      "physics_s": 23.04,
+      "phase": "aborted",
+      "failure": "NO_VALID_RGBD_CURTAIN_AND_TWO_WALLS_MAP",
+      "raw_acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "all_body_clearance_observed": false,
+      "full_body_events": [],
+      "clean_wall_passage": false,
+      "wall_conservative_min_m": null,
+      "wall_refined_audit": null,
+      "wall_native_contacts": null,
+      "wall_contact_certification": "NOT_CERTIFIED",
+      "actual_x_final_m": -0.38812020421028137,
+      "actual_y_final_m": 0.02349325641989708,
+      "actual_y_max_abs_m": null,
+      "actual_lateral_rms_m": null,
+      "actual_yaw_rms_rad": null,
+      "final_2s_net_displacement_m": 9.187605610350147e-05,
+      "final_2s_xy_range_m": [
+        0.0003001689910888672,
+        0.0001407470554113388
+      ],
+      "final_2s_yaw_change_rad": 0.0001517459750175476,
+      "max_tilt_gravity_xy": 0.03379276022315025,
+      "native_speed_position_difference_p95_mps": 0.007987693821012918,
+      "cloth_max_normal_deformation_since_pre_walk_m": 0.0,
+      "cloth_sampled_10hz_max_interval_speed_mps": 0.0025400114827789366,
+      "cloth_sampled_speed_peak_interval_s": [
+        0.1,
+        0.2
+      ],
+      "failure_time_s": null,
+      "cloth_sampled_speed_near_failure_mps": null,
+      "cloth_sampled_interval_near_failure_s": null,
+      "cloth_speed_interpretation": "100ms saved-position difference is only a sampled interval average; it cannot exclude a >5m/s instantaneous 200Hz event and is not substituted for the native cloth guard.",
+      "initial_recorded_wall_interior_cloth_nodes": 1,
+      "initial_recorded_cloth_time_s": 0.1,
+      "raw_samples": 4608,
+      "raw_hashes_verified": true,
+      "raw_samples_equal_actual_steps": true,
+      "raw200hz_unfiltered": true,
+      "visual_map_updates": 0,
+      "side_reached": false,
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v34_long_center_strict_s7362",
+      "hashes": {
+        "ordinary_skill_result.json": "e959c02507f6091c66012f369768ffdb048771501c5b38bc7a436c7127eb93ed",
+        "native_states.npz": "63125bdf49ed2abef2c82035bd7d1ffd2bde26d90bccb3e83a33cdb500992afe",
+        "cloth_states.npz": "599960fc22966539c8b66374b1ef84ff8a563beeb656b0937b8739e646a58512",
+        "standing_trace.npz": "282c5f17510e08c5f0ed2d4346879c656291fc2b89427ca3f060c3532e15e1d0",
+        "run_config.json": "b0b89f6073cb2a46b454fb765c502a20e86b5d62cb753d7f930c07eb3b85657a",
+        "feedback_navigation.json": "3cd442b470b41078f39fa40392a917d8f1f80088e565fb7c3a51bd7c03dd47b2"
+      }
+    },
+    {
+      "episode": "ordinary_v34_long_right_s7362",
+      "scene": "long",
+      "side": "right",
+      "physics_steps": 7240,
+      "physics_s": 36.2,
+      "phase": "complete",
+      "failure": null,
+      "raw_acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": true,
+        "passage": true
+      },
+      "all_body_clearance_observed": true,
+      "full_body_events": [
+        {
+          "step": 6622,
+          "native_all_body_min_x": 1.1468859784491285,
+          "inside_original_width": true,
+          "full_body": true,
+          "stable_settle_s": 0.5
+        }
+      ],
+      "clean_wall_passage": false,
+      "wall_conservative_min_m": -0.02051321314575194,
+      "wall_refined_audit": null,
+      "wall_native_contacts": null,
+      "wall_contact_certification": "NOT_CERTIFIED",
+      "actual_x_final_m": 1.2652668952941895,
+      "actual_y_final_m": -0.40242135524749756,
+      "actual_y_max_abs_m": 0.5157919526100159,
+      "actual_lateral_rms_m": 0.3329933285713196,
+      "actual_yaw_rms_rad": 0.4806852638721466,
+      "final_2s_net_displacement_m": 0.039390452206134796,
+      "final_2s_xy_range_m": [
+        0.06602251529693604,
+        0.03695139288902283
+      ],
+      "final_2s_yaw_change_rad": -0.09413188695907593,
+      "max_tilt_gravity_xy": 0.10521096736192703,
+      "native_speed_position_difference_p95_mps": 0.28544725831078505,
+      "cloth_max_normal_deformation_since_pre_walk_m": 0.8638969659805298,
+      "cloth_sampled_10hz_max_interval_speed_mps": 1.3913351297378342,
+      "cloth_sampled_speed_peak_interval_s": [
+        28.0,
+        28.1
+      ],
+      "failure_time_s": null,
+      "cloth_sampled_speed_near_failure_mps": null,
+      "cloth_sampled_interval_near_failure_s": null,
+      "cloth_speed_interpretation": "100ms saved-position difference is only a sampled interval average; it cannot exclude a >5m/s instantaneous 200Hz event and is not substituted for the native cloth guard.",
+      "initial_recorded_wall_interior_cloth_nodes": 1,
+      "initial_recorded_cloth_time_s": 0.1,
+      "raw_samples": 7240,
+      "raw_hashes_verified": true,
+      "raw_samples_equal_actual_steps": true,
+      "raw200hz_unfiltered": true,
+      "visual_map_updates": 0,
+      "side_reached": true,
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v34_long_right_s7362",
+      "hashes": {
+        "ordinary_skill_result.json": "4be9f96a70d66ced599cd82ff9178815d330fbf6c526555eee439c4c171790f4",
+        "native_states.npz": "89ed78420cdaa9e0d73c9931f450c6420ca0d058dc84212458360bafcc0be406",
+        "cloth_states.npz": "c54bff30af40147aa0197fb69f763ae1d7b706abe6ac50de70ff3eb5905e126f",
+        "standing_trace.npz": "415b03ba33c385c499649d82b8846b6858ef2e1cd0d5e6e696c2dbb1c864f1d7",
+        "run_config.json": "d5b2717db001216b970bd04950a06e1ede7cf35b26db5ce95f044a58d36d0286",
+        "feedback_navigation.json": "f4076be8ec8a4fc32d3ba857e525d4fe5107040ce426b8a6687dcaa1a60b1e98"
+      }
+    },
+    {
+      "episode": "ordinary_v34b_long_center_strict_s7362",
+      "scene": "long",
+      "side": "center",
+      "physics_steps": 3914,
+      "physics_s": 19.57,
+      "phase": "normal_pass_advance",
+      "failure": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "raw_acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "all_body_clearance_observed": false,
+      "full_body_events": [],
+      "clean_wall_passage": false,
+      "wall_conservative_min_m": null,
+      "wall_refined_audit": null,
+      "wall_native_contacts": null,
+      "wall_contact_certification": "NOT_CERTIFIED",
+      "actual_x_final_m": 0.23753011226654053,
+      "actual_y_final_m": -0.1719609946012497,
+      "actual_y_max_abs_m": 0.1719609946012497,
+      "actual_lateral_rms_m": 0.08621278405189514,
+      "actual_yaw_rms_rad": 0.14747516810894012,
+      "final_2s_net_displacement_m": 0.3435662090778351,
+      "final_2s_xy_range_m": [
+        0.3259747624397278,
+        0.10852733999490738
+      ],
+      "final_2s_yaw_change_rad": 0.04227793216705322,
+      "max_tilt_gravity_xy": 0.08109027147293091,
+      "native_speed_position_difference_p95_mps": 0.23122957229939156,
+      "cloth_max_normal_deformation_since_pre_walk_m": 0.0,
+      "cloth_sampled_10hz_max_interval_speed_mps": 0.0025400114827789366,
+      "cloth_sampled_speed_peak_interval_s": [
+        0.1,
+        0.2
+      ],
+      "failure_time_s": 19.57,
+      "cloth_sampled_speed_near_failure_mps": 0.00011331938367220814,
+      "cloth_sampled_interval_near_failure_s": [
+        19.400000000000002,
+        19.5
+      ],
+      "cloth_speed_interpretation": "100ms saved-position difference is only a sampled interval average; it cannot exclude a >5m/s instantaneous 200Hz event and is not substituted for the native cloth guard.",
+      "initial_recorded_wall_interior_cloth_nodes": 1,
+      "initial_recorded_cloth_time_s": 0.1,
+      "raw_samples": 3914,
+      "raw_hashes_verified": true,
+      "raw_samples_equal_actual_steps": true,
+      "raw200hz_unfiltered": true,
+      "visual_map_updates": 0,
+      "side_reached": false,
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v34b_long_center_strict_s7362",
+      "hashes": {
+        "ordinary_skill_result.json": "35c0fc8c37c2afe181943212e8d1b4ac2b2714e4192528e6fa5d49301952e6e3",
+        "native_states.npz": "2f70011aecff41a221ac1379c14f5e1ec6722050a4f14cdada7044c41da55e59",
+        "cloth_states.npz": "180ec383acee42f92b8c6015567690ac137253e92713377f9cb88dc073fd7b74",
+        "standing_trace.npz": "e5cbb6308a509dd1c95543cc8a12d09476049421a348c9c73535afac7de55adc",
+        "run_config.json": "df4c92f58355b523f6368ce900d3e0c703bde06e5334c45a877a956a3d3e20ab",
+        "feedback_navigation.json": "1fc0885022b84cfcaf4b1c816b061276d7a3746c1e8ea965faec5a5d95630692"
+      }
+    },
+    {
+      "episode": "ordinary_v35_knee_center_s7362",
+      "scene": "knee",
+      "side": "center",
+      "physics_steps": 5496,
+      "physics_s": 27.48,
+      "phase": "complete",
+      "failure": null,
+      "raw_acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": true,
+        "passage": true
+      },
+      "all_body_clearance_observed": true,
+      "full_body_events": [
+        {
+          "step": 5048,
+          "native_all_body_min_x": 1.163680994769392,
+          "inside_original_width": true,
+          "full_body": true,
+          "stable_settle_s": 0.5
+        }
+      ],
+      "clean_wall_passage": true,
+      "wall_conservative_min_m": 0.06096745963875394,
+      "wall_refined_audit": null,
+      "wall_native_contacts": 0,
+      "wall_contact_certification": "POSITIVE_CONSERVATIVE_GAP_AND_ZERO_NATIVE_CONTACTS",
+      "actual_x_final_m": 1.2969231605529785,
+      "actual_y_final_m": -0.35171768069267273,
+      "actual_y_max_abs_m": 0.3734692633152008,
+      "actual_lateral_rms_m": 0.22438101470470428,
+      "actual_yaw_rms_rad": 0.1353714019060135,
+      "final_2s_net_displacement_m": 0.16370715200901031,
+      "final_2s_xy_range_m": [
+        0.11102461814880371,
+        0.19013820588588715
+      ],
+      "final_2s_yaw_change_rad": 0.048966243863105774,
+      "max_tilt_gravity_xy": 0.12706829607486725,
+      "native_speed_position_difference_p95_mps": 0.29092979786199247,
+      "cloth_max_normal_deformation_since_pre_walk_m": 1.0325931310653687,
+      "cloth_sampled_10hz_max_interval_speed_mps": 1.1466064304113632,
+      "cloth_sampled_speed_peak_interval_s": [
+        26.400000000000002,
+        26.5
+      ],
+      "failure_time_s": null,
+      "cloth_sampled_speed_near_failure_mps": null,
+      "cloth_sampled_interval_near_failure_s": null,
+      "cloth_speed_interpretation": "100ms saved-position difference is only a sampled interval average; it cannot exclude a >5m/s instantaneous 200Hz event and is not substituted for the native cloth guard.",
+      "initial_recorded_wall_interior_cloth_nodes": 1,
+      "initial_recorded_cloth_time_s": 0.1,
+      "raw_samples": 5496,
+      "raw_hashes_verified": true,
+      "raw_samples_equal_actual_steps": true,
+      "raw200hz_unfiltered": true,
+      "visual_map_updates": 21,
+      "side_reached": false,
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v35_knee_center_s7362",
+      "hashes": {
+        "ordinary_skill_result.json": "b1c37b546929a55b60ccadf1f343ab4722ae4a5538d68b6fd5900f92923cb2b5",
+        "native_states.npz": "3c653e95889fc4f143a39e8b46da6f3ca045fbce2f990f41a732fd04061f6274",
+        "cloth_states.npz": "7463b33001f0e83a2447a7a61da095c9b391f14ba96fc4ee06060c40c615f653",
+        "standing_trace.npz": "532ab30484bd84ec25b8b1f1033eb1a4e76b5b4d099896f5e70a276d47432f19",
+        "run_config.json": "d486fc4fedc4bf788945712b9ad65f6b2cab63ae4b1ede0de11236541be8a799",
+        "feedback_navigation.json": "f23284dca68d51423ab3a88166bd3974124178070d4137b548cf4423d566d7fc"
+      }
+    },
+    {
+      "episode": "ordinary_v35_long_center_s7362",
+      "scene": "long",
+      "side": "center",
+      "physics_steps": 5448,
+      "physics_s": 27.240000000000002,
+      "phase": "complete",
+      "failure": null,
+      "raw_acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": true,
+        "passage": true
+      },
+      "all_body_clearance_observed": true,
+      "full_body_events": [
+        {
+          "step": 4717,
+          "native_all_body_min_x": 0.9728103459727518,
+          "inside_original_width": true,
+          "full_body": true,
+          "stable_settle_s": 0.5
+        },
+        {
+          "step": 5135,
+          "native_all_body_min_x": 1.3800603218126566,
+          "inside_original_width": true,
+          "full_body": true,
+          "stable_settle_s": 0.5
+        }
+      ],
+      "clean_wall_passage": false,
+      "wall_conservative_min_m": 0.09105041505596423,
+      "wall_refined_audit": null,
+      "wall_native_contacts": null,
+      "wall_contact_certification": "NOT_CERTIFIED",
+      "actual_x_final_m": 1.3760461807250977,
+      "actual_y_final_m": -0.6114159822463989,
+      "actual_y_max_abs_m": 0.6123273968696594,
+      "actual_lateral_rms_m": 0.2707933485507965,
+      "actual_yaw_rms_rad": 0.46623846888542175,
+      "final_2s_net_displacement_m": 0.32364723086357117,
+      "final_2s_xy_range_m": [
+        0.247206449508667,
+        0.22751560807228088
+      ],
+      "final_2s_yaw_change_rad": -0.10512512922286987,
+      "max_tilt_gravity_xy": 0.1612742394208908,
+      "native_speed_position_difference_p95_mps": 0.3344062055227064,
+      "cloth_max_normal_deformation_since_pre_walk_m": 1.1814327239990234,
+      "cloth_sampled_10hz_max_interval_speed_mps": 1.605580896139122,
+      "cloth_sampled_speed_peak_interval_s": [
+        27.0,
+        27.1
+      ],
+      "failure_time_s": null,
+      "cloth_sampled_speed_near_failure_mps": null,
+      "cloth_sampled_interval_near_failure_s": null,
+      "cloth_speed_interpretation": "100ms saved-position difference is only a sampled interval average; it cannot exclude a >5m/s instantaneous 200Hz event and is not substituted for the native cloth guard.",
+      "initial_recorded_wall_interior_cloth_nodes": 1,
+      "initial_recorded_cloth_time_s": 0.1,
+      "raw_samples": 5448,
+      "raw_hashes_verified": true,
+      "raw_samples_equal_actual_steps": true,
+      "raw200hz_unfiltered": true,
+      "visual_map_updates": 0,
+      "side_reached": false,
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v35_long_center_s7362",
+      "hashes": {
+        "ordinary_skill_result.json": "02e45a9aeda07fa4f54579d9561eaa731eec046ef3511a519018bd28d56f8767",
+        "native_states.npz": "2d77319d712f4c2c7bd73a189333d174fd47ae0ba8e3b720c13e91644717ca58",
+        "cloth_states.npz": "2696d08ff23b7c661f6b7e462e9db62cfb0f30868da367092c7b6690eadb09e5",
+        "standing_trace.npz": "bff091871000ea6d38eb4ccb90e406596a13640a57702b3027768c57904d0f34",
+        "run_config.json": "ac1ae6ae20f1f19baaeb629e74ede3bb5aa75e1d2a82080af77b0d5c0677daa3",
+        "feedback_navigation.json": "26b0771efe4a3870d2532de6242992ea2dc177e9e605bd3440a88d24b7d6933b"
+      }
+    },
+    {
+      "episode": "ordinary_v37_knee_center_s7362",
+      "scene": "knee",
+      "side": "center",
+      "physics_steps": 5437,
+      "physics_s": 27.185000000000002,
+      "phase": "normal_brake",
+      "failure": "CLOTH_ATTACHMENT_STRETCH_OR_SPEED",
+      "raw_acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "all_body_clearance_observed": true,
+      "full_body_events": [
+        {
+          "step": 4708,
+          "native_all_body_min_x": 1.0344501662323355,
+          "inside_original_width": true,
+          "full_body": true,
+          "stable_settle_s": 0.5
+        }
+      ],
+      "clean_wall_passage": false,
+      "wall_conservative_min_m": 0.12829530476766804,
+      "wall_refined_audit": null,
+      "wall_native_contacts": 0,
+      "wall_contact_certification": "POSITIVE_CONSERVATIVE_GAP_AND_ZERO_NATIVE_CONTACTS",
+      "actual_x_final_m": 1.6679407358169556,
+      "actual_y_final_m": -0.05899130925536156,
+      "actual_y_max_abs_m": 0.3590397238731384,
+      "actual_lateral_rms_m": 0.16759200394153595,
+      "actual_yaw_rms_rad": 0.39077115058898926,
+      "final_2s_net_displacement_m": 0.2576739490032196,
+      "final_2s_xy_range_m": [
+        0.2233731746673584,
+        0.20116712152957916
+      ],
+      "final_2s_yaw_change_rad": 0.2832579016685486,
+      "max_tilt_gravity_xy": 0.10416517406702042,
+      "native_speed_position_difference_p95_mps": 0.34623057894767106,
+      "cloth_max_normal_deformation_since_pre_walk_m": 1.2316912412643433,
+      "cloth_sampled_10hz_max_interval_speed_mps": 3.185464739799454,
+      "cloth_sampled_speed_peak_interval_s": [
+        27.0,
+        27.1
+      ],
+      "failure_time_s": 27.185000000000002,
+      "cloth_sampled_speed_near_failure_mps": 3.185464739799454,
+      "cloth_sampled_interval_near_failure_s": [
+        27.0,
+        27.1
+      ],
+      "cloth_speed_interpretation": "100ms saved-position difference is only a sampled interval average; it cannot exclude a >5m/s instantaneous 200Hz event and is not substituted for the native cloth guard.",
+      "initial_recorded_wall_interior_cloth_nodes": 1,
+      "initial_recorded_cloth_time_s": 0.1,
+      "raw_samples": 5437,
+      "raw_hashes_verified": true,
+      "raw_samples_equal_actual_steps": true,
+      "raw200hz_unfiltered": true,
+      "visual_map_updates": 41,
+      "side_reached": false,
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v37_knee_center_s7362",
+      "hashes": {
+        "ordinary_skill_result.json": "8479d8c736a7d92da307458b6db31fa77c2ea14e4c661fa5648b0f80de6a32fa",
+        "native_states.npz": "13d0221144538d641f917e4e3009aaee80b7d381853d7feff9ea661f8b0563b1",
+        "cloth_states.npz": "d5ce973aa0acdecc032d3efce12c39080168610cabd6ee10d516a7053b2b1eaa",
+        "standing_trace.npz": "2ef487929e89277d3feae78c91b950602b45c6ca5f76bf09d66f43875e5ceb0a",
+        "run_config.json": "d8b068f46e0bb1d2aad0deb9947489ef5374b878f89f00d2e3cba1f5e3feab4d",
+        "feedback_navigation.json": "6ff4fe1ec97e6cdb873b25645418f88aec989d3506b184f2b893b83481919aa3"
+      }
+    },
+    {
+      "episode": "ordinary_v37_knee_right_s7362",
+      "scene": "knee",
+      "side": "right",
+      "physics_steps": 6738,
+      "physics_s": 33.69,
+      "phase": "normal_brake",
+      "failure": "CLOTH_ATTACHMENT_STRETCH_OR_SPEED",
+      "raw_acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "all_body_clearance_observed": true,
+      "full_body_events": [
+        {
+          "step": 5660,
+          "native_all_body_min_x": 1.0278786429052442,
+          "inside_original_width": true,
+          "full_body": true,
+          "stable_settle_s": 0.5
+        },
+        {
+          "step": 6002,
+          "native_all_body_min_x": 1.1469464595897574,
+          "inside_original_width": true,
+          "full_body": true,
+          "stable_settle_s": 0.5
+        }
+      ],
+      "clean_wall_passage": false,
+      "wall_conservative_min_m": 0.1008575524169304,
+      "wall_refined_audit": null,
+      "wall_native_contacts": 0,
+      "wall_contact_certification": "POSITIVE_CONSERVATIVE_GAP_AND_ZERO_NATIVE_CONTACTS",
+      "actual_x_final_m": 1.5678527355194092,
+      "actual_y_final_m": -0.16749155521392822,
+      "actual_y_max_abs_m": 0.4286445677280426,
+      "actual_lateral_rms_m": 0.2002159059047699,
+      "actual_yaw_rms_rad": 0.28367137908935547,
+      "final_2s_net_displacement_m": 0.07674221694469452,
+      "final_2s_xy_range_m": [
+        0.10791218280792236,
+        0.14448271691799164
+      ],
+      "final_2s_yaw_change_rad": 0.02022901177406311,
+      "max_tilt_gravity_xy": 0.1576457917690277,
+      "native_speed_position_difference_p95_mps": 0.3174487706949519,
+      "cloth_max_normal_deformation_since_pre_walk_m": 1.1691774129867554,
+      "cloth_sampled_10hz_max_interval_speed_mps": 2.836358249187429,
+      "cloth_sampled_speed_peak_interval_s": [
+        33.5,
+        33.6
+      ],
+      "failure_time_s": 33.69,
+      "cloth_sampled_speed_near_failure_mps": 2.836358249187429,
+      "cloth_sampled_interval_near_failure_s": [
+        33.5,
+        33.6
+      ],
+      "cloth_speed_interpretation": "100ms saved-position difference is only a sampled interval average; it cannot exclude a >5m/s instantaneous 200Hz event and is not substituted for the native cloth guard.",
+      "initial_recorded_wall_interior_cloth_nodes": 1,
+      "initial_recorded_cloth_time_s": 0.1,
+      "raw_samples": 6738,
+      "raw_hashes_verified": true,
+      "raw_samples_equal_actual_steps": true,
+      "raw200hz_unfiltered": true,
+      "visual_map_updates": 34,
+      "side_reached": true,
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v37_knee_right_s7362",
+      "hashes": {
+        "ordinary_skill_result.json": "a2aec34f3ae73f44ceaa79dde359b0d80a4b020e75e2edceacfa074b7a963331",
+        "native_states.npz": "26fbb1b13f8791710c4e770d569e02244b489f698467433dfd746bcf15a4ab81",
+        "cloth_states.npz": "2b41c2981fbe15878a7e9c0e83c94db851bf7106e12d65d9b340c7d5d04bbb91",
+        "standing_trace.npz": "6d313ce202c52dc2230dfa53239d1281a38403f3861af9d3b92b6bad9f018f39",
+        "run_config.json": "4424b288a48a899140e05f350e32292d0fd23e224ab6d909fc5c16003733d6c7",
+        "feedback_navigation.json": "fb3973980434b099c3d7f235c856430834ec885925567536279ea3993ab2a951"
+      }
+    },
+    {
+      "episode": "ordinary_v37_long_center_s7362",
+      "scene": "long",
+      "side": "center",
+      "physics_steps": 6128,
+      "physics_s": 30.64,
+      "phase": "complete",
+      "failure": null,
+      "raw_acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": true,
+        "passage": true
+      },
+      "all_body_clearance_observed": true,
+      "full_body_events": [
+        {
+          "step": 4970,
+          "native_all_body_min_x": 1.1059512965703266,
+          "inside_original_width": true,
+          "full_body": true,
+          "stable_settle_s": 0.5
+        },
+        {
+          "step": 5278,
+          "native_all_body_min_x": 1.4133633561828705,
+          "inside_original_width": true,
+          "full_body": true,
+          "stable_settle_s": 0.5
+        }
+      ],
+      "clean_wall_passage": true,
+      "wall_conservative_min_m": 0.10142903051435631,
+      "wall_refined_audit": null,
+      "wall_native_contacts": 0,
+      "wall_contact_certification": "POSITIVE_CONSERVATIVE_GAP_AND_ZERO_NATIVE_CONTACTS",
+      "actual_x_final_m": 1.6814799308776855,
+      "actual_y_final_m": -0.09110914915800095,
+      "actual_y_max_abs_m": 0.41389697790145874,
+      "actual_lateral_rms_m": 0.2152683287858963,
+      "actual_yaw_rms_rad": 0.47104525566101074,
+      "final_2s_net_displacement_m": 0.007888044230639935,
+      "final_2s_xy_range_m": [
+        0.02747666835784912,
+        0.01702316850423813
+      ],
+      "final_2s_yaw_change_rad": -0.008111834526062012,
+      "max_tilt_gravity_xy": 0.09742028266191483,
+      "native_speed_position_difference_p95_mps": 0.3261185756847671,
+      "cloth_max_normal_deformation_since_pre_walk_m": 1.1799322366714478,
+      "cloth_sampled_10hz_max_interval_speed_mps": 1.5574024617671745,
+      "cloth_sampled_speed_peak_interval_s": [
+        23.7,
+        23.8
+      ],
+      "failure_time_s": null,
+      "cloth_sampled_speed_near_failure_mps": null,
+      "cloth_sampled_interval_near_failure_s": null,
+      "cloth_speed_interpretation": "100ms saved-position difference is only a sampled interval average; it cannot exclude a >5m/s instantaneous 200Hz event and is not substituted for the native cloth guard.",
+      "initial_recorded_wall_interior_cloth_nodes": 1,
+      "initial_recorded_cloth_time_s": 0.1,
+      "raw_samples": 6128,
+      "raw_hashes_verified": true,
+      "raw_samples_equal_actual_steps": true,
+      "raw200hz_unfiltered": true,
+      "visual_map_updates": 39,
+      "side_reached": false,
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v37_long_center_s7362",
+      "hashes": {
+        "ordinary_skill_result.json": "5164f28f8f0b81e63ab7fe6316fa981e80791dfea8b6306322bb8228eb0a3945",
+        "native_states.npz": "4a8e41a67c8fdc8c32594158488b14d875b2b56f45739719ed73baa4f0ed5420",
+        "cloth_states.npz": "96a03c34eef13f88997becdad93717568e0765b2608a9a14956d18eca0d0924e",
+        "standing_trace.npz": "c36366687907fb770d87b98b57337a945179747abba3c73d72184c92cbc1dd71",
+        "run_config.json": "3dbdc0f11d72ce056ecaf7dab13dc7927f46b74a5b38e1ef2c26c83042458da6",
+        "feedback_navigation.json": "2722ded3c556019cb18afd04c29a039d8ea4c8c07cfc8d7bd9b8b27f77ad294d"
+      }
+    },
+    {
+      "episode": "ordinary_v37_long_right_s7362",
+      "scene": "long",
+      "side": "right",
+      "physics_steps": 7047,
+      "physics_s": 35.235,
+      "phase": "normal_brake",
+      "failure": "CLOTH_ATTACHMENT_STRETCH_OR_SPEED",
+      "raw_acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "all_body_clearance_observed": true,
+      "full_body_events": [
+        {
+          "step": 6769,
+          "native_all_body_min_x": 1.508057306968276,
+          "inside_original_width": true,
+          "full_body": true,
+          "stable_settle_s": 0.5
+        }
+      ],
+      "clean_wall_passage": false,
+      "wall_conservative_min_m": 0.01024623149765691,
+      "wall_refined_audit": 0.03217107783015516,
+      "wall_native_contacts": 0,
+      "wall_contact_certification": "POSITIVE_CONSERVATIVE_GAP_AND_ZERO_NATIVE_CONTACTS",
+      "actual_x_final_m": 1.6360059976577759,
+      "actual_y_final_m": -0.1955791562795639,
+      "actual_y_max_abs_m": 0.46543100476264954,
+      "actual_lateral_rms_m": 0.2923434376716614,
+      "actual_yaw_rms_rad": 0.3506099283695221,
+      "final_2s_net_displacement_m": 0.18752843141555786,
+      "final_2s_xy_range_m": [
+        0.04619550704956055,
+        0.21911464631557465
+      ],
+      "final_2s_yaw_change_rad": -0.015631794929504395,
+      "max_tilt_gravity_xy": 0.09136791527271271,
+      "native_speed_position_difference_p95_mps": 0.2949913378428649,
+      "cloth_max_normal_deformation_since_pre_walk_m": 1.2069318294525146,
+      "cloth_sampled_10hz_max_interval_speed_mps": 3.589888811111399,
+      "cloth_sampled_speed_peak_interval_s": [
+        35.1,
+        35.2
+      ],
+      "failure_time_s": 35.235,
+      "cloth_sampled_speed_near_failure_mps": 3.589888811111399,
+      "cloth_sampled_interval_near_failure_s": [
+        35.1,
+        35.2
+      ],
+      "cloth_speed_interpretation": "100ms saved-position difference is only a sampled interval average; it cannot exclude a >5m/s instantaneous 200Hz event and is not substituted for the native cloth guard.",
+      "initial_recorded_wall_interior_cloth_nodes": 1,
+      "initial_recorded_cloth_time_s": 0.1,
+      "raw_samples": 7047,
+      "raw_hashes_verified": true,
+      "raw_samples_equal_actual_steps": true,
+      "raw200hz_unfiltered": true,
+      "visual_map_updates": 48,
+      "side_reached": true,
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v37_long_right_s7362",
+      "hashes": {
+        "ordinary_skill_result.json": "e0e1ccb7be277496b7e8b4dda5aec823bdf7b7c697e86001b1247f9468442441",
+        "native_states.npz": "d4694192149a13cf72e2cacc4481958814ec00c22f2201aac75a8aac11840288",
+        "cloth_states.npz": "cff60f3ed31bd8d872eb841158fb71b3e7e9386d623e214a3e30c5112c8d2d95",
+        "standing_trace.npz": "504e75e88c870cecf764370014197daabf2e611615db2cfa901bcf79ca124260",
+        "run_config.json": "5876839c1bf980d470b8955c68fa8ef634ef59b1403ae78ca58a8b02fdb178d4",
+        "feedback_navigation.json": "792d11be8edc9c8137ff44cf0a256bda2125516b449af5d35f8f62e2c7022d1a"
+      }
+    }
+  ],
+  "videos": [
+    {
+      "episode": "ordinary_v37_knee_center_s7362",
+      "filename": "12_knee_curtain_center_traversal_multiview.mp4",
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/12_knee_curtain_center_traversal_multiview.mp4",
+      "verified": true,
+      "evidence": {
+        "status": "VERIFIED",
+        "frames": 271,
+        "fps": 10,
+        "duration_s": 27.1,
+        "width": 1920,
+        "height": 1080,
+        "black_frames": 0,
+        "black_frames_each_native_view": {
+          "main": 0,
+          "front": 0,
+          "hands": 0
+        },
+        "actual_frame_qa_images": [
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/12_knee_curtain_center_traversal_multiview_qa_0000.jpg",
+            "frame": 0,
+            "simulation_time_s": 0.1,
+            "phase": "SETTLE"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/12_knee_curtain_center_traversal_multiview_qa_0150.jpg",
+            "frame": 150,
+            "simulation_time_s": 15.1,
+            "phase": "NORMAL_PASS_ADVANCE"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/12_knee_curtain_center_traversal_multiview_qa_0270.jpg",
+            "frame": 270,
+            "simulation_time_s": 27.1,
+            "phase": "NORMAL_BRAKE"
+          }
+        ],
+        "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v37_knee_center_s7362",
+        "source_states_sha256": "13d0221144538d641f917e4e3009aaee80b7d381853d7feff9ea661f8b0563b1",
+        "source_summary_sha256": "ecffc62b17ebde1f98fa524519cc401a4afcbd9eb7fda7d63896d7371f96d30c",
+        "mp4_sha256": "4cd0cb6d5a4a7dce75729f8d06f47159d4213a3f1575a06089a5716ab7c10cd7",
+        "temporal_interpolation": false,
+        "actual_physics_reexecuted": false,
+        "no_traversability_model": true,
+        "source_physics_status": "TECHNICAL_STOP",
+        "source_ordinary_result_sha256": "8479d8c736a7d92da307458b6db31fa77c2ea14e4c661fa5648b0f80de6a32fa",
+        "actual_skill_acceptance": {
+          "motion_quality": false,
+          "full_return": false,
+          "reach": false,
+          "ordinary_probe": false,
+          "approach_stop": false,
+          "virtual_approach": false,
+          "docking": false,
+          "side": false,
+          "passage": false
+        },
+        "technical_stop": "CLOTH_ATTACHMENT_STRETCH_OR_SPEED",
+        "controlled_initial_stance": false,
+        "source_standing_trace_sha256": "2ef487929e89277d3feae78c91b950602b45c6ca5f76bf09d66f43875e5ceb0a",
+        "renderer_sha256": "69f4ab5f4f865dd44948982405a72b73c1336ae6c429b1731f2e9dc25f589eb1",
+        "source_cloth_states_sha256": "d5ce973aa0acdecc032d3efce12c39080168610cabd6ee10d516a7053b2b1eaa",
+        "source_cloth_result_sha256": "564be55c46821901088442d1ccb01d0d88b1f10e77689cc413d59708a49bbb14",
+        "same_physics_step_cloth": true,
+        "cloth_outcome": "TECHNICAL_FAILURE",
+        "actual_all_body_passes": 1
+      }
+    },
+    {
+      "episode": "ordinary_v37_knee_right_s7362",
+      "filename": "13_knee_curtain_rgbd_right_traversal_multiview.mp4",
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/13_knee_curtain_rgbd_right_traversal_multiview.mp4",
+      "verified": true,
+      "evidence": {
+        "status": "VERIFIED",
+        "frames": 336,
+        "fps": 10,
+        "duration_s": 33.6,
+        "width": 1920,
+        "height": 1080,
+        "black_frames": 0,
+        "black_frames_each_native_view": {
+          "main": 0,
+          "front": 0,
+          "hands": 0
+        },
+        "actual_frame_qa_images": [
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/13_knee_curtain_rgbd_right_traversal_multiview_qa_0000.jpg",
+            "frame": 0,
+            "simulation_time_s": 0.1,
+            "phase": "SETTLE"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/13_knee_curtain_rgbd_right_traversal_multiview_qa_0150.jpg",
+            "frame": 150,
+            "simulation_time_s": 15.1,
+            "phase": "NORMAL_SIDE_MOVE"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/13_knee_curtain_rgbd_right_traversal_multiview_qa_0194.jpg",
+            "frame": 194,
+            "simulation_time_s": 19.5,
+            "phase": "NORMAL_PASS_ADVANCE"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/13_knee_curtain_rgbd_right_traversal_multiview_qa_0335.jpg",
+            "frame": 335,
+            "simulation_time_s": 33.6,
+            "phase": "NORMAL_BRAKE"
+          }
+        ],
+        "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v37_knee_right_s7362",
+        "source_states_sha256": "26fbb1b13f8791710c4e770d569e02244b489f698467433dfd746bcf15a4ab81",
+        "source_summary_sha256": "861bea9e1f52212fbf0ad97874f6e6a933f988be0585fa8d353d51d07010f960",
+        "mp4_sha256": "f8c61611e9f1472fca594095f9f0db79272a7ddfeb8aa078e4f1081318b3025d",
+        "temporal_interpolation": false,
+        "actual_physics_reexecuted": false,
+        "no_traversability_model": true,
+        "source_physics_status": "TECHNICAL_STOP",
+        "source_ordinary_result_sha256": "a2aec34f3ae73f44ceaa79dde359b0d80a4b020e75e2edceacfa074b7a963331",
+        "actual_skill_acceptance": {
+          "motion_quality": false,
+          "full_return": false,
+          "reach": false,
+          "ordinary_probe": false,
+          "approach_stop": false,
+          "virtual_approach": false,
+          "docking": false,
+          "side": false,
+          "passage": false
+        },
+        "technical_stop": "CLOTH_ATTACHMENT_STRETCH_OR_SPEED",
+        "controlled_initial_stance": false,
+        "source_standing_trace_sha256": "6d313ce202c52dc2230dfa53239d1281a38403f3861af9d3b92b6bad9f018f39",
+        "renderer_sha256": "69f4ab5f4f865dd44948982405a72b73c1336ae6c429b1731f2e9dc25f589eb1",
+        "source_cloth_states_sha256": "2b41c2981fbe15878a7e9c0e83c94db851bf7106e12d65d9b340c7d5d04bbb91",
+        "source_cloth_result_sha256": "e6519527a91abd62e705670391840cb4f91205c340a54c52015d4055524796fc",
+        "same_physics_step_cloth": true,
+        "cloth_outcome": "TECHNICAL_FAILURE",
+        "actual_all_body_passes": 2
+      }
+    },
+    {
+      "episode": "ordinary_v37_long_center_s7362",
+      "filename": "14_long_curtain_center_traversal_multiview.mp4",
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/14_long_curtain_center_traversal_multiview.mp4",
+      "verified": true,
+      "evidence": {
+        "status": "VERIFIED",
+        "frames": 306,
+        "fps": 10,
+        "duration_s": 30.6,
+        "width": 1920,
+        "height": 1080,
+        "black_frames": 0,
+        "black_frames_each_native_view": {
+          "main": 0,
+          "front": 0,
+          "hands": 0
+        },
+        "actual_frame_qa_images": [
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/14_long_curtain_center_traversal_multiview_qa_0000.jpg",
+            "frame": 0,
+            "simulation_time_s": 0.1,
+            "phase": "SETTLE"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/14_long_curtain_center_traversal_multiview_qa_0150.jpg",
+            "frame": 150,
+            "simulation_time_s": 15.1,
+            "phase": "NORMAL_PASS_ADVANCE"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/14_long_curtain_center_traversal_multiview_qa_0305.jpg",
+            "frame": 305,
+            "simulation_time_s": 30.6,
+            "phase": "NORMAL_BRAKE"
+          }
+        ],
+        "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v37_long_center_s7362",
+        "source_states_sha256": "4a8e41a67c8fdc8c32594158488b14d875b2b56f45739719ed73baa4f0ed5420",
+        "source_summary_sha256": "8072429893fe6b1598fab26b98878a2b689866d0bc391934009a9a55559d83e9",
+        "mp4_sha256": "fd0d7ff0b3e05f8513b0b3f8fbe2d56a784f28031d45bd4756b555c4af665b27",
+        "temporal_interpolation": false,
+        "actual_physics_reexecuted": false,
+        "no_traversability_model": true,
+        "source_physics_status": "COMPLETED",
+        "source_ordinary_result_sha256": "5164f28f8f0b81e63ab7fe6316fa981e80791dfea8b6306322bb8228eb0a3945",
+        "actual_skill_acceptance": {
+          "motion_quality": false,
+          "full_return": false,
+          "reach": false,
+          "ordinary_probe": false,
+          "approach_stop": false,
+          "virtual_approach": false,
+          "docking": false,
+          "side": true,
+          "passage": true
+        },
+        "technical_stop": null,
+        "controlled_initial_stance": false,
+        "source_standing_trace_sha256": "c36366687907fb770d87b98b57337a945179747abba3c73d72184c92cbc1dd71",
+        "renderer_sha256": "69f4ab5f4f865dd44948982405a72b73c1336ae6c429b1731f2e9dc25f589eb1",
+        "source_cloth_states_sha256": "96a03c34eef13f88997becdad93717568e0765b2608a9a14956d18eca0d0924e",
+        "source_cloth_result_sha256": "00a618c36ec53f93b719db0586f98ec5657ab1f296e367a4105adae7ca6443f4",
+        "same_physics_step_cloth": true,
+        "cloth_outcome": "PASSAGE_EVIDENCE",
+        "actual_all_body_passes": 2
+      }
+    },
+    {
+      "episode": "ordinary_v37_long_right_s7362",
+      "filename": "15_long_curtain_rgbd_right_traversal_multiview.mp4",
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/15_long_curtain_rgbd_right_traversal_multiview.mp4",
+      "verified": true,
+      "evidence": {
+        "status": "VERIFIED",
+        "frames": 352,
+        "fps": 10,
+        "duration_s": 35.2,
+        "width": 1920,
+        "height": 1080,
+        "black_frames": 0,
+        "black_frames_each_native_view": {
+          "main": 0,
+          "front": 0,
+          "hands": 0
+        },
+        "actual_frame_qa_images": [
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/15_long_curtain_rgbd_right_traversal_multiview_qa_0000.jpg",
+            "frame": 0,
+            "simulation_time_s": 0.1,
+            "phase": "SETTLE"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/15_long_curtain_rgbd_right_traversal_multiview_qa_0150.jpg",
+            "frame": 150,
+            "simulation_time_s": 15.1,
+            "phase": "NORMAL_SIDE_MOVE"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/15_long_curtain_rgbd_right_traversal_multiview_qa_0194.jpg",
+            "frame": 194,
+            "simulation_time_s": 19.5,
+            "phase": "NORMAL_PASS_ADVANCE"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/15_long_curtain_rgbd_right_traversal_multiview_qa_0351.jpg",
+            "frame": 351,
+            "simulation_time_s": 35.2,
+            "phase": "NORMAL_BRAKE"
+          }
+        ],
+        "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v37_long_right_s7362",
+        "source_states_sha256": "d4694192149a13cf72e2cacc4481958814ec00c22f2201aac75a8aac11840288",
+        "source_summary_sha256": "30241aaf328d3e50175432e3b42a3789a05f5654507d23d0a9e2748b28f2b026",
+        "mp4_sha256": "1a376bc6e0a355825ea299d1db4c578341b6a3199ab7065f5d69139112401eab",
+        "temporal_interpolation": false,
+        "actual_physics_reexecuted": false,
+        "no_traversability_model": true,
+        "source_physics_status": "TECHNICAL_STOP",
+        "source_ordinary_result_sha256": "e0e1ccb7be277496b7e8b4dda5aec823bdf7b7c697e86001b1247f9468442441",
+        "actual_skill_acceptance": {
+          "motion_quality": false,
+          "full_return": false,
+          "reach": false,
+          "ordinary_probe": false,
+          "approach_stop": false,
+          "virtual_approach": false,
+          "docking": false,
+          "side": false,
+          "passage": false
+        },
+        "technical_stop": "CLOTH_ATTACHMENT_STRETCH_OR_SPEED",
+        "controlled_initial_stance": false,
+        "source_standing_trace_sha256": "504e75e88c870cecf764370014197daabf2e611615db2cfa901bcf79ca124260",
+        "renderer_sha256": "69f4ab5f4f865dd44948982405a72b73c1336ae6c429b1731f2e9dc25f589eb1",
+        "source_cloth_states_sha256": "cff60f3ed31bd8d872eb841158fb71b3e7e9386d623e214a3e30c5112c8d2d95",
+        "source_cloth_result_sha256": "f09ecb23fb3c96e962330390c0750daf5bd4db902317b6c06837d832efc52a6b",
+        "same_physics_step_cloth": true,
+        "cloth_outcome": "TECHNICAL_FAILURE",
+        "actual_all_body_passes": 1
+      }
+    }
+  ],
+  "actual_native_invocations": 12,
+  "actual_physics_steps": 72360,
+  "new_PPO_updates": 0,
+  "remaining_jobs": [],
+  "current_job": null,
+  "queue_status": "FINITE_QUEUE_ENDED",
+  "video_status": "FIVE_VIDEO_DELIVERY_ENDED",
+  "original56_changed_since_handoff": [],
+  "original_onnx_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+  "research_complete": false
+}

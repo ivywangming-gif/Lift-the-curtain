@@ -1,0 +1,30 @@
+{
+  "records": [
+    {
+      "episode": "ordinary_v37_knee_center_s7362",
+      "failure_time_s": 27.185000000000002,
+      "grid_edge_stretch_vs_first_saved_frame": 1.0716357759328412,
+      "top_drift_vs_first_saved_frame_m": 2.7522440691154032e-05,
+      "failure_edge_indices": [
+        698,
+        699
+      ],
+      "max_edge_m": 0.08133493443548237,
+      "rest_timestamp_s": 0.1,
+      "note": "Offline reconstruction against first saved0.1s cloth, not exact runtime rest. Native instantaneous nodal velocity is not saved; no unsupported solver-root-cause claim. Composite original guard remains enforced."
+    },
+    {
+      "episode": "ordinary_v37_knee_right_s7362",
+      "failure_time_s": 33.69,
+      "grid_edge_stretch_vs_first_saved_frame": 1.0726818918955172,
+      "top_drift_vs_first_saved_frame_m": 2.687059097012312e-05,
+      "failure_edge_indices": [
+        698,
+        699
+      ],
+      "max_edge_m": 0.08227876011337887,
+      "rest_timestamp_s": 0.1,
+      "note": "Offline reconstruction against first saved0.1s cloth, not exact runtime rest. Native instantaneous nodal velocity is not saved; no unsupported solver-root-cause claim. Composite original guard remains enforced."
+    }
+  ]
+}
