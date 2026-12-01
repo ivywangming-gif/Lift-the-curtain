@@ -1,0 +1,56 @@
+{
+  "schema": "RGBD_DOCK_V22_REAL_RUN_AUDIT_V1",
+  "episode": "ordinary_v22_rgbd_governed_raise_dock_s7351",
+  "sources": {
+    "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v22_rgbd_governed_raise_dock_s7351/ordinary_skill_result.json": "b3a1ba6a19a5508d0f06ed334f5f5d4d24fe8bba3152efec2e20aee4a826ca5d",
+    "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v22_rgbd_governed_raise_dock_s7351/ordinary_commands.json": "e9fe160c4f6abc5c9c6bfa0a3b1d4e27b8d7a4d673d1ad057fc7cdabbed00585",
+    "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v22_rgbd_governed_raise_dock_s7351/standing_trace.npz": "6ef4205ef66313c552b65c86d9d6938a15c8f9519d679517b68ee9c562c2e9c0",
+    "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v22_rgbd_governed_raise_dock_s7351/cloth_skill_result.json": "dbe9b97ddf9a4aca8862eb12c72a1b62ba066d82a7a8fde6d708180e770a36b3"
+  },
+  "source_scope": "Saved same actual Native episode only; no continuation beyond guard, no counterfactual success",
+  "vision_loss_stop_and_stationary_recovery_exercised": true,
+  "stop_command_s": 52.56,
+  "settled_s": 55.6,
+  "native_braking_displacement_audit_only_m": [
+    0.04715847969055176,
+    -0.030383408069610596,
+    0.0014489293098449707
+  ],
+  "visual_body_gap_at_stop_m": 0.43630530716973537,
+  "native_initial_tip_gap_m": [
+    0.11405432224273682,
+    0.09089601039886475
+  ],
+  "preparation": {
+    "recorded_commands": 501,
+    "governed_commands": 103,
+    "start_s": 55.605000000000004,
+    "last_s": 65.62,
+    "actual_pelvis_height_range_m": [
+      0.7431927919387817,
+      0.7464485764503479
+    ],
+    "reached_preserved_probe_reference": true
+  },
+  "guard": {
+    "time_s": 72.715,
+    "hand": 1,
+    "reason": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+    "native_surface_max_abs_x_mps": [
+      0.09764144569635391,
+      0.20282432436943054
+    ],
+    "native_surface_max_norm_mps": [
+      0.10498137027025223,
+      0.24484427273273468
+    ]
+  },
+  "actual_max_probe_depth_m": [
+    0.05464661121368408,
+    0.08463072776794434
+  ],
+  "full_probe_and_return_accepted": false,
+  "all_body_passage": false,
+  "inference": "RGBD reached an initial fingertip geometry comparable to the successful controlled stand-off. One governed preparation completed; subsequent contact dynamics still failed. No robustness or passage certification.",
+  "no_traversability_model": true
+}

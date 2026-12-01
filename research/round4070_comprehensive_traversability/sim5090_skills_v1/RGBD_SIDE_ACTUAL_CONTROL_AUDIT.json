@@ -1,0 +1,52 @@
+{
+  "schema": "RGBD_SIDE_ACTUAL_CONTROL_AUDIT_V1",
+  "trials": [
+    {
+      "id": "ordinary_v23_rgbd_visible_lateral_s7355",
+      "source_result_sha256": "ec77dda75b4b29dfaa41b91957a907c551f874aff49ae4e0619b4a358763a5fc",
+      "source_commands_sha256": "b93faf920853c8f5d7ceabaed6d74b3c2128fb275f8c228aa80cb3482bb097b4",
+      "worker_side_accepted": false,
+      "clean_complete": false,
+      "directed_side_control_samples": 0,
+      "directed_side_control_duration_nominal_s": 0.0,
+      "initial_current_visual_error_m": null,
+      "last_current_visual_error_m": null,
+      "native_nominal_candidate_error_audit_m": null,
+      "native_net_lateral_movement_audit_m": 0.11605297867208719,
+      "directed_closed_loop_lateral_demonstrated": false,
+      "scope": "Candidate arrival includes approach/tapping drift; it is not evidence of a lateral servo when directed command count is zero. No contact or passage certification."
+    },
+    {
+      "id": "ordinary_v24_rgbd_mask_island_lateral_s7355",
+      "source_result_sha256": "ed95bb4f1c99f4e655f001f17ced27c451fdca2882884ac03768afce6c0876be",
+      "source_commands_sha256": "5b1908e01e5011cf99d216fe2c681a6d0880c49583a464be152e01bf397a32eb",
+      "worker_side_accepted": true,
+      "clean_complete": true,
+      "directed_side_control_samples": 0,
+      "directed_side_control_duration_nominal_s": 0.0,
+      "initial_current_visual_error_m": 0.00278878430327803,
+      "last_current_visual_error_m": -0.015777541025501773,
+      "native_nominal_candidate_error_audit_m": 0.029322210772970092,
+      "native_net_lateral_movement_audit_m": 0.19089303258806467,
+      "directed_closed_loop_lateral_demonstrated": false,
+      "scope": "Candidate arrival includes approach/tapping drift; it is not evidence of a lateral servo when directed command count is zero. No contact or passage certification."
+    },
+    {
+      "id": "ordinary_v25_rgbd_lateral_s7356_mass100",
+      "source_result_sha256": "c8cf93e7fa4e5aa985072a931640356a1c577b8381165943a17934109970a068",
+      "source_commands_sha256": "8fade5a5575148923ed23f6b15ac597ae8ced1ec426508c1ea3f98d81157d797",
+      "worker_side_accepted": true,
+      "clean_complete": true,
+      "directed_side_control_samples": 12,
+      "directed_side_control_duration_nominal_s": 0.24,
+      "initial_current_visual_error_m": -0.0653635197912426,
+      "last_current_visual_error_m": -0.01511867163026226,
+      "native_nominal_candidate_error_audit_m": 0.013683867526000648,
+      "native_net_lateral_movement_audit_m": 0.1742156995460391,
+      "directed_closed_loop_lateral_demonstrated": true,
+      "scope": "Candidate arrival includes approach/tapping drift; it is not evidence of a lateral servo when directed command count is zero. No contact or passage certification."
+    }
+  ],
+  "repeated_skill_certified": false,
+  "note": "At least multiple independent actual corrections and safe stopped evaluation required. Future/missing result files are not counted."
+}

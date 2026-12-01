@@ -1,26 +1,26 @@
 {
   "schema": "ORDINARY_ROLLING_DELIVERY_SNAPSHOT_V3",
-  "utc": "2026-12-01T06:59:55.812622+00:00",
+  "utc": "2026-12-01T07:29:08.439743+00:00",
   "research_complete": false,
-  "latest_ordinary_manifest": "ordinary_skill_queue_v22.json",
+  "latest_ordinary_manifest": "ordinary_skill_queue_v25.json",
   "training_manifest": "normal_gait_adaptation_v3.json",
   "snapshots": {
     "ORDINARY_SKILLS_CHECKPOINT.json": {
       "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ORDINARY_SKILLS_CHECKPOINT.json",
-      "sha256": "3999c0e87a7fae6aa932178aaefb7d7fa4d1cd40d6235d01ab5aa8907191e8b8",
+      "sha256": "0ffb137b6bf21e915693c773b7300a63e537f05abcebedfbb5b166cff6ebbe4a",
       "status": "RUNNING",
-      "current_job": "ordinary_v22_rgbd_governed_raise_dock_s7351",
-      "worker_pid": 2374725,
-      "heartbeat_utc": "2026-12-01T06:59:55.793926+00:00",
+      "current_job": "ordinary_v25_rgbd_lateral_s7357_mass097",
+      "worker_pid": 2398604,
+      "heartbeat_utc": "2026-12-01T07:29:05.419028+00:00",
       "actual_progress": null
     },
     "ORDINARY_NIGHT_CHECKPOINT.json": {
       "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ORDINARY_NIGHT_CHECKPOINT.json",
-      "sha256": "9c4952f20e2133057fd745cdcd4bcbd839f4da4802c849e3e56ee92086e5fcfb",
+      "sha256": "90da0f285c1a330111693939817e9170d070f51a371ce7c2a1e626f4f9eed3dd",
       "status": "ROLLING_IMPLEMENTED_PHYSICS_QUEUE",
       "current_job": null,
       "worker_pid": null,
-      "heartbeat_utc": "2026-12-01T06:59:54.524763+00:00",
+      "heartbeat_utc": "2026-12-01T07:29:08.366185+00:00",
       "actual_progress": null
     },
     "NORMAL_GAIT_TRAINING_CHECKPOINT.json": {
@@ -49,17 +49,27 @@
   },
   "current_training_used_total": 1478,
   "last_budget_event": {
-    "version": 84,
-    "utc": "2026-12-01T06:59:55.757676+00:00",
-    "queue_family": "actual_usage_reconciliation",
-    "additional_native_invocations": 0,
-    "new_total_native_invocations": 243,
+    "version": 87,
+    "utc": "2026-12-01T07:23:24.867063+00:00",
+    "additional_native_invocations": 2,
+    "new_total_native_invocations": 246,
     "additional_training_updates": 0,
     "new_total_training_updates": 1488,
+    "used_native_invocations_before_increment": 241,
     "used_training_updates_before_increment": 1478,
-    "used_native_invocations_before_increment": 239,
-    "actual_training_usage_source": "All saved training_updates.json lengths, including safety-interrupted20 cycles. No reset.",
-    "native_usage_source": "Preserved cumulative lower bound reconciled from existing run_config and historical renderer logs; individual ordinary/native launches remain separately recorded in task checkpoints.",
-    "reason": "Reconcile actual32 guarded plus20 interrupted cycles after V22 registration; no new runtime budget or tasks."
+    "historical_usage_note": "Legacy events retained; ordinary attempt usage is in ORDINARY_SKILLS_CHECKPOINT.json",
+    "queue_family": "ordinary_skills",
+    "ordinary_version": 25,
+    "ordinary_native_allocation": 49,
+    "repair_reason": null,
+    "invocation_accounting": {
+      "used_physics": 46,
+      "pending_physics": 2,
+      "reserved_renderer": 1,
+      "projected_native_calls": 49,
+      "disposed_task_ids": 65
+    },
+    "authorization": "2026-12-01 owner explicitly authorized rolling ordinary-curtain simulation/targeted training; no fixed32-call or short-window stop",
+    "reason": "V24 actual8092steps clean RGBD far-field right-side stop,19.09cm lateral motion,2.93cm independent target audit error. Two independent initial/robot-mass repeats without changing controller, mask filter, thresholds or geometry. Not cloth contact/passage; preserve V23 mask failure."
   }
 }

@@ -32,6 +32,26 @@ def visible_lateral_center(e):
     return transform[:3,:3]@center+transform[:3,3]
 
 
+def current_visual_side_error(e,goal):
+    """Current RGB-D edge residual; no accumulated world-position target."""
+    center=visible_lateral_center(e);initial=e.guidance.initial_boundary
+    if center is None or initial is None:return None
+    width=float(np.linalg.norm(initial.left_robot_m-initial.right_robot_m))
+    tangent=np.array([goal['normal'][1],-goal['normal'][0],0.])
+    tangent/=max(np.linalg.norm(tangent),1e-9)
+    uncertainty=float(e.guidance.live.uncertainty_m)
+    allowance=(width-e.args.swept_width_m)/2-e.args.candidate_margin_m-uncertainty
+    if allowance<=0:return None
+    sign=1 if e.args.side=='left' else -1
+    residual=float(np.dot(center,tangent)+sign*allowance)
+    record=dict(time_s=e.elapsed*e.dt,error_m=residual,allowance_m=allowance,
+        measured_original_width_m=width,center_robot_m=center.tolist(),
+        tangent_robot=tangent.tolist(),source='Current onboard RGBD/FK/short-latency odometry transform only')
+    if not hasattr(e,'visual_side_records'):e.visual_side_records=[]
+    e.visual_side_records.append(record)
+    return residual,tangent
+
+
 def navigation_commands(e):
     t=e.elapsed*e.dt;p=e.protocol;test=e.args.ordinary_test
     if not hasattr(e,'navigation_records'):
@@ -153,11 +173,28 @@ def navigation_commands(e):
     if e.phase=='normal_side_prepare':
         if goal is None:e.abort('NO_FRESH_RGBD_FOR_SIDE_TARGET')
         elif t-e.phase_entered>=4.:
-            e.start_side_target()
-            if e.phase=='side_move':e.transition('normal_side_move','VISIBLE_EDGES_AND_LEGAL_SWEPT_WIDTH')
+            if p.get('current_rgbd_lateral_servo',False):
+                if current_visual_side_error(e,goal) is not None:e.transition('normal_side_tap','FRESH_VISIBLE_LATERAL_GOAL_NO_ACCUMULATED_ODOMETRY_TARGET')
+                else:e.abort('NO_LEGAL_OR_VISIBLE_SIDE_CANDIDATE')
+            else:
+                e.start_side_target()
+                if e.phase=='side_move':e.transition('normal_side_move','VISIBLE_EDGES_AND_LEGAL_SWEPT_WIDTH')
+    if e.phase=='normal_side_tap':
+        walk=True
+        if t-e.phase_entered>=1.:e.transition('normal_side_move','BINARY_TAPPING_BEFORE_NORMAL_LATERAL_COMMAND')
     if e.phase=='normal_side_move':
         walk=True
         if goal is None:e.navigation_after_stop='abort_vision';e.transition('normal_brake','SIDE_VISUAL_LOSS_STOP')
+        elif p.get('current_rgbd_lateral_servo',False):
+            visible=current_visual_side_error(e,goal)
+            if visible is None:e.abort('NO_LEGAL_OR_VISIBLE_SIDE_CANDIDATE')
+            else:
+                error,tangent=visible
+                if abs(error)<.025:e.navigation_after_stop='side_done';e.transition('normal_brake','CURRENT_RGBD_LATERAL_GOAL_BRAKE')
+                elif t-e.phase_entered>20:e.abort('SIDE_NORMAL_GAIT_TIME_BUDGET')
+                else:
+                    velocity[:2]=np.sign(error)*p['normal_speed_mps']*tangent[:2]
+                    velocity[2]=visual_heading_command(e,goal)[0]
         else:
             delta=np.asarray(e.candidate)-e.odom.pose[:2,3];distance=float(np.linalg.norm(delta))
             if distance<.08:e.navigation_after_stop='side_done';e.transition('normal_brake','SIDE_CANDIDATE_BRAKE')
@@ -209,6 +246,16 @@ def save_navigation(e,result):
     if not rows:return
     times=np.array([r['time_s'] for r in rows]);roots=np.array([r['root'] for r in rows])
     baseline=roots[(times>=12)&(times<14),:2].mean(0)
+    if e.args.ordinary_test=='side' and e.protocol.get('current_rgbd_lateral_servo',False):
+        records=getattr(e,'visual_side_records',[]);last=records[-1] if records else {}
+        y=float(roots[-100:,1].mean());sign=1 if e.args.side=='left' else -1
+        native_error=abs(y-sign*last.get('allowance_m',999))
+        actual_motion=abs(float(y-baseline[1]))
+        clean=e.phase=='complete' and not e.physical_error and not e.failures and not e.test_error
+        result['visual_side_servo']=dict(records=records,native_final_y_audit_only_m=y,
+            native_nominal_side_goal_error_audit_only_m=native_error,actual_lateral_motion_audit_only_m=actual_motion,
+            scope='Far-field visible-edge lateral positioning only; no cloth contact, passage or traversability label')
+        result['acceptance']['side']=bool(clean and records and abs(last['error_m'])<.10 and native_error<.12 and actual_motion>.05)
     if e.args.ordinary_test=='pass':
         result['acceptance']['safe_advance']=bool(e.phase=='complete' and not e.physical_error and not e.failures and not e.test_error and roots[-1,0]-baseline[0]>.5)
         result['safe_advance_definition']='Complete bounded motion, no guards, native audit forward displacement >0.5m; NOT full-body passage or a traversability label'

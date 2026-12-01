@@ -182,7 +182,7 @@
     "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_falcon_normal_gait.py": "62ee67c061a648d23d59fa3c27862295e757343f73ed7b6547b100d61a73bcfd",
     "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/run_sim5090_normal_gait.py": "fac8c8962a365ed45d63438dabe2488e85649777b928fccc75f7024c43aed5bf",
     "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/analyze_sim5090_normal_gait.py": "449d8615e27229ef5dc1876f2d64769fd02a4de1c0770159d1db0937aa1ea5c9",
-    "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_ordinary_navigation.py": "a4d50806ac9847ed67cf5b5bfeea6c83be8660c1b633ae805dcdaf9f77fa1fec"
+    "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_ordinary_navigation.py": "07901ab7c193d033c3d5bcf2ce0e1f91058fe5d8679b6c24f787f4e07273e2a5"
   },
   "video06_evidence": {
     "status": "VERIFIED",
@@ -1233,8 +1233,8 @@
     ],
     "pilot_actual_independent_evaluations_passed": 0
   },
-  "updated_utc": "2026-12-01T06:59:55.804853+00:00",
-  "latest_ordinary_manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v22.json",
+  "updated_utc": "2026-12-01T07:29:08.431249+00:00",
+  "latest_ordinary_manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v25.json",
   "latest_normal_gait_manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/normal_gait_adaptation_v3.json",
   "configuration_sha256": {
     "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_protocol_v14_normal_locomotion.json": "816355b18b1e49c6f9da2cc4336dee9d1fa0a895d1d800184bf5c021fed5836b",
@@ -1322,6 +1322,15 @@
     "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_skill_queue_v20.json": "fb6a5ccc10a121dbd6c47a02eac2eb65b333ef6f56fb3631af3f9e8b1a6a17a2",
     "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_skill_queue_v22.json": "af452a26422e9c2eb8340c67e1fb6457287b411a61e1a4b707489d1192fd6776",
     "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_rolling_request_v22.json": "fe84df7308a06f4126b3943c1804f05b183b3e27ea1492330414a0de95ad81c9",
-    "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_protocol_v22_governed_prepare.json": "bcdd1e763b2dbe0f1433db56cd2049406f195eff9c2d34403ac0b2278eac51d0"
+    "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_protocol_v22_governed_prepare.json": "bcdd1e763b2dbe0f1433db56cd2049406f195eff9c2d34403ac0b2278eac51d0",
+    "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_skill_queue_v23.json": "281f03e1e30c5cdcbd203ecb4fbfc54c4c525c95d8da12391feea33b8c0b0a35",
+    "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_rolling_request_v23.json": "385b54019106b697f78428ab79a73dd80678a2901176236235f1913340a3955a",
+    "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_protocol_v23_visible_lateral_goal.json": "f281847b534ae0a20590f3dcce7b190fceec24d66aa93a76c92fd8f921a1c025",
+    "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_rolling_request_v24.json": "542bba32122856fedbb7afdebda584a4dff76fe4f02783cccfde4764883e5018",
+    "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_skill_queue_v24.json": "8bc88b6e4f0931de640d5c31c89466b576311d0254f95f5e118a8921afbce8c3",
+    "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_protocol_v24_mask_island_lateral.json": "555f1f7c1145e697897d9dc4aa5b1ca983ae4556aca098da2d12d2296c495334",
+    "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_skill_queue_v25.json": "d0607a8c5fd2f90c88b7d2b73e9eb3dbb06e44be9fc7aaddc4536d3a08753338",
+    "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_rolling_request_v26.json": "3b3db35a2bf04f237d19ad10463408db2aefdcbce373aa243543c365ed70c91f",
+    "research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_configs_v1/ordinary_rolling_request_v25.json": "72ff0c7973fc4d240b58eee51f57615efb6cf5200edbd74f48b71bfbafb4c6e2"
   }
 }

@@ -1,0 +1,10 @@
+# /run/user/1000/systemd/transient/sim5090-side-confirmation-register.service
+# This is a transient unit file, created programmatically via the systemd API. Do not edit.
+[Unit]
+Description=/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u /home/ivy/curtein/round4070-g-5090/scripts/round4070_g/register_sim5090_ordinary_at_boundary.py /home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_rolling_request_v26.json
+
+[Service]
+WorkingDirectory=/home/ivy/curtein/round4070-g-5090
+RuntimeMaxSec=31min 40s
+ExecStart=
+ExecStart="/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python" "-u" "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/register_sim5090_ordinary_at_boundary.py" "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_rolling_request_v26.json"

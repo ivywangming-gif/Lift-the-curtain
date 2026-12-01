@@ -473,7 +473,7 @@ def generate(root, report):
                   manifest_matches_checkpoint_hash=hashlib.sha256(manifest_bytes).hexdigest() == checkpoint.get('manifest_sha256'),
                   checkpoint_capture_note='Checkpoint bytes captured once before scanning results; a running service may advance afterward',
                   checkpoint_snapshot={k: checkpoint.get(k) for k in ('heartbeat_utc', 'status', 'current_job', 'worker_pid', 'runner_pid', 'remaining_jobs', 'manifest', 'manifest_sha256', 'native_invocations_used', 'native_physics_steps', 'research_complete')},
-                  night_service=dict(service='sim5090-ordinary-skills-night.service', checkpoint_path=str(night_path),
+                  night_service=dict(service='sim5090-ordinary-rolling.service' if night.get('fixed_campaign_deadline') is False else 'sim5090-ordinary-skills-night.service', checkpoint_path=str(night_path),
                       checkpoint_sha256=hashlib.sha256(night_bytes).hexdigest(), snapshot=night,
                       deadline_hkt=deadline_hkt, video06_path=str(video), video06_file_exists=video.exists(),
                       video06_reserved_native_calls=1, current_state_from_checkpoint=night.get('status'),

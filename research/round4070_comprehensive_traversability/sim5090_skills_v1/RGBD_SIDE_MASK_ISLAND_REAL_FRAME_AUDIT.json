@@ -1,0 +1,64 @@
+{
+  "source_episode": "ordinary_v23_rgbd_visible_lateral_s7355",
+  "rows": [
+    {
+      "frame": 0,
+      "source_sha256": "121338f0c3426e453094826c40e1d040c66bbc680eeed48527c24c1108c6c31e",
+      "removed_pixels": 0,
+      "old": {
+        "valid": true,
+        "left": true,
+        "right": true,
+        "width": 1.164834418573019,
+        "reason": "RGBD_VISIBLE_SURFACE_ONLY"
+      },
+      "new": {
+        "valid": true,
+        "left": true,
+        "right": true,
+        "width": 1.164834418573019,
+        "reason": "RGBD_VISIBLE_SURFACE_ONLY"
+      }
+    },
+    {
+      "frame": 400,
+      "source_sha256": "373b2a44855be321f76f7b6558eb6c2dd5a2d8cbaf0142e99be66c4be01aa752",
+      "removed_pixels": 16,
+      "old": {
+        "valid": true,
+        "left": true,
+        "right": false,
+        "width": null,
+        "reason": "RGBD_PARTIAL_VISIBLE_SURFACE_ONLY"
+      },
+      "new": {
+        "valid": true,
+        "left": true,
+        "right": true,
+        "width": 1.1742985916903048,
+        "reason": "RGBD_VISIBLE_SURFACE_ONLY"
+      }
+    },
+    {
+      "frame": 433,
+      "source_sha256": "6cf9ab3aa0440013d795030c23b715959247f34a684128010b8ad41cc1b8dc47",
+      "removed_pixels": 16,
+      "old": {
+        "valid": true,
+        "left": true,
+        "right": false,
+        "width": null,
+        "reason": "RGBD_PARTIAL_VISIBLE_SURFACE_ONLY"
+      },
+      "new": {
+        "valid": true,
+        "left": true,
+        "right": true,
+        "width": 1.1742967829959596,
+        "reason": "RGBD_VISIBLE_SURFACE_ONLY"
+      }
+    }
+  ],
+  "scope": "CPU extraction from real saved sensor frames; not a new physics success or recovery of truly occluded edges",
+  "truth_inputs": false
+}

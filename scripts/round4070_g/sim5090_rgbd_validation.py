@@ -80,6 +80,10 @@ class RGBDValidationSkills(FoundationContactSkills):
         if hasattr(self,'self_mask'):
             joints=dict(zip(self.robot.joint_names,self.robot.data.joint_pos[0].cpu().numpy()))
             mask,removed_robot_pixels=self.self_mask(depth,k,fk,mask,joints)
+        removed_island_pixels=0
+        if getattr(self,'protocol',{}).get('reject_tiny_disconnected_mask_islands',False):
+            from sim5090_rgbd_mask_components import remove_tiny_mask_islands
+            mask,removed_island_pixels=remove_tiny_mask_islands(mask)
         inference=time.monotonic();visual=self.guidance.observe(rgb,depth,k,fk,mask,self.odom.pose,stamp=t0)
         if hasattr(self,'observe_surface'):self.observe_surface(depth,k,fk,mask)
         # Native sensor pose is retained only as an independent audit of FK.
@@ -94,7 +98,8 @@ class RGBDValidationSkills(FoundationContactSkills):
             simulation_time_s=self.elapsed*self.dt,physics_step=self.elapsed,
             joint_pos=self.robot.data.joint_pos[0].cpu().numpy().copy(),joint_names=np.array(self.robot.joint_names),
             valid=visual.valid,reason=error or visual.reason,robot_to_odometry=self.odom.pose.copy(),
-            raw_sam_mask=raw_sam_mask,removed_robot_pixels=removed_robot_pixels,mask_source=mask_source)
+            raw_sam_mask=raw_sam_mask,removed_robot_pixels=removed_robot_pixels,
+            removed_mask_island_pixels=removed_island_pixels,mask_source=mask_source)
         # PNG/NPZ compression is not permitted to hold a motion command stale.
         # Only copied CPU sensor arrays are passed to the single writer thread.
         def save_images():
@@ -122,6 +127,7 @@ class RGBDValidationSkills(FoundationContactSkills):
             simulation_capture_interval_s=max(0.,(self.elapsed-self.last_capture)*self.dt) if self.last_capture>=0 else None,
             wall_frame_age_s=max(0.,time.monotonic()-t0),
             removed_robot_pixels=removed_robot_pixels,
+            removed_mask_island_pixels=removed_island_pixels,
             box_candidates=getattr(self.masker,'last_box_candidates',None),
             native_audit_fk_position_error_m=float(np.linalg.norm(predicted_pos-native_pos)),
             native_audit_fk_rotation_error_rad=float(Rotation.from_matrix(predicted_rot.T@cam_rot).magnitude()),
