@@ -1,100 +1,65 @@
 {
-  "captured_hkt": "2026-12-01T12:08:23.913707+08:00",
-  "code_commit": "d4407faca3e2083603cceddc685df490aa0406f0",
-  "closed_actual_physics_runs": 18,
-  "closed_actual_steps": 177525,
-  "queue_physics_calls_charged": 19,
-  "native_render_calls": 1,
-  "latest_closed": {
-    "id": "ordinary_v6_virtual_yaw30_s7330",
-    "status": "TASK_INCOMPLETE",
-    "reason": "ACCEPTANCE_NOT_MET: virtual_approach",
-    "utc": "2026-12-01T04:05:48.902299+00:00",
-    "native_physics_steps": 14684,
-    "step_evidence": [
-      "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v6_virtual_yaw30_s7330/ordinary_progress.json",
-      "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v6_virtual_yaw30_s7330/final_physics_state.json",
-      "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v6_virtual_yaw30_s7330/summary.json",
-      "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v6_virtual_yaw30_s7330/ordinary_skill_result.json"
-    ],
-    "returncode": 0,
-    "acceptance": {
-      "motion_quality": true,
-      "full_return": true,
-      "reach": true,
-      "ordinary_probe": false,
-      "approach_stop": true,
-      "virtual_approach": false,
-      "docking": false,
-      "side": false,
-      "passage": false
-    },
-    "physical_error": null,
-    "failures": [],
-    "technical_error": null,
-    "terminal_phase": "complete",
-    "result_sha256": "a9c7c24dcf86ca8d0b0496c711897bee28edc1be49d90c12f005047ebce0741d",
-    "controlled_initialization": false
-  },
-  "runner": {
+  "captured_hkt": "2026-12-01T12:40:54.377598+08:00",
+  "code_commit_before_supervision": "a605c20649633b5bb9eb813a3989e79c414932c2",
+  "executor": {
     "status": "RUNNING",
-    "current_job": "ordinary_v6_rgbd_dock_yaw30_s7330",
-    "runner_pid": 2207631,
-    "worker_pid": 2210819,
-    "heartbeat_utc": "2026-12-01T04:08:20.682062+00:00",
-    "native_physics_steps": 5800,
+    "current_job": "ordinary_v10_empty_bent_walk_s7340",
+    "runner_pid": 2236301,
+    "worker_pid": 2240934,
+    "heartbeat_utc": "2026-12-01T04:40:52.883448+00:00",
+    "native_invocations_used": 28,
+    "native_physics_steps": 11800,
     "remaining_jobs": [
-      "ordinary_v6_rgbd_dock_yaw30_s7330",
-      "ordinary_v7_empty_advance_pair_s7320",
-      "ordinary_v8_long_probe_s7340",
-      "ordinary_v8_long_probe_s7341",
-      "ordinary_v8_virtual_footyaw_s7340",
-      "ordinary_v8_rgbd_dock_s7340",
-      "ordinary_v8_rgbd_side_s7340",
-      "ordinary_v8_long_bent_advance_s7340"
+      "ordinary_v10_empty_bent_walk_s7340",
+      "ordinary_v10_long_bent_walk_s7340"
     ],
     "resources": {
-      "gpu_mib": 12370,
-      "rss_mib": 7825.6171875,
-      "available_ram_mib": 28865.6796875,
-      "disk_gib": 872.6576499938965
+      "gpu_mib": 4015,
+      "rss_mib": 3810.62890625,
+      "available_ram_mib": 32225.20703125,
+      "disk_gib": 870.3431434631348
     },
-    "manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v9.json",
-    "deadline_epoch": 1796108542.3017802,
-    "deadline_history": [
-      {
-        "deadline_epoch": 1796080174.377377,
-        "continued_by_manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v9.json",
-        "window": {
-          "prior_deadline_epoch": 1796080174.377377,
-          "start_epoch": 1796097742.3017802,
-          "duration_hours": 3.0,
-          "authorization": "Owner continue after interrupted ordinary-skills session",
-          "reason": "Owner continue after interrupted session; original Dec1 07:09HKT deadline expired during pause. Explicit new three-hour execution window retains prior deadline/history and all used calls, pending IDs, original32 Native cap and54 PPO updates. No new native/PPO grant. Execute source-v8 technical repairs and finite remaining tests; no old failed task replay.",
-          "deadline_epoch": 1796108542.3017802
-        }
-      }
-    ]
+    "deadline_epoch": 1796108542.3017802
   },
-  "service": {
-    "status": "FINITE_IMPLEMENTED_PHYSICS_QUEUE",
-    "pid": 2207585,
-    "started_utc": "2026-12-01T04:02:36.807701+00:00",
-    "manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v9.json",
-    "research_complete": false,
-    "heartbeat_utc": "2026-12-01T04:08:22.305468+00:00",
-    "child_pid": 2207631,
-    "argv": [
-      "/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python",
-      "-u",
-      "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/run_sim5090_ordinary_skills_queue.py",
-      "--manifest",
-      "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v9.json",
-      "--max-jobs",
-      "24",
-      "--recover"
+  "supervision": {
+    "schema": "SIM5090_ORDINARY_SUPERVISION_V1",
+    "captured_utc": "2026-12-01T04:40:52.597296+00:00",
+    "supervisor_pid": 2238606,
+    "executor_status": "RUNNING",
+    "current_job": "ordinary_v10_empty_bent_walk_s7340",
+    "worker_pid": 2240934,
+    "worker_alive": true,
+    "runner_pid": 2236301,
+    "runner_alive": true,
+    "executor_heartbeat_age_s": 4.735425233840942,
+    "actual_recorded_steps_current_job": 11800,
+    "completed_actual_runs": 27,
+    "completed_actual_steps": 270702,
+    "charged_physics_calls": 28,
+    "reserved_or_used_render_calls": 1,
+    "native_allocation": 32,
+    "remaining_job_ids": [
+      "ordinary_v10_empty_bent_walk_s7340",
+      "ordinary_v10_long_bent_walk_s7340"
     ],
-    "log": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_overnight_service.log"
+    "verified_worker_acceptance_counts": {
+      "ordinary_probe": 4,
+      "docking": 0,
+      "side": 0,
+      "passage": 0
+    },
+    "resources": {
+      "gpu_mib": 4015,
+      "rss_mib": 3808.0625,
+      "available_ram_mib": 32223.71875,
+      "disk_gib": 870.3431777954102
+    },
+    "issues": [],
+    "deadline_epoch": 1796108542.3017802,
+    "research_complete": false,
+    "queue_ended": false,
+    "automatic_code_changes": false,
+    "automatic_training": false
   },
   "research_complete": false,
   "actual_PPO_updates": 0,

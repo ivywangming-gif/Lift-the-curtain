@@ -74,6 +74,8 @@ class OrdinarySkills(StandingProbeSkills):
 
     def initialize_task(self,stage):
         super().initialize_task(stage)
+        from sim5090_ordinary_surface_velocity import HandSurfaceVelocity
+        self.legal_surface_velocity=HandSurfaceVelocity(self.hand_vertices)
         self.settled=0
         write(self.args.run_root/'ordinary_contract.json',dict(
             protocol_sha256=sha(self.args.standing_protocol),test=self.args.ordinary_test,
@@ -201,6 +203,8 @@ class OrdinarySkills(StandingProbeSkills):
         if self.motion_origin is not None and self.phase not in ('aborted','complete','side_move','side_settle','protected_extend','protected_advance'):
             if p.get('legal_velocity_reference_governor',False):
                 speed=np.max(abs(self.legal_tip_velocity[:,0]));norm=np.max(np.linalg.norm(self.legal_tip_velocity,axis=1))
+                if p.get('legal_surface_velocity_governor',False):
+                    speed=float(np.max(self.legal_surface_velocity.max_abs_x));norm=float(np.max(self.legal_surface_velocity.max_norm))
                 self.governor_scale=float(np.clip(min((.13-speed)/.07,(.32-norm)/.14),0.,1.))
                 self.motion_clock+=.02*self.governor_scale
                 d=self.motion_clock
@@ -244,7 +248,7 @@ class OrdinarySkills(StandingProbeSkills):
         wanted=self.torch.tensor([[vx,vy,yawrate]],device=self.device,dtype=self.upper.dtype)
         self.command=self.last_command+(wanted-self.last_command).clamp(-.002,.002);self.last_command=self.command.clone()
         self.walk=(self.command.norm(dim=-1)>.001).float();self.goal_y=self.torch.zeros(1,device=self.device)
-        self.command_rows.append(dict(step=self.elapsed,time_s=t,phase=self.phase,alpha=alpha,governor_scale=self.governor_scale,legal_tip_velocity_odom_mps=self.legal_tip_velocity.tolist(),motion_clock_s=self.motion_clock,upper_reference=self.upper[0].cpu().tolist(),body_command=self.command[0].cpu().tolist(),odometry=self.odom.pose.tolist(),odometry_yaw_bias_rad_s=self.odom.yaw_bias,odometry_quiet_foot_constraint=self.odom.quiet_foot_constraint,odometry_yaw_rate_rad_s=self.odom.last_yaw_rate))
+        self.command_rows.append(dict(step=self.elapsed,time_s=t,phase=self.phase,alpha=alpha,governor_scale=self.governor_scale,legal_tip_velocity_odom_mps=self.legal_tip_velocity.tolist(),legal_surface_abs_x_mps=self.legal_surface_velocity.max_abs_x.tolist(),legal_surface_norm_mps=self.legal_surface_velocity.max_norm.tolist(),motion_clock_s=self.motion_clock,upper_reference=self.upper[0].cpu().tolist(),body_command=self.command[0].cpu().tolist(),odometry=self.odom.pose.tolist(),odometry_yaw_bias_rad_s=self.odom.yaw_bias,odometry_quiet_foot_constraint=self.odom.quiet_foot_constraint,odometry_yaw_rate_rad_s=self.odom.last_yaw_rate))
         return self.command
 
     @staticmethod
@@ -283,6 +287,7 @@ class OrdinarySkills(StandingProbeSkills):
             before=self.odom.pose.copy();d=self.robot.data
             self.odom.update_proprioception(feet,d.root_ang_vel_b[0].cpu().numpy(),d.projected_gravity_b[0].cpu().numpy(),self.command[0].cpu().numpy(),self.dt)
             self.filtered_velocity=.98*self.filtered_velocity+.02*(self.odom.pose[:2,3]-before[:2,3])/self.dt
+            self.legal_surface_velocity.update(poses,self.odom.pose,d.projected_gravity_b[0].cpu().numpy(),self.dt)
         if self.ready and self.elapsed%4==0:
             poses=self.encoder_poses();points=[]
             for h,side in enumerate(('left','right')):

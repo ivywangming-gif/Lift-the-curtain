@@ -1,0 +1,261 @@
+{
+  "scope": "Actual saved failures and independent implementation versions; no outcome relabeling, seed repeats are initial conditions, not independent physical configurations.",
+  "rows": [
+    {
+      "id": "ordinary_v8_long_probe_s7340",
+      "steps": 11200,
+      "error": null,
+      "acceptance": {
+        "motion_quality": true,
+        "full_return": true,
+        "reach": true,
+        "ordinary_probe": true,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "depth": [
+        0.09853655099868774,
+        0.11755716800689697
+      ],
+      "failure": {
+        "time_s": null,
+        "hand": null,
+        "phase": null,
+        "hand_surface_max_speed_mps": null,
+        "hand_surface_max_abs_x_speed_mps": null,
+        "base_command": null
+      },
+      "last_legal_estimate": {
+        "time_s": 56.0,
+        "governor_scale": 1.0,
+        "legal_surface_abs_x_mps": null,
+        "legal_surface_norm_mps": null
+      }
+    },
+    {
+      "id": "ordinary_v10_surface_probe_s7340",
+      "steps": 11200,
+      "error": null,
+      "acceptance": {
+        "motion_quality": true,
+        "full_return": true,
+        "reach": true,
+        "ordinary_probe": true,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "depth": [
+        0.09888988733291626,
+        0.11873024702072144
+      ],
+      "failure": {
+        "time_s": null,
+        "hand": null,
+        "phase": null,
+        "hand_surface_max_speed_mps": null,
+        "hand_surface_max_abs_x_speed_mps": null,
+        "base_command": null
+      },
+      "last_legal_estimate": {
+        "time_s": 56.0,
+        "governor_scale": 1.0,
+        "legal_surface_abs_x_mps": [
+          2.4621722624079674e-05,
+          2.9108554949724215e-05
+        ],
+        "legal_surface_norm_mps": [
+          2.9687718206612172e-05,
+          3.8727693054120966e-05
+        ]
+      }
+    },
+    {
+      "id": "ordinary_v8_long_probe_s7341",
+      "steps": 4542,
+      "error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "depth": [
+        0.04323846101760864,
+        0.07710742950439453
+      ],
+      "failure": {
+        "time_s": 22.71,
+        "hand": 1,
+        "phase": "extend",
+        "hand_surface_max_speed_mps": [
+          0.2172263115644455,
+          0.3308612108230591
+        ],
+        "hand_surface_max_abs_x_speed_mps": [
+          0.15547265112400055,
+          0.20227429270744324
+        ],
+        "base_command": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "last_legal_estimate": {
+        "time_s": 22.7,
+        "governor_scale": 1.0,
+        "legal_surface_abs_x_mps": null,
+        "legal_surface_norm_mps": null
+      }
+    },
+    {
+      "id": "ordinary_v10_surface_probe_s7341",
+      "steps": 4394,
+      "error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "depth": [
+        0.06786614656448364,
+        0.08455508947372437
+      ],
+      "failure": {
+        "time_s": 21.97,
+        "hand": 1,
+        "phase": "extend",
+        "hand_surface_max_speed_mps": [
+          0.13043920695781708,
+          0.24139882624149323
+        ],
+        "hand_surface_max_abs_x_speed_mps": [
+          0.12122280150651932,
+          0.2005617916584015
+        ],
+        "base_command": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "last_legal_estimate": {
+        "time_s": 21.96,
+        "governor_scale": 0.7358365300550764,
+        "legal_surface_abs_x_mps": [
+          0.05557864651640736,
+          0.07849144289614465
+        ],
+        "legal_surface_norm_mps": [
+          0.10678329106370278,
+          0.13821979400759996
+        ]
+      }
+    },
+    {
+      "id": "ordinary_v7_empty_advance_pair_s7320",
+      "steps": 11622,
+      "error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "depth": [
+        0.08306539058685303,
+        0.09465837478637695
+      ],
+      "failure": {
+        "time_s": 58.11,
+        "hand": 0,
+        "phase": "protected_advance",
+        "hand_surface_max_speed_mps": [
+          0.5334961414337158,
+          0.45660290122032166
+        ],
+        "hand_surface_max_abs_x_speed_mps": [
+          0.12334166467189789,
+          0.10989066958427429
+        ],
+        "base_command": [
+          0.012000001035630703,
+          -0.0017878749640658498,
+          -0.0025650341995060444
+        ]
+      },
+      "last_legal_estimate": {
+        "time_s": 58.1,
+        "governor_scale": 1.0,
+        "legal_surface_abs_x_mps": null,
+        "legal_surface_norm_mps": null
+      }
+    },
+    {
+      "id": "ordinary_v8_long_bent_advance_s7340",
+      "steps": 13219,
+      "error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "depth": [
+        0.08318793773651123,
+        0.1023474931716919
+      ],
+      "failure": {
+        "time_s": 66.095,
+        "hand": 0,
+        "phase": "protected_advance",
+        "hand_surface_max_speed_mps": [
+          0.5030770301818848,
+          0.3566896915435791
+        ],
+        "hand_surface_max_abs_x_speed_mps": [
+          0.09792683273553848,
+          0.09521862864494324
+        ],
+        "base_command": [
+          0.012000001035630703,
+          -0.00047826673835515976,
+          -0.0061690928414464
+        ]
+      },
+      "last_legal_estimate": {
+        "time_s": 66.08,
+        "governor_scale": 1.0,
+        "legal_surface_abs_x_mps": null,
+        "legal_surface_norm_mps": null
+      }
+    }
+  ]
+}
