@@ -1,5 +1,5 @@
 # 单手轻拨四条真实视频16–19
-状态时间：2026-12-01T14:41:25.007418+00:00。保留旧12–15。真实同episode机器人与布料同步记录，10Hz保持10fps，不补帧，不拼接其他episode。视频显示NO TRAVERSABILITY MODEL及事后真实结果。
+状态时间：2026-12-01T14:43:02.800001+00:00。保留旧12–15。真实同episode机器人与布料同步记录，10Hz保持10fps，不补帧，不拼接其他episode。视频显示NO TRAVERSABILITY MODEL及事后真实结果。
 
 - [已验证：16_knee_rgbd_right_single_hand_nudge_multiview.mp4](/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/16_knee_rgbd_right_single_hand_nudge_multiview_audited.mp4) — `ordinary_v42_knee_rgbd_right_nudge_s7362`，765帧，76.5秒，1920×1080/10fps。
 - [已验证：17_knee_rgbd_left_single_hand_nudge_multiview.mp4](/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/17_knee_rgbd_left_single_hand_nudge_multiview_audited.mp4) — `ordinary_v42_knee_rgbd_left_nudge_s7362`，676帧，67.6秒，1920×1080/10fps。

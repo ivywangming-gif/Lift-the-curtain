@@ -1,18 +1,17 @@
 {
   "schema": "SIM5090_NUDGE_DELIVERY_ACTUAL_CHECKPOINT_20261201",
-  "utc": "2026-12-01T14:41:25.228424+00:00",
-  "report_sha256": "f058f31d3b62ead4a088837cea185df671ae6c97da8b5705656f7442b89f5097",
-  "actual_completed_runs": 17,
-  "actual_completed_physics_steps": 152709,
-  "all_body_crossing_runs": 9,
+  "utc": "2026-12-01T14:43:03.431890+00:00",
+  "report_sha256": "b24d282c619bd87f4a39b8fa59a12f31ba11f07d2d38d486f7d9b2cea98b0f2d",
+  "actual_completed_runs": 18,
+  "actual_completed_physics_steps": 170809,
+  "all_body_crossing_runs": 10,
   "complete_nudge_passage_release": 2,
   "autonomous_rgbd_complete_nudge_runs": [
     "ordinary_v44_knee_rgbd_right_nudge_release_s7363"
   ],
   "PPO_updates_this_stage": 0,
-  "current_job": "ordinary_v44_knee_rgbd_right_direct_release_s7363",
+  "current_job": "ordinary_v44_long_rgbd_right_nudge_release_s7363",
   "registered_remaining_jobs": [
-    "ordinary_v44_knee_rgbd_right_direct_release_s7363",
     "ordinary_v44_long_rgbd_right_nudge_release_s7363",
     "ordinary_v44_knee_w155_rgbd_right_nudge_release_s7363",
     "ordinary_v45_knee_rgbd_left_active_nudge_release_s7363",
@@ -49,7 +48,7 @@
       "frames": 687
     }
   ],
-  "systemd_actual_query": "MainPID=2812274\nId=sim5090-ordinary-rolling.service\nActiveState=active\n\nMainPID=2847502\nId=sim5090-nudge-report.service\nActiveState=active\n\nMainPID=2820062\nId=sim5090-nudge-continuation.service\nActiveState=active\n",
+  "systemd_actual_query": "MainPID=2812274\nId=sim5090-ordinary-rolling.service\nActiveState=active\n\nMainPID=2852490\nId=sim5090-nudge-report.service\nActiveState=active\n\nMainPID=2820062\nId=sim5090-nudge-continuation.service\nActiveState=active\n",
   "original_onnx_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
   "old56_scene_files_changed": false,
   "raw_trials_unmodified": true,
@@ -92,5 +91,6 @@
     "Lateral cloth displacement remains small; no demonstrated advantage over matched direct passage",
     "Active visual left, unseen width and long-curtain completion require actual subsequent evaluation",
     "Prepared continuation does not create missing research code or start PPO automatically"
-  ]
+  ],
+  "matched_pairs": 3
 }

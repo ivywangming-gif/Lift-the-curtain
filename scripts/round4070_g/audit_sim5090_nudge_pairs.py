@@ -35,4 +35,4 @@ def write_csv(path,pairs):
             rows.append(dict(pair=p['pair'],method=method,**p[method],same_scene=p['scene_physics_and_geometry_equal'],same_seed=p['same_seed'],same_initial_file=p['same_initial_file_sha256'],n_pairs=1))
     if rows:
         with path.open('w',newline='')as f:
-            w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+            w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)

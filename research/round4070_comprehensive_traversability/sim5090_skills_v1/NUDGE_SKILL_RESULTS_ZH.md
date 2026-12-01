@@ -1,6 +1,6 @@
 # RGB-D单手轻拨与真实宽度：结果及限制
-更新时间：2026-12-01T14:41:25.007418+00:00。本报告依据原始结果和独立离线审核生成，研究尚未整体完成。
-本阶段真实运行17条、152709物理步；全身越过9条，程序通行验收8条，保守完整脱离验收2条。初值seed不冒充独立物理配置。
+更新时间：2026-12-01T14:43:02.800001+00:00。本报告依据原始结果和独立离线审核生成，研究尚未整体完成。
+本阶段真实运行18条、170809物理步；全身越过10条，程序通行验收9条，保守完整脱离验收2条。初值seed不冒充独立物理配置。
 
 1. **简单IK：** 左右空场均已实际执行前伸约8–10cm、镜像横拨约10–13cm并返回。实体帘幕已出现真实形变；当前必须分别审核手部运动、布料侧移、全身越过与最终脱离，不能用前者替代后者。
 2. **PPO：** 本阶段实际新增0次更新。原FALCON已能执行任务空间参考，尚不能凭这些单初值试验证明必须PPO。先比较已登记的更充分但有界工作空间参考与帘后2.2m PointGoal；若仍持续缠绕/脱离失败，应针对真实接触技能训练，而不是追加空场手速pilot。
@@ -31,6 +31,7 @@
 |ordinary_v43_knee_control_right_settled_nudge_s7362|1.4|56.820|是|通过|通过|通过|19.60|程序完成|
 |ordinary_v43_knee_rgbd_right_direct_s7362|1.4|66.760|是|通过|通过|未证实|30.26|程序完成|
 |ordinary_v43_knee_w155_rgbd_right_nudge_s7362|1.55|18.670|否|未通过/不适用|未证实|未证实|—|JOINT_VELOCITY|
+|ordinary_v44_knee_rgbd_right_direct_release_s7363|1.4|90.500|是|通过|通过|未证实|21.53|程序完成|
 |ordinary_v44_knee_rgbd_right_nudge_release_s7363|1.4|93.020|是|通过|通过|通过|14.57|程序完成|
 
 ## 数据与物理证据
@@ -47,7 +48,7 @@
 - [已验证：19_narrow120_rgbd_single_hand_nudge_multiview.mp4](/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/19_narrow120_rgbd_single_hand_nudge_multiview_audited.mp4) — `ordinary_v42_knee_w120_rgbd_right_nudge_s7362`，687帧，68.7秒，1920×1080/10fps。
 
 ## 实际队列与恢复
-物理状态：`RUNNING`；当前：`ordinary_v44_knee_rgbd_right_direct_release_s7363`；剩余：`['ordinary_v44_knee_rgbd_right_direct_release_s7363', 'ordinary_v44_long_rgbd_right_nudge_release_s7363', 'ordinary_v44_knee_w155_rgbd_right_nudge_release_s7363', 'ordinary_v45_knee_rgbd_left_active_nudge_release_s7363', 'ordinary_v45_knee_rgbd_right_active_nudge_release_s7363']`。
+物理状态：`RUNNING`；当前：`ordinary_v44_long_rgbd_right_nudge_release_s7363`；剩余：`['ordinary_v44_long_rgbd_right_nudge_release_s7363', 'ordinary_v44_knee_w155_rgbd_right_nudge_release_s7363', 'ordinary_v45_knee_rgbd_left_active_nudge_release_s7363', 'ordinary_v45_knee_rgbd_right_active_nudge_release_s7363']`。
 滚动物理服务：`active`；四视频服务：`inactive`。
 滚动恢复：`systemctl --user start sim5090-ordinary-rolling.service`。只继续已登记未处置ID，不重放旧任务。
 视频恢复：`systemctl --user start sim5090-nudge-videos.service`。已验证视频按SHA跳过。
@@ -60,6 +61,7 @@
 
 - `controlled_far`：同物理几何=True，同初值文件=True；轻拨/直接末尾完整脱离=True/True，几何近邻时长=15.600000000000001/13.0s，倾斜峰值=0.1285/0.1311。
 - `rgbd_original_reference`：同物理几何=True，同初值文件=True；轻拨/直接末尾完整脱离=False/True，几何近邻时长=50.0/34.9s，倾斜峰值=0.1473/0.1398。
+- `rgbd_larger_reference`：同物理几何=True，同初值文件=True；轻拨/直接末尾完整脱离=True/True，几何近邻时长=34.800000000000004/31.5s，倾斜峰值=0.1355/0.1926。
 
 ## 实际轻拨证据的强弱
 
