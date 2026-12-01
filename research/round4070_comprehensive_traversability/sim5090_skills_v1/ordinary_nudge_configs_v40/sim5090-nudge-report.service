@@ -1,0 +1,15 @@
+[Unit]
+Description=SIM5090 actual nudge outcomes and independent release audit
+StartLimitIntervalSec=600
+StartLimitBurst=2
+
+[Service]
+Type=simple
+WorkingDirectory=/home/ivy/curtein/round4070-g-5090
+Environment=PYTHONPATH=.:scripts/round4070_g
+Environment=OPENBLAS_NUM_THREADS=1
+ExecStart=/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u /home/ivy/curtein/round4070-g-5090/scripts/round4070_g/report_sim5090_nudge.py --watch
+MemoryMax=4G
+TimeoutStopSec=30
+Restart=on-failure
+RestartSec=15

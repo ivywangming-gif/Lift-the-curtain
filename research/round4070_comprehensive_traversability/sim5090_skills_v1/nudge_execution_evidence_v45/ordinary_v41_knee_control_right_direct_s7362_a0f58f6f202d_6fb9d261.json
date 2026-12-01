@@ -1,0 +1,56 @@
+{
+  "schema": "SIM5090_RECORDED_NATIVE_INTERACTION_RELEASE_V40",
+  "episode": "ordinary_v41_knee_control_right_direct_s7362",
+  "actual_construction": {
+    "actual_rest_node_count": 812,
+    "actual_rest_width_m": 1.4076826572418213,
+    "actual_rest_height_m": 1.705352783203125,
+    "native_rest_sha256": "491bd4f0914bea77b0ed1f74cee5d16750c69dace6f4594de17fe0fb223da195",
+    "static_wall_collision_enabled": {
+      "Right": true,
+      "Left": true
+    },
+    "native_material_attributes": {
+      "/World/Bimanual/sheet_00/Sheet_PhysicsMaterial": {
+        "omniphysics:density": "250.0",
+        "omniphysics:dynamicFriction": "0.4000000059604645",
+        "omniphysics:staticFriction": "0.5",
+        "omniphysics:surfaceBendStiffness": "0.019999999552965164",
+        "omniphysics:surfaceShearStiffness": "250.0",
+        "omniphysics:surfaceStretchStiffness": "500.0",
+        "omniphysics:surfaceThickness": "0.0020000000949949026"
+      }
+    },
+    "source_material": {
+      "density_kg_m3": 250.0,
+      "thickness_m": 0.002,
+      "stretch_stiffness": 500.0,
+      "shear_stiffness": 250.0,
+      "bend_stiffness": 0.02,
+      "damping": 0.05,
+      "static_friction": 0.5,
+      "dynamic_friction": 0.4,
+      "hem_mass_kg": 0.0
+    }
+  },
+  "nudge_cloth_displacement": {
+    "max_norm_m": 0.00010001659393310547,
+    "max_forward_x_m": 0.0,
+    "max_left_y_m": 2.6881694793701172e-05,
+    "min_left_y_m": -2.6524066925048828e-05
+  },
+  "physics_clock_exact": true,
+  "recorded_hz": 10.0,
+  "proximity_definition": "Within5cm inflated native/exterior collision envelope; geometric proximity, not a native force callback. Cloth deformation and matched empty/direct controls are separate evidence.",
+  "source_hashes": {
+    "g1_safety_scene.usd": "094de1e784a5dcab770738291357ebcc6094fb67a6ef32ade03d5b68409f7171",
+    "standing_trace.npz": "f01f1cd01ddbb6e78f8ae9e6a21e0ff10f82b188cd15cd3696a25add1b9f2d81",
+    "cloth_states.npz": "4a2c551449928f1c9dfc2f910fd125bca0920e30fbc1bfede1a49344cb9c2ea3"
+  },
+  "first_geometric_proximity_s": 0.2,
+  "last_geometric_proximity_s": 42.4,
+  "proximity_duration_sampled_s": 13.0,
+  "pre_body_advance_nudge_contact_samples": 0,
+  "terminal_half_second_separated": true,
+  "terminal_half_second_all_body_past": true
+}

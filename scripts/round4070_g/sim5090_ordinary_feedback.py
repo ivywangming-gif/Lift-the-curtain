@@ -197,7 +197,8 @@ class FeedbackPassageSkills(OrdinarySkills):
             pos=self.odom.pose[:2,3];yaw=float(np.arctan2(self.odom.pose[1,0],self.odom.pose[0,0]));rot=self.odom.pose[:2,:2]
             error=self.feedback_target-pos;distance=float(np.linalg.norm(error));vyaw=wrap(self.feedback_yaw-yaw)
             speed=float(np.linalg.norm(self.filtered_velocity))
-            boundary=max(p['arrival_tolerance_m'],speed*speed/(2*p['brake_deceleration_mps2'])+speed*.15+.025)
+            arrival_tolerance=p.get('side_arrival_tolerance_m',p['arrival_tolerance_m']) if self.feedback_leg=='side' else p['arrival_tolerance_m']
+            boundary=max(arrival_tolerance,speed*speed/(2*p['brake_deceleration_mps2'])+speed*.15+.025)
             if distance<boundary:
                 self.brake_next='pass' if self.feedback_leg=='side' else 'done'
                 self.transition('normal_brake','ESTIMATED_POSITION_VELOCITY_BRAKING_BOUNDARY')

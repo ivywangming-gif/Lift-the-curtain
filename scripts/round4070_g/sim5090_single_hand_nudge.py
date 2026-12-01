@@ -44,7 +44,7 @@ class SingleHandNudgeSkills(FeedbackPassageSkills):
         self.nudge_path=None;self.nudge_audit=[];self.nudge_origin=None
         self.nudge_start=None;self.nudge_completed=False;self.approach_completed=False
         self.nudge_reference=np.asarray(self.protocol['initial_upper_reference']).copy()
-        self.nudge_duration=0.;self.nudge_rows=[];self.nudge_return=False;self.obstacle_anchor=None;self.visual_rejections=[]
+        self.nudge_duration=0.;self.nudge_rows=[];self.nudge_return=False;self.obstacle_anchor=None;self.visual_rejections=[];self.side_start_odom=None;self.side_active_commands=0;self.side_displacement=None
 
     def gravity_tilt(self):
         g=self.robot.data.projected_gravity_b[0].cpu().numpy()
@@ -106,6 +106,12 @@ class SingleHandNudgeSkills(FeedbackPassageSkills):
         else:super().refresh_feedback_target()
 
     def set_feedback_target(self,which):
+        if which=='side':self.side_start_odom=self.odom.pose[:3,3].copy()
+        if which=='pass' and getattr(self,'feedback_leg',None)=='side' and self.side_start_odom is not None:
+            signed=float((self.odom.pose[:3,3]-self.side_start_odom)@np.asarray(self.visual_map['tangent']))*(1 if self.protocol['passage_side']=='left' else -1)
+            self.side_displacement=signed
+            if self.protocol.get('require_active_side_v45') and (self.side_active_commands==0 or signed<.025):
+                self.abort('NO_ACTIVE_VISUAL_SIDE_DISPLACEMENT');return
         if self.protocol.get('nudge_controlled_start') and which=='pass':
             self.feedback_leg='pass';pose=self.odom.pose
             delta=np.asarray(self.protocol.get('curriculum_relative_pointgoal_m',[1.45,0.]))
@@ -153,6 +159,7 @@ class SingleHandNudgeSkills(FeedbackPassageSkills):
             if a>=1 and t-self.phase_entered>=max(6.,self.nudge_duration)+3.:self.transition('complete','SMOOTH_NUDGE_RETURN_AND_SETTLE')
         if self.phase in ('nudge','nudge_release') and self.kind!='empty' and self.elapsed-self.last_capture>=40:self.capture()
         result=super().commands()
+        if getattr(self,'feedback_leg',None)=='side' and float(self.command[0,:2].norm())>.01:self.side_active_commands+=1
         if self.elapsed%4==0:
             poses=self.encoder_poses();h=getattr(self,'nudge_hand',0);name=('left'if h==0 else'right')+'_rubber_hand';tt=poses[name];tip=tt[:3,3]+tt[:3,:3]@self.tip_offsets[h].cpu().numpy()
             self.nudge_rows.append(dict(step=self.elapsed,time_s=t,phase=self.phase,active_hand='left'if h==0 else'right',tip_root_m=tip.tolist(),reference=self.nudge_reference.tolist(),nudge_enabled=bool(p.get('nudge_enabled',True))))
@@ -166,5 +173,5 @@ class SingleHandNudgeSkills(FeedbackPassageSkills):
         clean=self.phase=='complete' and not self.failures and not self.physical_error and not self.test_error
         r['acceptance']['nudge']=bool(clean and self.nudge_completed and self.protocol.get('nudge_enabled',True))
         if self.kind=='empty':r['acceptance']['side']=bool(clean and self.nudge_completed)
-        r['single_hand_nudge_v40']=dict(enabled=self.protocol.get('nudge_enabled',True),nudge_completed=self.nudge_completed,active_hand='left'if self.protocol['passage_side']=='right'else'right',ik_duration_s=self.nudge_duration,controlled_start=bool(self.protocol.get('nudge_controlled_start')),no_PPO=True,no_traversability_model=True)
+        r['single_hand_nudge_v40']=dict(enabled=self.protocol.get('nudge_enabled',True),nudge_completed=self.nudge_completed,active_hand='left'if self.protocol['passage_side']=='right'else'right',ik_duration_s=self.nudge_duration,controlled_start=bool(self.protocol.get('nudge_controlled_start')),side_active_commands=self.side_active_commands,side_signed_own_displacement_m=self.side_displacement,no_PPO=True,no_traversability_model=True)
         write(rpath,_finite_json(r));write(self.args.run_root/'single_hand_nudge.json',_finite_json(dict(records=self.nudge_rows,ik_audit=self.nudge_audit,complete=self.nudge_completed,visual_rejections=self.visual_rejections,obstacle_anchor=self.obstacle_anchor)))

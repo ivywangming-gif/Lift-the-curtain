@@ -30,6 +30,16 @@ def audit(run):
         elif g['type']=='sphere':g['radius']+=inflate
         else:g['radius']+=inflate;g['half_height']+=inflate
         prepared.append((part,g))
+    rest=np.load(run/'cloth_guard_200hz/native_rest.npz')['positions']
+    construction=dict(actual_rest_node_count=len(rest),actual_rest_width_m=float(np.ptp(rest[:,1])),actual_rest_height_m=float(np.ptp(rest[:,2])),native_rest_sha256=sha(run/'cloth_guard_200hz/native_rest.npz'),static_wall_collision_enabled={},native_material_attributes={})
+    from pxr import UsdPhysics
+    for wall in ('Right','Left'):
+        prim=stage.GetPrimAtPath('/World/OrdinarySideWall'+wall)
+        construction['static_wall_collision_enabled'][wall]=bool(prim.HasAPI(UsdPhysics.CollisionAPI)and prim.GetAttribute('physics:collisionEnabled').Get()is not False)
+    for prim in stage.Traverse():
+        if 'PhysicsMaterial' in str(prim.GetPath()):
+            construction['native_material_attributes'][str(prim.GetPath())]={a.GetName():str(a.Get())for a in prim.GetAttributes()if any(word in a.GetName().lower()for word in ['density','thickness','friction','damping','stiffness'])}
+    construction['source_material']=read(config['scene_config'])['scene_config']['physics']
     rows=[];allparts=[dict(p,geometry=g)for p,g in parts]
     for j,step in enumerate(cloth['step']):
         i=np.searchsorted(robot['step'],step)
@@ -51,7 +61,7 @@ def audit(run):
     ids=[j for j,r in enumerate(rows)if r['phase']=='nudge'];nudge_displacement=None
     if ids and ids[0]>0:
         delta=cloth['positions'][ids[-1]]-cloth['positions'][ids[0]-1];nudge_displacement=dict(max_norm_m=float(np.linalg.norm(delta,axis=1).max()),max_forward_x_m=float(delta[:,0].max()),max_left_y_m=float(delta[:,1].max()),min_left_y_m=float(delta[:,1].min()))
-    return dict(schema='SIM5090_RECORDED_NATIVE_INTERACTION_RELEASE_V40',episode=run.name,nudge_cloth_displacement=nudge_displacement,physics_clock_exact=True,recorded_hz=10.,proximity_definition='Within5cm inflated native/exterior collision envelope; geometric proximity, not a native force callback. Cloth deformation and matched empty/direct controls are separate evidence.',source_hashes={n:sha(run/n)for n in ['g1_safety_scene.usd','standing_trace.npz','cloth_states.npz']},first_geometric_proximity_s=contact[0]['time_s']if contact else None,last_geometric_proximity_s=contact[-1]['time_s']if contact else None,proximity_duration_sampled_s=len(contact)*.1,pre_body_advance_nudge_contact_samples=len(nudge),terminal_half_second_separated=all(not r['near_5cm_native_envelope']for r in tail),terminal_half_second_all_body_past=all(r['all_body_past_plane']for r in tail),records=rows)
+    return dict(schema='SIM5090_RECORDED_NATIVE_INTERACTION_RELEASE_V40',episode=run.name,actual_construction=construction,nudge_cloth_displacement=nudge_displacement,physics_clock_exact=True,recorded_hz=10.,proximity_definition='Within5cm inflated native/exterior collision envelope; geometric proximity, not a native force callback. Cloth deformation and matched empty/direct controls are separate evidence.',source_hashes={n:sha(run/n)for n in ['g1_safety_scene.usd','standing_trace.npz','cloth_states.npz']},first_geometric_proximity_s=contact[0]['time_s']if contact else None,last_geometric_proximity_s=contact[-1]['time_s']if contact else None,proximity_duration_sampled_s=len(contact)*.1,pre_body_advance_nudge_contact_samples=len(nudge),terminal_half_second_separated=all(not r['near_5cm_native_envelope']for r in tail),terminal_half_second_all_body_past=all(r['all_body_past_plane']for r in tail),records=rows)
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--run',type=Path,required=True);ap.add_argument('--output',type=Path,required=True);a=ap.parse_args();enable_cpu_usd();r=audit(a.run);write(a.output,r);print({k:v for k,v in r.items()if k not in ['records','source_hashes','proximity_definition']})

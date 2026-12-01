@@ -23,7 +23,12 @@ def main():
     start=time.monotonic()
     while True:
         cp=read(OUT/'ORDINARY_SKILLS_CHECKPOINT.json')
-        if not cp.get('current_job') and not cp.get('remaining_jobs'):break
+        if not cp.get('current_job') and (not cp.get('remaining_jobs') or request.get('allow_pending_at_stopped_boundary')):
+            if request.get('allow_pending_at_stopped_boundary'):
+                status=subprocess.run(['systemctl','--user','is-active','sim5090-ordinary-rolling.service'],capture_output=True,text=True).stdout.strip()
+                if status not in ('inactive','failed'):
+                    raise RuntimeError('PENDING_VIDEO_WINDOW_REQUIRES_ACTUALLY_STOPPED_DRIVER')
+            break
         if cp.get('status') in ('ZERO_STEP_CIRCUIT_BREAKER','PREFLIGHT_STOP_NO_NATIVE_CHARGE','GLOBAL_RESOURCE_STOP'):
             save('SPECIFIC_PHYSICS_FAULT_REQUIRES_REPAIR',executor_status=cp['status']);return
         if time.monotonic()-start>3600:

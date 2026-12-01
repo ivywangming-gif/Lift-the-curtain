@@ -1,0 +1,24 @@
+{
+  "schema": "SIM5090_RECORDED_NATIVE_INTERACTION_RELEASE_V40",
+  "episode": "ordinary_v42_long_rgbd_right_nudge_s7362",
+  "nudge_cloth_displacement": {
+    "max_norm_m": 0.03706849738955498,
+    "max_forward_x_m": 0.036771297454833984,
+    "max_left_y_m": 0.008497297763824463,
+    "min_left_y_m": -0.015320658683776855
+  },
+  "physics_clock_exact": true,
+  "recorded_hz": 10.0,
+  "proximity_definition": "Within5cm inflated native/exterior collision envelope; geometric proximity, not a native force callback. Cloth deformation and matched empty/direct controls are separate evidence.",
+  "source_hashes": {
+    "g1_safety_scene.usd": "d626e8ebf395340d15695ef9b77c5f9d675e277e41b828374c1eeb3abf9106b1",
+    "standing_trace.npz": "d936961d8dedde529e3a1e0db2233229fc336df0090df4408b9a2b9ea60105b7",
+    "cloth_states.npz": "d67139231395977d96e10f53ecdd210d0587f5808c507f21c15b399469ba012c"
+  },
+  "first_geometric_proximity_s": 24.8,
+  "last_geometric_proximity_s": 51.7,
+  "proximity_duration_sampled_s": 25.400000000000002,
+  "pre_body_advance_nudge_contact_samples": 136,
+  "terminal_half_second_separated": false,
+  "terminal_half_second_all_body_past": true
+}
