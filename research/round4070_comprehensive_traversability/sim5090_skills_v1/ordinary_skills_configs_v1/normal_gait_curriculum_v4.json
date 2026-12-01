@@ -1,0 +1,20 @@
+{
+  "schema": "PROTECTED_GAIT_UPPER_PILOT_V4",
+  "free_speed_mps": 0.22,
+  "near_speed_mps": 0.22,
+  "direction_body_xy": [
+    1.0,
+    0.0
+  ],
+  "evaluation_virtual_plane_from_initial_root_m": 1.1,
+  "native_library": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/native_calibration01/native_collision_library_5090.json",
+  "purpose": "Reduce actual lateral/rotational surface-norm transient under existing .50 cap, keep .22 normal forward locomotion",
+  "motion": "chest40cm existing bank; settle, binary walk tap24-25s, forward25-35s, brake35-36s, standto40s",
+  "safety": "V3 consistent root-link forward relative .20 during locomotion, absolute norm .50, stationary absolute X .20; motor/torque/fall/ground unchanged",
+  "actor_inputs": "Original575D only; physical truth reward/evaluation, never policy input",
+  "single_env": true,
+  "lower_actor_frozen": true,
+  "original_optimizer_available": false,
+  "independent_evaluation_required": true,
+  "training_not_cloth_certification": true
+}

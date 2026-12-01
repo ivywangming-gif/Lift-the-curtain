@@ -1,0 +1,64 @@
+{
+  "status": "VERIFIED",
+  "frames": 273,
+  "fps": 10,
+  "duration_s": 27.3,
+  "width": 1920,
+  "height": 1080,
+  "black_frames": 0,
+  "black_frames_each_native_view": {
+    "main": 0,
+    "front": 0,
+    "hands": 0
+  },
+  "actual_frame_qa_images": [
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/10_long_curtain_direct_traversal_multiview_qa_0000.jpg",
+      "frame": 0,
+      "simulation_time_s": 0.1,
+      "phase": "SETTLE"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/10_long_curtain_direct_traversal_multiview_qa_0250.jpg",
+      "frame": 250,
+      "simulation_time_s": 25.1,
+      "phase": "NORMAL_PASS_ADVANCE"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/10_long_curtain_direct_traversal_multiview_qa_0272.jpg",
+      "frame": 272,
+      "simulation_time_s": 27.3,
+      "phase": "NORMAL_PASS_ADVANCE"
+    }
+  ],
+  "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_direct_pass_s7360",
+  "source_states_sha256": "1ef639cdf19b876701a7b011595b8f1993b22db3017c9a41c7d8e8e33ca15ce3",
+  "source_summary_sha256": "82447dccac18a3ea2777948e29c7d10015ea9b89ac527c9bea354c81c4a599bc",
+  "mp4_sha256": "0149ce568f20f4703b9c03086f36badc63586f4876a644e37c74b36ead8a3e01",
+  "temporal_interpolation": false,
+  "actual_physics_reexecuted": false,
+  "no_traversability_model": true,
+  "source_physics_status": "TECHNICAL_STOP",
+  "source_ordinary_result_sha256": "f892fefd5655c277666fd67be8976ce1b9f00d4d65c3fc64d934535504c3be05",
+  "actual_skill_acceptance": {
+    "motion_quality": false,
+    "full_return": false,
+    "reach": false,
+    "ordinary_probe": false,
+    "approach_stop": false,
+    "virtual_approach": false,
+    "docking": false,
+    "side": false,
+    "passage": false,
+    "safe_advance": false
+  },
+  "technical_stop": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+  "controlled_initial_stance": true,
+  "source_standing_trace_sha256": "50a19be3ed974d72c3b26ef447de6db9445ac8a6f11948a7361c4fcbd68f4c2e",
+  "renderer_sha256": "b45183b7b37037a3ed8e74ba7c7ddac84d3acb868a20bff8b665d6d4d0c85849",
+  "source_cloth_states_sha256": "397c615c0ba984bd24226bbfe674fe3c267cba289d5206ff42c37f4b69732748",
+  "source_cloth_result_sha256": "4de3e050da6df4b9e5324e23965a0900ab7c7a993070c9260e215ee8842f41f8",
+  "same_physics_step_cloth": true,
+  "cloth_outcome": "TECHNICAL_FAILURE",
+  "actual_all_body_passes": 0
+}

@@ -6,11 +6,15 @@ from run_sim5090_v1 import ROOT,read,write,sha
 out=ROOT/'outputs/round4070_comprehensive_traversability/sim5090_skills_v1';rep=ROOT/'research/round4070_comprehensive_traversability/sim5090_skills_v1'
 lib=read(out.parent/'sim5090_v2/native_calibration01/native_collision_library_5090.json');hand_vertices=[np.array(next(p for p in lib['parts']if p['body_name']==s+'_rubber_hand')['vertices_body_m'])for s in ('left','right')]
 rows=[]
+def load_trace(path):
+ # Cache each compressed column once; repeated NpzFile indexing inside every
+ # 50Hz command previously re-decompressed the entire column thousands of times.
+ with np.load(path,allow_pickle=False)as data:return {key:data[key]for key in data.files}
 ids=[j['id'] for v in (28,30,32,33) if (out/f'ordinary_rolling_request_v{v}.json').exists() for j in read(out/f'ordinary_rolling_request_v{v}.json')['jobs']]
 for id in ids:
  r=out/'ordinary_skills_queue'/id
  if not(r/'ordinary_skill_result.json').exists():continue
- result=read(r/'ordinary_skill_result.json');tr=np.load(r/'standing_trace.npz');contract=read(r/'native_contract.json');names=contract['body_names'];hids=[names.index(s+'_rubber_hand')for s in ('left','right')]
+ result=read(r/'ordinary_skill_result.json');tr=load_trace(r/'standing_trace.npz');contract=read(r/'native_contract.json');names=contract['body_names'];hids=[names.index(s+'_rubber_hand')for s in ('left','right')]
  surface_vx=[];surface_norm=[];relative_vx=[];translation=[];rotation=[]
  for h,v in enumerate(hand_vertices):
   quats=tr['body_quat'][:,hids[h]][:,[1,2,3,0]];rot=Rotation.from_quat(quats).as_matrix();offset=np.einsum('nij,vj->nvi',rot,v)
@@ -37,7 +41,7 @@ print([(r['id'],r['result']['physical_error'],r['result']['acceptance'],r['actua
 # Online own-robot estimates against same timestamp native surface audit.
 # This is accuracy evidence, not proof of a causal improvement from one governor.
 for row in rows:
- r=out/'ordinary_skills_queue'/row['id'];tr=np.load(r/'standing_trace.npz');commands=read(r/'ordinary_commands.json')['rows'];names=read(r/'native_contract.json')['body_names'];ids=[names.index(s+'_rubber_hand')for s in ('left','right')]
+ r=out/'ordinary_skills_queue'/row['id'];tr=load_trace(r/'standing_trace.npz');commands=read(r/'ordinary_commands.json')['rows'];names=read(r/'native_contract.json')['body_names'];ids=[names.index(s+'_rubber_hand')for s in ('left','right')]
  legal=[];native=[];stamps=[]
  for c in commands:
   if c['phase']not in ('extend','hold','retract') or'legal_surface_abs_x_mps'not in c:continue

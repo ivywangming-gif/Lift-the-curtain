@@ -657,8 +657,12 @@ def execute(args):
         skill_optimizer_reset_for_upper_only=bool(args.freeze_lower and args.checkpoint and not skill_optimizer_restored))
     write(args.run_root/'warmstart.json', parity)
     if args.task == 'normal_gait':
-        from sim5090_falcon_normal_gait import NormalGaitSkills
-        env = NormalGaitSkills(args)
+        if read(args.normal_gait_config).get('schema')=='PROTECTED_GAIT_UPPER_PILOT_V4':
+            from sim5090_falcon_protected_gait import ProtectedGaitSkills
+            env = ProtectedGaitSkills(args)
+        else:
+            from sim5090_falcon_normal_gait import NormalGaitSkills
+            env = NormalGaitSkills(args)
     elif args.task == 'foundation':
         from sim5090_falcon_foundation import FoundationSkills
         env = FoundationSkills(args)
@@ -949,6 +953,9 @@ def main():
         if args.normal_gait_config is None or not args.normal_gait_config.is_file() or args.foundation_bank is None:
             p.error('Normal gait requires the versioned curriculum and existing reference bank')
         if args.mode=='eval' and args.num_envs!=1:p.error('Guarded normal-gait evaluation uses isolated single environments')
+        if read(args.normal_gait_config).get('schema')=='PROTECTED_GAIT_UPPER_PILOT_V4':
+            if args.num_envs!=1 or not args.freeze_lower or not args.official_upper_residual:
+                p.error('V4 requires single environment, frozen original lower actor and official upper residual')
     if args.preflight_only:
         print('PREFLIGHT_OK_NO_KIT',flush=True)
         return

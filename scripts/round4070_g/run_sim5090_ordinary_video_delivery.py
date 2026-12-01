@@ -33,7 +33,7 @@ def main():
     subprocess.run(['systemctl','--user','stop','sim5090-ordinary-rolling.service'],check=True,timeout=45)
     try:
         with queue_lock():
-            lp=OUT/'budget_ledger.json';ledger=read(lp);event_id=request['id']
+            lp=OUT/'budget_ledger.json';ledger=read(lp);event_id=request.get('budget_event_id',request['id'])
             if not any(e.get('event_id')==event_id for e in ledger['events']):
                 last=ledger['events'][-1];event=dict(last)
                 event.update(version=last['version']+1,event_id=event_id,utc=now(),additional_native_invocations=len(request['videos']),new_total_native_invocations=last['new_total_native_invocations']+len(request['videos']),additional_training_updates=0,reason='Five specifically requested paused Native RGB-D/robot+cloth diagnostic renders, cap8 explicitly revoked by owner; no new physics or PPO.',authorization='Owner20261201 attached request section10',queue_family='ordinary_video_delivery')

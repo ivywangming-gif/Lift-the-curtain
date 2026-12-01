@@ -1,0 +1,239 @@
+{
+  "utc": "2026-12-01T09:08:55.820620+00:00",
+  "status": "FIVE_VERIFIED_ACTUAL_VIDEOS",
+  "videos": [
+    {
+      "video": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/07_long_curtain_probe_return_multiview.mp4",
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351",
+      "mp4_sha256": "3061bb6411ff67a42a454c41250eb8dd10a012e131f46d5f1409c2f243170023",
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "10/1",
+            "nb_read_frames": "563"
+          }
+        ],
+        "format": {
+          "duration": "56.300000"
+        }
+      },
+      "same_episode": true,
+      "interpolated": false,
+      "technical_stop": null,
+      "evidence_json": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_video_evidence_07_11/07_long_curtain_probe_return_multiview.json",
+      "qa_images": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/07_long_curtain_probe_return_multiview_qa_0000.jpg",
+          "frame": 0,
+          "simulation_time_s": 0.1,
+          "phase": "SETTLE"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/07_long_curtain_probe_return_multiview_qa_0436.jpg",
+          "frame": 436,
+          "simulation_time_s": 43.7,
+          "phase": "HOLD"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/07_long_curtain_probe_return_multiview_qa_0562.jpg",
+          "frame": 562,
+          "simulation_time_s": 56.300000000000004,
+          "phase": "COMPLETE"
+        }
+      ]
+    },
+    {
+      "video": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/08_short_curtain_probe_return_multiview.mp4",
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351",
+      "mp4_sha256": "36e59602ffe04f493f1b03ab570f4ae71e89837645d0b42892dd79d10d9a888f",
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "10/1",
+            "nb_read_frames": "560"
+          }
+        ],
+        "format": {
+          "duration": "56.000000"
+        }
+      },
+      "same_episode": true,
+      "interpolated": false,
+      "technical_stop": null,
+      "evidence_json": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_video_evidence_07_11/08_short_curtain_probe_return_multiview.json",
+      "qa_images": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/08_short_curtain_probe_return_multiview_qa_0000.jpg",
+          "frame": 0,
+          "simulation_time_s": 0.1,
+          "phase": "SETTLE"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/08_short_curtain_probe_return_multiview_qa_0434.jpg",
+          "frame": 434,
+          "simulation_time_s": 43.5,
+          "phase": "HOLD"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/08_short_curtain_probe_return_multiview_qa_0559.jpg",
+          "frame": 559,
+          "simulation_time_s": 56.0,
+          "phase": "FINAL_SETTLE"
+        }
+      ]
+    },
+    {
+      "video": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/09_short_curtain_direct_traversal_multiview.mp4",
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_direct_pass_s7360",
+      "mp4_sha256": "858879271ca062b826881fbba135d0e45c42dd28ba42c224fc61908c72410ead",
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "10/1",
+            "nb_read_frames": "273"
+          }
+        ],
+        "format": {
+          "duration": "27.300000"
+        }
+      },
+      "same_episode": true,
+      "interpolated": false,
+      "technical_stop": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "evidence_json": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_video_evidence_07_11/09_short_curtain_direct_traversal_multiview.json",
+      "qa_images": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/09_short_curtain_direct_traversal_multiview_qa_0000.jpg",
+          "frame": 0,
+          "simulation_time_s": 0.1,
+          "phase": "SETTLE"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/09_short_curtain_direct_traversal_multiview_qa_0250.jpg",
+          "frame": 250,
+          "simulation_time_s": 25.1,
+          "phase": "NORMAL_PASS_ADVANCE"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/09_short_curtain_direct_traversal_multiview_qa_0272.jpg",
+          "frame": 272,
+          "simulation_time_s": 27.3,
+          "phase": "NORMAL_PASS_ADVANCE"
+        }
+      ]
+    },
+    {
+      "video": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/10_long_curtain_direct_traversal_multiview.mp4",
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_direct_pass_s7360",
+      "mp4_sha256": "0149ce568f20f4703b9c03086f36badc63586f4876a644e37c74b36ead8a3e01",
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "10/1",
+            "nb_read_frames": "273"
+          }
+        ],
+        "format": {
+          "duration": "27.300000"
+        }
+      },
+      "same_episode": true,
+      "interpolated": false,
+      "technical_stop": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+      "evidence_json": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_video_evidence_07_11/10_long_curtain_direct_traversal_multiview.json",
+      "qa_images": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/10_long_curtain_direct_traversal_multiview_qa_0000.jpg",
+          "frame": 0,
+          "simulation_time_s": 0.1,
+          "phase": "SETTLE"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/10_long_curtain_direct_traversal_multiview_qa_0250.jpg",
+          "frame": 250,
+          "simulation_time_s": 25.1,
+          "phase": "NORMAL_PASS_ADVANCE"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/10_long_curtain_direct_traversal_multiview_qa_0272.jpg",
+          "frame": 272,
+          "simulation_time_s": 27.3,
+          "phase": "NORMAL_PASS_ADVANCE"
+        }
+      ]
+    },
+    {
+      "video": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/11_rgbd_right_reposition_traversal_multiview.mp4",
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356",
+      "mp4_sha256": "b2d650e4fa014e8206ab2d7a18374df127e29094f72256b743e9657e1c0fd352",
+      "ffprobe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "10/1",
+            "nb_read_frames": "437"
+          }
+        ],
+        "format": {
+          "duration": "43.700000"
+        }
+      },
+      "same_episode": true,
+      "interpolated": false,
+      "technical_stop": "JOINT_VELOCITY",
+      "evidence_json": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_video_evidence_07_11/11_rgbd_right_reposition_traversal_multiview.json",
+      "qa_images": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/11_rgbd_right_reposition_traversal_multiview_qa_0000.jpg",
+          "frame": 0,
+          "simulation_time_s": 0.1,
+          "phase": "SETTLE"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/11_rgbd_right_reposition_traversal_multiview_qa_0369.jpg",
+          "frame": 369,
+          "simulation_time_s": 37.0,
+          "phase": "NORMAL_SIDE_MOVE"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/videos/11_rgbd_right_reposition_traversal_multiview_qa_0436.jpg",
+          "frame": 436,
+          "simulation_time_s": 43.7,
+          "phase": "NORMAL_PASS_PREPARE"
+        }
+      ]
+    }
+  ],
+  "visual_inspection": {
+    "utc": "2026-12-01T09:17:20.899277+00:00",
+    "actual_frames_reviewed": [
+      "07 hold at43.7s",
+      "08 hold at43.5s",
+      "09 final at27.3s",
+      "10 final at27.3s",
+      "11 final at43.7s"
+    ],
+    "observed": "Main full body including head/hands/feet visible, secondary interaction close-up, truthful same-episode depth/controller/stop captions. RGB-D overlay is a recorded camera frame with its own timestamp, not scene truth. 09/10 remain before cloth contact, 11 stops before forward passage.",
+    "passed_for_diagnostic_delivery": true,
+    "not_successful_passage_evidence": true
+  }
+}

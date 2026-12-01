@@ -1,0 +1,69 @@
+{
+  "schema": "ORDINARY_PROBE_EXECUTOR_REFERENCE_FREEZE_V1",
+  "utc": "2026-12-01T09:18:42.305313+00:00",
+  "frozen_original_falcon_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+  "source_protocol": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_protocol_v28_timed_005.json",
+  "source_protocol_sha256": "d991ab36088cc4d27e56df9cf79efcef0b7725bc5a25eb39b44484bdae9e7d7b",
+  "spatial_reference_sha256": "b6515bea659023e43779480f810556eebfc1e1b112e9ad0580bd4ccc86675827",
+  "path_waypoints": 201,
+  "nominal_task_reference_speed_mps": 0.05,
+  "nominal_one_way_s": 6.612745,
+  "standing_height_command_m": 0.77,
+  "unchanged_stationary_world_x_cap_mps": 0.2,
+  "unchanged_surface_norm_cap_mps": 0.5,
+  "scope": "Preserve successful existing spatial pose/path and complete return; autonomous docking repeatability and full-body passage are NOT frozen as validated capabilities",
+  "actual_evidence": [
+    {
+      "id": "ordinary_v28_long_timed005_s7341",
+      "result_sha256": "b872c8bda775882c8115365a3807a23b693f74984a5cb96512528d0f7d7f8218",
+      "depth_cm": [
+        9.740626811981201,
+        11.628705263137817
+      ],
+      "full_return": true,
+      "controlled_initialization": true
+    },
+    {
+      "id": "ordinary_v28_short_timed005_s7341",
+      "result_sha256": "2bb704792dc8e61176be0a70158a5a59dbfa9d310589ea7588e791a6ea138042",
+      "depth_cm": [
+        10.034739971160889,
+        11.313867568969727
+      ],
+      "full_return": true,
+      "controlled_initialization": true
+    },
+    {
+      "id": "ordinary_v32_rgbd_long_fresh_plus02_s7351",
+      "result_sha256": "91288011ecee39ea4e350efd107c5f8ea32c203690ea623bcc33be161201662b",
+      "depth_cm": [
+        8.984726667404175,
+        12.19489574432373
+      ],
+      "full_return": true,
+      "controlled_initialization": false
+    },
+    {
+      "id": "ordinary_v30_rgbd_short_plus02_s7351",
+      "result_sha256": "8a9cff77c36fd27896a9702c3116dc37bf2c44d851f6aadd13df1e8fe7f5ac84",
+      "depth_cm": [
+        8.56807827949524,
+        13.85883092880249
+      ],
+      "full_return": true,
+      "controlled_initialization": false
+    }
+  ],
+  "important_counterexample": {
+    "id": "ordinary_v32_rgbd_short_fresh_plus02_s7351",
+    "depth_cm": [
+      4.290270805,
+      13.327020407
+    ],
+    "full_return": true,
+    "docking_accepted": false
+  },
+  "no_hardware_certification": true,
+  "no_supervised_traversability_labels": true,
+  "no_claim_of_speed_optimality": true
+}

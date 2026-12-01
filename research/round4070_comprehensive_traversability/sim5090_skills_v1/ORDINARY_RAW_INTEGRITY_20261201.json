@@ -1,0 +1,1350 @@
+{
+  "schema": "ORDINARY_200HZ_REAL_DATA_INTEGRITY_V1",
+  "utc": "2026-12-01T09:14:53.969440+00:00",
+  "rows": [
+    {
+      "id": "ordinary_v28_long_timed005_s7341",
+      "status": "VERIFIED_RAW_AND_SAME_TICK_REPLAY",
+      "samples_200hz": 6656,
+      "first_s": 0.005,
+      "last_s": 33.28,
+      "physics_hz": 200,
+      "replay_hz": 10,
+      "replay_robot_cloth_samples": 332,
+      "same_step_robot_cloth": true,
+      "chunks": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_timed005_s7341/proprio_200hz/chunk_00000.npz",
+          "sha256": "8b48b30a2deeae69e8abee768c37d4946a571f59499e4f7308cfde263d8a0f15"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_timed005_s7341/proprio_200hz/chunk_00001.npz",
+          "sha256": "f7ce32285fc61f9a55ab7479b01d422e933e5e4f3f8cc8ee959dbd321bea0c3c"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_timed005_s7341/proprio_200hz/chunk_00002.npz",
+          "sha256": "4dd32a7a1d6c0e7b1a21e73681ee1c2a03b186692632cef5aafc05f9eac5b9cc"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_timed005_s7341/proprio_200hz/chunk_00003.npz",
+          "sha256": "08d3a5209be307d26f675e559104e4ae1e9ec66282633356f614815ddac0d201"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_timed005_s7341/proprio_200hz/chunk_00004.npz",
+          "sha256": "c1e7e404f8933e31fddca35761432cfdfbb6da9423aa028df393017a446b0a6a"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_timed005_s7341/proprio_200hz/chunk_00005.npz",
+          "sha256": "5332d8264db9e0e5986b851dd425f9fef07d3b3dacc89b8cd394f07eff23a5e4"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_timed005_s7341/proprio_200hz/chunk_00006.npz",
+          "sha256": "4ac7e4dc45ec92e2fe288576e4806b7f66706b6680222cd4ac050edfbd25bfa7"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_timed005_s7341/proprio_200hz/chunk_00007.npz",
+          "sha256": "431740d0ebfc22fb3db7e51a9bb0e4dcdfc5d1a30717e9652ddf30c89f25d91b"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_timed005_s7341/proprio_200hz/chunk_00008.npz",
+          "sha256": "4aff7d7222839877e597692f99fe0bdd7c781b51bbe9a7a1f7041c9310fb8971"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_timed005_s7341/proprio_200hz/chunk_00009.npz",
+          "sha256": "3b8a41e1af8f8818813b9029bb46dba33e14499a784752f948684fbbd8fabbf8"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_timed005_s7341/proprio_200hz/chunk_00010.npz",
+          "sha256": "69b3a4150d8f50e75c882ae1b632205baabc8cf11373fe41a18dc644217f1800"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_timed005_s7341/proprio_200hz/chunk_00011.npz",
+          "sha256": "2fe8cac3423589774a1bf1d819210fc128219f5ea3736c7e6cac666aee26068d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_timed005_s7341/proprio_200hz/chunk_00012.npz",
+          "sha256": "e55b09798dcb89d537e44786cf5faa15f6675c4a428f06506eb761168ce4dfbb"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_timed005_s7341/proprio_200hz/chunk_00013.npz",
+          "sha256": "4211cddda9d64cf1f6b43fe561753176b6d9ecb88af1e8302bf5480e06e9a73c"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_timed005_s7341/proprio_200hz/chunk_00014.npz",
+          "sha256": "16f6c42640967957be0dae477fb2fa04560f22dcea4402728c248d193dda826c"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_timed005_s7341/proprio_200hz/chunk_00015.npz",
+          "sha256": "6a6d2810fb7178ad19348003fcb355d888a8a252473c21a4cd9fd25089753424"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_timed005_s7341/proprio_200hz/chunk_00016.npz",
+          "sha256": "058bfc3abacb46139c4a20e5eea659df80c16d514066ae786d9149f38c945679"
+        }
+      ],
+      "index_sha256": "54ad343f2e3777591351911b3e1dd4e9770b747d1c032bd55e93aa19b86a299d",
+      "native_states_sha256": "f3f9627317a1f99be295a46a9adc6ce86acac9e569e0f57845c47c69336db346",
+      "cloth_states_sha256": "9c175e1c2cc01796d2c2320d31c718c83653d94ffe522d719a1c3fe898a0f860",
+      "summary_sha256": "06f111db716002daccbbf378b26731c6970286a7d8d1d0ed9ab1ee931746ddb9"
+    },
+    {
+      "id": "ordinary_v28_short_timed005_s7341",
+      "status": "VERIFIED_RAW_AND_SAME_TICK_REPLAY",
+      "samples_200hz": 6652,
+      "first_s": 0.005,
+      "last_s": 33.26,
+      "physics_hz": 200,
+      "replay_hz": 10,
+      "replay_robot_cloth_samples": 332,
+      "same_step_robot_cloth": true,
+      "chunks": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_timed005_s7341/proprio_200hz/chunk_00000.npz",
+          "sha256": "6a51dd1a29809bf0efee1e3eab8fe371155ae920a42629f6643b0bcdf3b09f14"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_timed005_s7341/proprio_200hz/chunk_00001.npz",
+          "sha256": "3f7f4f40026a671e8e3ad29c56783c280a14d254a9bfd848131941279fd68499"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_timed005_s7341/proprio_200hz/chunk_00002.npz",
+          "sha256": "4438981861e9549d3d6198720c3f2731dde4d17a175794892b0aa11f5faf3f43"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_timed005_s7341/proprio_200hz/chunk_00003.npz",
+          "sha256": "0ff879b2bbeaa83bd30b0bd520717bbc1a739f26b6a1e6592d88fea6a40723d5"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_timed005_s7341/proprio_200hz/chunk_00004.npz",
+          "sha256": "c9b3d93d6a5cb6af1e81ab690f83d5b451667ad2d0d30fce99ac3753214526f3"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_timed005_s7341/proprio_200hz/chunk_00005.npz",
+          "sha256": "3f0da193f54ffcb590b4dc91d61e74f3afeefc25e2fe453fd6716e8d450cabf2"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_timed005_s7341/proprio_200hz/chunk_00006.npz",
+          "sha256": "7dde9f1e4ca97345dd760ff656480bf295bcc9f3b886b32e467453c0f04adff6"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_timed005_s7341/proprio_200hz/chunk_00007.npz",
+          "sha256": "494195b9b80fe39564708447b661d38e360a55c12c6bc3418a4e74b06f1b45d9"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_timed005_s7341/proprio_200hz/chunk_00008.npz",
+          "sha256": "a4b421873393602000fa1e2ab2743bd2508fff169fc63dcfe2b67e9dd403574a"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_timed005_s7341/proprio_200hz/chunk_00009.npz",
+          "sha256": "bed7bc3677333657fb475abbd067014c3f9a720fcd003c42d99dae67eec626e5"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_timed005_s7341/proprio_200hz/chunk_00010.npz",
+          "sha256": "a37d691ce7b7eb2c08b83cb47e02ddb0078c1cbc7ef48292ef36ad180f7d0d6e"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_timed005_s7341/proprio_200hz/chunk_00011.npz",
+          "sha256": "934e45e1f5d2853d48a92c51aa383cee641de6fff4bd775a95e89c1bbaf09b85"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_timed005_s7341/proprio_200hz/chunk_00012.npz",
+          "sha256": "4f3216157d0198b8b1208a9d822ac59ce7354f5e10d54769237b56c1ad50bf06"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_timed005_s7341/proprio_200hz/chunk_00013.npz",
+          "sha256": "e6692b2c5844e03cc64a20ce5c5eec9ce544b38f713ad2edad8194c0d898dffe"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_timed005_s7341/proprio_200hz/chunk_00014.npz",
+          "sha256": "5a89daa69378bb7ac45a6e84d319bc38d747a8e9e5e5775929cb0a21eecfdf0e"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_timed005_s7341/proprio_200hz/chunk_00015.npz",
+          "sha256": "4a02fd997b235c049476deeb1affd37ad0a152cfd99424a234d684f2eb410870"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_timed005_s7341/proprio_200hz/chunk_00016.npz",
+          "sha256": "bf6f899f118f9d9db5e9053b24ab133a56a5b0743be6b735ea0a401b75802796"
+        }
+      ],
+      "index_sha256": "874f3e3815285ca0b28016cfd1fec04675b2c83d1e62f4ce54eda4bae91d4f20",
+      "native_states_sha256": "b921ce0d83d9de29512316dd0164dafb5be0514628556501d5c9263c1ed1bc40",
+      "cloth_states_sha256": "aba1196046932205e40421804f26bc31ea1e0872844c5be5f8ca091c5e9c1db0",
+      "summary_sha256": "90558946c11985e73c0cc624891b7c0b0124622625444bf782764bf1d3a77071"
+    },
+    {
+      "id": "ordinary_v28_short_direct_pass_s7360",
+      "status": "VERIFIED_RAW_AND_SAME_TICK_REPLAY",
+      "samples_200hz": 5475,
+      "first_s": 0.005,
+      "last_s": 27.375,
+      "physics_hz": 200,
+      "replay_hz": 10,
+      "replay_robot_cloth_samples": 273,
+      "same_step_robot_cloth": true,
+      "chunks": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_direct_pass_s7360/proprio_200hz/chunk_00000.npz",
+          "sha256": "6ba59a4c89ad856a55cf1b7cbc06aca00c51d40e104f0bf6b0620fe6a4de3db1"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_direct_pass_s7360/proprio_200hz/chunk_00001.npz",
+          "sha256": "426a69bd1a96ac4618032fe3a10bbd9e23533dd26f136b1885039fc519a0680c"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_direct_pass_s7360/proprio_200hz/chunk_00002.npz",
+          "sha256": "c28189842e0f0e848f90d3cb08aef5571f71dbd7a0991a46168b3b34813040bc"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_direct_pass_s7360/proprio_200hz/chunk_00003.npz",
+          "sha256": "ad39bcca597920b3980f3ea6eae8a41d32f90f0c80ac1be92a545f3f7cf2aee5"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_direct_pass_s7360/proprio_200hz/chunk_00004.npz",
+          "sha256": "ed88da1cc6bb3c68f6869058368591125bff8ec3db6af0aed8e84d53d04e8385"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_direct_pass_s7360/proprio_200hz/chunk_00005.npz",
+          "sha256": "18033a3fe22e5bdfeced51b7ef374ea4058cb7665677bffc4e7a97f527082241"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_direct_pass_s7360/proprio_200hz/chunk_00006.npz",
+          "sha256": "b4289e7201263027c9afeecb1d4e979b0dc41a27f85248ab1e96599ae53fcd1c"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_direct_pass_s7360/proprio_200hz/chunk_00007.npz",
+          "sha256": "10b60559aa9cce7a996f9ee3fd1d18bb3a282ed3687d529434c8582a385fc1da"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_direct_pass_s7360/proprio_200hz/chunk_00008.npz",
+          "sha256": "4b8ea46d0d8ec025f3e0be5f17504d5b1d459005dd77f864860a44684a50bb82"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_direct_pass_s7360/proprio_200hz/chunk_00009.npz",
+          "sha256": "d8e810129147b31972c79c0ebee54100e51c549d7441167a9c30dc97fa0b3a13"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_direct_pass_s7360/proprio_200hz/chunk_00010.npz",
+          "sha256": "a8e05f078ba252faa99a5d480079057f85ab8598b3107f451c800bf2d3753efc"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_direct_pass_s7360/proprio_200hz/chunk_00011.npz",
+          "sha256": "24e518804b6d6c4aa5ee89c1972d4ab4a7f6186f6d8f82c872cd863749322107"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_direct_pass_s7360/proprio_200hz/chunk_00012.npz",
+          "sha256": "4a4dacb3d88a6fe1a11c661ea34b7fed2a1b1ed95f43388dac171b22cd578854"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_short_direct_pass_s7360/proprio_200hz/chunk_00013.npz",
+          "sha256": "b1ed73c359567e65c5fda03489ae713f730e353121dfe19f61e87a7ae1f2a70e"
+        }
+      ],
+      "index_sha256": "db6908e6a41b39d838e7636ea487133da66a5bffa6df17435e2d0e1033424a56",
+      "native_states_sha256": "1ef639cdf19b876701a7b011595b8f1993b22db3017c9a41c7d8e8e33ca15ce3",
+      "cloth_states_sha256": "06adbf2b3cc67969be4f7c39968ca3b9a18504091c1f0eecaab987fc9c845b52",
+      "summary_sha256": "1b6d874c5073a310e81d3c0b4a199f83e76a1940526add305d0d5454d8057077"
+    },
+    {
+      "id": "ordinary_v28_long_direct_pass_s7360",
+      "status": "VERIFIED_RAW_AND_SAME_TICK_REPLAY",
+      "samples_200hz": 5475,
+      "first_s": 0.005,
+      "last_s": 27.375,
+      "physics_hz": 200,
+      "replay_hz": 10,
+      "replay_robot_cloth_samples": 273,
+      "same_step_robot_cloth": true,
+      "chunks": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_direct_pass_s7360/proprio_200hz/chunk_00000.npz",
+          "sha256": "6ba59a4c89ad856a55cf1b7cbc06aca00c51d40e104f0bf6b0620fe6a4de3db1"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_direct_pass_s7360/proprio_200hz/chunk_00001.npz",
+          "sha256": "426a69bd1a96ac4618032fe3a10bbd9e23533dd26f136b1885039fc519a0680c"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_direct_pass_s7360/proprio_200hz/chunk_00002.npz",
+          "sha256": "c28189842e0f0e848f90d3cb08aef5571f71dbd7a0991a46168b3b34813040bc"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_direct_pass_s7360/proprio_200hz/chunk_00003.npz",
+          "sha256": "ad39bcca597920b3980f3ea6eae8a41d32f90f0c80ac1be92a545f3f7cf2aee5"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_direct_pass_s7360/proprio_200hz/chunk_00004.npz",
+          "sha256": "ed88da1cc6bb3c68f6869058368591125bff8ec3db6af0aed8e84d53d04e8385"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_direct_pass_s7360/proprio_200hz/chunk_00005.npz",
+          "sha256": "18033a3fe22e5bdfeced51b7ef374ea4058cb7665677bffc4e7a97f527082241"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_direct_pass_s7360/proprio_200hz/chunk_00006.npz",
+          "sha256": "b4289e7201263027c9afeecb1d4e979b0dc41a27f85248ab1e96599ae53fcd1c"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_direct_pass_s7360/proprio_200hz/chunk_00007.npz",
+          "sha256": "10b60559aa9cce7a996f9ee3fd1d18bb3a282ed3687d529434c8582a385fc1da"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_direct_pass_s7360/proprio_200hz/chunk_00008.npz",
+          "sha256": "4b8ea46d0d8ec025f3e0be5f17504d5b1d459005dd77f864860a44684a50bb82"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_direct_pass_s7360/proprio_200hz/chunk_00009.npz",
+          "sha256": "d8e810129147b31972c79c0ebee54100e51c549d7441167a9c30dc97fa0b3a13"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_direct_pass_s7360/proprio_200hz/chunk_00010.npz",
+          "sha256": "a8e05f078ba252faa99a5d480079057f85ab8598b3107f451c800bf2d3753efc"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_direct_pass_s7360/proprio_200hz/chunk_00011.npz",
+          "sha256": "24e518804b6d6c4aa5ee89c1972d4ab4a7f6186f6d8f82c872cd863749322107"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_direct_pass_s7360/proprio_200hz/chunk_00012.npz",
+          "sha256": "4a4dacb3d88a6fe1a11c661ea34b7fed2a1b1ed95f43388dac171b22cd578854"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_long_direct_pass_s7360/proprio_200hz/chunk_00013.npz",
+          "sha256": "b1ed73c359567e65c5fda03489ae713f730e353121dfe19f61e87a7ae1f2a70e"
+        }
+      ],
+      "index_sha256": "8d6072c7b6ed4cc6f47e616af73ece0a2576e72a10b2206fa597e4210cd7d973",
+      "native_states_sha256": "1ef639cdf19b876701a7b011595b8f1993b22db3017c9a41c7d8e8e33ca15ce3",
+      "cloth_states_sha256": "397c615c0ba984bd24226bbfe674fe3c267cba289d5206ff42c37f4b69732748",
+      "summary_sha256": "82447dccac18a3ea2777948e29c7d10015ea9b89ac527c9bea354c81c4a599bc"
+    },
+    {
+      "id": "ordinary_v28_rgbd_right_then_short_pass_s7356",
+      "status": "VERIFIED_RAW_AND_SAME_TICK_REPLAY",
+      "samples_200hz": 8744,
+      "first_s": 0.005,
+      "last_s": 43.72,
+      "physics_hz": 200,
+      "replay_hz": 10,
+      "replay_robot_cloth_samples": 437,
+      "same_step_robot_cloth": true,
+      "chunks": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00000.npz",
+          "sha256": "c9fa1005633c79615497285f341f913bd2bdfecb02c70fb1a6ca7dcd56c60bd9"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00001.npz",
+          "sha256": "ead7db9b09d2df7bfd8679764eab1edc74bb636962f12cae4097f53ab102650d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00002.npz",
+          "sha256": "c55672692759e35d931747fae4d4f24ea62c973cdf2b7bd4a6686e91f2ff73e1"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00003.npz",
+          "sha256": "24047d770627ef6be778e135fc670d4ba68b7eda753c4aa98a337a0f4a6632bc"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00004.npz",
+          "sha256": "ff40a11353d1c6b4087bd3c57819cbeb9530317331915aff4e1f749cc478188a"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00005.npz",
+          "sha256": "31727c37b5d96ab06f4847c9258a928467a06303e226c163f1755a88e6ab3dc0"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00006.npz",
+          "sha256": "7d89b38ca5a3db626e91eeb772177cc38e698ab4175dfb9da1eab3476d0a96e1"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00007.npz",
+          "sha256": "c4de872b947f5327904ead7d917e990349342e415d564fa57350aa1acfd21d01"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00008.npz",
+          "sha256": "54b0c96e60105aa557e580a353f4353e1ece9a6ecef4a3809ccf0a41e5ad4fb6"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00009.npz",
+          "sha256": "70bf4f2f6baa73b7cc7809306806dc2a8ee7fd0f1e02c74804d31c283c2774b5"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00010.npz",
+          "sha256": "b8804ab8f2882eb5164f1dea530ce36e117c189ad4c8c408fe4fc4d77d01996b"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00011.npz",
+          "sha256": "a9807cc15310cf2f0051250e6724737ef4c30e328ea3f27c2f0bb83e823cb6e3"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00012.npz",
+          "sha256": "8a6aada4078ac71310fbe37939ff2ab54347a904880d94f61d6bff390c805796"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00013.npz",
+          "sha256": "3e9693f5e86dfaba575e7455ac487881f713e0f201acd03b043aa755048ab1c9"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00014.npz",
+          "sha256": "bf1fda2358ee1cdb9e4df991178cc14d129382377b752457b692e626a2fc4106"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00015.npz",
+          "sha256": "17750d323f51614eaafbf18849f7e3be9b2cf3187021f1c07fcf8c13e9101c39"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00016.npz",
+          "sha256": "4f039169a50317da7fdc124c22933277c1bd2b05f6d20d93272f3851b487b725"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00017.npz",
+          "sha256": "1c16e356ba088cae003d84dbbaa406e001c5c72bc78bd264c848088bbf18ea21"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00018.npz",
+          "sha256": "8f7c454348c3ec5e96d3cf17bf36de511dd2d018bf4db07c63727dd4e8c7f262"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00019.npz",
+          "sha256": "a2357fbb81b9207a5e89f5fdddef2bf967ff264f95a72b0693aedcb4ba1b46dd"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00020.npz",
+          "sha256": "c84a27a175b9ca49b5397a31c52d397f1649bd57c4b9a5373f7fc4202c6c156d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00021.npz",
+          "sha256": "7e60b183b5ca0706dd0b49ace5baad40b0db168595b07b630ba143fc336988be"
+        }
+      ],
+      "index_sha256": "651aa953969304d11cdfa4670e2bd5b96800918a4e00ca96e9b12f0cab75c464",
+      "native_states_sha256": "75b8d7dc5a9aea57ed3840608e5b83ae65e62a022a7e5b01cf93f9b1d30af54e",
+      "cloth_states_sha256": "e0ac4dc509c1015e55e2ec8ac48298bb1f877a609fc6ce58c8e62a56506aeef5",
+      "summary_sha256": "6aded5a9d8ba1e4c7e34d7530f9a6b6b42125533b60851f89991414f2b7b0924"
+    },
+    {
+      "id": "ordinary_v28_rgbd_long_timed005_s7351",
+      "status": "VERIFIED_RAW_AND_SAME_TICK_REPLAY",
+      "samples_200hz": 11272,
+      "first_s": 0.005,
+      "last_s": 56.36,
+      "physics_hz": 200,
+      "replay_hz": 10,
+      "replay_robot_cloth_samples": 563,
+      "same_step_robot_cloth": true,
+      "chunks": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00000.npz",
+          "sha256": "438d7602f2a100622b834f386e06a65aba402d70e7dffc7fdcd76b560c567667"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00001.npz",
+          "sha256": "3fefe79f5bcddc298ca157014b7ee6968c06508b9c1daff0c9b855f937dc2632"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00002.npz",
+          "sha256": "f21b1011150cabdc0681c39768284980e1c809bfb1e1334f1259ca7192c83783"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00003.npz",
+          "sha256": "929bfbc5a010174520e63db75ef328031a7c8f687484301f98e1378b2d311ecf"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00004.npz",
+          "sha256": "009d20b7a2d852ea66c76b9beddd39f8a859be2d335a3be683bb075afbc0a747"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00005.npz",
+          "sha256": "056fb2c85cceebf30e25b23629bce510b50e2125fae9b0f8b92a12786c373c0d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00006.npz",
+          "sha256": "b733353af842243137e40907f3ac625831b9f1c7e43d53eadf4a8dc005c81eb9"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00007.npz",
+          "sha256": "de3b1d7f097089dbb80d563ef12e7b0c746c77b1c52b77cc44dd2642304d7a1f"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00008.npz",
+          "sha256": "109ede3bd251acce9819e7554d78f159fdca01cb3571ad9bf52277c87fc46a99"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00009.npz",
+          "sha256": "f4bbddbf23452fc21ccd409577bcb3943f2eedd25b6e53d3bea519ce47959d93"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00010.npz",
+          "sha256": "07ebc306a3df1396b37c206071aa3387fe255aac7231cd2606607767ef406717"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00011.npz",
+          "sha256": "d3d0fe1d78fb94f70c5163ff01c937e6751bd0512c9edb163986742f86e9ba4c"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00012.npz",
+          "sha256": "93289cfa4ec13143d14ac293fc3fdd402f2b6b8ba69452f3d840b75c39a2e944"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00013.npz",
+          "sha256": "fc9283baf05e47fc308ae4ef0647e0f372110009ccd2e35fd4007e6d188c1b56"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00014.npz",
+          "sha256": "a857102a207e3cda9ee49a70b0193c8bcadea256245c82cef5e62bc7dd776518"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00015.npz",
+          "sha256": "56a8ebf86a7bbdc4aeddd0a23ca4f1027be71830d0453457473644372edc7361"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00016.npz",
+          "sha256": "baf518acfd2c8916d45e74f3cf0bb316ab53bf0401ade3b38db306fd8252b3fd"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00017.npz",
+          "sha256": "39318b71f0d99546f10808d5f85948b4a810bf44b07c23ef62a54b896cc25b24"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00018.npz",
+          "sha256": "d7a25734ab2cf31a1ca643357cd312bc5d0a521a12cc4c48bcae07e885af29c2"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00019.npz",
+          "sha256": "f21b70c1e24271cb8b3aaf7cc8f00e162362178a576c0ae26e55962cb1980d45"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00020.npz",
+          "sha256": "67f99c258210bf97fea59bf2879533c20ef04807db39f35b1d375658228681cb"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00021.npz",
+          "sha256": "ddceba1aadab882688e2f6f73513b203e9d66d42960fcc87144e14a00e45715d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00022.npz",
+          "sha256": "8170ae4e2a3789fcafde7b00b7268cc151f1b6f7ed581c7431946f7f9a212ade"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00023.npz",
+          "sha256": "c239caa5d6033c3f946159eb210cfc986558c175a9781db59e4219b2ea517a92"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00024.npz",
+          "sha256": "12a39a4cb6156d120dac7f73b3d7f4a6b2999a807649eafa5a9cb255a9cef171"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00025.npz",
+          "sha256": "ed3571c32b9f605eb0bc65f70c245a76ac1d579ae081a5c1d6b7573d5f828c30"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00026.npz",
+          "sha256": "95a2c8859812576bfe36279933f90052f455572f479bc2d6796de43a77665dee"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00027.npz",
+          "sha256": "53fc3360799d1b2141fe524fc2ff19e66f98ec21eb826e5014b0787f7b12b1cb"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_long_timed005_s7351/proprio_200hz/chunk_00028.npz",
+          "sha256": "1ed55dd5b708f01a7f56368c579ca291cf5b13a9bf9f1772100abbf286d71597"
+        }
+      ],
+      "index_sha256": "b9c0297c0e8b72d9bf0523faf65fbf2251d76b8c67317dc5fad354cbb3759880",
+      "native_states_sha256": "5392abc28baaa6b93909a15c5045debe2e9756d860dbe7cfd9e320cd876a4c94",
+      "cloth_states_sha256": "0e0cf83debff1228b086653bc2dc47661643e0b3f47244db50fd42c2bc8b6dbc",
+      "summary_sha256": "ebacd4ca7e4d3ca13ea91f3b9b56e369e6f4440ac64f699929227f85c6513450"
+    },
+    {
+      "id": "ordinary_v28_rgbd_short_timed005_s7351",
+      "status": "VERIFIED_RAW_AND_SAME_TICK_REPLAY",
+      "samples_200hz": 11200,
+      "first_s": 0.005,
+      "last_s": 56.0,
+      "physics_hz": 200,
+      "replay_hz": 10,
+      "replay_robot_cloth_samples": 560,
+      "same_step_robot_cloth": true,
+      "chunks": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_short_timed005_s7351/proprio_200hz/chunk_00000.npz",
+          "sha256": "438d7602f2a100622b834f386e06a65aba402d70e7dffc7fdcd76b560c567667"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_short_timed005_s7351/proprio_200hz/chunk_00001.npz",
+          "sha256": "3fefe79f5bcddc298ca157014b7ee6968c06508b9c1daff0c9b855f937dc2632"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_short_timed005_s7351/proprio_200hz/chunk_00002.npz",
+          "sha256": "f21b1011150cabdc0681c39768284980e1c809bfb1e1334f1259ca7192c83783"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_short_timed005_s7351/proprio_200hz/chunk_00003.npz",
+          "sha256": "929bfbc5a010174520e63db75ef328031a7c8f687484301f98e1378b2d311ecf"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_short_timed005_s7351/proprio_200hz/chunk_00004.npz",
+          "sha256": "009d20b7a2d852ea66c76b9beddd39f8a859be2d335a3be683bb075afbc0a747"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_short_timed005_s7351/proprio_200hz/chunk_00005.npz",
+          "sha256": "056fb2c85cceebf30e25b23629bce510b50e2125fae9b0f8b92a12786c373c0d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_short_timed005_s7351/proprio_200hz/chunk_00006.npz",
+          "sha256": "b733353af842243137e40907f3ac625831b9f1c7e43d53eadf4a8dc005c81eb9"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_short_timed005_s7351/proprio_200hz/chunk_00007.npz",
+          "sha256": "de3b1d7f097089dbb80d563ef12e7b0c746c77b1c52b77cc44dd2642304d7a1f"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_short_timed005_s7351/proprio_200hz/chunk_00008.npz",
+          "sha256": "97d7388fae6bfa514779bab2d4c3425803a8278a417717fd34fa34fa27e57dda"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_short_timed005_s7351/proprio_200hz/chunk_00009.npz",
+          "sha256": "49f2ba7fbfd71707e49d2c1d77d4ea7e0d08d32b122e5ebc32d8b590821853ea"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_short_timed005_s7351/proprio_200hz/chunk_00010.npz",
+          "sha256": "9e9d0918de70f084fc2e95a430f8b56914c357dabedde378ade989e9bba6d862"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_short_timed005_s7351/proprio_200hz/chunk_00011.npz",
+          "sha256": "9b88be6fc20cc94853abc34a3e6bc2af702b735c477253b002688982dc74c9fe"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_short_timed005_s7351/proprio_200hz/chunk_00012.npz",
+          "sha256": "ac9226af799d437dded600b2252a09ada54f8196fc0d7906d9173fb5573e8a01"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_short_timed005_s7351/proprio_200hz/chunk_00013.npz",
+          "sha256": "71dc188de228d691594f9c4bd6ed176e110521ebb3538629347518e21b5e1518"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_short_timed005_s7351/proprio_200hz/chunk_00014.npz",
+          "sha256": "6163d66b1f4966b50c49e54db259a5b4dcbc9bfa9236e196ad165a1fb65b20a7"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_short_timed005_s7351/proprio_200hz/chunk_00015.npz",
+          "sha256": "1b0c183d1ba8f2a6fcaf75028bb3cc5500af7e1278a57022e4c16760f03afd9a"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_short_timed005_s7351/proprio_200hz/chunk_00016.npz",
+          "sha256": "bee833cbff8fb549d5586166243de1ce729f2de4b6448af7dddd833a9b0cba1e"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_short_timed005_s7351/proprio_200hz/chunk_00017.npz",
+          "sha256": "0baa52e52341b801b1622356c83c682c935182a589189f87e3046868dad78ef9"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_short_timed005_s7351/proprio_200hz/chunk_00018.npz",
+          "sha256": "0896e9097903d4f0b01fb4dfd5f3176b4ea0bb6d339e85a9cfca964fc21dd316"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_short_timed005_s7351/proprio_200hz/chunk_00019.npz",
+          "sha256": "537c58957289de36429eb06618a7bc6eb9cfc13f75f7f58d44bf742c89d4d654"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_short_timed005_s7351/proprio_200hz/chunk_00020.npz",
+          "sha256": "5fda6be6a269a76200aeb2a28cb4e8e121e872591e5bc404259f6bf284415147"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_short_timed005_s7351/proprio_200hz/chunk_00021.npz",
+          "sha256": "c3a5eb94fc4ed25dc4f86a9bb239605a6e4cf6e85d42cf192c1d0475a0c003fa"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_short_timed005_s7351/proprio_200hz/chunk_00022.npz",
+          "sha256": "c0b9558045173550e6c8d9fac3eb2836074a4c8e7ca2659b515549ed326e6115"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_short_timed005_s7351/proprio_200hz/chunk_00023.npz",
+          "sha256": "a805a29bd931e5f02fec739afc8d6bbb21a13f5869cfa336ed020f2ee22590e7"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_short_timed005_s7351/proprio_200hz/chunk_00024.npz",
+          "sha256": "f20723c1d6641ab7e0064722fd462da26c76091134d3604b866dff77f4102ee8"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_short_timed005_s7351/proprio_200hz/chunk_00025.npz",
+          "sha256": "a81533c4b6798e6d064117a995a2758081dade50fcbd89c97ddd4d3d3d1c4b8f"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_short_timed005_s7351/proprio_200hz/chunk_00026.npz",
+          "sha256": "c4eba31ea96f182e30cc2782e11569ceb2c31da6bb4e0e8c325b502809ce8908"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_short_timed005_s7351/proprio_200hz/chunk_00027.npz",
+          "sha256": "3d7c59c106c0e639846671e14d7e758346fa4377c554fc9a7694db561a8bca8d"
+        }
+      ],
+      "index_sha256": "e45fbf617545380fffff42186971672ba47183a12c373b02ab8d65ea833b89f3",
+      "native_states_sha256": "4a6201d845b50526f4c28619a83161789cbbf7775680af9e3e40ec17bccb6925",
+      "cloth_states_sha256": "eb1eab37492e024a1c8d8a5c83b4492da317f7ed2a159be979e94bd601e78cd7",
+      "summary_sha256": "fe4d19c702a0d058789a992812be99f6c19e0ecdadd37dd829a92b042214add2"
+    },
+    {
+      "id": "ordinary_v30_rgbd_long_plus02_s7351",
+      "status": "VERIFIED_RAW_AND_SAME_TICK_REPLAY",
+      "samples_200hz": 8380,
+      "first_s": 0.005,
+      "last_s": 41.9,
+      "physics_hz": 200,
+      "replay_hz": 10,
+      "replay_robot_cloth_samples": 419,
+      "same_step_robot_cloth": true,
+      "chunks": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_long_plus02_s7351/proprio_200hz/chunk_00000.npz",
+          "sha256": "438d7602f2a100622b834f386e06a65aba402d70e7dffc7fdcd76b560c567667"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_long_plus02_s7351/proprio_200hz/chunk_00001.npz",
+          "sha256": "3fefe79f5bcddc298ca157014b7ee6968c06508b9c1daff0c9b855f937dc2632"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_long_plus02_s7351/proprio_200hz/chunk_00002.npz",
+          "sha256": "f21b1011150cabdc0681c39768284980e1c809bfb1e1334f1259ca7192c83783"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_long_plus02_s7351/proprio_200hz/chunk_00003.npz",
+          "sha256": "929bfbc5a010174520e63db75ef328031a7c8f687484301f98e1378b2d311ecf"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_long_plus02_s7351/proprio_200hz/chunk_00004.npz",
+          "sha256": "009d20b7a2d852ea66c76b9beddd39f8a859be2d335a3be683bb075afbc0a747"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_long_plus02_s7351/proprio_200hz/chunk_00005.npz",
+          "sha256": "056fb2c85cceebf30e25b23629bce510b50e2125fae9b0f8b92a12786c373c0d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_long_plus02_s7351/proprio_200hz/chunk_00006.npz",
+          "sha256": "b733353af842243137e40907f3ac625831b9f1c7e43d53eadf4a8dc005c81eb9"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_long_plus02_s7351/proprio_200hz/chunk_00007.npz",
+          "sha256": "de3b1d7f097089dbb80d563ef12e7b0c746c77b1c52b77cc44dd2642304d7a1f"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_long_plus02_s7351/proprio_200hz/chunk_00008.npz",
+          "sha256": "109ede3bd251acce9819e7554d78f159fdca01cb3571ad9bf52277c87fc46a99"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_long_plus02_s7351/proprio_200hz/chunk_00009.npz",
+          "sha256": "81a779fb13c7f519523b6630cac4896867d13d58e93df7d7b64b11143ea79675"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_long_plus02_s7351/proprio_200hz/chunk_00010.npz",
+          "sha256": "b3af6e5d510da5a4b5d3bedb6a65ec6d24d2ae1f9a82b8d804ff1b256dc289b9"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_long_plus02_s7351/proprio_200hz/chunk_00011.npz",
+          "sha256": "8ee3593c58a3e179840203f6e0a5c10f8ac5c02abcf2a93278bac83ad00a9b41"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_long_plus02_s7351/proprio_200hz/chunk_00012.npz",
+          "sha256": "91c9aedda6d56c18ad8f3a5117d7437454837af835755e3d3e291e6732000cef"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_long_plus02_s7351/proprio_200hz/chunk_00013.npz",
+          "sha256": "69b11607c2f80434fd76a155c6ab3dffc51c3055fd63cebea935a109dde7c571"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_long_plus02_s7351/proprio_200hz/chunk_00014.npz",
+          "sha256": "558989a9f25474d156b79d6d538fa78744d32cd30db39477f7dd48f8cecc78f8"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_long_plus02_s7351/proprio_200hz/chunk_00015.npz",
+          "sha256": "283617f0b5e30f05a0ee712f7051f69f5d96b2adb66678d719a7b2f1babae5b0"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_long_plus02_s7351/proprio_200hz/chunk_00016.npz",
+          "sha256": "f13ad0520404a64584920145ec643d78217acdddc198563a466c9fafeb0de23a"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_long_plus02_s7351/proprio_200hz/chunk_00017.npz",
+          "sha256": "f6be98a7a08f507cc35f4da2e1d62d59de5a84e4a4838fcebdf7e06834fd9c54"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_long_plus02_s7351/proprio_200hz/chunk_00018.npz",
+          "sha256": "df6ea887404609c5f6d15efcaa6a62ef933609b1e72e8c9fd38b2c395a715956"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_long_plus02_s7351/proprio_200hz/chunk_00019.npz",
+          "sha256": "98d9e5cd6a5bd884d6b4980eba9171fdb55bc6284161ec93b7e8d396f8b8caf4"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_long_plus02_s7351/proprio_200hz/chunk_00020.npz",
+          "sha256": "c656a788bd867e0c60d8b15a46bf3b611053084f1c1519e94389731860f7adc6"
+        }
+      ],
+      "index_sha256": "24ecd029f3958f36b564f7f4cb505362df5c45629faa025031756b257a892952",
+      "native_states_sha256": "1251eda115719d4dda13395aca4892bddf60facca1c0289f5bf37a6600c03afd",
+      "cloth_states_sha256": "a8de9548dd82de23ff0c57241a0b823cdaf146c0a8c9670e5573f243c474c6d0",
+      "summary_sha256": "3d9b53b7484ab4efaef585ea81312342b970bb65296dc644083b832b255ec34e"
+    },
+    {
+      "id": "ordinary_v30_rgbd_short_plus02_s7351",
+      "status": "VERIFIED_RAW_AND_SAME_TICK_REPLAY",
+      "samples_200hz": 11212,
+      "first_s": 0.005,
+      "last_s": 56.06,
+      "physics_hz": 200,
+      "replay_hz": 10,
+      "replay_robot_cloth_samples": 560,
+      "same_step_robot_cloth": true,
+      "chunks": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00000.npz",
+          "sha256": "438d7602f2a100622b834f386e06a65aba402d70e7dffc7fdcd76b560c567667"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00001.npz",
+          "sha256": "3fefe79f5bcddc298ca157014b7ee6968c06508b9c1daff0c9b855f937dc2632"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00002.npz",
+          "sha256": "f21b1011150cabdc0681c39768284980e1c809bfb1e1334f1259ca7192c83783"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00003.npz",
+          "sha256": "929bfbc5a010174520e63db75ef328031a7c8f687484301f98e1378b2d311ecf"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00004.npz",
+          "sha256": "009d20b7a2d852ea66c76b9beddd39f8a859be2d335a3be683bb075afbc0a747"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00005.npz",
+          "sha256": "056fb2c85cceebf30e25b23629bce510b50e2125fae9b0f8b92a12786c373c0d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00006.npz",
+          "sha256": "b733353af842243137e40907f3ac625831b9f1c7e43d53eadf4a8dc005c81eb9"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00007.npz",
+          "sha256": "de3b1d7f097089dbb80d563ef12e7b0c746c77b1c52b77cc44dd2642304d7a1f"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00008.npz",
+          "sha256": "97d7388fae6bfa514779bab2d4c3425803a8278a417717fd34fa34fa27e57dda"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00009.npz",
+          "sha256": "ad16b081187a0a0d28564d31b52d576ffde16be596a191c6ed9827d08710fa3b"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00010.npz",
+          "sha256": "67ffe16344f27cbe0724007143a34f5fc0049ff91019ec1f46a62f8163279442"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00011.npz",
+          "sha256": "e5f6c09d0d20918419e80f06fe424bf0f1049e0c902c332e6bd1c619555a2d51"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00012.npz",
+          "sha256": "bb3d6202b2aa7ed97479f838a4da9bbc484d74033f351e872666ad9e7b18fb9e"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00013.npz",
+          "sha256": "7bcc2216e2b5e54d6b82330b7137d246c8c12d14e8c355aedd00fc3919f6a696"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00014.npz",
+          "sha256": "4bfe82823501e90775253dd63cb46b255784f65ce811fd7fd083cc7e766f8b4c"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00015.npz",
+          "sha256": "c0decacfe35b94c27e61792d83064318d2223d21c0f727e40a01c972d92dee59"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00016.npz",
+          "sha256": "962ff4c70491407078f4001c7e4380d0072ec9814e66fa9f314ac242be01b56a"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00017.npz",
+          "sha256": "b1df59574b1dd4269fc5ee9ec13a5379000ef54cdb5363c5775feca5adb12527"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00018.npz",
+          "sha256": "90db9fb30f0213f03fb0f1fd846a27dbd337c9603ae1b0f93c29cc9c81d11477"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00019.npz",
+          "sha256": "7feb5133bf997f5ede1619478ce269827c269ca176262b2f92c6fbd414267bf3"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00020.npz",
+          "sha256": "2786a26fdd14ed1327a1228ffb930305aa05bd33c5c753e311a60728db48819a"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00021.npz",
+          "sha256": "e295962543c901ff7ecc83b2aae86fbfdfcc63c873cff78305cce5c2864bf36d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00022.npz",
+          "sha256": "dd54b1050d1e165b7947ca990252a791eb79f54475f70ae03cd92569271f52c9"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00023.npz",
+          "sha256": "46d13c24a483e97bd83c2009320667a9289650ae81bfa6d6f84a5f2b9d2f5a26"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00024.npz",
+          "sha256": "3a04d3bee7fb91e7899bc55e87a516a3017896f097024394e619721ba6533bf9"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00025.npz",
+          "sha256": "76ff46e0bacdcd0915a59a576c06a46912bf8cc9846c89c8c5365a8d4956c807"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00026.npz",
+          "sha256": "5a7905c7aa49f638e16044986dd55673120e1bffca5e6a0b719e7ac90b8578a5"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00027.npz",
+          "sha256": "2ea90d69757cc0f04346a096ae25b49a2d8a6257dc9d939eba79630cea4d6dd2"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_rgbd_short_plus02_s7351/proprio_200hz/chunk_00028.npz",
+          "sha256": "cb9c98dd8dfb36cc6aeec146f2277698249fb020a76c8cf148d7747a5bea3cf3"
+        }
+      ],
+      "index_sha256": "217d00260f6432f18d7f0e5fe3552398e1f2a6aa4811b21b77803c23cc8d5036",
+      "native_states_sha256": "f0fee258d33583e1c07289370dc6fd233120dd176fbb23551a80cb84c8a37b4e",
+      "cloth_states_sha256": "c776bb3f55e4ff151e0047ab3b51bfc67bc569b05b7c844a291a7240241a2767",
+      "summary_sha256": "110b79a76d99a1dcd057402facec505faf9d616a11785fb866717c95802cca60"
+    },
+    {
+      "id": "ordinary_v30_empty_protective_gait_s7361",
+      "status": "VERIFIED_RAW_AND_SAME_TICK_REPLAY",
+      "samples_200hz": 4853,
+      "first_s": 0.005,
+      "last_s": 24.265,
+      "physics_hz": 200,
+      "replay_hz": 10,
+      "replay_robot_cloth_samples": 242,
+      "same_step_robot_cloth": null,
+      "chunks": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_empty_protective_gait_s7361/proprio_200hz/chunk_00000.npz",
+          "sha256": "091166bc1dbd55d5b236ff1f82e8b84c8e11a829f67e8cd900233ced55e72c61"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_empty_protective_gait_s7361/proprio_200hz/chunk_00001.npz",
+          "sha256": "7b3d6428f62352c0ae28801ee057058e30ba5d89706d1d4aa68365a3e7204bbb"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_empty_protective_gait_s7361/proprio_200hz/chunk_00002.npz",
+          "sha256": "24b15df5ba8c714c12cb3dddc7317630fb3965bd734bbc49b4ee26b37f2c711e"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_empty_protective_gait_s7361/proprio_200hz/chunk_00003.npz",
+          "sha256": "a9cbdc45ef6b464c33a58a1f08bdcb19dcb5b8d18bf4d4f82314ba06f8e33b51"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_empty_protective_gait_s7361/proprio_200hz/chunk_00004.npz",
+          "sha256": "a3b703c7fda07716d218ca6b0d2a734786add903e215c8d41b620ff7a874e32e"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_empty_protective_gait_s7361/proprio_200hz/chunk_00005.npz",
+          "sha256": "d96ad7fd8868eabe576e14bbdfdf7b75dedebb3417af2b665b776399c5898649"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_empty_protective_gait_s7361/proprio_200hz/chunk_00006.npz",
+          "sha256": "da8770b80102e237592703abcf0547b61b5b8d4b75f43acfdba43a88cbda83f1"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_empty_protective_gait_s7361/proprio_200hz/chunk_00007.npz",
+          "sha256": "6c869c4b753a47e39642c46ac483411a7ede3e53168841438a47689efbdf64aa"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_empty_protective_gait_s7361/proprio_200hz/chunk_00008.npz",
+          "sha256": "378b1120c578474cd1701d805816c663ebf5fd6e89dceba5ee3691c8f8bc89ae"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_empty_protective_gait_s7361/proprio_200hz/chunk_00009.npz",
+          "sha256": "c0c88e4399b1bddc40e18e62e51f777d9289c9885552eaafaf66c4266f582e58"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_empty_protective_gait_s7361/proprio_200hz/chunk_00010.npz",
+          "sha256": "6ecd928d2835cf0dbf68bdcd0bbab8231e66a700a5857a2c61fb87a4cbeaf335"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_empty_protective_gait_s7361/proprio_200hz/chunk_00011.npz",
+          "sha256": "6ae4fc344a7423e33987d8fd39b36bd3e5f54c07c1d19a79fcad70292ab4b9de"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v30_empty_protective_gait_s7361/proprio_200hz/chunk_00012.npz",
+          "sha256": "7eccebb45a8d1ca7bc09fb05183c7c82d9c9634be759545eb51f9e7593e2dd5f"
+        }
+      ],
+      "index_sha256": "3bd7e4438736e53078fc09d08b4a6777bb5d23e8517a0817ae8ffeb6fa797e8c",
+      "native_states_sha256": "c978ecd437fa09fb1074f28bcbab1a4dd9742efec71074b2120b016c80e90d6d",
+      "cloth_states_sha256": null,
+      "summary_sha256": "53578797178d044b518af831acf644298a2280168e000d4cca86736ea40c99dc"
+    },
+    {
+      "id": "ordinary_v32_rgbd_long_fresh_plus02_s7351",
+      "status": "VERIFIED_RAW_AND_SAME_TICK_REPLAY",
+      "samples_200hz": 11260,
+      "first_s": 0.005,
+      "last_s": 56.300000000000004,
+      "physics_hz": 200,
+      "replay_hz": 10,
+      "replay_robot_cloth_samples": 563,
+      "same_step_robot_cloth": true,
+      "chunks": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00000.npz",
+          "sha256": "438d7602f2a100622b834f386e06a65aba402d70e7dffc7fdcd76b560c567667"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00001.npz",
+          "sha256": "3fefe79f5bcddc298ca157014b7ee6968c06508b9c1daff0c9b855f937dc2632"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00002.npz",
+          "sha256": "f21b1011150cabdc0681c39768284980e1c809bfb1e1334f1259ca7192c83783"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00003.npz",
+          "sha256": "929bfbc5a010174520e63db75ef328031a7c8f687484301f98e1378b2d311ecf"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00004.npz",
+          "sha256": "009d20b7a2d852ea66c76b9beddd39f8a859be2d335a3be683bb075afbc0a747"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00005.npz",
+          "sha256": "056fb2c85cceebf30e25b23629bce510b50e2125fae9b0f8b92a12786c373c0d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00006.npz",
+          "sha256": "b733353af842243137e40907f3ac625831b9f1c7e43d53eadf4a8dc005c81eb9"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00007.npz",
+          "sha256": "de3b1d7f097089dbb80d563ef12e7b0c746c77b1c52b77cc44dd2642304d7a1f"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00008.npz",
+          "sha256": "109ede3bd251acce9819e7554d78f159fdca01cb3571ad9bf52277c87fc46a99"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00009.npz",
+          "sha256": "0b73ac77702be3472b7957d11705df8e27ec8af63f877e73801d69b81fa251aa"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00010.npz",
+          "sha256": "380e595d81cdcb475ad4e46b8e8b6edf170c719eafa2b5f19303e520910a4128"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00011.npz",
+          "sha256": "521aac806a9d6d3ddf3c5457114f5a93b30edf66aa61551f38208669d38dc676"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00012.npz",
+          "sha256": "6f8f35bfb063913fd37adc23adc5b52e9ba379ef0d0d0bd84748ddc5c7c1e9ad"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00013.npz",
+          "sha256": "d401c04c2401592b0d00b550136ff753820d0be33a442f0760e6813adedda947"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00014.npz",
+          "sha256": "5e96234673f813644f95dcb5079c035292e064d66c22c5f8cfd9d5adcd5e1ab3"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00015.npz",
+          "sha256": "0dfbd7e409331b92cd5e8bd77660b5c7e2a6b8e3d712dde4ce4c6143ebd902de"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00016.npz",
+          "sha256": "360662d9aaba5a6a1e52206c6ded18ab0095ccf326ae79babb09f6ada433af1e"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00017.npz",
+          "sha256": "9244b6a3d6edf4d641b5553ef55c4cef8339c2ba57f7667958af4ec572e98feb"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00018.npz",
+          "sha256": "7abbed9c705804480e7a823a0eca9340fe06d2732188ee34a4eea8eb9ccc2d9d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00019.npz",
+          "sha256": "eb6b5b2c8344622a878390eea1cac08c6aa5a86448b08915bcbaf55369ca7bf0"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00020.npz",
+          "sha256": "2838e19440db09b1fe2b767a5ea402017e8092a7bff48f67dcc8a503885bca9b"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00021.npz",
+          "sha256": "2501a49bfe7d05c0f03f067b8ca08a1ac68361e86562af9db70a4188c293f09a"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00022.npz",
+          "sha256": "3b745091298d09ef10c3bd26c3102af85064cde92e76e60c983eef44c8f6c31e"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00023.npz",
+          "sha256": "10e071186a68a110575cc56680fadb16ea6dff47a5c5b61a38115eb74a904b16"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00024.npz",
+          "sha256": "ca0f9ce3747b285a376cfbc1841b866bb0da8ef353be462400ed46914f474139"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00025.npz",
+          "sha256": "3d76b74772cf71b171ce38e551e33a670c74914e2a51b06bbca479e520e74fd9"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00026.npz",
+          "sha256": "d196ad3000a16c94fea28c93ee52b94fdb3e5666ee2ce13ef2a6600e0a0aa15d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00027.npz",
+          "sha256": "4680a8c145f60560dcb2fae7c51d294af691e4e28dade0aa0f730b9ad330f732"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_long_fresh_plus02_s7351/proprio_200hz/chunk_00028.npz",
+          "sha256": "28933d0a734eae8033f0f055e99952fbd34428cc5fb369c450f0376d0d093ce3"
+        }
+      ],
+      "index_sha256": "ebe8b3e335c829f7eaf92b03d118e88c8f396514c80d68554e0d1f047a8cab90",
+      "native_states_sha256": "48f00d90883d370ff17936ae1b22422379efd043c22b5ff59fc15f4f69c112b4",
+      "cloth_states_sha256": "95463968aaefc4bd3a660c5cb1751f1b2fec63e23823358e786c6873ccf3c206",
+      "summary_sha256": "86aad781fee3b008d6c8683de79d0bcb2adb0d95cea121c7c413924ed341de9b"
+    },
+    {
+      "id": "ordinary_v32_rgbd_short_fresh_plus02_s7351",
+      "status": "VERIFIED_RAW_AND_SAME_TICK_REPLAY",
+      "samples_200hz": 12804,
+      "first_s": 0.005,
+      "last_s": 64.02,
+      "physics_hz": 200,
+      "replay_hz": 10,
+      "replay_robot_cloth_samples": 640,
+      "same_step_robot_cloth": true,
+      "chunks": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00000.npz",
+          "sha256": "438d7602f2a100622b834f386e06a65aba402d70e7dffc7fdcd76b560c567667"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00001.npz",
+          "sha256": "3fefe79f5bcddc298ca157014b7ee6968c06508b9c1daff0c9b855f937dc2632"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00002.npz",
+          "sha256": "f21b1011150cabdc0681c39768284980e1c809bfb1e1334f1259ca7192c83783"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00003.npz",
+          "sha256": "929bfbc5a010174520e63db75ef328031a7c8f687484301f98e1378b2d311ecf"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00004.npz",
+          "sha256": "009d20b7a2d852ea66c76b9beddd39f8a859be2d335a3be683bb075afbc0a747"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00005.npz",
+          "sha256": "056fb2c85cceebf30e25b23629bce510b50e2125fae9b0f8b92a12786c373c0d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00006.npz",
+          "sha256": "b733353af842243137e40907f3ac625831b9f1c7e43d53eadf4a8dc005c81eb9"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00007.npz",
+          "sha256": "de3b1d7f097089dbb80d563ef12e7b0c746c77b1c52b77cc44dd2642304d7a1f"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00008.npz",
+          "sha256": "97d7388fae6bfa514779bab2d4c3425803a8278a417717fd34fa34fa27e57dda"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00009.npz",
+          "sha256": "9175e79646fe5c25d16ea0d0a7cad898c06ea9549e6285fa82b9e70b8befda1d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00010.npz",
+          "sha256": "1d09cfa234a6f9964d40241cd8656dfa7e71088489d3a6f9790268dbc7d07418"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00011.npz",
+          "sha256": "8ad725c6943c3befd369838ab483a6c4484d928712c9be1333f650c0c48fa979"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00012.npz",
+          "sha256": "579faaec657b88959d1da502e6e1dfd36c9b092769e2cf1107c116dc94216d2e"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00013.npz",
+          "sha256": "07c02a90253f016e94fc7e05e6c6a30707c71ec54e9d7a3392b4cf07ff9bedcf"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00014.npz",
+          "sha256": "d3d5669f642d97f3a546825a184913eea8d0dd64b80062d43dc093d669cbe10a"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00015.npz",
+          "sha256": "1f03010b87d5d90127a4e70e524b376d64cff1b419292ca4d99829ca38dec6da"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00016.npz",
+          "sha256": "6ba44169394594f4bcbe966e041097cc699886306e200f0193a5b24890313a97"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00017.npz",
+          "sha256": "0da6a6a6331563a985e32baf7affa40bd0de4732c3d1ed55cd44470acc2550ae"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00018.npz",
+          "sha256": "df611e1817061f171a207bc9d3453801af0a94299a51469cd452108e4a89b679"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00019.npz",
+          "sha256": "d20f4da71ca95e013b44eace9db9d48de3b43e1a77a22f19d67be5bcf36d63b4"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00020.npz",
+          "sha256": "52fb498115bcebbd4fa0e0188f3953566687d7776731050efdfbb44deb406e94"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00021.npz",
+          "sha256": "dbeb21ab1ba4ea2f9f2750fce50bd1d4d0546256dd1a33130c45aa5dc5369e0d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00022.npz",
+          "sha256": "3e2e938158382c5f76081b01b9f5aa2649ca814fdac76a14ba11baa1da105ccd"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00023.npz",
+          "sha256": "2e4d4a223ce90a304da6928e5e53ace201d29abee66cceea19ae14a63632d3ee"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00024.npz",
+          "sha256": "b2fcb53eaecfdf25fc17f3f50e81c0946188e329a450de88e0062c65546aa5d0"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00025.npz",
+          "sha256": "85b696823d97f6e64b1b868c05fe35a17f19c907acc5ce24722473f4da8305f7"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00026.npz",
+          "sha256": "e3988ca7822211be878cd273bf1f89ed5168b5efdbe2ad79a76f179072a98e26"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00027.npz",
+          "sha256": "940f0a85754d16d40830e03922a7c4c3f8090c495abe127d117ad6126a6653e1"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00028.npz",
+          "sha256": "a3b2602d80b4bae67e3828f3a60c299bd37291d3c2985b154ac75c6772258d53"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00029.npz",
+          "sha256": "892a0a4f149d43f229cff7c2d16cc81923af438187caaa13e0feac8502fbf2d4"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00030.npz",
+          "sha256": "45cd90786fcb9ca47169dce9b60d57c0879fe3cd5d58f11ca8c152d08d436a12"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00031.npz",
+          "sha256": "339d30aaed5a38811eb58cba764adae7c81dbeb57fa0e81d071093403a3f468b"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v32_rgbd_short_fresh_plus02_s7351/proprio_200hz/chunk_00032.npz",
+          "sha256": "d9a7e1f840a39cd3192df3eaba13a9c7618bee12c6ff44f7a3c291d5ca452343"
+        }
+      ],
+      "index_sha256": "10b142cbcbd50abb110a63f1b2d44965e89316188a33bb5a8fa65c895904ecdb",
+      "native_states_sha256": "fcf4f5586824bff9e694485b0ff128e9b33a24ff3108d8c6b46936b69cb92aac",
+      "cloth_states_sha256": "b4fe43321b588ecff6f4632748bef6da00bf7b8c3a9cd0edb62761ef75fc94ac",
+      "summary_sha256": "ce3fe5d44ffbbaf80906c7e46529a6469d222b87f05d3fed31c31b305eadda0d"
+    },
+    {
+      "id": "ordinary_v33_empty_far_start_s7362",
+      "status": "VERIFIED_RAW_AND_SAME_TICK_REPLAY",
+      "samples_200hz": 5521,
+      "first_s": 0.005,
+      "last_s": 27.605,
+      "physics_hz": 200,
+      "replay_hz": 10,
+      "replay_robot_cloth_samples": 276,
+      "same_step_robot_cloth": null,
+      "chunks": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v33_empty_far_start_s7362/proprio_200hz/chunk_00000.npz",
+          "sha256": "abb9883d906ba06c62cd5dbee35f1596237dd54266697015b4aac02fc14efeca"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v33_empty_far_start_s7362/proprio_200hz/chunk_00001.npz",
+          "sha256": "242b8406472a5bd74fe8845d88b89fcbfc5b3207c305a9da9dffa704b06b423c"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v33_empty_far_start_s7362/proprio_200hz/chunk_00002.npz",
+          "sha256": "64a25530f8d8aee9f8455ccf81bf6c2d2ded51cbf7958c16176145e14fbed205"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v33_empty_far_start_s7362/proprio_200hz/chunk_00003.npz",
+          "sha256": "9253779e03bcfcd80e9c941b3636474c8a60a444f3be00e2a830890aae34683d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v33_empty_far_start_s7362/proprio_200hz/chunk_00004.npz",
+          "sha256": "169a43cac59a0ebbbbfcf39ef9565944a94e69842bfbd5b41f5f7a7dcbc68296"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v33_empty_far_start_s7362/proprio_200hz/chunk_00005.npz",
+          "sha256": "32aec2f0b5f70c2b46c93d7cfd65abffc29172581ff98f2a99636c3036cd3157"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v33_empty_far_start_s7362/proprio_200hz/chunk_00006.npz",
+          "sha256": "95e6394bafaa974487d1fe24edfbdfb8815c05e657d9e4d8b67340d564156296"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v33_empty_far_start_s7362/proprio_200hz/chunk_00007.npz",
+          "sha256": "2b888a11f98426ff68c252776bd6aea4932cf8f3a94186dc07bc9f19c37e0585"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v33_empty_far_start_s7362/proprio_200hz/chunk_00008.npz",
+          "sha256": "5d1b65b7e569593691836294ee843fdb897814b9b2fc9aabf82f4a94175527b7"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v33_empty_far_start_s7362/proprio_200hz/chunk_00009.npz",
+          "sha256": "453cb8b662ab569fe9396a70ca9bddcdaa8ffa8298811fd582a147d2c5b73146"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v33_empty_far_start_s7362/proprio_200hz/chunk_00010.npz",
+          "sha256": "08550dddf60d401c447fb8da2cc334cd08bbcc62a83a9eb97e12902eee11d6f9"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v33_empty_far_start_s7362/proprio_200hz/chunk_00011.npz",
+          "sha256": "621d9c4fb260096807c6dd94d85ad2ac25b23326d720598bccfff47dfcfed6b3"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v33_empty_far_start_s7362/proprio_200hz/chunk_00012.npz",
+          "sha256": "88c5eb41ef6d66e53aa72696e4b76c71dff812a5cd099876c09699050e0750d7"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v33_empty_far_start_s7362/proprio_200hz/chunk_00013.npz",
+          "sha256": "20e574d6e74f8ac2df9c68c047d3432ea171c42baa233a183b9f1658c34ed5ad"
+        }
+      ],
+      "index_sha256": "27c5ca0df585283c7c8ca54e3d0774ab370976a51503970823a85a244f8e4aa3",
+      "native_states_sha256": "90b844e121a1df9c1eb395058d67df09fa5b6dd4cbb4b76ea283dffe14c810e9",
+      "cloth_states_sha256": null,
+      "summary_sha256": "383b610d2c3dbba9e4e8862667edb073f67c3616947a323ba360c59b283b6fc3"
+    }
+  ],
+  "no_missing_steps_in_recorded_prefix": true,
+  "no_post_termination_samples_manufactured": true,
+  "no_new_supervised_labels": true
+}
