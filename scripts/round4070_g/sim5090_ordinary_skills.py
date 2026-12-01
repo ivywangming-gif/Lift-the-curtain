@@ -14,6 +14,12 @@ from sim5090_falcon_foundation import FoundationSkills
 from sim5090_falcon_foundation_contact import _finite_json
 
 
+def walk_observation_step(previous,target,duration):
+    if not duration:return target
+    if previous is None:previous=target*0
+    return previous+(target-previous).clamp(-.02/duration,.02/duration)
+
+
 def validate_ordinary_arguments(a):
     from lift_curtain.control.falcon_contract import JOINT_POS_LOWER,JOINT_POS_UPPER
     if (a.mode!='eval' or a.checkpoint is not None or a.num_envs!=1 or not a.record_200hz
@@ -28,6 +34,8 @@ def validate_ordinary_arguments(a):
     heading_cap=float(p.get('heading_rate_cap_rad_s',.10))
     if not np.isfinite(heading_cap) or not .10<=heading_cap<=.30:
         raise ValueError('ORDINARY_HEADING_COMMAND_CAP_OUTSIDE_CALIBRATION_RANGE')
+    if not 0<=float(p.get('walk_observation_transition_s',0.))<=1.:
+        raise ValueError('ORDINARY_WALK_OBSERVATION_TRANSITION_RANGE')
     if (q.ndim!=2 or q.shape[1]!=14 or len(q)<3 or not np.isfinite(q).all()
             or (q<JOINT_POS_LOWER[15:]+.025).any() or (q>JOINT_POS_UPPER[15:]-.025).any()):
         raise ValueError('ORDINARY_REFERENCE_PATH_INVALID')
@@ -247,7 +255,10 @@ class OrdinarySkills(StandingProbeSkills):
         self.heights[:]=self.args.height
         wanted=self.torch.tensor([[vx,vy,yawrate]],device=self.device,dtype=self.upper.dtype)
         self.command=self.last_command+(wanted-self.last_command).clamp(-.002,.002);self.last_command=self.command.clone()
-        self.walk=(self.command.norm(dim=-1)>.001).float();self.goal_y=self.torch.zeros(1,device=self.device)
+        walk_target=(self.command.norm(dim=-1)>.001).float()
+        blend=float(p.get('walk_observation_transition_s',0.))
+        self.walk=walk_observation_step(getattr(self,'walk',None),walk_target,blend)
+        self.goal_y=self.torch.zeros(1,device=self.device)
         self.command_rows.append(dict(step=self.elapsed,time_s=t,phase=self.phase,alpha=alpha,governor_scale=self.governor_scale,legal_tip_velocity_odom_mps=self.legal_tip_velocity.tolist(),legal_surface_abs_x_mps=self.legal_surface_velocity.max_abs_x.tolist(),legal_surface_norm_mps=self.legal_surface_velocity.max_norm.tolist(),motion_clock_s=self.motion_clock,upper_reference=self.upper[0].cpu().tolist(),body_command=self.command[0].cpu().tolist(),odometry=self.odom.pose.tolist(),odometry_yaw_bias_rad_s=self.odom.yaw_bias,odometry_quiet_foot_constraint=self.odom.quiet_foot_constraint,odometry_yaw_rate_rad_s=self.odom.last_yaw_rate))
         return self.command
 

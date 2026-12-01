@@ -290,12 +290,14 @@ def register(manifest_jobs, reason, *, repair_reason=None, continuation_hours=No
         raise ValueError("Conditional repair requires an explicit technical reason")
     if continuation_hours is not None and not 1<=continuation_hours<=7:
         raise ValueError('Explicit continuation window must be between one and seven hours')
-    if not isinstance(manifest_jobs, list) or (not manifest_jobs and continuation_hours is None):
+    if not isinstance(manifest_jobs, list) or (not manifest_jobs and continuation_hours is None and repair_reason is None):
         raise ValueError("Register a nonempty list of NEW job IDs")
     with queue_lock():
         finish_registration()
         prior_paths = versions()
         prior = read(prior_paths[-1]) if prior_paths else None
+        if not manifest_jobs and repair_reason and (prior is None or all(sha(p)==prior['sources'].get(p.relative_to(ROOT).as_posix()) for p in source_files())):
+            raise ValueError('Source-only repair requires changed execution source and prior manifest')
         if continuation_hours is not None and prior is None:
             raise ValueError('Continuation requires preserved prior manifest and checkpoint')
         if repair_reason and prior is None:

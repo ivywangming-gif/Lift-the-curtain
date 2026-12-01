@@ -1,46 +1,45 @@
 {
-  "captured_hkt": "2026-12-01T12:40:54.377598+08:00",
-  "code_commit_before_supervision": "a605c20649633b5bb9eb813a3989e79c414932c2",
+  "captured_hkt": "2026-12-01T12:46:18.789776+08:00",
   "executor": {
     "status": "RUNNING",
-    "current_job": "ordinary_v10_empty_bent_walk_s7340",
-    "runner_pid": 2236301,
-    "worker_pid": 2240934,
-    "heartbeat_utc": "2026-12-01T04:40:52.883448+00:00",
-    "native_invocations_used": 28,
-    "native_physics_steps": 11800,
+    "current_job": "ordinary_v11_empty_walk_blend1000_s7340",
+    "runner_pid": 2247378,
+    "worker_pid": 2247399,
+    "heartbeat_utc": "2026-12-01T04:46:18.667254+00:00",
+    "native_invocations_used": 30,
+    "native_physics_steps": 4200,
     "remaining_jobs": [
-      "ordinary_v10_empty_bent_walk_s7340",
-      "ordinary_v10_long_bent_walk_s7340"
+      "ordinary_v11_empty_walk_blend1000_s7340",
+      "ordinary_v11_long_walk_blend1000_s7340"
     ],
     "resources": {
       "gpu_mib": 4015,
-      "rss_mib": 3810.62890625,
-      "available_ram_mib": 32225.20703125,
-      "disk_gib": 870.3431434631348
+      "rss_mib": 3725.86328125,
+      "available_ram_mib": 32307.01171875,
+      "disk_gib": 870.3148765563965
     },
     "deadline_epoch": 1796108542.3017802
   },
   "supervision": {
     "schema": "SIM5090_ORDINARY_SUPERVISION_V1",
-    "captured_utc": "2026-12-01T04:40:52.597296+00:00",
+    "captured_utc": "2026-12-01T04:46:02.387357+00:00",
     "supervisor_pid": 2238606,
     "executor_status": "RUNNING",
-    "current_job": "ordinary_v10_empty_bent_walk_s7340",
-    "worker_pid": 2240934,
+    "current_job": "ordinary_v11_empty_walk_blend1000_s7340",
+    "worker_pid": 2247399,
     "worker_alive": true,
-    "runner_pid": 2236301,
+    "runner_pid": 2247378,
     "runner_alive": true,
-    "executor_heartbeat_age_s": 4.735425233840942,
-    "actual_recorded_steps_current_job": 11800,
-    "completed_actual_runs": 27,
-    "completed_actual_steps": 270702,
-    "charged_physics_calls": 28,
+    "executor_heartbeat_age_s": 3.838322639465332,
+    "actual_recorded_steps_current_job": 3000,
+    "completed_actual_runs": 28,
+    "completed_actual_steps": 283917,
+    "charged_physics_calls": 30,
     "reserved_or_used_render_calls": 1,
     "native_allocation": 32,
     "remaining_job_ids": [
-      "ordinary_v10_empty_bent_walk_s7340",
-      "ordinary_v10_long_bent_walk_s7340"
+      "ordinary_v11_empty_walk_blend1000_s7340",
+      "ordinary_v11_long_walk_blend1000_s7340"
     ],
     "verified_worker_acceptance_counts": {
       "ordinary_probe": 4,
@@ -50,9 +49,9 @@
     },
     "resources": {
       "gpu_mib": 4015,
-      "rss_mib": 3808.0625,
-      "available_ram_mib": 32223.71875,
-      "disk_gib": 870.3431777954102
+      "rss_mib": 3711.640625,
+      "available_ram_mib": 32241.29296875,
+      "disk_gib": 870.315673828125
     },
     "issues": [],
     "deadline_epoch": 1796108542.3017802,

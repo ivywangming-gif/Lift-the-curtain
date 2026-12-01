@@ -1,14 +1,14 @@
 # 普通帘幕技能实际结果（CPU只读分析）
 
-生成HKT：2026-12-01T12:38:32.200233+08:00；UTC：2026-12-01T04:38:32.200112+00:00；队列checkpoint心跳：2026-12-01T04:38:27.114291+00:00。
-当前状态：RUNNING；任务：ordinary_v10_empty_bent_walk_s7340；待执行：['ordinary_v10_empty_bent_walk_s7340', 'ordinary_v10_long_bent_walk_s7340']。这是当前队列快照，未完成阶段不外推。
+生成HKT：2026-12-01T12:45:57.358313+08:00；UTC：2026-12-01T04:45:57.358199+00:00；队列checkpoint心跳：2026-12-01T04:45:48.487441+00:00。
+当前状态：RUNNING；任务：ordinary_v11_empty_walk_blend1000_s7340；待执行：['ordinary_v11_empty_walk_blend1000_s7340', 'ordinary_v11_long_walk_blend1000_s7340']。这是当前队列快照，未完成阶段不外推。
 
 Native总额度32＝初始24＋已释放条件修复8；条件预留释放=True。54个PPO更新额度未用，保存summary的实际PPO更新总数=0。模型比较不属本阶段；不自动认证、不新增监督标签。
 
-夜间主服务sim5090-ordinary-skills-night.service：PID=2236296，状态=FINITE_IMPLEMENTED_PHYSICS_QUEUE，心跳UTC=2026-12-01T04:38:27.989099+00:00；runner PID=2236301，worker PID=2240934，当前记录物理步=400。来源两份服务checkpoint；截止HKT=2026-12-01T15:02:22.301780+08:00。
-当前manifest V10：累计登记任务ID 41（父版本37＋本次追加4），保留所有未启动依赖跳过ID。额度按实际调用＋尚未处置任务＋1次渲染核算：{'used_physics': 25, 'pending_physics': 4, 'reserved_renderer': 1, 'projected_native_calls': 30, 'disposed_task_ids': 37}；在总额度32内=True。登记数不等于调用数或完成数。
-本次登记追加Native额度=0；变更范围直接读取manifest.reason：Owner requests continuous supervision. V9 finite queue ended with25actualcalls and unresolved capabilities. Technical isolation shows empty-scene gait initiation causes lateral hand-surface norm guard, while standing seed7341 triggers rotational surfaceX guard. Implement legal full-surface reference governor; test two standing initial conditions and bent .25-fraction walking posture in empty, then long curtain only after safe empty and probe. Four bounded newcalls:25used+4pending+1render=30<=32; no newgrant/PPO, original15:02HKTdeadline preserved. All old IDs/results retained.。
-已用队列物理Native调用=28；另有记录的视频Native渲染=1，其中已验证视频=1；合计调用=29。保存实际结果=27，checkpoint已处置=39，依赖跳过不算物理成功。
+夜间主服务sim5090-ordinary-skills-night.service：PID=2247339，状态=FINITE_IMPLEMENTED_PHYSICS_QUEUE，心跳UTC=2026-12-01T04:45:52.389339+00:00；runner PID=2247378，worker PID=2247399，当前记录物理步=2000。来源两份服务checkpoint；截止HKT=2026-12-01T15:02:22.301780+08:00。
+当前manifest V12：累计登记任务ID 44（父版本44＋本次追加0），保留所有未启动依赖跳过ID。额度按实际调用＋尚未处置任务＋1次渲染核算：{'used_physics': 29, 'pending_physics': 2, 'reserved_renderer': 1, 'projected_native_calls': 32, 'disposed_task_ids': 42}；在总额度32内=True。登记数不等于调用数或完成数。
+本次登记追加Native额度=0；变更范围直接读取manifest.reason：Source-only first-frame repair after actual zero-step fuse. No new tasks/calls/deadline/PPO; retain failedblend500 ID and29chargedcalls. Resume only remainingblend1000 empty and conditional longcloth,29used+2pending+1render=32.。
+已用队列物理Native调用=30；另有记录的视频Native渲染=1，其中已验证视频=1；合计调用=31。保存实际结果=28，checkpoint已处置=42，依赖跳过不算物理成功。
 Video06：侧录状态=VERIFIED，MP4及源文件哈希核对=True；361帧，36.1秒，10fps，1920×1080，黑帧=0。
 视频源=/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v3_long_probe_s7300；真实受控部分探测＋完整回位，非导航。full_return=True，ordinary_probe=False；不重执行物理、不插值。所有者报告已查3帧，全身可见；分析器核对保存哈希，不另作视觉认证。
 MP4 SHA256：`b5f70ad693fcb8c3d68b14f71e3430ce70ce782f818faf9aeeeaed02eba5dc61`。当前服务已进入物理队列的状态以checkpoint为准，未来任务不计为已完成。
@@ -19,12 +19,13 @@ MP4 SHA256：`b5f70ad693fcb8c3d68b14f71e3430ce70ce782f818faf9aeeeaed02eba5dc61`�
 |virtual_approach|5|3|0|3|0|66980|0|
 |dock|2|1|0|1|3|22276|0|
 |side|0|0|0|0|4|0|0|
-|pass|5|0|0|0|5|59709|1|
+|pass|5|0|0|0|6|59709|1|
 |ordinary_probe|9|5|4|5|0|70098|0|
-|empty_protected_advance|1|0|0|0|0|11622|1|
+|empty_protected_advance|2|0|0|0|0|24837|1|
 
 |实际ID|步数|原始有效|原阶段验收/完整回位|原motion_quality|最大深度L/R(cm)|手高跨度L/R(mm)|独立3D回位L/R(mm)|回位姿态L/R(°)|physical_error|technical_error|
 |---|---:|---|---|---|---|---|---|---|---|---|
+|ordinary_v10_empty_bent_walk_s7340|13215|True|False/False|False|8.255130/9.500790|15.035987/22.366165|0.045717/0.061511|0.001605/0.002264|HAND_SURFACE_NEARFIELD_SPEED_LIMIT|—|
 |ordinary_v10_surface_probe_s7340|11200|True|True/True|True|9.888989/11.873025|31.413914/37.532688|0.104335/0.170453|0.007709/0.008866|—|—|
 |ordinary_v10_surface_probe_s7341|4394|True|False/False|False|6.786615/8.455509|33.617737/40.013313|未观察到/截断|未观察到/截断|HAND_SURFACE_NEARFIELD_SPEED_LIMIT|—|
 |ordinary_v1_empty_orientation_return_s7300|1|True|False/False|未记录（旧标准）|未观察到/截断|未观察到/截断|未观察到/截断|未观察到/截断|—|'OrdinarySkills' object has no attribute 'camera_config'|
@@ -56,8 +57,8 @@ MP4 SHA256：`b5f70ad693fcb8c3d68b14f71e3430ce70ce782f818faf9aeeeaed02eba5dc61`�
 `ordinary_v2_empty_encoderfix_s7300`属于旧验收标准的中间结果：原reach/full_return保留，但未记录motion_quality，不能称为运动质量通过。实测手高跨度L/R=14.674187/113.425613mm；V2右手约113mm的起伏仍是已观察问题。
 
 能力边界：原始正常残差控制的完整回位已有实际证据，普通布料episode为['ordinary_v10_surface_probe_s7340', 'ordinary_v3_long_probe_s7300', 'ordinary_v4_short_probe_s7310', 'ordinary_v5_long_bent_governed_s7320', 'ordinary_v8_long_probe_s7340']；它不等于普通探测深度验收或导航成功。RGBD dock成功=0，侧身成功=0，全身穿越成功=0；排队及未测任务不计成功。
-近帘保护停止实际ID：['ordinary_v10_surface_probe_s7341', 'ordinary_v4_long_probe_s7310', 'ordinary_v4_long_probe_s7311', 'ordinary_v5_T1_long_center_s7320', 'ordinary_v5_T2_long_side_controlled_s7320', 'ordinary_v5_T3_short_center_s7320', 'ordinary_v5_T4_short_side_controlled_s7320', 'ordinary_v7_empty_advance_pair_s7320', 'ordinary_v8_long_bent_advance_s7340', 'ordinary_v8_long_probe_s7341']。V4 .405站位两次右手表面速度保护均在extend阶段触发，未完整回位；未降低保护阈值。停止前达到的深度不作为成功，未记录final_settle不补造回位误差。
-最新登记V10的验证状态：ASSESS_PER_COMPONENT_AND_ACTUAL_ID; no blanket fixed claim。组件按全部已登记及实际ID、协议schema和字段分别选择；V5证据保留，后续heading任务不归为坐标修正。受控T1–T4全部版本的依赖见下，实际失败和未测任务均保留：
+近帘保护停止实际ID：['ordinary_v10_empty_bent_walk_s7340', 'ordinary_v10_surface_probe_s7341', 'ordinary_v4_long_probe_s7310', 'ordinary_v4_long_probe_s7311', 'ordinary_v5_T1_long_center_s7320', 'ordinary_v5_T2_long_side_controlled_s7320', 'ordinary_v5_T3_short_center_s7320', 'ordinary_v5_T4_short_side_controlled_s7320', 'ordinary_v7_empty_advance_pair_s7320', 'ordinary_v8_long_bent_advance_s7340', 'ordinary_v8_long_probe_s7341']。V4 .405站位两次右手表面速度保护均在extend阶段触发，未完整回位；未降低保护阈值。停止前达到的深度不作为成功，未记录final_settle不补造回位误差。
+最新登记V12的验证状态：ASSESS_PER_COMPONENT_AND_ACTUAL_ID; no blanket fixed claim。组件按全部已登记及实际ID、协议schema和字段分别选择；V5证据保留，后续heading任务不归为坐标修正。受控T1–T4全部版本的依赖见下，实际失败和未测任务均保留：
 
 V5坐标修正实际状态：[{"id": "ordinary_v5_virtual_framefix_s7320", "status": "TASK_INCOMPLETE", "saved_result": true, "heading_rate_cap_rad_s": null, "motion_governor_scale_min": null, "physical_error": null, "technical_error": "LEGAL_ODOMETRY_CORRIDOR_OR_HEADING_ESCAPE", "requires_acceptance": [{"id": "ordinary_v4_empty_bent_s7310", "field": "reach"}], "matched_cloth_job_ids": null}]。参考速度调节探测实际状态：[{"id": "ordinary_v5_long_bent_governed_s7320", "status": "COMPLETED", "saved_result": true, "heading_rate_cap_rad_s": null, "motion_governor_scale_min": 1.0, "physical_error": null, "technical_error": null, "requires_acceptance": [{"id": "ordinary_v4_empty_bent_s7310", "field": "reach"}], "matched_cloth_job_ids": null}, {"id": "ordinary_v8_long_probe_s7340", "status": "COMPLETED", "saved_result": true, "heading_rate_cap_rad_s": null, "motion_governor_scale_min": 1.0, "physical_error": null, "technical_error": null, "requires_acceptance": [], "matched_cloth_job_ids": null}, {"id": "ordinary_v8_long_probe_s7341", "status": "PHYSICAL_PROTECTION_STOP", "saved_result": true, "heading_rate_cap_rad_s": null, "motion_governor_scale_min": 0.480383393566167, "physical_error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT", "technical_error": null, "requires_acceptance": [], "matched_cloth_job_ids": null}, {"id": "ordinary_v10_surface_probe_s7340", "status": "COMPLETED", "saved_result": true, "heading_rate_cap_rad_s": null, "motion_governor_scale_min": 1.0, "physical_error": null, "technical_error": null, "requires_acceptance": [], "matched_cloth_job_ids": null}, {"id": "ordinary_v10_surface_probe_s7341", "status": "PHYSICAL_PROTECTION_STOP", "saved_result": true, "heading_rate_cap_rad_s": null, "motion_governor_scale_min": 0.7293606668679322, "physical_error": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT", "technical_error": null, "requires_acceptance": [], "matched_cloth_job_ids": null}]。
 
@@ -89,6 +90,7 @@ V6的0.2/0.3rad/s上限位于所有者确认的原训练yaw范围[-1,1]内；本
 - `ordinary_v5_T4_short_side_controlled_s7320` → `[{"id": "ordinary_v3_long_probe_s7300", "field": "full_return"}]`；实际保存结果=True。
 - `ordinary_v8_long_bent_advance_s7340` → `[{"id": "ordinary_v8_long_probe_s7340", "field": "ordinary_probe"}]`；实际保存结果=True。
 - `ordinary_v10_long_bent_walk_s7340` → `[{"id": "ordinary_v10_empty_bent_walk_s7340", "field": "full_return"}, {"id": "ordinary_v10_surface_probe_s7340", "field": "ordinary_probe"}]`；实际保存结果=False。
+- `ordinary_v11_long_walk_blend1000_s7340` → `[{"id": "ordinary_v11_empty_walk_blend1000_s7340", "field": "full_return"}, {"id": "ordinary_v10_surface_probe_s7340", "field": "ordinary_probe"}]`；实际保存结果=False。
 
 原始证据有效不代表动作被验收。最大深度用实际手端X最大值相对记录初始帘平面独立计算（空场景为虚拟平面），不是形变后表面的穿透深度。物理错误与技术错误分别保留；首个1步失败的技术原因来自checkpoint，原始result空值另存JSON。
 原始index逐块校验SHA256、样本数、step与200Hz时间连续性，并核对trace。1步技术失败保留为截断结果，其dt无相邻区间可检验，不补造前伸或回位。无summary时资源和训练更新证据缺失，不能解释为完整运行。
@@ -104,7 +106,7 @@ V67比较精确来源：standing_v67_nowall_bounded，实际queue_sources_v68 / 
 保留服务checkpoint状态；以下仅记录显式恢复命令，本分析器没有执行：
 
 ```bash
-/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python /home/ivy/curtein/round4070-g-5090/scripts/round4070_g/run_sim5090_ordinary_skills_queue.py --manifest /home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v10.json --recover
+/home/ivy/miniconda3/envs/falcon_isaaclab/bin/python /home/ivy/curtein/round4070-g-5090/scripts/round4070_g/run_sim5090_ordinary_skills_queue.py --manifest /home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v12.json --recover
 ```
 
 输入字段：ordinary_skill_result.json、summary.json、run_config.json、native_contract.json；proprio_200hz/index.json和其chunk的step/time/root/q/q_cmd/upper_ref/action；standing_trace的phase/tip/body_pos/body_quat；cloth_states的time/positions；ordinary_commands.json的rows/governor_scale/body_command/odometry及events。原始结果、旧报告及场景资产不改写。
