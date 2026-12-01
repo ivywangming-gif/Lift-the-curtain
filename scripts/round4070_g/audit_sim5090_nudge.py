@@ -24,9 +24,18 @@ def audit(run):
         rows=read(run/'ordinary_commands.json')['rows'];s=[v for v in rows if v['phase']=='normal_side_move']
         side=[v for v in rows if 'side' in v['phase']]
         item['side_nonzero_translation_commands']=int(sum(np.linalg.norm(v['body_command'][:2])>.01 for v in side))
-        item['active_visual_side_motion_verified']=bool(s and item['side_nonzero_translation_commands']>0)
+        item['active_visual_side_motion_verified']=False
         if s:
             a=np.asarray(s[0]['odometry'])[:3,3];b=np.asarray(s[-1]['odometry'])[:3,3];item['actual_side_leg_own_odom_delta_m']=(b-a).tolist();item['side_leg_tangent_displacement_m']=float((b-a)@np.asarray(m['tangent']))
+            signed=item['side_leg_tangent_displacement_m']*(1 if p['passage_side']=='left'else -1)
+            item['active_visual_side_motion_verified']=bool(item['side_nonzero_translation_commands']>0 and signed>=.025)
+    if item['technical_error']=='JOINT_VELOCITY':
+        from lift_curtain.control.falcon_contract import ISAACLAB_JOINT_ORDER,OFFICIAL_POLICY_JOINT_ORDER,JOINT_VELOCITY_LIMIT
+        arrays=[dict(np.load(f))for f in sorted((run/'proprio_200hz').glob('*.npz'))]
+        if arrays:
+            q=np.concatenate([a['q'][:,0]for a in arrays]);dq=np.concatenate([a['qdot'][:,0]for a in arrays]);times=np.concatenate([a['time']for a in arrays])
+            limits=np.array([JOINT_VELOCITY_LIMIT[OFFICIAL_POLICY_JOINT_ORDER.index(n)]for n in ISAACLAB_JOINT_ORDER]);i,j=np.unravel_index(np.argmax(abs(dq)/limits),dq.shape)
+            item['joint_speed_failure_audit']=dict(joint=ISAACLAB_JOINT_ORDER[j],time_s=float(times[i]),native_rad_s=float(dq[i,j]),limit_rad_s=float(limits[j]),ratio=float(abs(dq[i,j])/limits[j]),position_difference_rad_s=float((q[i,j]-q[i-1,j])/(times[i]-times[i-1]))if i else None,source='Unfiltered 200Hz Isaac joint order; deployment contract mapped by name',raw_index_sha256=sha(run/'proprio_200hz/index.json'))
     chunks=sorted((run/'cloth_guard_200hz').glob('chunk_*.npz'))
     if chunks:
         arrays=[dict(np.load(f))for f in chunks];item['cloth_guard_samples']=sum(len(a['step'])for a in arrays);item['max_native_cloth_speed_mps']=float(max(a['speed_mps'].max()for a in arrays));item['max_neighbor_stretch']=float(max(a['stretch'].max()for a in arrays));item['max_top_drift_m']=float(max(a['drift_top_m'].max()for a in arrays));f=run/'cloth_guard_200hz/trigger.json';item['trigger']=read(f)if f.exists()else None

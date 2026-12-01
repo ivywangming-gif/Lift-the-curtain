@@ -3,6 +3,7 @@ import argparse,json,subprocess,sys,time,fcntl
 from pathlib import Path
 from run_sim5090_ordinary_skills_queue import OUT,ROOT,read,write,sha,now
 from audit_sim5090_nudge import audit
+from audit_sim5090_nudge_pairs import compare,write_csv
 REP=ROOT/'research/round4070_comprehensive_traversability/sim5090_skills_v1'
 HERE=ROOT/'scripts/round4070_g'
 
@@ -42,16 +43,21 @@ def report():
     results['original_onnx_sha256']=sha(ROOT/'external_inputs/falcon/g1_29dof.onnx')
     provenance=read(REP/'ORDINARY_SKILLS_PROVENANCE.json')['preexisting_scene_files_sha256']
     results['original56_scene_hash_changes']=[name for name,digest in provenance.items()if sha(Path(name))!=digest]
+    results['matched_direct_nudge_comparisons']=compare(rows)
+    write_csv(REP/'NUDGE_VS_DIRECT_ACTUAL_COMPARISON.csv',results['matched_direct_nudge_comparisons'])
     write(REP/'NUDGE_SKILL_ACTUAL_RESULTS.json',results)
-    table=['| 真实episode | 宽度m | 物理秒 | 全身越过 | 程序验收 | 完整脱离审核 | 墙距下界cm | 停止原因 |','|---|---:|---:|---|---|---|---:|---|']
+    table=['| 真实episode | 宽度m | 物理秒 | 全身越过 | 程序验收 | 通行及脱离 | 完整轻拨技能 | 墙距下界cm | 停止原因 |','|---|---:|---:|---|---|---|---|---:|---|']
     for r in rows:
-        gap=r['min_wall_gap_lower_m'];table.append('|'+ '|'.join([r['id'],str(r['width_m']),f"{r['elapsed_s']:.3f}",'是'if r['all_body_crossed']else'否','通过'if r['acceptance'].get('passage')else'未通过/不适用','通过'if r['complete_skill_with_release']else'未证实',f'{gap*100:.2f}'if gap is not None else'—',str(r.get('physical_error')or r.get('technical_error')or'程序完成')])+'|')
+        gap=r['min_wall_gap_lower_m'];table.append('|'+ '|'.join([r['id'],str(r['width_m']),f"{r['elapsed_s']:.3f}",'是'if r['all_body_crossed']else'否','通过'if r['acceptance'].get('passage')else'未通过/不适用','通过'if r.get('complete_passage_and_release')else'未证实','通过'if r['complete_skill_with_release']else'未证实',f'{gap*100:.2f}'if gap is not None else'—',str(r.get('physical_error')or r.get('technical_error')or'程序完成')])+'|')
+    pair_lines=['## 同条件实际直接通行对照','','以下每组仅1对，不构成统计优势。接触时长为5cm膨胀原生包络几何近邻时长，不是接触力回调。完整配置差异及初始状态数值差保存在JSON；不能仅因seed相同宣称PhysX确定性。','']
+    for pair in results['matched_direct_nudge_comparisons']:
+        a,b=pair['nudge'],pair['direct'];pair_lines.append(f"- `{pair['pair']}`：同物理几何={pair['scene_physics_and_geometry_equal']}，同初值文件={pair['same_initial_file_sha256']}；轻拨/直接末尾完整脱离={a['complete_passage_and_release']}/{b['complete_passage_and_release']}，几何近邻时长={a['proximity_duration_sampled_s']}/{b['proximity_duration_sampled_s']}s，倾斜峰值={a['max_tilt_rad']:.4f}/{b['max_tilt_rad']:.4f}。")
     video_lines=[]
     for v in videos:
         video_lines.append(f"- [{'已验证'if v['verified']else'尚未完成'}：{v['filename']}]({v.get('path',str(OUT/'videos'/v['filename']))}) — `{v['episode']}`"+(f"，{v.get('frames')}帧，{v.get('duration_s')}秒，1920×1080/10fps。"if v['verified']else'。'))
     index='\n'.join(['# 单手轻拨四条真实视频16–19',f"状态时间：{results['utc']}。保留旧12–15。真实同episode机器人与布料同步记录，10Hz保持10fps，不补帧，不拼接其他episode。视频显示NO TRAVERSABILITY MODEL及事后真实结果。",'']+video_lines+['','来源是保存USD、实际39部件状态、真实布料节点历史及机载RGB-D。相机为暂停Native Kit重新渲染，非新的随机物理试验；布料轨迹没有重建或生成。操作目标只在实际规划之后显示，全部是保存控制目标。'])
     index+='\n视频16/17/19均为全身越过但末尾布料未完全脱离的诊断记录；17还存在没有主动横移的限制。18明确显示布料速度保护失败。审计版视频底部有对应结果条，原始渲染文件和旧12–15保持不变。\n'
-    (REP/'NUDGE_VIDEO_INDEX_16_19.md').write_text(index+'\n')
+    (REP/'NUDGE_VIDEO_INDEX_16_19.md').write_text(index.rstrip()+'\n')
     answers='''1. **简单IK：** 左右空场均已实际执行前伸约8–10cm、镜像横拨约10–13cm并返回。实体帘幕已出现真实形变；当前必须分别审核手部运动、布料侧移、全身越过与最终脱离，不能用前者替代后者。
 2. **PPO：** 本阶段实际新增0次更新。原FALCON已能执行任务空间参考，尚不能凭这些单初值试验证明必须PPO。先比较已登记的更充分但有界工作空间参考与帘后2.2m PointGoal；若仍持续缠绕/脱离失败，应针对真实接触技能训练，而不是追加空场手速pilot。
 3. **镜像：** 左右空场及1.40m膝高帘均有真实运行，不是代码镜像检查。但V42左侧目标落在6.5cm到位容差内，实际没有横移命令，不能称为主动视觉靠左。已针对侧移收紧任务到位容差并新增实际命令/位移验收；未提高或删除物理保护。每侧单初值不构成可靠成功率。
@@ -62,6 +68,7 @@ def report():
 8. **服务：** 以下状态来自真实checkpoint和systemd查询。空闲监督服务不计作物理训练。本阶段不恢复通行监督采集、不训练R1–R3/M0–M6、不更新ONNX。'''
     text='\n'.join(['# RGB-D单手轻拨与真实宽度：结果及限制',f"更新时间：{results['utc']}。本报告依据原始结果和独立离线审核生成，研究尚未整体完成。",f"本阶段真实运行{len(rows)}条、{results['physics_steps']}物理步；全身越过{results['all_body_crossing_runs']}条，程序通行验收{results['program_passage_acceptance']}条，保守完整脱离验收{results['complete_skill_with_release']}条。初值seed不冒充独立物理配置。",'',answers,'','## 真实逐条结果','']+table+['','## 数据与物理证据','','详表：`NUDGE_SKILL_ACTUAL_RESULTS.json`，含真实手端位移、倾斜、墙接触、200Hz节点保护峰值、触发节点及原始哈希、独立接触/脱离审核路径。全部原始trial保持不变。','材料密度250kg/m³、厚度2mm即500g/m²；宽度仅构建时改变真实网格、顶部固定跨度及可碰撞侧墙位置，总质量随面积变化；两侧与下摆自由，未运行时缩放rest shape。真实布料节点不进入控制器。','200Hz近邻诊断保存的是节点到原生碰撞局部AABB距离；离线10Hz三角面到5cm膨胀几何用于保守接触/脱离辅助，均不是精确接触力事件。布料保护用原生5ms速度而非10Hz差分。','','## 视频','']+video_lines+['','## 实际队列与恢复',f"物理状态：`{cp['status']}`；当前：`{cp.get('current_job')}`；剩余：`{cp.get('remaining_jobs')}`。",f"滚动物理服务：`{results['rolling_service']}`；四视频服务：`{results['video_service']}`。",'滚动恢复：`systemctl --user start sim5090-ordinary-rolling.service`。只继续已登记未处置ID，不重放旧任务。','视频恢复：`systemctl --user start sim5090-nudge-videos.service`。已验证视频按SHA跳过。','报告刷新：`OPENBLAS_NUM_THREADS=1 PYTHONPATH=.:scripts/round4070_g /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python scripts/round4070_g/report_sim5090_nudge.py`。','冻结原ONNX、旧56场景、原数据、失败证据与预算事件保留。所有预算追加登记，未重置旧账本。未push。'])
     (REP/'NUDGE_SKILL_RESULTS_ZH.md').write_text(text+'\n')
+    with (REP/'NUDGE_SKILL_RESULTS_ZH.md').open('a')as f:f.write('\n'+'\n'.join(pair_lines)+'\n')
     print('NUDGE_ACTUAL_REPORT',results['utc'],len(rows),cp['status'],cp.get('current_job'),'videos',sum(v['verified']for v in videos),flush=True)
     return not cp.get('current_job')and not cp.get('remaining_jobs')and all(v['verified']for v in videos)
 
