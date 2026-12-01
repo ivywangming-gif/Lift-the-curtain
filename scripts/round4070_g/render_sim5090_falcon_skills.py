@@ -24,6 +24,7 @@ def render(args, app):
     ordinary = read(args.source/'ordinary_skill_result.json') if (args.source/'ordinary_skill_result.json').exists() else None
     ordinary_commands=read(args.source/'ordinary_commands.json')['rows'] if ordinary is not None else []
     control_protocol=read(config['standing_protocol']) if ordinary is not None else {}
+    feedback=read(args.source/'feedback_navigation.json') if (args.source/'feedback_navigation.json').exists() else {}
     vision=read(args.source/'standing_rgbd_result.json')['records'] if (args.source/'standing_rgbd_result.json').exists() else []
     vision=[v for v in vision if v.get('evidence')]
     command_times=np.array([c['time_s'] for c in ordinary_commands])
@@ -146,10 +147,19 @@ def render(args, app):
                     with np.load(path,allow_pickle=False) as frame:
                         picture=cv2.cvtColor(frame['rgb'],cv2.COLOR_RGB2BGR)
                         mask=frame['mask'].astype(bool)
+                        saved_frame={key:frame[key].copy() for key in ('intrinsic','camera_to_robot','robot_to_odometry')}
                         picture[mask]=(picture[mask]*.5+np.array([0,255,0])*.5).astype(np.uint8)
                     last_rgbd_path=path
                 if picture is not None:
-                    canvas[650:920,1420:1900]=cv2.resize(picture,(480,270))
+                    display_picture=picture
+                    if feedback and ordinary_commands:
+                        from sim5090_passage_video_overlay import annotate
+                        saved_command=ordinary_commands[max(0,min(np.searchsorted(command_times,record['simulation_time_s'],side='right')-1,len(ordinary_commands)-1))]
+                        history=feedback.get('map_history',[])
+                        maps=[m for m in history if m['source_step']<=record['step']]
+                        actual_map=maps[-1] if maps else (feedback.get('map') if not history else None)
+                        display_picture=annotate(picture,saved_frame,saved_command,actual_map)
+                    canvas[650:920,1420:1900]=cv2.resize(display_picture,(480,270))
                     cv2.putText(canvas,f'ACTUAL RGB-D t={record["simulation_time_s"]:.2f}s',
                         (1420,645),cv2.FONT_HERSHEY_SIMPLEX,.6,(255,255,255),2)
             if np.mean(canvas[::8, ::8].max(2) <= 2) > .98:
@@ -204,6 +214,18 @@ def render(args, app):
                           standing_line,
                           f'Reference: {timing if timing else "legacy"}m/s | {policy}',
                           ('TECHNICAL STOP: '+str(error)) if error else 'POST-RUN ACCEPTED: '+','.join(k for k,v in ordinary.get('acceptance',{}).items() if v)]
+                    if feedback:
+                        audit=ordinary.get('feedback_v34',{})
+                        text=[f'ORIGINAL FALCON | t={t:.2f}s | {phase}',
+                              'EPISODE: '+args.source.name,
+                              'NO TRAVERSABILITY MODEL | actual synchronized robot + cloth,10Hz',
+                              'TASK: '+control_protocol.get('passage_side','unknown').upper()+' CORRIDOR TRAVERSAL / onboard RGB-D + proprioception',
+                              'Frozen probe-initial bent elbows | real fixed colliding side walls',
+                              standing_line,
+                              'Extra hand speed gates: diagnostic only; native motor/physical guards retained',
+                              ('ACTUAL TECHNICAL STOP: '+str(error)) if error else 'POST-RUN: program='+str(ordinary.get('phase'))+' / all-body clearance='+str(bool(ordinary.get('full_body_passage_records'))),
+                              'POST-RUN wall conservative gap='+str(audit.get('min_wall_aabb_clearance_m'))+'m / contacts='+str(audit.get('native_sidewall_contact_points','not recorded'))]
+
                     if ordinary_commands:text.append(f'Reference progress={command.get("alpha",0):.3f} | executed body command='+str(np.round(command.get('body_command',[0,0,0]),3)))
                 else:text.append('POST-RUN OUTCOME: '+str(standing_result.get('physical_error') or standing_result.get('technical_incomplete_reason') or ('motion program complete; verify actual retreat' if standing_result['program_complete'] else 'incomplete')))
             import textwrap

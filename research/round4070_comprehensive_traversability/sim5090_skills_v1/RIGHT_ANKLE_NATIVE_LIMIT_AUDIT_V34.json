@@ -1,0 +1,837 @@
+{
+  "episode": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356",
+  "joint": "right_ankle_roll_joint",
+  "official_url": "https://raw.githubusercontent.com/unitreerobotics/unitree_rl_gym/main/resources/robots/g1_description/g1_29dof_rev_1_0.urdf",
+  "official_urdf_sha256": "824ce02c2c1e489aa8dece47a10fe02d1872289c0e6d01ba51abd291e66b7b2c",
+  "official_limit": {
+    "lower": "-0.2618",
+    "upper": "0.2618",
+    "effort": "50",
+    "velocity": "37"
+  },
+  "actual_native_motor_readback": {
+    "scale": 0.9,
+    "actual_joint_speed_limits_isaac": [
+      [
+        28.799999237060547,
+        28.799999237060547,
+        28.799999237060547,
+        28.799999237060547,
+        28.799999237060547,
+        33.29999923706055,
+        28.799999237060547,
+        28.799999237060547,
+        33.29999923706055,
+        18.0,
+        18.0,
+        33.29999923706055,
+        33.29999923706055,
+        33.29999923706055,
+        33.29999923706055,
+        33.29999923706055,
+        33.29999923706055,
+        33.29999923706055,
+        33.29999923706055,
+        33.29999923706055,
+        33.29999923706055,
+        33.29999923706055,
+        33.29999923706055,
+        33.29999923706055,
+        33.29999923706055,
+        19.799999237060547,
+        19.799999237060547,
+        19.799999237060547,
+        19.799999237060547
+      ]
+    ],
+    "original_guard_limits_official": [
+      32.0,
+      32.0,
+      32.0,
+      20.0,
+      37.0,
+      37.0,
+      32.0,
+      32.0,
+      32.0,
+      20.0,
+      37.0,
+      37.0,
+      32.0,
+      37.0,
+      37.0,
+      37.0,
+      37.0,
+      37.0,
+      37.0,
+      37.0,
+      22.0,
+      22.0,
+      37.0,
+      37.0,
+      37.0,
+      37.0,
+      37.0,
+      22.0,
+      22.0
+    ]
+  },
+  "solver_readback": [
+    {
+      "path": "/World/envs/env_0/Robot/pelvis",
+      "position": 32,
+      "velocity": 8
+    }
+  ],
+  "event": [
+    {
+      "env": 0,
+      "physics_step": 8743,
+      "reason": "JOINT_VELOCITY",
+      "joint": "right_ankle_roll_joint",
+      "joint_velocity_rad_s": 38.537841796875,
+      "joint_limit_rad_s": 37.0,
+      "speed_ratio": 1.0415632724761963,
+      "phase_time_s": 43.7
+    }
+  ],
+  "native_peak_rad_s": 38.537841796875,
+  "fd_at_peak_rad_s": 13.950976729405694,
+  "peak_time_s": 43.72,
+  "contact_evidence": {
+    "reported_contact_points": 0,
+    "minimum_reported_separation_m": 0.0,
+    "violations": {},
+    "minimum_native_ground_support_m": -0.000686069019138813,
+    "ground_failure_events": [],
+    "deep_contact_stop_m": 0.005,
+    "cloth_audit": "Separate native triangle/body guard; callback absence does not disprove cloth contact"
+  },
+  "raw200hz_window": [
+    {
+      "step": 8725,
+      "time_s": 43.625,
+      "q_rad": -0.029902594164013863,
+      "qdot_native_rad_s": -0.15929672122001648,
+      "qdot_backward_difference_rad_s": -0.12498721480363173,
+      "q_cmd_rad": 0.019183455035090446,
+      "applied_effort_nm": 0.9846172332763672,
+      "actor_action_official": 0.07673382014036179,
+      "root": [
+        -0.787929892539978,
+        -0.191786527633667,
+        0.7209587097167969,
+        0.9970830678939819,
+        0.002337889513000846,
+        -0.06948165595531464,
+        0.031496837735176086,
+        -0.2832174003124237,
+        -0.04345448687672615,
+        0.0492047481238842,
+        -0.3479761779308319,
+        0.9497048258781433,
+        -0.40450018644332886
+      ],
+      "gravity": [
+        -0.13870523869991302,
+        -0.000285235233604908,
+        -0.9903336763381958
+      ],
+      "body_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "step": 8726,
+      "time_s": 43.63,
+      "q_rad": -0.030550118535757065,
+      "qdot_native_rad_s": -0.12634657323360443,
+      "qdot_backward_difference_rad_s": -0.1295048743485742,
+      "q_cmd_rad": 0.019183455035090446,
+      "applied_effort_nm": 0.997650682926178,
+      "actor_action_official": 0.07673382014036179,
+      "root": [
+        -0.7890344262123108,
+        -0.1918564736843109,
+        0.7210712432861328,
+        0.9972857236862183,
+        0.0014308131067082286,
+        -0.06681554019451141,
+        0.030897818505764008,
+        -0.3339022696018219,
+        -0.047928694635629654,
+        0.0297121349722147,
+        -0.280459463596344,
+        1.176924467086792,
+        0.06619880348443985
+      ],
+      "gravity": [
+        -0.13335679471492767,
+        0.0012750497553497553,
+        -0.9910672903060913
+      ],
+      "body_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "step": 8727,
+      "time_s": 43.635,
+      "q_rad": -0.030952444300055504,
+      "qdot_native_rad_s": -0.11219757795333862,
+      "qdot_backward_difference_rad_s": -0.08046515285976098,
+      "q_cmd_rad": 0.019183455035090446,
+      "applied_effort_nm": 1.0073060989379883,
+      "actor_action_official": 0.07673382014036179,
+      "root": [
+        -0.7904355525970459,
+        -0.19209252297878265,
+        0.721175491809845,
+        0.9974361658096313,
+        0.001199514139443636,
+        -0.06428351998329163,
+        0.031418461352586746,
+        -0.3367040157318115,
+        -0.06083661690354347,
+        0.03421950340270996,
+        -0.11082132905721664,
+        0.5566902756690979,
+        -0.1324767768383026
+      ],
+      "gravity": [
+        -0.12831278145313263,
+        0.0016465007793158293,
+        -0.9917323589324951
+      ],
+      "body_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "step": 8728,
+      "time_s": 43.64,
+      "q_rad": -0.03174621984362602,
+      "qdot_native_rad_s": -0.0906170904636383,
+      "qdot_backward_difference_rad_s": -0.15875510871402249,
+      "q_cmd_rad": 0.019183455035090446,
+      "applied_effort_nm": 1.0139377117156982,
+      "actor_action_official": 0.07673382014036179,
+      "root": [
+        -0.7919806241989136,
+        -0.19240275025367737,
+        0.7212748527526855,
+        0.9975116848945618,
+        0.0012104135239496827,
+        -0.06320632249116898,
+        0.03120642527937889,
+        -0.3313835859298706,
+        -0.06402042508125305,
+        0.04022141918540001,
+        0.009758738800883293,
+        0.25480547547340393,
+        -0.17620466649532318
+      ],
+      "gravity": [
+        -0.12617364525794983,
+        0.0015300835948437452,
+        -0.9920070171356201
+      ],
+      "body_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "step": 8729,
+      "time_s": 43.645,
+      "q_rad": -0.02400887943804264,
+      "qdot_native_rad_s": 2.0192954540252686,
+      "qdot_backward_difference_rad_s": 1.5474680811158847,
+      "q_cmd_rad": -0.02059771493077278,
+      "applied_effort_nm": 0.23203180730342865,
+      "actor_action_official": -0.08239085972309113,
+      "root": [
+        -0.7935414910316467,
+        -0.19288800656795502,
+        0.7212499976158142,
+        0.9975975155830383,
+        0.002623141510412097,
+        -0.06256181746721268,
+        0.029636401683092117,
+        -0.32575446367263794,
+        -0.050729960203170776,
+        -0.0014972856733947992,
+        0.8953853249549866,
+        0.2074124962091446,
+        -0.8173995018005371
+      ],
+      "gravity": [
+        -0.12497850507497787,
+        -0.0015254647005349398,
+        -0.9921582937240601
+      ],
+      "body_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "step": 8730,
+      "time_s": 43.65,
+      "q_rad": -0.01781882345676422,
+      "qdot_native_rad_s": 0.5266381502151489,
+      "qdot_backward_difference_rad_s": 1.2380111962568099,
+      "q_cmd_rad": -0.02059771493077278,
+      "applied_effort_nm": -0.13370627164840698,
+      "actor_action_official": -0.08239085972309113,
+      "root": [
+        -0.7951014637947083,
+        -0.19343765079975128,
+        0.7210845947265625,
+        0.9976612329483032,
+        0.004891799297183752,
+        -0.062327850610017776,
+        0.027629807591438293,
+        -0.31069156527519226,
+        -0.04336586222052574,
+        -0.016675051301717758,
+        0.8915190100669861,
+        0.025856362655758858,
+        -0.700228214263916
+      ],
+      "gravity": [
+        -0.12463448196649551,
+        -0.0063165039755403996,
+        -0.9921826124191284
+      ],
+      "body_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "step": 8731,
+      "time_s": 43.655,
+      "q_rad": -0.01720203086733818,
+      "qdot_native_rad_s": -0.09537609666585922,
+      "qdot_backward_difference_rad_s": 0.12335851788514503,
+      "q_cmd_rad": -0.02059771493077278,
+      "applied_effort_nm": -0.10824164748191833,
+      "actor_action_official": -0.08239085972309113,
+      "root": [
+        -0.7966350317001343,
+        -0.19391140341758728,
+        0.7208712100982666,
+        0.9976793527603149,
+        0.006729510612785816,
+        -0.06249518319964409,
+        0.02617107331752777,
+        -0.29189637303352356,
+        -0.043364208191633224,
+        -0.019397452473640442,
+        0.6057112812995911,
+        -0.10977930575609207,
+        -0.4484022557735443
+      ],
+      "gravity": [
+        -0.1250525414943695,
+        -0.010156655684113503,
+        -0.9920981526374817
+      ],
+      "body_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "step": 8732,
+      "time_s": 43.660000000000004,
+      "q_rad": -0.017730452120304108,
+      "qdot_native_rad_s": -0.057446371763944626,
+      "qdot_backward_difference_rad_s": -0.10568425059313136,
+      "q_cmd_rad": -0.02059771493077278,
+      "applied_effort_nm": -0.058376070111989975,
+      "actor_action_official": -0.08239085972309113,
+      "root": [
+        -0.7981083393096924,
+        -0.19428399205207825,
+        0.7206591963768005,
+        0.997667133808136,
+        0.007818049751222134,
+        -0.0628855973482132,
+        0.025388317182660103,
+        -0.2726041078567505,
+        -0.04548575356602669,
+        -0.015668869018554688,
+        0.29165610671043396,
+        -0.1778874695301056,
+        -0.2075943648815155
+      ],
+      "gravity": [
+        -0.12587475776672363,
+        -0.012406503781676292,
+        -0.99196857213974
+      ],
+      "body_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "step": 8733,
+      "time_s": 43.665,
+      "q_rad": -0.030277900397777557,
+      "qdot_native_rad_s": -3.4162187576293945,
+      "qdot_backward_difference_rad_s": -2.509489655496972,
+      "q_cmd_rad": -0.049919407814741135,
+      "applied_effort_nm": -0.638034462928772,
+      "actor_action_official": -0.19967763125896454,
+      "root": [
+        -0.7996466159820557,
+        -0.19465352594852448,
+        0.7203521132469177,
+        0.9976045489311218,
+        0.00915870163589716,
+        -0.06421124190092087,
+        0.024047289043664932,
+        -0.26156407594680786,
+        -0.03185705840587616,
+        -0.048490431159734726,
+        0.6895967721939087,
+        -0.7382558584213257,
+        -0.7009226679801941
+      ],
+      "gravity": [
+        -0.1285553276538849,
+        -0.015185312367975712,
+        -0.9915860891342163
+      ],
+      "body_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "step": 8734,
+      "time_s": 43.67,
+      "q_rad": -0.04407418146729469,
+      "qdot_native_rad_s": -1.8193219900131226,
+      "qdot_backward_difference_rad_s": -2.7592562139020154,
+      "q_cmd_rad": -0.049919407814741135,
+      "applied_effort_nm": -0.0512082576751709,
+      "actor_action_official": -0.19967763125896454,
+      "root": [
+        -0.8012531399726868,
+        -0.19501478970050812,
+        0.7198833227157593,
+        0.9974932074546814,
+        0.010689698159694672,
+        -0.06628037244081497,
+        0.02236131764948368,
+        -0.253631591796875,
+        -0.03037114068865776,
+        -0.07480171322822571,
+        0.5857937335968018,
+        -0.8453788757324219,
+        -0.6024128198623657
+      ],
+      "gravity": [
+        -0.13270652294158936,
+        -0.018361570313572884,
+        -0.9909852743148804
+      ],
+      "body_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "step": 8735,
+      "time_s": 43.675000000000004,
+      "q_rad": -0.04856806620955467,
+      "qdot_native_rad_s": -0.15319880843162537,
+      "qdot_backward_difference_rad_s": -0.898776948451536,
+      "q_cmd_rad": -0.049919407814741135,
+      "applied_effort_nm": 0.06502766907215118,
+      "actor_action_official": -0.19967763125896454,
+      "root": [
+        -0.8028191328048706,
+        -0.1953197866678238,
+        0.7192977666854858,
+        0.9973670244216919,
+        0.011798425577580929,
+        -0.06832832098007202,
+        0.021236708387732506,
+        -0.24589775502681732,
+        -0.03265706077218056,
+        -0.0958242267370224,
+        0.3640953004360199,
+        -0.7722752690315247,
+        -0.3225930333137512
+      ],
+      "gravity": [
+        -0.1367979496717453,
+        -0.020632583647966385,
+        -0.9903841018676758
+      ],
+      "body_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "step": 8736,
+      "time_s": 43.68,
+      "q_rad": -0.04751332476735115,
+      "qdot_native_rad_s": 0.42996159195899963,
+      "qdot_backward_difference_rad_s": 0.2109482884408962,
+      "q_cmd_rad": -0.049919407814741135,
+      "applied_effort_nm": -0.011706951074302197,
+      "actor_action_official": -0.19967763125896454,
+      "root": [
+        -0.8042988181114197,
+        -0.19557487964630127,
+        0.7186242341995239,
+        0.9972454309463501,
+        0.012421752326190472,
+        -0.07007858902215958,
+        0.020886337384581566,
+        -0.23732216656208038,
+        -0.03633997216820717,
+        -0.11312130093574524,
+        0.1649433970451355,
+        -0.6387723088264465,
+        -0.02378331683576107
+      ],
+      "gravity": [
+        -0.14028999209403992,
+        -0.02184770070016384,
+        -0.9898693561553955
+      ],
+      "body_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "step": 8737,
+      "time_s": 43.685,
+      "q_rad": -0.07477285712957382,
+      "qdot_native_rad_s": -7.45539665222168,
+      "qdot_backward_difference_rad_s": -5.451906472441745,
+      "q_cmd_rad": -0.12336219847202301,
+      "applied_effort_nm": -1.5599737167358398,
+      "actor_action_official": -0.49344879388809204,
+      "root": [
+        -0.8056877851486206,
+        -0.1957998424768448,
+        0.7179588675498962,
+        0.9971275925636292,
+        0.012501866556704044,
+        -0.07162214815616608,
+        0.02122665010392666,
+        -0.2250472903251648,
+        -0.04654567316174507,
+        -0.0990423634648323,
+        -0.03350803628563881,
+        -0.5668997764587402,
+        0.17417140305042267
+      ],
+      "gravity": [
+        -0.1433635950088501,
+        -0.021891314536333084,
+        -0.989427924156189
+      ],
+      "body_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "step": 8738,
+      "time_s": 43.69,
+      "q_rad": -0.10446857661008835,
+      "qdot_native_rad_s": -4.0615925788879395,
+      "qdot_backward_difference_rad_s": -5.939143896108307,
+      "q_cmd_rad": -0.12336219847202301,
+      "applied_effort_nm": -0.22624719142913818,
+      "actor_action_official": -0.49344879388809204,
+      "root": [
+        -0.806969940662384,
+        -0.19604608416557312,
+        0.7173262238502502,
+        0.99703449010849,
+        0.012535598129034042,
+        -0.07272829860448837,
+        0.021808113902807236,
+        -0.21956321597099304,
+        -0.047399088740348816,
+        -0.10090170055627823,
+        0.04250147193670273,
+        -0.34306636452674866,
+        0.21922166645526886
+      ],
+      "gravity": [
+        -0.1455719918012619,
+        -0.021824713796377182,
+        -0.9891068935394287
+      ],
+      "body_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "step": 8739,
+      "time_s": 43.695,
+      "q_rad": -0.11567091941833496,
+      "qdot_native_rad_s": -0.9667240977287292,
+      "qdot_backward_difference_rad_s": -2.2404685616481763,
+      "q_cmd_rad": -0.12336219847202301,
+      "applied_effort_nm": 0.02828681468963623,
+      "actor_action_official": -0.49344879388809204,
+      "root": [
+        -0.8081547021865845,
+        -0.19633613526821136,
+        0.716670036315918,
+        0.9969752430915833,
+        0.012937212362885475,
+        -0.07325703650712967,
+        0.022501111030578613,
+        -0.22081078588962555,
+        -0.042527008801698685,
+        -0.11170117557048798,
+        0.21477414667606354,
+        -0.11252528429031372,
+        0.28879114985466003
+      ],
+      "gravity": [
+        -0.14665310084819794,
+        -0.022499430924654007,
+        -0.9889320731163025
+      ],
+      "body_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "step": 8740,
+      "time_s": 43.7,
+      "q_rad": -0.11723032593727112,
+      "qdot_native_rad_s": -0.01142118964344263,
+      "qdot_backward_difference_rad_s": -0.3118813037870719,
+      "q_cmd_rad": -0.12336219847202301,
+      "applied_effort_nm": -0.05715317279100418,
+      "actor_action_official": -0.49344879388809204,
+      "root": [
+        -0.8092761635780334,
+        -0.19666750729084015,
+        0.7159515023231506,
+        0.9969422221183777,
+        0.013813165947794914,
+        -0.07328355312347412,
+        0.023339886218309402,
+        -0.22543564438819885,
+        -0.035535573959350586,
+        -0.12892994284629822,
+        0.3920326828956604,
+        0.06881386041641235,
+        0.3615204691886902
+      ],
+      "gravity": [
+        -0.14676372706890106,
+        -0.0241209976375103,
+        -0.9888774156570435
+      ],
+      "body_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "step": 8741,
+      "time_s": 43.705,
+      "q_rad": -0.13447558879852295,
+      "qdot_native_rad_s": -4.462754249572754,
+      "qdot_backward_difference_rad_s": -3.4490525722535033,
+      "q_cmd_rad": -0.16493616998195648,
+      "applied_effort_nm": -0.9529747366905212,
+      "actor_action_official": -0.6597446799278259,
+      "root": [
+        -0.8101353049278259,
+        -0.19695600867271423,
+        0.7152621150016785,
+        0.9970366954803467,
+        0.013806493952870369,
+        -0.0714217945933342,
+        0.025021323934197426,
+        -0.22935260832309723,
+        -0.07057403028011322,
+        -0.12030478566884995,
+        -0.3220529854297638,
+        1.1763640642166138,
+        0.7956206798553467
+      ],
+      "gravity": [
+        -0.1431112140417099,
+        -0.0239570252597332,
+        -0.9894165992736816
+      ],
+      "body_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "step": 8742,
+      "time_s": 43.71,
+      "q_rad": -0.12350144237279892,
+      "qdot_native_rad_s": 9.553628921508789,
+      "qdot_backward_difference_rad_s": 2.1948292851436833,
+      "q_cmd_rad": -0.16493616998195648,
+      "applied_effort_nm": -0.16293618083000183,
+      "actor_action_official": -0.6597446799278259,
+      "root": [
+        -0.8107509016990662,
+        -0.19727672636508942,
+        0.7146093249320984,
+        0.9972308278083801,
+        0.01332843117415905,
+        -0.06794822961091995,
+        0.02712889201939106,
+        -0.2285369485616684,
+        -0.08424925059080124,
+        -0.12821044027805328,
+        -0.23047170042991638,
+        1.4996387958526611,
+        0.8066843152046204
+      ],
+      "gravity": [
+        -0.1362433135509491,
+        -0.02289632521569729,
+        -0.9904108047485352
+      ],
+      "body_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "step": 8743,
+      "time_s": 43.715,
+      "q_rad": -0.09935120493173599,
+      "qdot_native_rad_s": 0.8197033405303955,
+      "qdot_backward_difference_rad_s": 4.8300474882101145,
+      "q_cmd_rad": -0.16493616998195648,
+      "applied_effort_nm": -1.7840574979782104,
+      "actor_action_official": -0.6597446799278259,
+      "root": [
+        -0.8113205432891846,
+        -0.19771325588226318,
+        0.7138893604278564,
+        0.9974260926246643,
+        0.013432038016617298,
+        -0.06413469463586807,
+        0.029110858216881752,
+        -0.23468521237373352,
+        -0.08628189563751221,
+        -0.14785054326057434,
+        0.09217967092990875,
+        1.5296229124069214,
+        0.7192413806915283
+      ],
+      "gravity": [
+        -0.12872128188610077,
+        -0.02306089922785759,
+        -0.9914126396179199
+      ],
+      "body_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "step": 8744,
+      "time_s": 43.72,
+      "q_rad": -0.029596325010061264,
+      "qdot_native_rad_s": 38.537841796875,
+      "qdot_backward_difference_rad_s": 13.950976729405694,
+      "q_cmd_rad": -0.16493616998195648,
+      "applied_effort_nm": -1.393669605255127,
+      "actor_action_official": -0.6597446799278259,
+      "root": [
+        -0.8119715452194214,
+        -0.19824336469173431,
+        0.713038980960846,
+        0.9976032376289368,
+        0.014430168084800243,
+        -0.060351621359586716,
+        0.030615447089076042,
+        -0.290164977312088,
+        -0.05178936570882797,
+        -0.16860881447792053,
+        0.442541241645813,
+        1.6969234943389893,
+        0.15320809185504913
+      ],
+      "gravity": [
+        -0.12129751592874527,
+        -0.025095781311392784,
+        -0.9922989010810852
+      ],
+      "body_command": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "source_hashes": {
+    "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00000.npz": "c9fa1005633c79615497285f341f913bd2bdfecb02c70fb1a6ca7dcd56c60bd9",
+    "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00001.npz": "ead7db9b09d2df7bfd8679764eab1edc74bb636962f12cae4097f53ab102650d",
+    "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00002.npz": "c55672692759e35d931747fae4d4f24ea62c973cdf2b7bd4a6686e91f2ff73e1",
+    "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00003.npz": "24047d770627ef6be778e135fc670d4ba68b7eda753c4aa98a337a0f4a6632bc",
+    "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00004.npz": "ff40a11353d1c6b4087bd3c57819cbeb9530317331915aff4e1f749cc478188a",
+    "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00005.npz": "31727c37b5d96ab06f4847c9258a928467a06303e226c163f1755a88e6ab3dc0",
+    "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00006.npz": "7d89b38ca5a3db626e91eeb772177cc38e698ab4175dfb9da1eab3476d0a96e1",
+    "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00007.npz": "c4de872b947f5327904ead7d917e990349342e415d564fa57350aa1acfd21d01",
+    "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00008.npz": "54b0c96e60105aa557e580a353f4353e1ece9a6ecef4a3809ccf0a41e5ad4fb6",
+    "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00009.npz": "70bf4f2f6baa73b7cc7809306806dc2a8ee7fd0f1e02c74804d31c283c2774b5",
+    "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00010.npz": "b8804ab8f2882eb5164f1dea530ce36e117c189ad4c8c408fe4fc4d77d01996b",
+    "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00011.npz": "a9807cc15310cf2f0051250e6724737ef4c30e328ea3f27c2f0bb83e823cb6e3",
+    "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00012.npz": "8a6aada4078ac71310fbe37939ff2ab54347a904880d94f61d6bff390c805796",
+    "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00013.npz": "3e9693f5e86dfaba575e7455ac487881f713e0f201acd03b043aa755048ab1c9",
+    "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00014.npz": "bf1fda2358ee1cdb9e4df991178cc14d129382377b752457b692e626a2fc4106",
+    "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00015.npz": "17750d323f51614eaafbf18849f7e3be9b2cf3187021f1c07fcf8c13e9101c39",
+    "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00016.npz": "4f039169a50317da7fdc124c22933277c1bd2b05f6d20d93272f3851b487b725",
+    "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00017.npz": "1c16e356ba088cae003d84dbbaa406e001c5c72bc78bd264c848088bbf18ea21",
+    "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00018.npz": "8f7c454348c3ec5e96d3cf17bf36de511dd2d018bf4db07c63727dd4e8c7f262",
+    "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00019.npz": "a2357fbb81b9207a5e89f5fdddef2bf967ff264f95a72b0693aedcb4ba1b46dd",
+    "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00020.npz": "c84a27a175b9ca49b5397a31c52d397f1649bd57c4b9a5373f7fc4202c6c156d",
+    "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v28_rgbd_right_then_short_pass_s7356/proprio_200hz/chunk_00021.npz": "7e60b183b5ca0706dd0b49ace5baad40b0db168595b07b630ba143fc336988be"
+  },
+  "interpretation": "A real native solver velocity-limit protection event, not dismissed as a read error. Position differences estimate interval-average velocity, not instantaneous end-step velocity. Low tilt and stable preceding motion do not establish absence of joint transient; foot force was not recorded in this run. Preserve37rad/s guard and33.3rad/s solver readback; no limit increase. Original actor separately testable without resuming failed upper pilot."
+}

@@ -52,7 +52,7 @@ def validate_ordinary_arguments(a):
     if a.ordinary_test in ('dock','side','workflow') and (a.rgbd_config is None or not a.rgbd_config.is_file()):raise ValueError('RGBD_CONFIGURATION_REQUIRED')
     if not p.get('isolated_stationary_contact',False) and (a.rgbd_config is None or not a.rgbd_config.is_file()):
         raise ValueError('RGBD_CONFIG_REQUIRED_UNLESS_ISOLATED_STATIONARY_CONTACT')
-    if p.get('hand_speed_policy','absolute_world_v1') not in ('absolute_world_v1','ordinary_locomotion_relative_v2','ordinary_locomotion_yield_v3'):
+    if p.get('hand_speed_policy','absolute_world_v1') not in ('absolute_world_v1','ordinary_locomotion_relative_v2','ordinary_locomotion_yield_v3','ordinary_known_cloth_diagnostic_v34'):
         raise ValueError('UNKNOWN_HAND_SPEED_POLICY')
     if p.get('hand_speed_policy','').startswith('ordinary_locomotion_') and not p.get('normal_gait_navigation'):
         raise ValueError('RELATIVE_LOCOMOTION_POLICY_REQUIRES_NORMAL_NAVIGATION')
@@ -70,7 +70,7 @@ def validate_ordinary_arguments(a):
             base=read(ROOT/'research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs/BI_A01_BASIC_CLOTH.json')['scene_config']
             if s['physics']!=base['physics'] or s['topology']!=base['topology']:raise ValueError('SHORT_CURTAIN_MATERIAL_TOPOLOGY_CHANGED')
             g=s['geometry'];b=base['geometry']
-            if abs(g['height_m']+g['bottom_z_m']-b['height_m']-b['bottom_z_m'])>1e-8 or g['width_m']!=b['width_m'] or not .65<=g['bottom_z_m']<=.85:
+            if abs(g['height_m']+g['bottom_z_m']-b['height_m']-b['bottom_z_m'])>1e-8 or g['width_m']!=b['width_m'] or not ((.30<=g['bottom_z_m']<=.65 and s.get('diagnostic_knee_curtain_v34') and p.get('feedback_passage_v34')) or .65<=g['bottom_z_m']<=.85):
                 raise ValueError('SHORT_CURTAIN_GEOMETRY_INVALID')
 
 

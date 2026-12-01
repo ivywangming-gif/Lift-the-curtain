@@ -25,6 +25,20 @@ def hand_speed_violation(env, points, velocities):
         moving=phase in ('normal_tap','normal_move','normal_approach','normal_brake',
                          'normal_visual_align','normal_side_tap','normal_side_move',
                          'normal_pass_tap','normal_pass_advance')
+    if policy=='ordinary_known_cloth_diagnostic_v34':
+        # Owner-authorized known ordinary cloth simulation ONLY. Native motor,
+        # fall, rigid collision and deformable guards still run independently.
+        if not protocol.get('feedback_passage_v34') or env.kind!='normal':
+            raise ValueError('DIAGNOSTIC_HAND_SPEED_REQUIRES_KNOWN_CLOTH_V34')
+        speed=float(np.max(np.linalg.norm(velocities,axis=-1)))
+        forward=float(np.max(np.abs(velocities[...,0])))
+        if not hasattr(env,'hand_speed_diagnostics'):env.hand_speed_diagnostics={}
+        key=(int(env.elapsed),phase)
+        row=env.hand_speed_diagnostics.setdefault(key,dict(step=int(env.elapsed),time_s=env.elapsed*env.dt,phase=phase,max_abs_world_x_mps=0.,max_surface_norm_mps=0.,legacy_gate_would_stop=False))
+        row['max_abs_world_x_mps']=max(row['max_abs_world_x_mps'],forward)
+        row['max_surface_norm_mps']=max(row['max_surface_norm_mps'],speed)
+        row['legacy_gate_would_stop']|=bool(forward>.20 or speed>.50)
+        return False
     relative=velocities
     if policy in ('ordinary_locomotion_relative_v2','ordinary_locomotion_yield_v3') and moving:
         # V2's historical approximation used mixed actor pose/COM velocity.

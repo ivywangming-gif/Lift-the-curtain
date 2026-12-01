@@ -1,0 +1,227 @@
+{
+  "episode": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/g1/paired_confirm185_open_s1_recovery1/candidate_branches/right",
+  "source_hashes": {
+    "followup_action_frozen.json": "0c3bf606239f9609d8493a7de756e6ad1f9212b8780a32edc013ed27789a32e6",
+    "followup_result.json": "f89191cc44ec3fe98d7f7636a2782471cdee13f031a974a3ff04b23bf4a18edf",
+    "episode_labels_paired_audit_v1.json": "cb29e1b077d1ce4ded12577220949b777d0a169a1cbbfcee7d4191c06ecec186",
+    "followup_synchronized_bilateral.npz": "3b26404b40f1c8759eeb0b2ed6d057d107ef9ec61e9151cf6e568a6c7cf5fc96",
+    "followup_synchronized_cloth.npz": "c10d602717e8ce5f2f09fd81af1333c4eda1365a8869dd08725386102d870089",
+    "run_config.json": "1959a654e1da6c627e4756d381892b14fe3415c208da4e1053c1a0791eb9504c",
+    "effective_scene.json": "c5fa8328fdc6cad1181e990d2b1387fc6e2111d6b01b22ef05609c039e836582"
+  },
+  "action": {
+    "id": "SIM5090_BI_RETRACT_ALIGN_ADVANCE_V3_5_PILOT",
+    "candidate_lateral_offset_m": 0.18,
+    "lateral_duration_s": 3.0,
+    "forward_timeout_s": 16.0,
+    "settle_s": 2.0,
+    "vx_max_mps": 0.16,
+    "vy_max_mps": 0.12,
+    "yaw_rate_max_radps": 0.3,
+    "root_goal_offset_from_candidate_plane_m": 0.5,
+    "actual_collider_clearance_offset_m": 0.1,
+    "followup_root_bounds_m": {
+      "x": [
+        -0.2,
+        1.3
+      ],
+      "y": [
+        -0.35,
+        0.35
+      ],
+      "z": [
+        0.6,
+        0.95
+      ]
+    },
+    "max_tilt_rad": 0.3,
+    "max_root_step_x_m": 0.02,
+    "native_penetration_stop_m": 0.005,
+    "final_tilt_max_rad": 0.12,
+    "final_planar_speed_max_mps": 0.06,
+    "native_any_body_contact_stop_n": 5.0,
+    "nominal_hz": 200,
+    "controller_hz": 50,
+    "contact_recovery_backward_mps": 0.05,
+    "contact_recovery_s": 1.0,
+    "source_of_candidate_geometry": "Frozen evaluation-only oracle, same two offsets for every condition",
+    "probe_cutoff": "First coordinated STOP, before retraction and all outcome actions",
+    "label_policy": "PASS requires independently verified whole-body clearance and valid recovery. A contact stop/controller failure remains UNKNOWN absent an independent blocking proof.",
+    "phase_scope": "Travel bounds apply only after completed bounded probe/retract/neutralize; stand/probe limits unchanged",
+    "alignment_x_reference_m": 0.0,
+    "alignment_x_feedback_per_s": 1.5,
+    "rigid_contact_sensor_hz": 200,
+    "exact_witness_bounds_m": {
+      "y": [
+        -0.35,
+        0.35
+      ],
+      "z": [
+        0.45,
+        1.25
+      ]
+    },
+    "completion_stop": "Actual all-body collider min X >= candidate plane + 0.12 m, checked at 50 Hz; then settle",
+    "completion_stop_margin_m": 0.12,
+    "candidate_side": "right",
+    "candidate_plane_x_m": 0.38,
+    "native_library_sha256": "8baeec922acf936d16ece36d3a931788c976aa39a294b96d4cbe0518ce75bcd9",
+    "source_sha256": "6ff196b3e1f5fd721938399df77e0614e295bafc105e56dce984d6c1a15c4e63",
+    "limits_source_sha256": "ee26c2086e135782ff7dff4a8c5ef2b9a8cbde6a39ba055e02aca9d22e273d26"
+  },
+  "independent_label": {
+    "schema": "round4070-g.sim5090.explicit-branch-outcome.v1",
+    "labels": {
+      "left": "LABEL_UNKNOWN",
+      "right": "PASSABLE",
+      "overall": "PASSABLE"
+    },
+    "checks": {
+      "probe_complete": true,
+      "action_completed_without_technical_stop": true,
+      "native_contact_depth_clear": true,
+      "finite": true,
+      "joint_limits": true,
+      "velocity_limits": true,
+      "pd_proxy_limits": true,
+      "settled_speed": true,
+      "settled_tilt": true,
+      "actual_all_body_clearance": true,
+      "probe_cloth_audit_v3.json": true,
+      "followup_cloth_audit_v3.json": true,
+      "actual_branch_clock": true,
+      "shared_terminal_clock": true,
+      "restored_q": true,
+      "restored_qdot": true,
+      "restored_root": true,
+      "restored_all_body_positions": true,
+      "shared_terminal_body_positions": true,
+      "shared_terminal_q": true,
+      "restored_all_body_quaternions": true,
+      "restored_cloth_positions": true,
+      "restored_cloth_velocities": true
+    },
+    "independently_validated_candidate_outcome": true,
+    "blocking_proof": null,
+    "source_hashes": {
+      "synchronized_bilateral_diagnostic.npz": "4b24b4124cb60e5be28ef7065c927852988975b808d10b913781d8ea4941dba3",
+      "followup_synchronized_bilateral.npz": "3b26404b40f1c8759eeb0b2ed6d057d107ef9ec61e9151cf6e568a6c7cf5fc96",
+      "source_snapshot/sim5090_followup.py": "6ff196b3e1f5fd721938399df77e0614e295bafc105e56dce984d6c1a15c4e63",
+      "source_snapshot/falcon_contract.py": "ee26c2086e135782ff7dff4a8c5ef2b9a8cbde6a39ba055e02aca9d22e273d26",
+      "asset_evidence.json": "0d7065059bd42b3f702827ff09dbc869241b12000594ba2bfdeb3beecc656e5b",
+      "native_body_inventory.json": "fdf678614b3188859055536d4b4e003a8b38ec42e0a87b5fd94a509e4d98b4e5",
+      "run_config.json": "1959a654e1da6c627e4756d381892b14fe3415c208da4e1053c1a0791eb9504c",
+      "summary.json": "c4d3f6b39cf844c4bdbdbb91ea30d6086f0739d15d40a9f84cf6a81dd49eb501",
+      "followup_action_frozen.json": "0c3bf606239f9609d8493a7de756e6ad1f9212b8780a32edc013ed27789a32e6",
+      "followup_result.json": "f89191cc44ec3fe98d7f7636a2782471cdee13f031a974a3ff04b23bf4a18edf",
+      "followup_native_contacts.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "probe_cloth_audit_v3.json": "d2accf3772015f908c09916056b0f722dc4f88a976b8fc46d783a6e55b0f7c7b",
+      "g1_safety_scene.usd": "89e53976fba00bdff4a9bd4e0915ab0ddfaf37d31b1e133513f83bd8a01963c3",
+      "synchronized_cloth_diagnostic.npz": "e76e0d182c158014b59c728d217c455878a68a64f591ba5be4c0ea8bda726b0b",
+      "shared_probe_terminal_body.npz": "79408edb0072b5619bbabb6f988918d18228a7d79cd1af7252143ad56d4cbedc",
+      "followup_cloth_audit_v3.json": "e5e41e7c398549ecd3980e0e518069b6306baf8d92ecba0620f91f51d7c0c593",
+      "followup_synchronized_cloth.npz": "c10d602717e8ce5f2f09fd81af1333c4eda1365a8869dd08725386102d870089",
+      "state_restore_v1.json": "a77ca9dc8ba34000618558c8c3b19f497920dc9afd12b8fa8940907a2f63b319",
+      "paired_explicit_state_v1.npz": "dc539c35432ba85cb22e83348ac051c390f599ebcf4c5aaf4f8167619b714771",
+      "source_snapshot/sim5090_g1_paired.py": "acdd7e8c5e9f043661517ad40603eb0ff4a39de54d26a0c9ad98a5cce5910fc2"
+    },
+    "native_library_sha256": "8baeec922acf936d16ece36d3a931788c976aa39a294b96d4cbe0518ce75bcd9",
+    "auditor_sha256": "eb1f53b0b4b2413c21a5235ae1e33fe8319ddcbaf08ff6abd4f18a0ea22f47ff",
+    "underlying_auditor_sha256": "ef89fa4e2038c6239389f45395086c747652653e6a99cd906118d993293848f7",
+    "scope": "Actual explicitly restored branch with native clock unchanged. Shared probe terminal state and each branch start are checked against the same explicit snapshot. Unexposed solver state is not claimed identical; physical failures remain UNKNOWN. Native full-tube proof is required for BLOCKED."
+  },
+  "steps": 2764,
+  "seconds": 13.819999691098928,
+  "initial_root": [
+    -0.05069945752620697,
+    0.00690228957682848,
+    0.7402089834213257,
+    0.9984117150306702,
+    -0.0022275091614574194,
+    0.008860895410180092,
+    -0.05559210851788521
+  ],
+  "final_root": [
+    0.5877386331558228,
+    -0.20862364768981934,
+    0.7416932582855225,
+    0.9988181591033936,
+    0.000670170527882874,
+    0.007185314316302538,
+    0.048065487295389175
+  ],
+  "command_min": [
+    0.0,
+    -0.11815211708478023,
+    -0.11827238755548133
+  ],
+  "command_max": [
+    0.16714704076287612,
+    0.06733044349985895,
+    0.12350242815153742
+  ],
+  "max_tilt": 0.05244114070393293,
+  "final_speed": 0.0035461299121379852,
+  "whole_body_clearance_observed": true,
+  "actual_min_x": 0.5162187532051378,
+  "limitations": [
+    "Historical external P control reads native root pose, evaluated oracle side offsets, no side walls; not deployable RGBD control.",
+    "Historical branch starts from explicit restored probe terminal state; physical13.82s followup is separate from original probe.",
+    "Historical success is not a new experiment; no inference that new long/right corridor has passed."
+  ],
+  "actual_passage_upper_reference": "All14 zeros, original adapter suppresses upper actor residual. Probe prepose -.1/.6 does NOT describe passage.",
+  "common_asset_layers": {
+    "/home/ivy/curtein/round4070-g-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_robot.usd": {
+      "historical": "5ce0f22b24f12aa054b8fb74f20a217053638ea831a93278f1e5a37cface8a36",
+      "current": "5ce0f22b24f12aa054b8fb74f20a217053638ea831a93278f1e5a37cface8a36",
+      "same": true
+    },
+    "/home/ivy/curtein/round4070-g-5090/external_inputs/g1_5090_generated/g1_29dof_falcon_rubberhand.usd": {
+      "historical": "7e022955b8be18cd90dd2bbcd05f14d9ae2771ac6abb7dad089eab14efee6f5d",
+      "current": "7e022955b8be18cd90dd2bbcd05f14d9ae2771ac6abb7dad089eab14efee6f5d",
+      "same": true
+    },
+    "/home/ivy/curtein/round4070-g-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_sensor.usd": {
+      "historical": "0b90b3f63782f3978fd8d1a3d043f057d57f665bcf8d5979d1aab7b61f2f85bf",
+      "current": "0b90b3f63782f3978fd8d1a3d043f057d57f665bcf8d5979d1aab7b61f2f85bf",
+      "same": true
+    },
+    "/home/ivy/curtein/round4070-g-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_physics.usd": {
+      "historical": "26455a852f8e9597b506cf9cd41b1e8160d1573689362c6f4fc72668e7743ad4",
+      "current": "26455a852f8e9597b506cf9cd41b1e8160d1573689362c6f4fc72668e7743ad4",
+      "same": true
+    },
+    "/home/ivy/curtein/round4070-g-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_base.usd": {
+      "historical": "d6bdef4ace85a6ce8281d544363dadf9fcb6de6c46b280898d1d1a03ade978f7",
+      "current": "d6bdef4ace85a6ce8281d544363dadf9fcb6de6c46b280898d1d1a03ade978f7",
+      "same": true
+    }
+  },
+  "current_scene_differences": {
+    "historical_density_kg_m3": 185,
+    "current_density_kg_m3": 250,
+    "historical_plane_x_m": 0.38,
+    "current_plane_x_m": 0.72,
+    "historical_side_walls": false,
+    "current_side_walls": true,
+    "historical_controller_inputs": "Native root oracle for evaluation",
+    "current_controller_inputs": "Onboard RGBD + encoder/IMU foot odometry",
+    "historical_upper_reference": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "current_upper_reference": "Frozen successful probe-initial14D reference with established upper residual"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "episode": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_v34_long_center_s7362",
+  "method": "Same saved200Hz encoder FK/IMU only, new estimator offline. Native root comparison audit only. Not a new physical run or proof of online controller improvement.",
+  "scores": {
+    "old": {
+      "xy_rmse_m": 0.3332620757544544,
+      "lateral_rmse_m": 0.276437840622056,
+      "final_error_m": [
+        0.2623923062951141,
+        0.35205087894830484
+      ],
+      "estimated_final_yaw_rad": 1.0376094345245033
+    },
+    "gravity_aligned": {
+      "xy_rmse_m": 0.23185388410855545,
+      "lateral_rmse_m": 0.21435006911674614,
+      "final_error_m": [
+        0.14029850451943982,
+        0.24720508015438616
+      ],
+      "estimated_final_yaw_rad": 1.026823015495732
+    }
+  },
+  "start_SE2_aligned_audit": {
+    "old": {
+      "xy_rmse_m": 0.21778672130342186,
+      "lateral_rmse_m": 0.11720449365739605,
+      "final_error_m": [
+        0.2639904937601263,
+        0.14939374507477438
+      ],
+      "audit_only_anchor_yaw_rotation_rad": -0.10830661322780567
+    },
+    "gravity_aligned": {
+      "xy_rmse_m": 0.10494041219746375,
+      "lateral_rmse_m": 0.06750048355388462,
+      "final_error_m": [
+        0.13127455851337788,
+        0.05831866222103238
+      ],
+      "audit_only_anchor_yaw_rotation_rad": -0.10833041273758895
+    }
+  },
+  "alignment_note": "Primary trajectory comparison fixes translation/yaw frame at t14 using native pose for evaluation ONLY. Unaligned values above mix absolute estimator frame drift and path error; no native pose enters any controller."
+}

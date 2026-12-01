@@ -1,0 +1,50 @@
+{
+  "strict_episode": "ordinary_v34b_long_center_strict_s7362",
+  "diagnostic_episode": "ordinary_v34_long_center_s7362",
+  "common_samples": 3914,
+  "common_time_s": 19.57,
+  "prefix_max_abs_q_difference_rad": 0.2035943865776062,
+  "prefix_max_abs_command_difference": 0.0400477796792984,
+  "strict_final_tips_world_m": [
+    [
+      0.4382805824279785,
+      0.10203545540571213,
+      1.1056885719299316
+    ],
+    [
+      0.5607896447181702,
+      -0.26652151346206665,
+      1.109095811843872
+    ]
+  ],
+  "strict_tip_gaps_to_nominal_plane_m": [
+    0.281719446182251,
+    0.15921038389205933
+  ],
+  "strict_stop": "HAND_SURFACE_NEARFIELD_SPEED_LIMIT",
+  "diagnostic_allbody_qualification_observed": true,
+  "interpretation": "Historical gate retains independent unchanged native safety. A controlled gate-policy comparison, not PhysX internal RNG evidence. Positive fixed-tip gap alone is not every surface gap; native full hand geometry further audited.",
+  "matched_contact_report_same_revision_pair": {
+    "episodes": [
+      "ordinary_v34b_long_center_strict_s7362",
+      "ordinary_v35_long_center_s7362"
+    ],
+    "common_samples": 3914,
+    "prefix_max_abs_q_difference_rad": 0.23352015018463135,
+    "prefix_max_abs_command_difference": 0.04999999701976776
+  },
+  "strict_stop_native_surface_velocity": [
+    {
+      "max_abs_world_x_mps": 0.13029090088779485,
+      "max_norm_mps": 0.37059423024718063
+    },
+    {
+      "max_abs_world_x_mps": 0.28635635066598486,
+      "max_norm_mps": 0.3638536741631293
+    }
+  ],
+  "strict_stop_native_hand_front_gaps_to_nominal_plane_m": [
+    0.28114429111519884,
+    0.1489613321298774
+  ]
+}

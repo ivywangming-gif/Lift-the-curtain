@@ -674,7 +674,10 @@ def execute(args):
         env = RGBDValidationSkills(args)
     elif args.task == 'ordinary_skills':
         from sim5090_ordinary_skills import OrdinarySkills
-        env = OrdinarySkills(args)
+        if read(args.standing_protocol).get('feedback_passage_v34'):
+            from sim5090_ordinary_feedback import FeedbackPassageSkills
+            env = FeedbackPassageSkills(args)
+        else:env = OrdinarySkills(args)
     elif args.task == 'standing_probe':
         from sim5090_standing_probe import StandingProbeSkills
         env = StandingProbeSkills(args)

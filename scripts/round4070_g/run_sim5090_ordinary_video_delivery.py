@@ -36,7 +36,7 @@ def main():
             lp=OUT/'budget_ledger.json';ledger=read(lp);event_id=request.get('budget_event_id',request['id'])
             if not any(e.get('event_id')==event_id for e in ledger['events']):
                 last=ledger['events'][-1];event=dict(last)
-                event.update(version=last['version']+1,event_id=event_id,utc=now(),additional_native_invocations=len(request['videos']),new_total_native_invocations=last['new_total_native_invocations']+len(request['videos']),additional_training_updates=0,reason='Five specifically requested paused Native RGB-D/robot+cloth diagnostic renders, cap8 explicitly revoked by owner; no new physics or PPO.',authorization='Owner20261201 attached request section10',queue_family='ordinary_video_delivery')
+                event.update(version=last['version']+1,event_id=event_id,utc=now(),additional_native_invocations=len(request['videos']),new_total_native_invocations=last['new_total_native_invocations']+len(request['videos']),additional_training_updates=0,reason=request.get('reason','Explicit owner-requested paused Native robot+cloth diagnostic renders; no new physics or PPO.'),authorization=request.get('authorization','Owner20261201 attached request section10'),queue_family='ordinary_video_delivery')
                 ledger['events'].append(event);write(lp,ledger)
         for spec in request['videos']:
             spec=dict(spec)
@@ -80,7 +80,7 @@ def main():
             state['completed'].append(dict(episode=spec['episode'],status='VERIFIED' if valid else 'RENDER_TECHNICAL_FAILURE',returncode=code,evidence=str(evidence) if valid else None,utc=now()))
             save('VIDEO_TASK_ENDED',child_pid=None)
             subprocess.run([sys.executable,str(HERE/'report_sim5090_ordinary_delivery.py')],cwd=ROOT,check=False,timeout=120)
-        save('FIVE_VIDEO_DELIVERY_ENDED',all_verified=sum(r['status']=='VERIFIED'for r in state['completed'])==len(request['videos']))
+        save('FIVE_VIDEO_DELIVERY_ENDED',all_verified=all(any(r.get('episode')==v['episode'] and r.get('status')=='VERIFIED' for r in state['completed']) for v in request['videos']))
         if request.get('post_render_registration_request'):
             from run_sim5090_ordinary_skills_queue import register,versions
             payload=read(Path(request['post_render_registration_request']))
