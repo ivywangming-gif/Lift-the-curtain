@@ -19,6 +19,7 @@ class NormalGaitSkills(FoundationSkills):
         self.previous_stop=self.torch.ones(self.n,device=self.device,dtype=self.torch.bool)
         self.surface_peak=self.torch.zeros((self.n,2),device=self.device)
         self.gait_rows=[]
+        self.surface_failure_events=[]
         lib=read(self.curriculum['native_library'])
         self.surface_vertices=[self.torch.tensor(next(p['vertices_body_m'] for p in lib['parts'] if p['body_name']==s+'_rubber_hand'),device=self.device,dtype=self.upper.dtype) for s in ('left','right')]
         self.virtual_plane=self.origins[:,0]+self.curriculum['evaluation_virtual_plane_from_initial_root_m']
@@ -27,7 +28,8 @@ class NormalGaitSkills(FoundationSkills):
             original_optimizer_restored=False,actor_initialization='Frozen original ONNX, or explicitly saved checkpoint of this curriculum',
             reward_privilege='Native root and hand surface velocities in reward/evaluation only',
             evaluation_plane='Empty-scene speed assay; not obstacle interaction or a traversability label',
-            strict_surface_guard_in_evaluation=True,training_scene='Empty, unchanged motor/ground/contact/stability guards',
+            strict_surface_guard_in_evaluation=True,strict_surface_guard_in_training=True,
+            training_scene='Empty, unchanged motor/ground/contact/stability guards; per-environment virtual-plane hand surface termination',
             no_traversability_model=True))
 
     def commands(self):
@@ -90,11 +92,12 @@ class NormalGaitSkills(FoundationSkills):
         return base-cost
 
     def task_safety(self):
-        if self.args.mode!='eval' or not hasattr(self,'curriculum'):return None
-        # Retain the exact .20/.50 surface caps for a separately identified
-        # empty-scene near-plane assay; never declare cloth passage from it.
+        if not hasattr(self,'curriculum'):return None
+        # The original .20/.50 surface caps apply in training and evaluation;
+        # a violated rollout is terminated before any additional substep.
         from isaaclab.utils.math import quat_apply
         d=self.robot.data;torch=self.torch
+        failed=torch.zeros(self.n,dtype=torch.bool,device=self.device)
         for h,body in enumerate(self.hands):
             v=self.surface_vertices[h];offset=quat_apply(d.body_link_quat_w[:,body,None].expand(-1,len(v),-1),v[None].expand(self.n,-1,-1))
             point=d.body_link_pos_w[:,body,None]+offset
@@ -102,11 +105,15 @@ class NormalGaitSkills(FoundationSkills):
             near=(point[:,:,0]-self.virtual_plane[:,None]).abs().min(-1).values<.15
             bad=near&((velocity[:,:,0].abs().max(-1).values>.20)|(velocity.norm(dim=-1).max(-1).values>.50))
             if bad.any():
-                write(self.args.run_root/'normal_gait_surface_failure.json',dict(step=self.elapsed+1,
-                    reason='HAND_SURFACE_NEARFIELD_SPEED_LIMIT',hand=h,environments=torch.nonzero(bad).flatten().cpu().tolist(),
-                    root_audit_only=d.root_state_w.cpu().tolist(),velocity_audit_only=velocity.cpu().tolist()))
-                return 'HAND_SURFACE_NEARFIELD_SPEED_LIMIT'
-        return None
+                event=dict(step=self.elapsed+1,
+                    reason='HAND_SURFACE_NEARFIELD_SPEED_LIMIT',phase='training' if self.args.mode=='train' else 'evaluation',
+                    hand=h,environments=torch.nonzero(bad).flatten().cpu().tolist(),
+                    root_audit_only=d.root_state_w.cpu().tolist(),velocity_audit_only=velocity.cpu().tolist())
+                self.surface_failure_events.append(event)
+                write(self.args.run_root/'normal_gait_surface_failure.json',event)
+                write(self.args.run_root/'normal_gait_surface_failure_events.json',self.surface_failure_events)
+                failed |= bad
+        return {'HAND_SURFACE_NEARFIELD_SPEED_LIMIT':failed} if failed.any() else None
 
     def save_task(self):
         super().save_task()

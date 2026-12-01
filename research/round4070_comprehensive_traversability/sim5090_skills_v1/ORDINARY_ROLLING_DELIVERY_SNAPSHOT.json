@@ -1,32 +1,65 @@
 {
-  "schema": "ORDINARY_ROLLING_DELIVERY_SNAPSHOT_V1",
+  "schema": "ORDINARY_ROLLING_DELIVERY_SNAPSHOT_V3",
+  "utc": "2026-12-01T06:59:55.812622+00:00",
   "research_complete": false,
-  "latest_ordinary_manifest": "ordinary_skill_queue_v21.json",
-  "training_manifest": "normal_gait_adaptation_v1.json",
+  "latest_ordinary_manifest": "ordinary_skill_queue_v22.json",
+  "training_manifest": "normal_gait_adaptation_v3.json",
   "snapshots": {
     "ORDINARY_SKILLS_CHECKPOINT.json": {
       "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ORDINARY_SKILLS_CHECKPOINT.json",
-      "sha256": "359e4f7b087305caa892d7c2300f07b00283a974d75d5c6af77ab29e079a0278",
-      "status": "FINITE_QUEUE_ENDED",
-      "current_job": null,
-      "native_invocations_used": 43,
-      "heartbeat_utc": "2026-12-01T06:35:52.715944+00:00"
+      "sha256": "3999c0e87a7fae6aa932178aaefb7d7fa4d1cd40d6235d01ab5aa8907191e8b8",
+      "status": "RUNNING",
+      "current_job": "ordinary_v22_rgbd_governed_raise_dock_s7351",
+      "worker_pid": 2374725,
+      "heartbeat_utc": "2026-12-01T06:59:55.793926+00:00",
+      "actual_progress": null
     },
     "ORDINARY_NIGHT_CHECKPOINT.json": {
       "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ORDINARY_NIGHT_CHECKPOINT.json",
-      "sha256": "15f375a368b6e6121d5d27b13550a342364d71ca75e1544b566afe29b88a6135",
-      "status": "WAITING_FOR_NEXT_IMPLEMENTED_TASK",
+      "sha256": "9c4952f20e2133057fd745cdcd4bcbd839f4da4802c849e3e56ee92086e5fcfb",
+      "status": "ROLLING_IMPLEMENTED_PHYSICS_QUEUE",
       "current_job": null,
-      "native_invocations_used": null,
-      "heartbeat_utc": "2026-12-01T06:37:33.126659+00:00"
+      "worker_pid": null,
+      "heartbeat_utc": "2026-12-01T06:59:54.524763+00:00",
+      "actual_progress": null
     },
     "NORMAL_GAIT_TRAINING_CHECKPOINT.json": {
       "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/NORMAL_GAIT_TRAINING_CHECKPOINT.json",
-      "sha256": "ae232e42acf2fe2bda28d5ab9b6c39a7c76292e7c2de659b47971b02f7f8e67f",
-      "status": "RUNNING_REAL_GAIT_TRAINING",
-      "current_job": "gait_v1_original_pilot8",
-      "native_invocations_used": null,
-      "heartbeat_utc": "2026-12-01T06:37:44.847761+00:00"
+      "sha256": "b1602a8be97309e87caff3f5d1c1a6377c89139bd9539b8064aea8f9accbc9f8",
+      "status": "PILOT_AND_EVALUATIONS_ENDED_REVIEW_ACTUAL_CAPABILITY",
+      "current_job": null,
+      "worker_pid": null,
+      "heartbeat_utc": "2026-12-01T06:56:58.185436+00:00",
+      "actual_progress": {}
     }
+  },
+  "services": {
+    "sim5090-ordinary-rolling.service": [
+      "MainPID=2348146",
+      "ActiveState=active"
+    ],
+    "sim5090-ordinary-supervision.service": [
+      "MainPID=2300085",
+      "ActiveState=active"
+    ],
+    "sim5090-normal-gait-training.service": [
+      "MainPID=0",
+      "ActiveState=inactive"
+    ]
+  },
+  "current_training_used_total": 1478,
+  "last_budget_event": {
+    "version": 84,
+    "utc": "2026-12-01T06:59:55.757676+00:00",
+    "queue_family": "actual_usage_reconciliation",
+    "additional_native_invocations": 0,
+    "new_total_native_invocations": 243,
+    "additional_training_updates": 0,
+    "new_total_training_updates": 1488,
+    "used_training_updates_before_increment": 1478,
+    "used_native_invocations_before_increment": 239,
+    "actual_training_usage_source": "All saved training_updates.json lengths, including safety-interrupted20 cycles. No reset.",
+    "native_usage_source": "Preserved cumulative lower bound reconciled from existing run_config and historical renderer logs; individual ordinary/native launches remain separately recorded in task checkpoints.",
+    "reason": "Reconcile actual32 guarded plus20 interrupted cycles after V22 registration; no new runtime budget or tasks."
   }
 }

@@ -61,7 +61,8 @@ def register():
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--register',action='store_true');a=p.parse_args()
     if a.register:print(register());return
-    manifest_path=OUT/'normal_gait_adaptation_v1.json';m=read(manifest_path)
+    paths=list(OUT.glob('normal_gait_adaptation_v*.json'))
+    manifest_path=max(paths,key=lambda p:int(p.stem.rsplit('v',1)[1]));m=read(manifest_path)
     lock=(OUT/'normal_gait_training.lock').open('a+');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     s=read(CP) if CP.exists() else dict(schema='NORMAL_GAIT_EXECUTION_V1',completed=[],launches=[])
     stopped=False

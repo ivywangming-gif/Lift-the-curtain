@@ -9,14 +9,31 @@ REPORT=ROOT/'research/round4070_comprehensive_traversability/sim5090_skills_v1'
 
 
 def main():
-    manifest=read(OUT/'normal_gait_adaptation_v1.json');results=[]
+    paths=list(OUT.glob('normal_gait_adaptation_v*.json'))
+    manifest=read(max(paths,key=lambda p:int(p.stem.rsplit('v',1)[1])));results=[]
     for job in manifest['jobs']:
         run=OUT/'normal_gait_queue'/job['id'];summary=run/'summary.json'
-        if not summary.exists():continue
+        if not summary.exists():
+            if (run/'training_updates.json').exists():
+                updates=read(run/'training_updates.json')
+                intervention=read(run/'safety_intervention.json') if (run/'safety_intervention.json').exists() else None
+                state=read(run/'state.json') if (run/'state.json').exists() else {}
+                results.append(dict(id=job['id'],mode='train',actual_updates=len(updates),
+                    transitions=updates[-1]['transitions'] if updates else 0,
+                    native_steps=state.get('native_physics_steps'),failures=state.get('failures'),
+                    status='INTERRUPTED_SAFETY_REPAIR' if intervention else 'RUNNING_NO_FINAL_SUMMARY',
+                    training_updates_sha256=sha(run/'training_updates.json'),
+                    safety_intervention=intervention,capability_accepted=False))
+            continue
         s=read(summary);row=dict(id=job['id'],mode=s['mode'],actual_updates=s.get('actual_updates',0),
             transitions=s.get('transitions'),native_steps=s.get('native_physics_steps'),
             status=s['status'],failures=s.get('failures'),summary_sha256=sha(summary),
             capability_accepted=False)
+        if s['mode']=='train':
+            updates=read(run/'training_updates.json')
+            row['accepted_actor_cycles']=sum(not u.get('actor_step_rejected',False) for u in updates)
+            contract=read(run/'normal_gait_contract.json')
+            row['extra_virtual_surface_guard_applied_in_training']=contract.get('strict_surface_guard_in_training',False)
         if s['mode']=='eval' and (run/'proprio_200hz/index.json').exists():
             data={k:[] for k in ('time','root','base_command','palm_velocity','qdot')}
             for ch in read(run/'proprio_200hz/index.json')['chunks']:
@@ -43,6 +60,7 @@ def main():
     report=dict(schema='NORMAL_GAIT_ACTUAL_RESULTS_V1',checkpoint_status=cp.get('status'),
         current_job=cp.get('current_job'),results=results,research_complete=False,
         policy_selection='Original frozen FALCON remains primary until independent task evidence demonstrates improvement',
+        training_guard_limitation='V1 pilot and interrupted V2 used original motor/ground/contact/stability guards but not the extra virtual-plane hand surface guard. V3 repairs this; earlier training is not a fully guarded capability result.',
         checkpoint192='Quarantined, never loaded by this curriculum')
     write(REPORT/'NORMAL_GAIT_ACTUAL_RESULTS.json',report)
     lines=['# 专项步态真实结果','',f'后台状态：{cp.get("status")}；当前任务：{cp.get("current_job")}。',
@@ -50,6 +68,7 @@ def main():
         '|实际任务|状态|更新|transitions|物理步|保护次数|空场能力筛查|','|---|---|---:|---:|---:|---:|---|']
     for r in results:lines.append(f'|{r["id"]}|{r["status"]}|{r["actual_updates"]}|{r.get("transitions")}|{r.get("native_steps")}|{r.get("failures")}|{r["capability_accepted"]}|')
     lines+=['','空场筛查不能认证帘幕通行。不同质量/惯量初值为独立物理评价；未运行不补造。详细位移、停止及原始结果SHA见JSON。',
+        'V1短训练及V2中断续训没有启用附加虚拟近场手部表面门禁；电机/碰撞/稳定保护仍在。V3已将同一门禁纳入训练，旧数据保留且不作能力通过证据。',
         '暂未证明微调全面优于原FALCON，不恢复正式通行性监督采集。']
     (REPORT/'NORMAL_GAIT_RESULTS_ZH.md').write_text('\n'.join(lines)+'\n')
     print(json.dumps(report,ensure_ascii=False))

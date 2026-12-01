@@ -494,8 +494,13 @@ class NativeSkills:
                 bad |= mask
             task_failure = self.task_safety()
             if task_failure:
-                bad[:] = True
-                reason = [task_failure]*self.n
+                # A task may identify only the affected parallel environments.
+                # Existing string-returning tasks retain their all-batch stop.
+                task_masks = task_failure if isinstance(task_failure, dict) else {task_failure: torch.ones_like(bad)}
+                for label, mask in task_masks.items():
+                    for i in torch.nonzero(mask & ~bad).flatten().tolist():
+                        reason[i] = label
+                    bad |= mask
             self.elapsed += 1
             self.record_physics_sample()
             if self.args.record and self.elapsed % self.record_stride == 0:

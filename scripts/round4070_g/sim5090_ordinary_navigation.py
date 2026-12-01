@@ -137,9 +137,19 @@ def navigation_commands(e):
             e.navigation_stop_duration=0.
             e.transition('normal_gait_prepare','FRESH_RGBD_RECOVERED_WHILE_STOPPED_REMEASURE_GOAL')
         elif t-e.phase_entered>5.:e.abort('STATIONARY_RGBD_RELOCALIZATION_FAILED')
-    if e.phase=='normal_probe_prepare' and t-e.phase_entered>=10.:
-        if goal is None:e.abort('NO_FRESH_RGBD_BEFORE_STATIONARY_PROBE')
-        else:e.start_motion()
+    if e.phase=='normal_probe_prepare':
+        if p.get('governed_probe_preparation',False):
+            target=np.asarray(p['initial_upper_reference'])
+            arrived=np.max(np.abs(e.upper[0].cpu().numpy()-target))<.015
+            quiet=arrived and np.max(e.legal_surface_velocity.max_abs_x)<.10 and np.max(e.legal_surface_velocity.max_norm)<.20
+            e.navigation_prepare_settled_s=getattr(e,'navigation_prepare_settled_s',0.)+.02 if quiet else 0.
+            if e.navigation_prepare_settled_s>=1. and t-e.phase_entered>=10.:
+                if goal is None:e.abort('NO_FRESH_RGBD_BEFORE_STATIONARY_PROBE')
+                else:e.start_motion()
+            elif t-e.phase_entered>p.get('probe_prepare_timeout_s',40.):e.abort('PROBE_PREPARATION_NOT_SETTLED_BOUNDED_STOP')
+        elif t-e.phase_entered>=10.:
+            if goal is None:e.abort('NO_FRESH_RGBD_BEFORE_STATIONARY_PROBE')
+            else:e.start_motion()
     if e.phase=='normal_side_prepare':
         if goal is None:e.abort('NO_FRESH_RGBD_FOR_SIDE_TARGET')
         elif t-e.phase_entered>=4.:
@@ -173,7 +183,15 @@ def navigation_commands(e):
     protective=e.phase.startswith('normal_pass_')
     initial_pass=e.phase=='settle' and test=='pass'
     desired=p['initial_upper_reference'] if e.phase in ('normal_probe_prepare','extend') or protective or initial_pass else p['walking_upper_reference']
-    e.upper+=(e.torch.tensor(desired,device=e.device)[None]-e.upper).clamp(-.003,.003)
+    preparation_scale=1.
+    if e.phase=='normal_probe_prepare' and p.get('governed_probe_preparation',False):
+        # Synchronized own encoders/IMU/FK estimate; never native scene state.
+        # This limits the previously uncovered raising transition only.
+        vx=float(np.max(e.legal_surface_velocity.max_abs_x));speed=float(np.max(e.legal_surface_velocity.max_norm))
+        preparation_scale=float(np.clip(min((.16-vx)/.06,(.35-speed)/.15),0.,1.))
+    e.governor_scale=preparation_scale
+    slew=.003*preparation_scale
+    e.upper+=(e.torch.tensor(desired,device=e.device)[None]-e.upper).clamp(-slew,slew)
     old=e.reference_local.clone();e.reference_local[:]=e.torch.tensor(e._fk(e.upper[0].cpu().numpy()),device=e.device)
     e.reference_velocity_local=(e.reference_local-old)/.02
     height=.75 if e.phase in ('normal_gait_prepare','normal_tap','normal_move','normal_approach','normal_side_move','normal_pass_prepare') or walk else e.args.height

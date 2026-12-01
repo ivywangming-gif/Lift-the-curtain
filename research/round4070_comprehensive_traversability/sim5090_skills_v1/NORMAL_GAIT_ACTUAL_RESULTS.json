@@ -1,7 +1,7 @@
 {
   "schema": "NORMAL_GAIT_ACTUAL_RESULTS_V1",
-  "checkpoint_status": "RUNNING_REAL_GAIT_TRAINING",
-  "current_job": "gait_v1_original_pilot8",
+  "checkpoint_status": "PILOT_AND_EVALUATIONS_ENDED_REVIEW_ACTUAL_CAPABILITY",
+  "current_job": null,
   "results": [
     {
       "id": "gait_v1_original_baseline_s7360",
@@ -29,9 +29,204 @@
       ],
       "near_palm_speed_peak_mps": 0.670493483543396,
       "capability_scope": "Empty forward normal/near gait and settled-stop screen only; not target-position, cloth interaction, return-probe or full-body passage certification"
+    },
+    {
+      "id": "gait_v1_original_pilot8",
+      "mode": "train",
+      "actual_updates": 8,
+      "transitions": 16384,
+      "native_steps": 8192,
+      "status": "COMPLETED",
+      "failures": 0,
+      "summary_sha256": "d1441258c6827775f38b55ac5393ff49f4e4650dfd1c5bf67c0c7c42950f6071",
+      "capability_accepted": false,
+      "accepted_actor_cycles": 3,
+      "extra_virtual_surface_guard_applied_in_training": false
+    },
+    {
+      "id": "gait_v1_pilot8_evaluation_s7360",
+      "mode": "eval",
+      "actual_updates": 0,
+      "transitions": 1107,
+      "native_steps": 4431,
+      "status": "TECHNICAL_STOP",
+      "failures": 1,
+      "summary_sha256": "99821946fd7a8e380a7334a89ffd064e889a18b8d8272e466208847f9d26d989",
+      "capability_accepted": false,
+      "actual_forward_displacement_m": 1.2529056072235107,
+      "free_observed_samples": 1000,
+      "free_native_root_speed_rms_mps": 0.24911905825138092,
+      "free_actual_displacement_xy_m": [
+        1.0702259540557861,
+        -0.3850560784339905
+      ],
+      "free_palm_speed_peak_mps": 0.7833629846572876,
+      "near_observed_samples": 232,
+      "near_native_root_speed_rms_mps": 0.15553069114685059,
+      "near_actual_displacement_xy_m": [
+        0.09732544422149658,
+        -0.1029534637928009
+      ],
+      "near_palm_speed_peak_mps": 0.6274438500404358,
+      "capability_scope": "Empty forward normal/near gait and settled-stop screen only; not target-position, cloth interaction, return-probe or full-body passage certification"
+    },
+    {
+      "id": "gait_v1_pilot8_mass097_s7362",
+      "mode": "eval",
+      "actual_updates": 0,
+      "transitions": 1106,
+      "native_steps": 4428,
+      "status": "TECHNICAL_STOP",
+      "failures": 1,
+      "summary_sha256": "c250cd1533eeec9fd079bfb773024c9a7127bfb7eebc16ed4412ffbf9f609f60",
+      "capability_accepted": false,
+      "actual_forward_displacement_m": 1.2550803422927856,
+      "free_observed_samples": 1000,
+      "free_native_root_speed_rms_mps": 0.24542313814163208,
+      "free_actual_displacement_xy_m": [
+        1.0713204145431519,
+        -0.31916317343711853
+      ],
+      "free_palm_speed_peak_mps": 0.7101566195487976,
+      "near_observed_samples": 229,
+      "near_native_root_speed_rms_mps": 0.15454459190368652,
+      "near_actual_displacement_xy_m": [
+        0.10237348079681396,
+        -0.09233450889587402
+      ],
+      "near_palm_speed_peak_mps": 0.6422548294067383,
+      "capability_scope": "Empty forward normal/near gait and settled-stop screen only; not target-position, cloth interaction, return-probe or full-body passage certification"
+    },
+    {
+      "id": "gait_v2_original_mass097_s7362",
+      "mode": "eval",
+      "actual_updates": 0,
+      "transitions": 1112,
+      "native_steps": 4452,
+      "status": "TECHNICAL_STOP",
+      "failures": 1,
+      "summary_sha256": "9ab8ae59c2ebfa1d3b70e4989dff2656ac07b21fb7995b65508d7fe6a5d1d785",
+      "capability_accepted": false,
+      "actual_forward_displacement_m": 1.2419267892837524,
+      "free_observed_samples": 1000,
+      "free_native_root_speed_rms_mps": 0.24440565705299377,
+      "free_actual_displacement_xy_m": [
+        1.0558010339736938,
+        -0.3535904884338379
+      ],
+      "free_palm_speed_peak_mps": 0.7343717813491821,
+      "near_observed_samples": 253,
+      "near_native_root_speed_rms_mps": 0.15857045352458954,
+      "near_actual_displacement_xy_m": [
+        0.11576294898986816,
+        -0.10224902629852295
+      ],
+      "near_palm_speed_peak_mps": 0.6338452100753784,
+      "capability_scope": "Empty forward normal/near gait and settled-stop screen only; not target-position, cloth interaction, return-probe or full-body passage certification"
+    },
+    {
+      "id": "gait_v2_continue32",
+      "mode": "train",
+      "actual_updates": 20,
+      "transitions": 40960,
+      "native_steps": 20480,
+      "failures": 0,
+      "status": "INTERRUPTED_SAFETY_REPAIR",
+      "training_updates_sha256": "c0821d966d37e894991916165f74760a3b2139d5e1ca8bb902a73c5fb169ca73",
+      "safety_intervention": {
+        "schema": "NORMAL_GAIT_GUARD_REPAIR_INTERRUPTION_V1",
+        "utc": "2026-12-01T06:48:39.025193+00:00",
+        "task": "gait_v2_continue32",
+        "reason": "Owner-requested physical guards must cover training. Process imported old evaluation-only extra virtual-plane guard before source repair; explicitly terminated with SIGTERM, no capability claim.",
+        "actual_training_cycles": 20,
+        "actual_transitions": 40960,
+        "original_motor_ground_contact_stability_guards": true,
+        "extra_virtual_hand_surface_guard_in_training": false,
+        "latest_real_checkpoint": {
+          "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/normal_gait_queue/gait_v2_continue32/checkpoint_000028.pt",
+          "sha256": "a9f1dfcb76e0200cd6fc9e3121ad595cecbca0764052d19e8fbb54f5ede4b7b7",
+          "update": 28,
+          "resume_scope": "Optimizer/model/RNG saved; next native episode starts from reset, not claimed mid-state restore"
+        },
+        "training_updates_sha256": "c0821d966d37e894991916165f74760a3b2139d5e1ca8bb902a73c5fb169ca73",
+        "incomplete_raw_trace": "200Hz chunks retained; no final summary/trace completion fabricated",
+        "cancelled_not_run": [
+          "gait_v2_checkpoint40_nominal",
+          "gait_v2_checkpoint40_mass097"
+        ]
+      },
+      "capability_accepted": false
+    },
+    {
+      "id": "gait_v3_guarded32_s7364",
+      "mode": "train",
+      "actual_updates": 32,
+      "transitions": 8192,
+      "native_steps": 32758,
+      "status": "COMPLETED",
+      "failures": 7,
+      "summary_sha256": "ca5581ed45008b9b536755aaffc5e4f9725f3a5e73038a05f39a337dda536dc8",
+      "capability_accepted": false,
+      "accepted_actor_cycles": 29,
+      "extra_virtual_surface_guard_applied_in_training": true
+    },
+    {
+      "id": "gait_v3_guarded40_nominal_s7360",
+      "mode": "eval",
+      "actual_updates": 0,
+      "transitions": 1135,
+      "native_steps": 4543,
+      "status": "TECHNICAL_STOP",
+      "failures": 1,
+      "summary_sha256": "7d62ad104deec91d29cdbaa9c21dffb2c93c1de2c0168aaee4892e293a9ddfd2",
+      "capability_accepted": false,
+      "actual_forward_displacement_m": 1.2551785707473755,
+      "free_observed_samples": 1000,
+      "free_native_root_speed_rms_mps": 0.24397285282611847,
+      "free_actual_displacement_xy_m": [
+        1.0437368154525757,
+        -0.3741629421710968
+      ],
+      "free_palm_speed_peak_mps": 0.7188171148300171,
+      "near_observed_samples": 344,
+      "near_native_root_speed_rms_mps": 0.1632080078125,
+      "near_actual_displacement_xy_m": [
+        0.1600346565246582,
+        -0.16544431447982788
+      ],
+      "near_palm_speed_peak_mps": 0.6652974486351013,
+      "capability_scope": "Empty forward normal/near gait and settled-stop screen only; not target-position, cloth interaction, return-probe or full-body passage certification"
+    },
+    {
+      "id": "gait_v3_guarded40_mass097_s7362",
+      "mode": "eval",
+      "actual_updates": 0,
+      "transitions": 1115,
+      "native_steps": 4462,
+      "status": "TECHNICAL_STOP",
+      "failures": 1,
+      "summary_sha256": "dd12720be3810f2def1af07a28158e9666626ef8a994694e91515acb07f211e5",
+      "capability_accepted": false,
+      "actual_forward_displacement_m": 1.2429651021957397,
+      "free_observed_samples": 1000,
+      "free_native_root_speed_rms_mps": 0.24551989138126373,
+      "free_actual_displacement_xy_m": [
+        1.0492949485778809,
+        -0.38950079679489136
+      ],
+      "free_palm_speed_peak_mps": 0.7325206995010376,
+      "near_observed_samples": 263,
+      "near_native_root_speed_rms_mps": 0.1505431979894638,
+      "near_actual_displacement_xy_m": [
+        0.11246585845947266,
+        -0.09172195196151733
+      ],
+      "near_palm_speed_peak_mps": 0.6548681855201721,
+      "capability_scope": "Empty forward normal/near gait and settled-stop screen only; not target-position, cloth interaction, return-probe or full-body passage certification"
     }
   ],
   "research_complete": false,
   "policy_selection": "Original frozen FALCON remains primary until independent task evidence demonstrates improvement",
+  "training_guard_limitation": "V1 pilot and interrupted V2 used original motor/ground/contact/stability guards but not the extra virtual-plane hand surface guard. V3 repairs this; earlier training is not a fully guarded capability result.",
   "checkpoint192": "Quarantined, never loaded by this curriculum"
 }

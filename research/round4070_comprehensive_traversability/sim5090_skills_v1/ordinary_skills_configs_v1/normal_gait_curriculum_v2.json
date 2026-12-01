@@ -1,0 +1,17 @@
+{
+  "schema": "FALCON_TARGETED_NORMAL_GAIT_V2",
+  "free_speed_mps": 0.25,
+  "near_speed_mps": 0.16,
+  "direction_body_xy": [
+    1.0,
+    0.0
+  ],
+  "evaluation_virtual_plane_from_initial_root_m": 1.9,
+  "native_library": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/native_calibration01/native_collision_library_5090.json",
+  "purpose": "Original two-actor PPO for start/stop and hand surface motion during nearfield advance; no cloth labels",
+  "near_speed_status": "Targeted newly learned command, not original nonzero sampling support",
+  "reward": "Velocity tracking, original40cm FK reference, native hand surface excess, stable stopped position, rotation. Actor has no reward truth.",
+  "training_motor_ground_contact_guards": "All prior motor/ground/contact/stability guards, plus same virtual-plane hand surface .20X/.50norm limits in train and eval; terminate affected environment; finite failure fuse unchanged.",
+  "registration_reason": "Fix training/evaluation safety inconsistency, no cap relaxation or frozen policy change",
+  "guarded_single_environment_pilot_reason": "First verify per-environment termination and optimizer restoration under the repaired guard. Earlier eight-env throughput measured171.49transitions/s; simultaneous guard terminations can exhaust batch fuse before controlled diagnostic."
+}
