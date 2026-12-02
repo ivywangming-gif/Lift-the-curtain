@@ -1,6 +1,6 @@
 {
   "schema": "CORE_V1_ACTUAL_EXECUTION_SNAPSHOT",
-  "updated_utc": "2026-12-02T05:22:34.578995+00:00",
+  "updated_utc": "2026-12-02T05:25:06.821597+00:00",
   "native_results": [
     {
       "id": "ordinary_core_v1_heavy350_BI_A01_BASIC_CLOTH_probe",
@@ -728,6 +728,52 @@
       "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_NOWALL_reference_right_s7362"
     },
     {
+      "id": "ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_NOWALL_reference_left_s7363",
+      "scene_id": "BI_B_WALL_NOWALL",
+      "role": "reference_left",
+      "native_steps": 11484,
+      "phase": "normal_pass_advance",
+      "physical_error": "CLOTH_ATTACHMENT_STRETCH_OR_SPEED",
+      "technical_error": null,
+      "failures": [
+        {
+          "env": 0,
+          "policy_steps": 2871,
+          "time_s": 57.41999816894531,
+          "height": 0.75,
+          "pitch": -0.05000000074505806,
+          "pitch_right": -0.37630051374435425,
+          "planned_reach_pitch": -1.0,
+          "technical_failure": "CLOTH_ATTACHMENT_STRETCH_OR_SPEED",
+          "completed_motion_program": false,
+          "final_root": [
+            2.3035194873809814,
+            -0.006516501307487488,
+            0.7482606768608093
+          ],
+          "lateral_error_m": 0.006516501307487488
+        }
+      ],
+      "resource_peak": {
+        "gpu_mib": 12490,
+        "rss_mib": 7877.08203125,
+        "available_ram_mib": 25364.76171875,
+        "disk_gib": 826.449634552002
+      },
+      "probe_acceptance": false,
+      "full_return": false,
+      "depth_m": [
+        -0.08216232061386108,
+        0.041352033615112305
+      ],
+      "extension_m": [
+        0.1649714708328247,
+        0.1749495267868042
+      ],
+      "full_body_crossings": 1,
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_NOWALL_reference_left_s7363"
+    },
+    {
       "id": "ordinary_core_v1r4_BI_C_LEFT_BOTTOM_CORNER_probe",
       "scene_id": "BI_C_LEFT_BOTTOM_CORNER",
       "role": "probe",
@@ -802,9 +848,9 @@
       "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v1r4_BI_C_RIGHT_BOTTOM_CORNER_probe"
     }
   ],
-  "completed_native_runs": 24,
+  "completed_native_runs": 25,
   "zero_step_runs": 1,
-  "actual_physics_steps": 165082,
+  "actual_physics_steps": 176566,
   "valid_supervised_episodes": 5,
   "side_label_counts": {
     "calibration": {
@@ -890,10 +936,10 @@
   "native_worker": {
     "status": "RUNNING",
     "runner_pid": 3631474,
-    "worker_pid": 3631548,
-    "current_job": "ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_NOWALL_reference_left_s7363",
-    "native_physics_steps": 8200,
-    "heartbeat_utc": "2026-12-02T05:22:32.216723+00:00",
+    "worker_pid": 3636422,
+    "current_job": "ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_NOWALL_reference_right_s7363",
+    "native_physics_steps": 1600,
+    "heartbeat_utc": "2026-12-02T05:25:04.356712+00:00",
     "manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v63.json"
   },
   "original56_scene_specs": {

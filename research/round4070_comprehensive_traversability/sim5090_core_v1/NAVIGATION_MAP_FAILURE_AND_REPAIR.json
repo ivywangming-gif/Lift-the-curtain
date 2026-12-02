@@ -25,7 +25,7 @@
     "budget_reset": false
   },
   "real_failed_history_replay_check": "PASSED",
-  "new_native_validation": "MAP_FREEZE_OBSERVED_IN_REAL_NATIVE_RUN_FULL_PASSAGE_PENDING",
+  "new_native_validation": "MAP_FREEZE_OBSERVED; CLOTH_PROTECTION_AFTER_CROSSING; FULL_POINTGOAL_NOT_VALIDATED",
   "actual_native_frozen_map": {
     "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_NOWALL_reference_left_s7363/core_navigation_map.json",
     "sha256": "9ee631d37624ab290e46405b48679a7d648ca7dd8f1417434c681a4dd9409ba1",
@@ -87,5 +87,13 @@
       "source": "Onboard RGB-D and legal foot odometry",
       "reason": "Keep the original obstacle normal and PointGoal after contact/crossing; never use simulator geometry."
     }
+  },
+  "first_native_revalidation": {
+    "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_NOWALL_reference_left_s7363",
+    "native_steps": 11484,
+    "physical_error": "CLOTH_ATTACHMENT_STRETCH_OR_SPEED",
+    "full_body_crossings": 1,
+    "label": "U",
+    "result_sha256": "41274a418a4da45a34636313372b607ee8dfd67fe7c9621d8f06968134df030a"
   }
 }
