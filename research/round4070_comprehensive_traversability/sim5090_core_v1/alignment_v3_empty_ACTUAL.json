@@ -1,0 +1,58 @@
+{
+  "rows": [
+    {
+      "id": "ordinary_core_align_v3_BI_A03_EMPTY_CONTROL_controlled_s7364",
+      "scene_id": "BI_A03_EMPTY_CONTROL",
+      "split": "train",
+      "role": "probe",
+      "matched_family": "alignment_dev_v3",
+      "physical_config_id": "c530b2e080ca7e3c",
+      "acquisition_contract": "CORE_RGBD_MIRROR_V3_DEVELOPMENT",
+      "status": "AUDITED",
+      "first_contact_evidence": "NOT_CERTIFIED: plane crossing and node/AABB proximity are proxies",
+      "controller_tuning_eligible": true,
+      "raw_samples": 6188,
+      "probe_start_s": 14.005,
+      "raw_index_sha256": "46529808d7ca9f74fa127ad1a67372c30b8c0eee98011c5fb6f0eaefa9ea2fa9",
+      "legal_index_sha256": "b1476583675f7d16f7adb33a47f6125e37acb5802a3ccd26bc3e42b38eb1c1f4",
+      "protocol_sha256": "59ff57cded7bceef4b487d5039918ced324b44d934f6581ebd13d7b07fd006db",
+      "pelvis_yaw_deg": -3.9268440884586036,
+      "torso_yaw_deg": -4.675463103760677,
+      "shoulder_line_yaw_deg": -4.674840313239974,
+      "estimated_heading_error_deg": null,
+      "left_initial_depth_m": -0.10135252301192454,
+      "right_initial_depth_m": -0.14481907340602973,
+      "left_minus_right_depth_m": 0.043466550394105186,
+      "local_left_minus_right_x_m": 0.01749199719030403,
+      "yaw_rotation_contribution_m": 0.025974553203801154,
+      "initial_height_difference_m": -0.0010643396926008908,
+      "initial_world_spacing_m": 0.3806405915435567,
+      "probe_reference_initial_lr_mirror_error_rad": 0.0,
+      "pelvis_drift_settle_to_probe_deg": 1.681474319083244e-05,
+      "initial_geometry_good_2cm": false,
+      "actual_first_contact_left_s": null,
+      "actual_first_contact_right_s": null,
+      "left_plane_crossing_proxy_s": 15.935,
+      "left_node_aabb_5mm_proxy_s": null,
+      "left_max_advance_depth_m": 0.11776885217659028,
+      "left_progress_after_plane_crossing_m": 0.11776885217659028,
+      "right_plane_crossing_proxy_s": 16.98,
+      "right_node_aabb_5mm_proxy_s": null,
+      "right_max_advance_depth_m": 0.06148212702052491,
+      "right_progress_after_plane_crossing_m": 0.06148212702052491,
+      "common_free_space_window_s": 1.9299999999999997,
+      "left_free_space_mean_x_mps": 0.05344213567637144,
+      "right_free_space_mean_x_mps": 0.05224238060444909,
+      "free_space_speed_relative_difference": 0.02270446256733403,
+      "physical_error": null,
+      "probe_complete": true,
+      "encoder_native_tip_residual_max_m": 3.4404796049962156e-07
+    }
+  ],
+  "registration": {
+    "manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v92.json",
+    "ids": [
+      "ordinary_core_align_v3_BI_A03_EMPTY_CONTROL_controlled_s7364"
+    ]
+  }
+}

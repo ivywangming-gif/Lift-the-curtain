@@ -738,7 +738,8 @@ def run_queue(manifest_path, *, max_jobs=None, recover=False):
             while True:
                 pending = [j for j in manifest["jobs"] if j["id"] not in {r["id"] for r in state["completed"]}]
                 if not pending:
-                    save("FINITE_QUEUE_ENDED", current_job=None, worker_pid=None)
+                    save("PAUSED_AT_JOB_BOUNDARY" if stopped else "FINITE_QUEUE_ENDED", current_job=None, worker_pid=None,
+                         boundary_stop_requested=bool(stopped))
                     return
                 if stopped or (max_jobs is not None and admitted >= max_jobs):
                     save("PAUSED_AT_JOB_BOUNDARY", current_job=None, worker_pid=None,

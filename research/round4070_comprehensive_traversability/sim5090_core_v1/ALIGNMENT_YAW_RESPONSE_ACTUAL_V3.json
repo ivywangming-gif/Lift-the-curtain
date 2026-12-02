@@ -1,0 +1,40 @@
+{
+  "rows": [
+    {
+      "command_rad_s": -0.15,
+      "analysis_window_s": [
+        15,
+        19
+      ],
+      "actual_yaw_slope_rad_s": 0.03322480058382527,
+      "native_angular_z_mean_rad_s": 0.029636340215802193
+    },
+    {
+      "command_rad_s": -0.3,
+      "analysis_window_s": [
+        22,
+        26
+      ],
+      "actual_yaw_slope_rad_s": -0.09556135208939788,
+      "native_angular_z_mean_rad_s": -0.09984248876571655
+    },
+    {
+      "command_rad_s": 0.3,
+      "analysis_window_s": [
+        29,
+        33
+      ],
+      "actual_yaw_slope_rad_s": 0.42823757552717,
+      "native_angular_z_mean_rad_s": 0.4244655668735504
+    }
+  ],
+  "diagnostic_run": "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_align_v3_BI_A03_EMPTY_CONTROL_yaw_response_s7364",
+  "raw_sha256": "6aabbf151c31052c2ec2b60060dbb50578e11e2f6af6cb4ebc842b4a8aaad3cb",
+  "controller_effect": "Small negative .15 was insufficient against the actual asymmetric yaw tracking bias. Negative .30 produced correctly signed rotation; select bounded anti-windup PI, not sign inversion or PPO.",
+  "unchanged_motor_and_hand_guards": true,
+  "official_training_yaw_range": [
+    -1,
+    1
+  ],
+  "existing_project_yaw_command_cap_max": 0.3
+}

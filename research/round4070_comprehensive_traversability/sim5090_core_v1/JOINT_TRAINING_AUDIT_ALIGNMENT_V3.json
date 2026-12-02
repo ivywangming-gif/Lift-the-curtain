@@ -1,0 +1,620 @@
+{
+  "schema": "JOINT_TRAINING_AUDIT_ALIGNMENT_V3",
+  "created_utc": "2026-12-02T14:34:27.812835+00:00",
+  "prior_count_snapshot_utc": "2026-12-02T14:29:20.084682+00:00",
+  "persistence_recheck_utc": "2026-12-02T14:34:27.812835+00:00",
+  "workspace": "/home/ivy/curtein/round4070-g-5090",
+  "conclusion": "Saved completed formal R2-P/R2 fits support joint optimization of classification plus action-conditioned response. Independent response smokes and classification-only development fits are separate evidence.",
+  "scope": {
+    "original_audit": "Read-only inspection of code, manifests, histories, checkpoint tensors and optimizer states; inference checks only.",
+    "persistence_authorization": "User explicitly requested exactly two new research artifacts, preserving existing files.",
+    "training_launched_by_this_audit": false,
+    "kit_launched_by_this_audit": false,
+    "training_or_source_files_modified_by_this_audit": false,
+    "other_task": "Bimanual yaw repair remains outside this audit."
+  },
+  "measurement_provenance": {
+    "prior_turn_checks": "Numerical tensor, optimizer, response-mask, raw-chunk and inference results were measured during the preceding read-only audit and are transcribed below.",
+    "persistence_rechecks": [
+      "Both requested destinations did not exist",
+      "Completed fit counts and per-method counts unchanged",
+      "Every completed model.pt SHA matches its result.json",
+      "Frozen manifests, embedded cohort serialization hashes and current source hashes read and checked",
+      "Existing training status read without modifying it"
+    ],
+    "not_repeated_at_persistence": [
+      "Raw-chunk array comparisons",
+      "Tensor payload identity and normalizer reconstruction",
+      "Optimizer-state inspection",
+      "Response-mask reconstruction",
+      "Representative causal and streaming inference"
+    ]
+  },
+  "code_evidence": {
+    "joint_loss": {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/train_sim5090_core.py",
+      "classification_loss_line": 214,
+      "response_loss_lines": [
+        215,
+        216,
+        217
+      ],
+      "single_backward_optimizer_step_line": 219,
+      "loss": "marginal_loss + lambda_d * smooth_l1_loss on valid horizon targets at selected prefixes",
+      "lambda_d_candidates": [
+        0.03,
+        0.1,
+        0.3
+      ],
+      "checkpoint_epoch_and_lambda_selected_by": "Validation classification marginal loss only",
+      "test_used_for_selection": false
+    },
+    "action_conditioning": {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_core_models.py",
+      "lines": [
+        13,
+        14,
+        17,
+        18,
+        19
+      ],
+      "forward_path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_predictive_memory_v5.py",
+      "forward_lines": [
+        50,
+        51,
+        52,
+        53,
+        59,
+        60,
+        61
+      ],
+      "conditioning": "Shared causal representation plus phase/candidate/currently known short plans; action channels also enter causal encoders."
+    },
+    "input_cutoff": {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_core_dataset.py",
+      "lines": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        41
+      ],
+      "rule": "Keep native steps <= observation_cutoff_step and phase in ADVANCE/HOLD, then downsample every tenth native sample."
+    },
+    "known_plan_recording": {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_core_probe.py",
+      "lines": [
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218
+      ],
+      "description": "Plans are recorded at the current sample from current progress, frozen-arm flags and the predefined path. Actual future command execution is used only to mask the loss."
+    },
+    "fresh_formal_fit_initialization": {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/train_sim5090_core.py",
+      "lines": [
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206
+      ],
+      "description": "Fresh seeded model/optimizer for each method/seed/lambda key, or resume from that key; no response-smoke checkpoint load in formal path."
+    }
+  },
+  "completed_formal_cohort": {
+    "cohort_sha256": "2f28bc72bd99b479963047578cd71f630029fa3267591169f7fbbd399ba9eb7f",
+    "directory": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/training/2f28bc72bd99b479963047578cd71f630029fa3267591169f7fbbd399ba9eb7f",
+    "frozen_manifest_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/training/2f28bc72bd99b479963047578cd71f630029fa3267591169f7fbbd399ba9eb7f/frozen_training_manifest.json",
+    "frozen_manifest_sha256": "fbba2d5bbabbba21eb7ffb8cf40f048448d8827911f29c0f223a09105a9f666b",
+    "embedded_cohort_serialization_hash_matches_directory": true,
+    "actual_completed_fits": 95,
+    "expected_full_fit_grid": 95,
+    "completed_by_method": {
+      "Causal-TCN": 5,
+      "MLP-H": 5,
+      "MLP-S": 5,
+      "R1": 5,
+      "R1_BOTH_NO_BODY": 5,
+      "R1_CONCAT_GRU": 5,
+      "R1_LAST": 5,
+      "R1_LEFT_ONLY": 5,
+      "R1_REDUCED_10HZ": 5,
+      "R1_RIGHT_ONLY": 5,
+      "R1_SHORT_1S": 5,
+      "R1_TIME_SHUFFLE": 5,
+      "R2": 15,
+      "R2-M": 5,
+      "R2-P": 15
+    },
+    "model_files": 95,
+    "resume_files": 95,
+    "epochs_per_completed_fit": {
+      "12": 95
+    },
+    "checkpoint_file_hashes_verified": 95,
+    "checkpoint_file_hash_failures": [],
+    "unique_model_tensor_payloads_measured_in_read_only_audit": 95,
+    "checkpoint_metadata_and_train_normalizer_checks_measured_in_read_only_audit": {
+      "checked": 95,
+      "failures": []
+    },
+    "source_hash_matches_current": {
+      "train_sim5090_core.py": true,
+      "sim5090_core_models.py": true,
+      "sim5090_core_dataset.py": true,
+      "sim5090_predictive_memory.py": true,
+      "sim5090_predictive_memory_v5.py": true
+    },
+    "frozen_source_sha256": {
+      "train_sim5090_core.py": "a39cee24ce3943fe0eebccbcf3361472f54811859b27bdb07ac3e36632acf8b1",
+      "sim5090_core_models.py": "a928092549794909f7154b1484d98e8e6fd15a0727d86c4d3544e42d21926d03",
+      "sim5090_core_dataset.py": "50b2f81036aaa5c70058f4e54665b286dc397d360196630bd011adc7682d73ac",
+      "sim5090_predictive_memory.py": "88d7865e904efa642824ed98830b4769c250bf193918b9c2015718487d477768",
+      "sim5090_predictive_memory_v5.py": "6df1b3df200b96fbd8755332191aef630f7686bbe20d3b16865fa70111cb41e9"
+    },
+    "formal_eligible_splits": {
+      "train": {
+        "episodes": 20,
+        "P": 5,
+        "B": 15,
+        "matched_families": 7,
+        "positive_matched_families": 3
+      },
+      "validation": {
+        "episodes": 15,
+        "P": 2,
+        "B": 13,
+        "matched_families": 8,
+        "positive_matched_families": 2
+      },
+      "calibration": {
+        "episodes": 9,
+        "P": 0,
+        "B": 9,
+        "matched_families": 5,
+        "positive_matched_families": 0
+      },
+      "test": {
+        "episodes": 7,
+        "P": 0,
+        "B": 7,
+        "matched_families": 4,
+        "positive_matched_families": 0
+      }
+    },
+    "selected_by_validation_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/training/2f28bc72bd99b479963047578cd71f630029fa3267591169f7fbbd399ba9eb7f/selected_by_validation.json",
+    "selected_by_validation_count": 75,
+    "selected_metadata": {
+      "calibration_and_test_evaluation_status": "WAITING_FOR_FROZEN_CALIBRATION_SUPPORT",
+      "confirmation_not_opened": true
+    },
+    "optimizer_resume_checks": {
+      "checked": 95,
+      "curve_length_and_curve_values_and_best_validation_match_result": true,
+      "adam_parameter_step_values": [
+        240
+      ],
+      "updates_per_fit": 240,
+      "R2_P_joint_fits": 15,
+      "R2_joint_fits": 15,
+      "combined_joint_optimizer_updates": 7200,
+      "note": "Step counts refer to final resume.pt optimizer states. model.pt stores the best validation epoch, which can be earlier than epoch 12."
+    },
+    "response_prefix_measurements": {
+      "train_histories": 20,
+      "train_frames": 1858,
+      "classification_prefixes": 105,
+      "response_channels": 77,
+      "horizons_s": [
+        0.1,
+        0.25,
+        0.5
+      ],
+      "valid_horizon_targets_at_trained_prefixes": [
+        84,
+        82,
+        78
+      ],
+      "valid_horizon_targets_all_train_frames": [
+        1778,
+        1650,
+        1457
+      ],
+      "train_histories_with_any_valid_response_at_trained_prefix": 20,
+      "train_validation_histories_hash_verified": 35,
+      "train_validation_phase_counts": {
+        "ADVANCE": 2999,
+        "HOLD": 277
+      }
+    },
+    "lambda_comparison": {
+      "seed": 50900,
+      "lambda_values": [
+        0.03,
+        0.3
+      ],
+      "squared_parameter_differences": {
+        "R2-P": {
+          "response_head": 1.0359993177879536,
+          "shared_encoder": 0.13946582580184147,
+          "classification_head": 0.0006725384287085569
+        },
+        "R2": {
+          "response_head": 9.786750544396277,
+          "shared_encoder": 14.348265349104068,
+          "classification_head": 0.06488498471942866
+        }
+      },
+      "shared_encoder_parameter_prefixes": [
+        "arm.",
+        "body_action.",
+        "fusion.",
+        "stage_memory."
+      ],
+      "response_parameter_prefix": "plan_response.",
+      "classification_parameter_prefix": "joint_head."
+    }
+  },
+  "newer_interrupted_formal_cohort": {
+    "cohort_sha256": "6b12fbad04c9843253a3980700392c9d7f4e8a2d15a78fedc149798550993604",
+    "directory": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/training/6b12fbad04c9843253a3980700392c9d7f4e8a2d15a78fedc149798550993604",
+    "frozen_manifest_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/training/6b12fbad04c9843253a3980700392c9d7f4e8a2d15a78fedc149798550993604/frozen_training_manifest.json",
+    "frozen_manifest_sha256": "4ee42cb4b4fcb1300efec05f0ffbc7f6fd9eca44a5abafdf008174857edc95e6",
+    "embedded_cohort_serialization_hash_matches_directory": true,
+    "actual_completed_fits": 48,
+    "expected_full_fit_grid": 95,
+    "completed_by_method": {
+      "Causal-TCN": 5,
+      "MLP-H": 5,
+      "MLP-S": 5,
+      "R1": 5,
+      "R2": 8,
+      "R2-M": 5,
+      "R2-P": 15
+    },
+    "model_files": 48,
+    "resume_files": 48,
+    "epochs_per_completed_fit": {
+      "12": 48
+    },
+    "checkpoint_file_hashes_verified": 48,
+    "checkpoint_file_hash_failures": [],
+    "unique_model_tensor_payloads_measured_in_read_only_audit": 48,
+    "checkpoint_metadata_and_train_normalizer_checks_measured_in_read_only_audit": {
+      "checked": 48,
+      "failures": []
+    },
+    "source_hash_matches_current": {
+      "train_sim5090_core.py": true,
+      "sim5090_core_models.py": true,
+      "sim5090_core_dataset.py": true,
+      "sim5090_predictive_memory.py": true,
+      "sim5090_predictive_memory_v5.py": true
+    },
+    "frozen_source_sha256": {
+      "train_sim5090_core.py": "a39cee24ce3943fe0eebccbcf3361472f54811859b27bdb07ac3e36632acf8b1",
+      "sim5090_core_models.py": "a928092549794909f7154b1484d98e8e6fd15a0727d86c4d3544e42d21926d03",
+      "sim5090_core_dataset.py": "50b2f81036aaa5c70058f4e54665b286dc397d360196630bd011adc7682d73ac",
+      "sim5090_predictive_memory.py": "88d7865e904efa642824ed98830b4769c250bf193918b9c2015718487d477768",
+      "sim5090_predictive_memory_v5.py": "6df1b3df200b96fbd8755332191aef630f7686bbe20d3b16865fa70111cb41e9"
+    },
+    "formal_eligible_splits": {
+      "train": {
+        "episodes": 24,
+        "P": 6,
+        "B": 18,
+        "matched_families": 7,
+        "positive_matched_families": 3
+      },
+      "validation": {
+        "episodes": 15,
+        "P": 2,
+        "B": 13,
+        "matched_families": 8,
+        "positive_matched_families": 2
+      },
+      "calibration": {
+        "episodes": 10,
+        "P": 1,
+        "B": 9,
+        "matched_families": 6,
+        "positive_matched_families": 1
+      },
+      "test": {
+        "episodes": 8,
+        "P": 1,
+        "B": 7,
+        "matched_families": 5,
+        "positive_matched_families": 1
+      }
+    },
+    "selected_by_validation_path": null,
+    "selected_by_validation_count": 0,
+    "selected_metadata": null,
+    "interruption": {
+      "classification": "STOPPED_BY_AUDIT",
+      "is_technical_training_failure": false,
+      "classification_source": "Explicit user instruction in this conversation: record stopped by audit, not technical training failure.",
+      "filesystem_observation": "48 completed fits and no selected_by_validation.json; existing training_status.json retains a stale RUNNING marker.",
+      "existing_training_status_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/training_status.json",
+      "existing_training_status_snapshot": {
+        "status": "RUNNING",
+        "method": "R2",
+        "seed": 50902,
+        "lambda_d": 0.1,
+        "epoch": 12,
+        "cohort_sha256": "6b12fbad04c9843253a3980700392c9d7f4e8a2d15a78fedc149798550993604",
+        "pid": 4162993,
+        "heartbeat_utc": "2026-12-02T14:25:42.628191+00:00"
+      },
+      "recorded_pid_present_at_persistence": false,
+      "existing_status_file_preserved": true,
+      "stop_cause_not_independently_inferred_from_stale_status": true
+    },
+    "response_prefix_measurements": {
+      "train_histories": 24,
+      "train_frames": 2222,
+      "classification_prefixes": 125,
+      "response_channels": 77,
+      "horizons_s": [
+        0.1,
+        0.25,
+        0.5
+      ],
+      "valid_horizon_targets_at_trained_prefixes": [
+        100,
+        98,
+        93
+      ],
+      "valid_horizon_targets_all_train_frames": [
+        2126,
+        1970,
+        1735
+      ],
+      "train_histories_with_any_valid_response_at_trained_prefix": 24,
+      "train_validation_histories_hash_verified": 39,
+      "train_validation_phase_counts": {
+        "ADVANCE": 3332,
+        "HOLD": 308
+      }
+    }
+  },
+  "causal_input_actual_checks": {
+    "frozen_cohort_ids": [
+      "2f28bc72bd99b479963047578cd71f630029fa3267591169f7fbbd399ba9eb7f",
+      "6b12fbad04c9843253a3980700392c9d7f4e8a2d15a78fedc149798550993604"
+    ],
+    "unique_train_validation_histories_checked": 39,
+    "reference_run_prefixes": 8,
+    "raw_chunks_sha256_verified": 911,
+    "same_time_raw_channels_compared": [
+      "q",
+      "qdot",
+      "q_cmd",
+      "effort",
+      "upper_ref",
+      "planned_upper at 100/250/500ms"
+    ],
+    "timestamp_and_phase_arrays_match_raw_cutoff_and_downsample": true,
+    "metadata_cutoff_steps_match_run_result": true,
+    "all_saved_samples_at_or_before_recorded_cutoff": true,
+    "saved_phase_counts": {
+      "ADVANCE": 3332,
+      "HOLD": 308
+    },
+    "max_recorded_cutoff_minus_last_downsample_timestamp_s": 0.045000000000001705,
+    "candidate_channels_max_abs": 0.0,
+    "forbidden_feature_name_substrings_checked": [
+      "cloth",
+      "wall",
+      "rgb",
+      "depth",
+      "contact",
+      "label",
+      "success",
+      "future"
+    ],
+    "forbidden_feature_name_matches": [],
+    "matched_family_split_overlap_pairs": [],
+    "failures": [],
+    "representative_saved_checkpoint_inference": [
+      {
+        "method": "R2-P",
+        "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/training/2f28bc72bd99b479963047578cd71f630029fa3267591169f7fbbd399ba9eb7f/R2-P_seed50900_lambda0.03/model.pt",
+        "episode_id": "core_core_draw002_rgbdv2_BI_B_WALL_NOWALL_7362_left_reference",
+        "prefix_frames": 100,
+        "classification_prefix_max_abs_error": 0.0,
+        "response_prefix_max_abs_error": 0.0,
+        "classification_future_suffix_mutation_max_abs_error": 0.0,
+        "response_future_suffix_mutation_max_abs_error": 0.0,
+        "classification_streaming_max_abs_error": 7.152557373046875e-07,
+        "response_streaming_max_abs_error": 1.1920928955078125e-06
+      },
+      {
+        "method": "R2",
+        "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/training/2f28bc72bd99b479963047578cd71f630029fa3267591169f7fbbd399ba9eb7f/R2_seed50900_lambda0.03/model.pt",
+        "episode_id": "core_core_draw002_rgbdv2_BI_B_WALL_NOWALL_7362_left_reference",
+        "prefix_frames": 100,
+        "classification_prefix_max_abs_error": 0.0,
+        "response_prefix_max_abs_error": 0.0,
+        "classification_future_suffix_mutation_max_abs_error": 0.0,
+        "response_future_suffix_mutation_max_abs_error": 0.0,
+        "classification_streaming_max_abs_error": 7.152557373046875e-07,
+        "response_streaming_max_abs_error": 9.5367431640625e-07
+      }
+    ],
+    "representative_inference_limitation": "Two seed50900/lambda0.03 checkpoints on one 100-frame prefix, not an exhaustive causal test of every fit or every time index."
+  },
+  "independent_response_smokes": [
+    {
+      "result_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/response_smoke_v1/result.json",
+      "checkpoint_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/response_smoke_v1/model.pt",
+      "checkpoint_hash_matches_result": true,
+      "saved_result": {
+        "status": "SMOKE_PASSED",
+        "actual_physical_histories": 2,
+        "actual_response_training_updates": 6,
+        "valid_horizon_targets_across_epochs": 2346,
+        "curve": [
+          {
+            "epoch": 1,
+            "mean_huber_loss": 0.38968363404273987
+          },
+          {
+            "epoch": 2,
+            "mean_huber_loss": 0.37809816002845764
+          },
+          {
+            "epoch": 3,
+            "mean_huber_loss": 0.36677616834640503
+          }
+        ],
+        "causal_prefix_max_abs_error": 0.0,
+        "checkpoint_sha256": "27bdd295fe4827e1377380ad9066c7140276a4f1b246455b5d9def4adcf3e40b",
+        "supervised_labels_used": 0,
+        "formal_traversability_metrics": false,
+        "main_method_selected": false
+      },
+      "classification": "INDEPENDENT_RESPONSE_ONLY_SMOKE",
+      "not_formal_joint_fit": true
+    },
+    {
+      "result_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/response_smoke_v2/result.json",
+      "checkpoint_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/response_smoke_v2/model.pt",
+      "checkpoint_hash_matches_result": true,
+      "saved_result": {
+        "status": "SMOKE_PASSED",
+        "actual_physical_histories": 3,
+        "actual_response_training_updates": 9,
+        "valid_horizon_targets_across_epochs": 3147,
+        "curve": [
+          {
+            "epoch": 1,
+            "mean_huber_loss": 0.37786024808883667
+          },
+          {
+            "epoch": 2,
+            "mean_huber_loss": 0.36223233739535016
+          },
+          {
+            "epoch": 3,
+            "mean_huber_loss": 0.3436878025531769
+          }
+        ],
+        "causal_prefix_max_abs_error": 0.0,
+        "checkpoint_sha256": "de4687adaeeb8698f93bee2ceb2e34eec732dbc345cb4244f22adef44593a931",
+        "supervised_labels_used": 0,
+        "formal_traversability_metrics": false,
+        "main_method_selected": false
+      },
+      "classification": "INDEPENDENT_RESPONSE_ONLY_SMOKE",
+      "not_formal_joint_fit": true
+    },
+    {
+      "result_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/response_recovery_early_v2/result.json",
+      "checkpoint_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/response_recovery_early_v2/model.pt",
+      "checkpoint_hash_matches_result": true,
+      "saved_result": {
+        "status": "SMOKE_PASSED",
+        "actual_physical_histories": 33,
+        "actual_response_training_updates": 99,
+        "valid_horizon_targets_across_epochs": 26100,
+        "curve": [
+          {
+            "epoch": 1,
+            "mean_huber_loss": 0.2826926123463746
+          },
+          {
+            "epoch": 2,
+            "mean_huber_loss": 0.22794678062200546
+          },
+          {
+            "epoch": 3,
+            "mean_huber_loss": 0.21281484006480736
+          }
+        ],
+        "causal_prefix_max_abs_error": 0.0,
+        "checkpoint_sha256": "fec63a2f0f7d88493980ee6a5a701cfcfb697d2f5ac421a257de07a26593c882",
+        "supervised_labels_used": 0,
+        "formal_traversability_metrics": false,
+        "main_method_selected": false
+      },
+      "classification": "INDEPENDENT_RESPONSE_ONLY_SMOKE",
+      "not_formal_joint_fit": true
+    },
+    {
+      "result_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/response_recovery_v2/result.json",
+      "checkpoint_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/response_recovery_v2/model.pt",
+      "checkpoint_hash_matches_result": true,
+      "saved_result": {
+        "status": "SMOKE_PASSED",
+        "actual_physical_histories": 43,
+        "actual_response_training_updates": 129,
+        "valid_horizon_targets_across_epochs": 34041,
+        "curve": [
+          {
+            "epoch": 1,
+            "mean_huber_loss": 0.2693861305367115
+          },
+          {
+            "epoch": 2,
+            "mean_huber_loss": 0.21935082019068475
+          },
+          {
+            "epoch": 3,
+            "mean_huber_loss": 0.20125458242241726
+          }
+        ],
+        "causal_prefix_max_abs_error": 0.0,
+        "checkpoint_sha256": "e93c0e5945584f5945ca729a5b57c95458c44b0caea3cf8f5ae71b03a026b3e8",
+        "supervised_labels_used": 0,
+        "formal_traversability_metrics": false,
+        "main_method_selected": false
+      },
+      "classification": "INDEPENDENT_RESPONSE_ONLY_SMOKE",
+      "not_formal_joint_fit": true
+    }
+  ],
+  "classification_only_development": {
+    "result_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/model_development_recovery_v2/result.json",
+    "status": "DEVELOPMENT_TRAINING_COMPLETED",
+    "actual_train_histories": 21,
+    "epochs": 3,
+    "methods": 15,
+    "actual_updates_per_method": [
+      63
+    ],
+    "not_formal_joint_training_evidence": true
+  },
+  "limitations": [
+    "These checks establish executed joint-training evidence and independent saved fit artifacts; they do not establish held-out superiority or response accuracy.",
+    "The completed frozen cohort has no positive Calibration or Test episodes. The newer frozen cohort has one positive in each, but only 48/95 completed fits and no final selection.",
+    "Existing evaluation_status.json reports WAITING_FOR_DATA. This status file is preserved; it is not treated as a fresh evaluation of the newer cohort.",
+    "Formal curves save combined training loss and classification validation loss, without separate per-objective training metrics or held-out response metrics.",
+    "Distinct tensor payloads and fresh fit construction establish distinct artifacts; the fits share their frozen data and the same seed grid.",
+    "Current-code source-hash matching covers the five files recorded in each frozen manifest, not every transitive dependency."
+  ],
+  "existing_evaluation_status": {
+    "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/evaluation_status.json",
+    "snapshot": {
+      "status": "WAITING_FOR_DATA",
+      "reason": "Independent Calibration and Test need both reference classes",
+      "confirmation_not_opened": true
+    }
+  },
+  "written_artifacts": [
+    "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/JOINT_TRAINING_AUDIT_ALIGNMENT_V3.json",
+    "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/JOINT_TRAINING_AUDIT_ALIGNMENT_V3.md"
+  ]
+}

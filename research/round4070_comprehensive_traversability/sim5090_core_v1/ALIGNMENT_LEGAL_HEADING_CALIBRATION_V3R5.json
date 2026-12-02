@@ -1,0 +1,25 @@
+{
+  "schema": "EMPTY_LEGAL_YAW_FEEDFORWARD_V3R5",
+  "gain": 0.878079378833946,
+  "bias_rad_s": 0.16263254499489868,
+  "rows": [
+    {
+      "command": -0.15,
+      "legal_yaw_rate": 0.034680865648523976
+    },
+    {
+      "command": -0.3,
+      "legal_yaw_rate": -0.10361143926432266
+    },
+    {
+      "command": 0.3,
+      "legal_yaw_rate": 0.4251163017754032
+    }
+  ],
+  "source": "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_align_v3_BI_A03_EMPTY_CONTROL_yaw_response_s7364/legal_proprio_200hz/index.json",
+  "source_sha256": "ce17de639d9813dfd5d45745d76d55c9c250386f557a153ace21c47ac7b00c5c",
+  "truth_used_for_fit": false,
+  "source_observations": "Legal foot/IMU odometry; native root yaw used only as independent audit",
+  "command_cap_rad_s": 0.3,
+  "one_development_configuration_only": true
+}

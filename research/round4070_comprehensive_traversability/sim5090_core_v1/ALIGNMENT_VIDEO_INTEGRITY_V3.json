@@ -1,0 +1,62 @@
+{
+  "status": "ALL_FOUR_ACTUAL_VIDEOS_REDECODED",
+  "videos": [
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/videos/07_repaired_wall6_probe_actual.mp4",
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_recovery_v2_recovery_matched_train_001_BI_B_WALL_06CM_probe_s7364",
+      "decoded_frames": 411,
+      "fps": 10,
+      "duration_s": 41.1,
+      "mp4_sha256": "91f98a77699563fd533c479e6a3e260d6144578ae8208fa9725e7ff3502d088b",
+      "native_states_sha256": "584a6d898377a2828523b4ccd47eb1c1e443f25acf1b15ebdff3f1f7a80737a7",
+      "cloth_states_sha256": "b1f79a560e77dabf20b5b532783f76a808d66722857dbd84f03ba6e57dadcab1",
+      "native_cloth_timestamps_exactly_equal": true,
+      "overlay_native_timestamps_exactly_equal": false,
+      "recorded_black_frames": 0,
+      "contact_callback_not_claimed": true
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/videos/09_aligned_ordinary_cloth_actual.mp4",
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_align_v3_BI_B_WALL_NOWALL_rgbd_r6_s7364",
+      "decoded_frames": 551,
+      "fps": 10,
+      "duration_s": 55.1,
+      "mp4_sha256": "302b781569bb3ea7473ef69b4a15d093593031b45e311920990c51e80e317552",
+      "native_states_sha256": "11b1a81244e503142ced9faf2591cebb46f6985a90a35ddc67695260bb44e886",
+      "cloth_states_sha256": "0084a33e8f81a4522fc070480fffdf9082583f54859260f9edd2190f6ffaa722",
+      "native_cloth_timestamps_exactly_equal": true,
+      "overlay_native_timestamps_exactly_equal": true,
+      "recorded_black_frames": 0,
+      "contact_callback_not_claimed": true
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/videos/10_aligned_wall6_actual.mp4",
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_align_v3_BI_B_WALL_06CM_rgbd_r6_s7364",
+      "decoded_frames": 499,
+      "fps": 10,
+      "duration_s": 49.9,
+      "mp4_sha256": "27c3b96326d5f5aef7ff4c8a9e3a7ceff78263b23a9da5642319177bb3568c5f",
+      "native_states_sha256": "37dfb4d7f776896123d1589d8d0a0b0cf866cedca2b3e36bfe5722555c19ca53",
+      "cloth_states_sha256": "266104fb9f16e92888c1ce1174986f5e499d54f5cc3188be3d78414204b96b9f",
+      "native_cloth_timestamps_exactly_equal": true,
+      "overlay_native_timestamps_exactly_equal": true,
+      "recorded_black_frames": 0,
+      "contact_callback_not_claimed": true
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/videos/11_aligned_asymmetric_actual.mp4",
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_align_v3_BI_C_THREE_MISSING_BOTTOM_LEFT_rgbd_r6_s7364",
+      "decoded_frames": 551,
+      "fps": 10,
+      "duration_s": 55.1,
+      "mp4_sha256": "b96e61a74e09c4c102fb1d1e1c3cc931d60ba62dec053b05270c24a600bc423d",
+      "native_states_sha256": "d0f9866275b663f0f1b0005f0b3c9ff71f0cb84b2ff83f95c9115cbbdf89816a",
+      "cloth_states_sha256": "871b807d8cd8814f26536ee4b0e2045b48f09cf3056ff33cd40b327e89199279",
+      "native_cloth_timestamps_exactly_equal": true,
+      "overlay_native_timestamps_exactly_equal": true,
+      "recorded_black_frames": 0,
+      "contact_callback_not_claimed": true
+    }
+  ],
+  "old_trial_and_models_unchanged": true
+}

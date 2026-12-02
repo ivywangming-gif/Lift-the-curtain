@@ -39,6 +39,8 @@ class CoreProbeSkills(FeedbackPassageSkills):
         self.core_frozen=np.zeros(2,bool);self.core_baseline=None;self.core_phase='STAND_SETTLE';self.core_prev_fk=None
         self.core_peak_progress=np.zeros(2);self.core_quiet_bias=None
         self.core_probe_done=False;self.core_cutoff_step=None;self.core_block_events=[];self.core_settled=0.
+        self.core_alignment_rows=[];self.core_alignment_quiet=0.;self.core_alignment_started=None;self.core_yaw_command=0.;self.core_heading_integral=0.;self.core_redock_attempts=0;self.core_heading_filtered_rate=0.
+        self.core_trim_offset=np.zeros(14);self.core_trim_rows=[]
         self.core_record_dir=self.args.run_root/'legal_proprio_200hz';self.core_record_dir.mkdir()
         from pxr import UsdPhysics
         attrs={}
@@ -99,9 +101,128 @@ class CoreProbeSkills(FeedbackPassageSkills):
         self.motion_origin=self.elapsed*self.dt;self.core_progress[:]=0.;self.core_stall[:]=0.;self.core_frozen[:]=False
         self.transition('extend','CORE_BOUNDED_STANDING_ADVANCE');self.core_phase='ADVANCE'
 
+    def begin_precontact_alignment(self):
+        self.core_docking=False
+        self.freeze_navigation_map()
+        self.core_alignment_started=self.elapsed*self.dt
+        self.core_alignment_quiet=0.
+        if self.protocol.get('core_alignment_reset_command_state'):
+            self.core_yaw_command=float(self.command[0,2])
+            self.core_heading_filtered_rate=float(self.odom.last_yaw_rate)
+        self.transition('core_precontact_align','RGBD_PLANE_AND_ENCODER_SHOULDER_ALIGNMENT_V3')
+
+    def calibrated_heading_command(self,error,rate):
+        """Measured legal-sensor feedforward + same bounded heading feedback."""
+        c=self.protocol['core_heading_legal_calibration']
+        self.core_heading_filtered_rate=.9*self.core_heading_filtered_rate+.1*rate
+        candidate=float(np.clip(self.core_heading_integral+error*.02,-.3,.3))
+        wanted=.9*error+.1*candidate-.3*self.core_heading_filtered_rate
+        raw=(wanted-c['bias_rad_s'])/c['gain']
+        if abs(raw)<=.30 or np.sign(raw)!=np.sign(error):self.core_heading_integral=candidate
+        return float(np.clip((.9*error+.1*self.core_heading_integral-.3*self.core_heading_filtered_rate-c['bias_rad_s'])/c['gain'],-.30,.30))
+
+    def precontact_alignment_command(self):
+        """Existing yaw P/rate control, onboard map + encoders only.
+
+        Alignment quality is a task readiness test, not a motor protection
+        threshold. Actual contact remains independently guarded by the parent.
+        """
+        t=self.elapsed*self.dt;p=self.protocol
+        if self.core_navigation_map is None:
+            self.abort('CORE_ALIGNMENT_NO_VISIBLE_PLANE');return self.stationary_command(self.initial_reference.cpu().numpy())
+        from sim5090_ordinary_feedback import wrap
+        poses=self.encoder_poses();torso=poses['torso_link'][:3,:3]
+        shoulder_yaw=float(np.arctan2(torso[1,0],torso[0,0]))
+        own_yaw=float(np.arctan2(self.odom.pose[1,0],self.odom.pose[0,0]))
+        normal=np.asarray(self.core_navigation_map['normal']);target=float(np.arctan2(-normal[1],-normal[0]))
+        error=wrap(target-own_yaw-shoulder_yaw)
+        # Approximate readiness targets are not motor safety limits. Avoid
+        # restarting a learned gait for a 2.2-degree settled heading error.
+        readiness=float(p.get('core_alignment_heading_readiness_rad',.035))
+        rate=float(self.odom.last_yaw_rate)
+        if p.get('core_heading_legal_calibration'):
+            desired=self.calibrated_heading_command(error,rate)
+        elif p.get('core_alignment_heading_controller')=='BOUNDED_PI_V3R2':
+            candidate=float(np.clip(self.core_heading_integral+error*.02,-.5,.5))
+            raw=.8*error+.5*candidate-.15*rate
+            if abs(raw)<=.30 or np.sign(raw)!=np.sign(error):self.core_heading_integral=candidate
+            desired=float(np.clip(.8*error+.5*self.core_heading_integral-.15*rate,-.30,.30))
+        else:desired=float(np.clip(p['yaw_kp']*error-p['yaw_rate_kd']*rate,-.15,.15))
+        active=self.phase=='core_precontact_align'
+        if active and p.get('core_alignment_position_closure') and t-self.core_alignment_started<.03 and abs(error)<readiness:
+            self.transition('core_alignment_settle','HEADING_ALREADY_READY_STOP_RECHECK_POSITION');active=False;desired=0.
+        if active:
+            stop_then_check=p.get('core_alignment_readiness')=='STOP_THEN_WINDOW_RECHECK_V3R3'
+            ready=abs(error)<readiness if stop_then_check else abs(error)<.018 and abs(rate)<.045
+            self.core_alignment_quiet=self.core_alignment_quiet+.02 if ready else 0.
+            if self.core_alignment_quiet>=(.08 if stop_then_check else .5):
+                self.transition('core_alignment_settle','LEGAL_SHOULDER_HEADING_ALIGNED_STOP_AND_RECHECK');desired=0.;active=False
+        else:
+            desired=0.
+            if t-self.phase_entered>=p.get('core_alignment_standing_settle_s',2.5):
+                if abs(error)<=readiness:
+                    position_error=float(np.linalg.norm(self.feedback_target-self.odom.pose[:2,3]))
+                    if p.get('core_alignment_position_closure') and position_error>.055:
+                        self.core_redock_attempts+=1
+                        self.core_alignment_rows.append(dict(time_s=t,phase='REDOCK_REQUIRED',position_error_odom_m=position_error,attempt=self.core_redock_attempts))
+                        if self.core_redock_attempts>2:
+                            self.abort('CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET');return self.stationary_command(self.initial_reference.cpu().numpy())
+                        self.core_docking=True;self.set_feedback_target('dock')
+                        return self.stationary_command(self.initial_reference.cpu().numpy())
+                    write(self.args.run_root/'precontact_alignment.json',dict(revision=p['core_alignment_revision'],rows=self.core_alignment_rows,completed=True,final_legal_yaw_error_rad=error,truth_used_for_control=False,quality_not_a_physical_hard_guard=True))
+                    if p.get('core_precontact_encoder_trim'):
+                        self.core_trim_origin=t;self.core_trim_base=self.initial_reference.cpu().numpy().copy()
+                        self.transition('core_precontact_hand_trim','LEGAL_ENCODER_FK_PRECONTACT_INITIALIZATION')
+                        return self.precontact_hand_trim()
+                    self.core_docked=True;self.start_motion();return self.standing_commands()
+                self.core_alignment_quiet=0.;self.transition('core_precontact_align','RECHECK_HEADING_DRIFT_BEFORE_CONTACT');active=True
+        if t-self.core_alignment_started>25.:
+            self.abort('CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT');active=False;desired=0.
+        self.core_yaw_command+=float(np.clip(desired-self.core_yaw_command,-.025,.025))
+        self.stationary_command(self.initial_reference.cpu().numpy())
+        self.command[0,2]=self.core_yaw_command;self.last_command=self.command.clone()
+        self.walk[:]=float(active or abs(self.core_yaw_command)>.001)
+        self.heights+=((.75 if bool(self.walk[0]) else self.args.height)-self.heights).clamp(-.0004,.0004)
+        self.core_phase='PRECONTACT_ALIGNMENT'
+        self.core_alignment_rows.append(dict(time_s=t,phase=self.phase,heading_error_rad=error,heading_integral_rad_s=self.core_heading_integral,own_yaw_rad=own_yaw,shoulder_body_yaw_rad=shoulder_yaw,plane_heading_odom_rad=target,yaw_rate_rad_s=rate,yaw_command_rad_s=self.core_yaw_command,walk_binary=int(self.walk[0])))
+        # Replace the just-written standing command row with the actual command.
+        self.command_rows[-1].update(body_command=self.command[0].cpu().tolist(),walk_binary=int(self.walk[0]),legal_heading_error_rad=error)
+        return self.command
+
+    def precontact_hand_trim(self):
+        from sim5090_core_precontact_trim import trim_reference
+        age=self.elapsed*self.dt-self.core_trim_origin
+        # Four slow reference updates, followed by a real settled recheck.
+        slot=min(3,int(age/.5))
+        if age<2. and len(self.core_trim_rows)<=slot:self.core_trim_rows.append(trim_reference(self))
+        self.core_phase='PRECONTACT_HAND_ALIGNMENT'
+        self.stationary_command(self.core_trim_base+self.core_trim_offset)
+        if age>=3.5:
+            check=trim_reference(self,read_only=True)
+            write(self.args.run_root/'precontact_hand_alignment.json',dict(rows=self.core_trim_rows,final_check=check,offset_rad=self.core_trim_offset.tolist(),truth_used=False,post_contact_synchronization=False,offset_frozen_through_interaction=True))
+            self.reference_path=self.reference_path+self.core_trim_offset[None,:]
+            self.initial_reference.copy_(self.torch.as_tensor(self.core_trim_base+self.core_trim_offset,device=self.device,dtype=self.initial_reference.dtype))
+            self.core_docked=True;self.start_motion()
+            return self.standing_commands()
+        return self.command
+
     def commands(self):
         if not self.ready:return super().commands()
         t=self.elapsed*self.dt;p=self.protocol
+        if p.get('core_heading_response_diagnostic'):
+            self.core_phase='HEADING_DIAGNOSTIC';self.stationary_command(self.initial_reference.cpu().numpy())
+            elapsed=t-p['settle_s'];segments=p['core_heading_diagnostic_segments']
+            cursor=0.;value=0.;linear=0.
+            for segment in segments:
+                cursor+=segment['duration_s']
+                if 0<=elapsed<cursor:
+                    value=segment['yaw_command_rad_s'];linear=segment.get('forward_command_mps',0.);break
+            if elapsed>=cursor:
+                self.motion_complete=True;self.transition('complete','FINITE_EMPTY_YAW_RESPONSE_DIAGNOSTIC_NOT_A_LABEL')
+            self.command[0,:]=self.torch.tensor([linear,0.,value],device=self.device);self.last_command=self.command.clone()
+            self.walk[:]=float(value!=0 or linear!=0);self.heights[:]=.75
+            self.command_rows[-1].update(body_command=self.command[0].cpu().tolist(),walk_binary=int(self.walk[0]),heading_response_diagnostic=True)
+            return self.command
         if self.phase=='settle':
             if t>=10 and self.elapsed-self.last_capture>=40:self.capture()
             if t>=p['settle_s']:
@@ -109,8 +230,13 @@ class CoreProbeSkills(FeedbackPassageSkills):
                 elif self.visual_map is not None:self.core_docking=True;self.set_feedback_target('dock')
                 elif t>23:self.abort('CORE_FAR_RGBD_MAP_UNAVAILABLE')
         if self.phase=='core_dock_settle':
-            if t-self.phase_entered>=6.:self.core_docked=True;self.start_motion()
+            if t-self.phase_entered>=6.:
+                if p.get('core_alignment_revision','').startswith('RGBD_MIRROR_ALIGNMENT_V3'):self.begin_precontact_alignment()
+                else:self.core_docked=True;self.start_motion()
             else:return self.stationary_command(self.initial_reference.cpu().numpy())
+        if self.phase in ('core_precontact_align','core_alignment_settle'):
+            return self.precontact_alignment_command()
+        if self.phase=='core_precontact_hand_trim':return self.precontact_hand_trim()
         if self.phase in ('extend','hold','retract','final_settle'):
             return self.standing_commands()
         if self.phase=='core_map_prepare':
@@ -121,6 +247,19 @@ class CoreProbeSkills(FeedbackPassageSkills):
         if self.phase in ('normal_side_tap','normal_side_move','normal_pass_tap','normal_pass_advance','normal_brake'):
             self.core_phase='APPROACH'if self.core_docking else'REFERENCE_PASSAGE'
             command=super().commands()
+            if self.core_docking and p.get('core_alignment_position_closure') and self.phase in('normal_side_tap','normal_side_move','normal_pass_tap','normal_pass_advance'):
+                from sim5090_ordinary_feedback import wrap
+                tr=self.encoder_poses()['torso_link'];shoulder=float(np.arctan2(tr[1,0],tr[0,0]));yaw=float(np.arctan2(self.odom.pose[1,0],self.odom.pose[0,0]))
+                error=wrap(self.feedback_yaw-yaw-shoulder);rate=self.odom.last_yaw_rate
+                if p.get('core_heading_legal_calibration'):target=self.calibrated_heading_command(error,rate)
+                else:
+                    candidate=float(np.clip(self.core_heading_integral+error*.02,-.5,.5));raw=.8*error+.5*candidate-.15*rate
+                    if abs(raw)<=.30 or np.sign(raw)!=np.sign(error):self.core_heading_integral=candidate
+                    target=float(np.clip(.8*error+.5*self.core_heading_integral-.15*rate,-.30,.30))
+                self.core_yaw_command+=float(np.clip(target-self.core_yaw_command,-.025,.025))
+                self.command[0,2]=self.core_yaw_command;self.previous_feedback[2]=self.core_yaw_command;self.last_command=self.command.clone()
+                self.command_rows[-1].update(body_command=self.command[0].cpu().tolist(),legal_heading_error_rad=error,heading_integral_rad_s=self.core_heading_integral)
+                command=self.command
             if self.core_docking and self.phase=='complete':self.transition('core_dock_settle','CORE_RGBD_NORMAL_GAIT_STOP_THEN_STANDING_PROBE')
             return command
         return self.stationary_command(self.initial_reference.cpu().numpy())
@@ -230,5 +369,7 @@ class CoreProbeSkills(FeedbackPassageSkills):
         if hasattr(self,'cloth_guard_rows'):
             from sim5090_cloth_step_diagnostics import flush
             flush(self)
+        if self.protocol.get('core_alignment_revision','').startswith('RGBD_MIRROR_ALIGNMENT_V3') and not (self.args.run_root/'precontact_alignment.json').exists():
+            write(self.args.run_root/'precontact_alignment.json',dict(revision=self.protocol['core_alignment_revision'],rows=self.core_alignment_rows,completed=False,probe_completed=self.core_probe_done,alignment_performed=bool(self.core_alignment_rows),truth_used_for_control=False))
         raw=read(self.args.run_root/'ordinary_skill_result.json')
         write(self.args.run_root/'core_trial_result.json',_finite_json(dict(schema='CORE_V1_PHYSICAL_TRIAL',role=self.protocol['core_role'],controller='Frozen original FALCON + preserved standing path + direct RGBD/foot-odom feedback',no_nudge=True,no_low_level_training=True,no_traversability_model=True,probe_complete=self.core_probe_done,observation_cutoff_step=self.core_cutoff_step,per_hand_peak_reference_fraction=self.core_peak_progress,blocked_reference_events=self.core_block_events,raw_result_sha256=sha(self.args.run_root/'ordinary_skill_result.json'),legal_index=str(self.core_record_dir/'index.json'),initial_stance='RGBD_APPROACHED_AND_DOCKED'if self.protocol.get('core_rgbd_approach')else'CONTROLLED_INITIAL_STANCE',reference_label='U',reference_label_generated_independently=True)))

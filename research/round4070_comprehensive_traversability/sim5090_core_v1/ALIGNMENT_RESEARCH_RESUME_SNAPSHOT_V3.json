@@ -1,0 +1,55 @@
+{
+  "utc": "2026-12-02T17:01:45.503484+00:00",
+  "unit": "Result=success\nActiveState=active\nSubState=running",
+  "coordinator": {
+    "status": "RUNNING_ALIGNED_NEW_PROTOCOL_RESEARCH",
+    "utc": "2026-12-02T16:58:43.081556+00:00",
+    "pid": 109479,
+    "remaining_ids": [
+      "ordinary_core_aligned_v3_aligned_train_ordinary252_BI_B_WALL_NOWALL_reference_right_s7365",
+      "ordinary_core_aligned_v3_aligned_train_heavy320_BI_D_DENSITY_HIGH_probe_s7365",
+      "ordinary_core_aligned_v3_aligned_train_heavy320_BI_D_DENSITY_HIGH_reference_left_s7365",
+      "ordinary_core_aligned_v3_aligned_train_heavy320_BI_D_DENSITY_HIGH_reference_right_s7365",
+      "ordinary_core_aligned_v3_aligned_train_wall06_BI_B_WALL_06CM_probe_s7365",
+      "ordinary_core_aligned_v3_aligned_train_topology_BI_C_THREE_MISSING_BOTTOM_LEFT_probe_s7365",
+      "ordinary_core_aligned_v3_aligned_train_topology_BI_C_THREE_MISSING_BOTTOM_RIGHT_probe_s7365"
+    ],
+    "registration": {
+      "manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v106.json",
+      "ids": [
+        "ordinary_core_aligned_v3_aligned_train_ordinary252_BI_B_WALL_NOWALL_reference_left_s7365",
+        "ordinary_core_aligned_v3_aligned_train_ordinary252_BI_B_WALL_NOWALL_reference_right_s7365",
+        "ordinary_core_aligned_v3_aligned_train_heavy320_BI_D_DENSITY_HIGH_probe_s7365",
+        "ordinary_core_aligned_v3_aligned_train_heavy320_BI_D_DENSITY_HIGH_reference_left_s7365",
+        "ordinary_core_aligned_v3_aligned_train_heavy320_BI_D_DENSITY_HIGH_reference_right_s7365",
+        "ordinary_core_aligned_v3_aligned_train_wall06_BI_B_WALL_06CM_probe_s7365",
+        "ordinary_core_aligned_v3_aligned_train_topology_BI_C_THREE_MISSING_BOTTOM_LEFT_probe_s7365",
+        "ordinary_core_aligned_v3_aligned_train_topology_BI_C_THREE_MISSING_BOTTOM_RIGHT_probe_s7365"
+      ]
+    },
+    "old_protocol_held": true,
+    "raw_runs_completed": 1,
+    "verified_pass_labels": 1,
+    "cohort_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/aligned_research_cohort_v3.json",
+    "training_started": false,
+    "research_complete": false
+  },
+  "worker": {
+    "status": "RUNNING",
+    "current_job": "ordinary_core_aligned_v3_aligned_train_ordinary252_BI_B_WALL_NOWALL_reference_right_s7365",
+    "worker_pid": 116763,
+    "heartbeat_utc": "2026-12-02T17:01:40.719904+00:00",
+    "native_invocations_used": 309
+  },
+  "actual_progress": {
+    "physics_steps": 6800,
+    "time_s": 34.0,
+    "phase": "core_alignment_settle",
+    "alpha": 0.0,
+    "wall_time_s": 1796230903.5038702,
+    "no_traversability_model": true
+  },
+  "cohort_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/aligned_research_cohort_v3.json",
+  "old_protocol_held": true,
+  "new_formal_training_started": false
+}

@@ -1,0 +1,851 @@
+{
+  "schema": "CORE_ALIGNMENT_REFERENCE_ROOT_CAUSE_V3",
+  "created_utc": "2026-12-02T14:43:06.693561+00:00",
+  "root": "/home/ivy/curtein/round4070-g-5090",
+  "scope": {
+    "authorized_writes": [
+      "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/ALIGNMENT_REFERENCE_ROOT_CAUSE_V3.json",
+      "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/ALIGNMENT_REFERENCE_ROOT_CAUSE_V3.md"
+    ],
+    "new_files_only": true,
+    "no_kit_launched": true,
+    "no_PPO": true,
+    "no_controller_protocol_or_raw_trial_edits": true,
+    "telemetry_full_audit_source": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/ALIGNMENT_AUDIT_V1.json",
+    "v3_runtime_status": "User reports static mirrored path and legal RGBD/odometry shoulder-yaw closed loop running on empty + cloth service; no outcome claimed by this report."
+  },
+  "conclusion": {
+    "root_cause": "The ordinary/Core path contains arm asymmetry intentionally fitted to a recorded negative root yaw, nonzero full waist q and measured tracking bias. Core inherited the calibrated joint path and physical tip offsets, but historical RGBD docking omitted explicit shoulder-heading readiness and live task-frame reference refitting before ADVANCE. At the measured positive heading the old local arm asymmetry and attitude rotation add.",
+    "migration_is_partial_not_absent": "V64 fixed offsets and calibration-specific references were inherited/re-fitted through ordinary protocols. The missing component was explicit precontact alignment/revalidation for the changed pose; do not claim all V64 calibration was absent.",
+    "wall6_decomposition_m": {
+      "local_left_minus_right_x": -0.041780031299043285,
+      "attitude_rotation_contribution": -0.06900226137632748,
+      "world_left_minus_right_x": -0.11078229267537076
+    },
+    "decomposition_caveat": "Attitude contribution is the audited exact world-minus-pelvis-x difference. The source field is named yaw_rotation_contribution_m; it can include roll/pitch and is not a pure yaw-only causal isolation.",
+    "not_a_speed_only_cause": {
+      "free_space_speed_relative_difference": 0.038165408723765774,
+      "left_free_space_mean_x_mps": 0.048484401473449415,
+      "right_free_space_mean_x_mps": 0.05037082656472848
+    }
+  },
+  "historical_v64": {
+    "protocol": {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/standing_protocol_v8_aligned_native_tip.json",
+      "sha256": "cbf75f4e6156e5b8060ed124ba229cf901edff6fe7668eaf4fc5dd26e290ad0b"
+    },
+    "recorded_initialization": {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/standing_native_tip_initial_v65.json",
+      "sha256": "f3775d12dab64a8a121eda46af6fd97805c3a7446c73761950609decb3781d2c"
+    },
+    "source_run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v64_E1_native_tip_empty",
+    "source_time_s": 13.5,
+    "actual_fixed_tip_world_m": [
+      [
+        0.6183256506919861,
+        0.2032460719347,
+        1.101915717124939
+      ],
+      [
+        0.6194210648536682,
+        -0.21105651557445526,
+        1.0960994958877563
+      ]
+    ],
+    "actual_left_minus_right_world_x_m": -0.001095414161682129,
+    "recorded_root_rpy_deg": [
+      0.4170165132469966,
+      1.6364935421593048,
+      -6.22488334038625
+    ],
+    "recorded_waist_q_rad": {
+      "waist_yaw_joint": -0.06671865284442902,
+      "waist_roll_joint": -0.015437867492437363,
+      "waist_pitch_joint": -0.008318056352436543
+    },
+    "recorded_tracking_bias_actual_minus_upper_reference_rad": [
+      0.012632399797439575,
+      0.025684505701065063,
+      0.017219871282577515,
+      -0.016458705067634583,
+      -0.00045669078826904297,
+      0.015148580074310303,
+      -0.0072928667068481445,
+      0.03204929828643799,
+      -0.0023266971111297607,
+      -0.018206655979156494,
+      0.0021868348121643066,
+      -0.023501574993133545,
+      -0.000946342945098877,
+      -0.0048415809869766235
+    ],
+    "fit_design": "V63 source exposes rootrot, full actual joint dictionary, measured arm tracking bias and per-arm XYZ/orientation fit. V8 artifact switches to fixed native vertices; its artifact is evidence, not a claim that V63 averaged-tip generation code generated V8 verbatim.",
+    "frame_ablation_initial_fk": {
+      "v64": [
+        {
+          "frame_and_assumption": "zero_waist_pelvis_axes_no_tracking_bias",
+          "left_tip_xyz_m": [
+            0.34609795396957543,
+            0.26703986992458006,
+            0.36101079030448935
+          ],
+          "right_tip_xyz_m": [
+            0.4129671277838216,
+            -0.12517941635127375,
+            0.3682323152526536
+          ],
+          "left_minus_right_x_m": -0.06686917381424617,
+          "left_minus_right_y_m": 0.3922192862758538,
+          "left_minus_right_z_m": -0.0072215249481642485
+        },
+        {
+          "frame_and_assumption": "recorded_waist_pelvis_axes_no_tracking_bias",
+          "left_tip_xyz_m": [
+            0.3609075441676459,
+            0.2485771923181128,
+            0.35975041061727286
+          ],
+          "right_tip_xyz_m": [
+            0.40142788821242836,
+            -0.1470569831100826,
+            0.37358176296118195
+          ],
+          "left_minus_right_x_m": -0.04052034404478244,
+          "left_minus_right_y_m": 0.3956341754281954,
+          "left_minus_right_z_m": -0.013831352343909087
+        },
+        {
+          "frame_and_assumption": "recorded_world_orientation_no_tracking_bias",
+          "left_tip_xyz_m": [
+            0.3955665430959561,
+            0.20426489264339492,
+            0.351095709933447
+          ],
+          "right_tip_xyz_m": [
+            0.39323363077899065,
+            -0.19355205348947171,
+            0.36088551307540023
+          ],
+          "left_minus_right_x_m": 0.002332912316965474,
+          "left_minus_right_y_m": 0.39781694613286667,
+          "left_minus_right_z_m": -0.009789803141953213
+        },
+        {
+          "frame_and_assumption": "recorded_world_orientation_with_recorded_tracking_bias",
+          "left_tip_xyz_m": [
+            0.39298835273813454,
+            0.2127508312928069,
+            0.3540107155788462
+          ],
+          "right_tip_xyz_m": [
+            0.39408390722731357,
+            -0.201552001175939,
+            0.34819433111388803
+          ],
+          "left_minus_right_x_m": -0.0010955544891790292,
+          "left_minus_right_y_m": 0.4143028324687459,
+          "left_minus_right_z_m": 0.005816384464958191
+        }
+      ],
+      "core_v37": [
+        {
+          "frame_and_assumption": "zero_waist_pelvis_axes_no_tracking_bias",
+          "left_tip_xyz_m": [
+            0.2554229057779014,
+            0.2454478803529567,
+            0.3449845718365574
+          ],
+          "right_tip_xyz_m": [
+            0.3212528633153809,
+            -0.14118281806525604,
+            0.3542078375861598
+          ],
+          "left_minus_right_x_m": -0.0658299575374795,
+          "left_minus_right_y_m": 0.38663069841821274,
+          "left_minus_right_z_m": -0.009223265749602416
+        },
+        {
+          "frame_and_assumption": "recorded_waist_pelvis_axes_no_tracking_bias",
+          "left_tip_xyz_m": [
+            0.26911375631100404,
+            0.23281348329790344,
+            0.34330583566194606
+          ],
+          "right_tip_xyz_m": [
+            0.30895521200191733,
+            -0.15714411281054735,
+            0.35904370545351755
+          ],
+          "left_minus_right_x_m": -0.0398414556909133,
+          "left_minus_right_y_m": 0.3899575961084508,
+          "left_minus_right_z_m": -0.01573786979157149
+        },
+        {
+          "frame_and_assumption": "recorded_world_orientation_no_tracking_bias",
+          "left_tip_xyz_m": [
+            0.3021848353444889,
+            0.19871404226323336,
+            0.3371650683803094
+          ],
+          "right_tip_xyz_m": [
+            0.29984660695416504,
+            -0.19340618654518116,
+            0.34892124748154996
+          ],
+          "left_minus_right_x_m": 0.002338228390323882,
+          "left_minus_right_y_m": 0.3921202288084145,
+          "left_minus_right_z_m": -0.01175617910124055
+        },
+        {
+          "frame_and_assumption": "recorded_world_orientation_with_recorded_tracking_bias",
+          "left_tip_xyz_m": [
+            0.30013250185625584,
+            0.19997033759456004,
+            0.33998591500409436
+          ],
+          "right_tip_xyz_m": [
+            0.3000605907495935,
+            -0.19998179817050027,
+            0.339986965385687
+          ],
+          "left_minus_right_x_m": 7.19111066623257e-05,
+          "left_minus_right_y_m": 0.3999521357650603,
+          "left_minus_right_z_m": -1.050381592648808e-06
+        }
+      ]
+    }
+  },
+  "historical_core": {
+    "reference_source": {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_v37_long_center_s7362_protocol.json",
+      "sha256": "9572af52f3a426e56acaca97aaca663e84aa35d547bfd119839132f942f0c944"
+    },
+    "core_builder": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/run_sim5090_core_research.py",
+    "original_wall6_protocol": {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_recovery_v2_recovery_matched_train_001_BI_B_WALL_06CM_probe_s7364.json",
+      "sha256": "81583fda42c4a9d736cd195dcdbf61c3454d72a67f4e3e7aa103d43cf43cd84e"
+    },
+    "original_wall6_alignment_revision": null,
+    "current_census": {
+      "total_protocol_files": 175,
+      "exactly_inheriting_old_v37_path_and_offsets": 173,
+      "note": "Earlier read-only investigation found 171/171 identical; this census may include newly added V3 repair protocols."
+    },
+    "omission_evidence": "Position-distance brake triggers before heading readiness; subsequent stability check bounds change of yaw, not absolute plane/shoulder heading error. Legacy Core starts ADVANCE after six seconds of dock settle; current opt-in V3 branch adds explicit alignment while preserving legacy else behavior."
+  },
+  "actual_wall6_sample": {
+    "source_audit": {
+      "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/ALIGNMENT_AUDIT_V1.json",
+      "sha256": "d4511add61403bed14baa0b5b81eac6755763112d41fc5918710e7ba6a1d9c7f"
+    },
+    "row": {
+      "id": "ordinary_core_recovery_v2_recovery_matched_train_001_BI_B_WALL_06CM_probe_s7364",
+      "scene_id": "BI_B_WALL_06CM",
+      "split": "train",
+      "role": "probe",
+      "matched_family": "recovery_matched_train_001",
+      "physical_config_id": "f6d9513513d6b5b1",
+      "acquisition_contract": "MATCHED_ALL_RGBD_V2",
+      "status": "AUDITED",
+      "first_contact_evidence": "NOT_CERTIFIED: plane crossing and node/AABB proximity are proxies",
+      "controller_tuning_eligible": true,
+      "raw_samples": 8236,
+      "probe_start_s": 28.225,
+      "raw_index_sha256": "b6195e738c7b830f90d5393c8194dd350adb3dec5ec270199311dd01147f2025",
+      "legal_index_sha256": "2f622c0e0c2f7756c7dcf4d2a4c4c607b57349bcb891492f368c2b07dadeec07",
+      "protocol_sha256": "81583fda42c4a9d736cd195dcdbf61c3454d72a67f4e3e7aa103d43cf43cd84e",
+      "pelvis_yaw_deg": 10.62272050344134,
+      "torso_yaw_deg": 9.324085187810297,
+      "shoulder_line_yaw_deg": 9.31060249696264,
+      "estimated_heading_error_deg": -11.522161767716938,
+      "left_initial_depth_m": -0.22523449635543047,
+      "right_initial_depth_m": -0.1144522036800597,
+      "left_minus_right_depth_m": -0.11078229267537076,
+      "local_left_minus_right_x_m": -0.041780031299043285,
+      "yaw_rotation_contribution_m": -0.06900226137632748,
+      "initial_height_difference_m": -0.006261475617001189,
+      "initial_world_spacing_m": 0.37968035965620306,
+      "probe_reference_initial_lr_mirror_error_rad": 0.39445806480944157,
+      "pelvis_drift_settle_to_probe_deg": -0.00030575903238759343,
+      "initial_geometry_good_2cm": false,
+      "actual_first_contact_left_s": null,
+      "actual_first_contact_right_s": null,
+      "left_plane_crossing_proxy_s": null,
+      "left_node_aabb_5mm_proxy_s": null,
+      "left_max_advance_depth_m": -0.07257313376514052,
+      "right_plane_crossing_proxy_s": 30.55,
+      "right_node_aabb_5mm_proxy_s": 31.525000000000002,
+      "right_max_advance_depth_m": 0.040146374915227656,
+      "right_progress_after_plane_crossing_m": 0.040146374915227656,
+      "common_free_space_window_s": 2.0,
+      "left_free_space_mean_x_mps": 0.048484401473449415,
+      "right_free_space_mean_x_mps": 0.05037082656472848,
+      "free_space_speed_relative_difference": 0.038165408723765774,
+      "physical_error": null,
+      "probe_complete": true,
+      "encoder_native_tip_residual_max_m": 5.091533932492773e-07,
+      "existing_side_labels": "{}"
+    },
+    "odometry_and_RGBD_heading": {
+      "frozen_map_source": {
+        "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_recovery_v2_recovery_matched_train_001_BI_B_WALL_06CM_probe_s7364/core_navigation_map.json",
+        "sha256": "df1319b876f213aa94b15ae0c0bc74172313ee603629fd8b9759dfabf44bcc31"
+      },
+      "normal_odom": [
+        -0.9932047891939804,
+        -0.11637851712753353,
+        -0.0005361653910915623
+      ],
+      "plane_desired_odom_yaw_deg": 6.683143155128595,
+      "first_advance_legal_sample": {
+        "chunk": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_recovery_v2_recovery_matched_train_001_BI_B_WALL_06CM_probe_s7364/legal_proprio_200hz/chunk_00014.npz",
+          "sha256": "ab6a4d2ed13a7ea68bf8c841bcc2de474b8c12bb2f65e258dbcdcd90ee4f3297"
+        },
+        "sample_index": 44,
+        "time_s": 28.225,
+        "own_yaw_deg": 18.20530492284553
+      },
+      "interpretation": "Odometry yaw is relative to its reset heading, not native absolute yaw. Do not subtract 18.2 and 10.62 degrees as an absolute drift estimate.",
+      "recorded_initial_native_yaw_deg": -6.22488334038625,
+      "native_heading_change_from_recorded_initial_deg": 16.84760384382759,
+      "own_minus_native_heading_change_deg": 1.357701079017943,
+      "estimated_plane_absolute_yaw_deg_assuming_recorded_initial_gauge": 0.4582598147423448
+    },
+    "claim_limits": "First actual contact times are uncertified. Plane crossings / node-AABB proximity remain proxies, not asserted physical contact."
+  },
+  "audit_population_summary": {
+    "": {
+      "n": 20,
+      "median_lr_cm": -1.5585808677417046,
+      "right_ahead_gt2cm": 4,
+      "left_ahead_gt2cm": 0,
+      "median_abs_yaw_deg": 3.631164582550973
+    },
+    "MATCHED_ALL_RGBD_V2": {
+      "n": 136,
+      "median_lr_cm": -11.640965698681732,
+      "right_ahead_gt2cm": 136,
+      "left_ahead_gt2cm": 0,
+      "median_abs_yaw_deg": 11.589978021920448
+    }
+  },
+  "mirror_geometry": {
+    "urdf": {
+      "path": "/home/ivy/robotics/FALCON-original/humanoidverse/data/robots/g1/g1_29dof_fakehand.urdf",
+      "sha256": "3a561056e659cdcaaadeee6e650c2cff7ad0a11f27a43c3909c98ccb31e06a1a"
+    },
+    "urdf_bank_sha256_matches": true,
+    "joint_order_per_arm": [
+      "shoulder_pitch_joint",
+      "shoulder_roll_joint",
+      "shoulder_yaw_joint",
+      "elbow_joint",
+      "wrist_roll_joint",
+      "wrist_pitch_joint",
+      "wrist_yaw_joint"
+    ],
+    "joint_sign": [
+      1,
+      -1,
+      -1,
+      1,
+      -1,
+      1,
+      -1
+    ],
+    "point_reflection_sagittal_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "rotation_rule": "R_right = S @ R_left @ S; reflection S is not a proper rotation.",
+    "unrelated_audit_coordinate_transform": {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/audit_sim5090_ordinary_navigation.py",
+      "matrix": [
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "meaning": "Proper 180-degree yaw coordinate transform used for a minimum-X clearance audit; not the sagittal left/right joint mirror."
+    },
+    "offsets": [
+      {
+        "side": "left",
+        "body_name": "left_rubber_hand",
+        "body_index": 37,
+        "shape_prim_path": "/Scenes/PxScene_1/Articulations/PxArticulationReducedCoordinate_1/PxArticulationLink_1_World_envs_env_0_Robot_pelvis/PxArticulationLink_15_World_envs_env_0_Robot_waist_yaw_link/PxArticulationLink_16_World_envs_env_0_Robot_waist_roll_link/PxArticulationLink_17_World_envs_env_0_Robot_torso_link/PxArticulationLink_21_World_envs_env_0_Robot_left_shoulder_pitch_link/PxArticulationLink_22_World_envs_env_0_Robot_left_shoulder_roll_link/PxArticulationLink_23_World_envs_env_0_Robot_left_shoulder_yaw_link/PxArticulationLink_24_World_envs_env_0_Robot_left_elbow_link/PxArticulationLink_25_World_envs_env_0_Robot_left_wrist_roll_link/PxArticulationLink_26_World_envs_env_0_Robot_left_wrist_pitch_link/PxArticulationLink_27_World_envs_env_0_Robot_left_wrist_yaw_link/PxArticulationLink_28_World_envs_env_0_Robot_left_rubber_hand/PxShape_29",
+        "type": "convex",
+        "native_geometry_source": {
+          "native_geometry_class": "convexmesh_ref",
+          "geometry_prim_path": "/Scenes/PxScene_1/Articulations/PxArticulationReducedCoordinate_1/PxArticulationLink_1_World_envs_env_0_Robot_pelvis/PxArticulationLink_15_World_envs_env_0_Robot_waist_yaw_link/PxArticulationLink_16_World_envs_env_0_Robot_waist_roll_link/PxArticulationLink_17_World_envs_env_0_Robot_torso_link/PxArticulationLink_21_World_envs_env_0_Robot_left_shoulder_pitch_link/PxArticulationLink_22_World_envs_env_0_Robot_left_shoulder_roll_link/PxArticulationLink_23_World_envs_env_0_Robot_left_shoulder_yaw_link/PxArticulationLink_24_World_envs_env_0_Robot_left_elbow_link/PxArticulationLink_25_World_envs_env_0_Robot_left_wrist_roll_link/PxArticulationLink_26_World_envs_env_0_Robot_left_wrist_pitch_link/PxArticulationLink_27_World_envs_env_0_Robot_left_wrist_yaw_link/PxArticulationLink_28_World_envs_env_0_Robot_left_rubber_hand/PxShape_29/PxConvexMeshGeometry_19/PxConvexMesh_28",
+          "native_local_pose_source": "RAW_NATIVE_PXTRANSFORM_NORMALIZED_WITHIN_1E-4_UNIT_TOLERANCE",
+          "display_geometry_to_actor_max_difference_diagnostic": 0.0,
+          "complete_geometry_retained_in_source_library": true
+        },
+        "evidence_mode": "NATIVE_VERTEX_CONSERVATIVE_ENVELOPE",
+        "vertex_count": 34,
+        "fixed_tip_offset_link_m": [
+          0.11590836197137833,
+          -0.03393639996647835,
+          -0.04300008341670036
+        ],
+        "selected_vertex_index_zero_based": 33,
+        "selected_vertex_distance_m": 0.0,
+        "reflected_other_hand_selected_offset_link_m": [
+          0.11558161675930023,
+          -0.04368506371974945,
+          -0.039917491376399994
+        ],
+        "nearest_vertex_to_reflected_other_index_zero_based": 10,
+        "nearest_vertex_to_reflected_other_distance_m": 0.0,
+        "fixed_tip_behind_maximum_world_x_support_at_v64_initial_m": 0.0017592325557573285
+      },
+      {
+        "side": "right",
+        "body_name": "right_rubber_hand",
+        "body_index": 38,
+        "shape_prim_path": "/Scenes/PxScene_1/Articulations/PxArticulationReducedCoordinate_1/PxArticulationLink_1_World_envs_env_0_Robot_pelvis/PxArticulationLink_15_World_envs_env_0_Robot_waist_yaw_link/PxArticulationLink_16_World_envs_env_0_Robot_waist_roll_link/PxArticulationLink_17_World_envs_env_0_Robot_torso_link/PxArticulationLink_31_World_envs_env_0_Robot_right_shoulder_pitch_link/PxArticulationLink_32_World_envs_env_0_Robot_right_shoulder_roll_link/PxArticulationLink_33_World_envs_env_0_Robot_right_shoulder_yaw_link/PxArticulationLink_34_World_envs_env_0_Robot_right_elbow_link/PxArticulationLink_35_World_envs_env_0_Robot_right_wrist_roll_link/PxArticulationLink_36_World_envs_env_0_Robot_right_wrist_pitch_link/PxArticulationLink_37_World_envs_env_0_Robot_right_wrist_yaw_link/PxArticulationLink_38_World_envs_env_0_Robot_right_rubber_hand/PxShape_38",
+        "type": "convex",
+        "native_geometry_source": {
+          "native_geometry_class": "convexmesh_ref",
+          "geometry_prim_path": "/Scenes/PxScene_1/Articulations/PxArticulationReducedCoordinate_1/PxArticulationLink_1_World_envs_env_0_Robot_pelvis/PxArticulationLink_15_World_envs_env_0_Robot_waist_yaw_link/PxArticulationLink_16_World_envs_env_0_Robot_waist_roll_link/PxArticulationLink_17_World_envs_env_0_Robot_torso_link/PxArticulationLink_31_World_envs_env_0_Robot_right_shoulder_pitch_link/PxArticulationLink_32_World_envs_env_0_Robot_right_shoulder_roll_link/PxArticulationLink_33_World_envs_env_0_Robot_right_shoulder_yaw_link/PxArticulationLink_34_World_envs_env_0_Robot_right_elbow_link/PxArticulationLink_35_World_envs_env_0_Robot_right_wrist_roll_link/PxArticulationLink_36_World_envs_env_0_Robot_right_wrist_pitch_link/PxArticulationLink_37_World_envs_env_0_Robot_right_wrist_yaw_link/PxArticulationLink_38_World_envs_env_0_Robot_right_rubber_hand/PxShape_38/PxConvexMeshGeometry_26/PxConvexMesh_35",
+          "native_local_pose_source": "RAW_NATIVE_PXTRANSFORM_NORMALIZED_WITHIN_1E-4_UNIT_TOLERANCE",
+          "display_geometry_to_actor_max_difference_diagnostic": 0.0,
+          "complete_geometry_retained_in_source_library": true
+        },
+        "evidence_mode": "NATIVE_VERTEX_CONSERVATIVE_ENVELOPE",
+        "vertex_count": 34,
+        "fixed_tip_offset_link_m": [
+          0.11558161675930023,
+          0.04368506371974945,
+          -0.039917491376399994
+        ],
+        "selected_vertex_index_zero_based": 8,
+        "selected_vertex_distance_m": 0.0,
+        "reflected_other_hand_selected_offset_link_m": [
+          0.11590836197137833,
+          0.03393639996647835,
+          -0.04300008341670036
+        ],
+        "nearest_vertex_to_reflected_other_index_zero_based": 8,
+        "nearest_vertex_to_reflected_other_distance_m": 0.010229642275997777,
+        "fixed_tip_behind_maximum_world_x_support_at_v64_initial_m": 0.0
+      }
+    ],
+    "right_offset_minus_reflected_left_offset_link_m": [
+      -0.0003267452120780945,
+      0.009748663753271103,
+      0.0030825920403003693
+    ],
+    "right_offset_minus_reflected_left_norm_m": 0.010229642275997777,
+    "physical_correspondence": "Existing offsets are exact native vertices but not an exact corresponding reflected pair. Left selected vertex33 reflected has nearest right vertex8 at 10.2296423mm; right selected vertex8 reflected is exactly left vertex10. Preserve both existing physical vertices and do not synthesize reflected coordinates as native geometry."
+  },
+  "static_mirror_projection": {
+    "source_protocol": {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_v37_long_center_s7362_protocol.json",
+      "sha256": "9572af52f3a426e56acaca97aaca663e84aa35d547bfd119839132f942f0c944"
+    },
+    "input_path_shape": [
+      201,
+      14
+    ],
+    "output_path_shape": [
+      201,
+      14
+    ],
+    "frame": "URDF pelvis frame with all waist joints zero, no measured tracking bias, no root attitude; exact same retained native fixed tip offsets.",
+    "formula": "common = 0.5 * (old[:, :7] + old[:, 7:] * sign); mirrored = concatenate([common, common * sign], axis=1)",
+    "implementation_numpy": [
+      "sign = np.array([1, -1, -1, 1, -1, 1, -1])",
+      "old = np.asarray(protocol[\"joint_reference_path\"])",
+      "common = 0.5 * (old[:, :7] + old[:, 7:] * sign)",
+      "mirrored_path = np.concatenate([common, common * sign], axis=1)"
+    ],
+    "endpoint_fk": [
+      {
+        "reference": "initial",
+        "knot_index": 0,
+        "common_left_reference_rad": [
+          -0.21315025394891404,
+          0.32476032003175903,
+          0.17959259181398227,
+          -0.14211599045861353,
+          -0.43295083471860707,
+          -0.8321407016097321,
+          -0.06586990789846825
+        ],
+        "mirrored_full_reference_rad": [
+          -0.21315025394891404,
+          0.32476032003175903,
+          0.17959259181398227,
+          -0.14211599045861353,
+          -0.43295083471860707,
+          -0.8321407016097321,
+          -0.06586990789846825,
+          -0.21315025394891404,
+          -0.32476032003175903,
+          -0.17959259181398227,
+          -0.14211599045861353,
+          0.43295083471860707,
+          -0.8321407016097321,
+          0.06586990789846825
+        ],
+        "left_tip_xyz_m": [
+          0.2949695314471293,
+          0.20197203013143816,
+          0.3489085268663501
+        ],
+        "right_tip_xyz_m": [
+          0.29195548901007135,
+          -0.19226824886512198,
+          0.3501701662931723
+        ],
+        "left_minus_right_x_m": 0.00301404243705794,
+        "left_minus_right_y_m": 0.3942402789965601,
+        "left_minus_right_z_m": -0.0012616394268222253,
+        "hand_origin_mirror_residual_m": [
+          0.0,
+          1.0000000000010001e-05,
+          0.0
+        ],
+        "hand_rotation_mirror_max_abs_error": 0.0
+      },
+      {
+        "reference": "extended",
+        "knot_index": 200,
+        "common_left_reference_rad": [
+          -1.3339699654726567,
+          0.4344629827437706,
+          0.25783764137803655,
+          1.008993487174978,
+          -0.14707338824188979,
+          0.0507435546742057,
+          -0.005804865432450526
+        ],
+        "mirrored_full_reference_rad": [
+          -1.3339699654726567,
+          0.4344629827437706,
+          0.25783764137803655,
+          1.008993487174978,
+          -0.14707338824188979,
+          0.0507435546742057,
+          -0.005804865432450526,
+          -1.3339699654726567,
+          -0.4344629827437706,
+          -0.25783764137803655,
+          1.008993487174978,
+          0.14707338824188979,
+          0.0507435546742057,
+          0.005804865432450526
+        ],
+        "left_tip_xyz_m": [
+          0.5294279086359097,
+          0.2105063357331621,
+          0.3529814276619425
+        ],
+        "right_tip_xyz_m": [
+          0.5295223231532491,
+          -0.20089933464410759,
+          0.3565218001127566
+        ],
+        "left_minus_right_x_m": -9.441451733938067e-05,
+        "left_minus_right_y_m": 0.4114056703772697,
+        "left_minus_right_z_m": -0.0035403724508140666,
+        "hand_origin_mirror_residual_m": [
+          0.0,
+          1.0000000000010001e-05,
+          0.0
+        ],
+        "hand_rotation_mirror_max_abs_error": 0.0
+      }
+    ],
+    "all_knots_summary": {
+      "max_abs_fore_aft_difference_m": 0.003027814393674777,
+      "spacing_y_min_m": 0.39188880094411516,
+      "spacing_y_max_m": 0.4114056703772697,
+      "max_abs_height_difference_m": 0.0035403724508140666,
+      "left_elbow_min_rad": -0.14221441723841538,
+      "left_elbow_max_rad": 1.008993487174978,
+      "within_official_joint_limits": true
+    },
+    "projection_sha256_float64_little_endian_row_major": "22b2bd3967cd9c1c0e81bc48cd8141a6e913202284b9a50012f90922fc1baf2c",
+    "update_fields_from_same_projection": [
+      "joint_reference_path",
+      "initial_upper_reference = mirrored_path[0]",
+      "extended_upper_reference = mirrored_path[-1]",
+      "walking_upper_reference = mirrored_path[0]"
+    ],
+    "timing": "Retain shared coordinated progress/rate limiting; if arc length or timing metadata is used, recompute it from the projected path. Do not restore the old unmirrored walking/initial references.",
+    "posture_limitation": "Mirror averaging current Core preserves its retracted approximately0.293m forward initial pose and approximately0.394m lateral spacing; initial common elbow is -0.142116rad. It does not create a 0.4m forward bent-elbow pose.",
+    "controlled_test_status": "Kinematic prediction only. Current empty/cloth service is independently operated by main; no physical success inferred."
+  },
+  "actionable_fix": {
+    "reference": "Use static mirror projection with retained physical native offsets.",
+    "heading": "Before ADVANCE use preserved fresh legal RGBD plane normal and legal own odometry plus encoder full-waist/torso yaw for shoulder-heading error. Perform opt-in binary gait in-place yaw control and settle/recheck; elapsed settle time or position arrival alone cannot certify heading.",
+    "full_waist_compensation": "Evaluate complete encoder q including waist yaw/roll/pitch in tip FK. If residual task-frame mismatch requires compensation, solve bounded per-arm corrections before contact against mirrored targets in the legal plane-aligned frame; do not copy recorded root-yaw/waist/tracking-bias compensation into a changed stance.",
+    "guards": "Preserve motor/surface/clearance guards; mirror joints and heading readiness do not establish native contact safety.",
+    "no_PPO": true
+  },
+  "current_main_v3_protocol_adoption": [
+    {
+      "protocol": {
+        "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_align_v3_BI_A03_EMPTY_CONTROL_controlled_s7364.json",
+        "sha256": "59ff57cded7bceef4b487d5039918ced324b44d934f6581ebd13d7b07fd006db"
+      },
+      "path_shape": [
+        201,
+        14
+      ],
+      "matches_static_projection": true,
+      "preserves_fixed_tip_offsets": true,
+      "initial_equals_first_knot": true,
+      "extended_equals_last_knot": true,
+      "walking_equals_first_knot": true
+    },
+    {
+      "protocol": {
+        "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_align_v3_BI_B_WALL_NOWALL_rgbd_s7364.json",
+        "sha256": "5bf758589ac012641d22fc26a0d80fc9838bb4ce66d0f60fefcf31b289d38f2c"
+      },
+      "path_shape": [
+        201,
+        14
+      ],
+      "matches_static_projection": true,
+      "preserves_fixed_tip_offsets": true,
+      "initial_equals_first_knot": true,
+      "extended_equals_last_knot": true,
+      "walking_equals_first_knot": true
+    }
+  ],
+  "source_code_evidence": [
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/prepare_sim5090_standing_v63.py",
+      "sha256": "d2b8f7b03bac1d7fbbd52e965e5fdc41bcb13d51d39f1f897bd0dc7b5f8e63ba",
+      "line_start": 19,
+      "line_end": 22,
+      "text": "    previous=read(OUT/'standing_protocol_v6_controlled_stance.json');initial=read(OUT/'standing_flexed_initial_v61.json')\n    bank=read(OUT/'foundation_reference_bank_v2.json');kin=ArmKinematics(bank['urdf'])\n    library=read(ROOT/'outputs/round4070_comprehensive_traversability/sim5090_v2/native_calibration01/native_collision_library_5090.json')\n    rootrot=Rotation.from_quat(np.asarray(initial['root_state'])[[4,5,6,3]]).as_matrix()"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/prepare_sim5090_standing_v63.py",
+      "sha256": "d2b8f7b03bac1d7fbbd52e965e5fdc41bcb13d51d39f1f897bd0dc7b5f8e63ba",
+      "line_start": 29,
+      "line_end": 44,
+      "text": "        for h,side in enumerate(('left','right')):\n            names=OFFICIAL_POLICY_JOINT_ORDER[15+7*h:22+7*h]\n            source=np.asarray(previous[which+'_upper_reference'][h*7:7*h+7])\n            bias=np.asarray([actual[n] for n in names])-np.asarray(initial['upper_reference'][h*7:h*7+7])\n            target=np.array([x,.20 if h==0 else -.20,.34])\n            old=kin.pose(side+'_rubber_hand',actual)\n            desiredrot=rootrot@old[:3,:3]\n            # Remove the observed yaw from the reference hand orientation,\n            # retaining its original pitch/roll; no root state is edited.\n            yaw=Rotation.from_matrix(desiredrot).as_euler('xyz')[2]\n            desiredrot=Rotation.from_euler('z',-yaw).as_matrix()@desiredrot\n            def pose(v):\n                q=dict(actual);q.update(zip(names,v+bias));return kin.pose(side+'_rubber_hand',q)\n            def error(v):\n                t=pose(v);p=rootrot@(t[:3,3]+t[:3,:3]@offsets[h]);r=rootrot@t[:3,:3]\n                return np.r_[35*(p-target),.12*Rotation.from_matrix(desiredrot.T@r).as_rotvec(),.1*(v-source),.3*(v[3]-elbow)]"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/prepare_sim5090_standing_v63.py",
+      "sha256": "d2b8f7b03bac1d7fbbd52e965e5fdc41bcb13d51d39f1f897bd0dc7b5f8e63ba",
+      "line_start": 51,
+      "line_end": 55,
+      "text": "    previous.update(schema='SIM5090_STANDING_PROTOCOL_V7_ALIGNED_LOAD_RELEASE',parent_protocol_sha256=sha(OUT/'standing_protocol_v6_controlled_stance.json'),\n        fixed_tip_offsets_m=np.asarray(offsets).tolist(),consistent_initial_height=True,controlled_load_release=True,\n        walking_brake_before_nearfield_gap_m=.24,\n        alignment='Upper FK references compensate recorded yaw/waist and measured tracking bias; predicted feasibility only. No root orientation or height editing.',\n        offline_fit=fits,initial_pose_source_sha256=sha(OUT/'standing_flexed_initial_v61.json'),no_PPO=True)"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/prepare_sim5090_standing_v65.py",
+      "sha256": "9bf61e53feb61454351fe95df5ff8266f9c131dbbc9db6d052741574feed0eac",
+      "line_start": 13,
+      "line_end": 21,
+      "text": "def initialization():\n    source=OUT/'queue/standing_v64_E1_native_tip_empty'\n    result=read(source/'standing_result.json')\n    if result['physical_error'] or not result['program_complete']:\n        raise ValueError('ACTUAL_EMPTY_CALIBRATION_REQUIRED')\n    raw=load_raw(source);z=np.load(source/'standing_trace.npz')\n    i=int(np.argmin(abs(raw['time']-13.5)));root=raw['root'][i,0];step=int(raw['step'][i])\n    if abs(z['time_s'][i]-raw['time'][i])>1.e-8:raise ValueError('UNALIGNED_SOURCE')\n    library_path=OUT.parent/'sim5090_v2/native_calibration01/native_collision_library_5090.json'"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/prepare_sim5090_standing_v65.py",
+      "sha256": "9bf61e53feb61454351fe95df5ff8266f9c131dbbc9db6d052741574feed0eac",
+      "line_start": 38,
+      "line_end": 46,
+      "text": "    path=OUT/'standing_native_tip_initial_v65.json'\n    write(path,dict(schema='SIM5090_RECORDED_STANDING_INITIALIZATION_V1',source_sha256=sources,\n        source_env=0,source_time_s=float(raw['time'][i]),source_physics_step=step,\n        joint_names=read(source/'native_contract.json')['joint_names'],root_state=root.tolist(),\n        q=raw['q'][i,0].tolist(),qdot=raw['qdot'][i,0].tolist(),q_cmd=raw['q_cmd'][i,0].tolist(),\n        upper_reference=raw['upper_ref'][i,0].tolist(),\n        note='Actual safe V64 empty calibration state. Standard x/y curriculum relocation only; no root-z/orientation/velocity editing.',\n        offline_native_envelope_initial_clearance_m=gaps,chosen_stand_off_m=stand,\n        minimum_initial_clearance_m=min(gaps.values()),source_fixed_tip_world_m=z['tip'][i].tolist()))"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/prepare_sim5090_ordinary_reference.py",
+      "sha256": "cd2db1381837d6071e7057bf6e3c6f276b0e3bdead0811f0a679e982055945da",
+      "line_start": 20,
+      "line_end": 30,
+      "text": "p=Path('outputs/round4070_comprehensive_traversability/sim5090_skills_v1');s=json.load(open(p/'standing_native_tip_initial_v65.json'));b=json.load(open(p/'foundation_reference_bank_v2.json'));old=json.load(open(p/'standing_protocol_v8_aligned_native_tip.json'));kin=ArmKinematics(b['urdf']);full=dict(zip(s['joint_names'],s['q']));base=R.from_quat(np.array(s['root_state'])[[4,5,6,3]]).as_matrix();bias=np.array([full[n] for n in N[15:]])-s['upper_reference']\npath=np.zeros((25,14));audit=[]\nfor h,side in enumerate(('left','right')):\n sl=slice(7*h,7*h+7);names=N[15+7*h:22+7*h];offset=np.array(old['fixed_tip_offsets_m'][h]);q=np.array(s['upper_reference'])[sl]\n low=np.maximum(JOINT_POS_LOWER[15+7*h:22+7*h]+.07,[-2.2,-.8,-1.1,-.45,-.85,-1.35,-.75]);high=np.minimum(JOINT_POS_UPPER[15+7*h:22+7*h]-.07,[-.05,.8,1.1,1.85,.85,1.35,.75])\n def fk(v):\n  qq=full.copy();qq.update(zip(names,v+bias[sl]));t=kin.pose(side+'_rubber_hand',qq);return base@(t[:3,3]+t[:3,:3]@offset),base@t[:3,:3]\n for i,a in enumerate(np.linspace(0,1,len(path))):\n  target=np.array([args.initial_forward_m+(.53-args.initial_forward_m)*a,.2 if h==0 else -.2,.34]);ori=R.from_euler('y',-1.1+.8*a).as_matrix();rest=np.array([-.8-.5*a,.3 if h==0 else -.3,0.,.4+.8*a,0.,-.8+.6*a,0.])\n  fun=lambda v:np.r_[25*(fk(v)[0]-target),.35*R.from_matrix(ori.T@fk(v)[1]).as_rotvec(),.08*(v-rest),.03*(v-q)]\n  opt=least_squares(fun,np.clip(q,low+1e-6,high-1e-6),bounds=(low,high),max_nfev=200)"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/run_sim5090_core_research.py",
+      "sha256": "f98db89209a9f69583eb8dbcdcce14a0f2b58e6c347c97fe4f355d122a3ab74d",
+      "line_start": 48,
+      "line_end": 53,
+      "text": "    template=read(BASE/'ordinary_feedback_request_v34.json')['jobs'][1]\n    p=read(BASE/'ordinary_v37_long_center_s7362_protocol.json')\n    # The path itself remains exactly the already successful .05m/s reference.\n    for key in list(p):\n        if 'nudge' in key or 'diagonal' in key:p.pop(key)\n    p.update(schema='SIM5090_CORE_STANDING_V1',core_protocol='CORE_V1',hold_s=.4,advance_budget_s=35.,settle_s=14.,final_settle_s=4.,goal_behind_visible_plane_m=2.0,isolated_stationary_contact=False,max_visual_frames=500,consistent_initial_height=True)"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_ordinary_feedback.py",
+      "sha256": "fe9d02748cc765e3a06721ce46e3bda2a15cf2a590bbac8d19c9769cf112edd1",
+      "line_start": 197,
+      "line_end": 207,
+      "text": "            pos=self.odom.pose[:2,3];yaw=float(np.arctan2(self.odom.pose[1,0],self.odom.pose[0,0]));rot=self.odom.pose[:2,:2]\n            error=self.feedback_target-pos;distance=float(np.linalg.norm(error));vyaw=wrap(self.feedback_yaw-yaw)\n            speed=float(np.linalg.norm(self.filtered_velocity))\n            arrival_tolerance=p.get('side_arrival_tolerance_m',p['arrival_tolerance_m']) if self.feedback_leg=='side' else p['arrival_tolerance_m']\n            boundary=max(arrival_tolerance,speed*speed/(2*p['brake_deceleration_mps2'])+speed*.15+.025)\n            if distance<boundary:\n                self.brake_next='pass' if self.feedback_leg=='side' else 'done'\n                self.transition('normal_brake','ESTIMATED_POSITION_VELOCITY_BRAKING_BOUNDARY')\n                self.feedback_settle=0.;self.stop_window=[]\n            elif t-self.phase_entered>35:self.abort('FEEDBACK_LEG_TIME_BUDGET')\n            else:velocity=feedback_command(error,self.filtered_velocity,vyaw,self.odom.last_yaw_rate,rot,self.previous_feedback,p)"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_ordinary_feedback.py",
+      "sha256": "fe9d02748cc765e3a06721ce46e3bda2a15cf2a590bbac8d19c9769cf112edd1",
+      "line_start": 215,
+      "line_end": 224,
+      "text": "            pose=self.odom.pose;angle=float(np.arctan2(pose[1,0],pose[0,0]))\n            self.stop_window.append((t,pose[0,3],pose[1,3],angle))\n            self.stop_window=[r for r in self.stop_window if r[0]>=t-2.02]\n            span=np.array(self.stop_window)\n            ready=len(span)>=100 and t-self.phase_entered>=2.5 and not walk\n            net=float(np.linalg.norm(span[-1,1:3]-span[0,1:3]))\n            box=float(np.max(np.ptp(span[:,1:3],axis=0)))\n            turn=abs(wrap(span[-1,3]-span[0,3]))\n            settled=ready and net<.06 and box<.10 and turn<.10\n            self.stop_window_records.append(dict(time_s=t,window_s=float(span[-1,0]-span[0,0]),net_own_displacement_m=net,box_span_m=box,yaw_change_rad=turn,settled=bool(settled)))"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_core_probe.py",
+      "sha256": "a186fcd726067eae07d33fa6a8871e702a64aee9b01351e80fe4a3b21fdcdfe0",
+      "line_start": 103,
+      "line_end": 147,
+      "text": "    def begin_precontact_alignment(self):\n        self.core_docking=False\n        self.freeze_navigation_map()\n        self.core_alignment_started=self.elapsed*self.dt\n        self.core_alignment_quiet=0.\n        self.transition('core_precontact_align','RGBD_PLANE_AND_ENCODER_SHOULDER_ALIGNMENT_V3')\n\n    def precontact_alignment_command(self):\n        \"\"\"Existing yaw P/rate control, onboard map + encoders only.\n\n        Alignment quality is a task readiness test, not a motor protection\n        threshold. Actual contact remains independently guarded by the parent.\n        \"\"\"\n        t=self.elapsed*self.dt;p=self.protocol\n        if self.core_navigation_map is None:\n            self.abort('CORE_ALIGNMENT_NO_VISIBLE_PLANE');return self.stationary_command(self.initial_reference.cpu().numpy())\n        from sim5090_ordinary_feedback import wrap\n        poses=self.encoder_poses();torso=poses['torso_link'][:3,:3]\n        shoulder_yaw=float(np.arctan2(torso[1,0],torso[0,0]))\n        own_yaw=float(np.arctan2(self.odom.pose[1,0],self.odom.pose[0,0]))\n        normal=np.asarray(self.core_navigation_map['normal']);target=float(np.arctan2(-normal[1],-normal[0]))\n        error=wrap(target-own_yaw-shoulder_yaw)\n        rate=float(self.odom.last_yaw_rate)\n        desired=float(np.clip(p['yaw_kp']*error-p['yaw_rate_kd']*rate,-.15,.15))\n        active=self.phase=='core_precontact_align'\n        if active:\n            self.core_alignment_quiet=self.core_alignment_quiet+.02 if abs(error)<.018 and abs(rate)<.045 else 0.\n            if self.core_alignment_quiet>=.5:\n                self.transition('core_alignment_settle','LEGAL_SHOULDER_HEADING_ALIGNED_STOP_AND_RECHECK');desired=0.;active=False\n        else:\n            desired=0.\n            if t-self.phase_entered>=2.5:\n                if abs(error)<=.035:\n                    write(self.args.run_root/'precontact_alignment.json',dict(revision='RGBD_MIRROR_ALIGNMENT_V3',rows=self.core_alignment_rows,completed=True,final_legal_yaw_error_rad=error,truth_used_for_control=False,quality_not_a_physical_hard_guard=True))\n                    self.core_docked=True;self.start_motion();return self.standing_commands()\n                self.core_alignment_quiet=0.;self.transition('core_precontact_align','RECHECK_HEADING_DRIFT_BEFORE_CONTACT');active=True\n        if t-self.core_alignment_started>25.:\n            self.abort('CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT');active=False;desired=0.\n        self.core_yaw_command+=float(np.clip(desired-self.core_yaw_command,-.025,.025))\n        self.stationary_command(self.initial_reference.cpu().numpy())\n        self.command[0,2]=self.core_yaw_command;self.last_command=self.command.clone()\n        self.walk[:]=float(active or abs(self.core_yaw_command)>.001)\n        self.heights+=((.75 if bool(self.walk[0]) else self.args.height)-self.heights).clamp(-.0004,.0004)\n        self.core_phase='PRECONTACT_ALIGNMENT'\n        self.core_alignment_rows.append(dict(time_s=t,phase=self.phase,heading_error_rad=error,own_yaw_rad=own_yaw,shoulder_body_yaw_rad=shoulder_yaw,plane_heading_odom_rad=target,yaw_rate_rad_s=rate,yaw_command_rad_s=self.core_yaw_command,walk_binary=int(self.walk[0])))"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_core_probe.py",
+      "sha256": "a186fcd726067eae07d33fa6a8871e702a64aee9b01351e80fe4a3b21fdcdfe0",
+      "line_start": 160,
+      "line_end": 167,
+      "text": "                elif t>23:self.abort('CORE_FAR_RGBD_MAP_UNAVAILABLE')\n        if self.phase=='core_dock_settle':\n            if t-self.phase_entered>=6.:\n                if p.get('core_alignment_revision')=='RGBD_MIRROR_ALIGNMENT_V3':self.begin_precontact_alignment()\n                else:self.core_docked=True;self.start_motion()\n            else:return self.stationary_command(self.initial_reference.cpu().numpy())\n        if self.phase in ('core_precontact_align','core_alignment_settle'):\n            return self.precontact_alignment_command()"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_standing_probe.py",
+      "sha256": "021c396a5522b0862f178d49a1d81afab7efef3a3c116923ecd64030b3f99d6a",
+      "line_start": 134,
+      "line_end": 147,
+      "text": "                gap_each_native_body_m=gaps,barrier_front_m=barrier_front,\n                source_initialization_sha256=sha(self.args.initial_pose),scope='Controlled initialization audit only'))\n        self.initial_reference=self.torch.tensor(self.protocol['initial_upper_reference'],device=self.device)\n        self.end_reference=self.torch.tensor(self.protocol['extended_upper_reference'],device=self.device)\n        lib=read(ROOT/'outputs/round4070_comprehensive_traversability/sim5090_v2/native_calibration01/native_collision_library_5090.json')\n        self.hand_vertices=[np.asarray(next(p for p in lib['parts'] if p['body_name']==s+'_rubber_hand')['vertices_body_m']) for s in ('left','right')]\n        self.tip_offsets=[]\n        from lift_curtain.control.falcon_contract import OFFICIAL_POLICY_JOINT_ORDER\n        for h,side in enumerate(('left','right')):\n            t=self.kinematics.pose(side+'_rubber_hand',dict(zip(OFFICIAL_POLICY_JOINT_ORDER[15+7*h:22+7*h],self.initial_reference[7*h:7*h+7].cpu().numpy())))\n            self.tip_offsets.append(self.hand_vertices[h][np.argmax((self.hand_vertices[h]@t[:3,:3].T)[:,0])])\n        self.tip_offsets=self.torch.tensor(np.asarray(self.tip_offsets),device=self.device,dtype=self.upper.dtype)\n        if 'fixed_tip_offsets_m' in self.protocol:\n            self.tip_offsets=self.torch.tensor(self.protocol['fixed_tip_offsets_m'],device=self.device,dtype=self.upper.dtype)"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/lift_curtain/perception/rgbd_skill_targets.py",
+      "sha256": "5a87700bea03a554589a8de3ab60205ee5c30f1952c155a1c0f081ba645227d9",
+      "line_start": 409,
+      "line_end": 418,
+      "text": "class ProprioceptiveOdometry:\n    \"\"\"Planar stationary-foot FK + IMU yaw integration, without world pose.\n\n    Lowest-foot support is an estimate, not contact truth. Slip and simultaneous\n    foot motion cause drift; a growing uncertainty eventually stops guidance.\n    \"\"\"\n    def __init__(self):\n        self.pose = np.eye(4)\n        self.previous_feet = None\n        self.uncertainty_m = .005"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_feedback_odometry.py",
+      "sha256": "b4e0c71d2452f5b819960a71606a201e27c86288e227e44d5b5c758897e9f3a6",
+      "line_start": 6,
+      "line_end": 17,
+      "text": "class GravityAlignedFootOdometry(FootConstrainedOdometry):\n    def update_proprioception(self,foot_poses,gyro,gravity,command,dt):\n        # FK positions are in the rotating pelvis frame. Parent translation\n        # integration assumes a gravity-aligned frame; yaw alone cannot remove\n        # roll/pitch-induced foot displacement when the robot balances/walks.\n        g=np.asarray(gravity);roll=np.arctan2(-g[1],-g[2]);pitch=np.arcsin(np.clip(g[0],-1,1))\n        tilt=Rotation.from_euler('xyz',[roll,pitch,0.]).as_matrix()\n        aligned=np.asarray(foot_poses).copy()\n        aligned[:,:3,:3]=tilt@aligned[:,:3,:3]\n        aligned[:,:3,3]=aligned[:,:3,3]@tilt.T\n        return super().update_proprioception(aligned,gyro,gravity,command,dt)"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/audit_sim5090_ordinary_navigation.py",
+      "sha256": "9f9dcc5de5476814919db40eb5022c5b6b2cd3ed4d87aae3ed7c377ac3fde94f",
+      "line_start": 43,
+      "line_end": 54,
+      "text": "    rows=[];mirror=np.diag([-1.,-1.,1.])\n    for run,result,config in candidates:\n        library=bind_library(run,LIB)\n        parts=[dict(p,geometry=g) for p,g in prepared_parts(library) if 'rubber_hand' not in p['body_name']]\n        expected=sorted(set(p['body_index'] for p in parts))\n        with np.load(run/'standing_trace.npz') as z:\n            use=(z['time_s']>=13)&(z['time_s']<14)\n            minima=[];witnesses=[];evidence=[];knee_gaps=[];core_gaps=[]\n            for i in np.flatnonzero(use)[::20]:\n                pos=z['body_pos'][i]@mirror.T\n                rotation=mirror@Rotation.from_quat(z['body_quat'][i][:,[1,2,3,0]]).as_matrix()\n                quat=Rotation.from_matrix(rotation).as_quat()[:,[3,0,1,2]]"
+    }
+  ],
+  "source_manifest": [
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/lift_curtain/perception/rgbd_skill_targets.py",
+      "sha256": "5a87700bea03a554589a8de3ab60205ee5c30f1952c155a1c0f081ba645227d9"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_align_v3_BI_A03_EMPTY_CONTROL_controlled_s7364.json",
+      "sha256": "59ff57cded7bceef4b487d5039918ced324b44d934f6581ebd13d7b07fd006db"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_align_v3_BI_B_WALL_NOWALL_rgbd_s7364.json",
+      "sha256": "5bf758589ac012641d22fc26a0d80fc9838bb4ce66d0f60fefcf31b289d38f2c"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_recovery_v2_recovery_matched_train_001_BI_B_WALL_06CM_probe_s7364.json",
+      "sha256": "81583fda42c4a9d736cd195dcdbf61c3454d72a67f4e3e7aa103d43cf43cd84e"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/foundation_reference_bank_v2.json",
+      "sha256": "f2b91c10e9dfce70a9bf7e2bf3650b40eade9d55ba0087289b9dec88bda19325"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_recovery_v2_recovery_matched_train_001_BI_B_WALL_06CM_probe_s7364/core_navigation_map.json",
+      "sha256": "df1319b876f213aa94b15ae0c0bc74172313ee603629fd8b9759dfabf44bcc31"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_recovery_v2_recovery_matched_train_001_BI_B_WALL_06CM_probe_s7364/legal_proprio_200hz/chunk_00014.npz",
+      "sha256": "ab6a4d2ed13a7ea68bf8c841bcc2de474b8c12bb2f65e258dbcdcd90ee4f3297"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_recovery_v2_recovery_matched_train_001_BI_B_WALL_06CM_probe_s7364/run_config.json",
+      "sha256": "3d0d184c9b109f2e8c4f7e5df37ceae078911e3c894ba3434939bbee94b46b4b"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_v37_long_center_s7362_protocol.json",
+      "sha256": "9572af52f3a426e56acaca97aaca663e84aa35d547bfd119839132f942f0c944"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/queue/standing_v64_E1_native_tip_empty/standing_result.json",
+      "sha256": "65a7ff9044245562b7b879dbc11ab119e52552fd0ec5204365916301fa41b207"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/standing_native_tip_initial_v65.json",
+      "sha256": "f3775d12dab64a8a121eda46af6fd97805c3a7446c73761950609decb3781d2c"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/standing_protocol_v8_aligned_native_tip.json",
+      "sha256": "cbf75f4e6156e5b8060ed124ba229cf901edff6fe7668eaf4fc5dd26e290ad0b"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/native_calibration01/native_collision_library_5090.json",
+      "sha256": "8baeec922acf936d16ece36d3a931788c976aa39a294b96d4cbe0518ce75bcd9"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/ALIGNMENT_AUDIT_V1.json",
+      "sha256": "d4511add61403bed14baa0b5b81eac6755763112d41fc5918710e7ba6a1d9c7f"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/audit_sim5090_ordinary_navigation.py",
+      "sha256": "9f9dcc5de5476814919db40eb5022c5b6b2cd3ed4d87aae3ed7c377ac3fde94f"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/prepare_sim5090_ordinary_reference.py",
+      "sha256": "cd2db1381837d6071e7057bf6e3c6f276b0e3bdead0811f0a679e982055945da"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/prepare_sim5090_standing_v63.py",
+      "sha256": "d2b8f7b03bac1d7fbbd52e965e5fdc41bcb13d51d39f1f897bd0dc7b5f8e63ba"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/prepare_sim5090_standing_v65.py",
+      "sha256": "9bf61e53feb61454351fe95df5ff8266f9c131dbbc9db6d052741574feed0eac"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/run_sim5090_core_research.py",
+      "sha256": "f98db89209a9f69583eb8dbcdcce14a0f2b58e6c347c97fe4f355d122a3ab74d"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_core_probe.py",
+      "sha256": "a186fcd726067eae07d33fa6a8871e702a64aee9b01351e80fe4a3b21fdcdfe0"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_feedback_odometry.py",
+      "sha256": "b4e0c71d2452f5b819960a71606a201e27c86288e227e44d5b5c758897e9f3a6"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_ordinary_feedback.py",
+      "sha256": "fe9d02748cc765e3a06721ce46e3bda2a15cf2a590bbac8d19c9769cf112edd1"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_standing_probe.py",
+      "sha256": "021c396a5522b0862f178d49a1d81afab7efef3a3c116923ecd64030b3f99d6a"
+    },
+    {
+      "path": "/home/ivy/robotics/FALCON-original/humanoidverse/data/robots/g1/g1_29dof_fakehand.urdf",
+      "sha256": "3a561056e659cdcaaadeee6e650c2cff7ad0a11f27a43c3909c98ccb31e06a1a"
+    }
+  ]
+}

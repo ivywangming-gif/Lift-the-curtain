@@ -24,6 +24,11 @@ def render(args, app):
     ordinary = read(args.source/'ordinary_skill_result.json') if (args.source/'ordinary_skill_result.json').exists() else None
     ordinary_commands=read(args.source/'ordinary_commands.json')['rows'] if ordinary is not None else []
     control_protocol=read(config['standing_protocol']) if ordinary is not None else {}
+    alignment_trace=None
+    alignment_path=ROOT/'outputs/round4070_comprehensive_traversability/sim5090_core_v1/alignment_audit_traces'/(args.source.name+'.json')
+    if getattr(args,'alignment_diagnostic',False):
+        if not alignment_path.exists():raise ValueError('ACTUAL_ALIGNMENT_TRACE_REQUIRED')
+        alignment_trace=read(alignment_path)
     feedback=read(args.source/'feedback_navigation.json') if (args.source/'feedback_navigation.json').exists() else {}
     vision=read(args.source/'standing_rgbd_result.json')['records'] if (args.source/'standing_rgbd_result.json').exists() else []
     vision=[v for v in vision if v.get('evidence')]
@@ -133,6 +138,9 @@ def render(args, app):
                 # camera hiding the manipulating hand behind the fabric.
                 goals['front']=(root+[1.05,-1.6,1.65],root+[.25,0.,.20])
                 goals['hands']=(root+[.18,-.10,1.65],root+[.34,0.,.30])
+            if alignment_trace is not None:
+                goals['front']=(root+[.35,-.12,2.45],root+[.28,0.,.12])
+                goals['hands']=(root+[.02,-1.10,.85],root+[.40,0.,.32])
             for name, (eye, target) in goals.items():
                 cameras[name][0].Set(Gf.Matrix4d().SetLookAt(
                     Gf.Vec3d(*eye), Gf.Vec3d(*target), Gf.Vec3d(0, 0, 1)).GetInverse())
@@ -176,8 +184,10 @@ def render(args, app):
                             began=next((v['time_s'] for v in ordinary_commands if v['phase']=='nudge'),float('inf'))
                             display_picture=annotate_nudge(picture,saved_frame,saved_command,actual_map,nudge_plan if record['simulation_time_s']>=began else None)
                     canvas[650:920,1420:1900]=cv2.resize(display_picture,(480,270))
-                    cv2.putText(canvas,f'ACTUAL RGB-D t={record["simulation_time_s"]:.2f}s',
-                        (1420,645),cv2.FONT_HERSHEY_SIMPLEX,.6,(255,255,255),2)
+                    rgbd_label=f'ACTUAL RGB-D t={record["simulation_time_s"]:.2f}s'
+                    if alignment_trace is not None and t-record['simulation_time_s']>.5:rgbd_label=f'LAST RGB-D KEYFRAME t={record["simulation_time_s"]:.2f}s (HELD)'
+                    cv2.putText(canvas,rgbd_label,
+                        (1420,645),cv2.FONT_HERSHEY_SIMPLEX,.43 if alignment_trace is not None else .6,(255,255,255),2)
             if np.mean(canvas[::8, ::8].max(2) <= 2) > .98:
                 black += 1
             lateral_end=float(config['episode_s'])-4 if config.get('goal_feedback') else 38.
@@ -281,21 +291,44 @@ def render(args, app):
                             alert=read(trigger)
                             text.append(f'POST-RUN node-speed ALERT: {alert["node_speed_mps"]:.3f}m/s > legacy5; t={alert["time_s"]:.3f}s')
                             text.append(f'Edge stretch={alert["neighbor_stretch"]:.3f}/3; attachment={1000*max(alert["attachment_drift_m"]):.3f}mm/20')
-                        cv2.putText(canvas,'OBLIQUE FULL BODY',(1420,45),cv2.FONT_HERSHEY_SIMPLEX,.52,(255,255,255),2)
-                        cv2.putText(canvas,'HAND / CLOTH INTERACTION',(1420,335),cv2.FONT_HERSHEY_SIMPLEX,.52,(255,255,255),2)
+                        if alignment_trace is None:
+                            cv2.putText(canvas,'OBLIQUE FULL BODY',(1420,45),cv2.FONT_HERSHEY_SIMPLEX,.52,(255,255,255),2)
+                            cv2.putText(canvas,'HAND / CLOTH INTERACTION',(1420,335),cv2.FONT_HERSHEY_SIMPLEX,.52,(255,255,255),2)
                 else:text.append('POST-RUN OUTCOME: '+str(standing_result.get('physical_error') or standing_result.get('technical_incomplete_reason') or ('motion program complete; verify actual retreat' if standing_result['program_complete'] else 'incomplete')))
+            if alignment_trace is not None:
+                ai=int(np.argmin(abs(np.asarray(alignment_trace['time_s'])-t)))
+                if abs(alignment_trace['time_s'][ai]-t)>1e-7:raise ValueError('OVERLAY_MUST_MATCH_NATIVE_PHYSICS_TIME')
+                ad=np.asarray(alignment_trace['depth_m'][ai])*100;av=np.asarray(alignment_trace['velocity_mps'][ai])[:,0]
+                text=[f'PRECONTACT ALIGNMENT AUDIT | t={t:.2f}s | {phase}',
+                      'EPISODE: '+args.source.name,
+                      'ORIGINAL FALCON | NO TRAVERSABILITY MODEL | same recorded robot + cloth',
+                      '10 Hz native state replay; no temporal interpolation / no new physics',
+                      'Protocol: '+control_protocol.get('core_alignment_revision','BEFORE REPAIR / RGBD V2'),
+                      f'Actual fixed-tip depth L/R: {ad[0]:+.2f} / {ad[1]:+.2f} cm',
+                      f'Initial L-R depth: {100*alignment_trace["initial_lr_difference_m"]:+.2f} cm',
+                      f'Offline body yaw vs original plane: {alignment_trace["yaw_deg"][ai]:+.2f} deg',
+                      f'World fixed-tip velocity L/R: {av[0]:+.3f} / {av[1]:+.3f} m/s',
+                      standing_line or '',
+                      'FIRST CLOTH CONTACT: no exact callback; proximity/response evidence only',
+                      ('POST-RUN TECHNICAL STOP: '+str(error)) if error else 'POST-RUN: '+str(ordinary.get('phase'))+' / full return='+str(ordinary.get('acceptance',{}).get('full_return'))]
+                if getattr(args,'segment_label',None):text.insert(1,args.segment_label)
+                for caption,where in [('OVERHEAD: HEADING / BOTH HANDS',(1420,45)),('FREE-SPACE SIDE: HAND / CLOTH',(1420,335))]:
+                    cv2.putText(canvas,caption,where,cv2.FONT_HERSHEY_SIMPLEX,.47,(0,0,0),3,cv2.LINE_AA)
+                    cv2.putText(canvas,caption,where,cv2.FONT_HERSHEY_SIMPLEX,.47,(255,255,255),1,cv2.LINE_AA)
             import textwrap
             wrapped=[line for message in text for line in textwrap.wrap(message,width=90)]
             for j, message in enumerate(wrapped):
                 pos=(25,35+26*j)
                 cv2.putText(canvas,message,pos,cv2.FONT_HERSHEY_SIMPLEX,.55,(0,0,0),3,cv2.LINE_AA)
                 cv2.putText(canvas,message,pos,cv2.FONT_HERSHEY_SIMPLEX,.55,(255,255,255),1,cv2.LINE_AA)
+            qa_phase=phase.lower()
+            if qa_phase=='extend' and ordinary_commands and np.max(command.get('alpha',0))>.5:qa_phase='extend_mid'
             if (frame_index == 0 or frame_index == len(selected)-1 or
-                    (phase in ('HOLD','NORMAL_SIDE_MOVE','NORMAL_PASS_ADVANCE') and phase not in qa_phases)):
+                    (qa_phase in ('extend','extend_mid','hold','retract','normal_side_move','normal_pass_advance') and qa_phase not in qa_phases)):
                 qa_path=args.output.with_name(args.output.stem+f'_qa_{frame_index:04d}.jpg')
                 if not cv2.imwrite(str(qa_path),canvas):raise RuntimeError('VIDEO_QA_IMAGE_WRITE_FAILED')
                 qa_frames.append(dict(path=str(qa_path),frame=frame_index,simulation_time_s=t,phase=phase))
-                qa_phases.add(phase)
+                qa_phases.add(qa_phase)
             writer.write(canvas)
             written += 1
             if frame_index % 50 == 0:
@@ -335,6 +368,9 @@ def render(args, app):
             actual_skill_acceptance=ordinary.get('acceptance'),technical_stop=ordinary.get('physical_error') or ordinary.get('technical_error') or next((f.get('technical_failure') for f in ordinary.get('failures',[]) if f.get('technical_failure')),None),
             controlled_initial_stance=config.get('ordinary_test') in ('reach','pass'),
             source_standing_trace_sha256=sha(args.source/'standing_trace.npz'),renderer_sha256=sha(Path(__file__)))
+        write(args.output.with_suffix('.json'),evidence)
+    if alignment_trace is not None:
+        evidence=read(args.output.with_suffix('.json'));evidence.update(alignment_audit_trace_sha256=sha(alignment_path),overhead_heading_diagnostic_view=True,contact_overlay='No exact cloth callback claimed; raw proximity and response remain in audit')
         write(args.output.with_suffix('.json'),evidence)
     if cloth_states is not None:
         evidence=read(args.output.with_suffix('.json'))
@@ -379,6 +415,7 @@ if __name__ == '__main__':
     p.add_argument('--start-s', type=float, default=0)
     p.add_argument('--end-s', type=float, default=42)
     p.add_argument('--wall-limit-s', type=float, default=900)
+    p.add_argument('--alignment-diagnostic',action='store_true')
     a=p.parse_args();a.output=a.output.resolve()
     if not a.source and not a.sequence_json:p.error('--source or --sequence-json required')
     if a.source:a.source=a.source.resolve()

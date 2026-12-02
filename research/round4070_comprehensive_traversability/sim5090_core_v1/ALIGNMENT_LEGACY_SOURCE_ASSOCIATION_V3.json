@@ -1,0 +1,125 @@
+{
+  "utc": "2026-12-02T17:01:45.503484+00:00",
+  "scope": "136 legacy-protocol source histories, not 136 independent labelled episodes",
+  "groups": {
+    "existing_label_group": {
+      "B": {
+        "n": 54,
+        "median_lr_cm": -11.521654378573476,
+        "right_ahead_gt2cm": 54
+      },
+      "P": {
+        "n": 10,
+        "median_lr_cm": -11.623479051342759,
+        "right_ahead_gt2cm": 10
+      },
+      "U_OR_UNLABELLED": {
+        "n": 72,
+        "median_lr_cm": -11.68090018237039,
+        "right_ahead_gt2cm": 72
+      }
+    },
+    "existing_positive_candidate": {
+      "left": {
+        "n": 2,
+        "median_lr_cm": -11.359561040450677,
+        "right_ahead_gt2cm": 2
+      },
+      "none": {
+        "n": 126,
+        "median_lr_cm": -11.640965698681732,
+        "right_ahead_gt2cm": 126
+      },
+      "right": {
+        "n": 8,
+        "median_lr_cm": -11.6423936838555,
+        "right_ahead_gt2cm": 8
+      }
+    },
+    "split": {
+      "calibration": {
+        "n": 22,
+        "median_lr_cm": -11.67853243070347,
+        "right_ahead_gt2cm": 22
+      },
+      "confirmation": {
+        "n": 16,
+        "median_lr_cm": -11.522185462769862,
+        "right_ahead_gt2cm": 16
+      },
+      "test": {
+        "n": 17,
+        "median_lr_cm": -11.607543826305399,
+        "right_ahead_gt2cm": 17
+      },
+      "train": {
+        "n": 50,
+        "median_lr_cm": -11.691645846185072,
+        "right_ahead_gt2cm": 50
+      },
+      "validation": {
+        "n": 31,
+        "median_lr_cm": -11.567155153602638,
+        "right_ahead_gt2cm": 31
+      }
+    },
+    "scene_id": {
+      "BI_A01_BASIC_CLOTH": {
+        "n": 1,
+        "median_lr_cm": -11.539085420582474,
+        "right_ahead_gt2cm": 1
+      },
+      "BI_B_WALL_02CM": {
+        "n": 1,
+        "median_lr_cm": -12.177952404594183,
+        "right_ahead_gt2cm": 1
+      },
+      "BI_B_WALL_04CM": {
+        "n": 10,
+        "median_lr_cm": -11.686235646702814,
+        "right_ahead_gt2cm": 10
+      },
+      "BI_B_WALL_06CM": {
+        "n": 51,
+        "median_lr_cm": -11.510095623028215,
+        "right_ahead_gt2cm": 51
+      },
+      "BI_B_WALL_NOWALL": {
+        "n": 67,
+        "median_lr_cm": -11.64503037011394,
+        "right_ahead_gt2cm": 67
+      },
+      "BI_C_FOUR_CORNERS": {
+        "n": 1,
+        "median_lr_cm": -11.730283608527014,
+        "right_ahead_gt2cm": 1
+      },
+      "BI_C_LEFT_BOTTOM_CORNER": {
+        "n": 1,
+        "median_lr_cm": -11.837997058359262,
+        "right_ahead_gt2cm": 1
+      },
+      "BI_C_RIGHT_BOTTOM_CORNER": {
+        "n": 1,
+        "median_lr_cm": -12.09569579717914,
+        "right_ahead_gt2cm": 1
+      },
+      "BI_C_THREE_MISSING_BOTTOM_LEFT": {
+        "n": 1,
+        "median_lr_cm": -11.748667088889341,
+        "right_ahead_gt2cm": 1
+      },
+      "BI_C_THREE_MISSING_BOTTOM_RIGHT": {
+        "n": 1,
+        "median_lr_cm": -11.394472238885733,
+        "right_ahead_gt2cm": 1
+      },
+      "BI_F_TOP_RAIL": {
+        "n": 1,
+        "median_lr_cm": -12.09787789998471,
+        "right_ahead_gt2cm": 1
+      }
+    }
+  },
+  "causal_claim": false
+}

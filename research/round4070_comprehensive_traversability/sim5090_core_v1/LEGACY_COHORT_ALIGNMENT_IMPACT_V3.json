@@ -1,0 +1,1107 @@
+{
+  "summary": {
+    "complete_episodes": 61,
+    "partial_episodes": 7,
+    "complete_formal_eligible": 57,
+    "physical_groups": 39,
+    "by_split": {
+      "train": 28,
+      "validation": 15,
+      "calibration": 10,
+      "test": 8
+    },
+    "audited_native_steps": 1345206,
+    "complete_with_right_ahead_source": 59
+  },
+  "rows": [
+    {
+      "episode_id": "core_core_draw002_rgbdv2_BI_B_WALL_04CM_7362_rigid_probe",
+      "split": "train",
+      "scene_id": "BI_B_WALL_04CM",
+      "group": "139ca9154839d3b4",
+      "matched_family": "core_draw002_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.10452992122644367
+    },
+    {
+      "episode_id": "core_core_draw002_rgbdv2_BI_B_WALL_06CM_7362_rigid_probe",
+      "split": "train",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "ac01893fc3bc3c70",
+      "matched_family": "core_draw002_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.1131786672638852
+    },
+    {
+      "episode_id": "core_core_draw002_rgbdv2_BI_B_WALL_NOWALL_7362_left_reference",
+      "split": "train",
+      "scene_id": "BI_B_WALL_NOWALL",
+      "group": "4b733473c7cb215e",
+      "matched_family": "core_draw002_rgbdv2",
+      "labels": {
+        "left": 1,
+        "right": -1
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11011249398798312
+    },
+    {
+      "episode_id": "core_core_draw002_rgbdv2_BI_B_WALL_NOWALL_7362_right_reference",
+      "split": "train",
+      "scene_id": "BI_B_WALL_NOWALL",
+      "group": "4b733473c7cb215e",
+      "matched_family": "core_draw002_rgbdv2",
+      "labels": {
+        "left": -1,
+        "right": 1
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.12012094784723565
+    },
+    {
+      "episode_id": "core_core_draw002_rgbdv2_BI_B_WALL_04CM_7363_rigid_probe",
+      "split": "train",
+      "scene_id": "BI_B_WALL_04CM",
+      "group": "139ca9154839d3b4",
+      "matched_family": "core_draw002_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11554793104896466
+    },
+    {
+      "episode_id": "core_core_draw002_rgbdv2_BI_B_WALL_06CM_7363_rigid_probe",
+      "split": "train",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "ac01893fc3bc3c70",
+      "matched_family": "core_draw002_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11947865023107351
+    },
+    {
+      "episode_id": "core_core_draw002_rgbdv2_BI_B_WALL_NOWALL_7363_right_reference",
+      "split": "train",
+      "scene_id": "BI_B_WALL_NOWALL",
+      "group": "4b733473c7cb215e",
+      "matched_family": "core_draw002_rgbdv2",
+      "labels": {
+        "left": -1,
+        "right": 1
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11745701947128528
+    },
+    {
+      "episode_id": "core_core_draw003_rgbdv2_BI_B_WALL_04CM_7362_rigid_probe",
+      "split": "train",
+      "scene_id": "BI_B_WALL_04CM",
+      "group": "62d1110d680f99d2",
+      "matched_family": "core_draw003_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11696981310517496
+    },
+    {
+      "episode_id": "core_core_draw003_rgbdv2_BI_B_WALL_06CM_7362_rigid_probe",
+      "split": "train",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "0b775ea4f07a5f71",
+      "matched_family": "core_draw003_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.1078966538885312
+    },
+    {
+      "episode_id": "core_core_draw003_rgbdv2_BI_B_WALL_NOWALL_7362_right_reference",
+      "split": "train",
+      "scene_id": "BI_B_WALL_NOWALL",
+      "group": "4b2c681045b2d750",
+      "matched_family": "core_draw003_rgbdv2",
+      "labels": {
+        "left": -1,
+        "right": 1
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.12080377472859749
+    },
+    {
+      "episode_id": "core_core_draw003_rgbdv2_BI_B_WALL_04CM_7363_rigid_probe",
+      "split": "train",
+      "scene_id": "BI_B_WALL_04CM",
+      "group": "62d1110d680f99d2",
+      "matched_family": "core_draw003_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.12122249717705347
+    },
+    {
+      "episode_id": "core_core_draw003_rgbdv2_BI_B_WALL_06CM_7363_rigid_probe",
+      "split": "train",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "0b775ea4f07a5f71",
+      "matched_family": "core_draw003_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.1261276424247994
+    },
+    {
+      "episode_id": "core_core_draw004_rgbdv2_BI_B_WALL_04CM_7362_rigid_probe",
+      "split": "validation",
+      "scene_id": "BI_B_WALL_04CM",
+      "group": "779c45184401772c",
+      "matched_family": "core_draw004_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.115366194047404
+    },
+    {
+      "episode_id": "core_core_draw004_rgbdv2_BI_B_WALL_06CM_7362_rigid_probe",
+      "split": "validation",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "a2aff6e5638174d6",
+      "matched_family": "core_draw004_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11676840541400213
+    },
+    {
+      "episode_id": "core_core_draw004_rgbdv2_BI_B_WALL_04CM_7363_rigid_probe",
+      "split": "validation",
+      "scene_id": "BI_B_WALL_04CM",
+      "group": "779c45184401772c",
+      "matched_family": "core_draw004_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11991993883437141
+    },
+    {
+      "episode_id": "core_core_draw004_rgbdv2_BI_B_WALL_06CM_7363_rigid_probe",
+      "split": "validation",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "a2aff6e5638174d6",
+      "matched_family": "core_draw004_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.12366049657624717
+    },
+    {
+      "episode_id": "core_core_draw005_rgbdv2_BI_B_WALL_06CM_7362_rigid_probe",
+      "split": "validation",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "65a1c05dd47d61dd",
+      "matched_family": "core_draw005_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.1170243637350663
+    },
+    {
+      "episode_id": "core_core_draw006_rgbdv2_BI_B_WALL_06CM_7362_rigid_probe",
+      "split": "calibration",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "654596ecbc087c49",
+      "matched_family": "core_draw006_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11333749031347096
+    },
+    {
+      "episode_id": "core_core_draw006_rgbdv2_BI_B_WALL_06CM_7363_rigid_probe",
+      "split": "calibration",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "654596ecbc087c49",
+      "matched_family": "core_draw006_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.12266377470174272
+    },
+    {
+      "episode_id": "core_core_draw007_rgbdv2_BI_B_WALL_06CM_7363_rigid_probe",
+      "split": "calibration",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "f11f18632b7e5d12",
+      "matched_family": "core_draw007_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.1137884364824639
+    },
+    {
+      "episode_id": "core_core_draw008_rgbdv2_BI_B_WALL_06CM_7362_rigid_probe",
+      "split": "test",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "6dfc58121633d99a",
+      "matched_family": "core_draw008_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.116075438263054
+    },
+    {
+      "episode_id": "core_core_draw009_rgbdv2_BI_B_WALL_06CM_7362_rigid_probe",
+      "split": "test",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "d14fda11b21c4c57",
+      "matched_family": "core_draw009_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.10011031896483746
+    },
+    {
+      "episode_id": "core_core_draw009_rgbdv2_BI_B_WALL_06CM_7363_rigid_probe",
+      "split": "test",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "d14fda11b21c4c57",
+      "matched_family": "core_draw009_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.10560115902620182
+    },
+    {
+      "episode_id": "core_core_draw012_rgbdv2_BI_B_WALL_06CM_7363_rigid_probe",
+      "split": "train",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "a101aad18e2f5fc6",
+      "matched_family": "core_draw012_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11991034892358893
+    },
+    {
+      "episode_id": "core_core_draw013_rgbdv2_BI_B_WALL_06CM_7362_rigid_probe",
+      "split": "train",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "acbf249a00a341be",
+      "matched_family": "core_draw013_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11268769255347222
+    },
+    {
+      "episode_id": "core_core_draw013_rgbdv2_BI_B_WALL_06CM_7363_rigid_probe",
+      "split": "train",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "acbf249a00a341be",
+      "matched_family": "core_draw013_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11383176121908867
+    },
+    {
+      "episode_id": "core_core_draw014_rgbdv2_BI_B_WALL_06CM_7362_rigid_probe",
+      "split": "validation",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "2321a6d0d6553a86",
+      "matched_family": "core_draw014_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.10968130774444029
+    },
+    {
+      "episode_id": "core_core_draw014_rgbdv2_BI_B_WALL_06CM_7363_rigid_probe",
+      "split": "validation",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "2321a6d0d6553a86",
+      "matched_family": "core_draw014_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.10818375053028034
+    },
+    {
+      "episode_id": "core_core_draw015_rgbdv2_BI_B_WALL_06CM_7362_rigid_probe",
+      "split": "validation",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "2fa88f762c7d135b",
+      "matched_family": "core_draw015_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11567155153602637
+    },
+    {
+      "episode_id": "core_core_draw015_rgbdv2_BI_B_WALL_06CM_7363_rigid_probe",
+      "split": "validation",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "2fa88f762c7d135b",
+      "matched_family": "core_draw015_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11737496133142183
+    },
+    {
+      "episode_id": "core_core_draw016_rgbdv2_BI_B_WALL_06CM_7362_rigid_probe",
+      "split": "calibration",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "a653889e41eb82f8",
+      "matched_family": "core_draw016_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.1211339206153943
+    },
+    {
+      "episode_id": "core_core_draw016_rgbdv2_BI_B_WALL_06CM_7363_rigid_probe",
+      "split": "calibration",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "a653889e41eb82f8",
+      "matched_family": "core_draw016_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11177648525556338
+    },
+    {
+      "episode_id": "core_core_draw017_rgbdv2_BI_B_WALL_06CM_7362_rigid_probe",
+      "split": "calibration",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "1676420840999387",
+      "matched_family": "core_draw017_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11668330644163699
+    },
+    {
+      "episode_id": "core_core_draw017_rgbdv2_BI_B_WALL_06CM_7363_rigid_probe",
+      "split": "calibration",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "1676420840999387",
+      "matched_family": "core_draw017_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11806841173100457
+    },
+    {
+      "episode_id": "core_core_draw018_rgbdv2_BI_B_WALL_06CM_7362_rigid_probe",
+      "split": "test",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "4c42e170e2521781",
+      "matched_family": "core_draw018_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11765565666856037
+    },
+    {
+      "episode_id": "core_core_draw018_rgbdv2_BI_B_WALL_06CM_7363_rigid_probe",
+      "split": "test",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "4c42e170e2521781",
+      "matched_family": "core_draw018_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11651950914656634
+    },
+    {
+      "episode_id": "core_core_draw019_rgbdv2_BI_B_WALL_06CM_7362_rigid_probe",
+      "split": "test",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "3f3d5d7c05193426",
+      "matched_family": "core_draw019_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.10388401798876645
+    },
+    {
+      "episode_id": "core_core_draw019_rgbdv2_BI_B_WALL_06CM_7363_rigid_probe",
+      "split": "test",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "3f3d5d7c05193426",
+      "matched_family": "core_draw019_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.1107305493436776
+    },
+    {
+      "episode_id": "core_core_draw022_rgbdv2_BI_B_WALL_06CM_7362_rigid_probe",
+      "split": "train",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "d784fc585ca6e957",
+      "matched_family": "core_draw022_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11280572639743519
+    },
+    {
+      "episode_id": "core_core_draw022_rgbdv2_BI_B_WALL_06CM_7363_rigid_probe",
+      "split": "train",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "d784fc585ca6e957",
+      "matched_family": "core_draw022_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11533213134118736
+    },
+    {
+      "episode_id": "core_core_draw023_rgbdv2_BI_B_WALL_06CM_7362_rigid_probe",
+      "split": "train",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "e5dcb25e2f6fe5d0",
+      "matched_family": "core_draw023_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.12002266810431372
+    },
+    {
+      "episode_id": "core_core_draw023_rgbdv2_BI_B_WALL_06CM_7363_rigid_probe",
+      "split": "train",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "e5dcb25e2f6fe5d0",
+      "matched_family": "core_draw023_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.1175344797574076
+    },
+    {
+      "episode_id": "core_core_draw024_rgbdv2_BI_B_WALL_06CM_7362_rigid_probe",
+      "split": "validation",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "9c1e83c0d734c08a",
+      "matched_family": "core_draw024_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11465886443132733
+    },
+    {
+      "episode_id": "core_core_draw024_rgbdv2_BI_B_WALL_06CM_7363_rigid_probe",
+      "split": "validation",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "9c1e83c0d734c08a",
+      "matched_family": "core_draw024_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11129906245154209
+    },
+    {
+      "episode_id": "core_core_draw025_rgbdv2_BI_B_WALL_06CM_7362_rigid_probe",
+      "split": "validation",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "a249f8853deefc25",
+      "matched_family": "core_draw025_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11108493988311807
+    },
+    {
+      "episode_id": "core_core_draw025_rgbdv2_BI_B_WALL_06CM_7363_rigid_probe",
+      "split": "validation",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "a249f8853deefc25",
+      "matched_family": "core_draw025_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11510095623028216
+    },
+    {
+      "episode_id": "core_core_draw026_rgbdv2_BI_B_WALL_06CM_7362_rigid_probe",
+      "split": "calibration",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "315340578df43d21",
+      "matched_family": "core_draw026_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11774891086194894
+    },
+    {
+      "episode_id": "core_core_draw026_rgbdv2_BI_B_WALL_06CM_7363_rigid_probe",
+      "split": "calibration",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "315340578df43d21",
+      "matched_family": "core_draw026_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.10384646881502735
+    },
+    {
+      "episode_id": "core_heavy350_far_v1_BI_A01_BASIC_CLOTH_7362_right_reference",
+      "split": "train",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "group": "fc61072942e4be5b",
+      "matched_family": "heavy350_far_v1",
+      "labels": {
+        "left": -1,
+        "right": 1
+      },
+      "formal_eligible": false,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.09834155413321266
+    },
+    {
+      "episode_id": "core_pilot250_r2_BI_B_WALL_04CM_7362_rigid_probe",
+      "split": "train",
+      "scene_id": "BI_B_WALL_04CM",
+      "group": "f64d1d70db997bc3",
+      "matched_family": "pilot250_r2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": false,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 0,
+      "max_abs_initial_depth_difference_m": 0.015547646927389192
+    },
+    {
+      "episode_id": "core_pilot250_r2_BI_B_WALL_06CM_7362_rigid_probe",
+      "split": "train",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "03dfe59f524f0e87",
+      "matched_family": "pilot250_r2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": false,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 0,
+      "max_abs_initial_depth_difference_m": 0.015547646927389192
+    },
+    {
+      "episode_id": "core_pilot250_r2_BI_B_WALL_NOWALL_7362_right_reference",
+      "split": "train",
+      "scene_id": "BI_B_WALL_NOWALL",
+      "group": "47eab51badb8c76c",
+      "matched_family": "pilot250_r2",
+      "labels": {
+        "left": -1,
+        "right": 1
+      },
+      "formal_eligible": false,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11411512756860592
+    },
+    {
+      "episode_id": "core_recovery_heavy_val_001_BI_A01_BASIC_CLOTH_7364_right_reference",
+      "split": "validation",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "group": "114bc6b5f86abbb6",
+      "matched_family": "recovery_heavy_val_001",
+      "labels": {
+        "left": -1,
+        "right": 1
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11539085420582473
+    },
+    {
+      "episode_id": "core_recovery_matched_train_001_BI_B_WALL_02CM_7364_rigid_probe",
+      "split": "train",
+      "scene_id": "BI_B_WALL_02CM",
+      "group": "b8d978c7807e13f2",
+      "matched_family": "recovery_matched_train_001",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.12177952404594183
+    },
+    {
+      "episode_id": "core_recovery_matched_train_001_BI_B_WALL_04CM_7364_rigid_probe",
+      "split": "train",
+      "scene_id": "BI_B_WALL_04CM",
+      "group": "2b66b4175c65993c",
+      "matched_family": "recovery_matched_train_001",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11534040049953198
+    },
+    {
+      "episode_id": "core_recovery_matched_train_001_BI_B_WALL_06CM_7364_rigid_probe",
+      "split": "train",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "f6d9513513d6b5b1",
+      "matched_family": "recovery_matched_train_001",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11078229267537076
+    },
+    {
+      "episode_id": "core_recovery_matched_train_001_BI_B_WALL_NOWALL_7364_left_reference",
+      "split": "train",
+      "scene_id": "BI_B_WALL_NOWALL",
+      "group": "5a21201606760f9c",
+      "matched_family": "recovery_matched_train_001",
+      "labels": {
+        "left": 1,
+        "right": -1
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11707872682103043
+    },
+    {
+      "episode_id": "core_recovery_matched_train_001_BI_B_WALL_NOWALL_7364_right_reference",
+      "split": "train",
+      "scene_id": "BI_B_WALL_NOWALL",
+      "group": "f3ea61fc4a18b555",
+      "matched_family": "recovery_matched_train_001",
+      "labels": {
+        "left": -1,
+        "right": 1
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11271462614571298
+    },
+    {
+      "episode_id": "core_recovery_normal_cal_001_BI_B_WALL_NOWALL_7364_right_reference",
+      "split": "calibration",
+      "scene_id": "BI_B_WALL_NOWALL",
+      "group": "d8174e12b5520390",
+      "matched_family": "recovery_normal_cal_001",
+      "labels": {
+        "left": -1,
+        "right": 1
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11517947566952214
+    },
+    {
+      "episode_id": "core_recovery_normal_test_001_BI_B_WALL_NOWALL_7364_right_reference",
+      "split": "test",
+      "scene_id": "BI_B_WALL_NOWALL",
+      "group": "32303a2343a6ab34",
+      "matched_family": "recovery_normal_test_001",
+      "labels": {
+        "left": -1,
+        "right": 1
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11054080094423996
+    },
+    {
+      "episode_id": "core_recovery_normal_val_002_BI_B_WALL_NOWALL_7364_right_reference",
+      "split": "validation",
+      "scene_id": "BI_B_WALL_NOWALL",
+      "group": "90866b27f6c71c5a",
+      "matched_family": "recovery_normal_val_002",
+      "labels": {
+        "left": -1,
+        "right": 1
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.12595336616641595
+    },
+    {
+      "episode_id": "core_core_draw010_rgbdv2_BI_B_WALL_06CM_7363_rigid_probe",
+      "split": "confirmation",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "e01b7c2842944ab1",
+      "matched_family": "core_draw010_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.10957385437558764
+    },
+    {
+      "episode_id": "core_core_draw011_rgbdv2_BI_B_WALL_06CM_7362_rigid_probe",
+      "split": "confirmation",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "fcdbee2ecd6d582d",
+      "matched_family": "core_draw011_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11372034240353013
+    },
+    {
+      "episode_id": "core_core_draw011_rgbdv2_BI_B_WALL_06CM_7363_rigid_probe",
+      "split": "confirmation",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "fcdbee2ecd6d582d",
+      "matched_family": "core_draw011_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.10498560129005313
+    },
+    {
+      "episode_id": "core_core_draw020_rgbdv2_BI_B_WALL_06CM_7362_rigid_probe",
+      "split": "confirmation",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "61a88568df73768a",
+      "matched_family": "core_draw020_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.10551347633264418
+    },
+    {
+      "episode_id": "core_core_draw020_rgbdv2_BI_B_WALL_06CM_7363_rigid_probe",
+      "split": "confirmation",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "61a88568df73768a",
+      "matched_family": "core_draw020_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11271057122915329
+    },
+    {
+      "episode_id": "core_core_draw021_rgbdv2_BI_B_WALL_06CM_7362_rigid_probe",
+      "split": "confirmation",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "72eb42f13f13693e",
+      "matched_family": "core_draw021_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.11309205892755703
+    },
+    {
+      "episode_id": "core_core_draw021_rgbdv2_BI_B_WALL_06CM_7363_rigid_probe",
+      "split": "confirmation",
+      "scene_id": "BI_B_WALL_06CM",
+      "group": "72eb42f13f13693e",
+      "matched_family": "core_draw021_rgbdv2",
+      "labels": {
+        "left": 0,
+        "right": 0
+      },
+      "formal_eligible": true,
+      "sources_audited": 1,
+      "source_count": 1,
+      "right_ahead_source_count": 1,
+      "max_abs_initial_depth_difference_m": 0.1192186720770757
+    }
+  ],
+  "policy": "Retain all labels and raw histories. Existing performance is specific to legacy probe protocol. Do not use old frozen held-out data to tune new controller or mix new protocol into old formal manifest."
+}

@@ -1,0 +1,23 @@
+{
+  "rows": [
+    {
+      "id": "ordinary_core_align_v3_BI_B_WALL_NOWALL_rgbd_r2_s7364",
+      "scene_id": "BI_B_WALL_NOWALL",
+      "split": "train",
+      "role": "probe",
+      "matched_family": "alignment_dev_v3",
+      "physical_config_id": "f3ea61fc4a18b555",
+      "acquisition_contract": "CORE_RGBD_MIRROR_V3_DEVELOPMENT",
+      "status": "NO_ADVANCE",
+      "first_contact_evidence": "NOT_CERTIFIED: plane crossing and node/AABB proximity are proxies",
+      "controller_tuning_eligible": true,
+      "raw_samples": 10660
+    }
+  ],
+  "registration": {
+    "manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v95.json",
+    "ids": [
+      "ordinary_core_align_v3_BI_B_WALL_NOWALL_rgbd_r2_s7364"
+    ]
+  }
+}

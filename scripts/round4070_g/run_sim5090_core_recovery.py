@@ -213,6 +213,9 @@ def rolling_positive_expansion():
         evaluate_supported_fit()
 
 def run():
+    hold=OUT/'ALIGNMENT_AUDIT_HOLD_V3.json'
+    if hold.exists() and not read(hold).get('old_protocol_resume_allowed',False):
+        raise RuntimeError('OLD_PROTOCOL_HELD_FOR_BIMANUAL_ALIGNMENT: use the versioned alignment entry; preserve this queue')
     with(OUT/'core_recovery.lock').open('a+')as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         retire_surplus();videos();d=diagnostics();run_phase(d)
