@@ -1,0 +1,38 @@
+{
+  "schema": "CORE_V1_DATASET_STATUS",
+  "cohort": "outputs/round4070_comprehensive_traversability/sim5090_core_v1/cohort_v1.json",
+  "episodes": 5,
+  "partial_confirmation": 0,
+  "side_label_counts": {
+    "calibration": {
+      "P": 0,
+      "B": 0
+    },
+    "confirmation": {
+      "P": 0,
+      "B": 0
+    },
+    "test": {
+      "P": 0,
+      "B": 0
+    },
+    "train": {
+      "P": 3,
+      "B": 2
+    },
+    "validation": {
+      "P": 0,
+      "B": 0
+    }
+  },
+  "groups": {
+    "calibration": 0,
+    "confirmation": 0,
+    "test": 0,
+    "train": 5,
+    "validation": 0
+  },
+  "formal_eligible_episodes": 1,
+  "training_ready": false,
+  "updated_from_run_audit": true
+}

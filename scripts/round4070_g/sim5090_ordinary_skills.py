@@ -378,7 +378,7 @@ class OrdinarySkills(StandingProbeSkills):
             d=self.robot.data;pos=d.body_link_pos_w[0].cpu().numpy();quat=d.body_link_quat_w[0].cpu().numpy()
             clearance=actual_collider_min_world_x(self.parts,pos,quat,expected_body_indices=self.library['expected_collision_body_indices'])
             rr,_=_rotations(quat,1e-4);bounds=[world_aabb(x['geometry']['aabb'],rr[x['body_index']],pos[x['body_index']]) for x in self.parts]
-            audit_width=2*self.wall_inner_y if self.protocol.get('single_hand_nudge_v40') else self.args.visible_width_m
+            audit_width=2*self.wall_inner_y if self.protocol.get('single_hand_nudge_v40') or self.protocol.get('core_protocol')=='CORE_V1' else self.args.visible_width_m
             inside=min(x[0][1] for x in bounds)>=-audit_width/2+self.args.candidate_margin_m and max(x[1][1] for x in bounds)<=audit_width/2-self.args.candidate_margin_m
             ok=clearance['min_world_x_m']>=self.plane+.10 and inside and float(d.projected_gravity_b[0,:2].norm())<.12
             self.pass_stable=self.pass_stable+1 if ok else 0

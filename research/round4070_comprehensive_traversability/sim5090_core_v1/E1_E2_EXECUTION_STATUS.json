@@ -1,0 +1,118 @@
+{
+  "status": "COMPLETED_OFFLINE_INITIAL_RUN",
+  "actual_histories": 22,
+  "actual_rule_evaluations": 88,
+  "train_reference_check": {
+    "E1_0.0s": {
+      "TP": 3,
+      "TN": 0,
+      "FP": 2,
+      "FN": 0,
+      "errors": [
+        {
+          "run_id": "ordinary_core_v1r2_pilot250_BI_B_WALL_06CM_probe",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1r3_pilot250_BI_B_WALL_04CM_probe",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        }
+      ],
+      "scope": "Train only; uncalibrated initial rules, not a method ranking"
+    },
+    "E2_0.1s": {
+      "TP": 3,
+      "TN": 0,
+      "FP": 2,
+      "FN": 0,
+      "errors": [
+        {
+          "run_id": "ordinary_core_v1r2_pilot250_BI_B_WALL_06CM_probe",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1r3_pilot250_BI_B_WALL_04CM_probe",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        }
+      ],
+      "scope": "Train only; uncalibrated initial rules, not a method ranking"
+    },
+    "E2_0.3s": {
+      "TP": 3,
+      "TN": 0,
+      "FP": 2,
+      "FN": 0,
+      "errors": [
+        {
+          "run_id": "ordinary_core_v1r2_pilot250_BI_B_WALL_06CM_probe",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1r3_pilot250_BI_B_WALL_04CM_probe",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        }
+      ],
+      "scope": "Train only; uncalibrated initial rules, not a method ranking"
+    },
+    "E2_0.5s": {
+      "TP": 3,
+      "TN": 0,
+      "FP": 2,
+      "FN": 0,
+      "errors": [
+        {
+          "run_id": "ordinary_core_v1r2_pilot250_BI_B_WALL_06CM_probe",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1r3_pilot250_BI_B_WALL_04CM_probe",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        }
+      ],
+      "scope": "Train only; uncalibrated initial rules, not a method ranking"
+    }
+  },
+  "trained_or_calibrated": false,
+  "online_robot_control": false,
+  "test_and_confirmation_not_opened": true
+}

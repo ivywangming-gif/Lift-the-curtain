@@ -1,0 +1,132 @@
+{
+  "status": "SMOKE_PASSED",
+  "actual_train_episodes": 4,
+  "results": [
+    {
+      "method": "MLP-S",
+      "parameters": 48004,
+      "actual_masked_reference_updates": 4,
+      "mean_train_loss": 1.0477155447006226,
+      "causal_prefix_max_error": null,
+      "streaming_max_error": null
+    },
+    {
+      "method": "MLP-H",
+      "parameters": 326916,
+      "actual_masked_reference_updates": 4,
+      "mean_train_loss": 1.0871402323246002,
+      "causal_prefix_max_error": null,
+      "streaming_max_error": null
+    },
+    {
+      "method": "Causal-TCN",
+      "parameters": 228612,
+      "actual_masked_reference_updates": 4,
+      "mean_train_loss": 1.2183398827910423,
+      "causal_prefix_max_error": null,
+      "streaming_max_error": null
+    },
+    {
+      "method": "R1",
+      "parameters": 100868,
+      "actual_masked_reference_updates": 4,
+      "mean_train_loss": 1.04817733168602,
+      "causal_prefix_max_error": 0.0,
+      "streaming_max_error": 1.1920928955078125e-07
+    },
+    {
+      "method": "R2-M",
+      "parameters": 195844,
+      "actual_masked_reference_updates": 4,
+      "mean_train_loss": 1.0158694833517075,
+      "causal_prefix_max_error": 0.0,
+      "streaming_max_error": 5.960464477539063e-08
+    },
+    {
+      "method": "R2-P",
+      "parameters": 153451,
+      "actual_masked_reference_updates": 4,
+      "mean_train_loss": 1.04817733168602,
+      "causal_prefix_max_error": 0.0,
+      "streaming_max_error": 1.1920928955078125e-07
+    },
+    {
+      "method": "R2",
+      "parameters": 248427,
+      "actual_masked_reference_updates": 4,
+      "mean_train_loss": 1.0158694833517075,
+      "causal_prefix_max_error": 0.0,
+      "streaming_max_error": 5.960464477539063e-08
+    },
+    {
+      "method": "R1_CONCAT_GRU",
+      "parameters": 59204,
+      "actual_masked_reference_updates": 4,
+      "mean_train_loss": 1.104367971420288,
+      "causal_prefix_max_error": null,
+      "streaming_max_error": null
+    },
+    {
+      "method": "R1_LEFT_ONLY",
+      "parameters": 100868,
+      "actual_masked_reference_updates": 4,
+      "mean_train_loss": 1.0161529183387756,
+      "causal_prefix_max_error": 0.0,
+      "streaming_max_error": 1.1920928955078125e-07
+    },
+    {
+      "method": "R1_RIGHT_ONLY",
+      "parameters": 100868,
+      "actual_masked_reference_updates": 4,
+      "mean_train_loss": 1.0296445488929749,
+      "causal_prefix_max_error": 0.0,
+      "streaming_max_error": 1.1920928955078125e-07
+    },
+    {
+      "method": "R1_BOTH_NO_BODY",
+      "parameters": 100868,
+      "actual_masked_reference_updates": 4,
+      "mean_train_loss": 1.0304347574710846,
+      "causal_prefix_max_error": 0.0,
+      "streaming_max_error": 1.1920928955078125e-07
+    },
+    {
+      "method": "R1_LAST",
+      "parameters": 100868,
+      "actual_masked_reference_updates": 4,
+      "mean_train_loss": 1.0307056158781052,
+      "causal_prefix_max_error": 0.0,
+      "streaming_max_error": 1.1920928955078125e-07
+    },
+    {
+      "method": "R1_TIME_SHUFFLE",
+      "parameters": 100868,
+      "actual_masked_reference_updates": 4,
+      "mean_train_loss": 1.0292933881282806,
+      "causal_prefix_max_error": 0.0,
+      "streaming_max_error": 1.1920928955078125e-07
+    },
+    {
+      "method": "R1_REDUCED_10HZ",
+      "parameters": 100868,
+      "actual_masked_reference_updates": 4,
+      "mean_train_loss": 1.0479298830032349,
+      "causal_prefix_max_error": 0.0,
+      "streaming_max_error": 1.341104507446289e-07
+    },
+    {
+      "method": "R1_SHORT_1S",
+      "parameters": 100868,
+      "actual_masked_reference_updates": 4,
+      "mean_train_loss": 1.047909677028656,
+      "causal_prefix_max_error": 0.0,
+      "streaming_max_error": 1.1920928955078125e-07
+    }
+  ],
+  "formal_method_comparison": false,
+  "no_test_or_confirmation_used": true,
+  "notes": [
+    "R1_LAST and R1_RESET_EACH_FRAME have equivalent no-memory semantics.",
+    "Single-arm controls retain common actions; body sensor masking retains phase/mask."
+  ]
+}

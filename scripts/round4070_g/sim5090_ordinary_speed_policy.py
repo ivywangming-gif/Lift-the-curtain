@@ -20,6 +20,8 @@ def hand_speed_violation(env, points, velocities):
     moving=(phase.startswith(('normal_pass_','normal_side_')) or phase in
             ('normal_gait_prepare','normal_tap','normal_move','normal_approach',
              'normal_brake','normal_visual_align'))
+    if protocol.get('core_protocol')=='CORE_V1'and not moving:
+        return bool(np.max(np.abs(velocities[...,0]))>.20 or np.max(np.linalg.norm(velocities,axis=-1))>.50)
     if policy=='ordinary_locomotion_yield_v3':
         # Raising arms and preparing gait while standing are not locomotion.
         moving=phase in ('normal_tap','normal_move','normal_approach','normal_brake',

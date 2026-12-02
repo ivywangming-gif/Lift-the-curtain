@@ -195,7 +195,7 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
             self.asset=copy.deepcopy(read(source));spec=self.asset['scene_config'];spec['geometry']['center_x_m']=self.plane;spec['geometry']['center_y_m']=0.
             import hashlib
             self.asset['physical_config_id']=spec['physical_config_id']=hashlib.sha256(json.dumps(spec,sort_keys=True).encode()).hexdigest()[:16]
-        elif getattr(a,'task','')=='ordinary_skills' and (read(source)['scene_config'].get('diagnostic_short_curtain') or read(source)['scene_config'].get('diagnostic_width_nudge_v40')):
+        elif getattr(a,'task','')=='ordinary_skills' and (read(source)['scene_config'].get('core_protocol_asset') or read(source)['scene_config'].get('diagnostic_short_curtain') or read(source)['scene_config'].get('diagnostic_width_nudge_v40')):
             self.asset=copy.deepcopy(read(source));self.asset['scene_config']['geometry']['center_x_m']=self.plane
         else:self.asset = contact_asset(read(source), self.kind, self.plane)
         from bimanual_dynamic_scene_builder import BimanualSceneComposer

@@ -1,0 +1,91 @@
+{
+  "failed_native_run": "ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_NOWALL_reference_left_s7362",
+  "old_reference_label": "U",
+  "source_result_sha256": "3a6e9d4aa4a5c3243fc2b4218b3f6cf6560ea4584b5ee5de959a551fe6ecb581",
+  "original_goal_odom_m": [
+    3.098835657330468,
+    0.532288916831791
+  ],
+  "reversed_goal_odom_m": [
+    -0.9961122530947195,
+    0.23938239762187521
+  ],
+  "first_reversed_normal_step": 11316,
+  "final_native_body_min_x_m": -1.5472217587240424,
+  "final_cloth_max_x_m": 0.8318508,
+  "repair": {
+    "manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v63.json",
+    "new_ids": [
+      "ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_NOWALL_reference_left_s7362_navmap1",
+      "ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_NOWALL_probe_s7362_navmap1"
+    ],
+    "source_revision": "PRECONTACT_RGBD_MAP_V1",
+    "old_failed_reference_label": "U",
+    "old_completed_trials_unchanged": true,
+    "budget_reset": false
+  },
+  "real_failed_history_replay_check": "PASSED",
+  "new_native_validation": "MAP_FREEZE_OBSERVED_IN_REAL_NATIVE_RUN_FULL_PASSAGE_PENDING",
+  "actual_native_frozen_map": {
+    "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_NOWALL_reference_left_s7363/core_navigation_map.json",
+    "sha256": "9ee631d37624ab290e46405b48679a7d648ca7dd8f1417434c681a4dd9409ba1",
+    "content": {
+      "revision": "PRECONTACT_RGBD_MAP_V1",
+      "frozen_at_step": 5684,
+      "map": {
+        "point": [
+          1.1301795751350117,
+          0.15346022212365779,
+          -0.052591311548868626
+        ],
+        "normal": [
+          -0.9947856827723387,
+          -0.10198659576751874,
+          -0.0004238335941398941
+        ],
+        "tangent": [
+          -0.10198660492769593,
+          0.9947857721214765,
+          0.0
+        ],
+        "width_m": 1.194877519263649,
+        "allowance_m": 0.13243875963182447,
+        "wall_points_right": 16,
+        "wall_points_left": 1840,
+        "wall_right_inner_projection_m": -0.546302378495802,
+        "wall_left_inner_projection_m": 0.7131497196925463,
+        "source_step": 3720,
+        "source_rgbd": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_NOWALL_reference_left_s7363/rgbd_frames/00000039.npz",
+        "capture_odometry": [
+          [
+            0.965526408598878,
+            -0.26030511769487497,
+            0.0,
+            0.4811478329849848
+          ],
+          [
+            0.26030511769487646,
+            0.9655264085988828,
+            0.0,
+            0.009748600538274494
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "source": "Actual onboard RGBD/DINO/SAM/depth + encoder FK/IMU/foot odometry; no simulator truth"
+      },
+      "source": "Onboard RGB-D and legal foot odometry",
+      "reason": "Keep the original obstacle normal and PointGoal after contact/crossing; never use simulator geometry."
+    }
+  }
+}

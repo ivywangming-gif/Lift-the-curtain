@@ -1,0 +1,28 @@
+{
+  "schema": "CORE_V1_OWNER_AUTHORIZATION",
+  "request_path": "/home/ivy/.codex/attachments/ec1cc6a4-8f5d-4623-b377-f6df402da31a/Pasted text.txt",
+  "request_sha256": "23c22315b5284bdd2d85fa115d308e10fad5f8804a531fbfaf772a3ff56773cf",
+  "recorded_utc": "2026-12-02T03:18:21.381126+00:00",
+  "scope": "Core traversability; frozen FALCON; bounded standing probe, .4s HOLD, independent direct passage references; causal proprioception only; no nudge PPO",
+  "old_evidence_preserved": true,
+  "ankle_height_derivation": {
+    "ankle_world_z_m": [
+      0.034998357503647215,
+      0.03499660396580795
+    ],
+    "bottom_m": 0.03499748073472758,
+    "root_state_source_sha256": "f3775d12dab64a8a121eda46af6fd97805c3a7446c73761950609decb3781d2c",
+    "method": "Recorded initial pose + URDF FK; construction/audit only"
+  },
+  "resource_limits": {
+    "gpu_mib": 24576,
+    "rss_mib": 36864,
+    "available_ram_mib_min": 4096,
+    "disk_gib_min": 80
+  },
+  "legacy_budget_reset": false,
+  "current_acquisition_contract": "MATCHED_ALL_RGBD_V2",
+  "pilot_labels_are_mechanism_only": true,
+  "current_worker_manifest": "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v62.json",
+  "new_material_mass_readback": "Density/thickness are actual USD attributes; native sheet total mass not read back. Robot rigid-body mass attributes do not certify cloth total mass."
+}

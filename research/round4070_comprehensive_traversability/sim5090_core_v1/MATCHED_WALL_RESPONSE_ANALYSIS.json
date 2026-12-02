@@ -1,0 +1,344 @@
+{
+  "status": "COMPLETED_DESCRIPTIVE_ONLY",
+  "matched_material_g_m2": 250,
+  "controlled_stand_off_m": 0.425,
+  "seed": 7362,
+  "common_time_s": 1.9499999999999993,
+  "runs": [
+    {
+      "condition": "No wall",
+      "run_id": "ordinary_core_v1r2_pilot250_BI_B_WALL_NOWALL_probe",
+      "physics_status": "PHYSICS_VALID_UNLABELLED",
+      "physics_steps": 5568,
+      "actual_history_s": 5.049999999999999,
+      "physical_error": null,
+      "peak_depth_m": [
+        0.036115825176239014,
+        0.05425584316253662
+      ],
+      "full_return": true,
+      "observations_sha256": "923feb68ff9fb837aa370ecc3f67fb6cd6867e12cb85e8650d747b9e4e4b23ed"
+    },
+    {
+      "condition": "2 cm",
+      "run_id": "ordinary_core_v1r2_pilot250_BI_B_WALL_02CM_probe",
+      "physics_status": "TECHNICALLY_BLOCKED",
+      "physics_steps": 3197,
+      "actual_history_s": 1.9499999999999993,
+      "physical_error": "CLOTH_ATTACHMENT_STRETCH_OR_SPEED",
+      "peak_depth_m": [
+        -0.041718125343322754,
+        -0.02399390935897827
+      ],
+      "full_return": false,
+      "observations_sha256": "8f4128755a253567cfa22aa9d87f2f9281dda30e8678a07242908e74100b1c45"
+    },
+    {
+      "condition": "4 cm",
+      "run_id": "ordinary_core_v1r3_pilot250_BI_B_WALL_04CM_probe",
+      "physics_status": "PHYSICS_VALID_UNLABELLED",
+      "physics_steps": 5496,
+      "actual_history_s": 4.749999999999998,
+      "physical_error": null,
+      "peak_depth_m": [
+        -0.009389102458953857,
+        0.024087369441986084
+      ],
+      "full_return": true,
+      "observations_sha256": "d680f87cb13e78dac3df78f40071ba6e1293dec60315a048df5cce03a7f9c163"
+    },
+    {
+      "condition": "6 cm",
+      "run_id": "ordinary_core_v1r2_pilot250_BI_B_WALL_06CM_probe",
+      "physics_status": "PHYSICS_VALID_UNLABELLED",
+      "physics_steps": 5596,
+      "actual_history_s": 5.049999999999999,
+      "physical_error": null,
+      "peak_depth_m": [
+        0.004754483699798584,
+        0.03386688232421875
+      ],
+      "full_return": true,
+      "observations_sha256": "cdb2ee2654eea669fc7ca8d65f6cb5236e30fb3a515a94e1f3dd5ca34ea5f826"
+    }
+  ],
+  "by_actual_reference_progress": [
+    {
+      "condition": "No wall",
+      "reference_m": 0.01,
+      "status": "ACTUALLY_OBSERVED",
+      "time_since_advance_s": 0.29999999999999893,
+      "left_actual_m": 0.012596513144671917,
+      "right_actual_m": 0.012853361666202545,
+      "left_tracking_rad": 0.026524348184466362,
+      "right_tracking_rad": 0.02674344927072525
+    },
+    {
+      "condition": "No wall",
+      "reference_m": 0.03,
+      "status": "ACTUALLY_OBSERVED",
+      "time_since_advance_s": 0.6999999999999993,
+      "left_actual_m": 0.03135852888226509,
+      "right_actual_m": 0.0344293937087059,
+      "left_tracking_rad": 0.027898764237761497,
+      "right_tracking_rad": 0.028182687237858772
+    },
+    {
+      "condition": "No wall",
+      "reference_m": 0.05,
+      "status": "ACTUALLY_OBSERVED",
+      "time_since_advance_s": 1.0999999999999996,
+      "left_actual_m": 0.05116179585456848,
+      "right_actual_m": 0.05524943768978119,
+      "left_tracking_rad": 0.029359478503465652,
+      "right_tracking_rad": 0.030186858028173447
+    },
+    {
+      "condition": "No wall",
+      "reference_m": 0.08,
+      "status": "ACTUALLY_OBSERVED",
+      "time_since_advance_s": 1.6999999999999993,
+      "left_actual_m": 0.08031467348337173,
+      "right_actual_m": 0.0846131220459938,
+      "left_tracking_rad": 0.031986303627491,
+      "right_tracking_rad": 0.033367257565259933
+    },
+    {
+      "condition": "No wall",
+      "reference_m": 0.1,
+      "status": "ACTUALLY_OBSERVED",
+      "time_since_advance_s": 2.1500000000000004,
+      "left_actual_m": 0.10242977738380432,
+      "right_actual_m": 0.10673031955957413,
+      "left_tracking_rad": 0.03438487648963928,
+      "right_tracking_rad": 0.036315664649009705
+    },
+    {
+      "condition": "2 cm",
+      "reference_m": 0.01,
+      "status": "ACTUALLY_OBSERVED",
+      "time_since_advance_s": 0.29999999999999893,
+      "left_actual_m": 0.012596513144671917,
+      "right_actual_m": 0.012853361666202545,
+      "left_tracking_rad": 0.026524348184466362,
+      "right_tracking_rad": 0.02674344927072525
+    },
+    {
+      "condition": "2 cm",
+      "reference_m": 0.03,
+      "status": "ACTUALLY_OBSERVED",
+      "time_since_advance_s": 0.6999999999999993,
+      "left_actual_m": 0.03135852888226509,
+      "right_actual_m": 0.0344293937087059,
+      "left_tracking_rad": 0.027898764237761497,
+      "right_tracking_rad": 0.028182687237858772
+    },
+    {
+      "condition": "2 cm",
+      "reference_m": 0.05,
+      "status": "ACTUALLY_OBSERVED",
+      "time_since_advance_s": 1.0999999999999996,
+      "left_actual_m": 0.05116179585456848,
+      "right_actual_m": 0.05524943768978119,
+      "left_tracking_rad": 0.029359478503465652,
+      "right_tracking_rad": 0.030186858028173447
+    },
+    {
+      "condition": "2 cm",
+      "reference_m": 0.08,
+      "status": "ACTUALLY_OBSERVED",
+      "time_since_advance_s": 1.6999999999999993,
+      "left_actual_m": 0.08031467348337173,
+      "right_actual_m": 0.0846131220459938,
+      "left_tracking_rad": 0.031986303627491,
+      "right_tracking_rad": 0.033367257565259933
+    },
+    {
+      "condition": "2 cm",
+      "reference_m": 0.1,
+      "status": "NOT_OBSERVED"
+    },
+    {
+      "condition": "4 cm",
+      "reference_m": 0.01,
+      "status": "ACTUALLY_OBSERVED",
+      "time_since_advance_s": 0.29999999999999893,
+      "left_actual_m": 0.012596513144671917,
+      "right_actual_m": 0.012853361666202545,
+      "left_tracking_rad": 0.026524348184466362,
+      "right_tracking_rad": 0.02674344927072525
+    },
+    {
+      "condition": "4 cm",
+      "reference_m": 0.03,
+      "status": "ACTUALLY_OBSERVED",
+      "time_since_advance_s": 0.6999999999999993,
+      "left_actual_m": 0.03135852888226509,
+      "right_actual_m": 0.0344293937087059,
+      "left_tracking_rad": 0.027898764237761497,
+      "right_tracking_rad": 0.028182687237858772
+    },
+    {
+      "condition": "4 cm",
+      "reference_m": 0.05,
+      "status": "ACTUALLY_OBSERVED",
+      "time_since_advance_s": 1.0999999999999996,
+      "left_actual_m": 0.05116179585456848,
+      "right_actual_m": 0.05524943768978119,
+      "left_tracking_rad": 0.029359478503465652,
+      "right_tracking_rad": 0.030186858028173447
+    },
+    {
+      "condition": "4 cm",
+      "reference_m": 0.08,
+      "status": "ACTUALLY_OBSERVED",
+      "time_since_advance_s": 1.6999999999999993,
+      "left_actual_m": 0.08031467348337173,
+      "right_actual_m": 0.0846131220459938,
+      "left_tracking_rad": 0.031986303627491,
+      "right_tracking_rad": 0.033367257565259933
+    },
+    {
+      "condition": "4 cm",
+      "reference_m": 0.1,
+      "status": "ACTUALLY_OBSERVED",
+      "time_since_advance_s": 2.1500000000000004,
+      "left_actual_m": 0.10242979228496552,
+      "right_actual_m": 0.1067298874258995,
+      "left_tracking_rad": 0.03438487648963928,
+      "right_tracking_rad": 0.03631387650966644
+    },
+    {
+      "condition": "6 cm",
+      "reference_m": 0.01,
+      "status": "ACTUALLY_OBSERVED",
+      "time_since_advance_s": 0.29999999999999893,
+      "left_actual_m": 0.012596513144671917,
+      "right_actual_m": 0.012853361666202545,
+      "left_tracking_rad": 0.026524348184466362,
+      "right_tracking_rad": 0.02674344927072525
+    },
+    {
+      "condition": "6 cm",
+      "reference_m": 0.03,
+      "status": "ACTUALLY_OBSERVED",
+      "time_since_advance_s": 0.6999999999999993,
+      "left_actual_m": 0.03135852888226509,
+      "right_actual_m": 0.0344293937087059,
+      "left_tracking_rad": 0.027898764237761497,
+      "right_tracking_rad": 0.028182687237858772
+    },
+    {
+      "condition": "6 cm",
+      "reference_m": 0.05,
+      "status": "ACTUALLY_OBSERVED",
+      "time_since_advance_s": 1.0999999999999996,
+      "left_actual_m": 0.05116179585456848,
+      "right_actual_m": 0.05524943768978119,
+      "left_tracking_rad": 0.029359478503465652,
+      "right_tracking_rad": 0.030186858028173447
+    },
+    {
+      "condition": "6 cm",
+      "reference_m": 0.08,
+      "status": "ACTUALLY_OBSERVED",
+      "time_since_advance_s": 1.6999999999999993,
+      "left_actual_m": 0.08031467348337173,
+      "right_actual_m": 0.0846131220459938,
+      "left_tracking_rad": 0.031986303627491,
+      "right_tracking_rad": 0.033367257565259933
+    },
+    {
+      "condition": "6 cm",
+      "reference_m": 0.1,
+      "status": "ACTUALLY_OBSERVED",
+      "time_since_advance_s": 2.1500000000000004,
+      "left_actual_m": 0.10242977738380432,
+      "right_actual_m": 0.10673031955957413,
+      "left_tracking_rad": 0.03438487648963928,
+      "right_tracking_rad": 0.036315664649009705
+    }
+  ],
+  "pairwise_measured_differences": [
+    {
+      "condition": "2 cm",
+      "shared_time_s": 1.9499999999999993,
+      "first_executed_reference_divergence_s": null,
+      "pre_reference_divergence_progress_difference_m": [
+        2.9802322387695312e-08,
+        5.000084638595581e-05
+      ],
+      "pre_reference_divergence_tracking_difference_rad": [
+        1.4901161193847656e-08,
+        7.696449756622314e-05
+      ],
+      "max_abs_progress_difference_m": [
+        2.9802322387695312e-08,
+        5.000084638595581e-05
+      ],
+      "max_abs_tracking_difference_rad": [
+        1.4901161193847656e-08,
+        7.696449756622314e-05
+      ],
+      "max_abs_effort_difference_nm": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "condition": "4 cm",
+      "shared_time_s": 4.749999999999998,
+      "first_executed_reference_divergence_s": 2.299999999999999,
+      "pre_reference_divergence_progress_difference_m": [
+        5.041062831878662e-05,
+        4.43384051322937e-05
+      ],
+      "pre_reference_divergence_tracking_difference_rad": [
+        0.00014573335647583008,
+        0.00018943101167678833
+      ],
+      "max_abs_progress_difference_m": [
+        0.058347806334495544,
+        0.021312132477760315
+      ],
+      "max_abs_tracking_difference_rad": [
+        0.006802674382925034,
+        0.034105584025382996
+      ],
+      "max_abs_effort_difference_nm": [
+        0.864323616027832,
+        0.9771528244018555
+      ]
+    },
+    {
+      "condition": "6 cm",
+      "shared_time_s": 5.049999999999999,
+      "first_executed_reference_divergence_s": 3.299999999999999,
+      "pre_reference_divergence_progress_difference_m": [
+        0.004651889204978943,
+        0.007586151361465454
+      ],
+      "pre_reference_divergence_tracking_difference_rad": [
+        0.0006686560809612274,
+        0.014247920364141464
+      ],
+      "max_abs_progress_difference_m": [
+        0.04445105791091919,
+        0.015434890985488892
+      ],
+      "max_abs_tracking_difference_rad": [
+        0.0048807598650455475,
+        0.015206735581159592
+      ],
+      "max_abs_effort_difference_nm": [
+        0.6609025001525879,
+        0.8880405426025391
+      ]
+    }
+  ],
+  "first_divergence_statistically_established": false,
+  "independent_draws": 1,
+  "early_stop_valid_labels": false,
+  "technical_failures_not_blocked": true,
+  "limitation": "2cm protection ends the common all-four interval. Later 4/6cm signals remain available individually; do not fill the missing 2cm future or infer time normalization from future run duration."
+}

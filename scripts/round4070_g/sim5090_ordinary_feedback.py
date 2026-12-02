@@ -46,7 +46,7 @@ class FeedbackPassageSkills(OrdinarySkills):
         self.side_reached=False;self.start_audit_root=None;self.stop_window=[];self.stop_window_records=[];self.sidewall_contacts=[];self.refined_wall_min=np.inf
         # Actual visible, fixed colliders; their transforms are NEVER controller inputs.
         from pxr import UsdGeom,UsdPhysics,Gf
-        w=float(read(self.args.scene_config)['scene_config']['geometry']['width_m']) if self.protocol.get('single_hand_nudge_v40') and self.args.scene_config else 1.2;self.wall_inner_y=w/2
+        w=float(read(self.args.scene_config)['scene_config']['geometry']['width_m']) if (self.protocol.get('single_hand_nudge_v40') or self.protocol.get('core_protocol')=='CORE_V1') and self.args.scene_config else 1.2;self.wall_inner_y=w/2
         for sign,name in ((-1,'Right'),(1,'Left')):
             wall=UsdGeom.Cube.Define(stage,'/World/OrdinarySideWall'+name)
             wall.CreateSizeAttr(1.)
@@ -78,7 +78,7 @@ class FeedbackPassageSkills(OrdinarySkills):
         from lift_curtain.perception.rgbd_skill_targets import extract_edges
         mask,source=super().select_current_mask(rgb,depth,k,extrinsic,joints,selector)
         edge=extract_edges(rgb,depth,k,extrinsic,mask,now=0,stamp=0)
-        if edge.valid and .95<float(edge.width_m or 0)<(1.75 if self.protocol.get('single_hand_nudge_v40') else 1.4) and (not hasattr(self,'edge_matches_tracked_obstacle') or self.edge_matches_tracked_obstacle(edge)):return mask,source
+        if edge.valid and .95<float(edge.width_m or 0)<(1.75 if self.protocol.get('single_hand_nudge_v40') or self.protocol.get('core_protocol')=='CORE_V1' else 1.4) and (not hasattr(self,'edge_matches_tracked_obstacle') or self.edge_matches_tracked_obstacle(edge)):return mask,source
         # The task explicitly instructs the central visible corridor. A 2D
         # central image point is an image-only SAM prompt, not scene geometry.
         # DINO's side-wall false detection is preserved in the raw evidence.
@@ -94,7 +94,7 @@ class FeedbackPassageSkills(OrdinarySkills):
         for index in output.iou_scores[0,0].argsort(descending=True).cpu().tolist():
             candidate=masks[0,index].numpy().astype(bool)
             e=extract_edges(rgb,depth,k,extrinsic,candidate,now=0,stamp=0)
-            if e.valid and .95<float(e.width_m or 0)<(1.75 if self.protocol.get('single_hand_nudge_v40') else 1.4) and (not hasattr(self,'edge_matches_tracked_obstacle') or self.edge_matches_tracked_obstacle(e)):
+            if e.valid and .95<float(e.width_m or 0)<(1.75 if self.protocol.get('single_hand_nudge_v40') or self.protocol.get('core_protocol')=='CORE_V1' else 1.4) and (not hasattr(self,'edge_matches_tracked_obstacle') or self.edge_matches_tracked_obstacle(e)):
                 self.current_mask_source='SAM_TASK_DIRECTION_IMAGE_POINT_AFTER_DINO_EDGE_REJECTION'
                 return candidate,self.current_mask_source
         return mask,source
@@ -124,7 +124,7 @@ class FeedbackPassageSkills(OrdinarySkills):
         wall_left=pc[frontal&(lateral>hi+.025)&(lateral<hi+.65)]
         if min(len(wall_right),len(wall_left))<8:return
         width=float(hi-lo)
-        if not .95<width<(1.75 if self.protocol.get('single_hand_nudge_v40') else 1.4):return
+        if not .95<width<(1.75 if self.protocol.get('single_hand_nudge_v40') or self.protocol.get('core_protocol')=='CORE_V1' else 1.4):return
         transform=self.odom.pose.copy()
         tilt=np.eye(3)
         if self.protocol.get('gravity_aligned_foot_odometry_v37'):

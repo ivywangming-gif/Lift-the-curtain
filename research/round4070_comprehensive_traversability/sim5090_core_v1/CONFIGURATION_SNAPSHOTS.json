@@ -1,0 +1,183 @@
+{
+  "scope": "Exact configuration/protocol content archived without raw trials or weights",
+  "archive": "CONFIGURATION_SNAPSHOTS.json.gz",
+  "archive_sha256": "00e8f2db33069b33c1256de5f03214b20538518cd2081e1e8b0f02ace5f26436",
+  "uncompressed_snapshot_sha256": "d04773989f5ec24e0a9c08e8c0c5c61867fba3b9fab15409fa57a426f9e42678",
+  "files": {
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/configs/core_BI_A02_RIGID_BOARD_v1.json": {
+      "sha256": "0403df7fbe7d1cf7d2693b5751f3ab256ccecbd6166320a9f5b9edc2c992c72d"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/configs/core_BI_C_LEFT_BOTTOM_CORNER_v1.json": {
+      "sha256": "cca8ec31626ec1d2c034bc1741817883d367770d0ef8963a4a2d01a430ec742e"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/configs/core_BI_C_RIGHT_BOTTOM_CORNER_v1.json": {
+      "sha256": "d35e8b41654ed1617e647a2f893eae254fe05504a05a8ceadb4439445f55ba25"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/configs/core_draw001_BI_B_WALL_04CM.json": {
+      "sha256": "f95f7a766850b8cb35f8aa21cf0de054fc6e3716a5f0a97c4c1fab085a66f75c"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/configs/core_draw001_BI_B_WALL_06CM.json": {
+      "sha256": "ab5ebe53a0a0d57dbdbd90935714513512d2445f4c54cf7a6b5c200f402bca5b"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/configs/core_draw001_BI_B_WALL_NOWALL.json": {
+      "sha256": "e1e38756880466b18603b9a04b2eb9f2b9ee8193b812e1a06e90be2d21335a3e"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/configs/core_draw002_rgbdv2_BI_B_WALL_04CM.json": {
+      "sha256": "5a38ce85722e3ba59bf93c8d16f1da68097d208f2e800ff5623fa5ee7cadbffd"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/configs/core_draw002_rgbdv2_BI_B_WALL_06CM.json": {
+      "sha256": "8d299db1cbb68264cc4721f715f70d2a1de0aae7b367183333b358b00f249531"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/configs/core_draw002_rgbdv2_BI_B_WALL_NOWALL.json": {
+      "sha256": "943c59fe21bdf350bf98ce06ae396e78fd36f53f10e220c156a935c17a47aaf4"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/configs/empty_free_response_v1.json": {
+      "sha256": "3ef461c8960313c7073199a71f9a4e82cc10ed677193b26e3fd4737f1dd226ce"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/configs/heavy350_BI_A01_BASIC_CLOTH.json": {
+      "sha256": "148a9c12d5d7538b6d98a96757a4212a18eb2d8515237b8307b330dfaedb56d2"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/configs/pilot250_BI_B_WALL_02CM.json": {
+      "sha256": "e9ebc0cec8111ad330a869982dd6bacc8d5e61f78d28e77101cfade5ba11e1ec"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/configs/pilot250_BI_B_WALL_04CM.json": {
+      "sha256": "6c8cc984a95562957d70322e3c7f11ec093e850e12dfc7105329e9868029d4dd"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/configs/pilot250_BI_B_WALL_06CM.json": {
+      "sha256": "fea7ea6f522d36049945fc0a91ee786ed368de6db8160599ee6c6de2762eb76f"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/configs/pilot250_BI_B_WALL_NOWALL.json": {
+      "sha256": "298cdf7e227683f0dff2b50312403898a4fbc579ad29df3ba96fa380ca3daff7"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/heavy350_BI_A01_BASIC_CLOTH_probe.json": {
+      "sha256": "e33863b44bac2dd9cb752f3675c9eb408c768108c1ece3841e93450ec8c122ee"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/heavy350_BI_A01_BASIC_CLOTH_reference_left.json": {
+      "sha256": "e717eab50c657a2d87e6579ba5660107966d4c542892c34f0e4001e8d7548066"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/heavy350_BI_A01_BASIC_CLOTH_reference_right.json": {
+      "sha256": "96d6b5703cc1beb478843d419533c804177a186ec66a8180cc8616aae8093e4b"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1_core_draw001_BI_B_WALL_04CM_probe_s7362.json": {
+      "sha256": "c40311a52a4dfc8068619e1ee9173c354fe24adb736e74c7a1a02b5a095d0d49"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1_core_draw001_BI_B_WALL_04CM_probe_s7363.json": {
+      "sha256": "c40311a52a4dfc8068619e1ee9173c354fe24adb736e74c7a1a02b5a095d0d49"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1_core_draw001_BI_B_WALL_06CM_probe_s7362.json": {
+      "sha256": "c40311a52a4dfc8068619e1ee9173c354fe24adb736e74c7a1a02b5a095d0d49"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1_core_draw001_BI_B_WALL_06CM_probe_s7363.json": {
+      "sha256": "c40311a52a4dfc8068619e1ee9173c354fe24adb736e74c7a1a02b5a095d0d49"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1_core_draw001_BI_B_WALL_NOWALL_probe_s7362.json": {
+      "sha256": "c40311a52a4dfc8068619e1ee9173c354fe24adb736e74c7a1a02b5a095d0d49"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1_core_draw001_BI_B_WALL_NOWALL_probe_s7363.json": {
+      "sha256": "c40311a52a4dfc8068619e1ee9173c354fe24adb736e74c7a1a02b5a095d0d49"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1_core_draw001_BI_B_WALL_NOWALL_reference_left_s7362.json": {
+      "sha256": "d6eae7b24652f1182e681f3c5554fcdfa3102561901d0785628b76cd784f8406"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1_core_draw001_BI_B_WALL_NOWALL_reference_left_s7363.json": {
+      "sha256": "d6eae7b24652f1182e681f3c5554fcdfa3102561901d0785628b76cd784f8406"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1_core_draw001_BI_B_WALL_NOWALL_reference_right_s7362.json": {
+      "sha256": "7d13155dcff8c421d3db9b6a93b1ebb2812f2ae0e51a2074e8ca51472b50c9e0"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1_core_draw001_BI_B_WALL_NOWALL_reference_right_s7363.json": {
+      "sha256": "7d13155dcff8c421d3db9b6a93b1ebb2812f2ae0e51a2074e8ca51472b50c9e0"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_04CM_probe_s7362.json": {
+      "sha256": "99b7d740d447589f66a00aaaf84bfe9e83940431518e74107d4865b3a0db3ac5"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_04CM_probe_s7363.json": {
+      "sha256": "99b7d740d447589f66a00aaaf84bfe9e83940431518e74107d4865b3a0db3ac5"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_06CM_probe_s7362.json": {
+      "sha256": "99b7d740d447589f66a00aaaf84bfe9e83940431518e74107d4865b3a0db3ac5"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_06CM_probe_s7363.json": {
+      "sha256": "99b7d740d447589f66a00aaaf84bfe9e83940431518e74107d4865b3a0db3ac5"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_NOWALL_probe_s7362.json": {
+      "sha256": "99b7d740d447589f66a00aaaf84bfe9e83940431518e74107d4865b3a0db3ac5"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_NOWALL_probe_s7362_navmap1.json": {
+      "sha256": "c740146589b0678b113c58299acc2735976ef79c95a9fd6a9b8825853861ddf8"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_NOWALL_probe_s7363.json": {
+      "sha256": "99b7d740d447589f66a00aaaf84bfe9e83940431518e74107d4865b3a0db3ac5"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_NOWALL_reference_left_s7362.json": {
+      "sha256": "d6eae7b24652f1182e681f3c5554fcdfa3102561901d0785628b76cd784f8406"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_NOWALL_reference_left_s7362_navmap1.json": {
+      "sha256": "227882f05b10fcd4224a065278002f726f28aac1d54ab2a2d23b7eabd4739b43"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_NOWALL_reference_left_s7363.json": {
+      "sha256": "d6eae7b24652f1182e681f3c5554fcdfa3102561901d0785628b76cd784f8406"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_NOWALL_reference_right_s7362.json": {
+      "sha256": "7d13155dcff8c421d3db9b6a93b1ebb2812f2ae0e51a2074e8ca51472b50c9e0"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_NOWALL_reference_right_s7363.json": {
+      "sha256": "7d13155dcff8c421d3db9b6a93b1ebb2812f2ae0e51a2074e8ca51472b50c9e0"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1r2_pilot250_BI_B_WALL_02CM_probe.json": {
+      "sha256": "c40311a52a4dfc8068619e1ee9173c354fe24adb736e74c7a1a02b5a095d0d49"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1r2_pilot250_BI_B_WALL_04CM_probe.json": {
+      "sha256": "c40311a52a4dfc8068619e1ee9173c354fe24adb736e74c7a1a02b5a095d0d49"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1r2_pilot250_BI_B_WALL_06CM_probe.json": {
+      "sha256": "c40311a52a4dfc8068619e1ee9173c354fe24adb736e74c7a1a02b5a095d0d49"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1r2_pilot250_BI_B_WALL_NOWALL_probe.json": {
+      "sha256": "c40311a52a4dfc8068619e1ee9173c354fe24adb736e74c7a1a02b5a095d0d49"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1r2_pilot250_BI_B_WALL_NOWALL_reference_left.json": {
+      "sha256": "d6eae7b24652f1182e681f3c5554fcdfa3102561901d0785628b76cd784f8406"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1r2_pilot250_BI_B_WALL_NOWALL_reference_right.json": {
+      "sha256": "7d13155dcff8c421d3db9b6a93b1ebb2812f2ae0e51a2074e8ca51472b50c9e0"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1r4_BI_A02_RIGID_BOARD_probe.json": {
+      "sha256": "c40311a52a4dfc8068619e1ee9173c354fe24adb736e74c7a1a02b5a095d0d49"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1r4_BI_C_LEFT_BOTTOM_CORNER_probe.json": {
+      "sha256": "c40311a52a4dfc8068619e1ee9173c354fe24adb736e74c7a1a02b5a095d0d49"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1r4_BI_C_RIGHT_BOTTOM_CORNER_probe.json": {
+      "sha256": "c40311a52a4dfc8068619e1ee9173c354fe24adb736e74c7a1a02b5a095d0d49"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1r4_heavy350_reference_left.json": {
+      "sha256": "d6eae7b24652f1182e681f3c5554fcdfa3102561901d0785628b76cd784f8406"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1r4_heavy350_reference_right.json": {
+      "sha256": "7d13155dcff8c421d3db9b6a93b1ebb2812f2ae0e51a2074e8ca51472b50c9e0"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/ordinary_core_v1r5_heavy350_reference_left.json": {
+      "sha256": "d6eae7b24652f1182e681f3c5554fcdfa3102561901d0785628b76cd784f8406"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/pilot250_BI_B_WALL_02CM_probe.json": {
+      "sha256": "e33863b44bac2dd9cb752f3675c9eb408c768108c1ece3841e93450ec8c122ee"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/pilot250_BI_B_WALL_04CM_probe.json": {
+      "sha256": "e33863b44bac2dd9cb752f3675c9eb408c768108c1ece3841e93450ec8c122ee"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/pilot250_BI_B_WALL_06CM_probe.json": {
+      "sha256": "e33863b44bac2dd9cb752f3675c9eb408c768108c1ece3841e93450ec8c122ee"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/pilot250_BI_B_WALL_NOWALL_probe.json": {
+      "sha256": "e33863b44bac2dd9cb752f3675c9eb408c768108c1ece3841e93450ec8c122ee"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/pilot250_BI_B_WALL_NOWALL_reference_left.json": {
+      "sha256": "e717eab50c657a2d87e6579ba5660107966d4c542892c34f0e4001e8d7548066"
+    },
+    "outputs/round4070_comprehensive_traversability/sim5090_core_v1/protocols/pilot250_BI_B_WALL_NOWALL_reference_right.json": {
+      "sha256": "96d6b5703cc1beb478843d419533c804177a186ec66a8180cc8616aae8093e4b"
+    }
+  },
+  "read_command": "gzip -cd CONFIGURATION_SNAPSHOTS.json.gz"
+}

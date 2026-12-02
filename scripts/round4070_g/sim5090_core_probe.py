@@ -1,0 +1,226 @@
+"""Core V1: preserved standing path, per-arm bounded HOLD, direct FALCON passage.
+
+No nudge or low-level training. Simulator geometry is construction/audit only.
+"""
+import copy
+import numpy as np
+from run_sim5090_v1 import ROOT,read,write,sha
+from sim5090_ordinary_feedback import FeedbackPassageSkills
+from sim5090_falcon_foundation_contact import _finite_json
+
+
+def validate_core(a):
+    from sim5090_ordinary_skills import validate_ordinary_arguments
+    from sim5090_cloth_step_diagnostics import record_cloth_guard,flush
+    original=a.scene_config;a.scene_config=None
+    try:validate_ordinary_arguments(a)
+    finally:a.scene_config=original
+    p=read(a.standing_protocol);asset=read(original);s=asset['scene_config'];g=s['geometry']
+    if p.get('core_protocol')!='CORE_V1' or not s.get('core_protocol_asset'):raise ValueError('CORE_PROTOCOL_ASSET_REQUIRED')
+    if p.get('single_hand_nudge_v40') or p.get('diagonal_task_residual_v48') or a.checkpoint:raise ValueError('CORE_NO_NUDGE_OR_PPO')
+    if not .2<=p['hold_s']<=.5 or not 1.2<=g['width_m']<=1.6:raise ValueError('CORE_HOLD_OR_WIDTH_RANGE')
+    if g['kind']=='surface':
+        areal=s['physics']['density_kg_m3']*s['physics']['thickness_m']
+        if not .2<=areal<=.400001:raise ValueError('CORE_AREAL_MASS_MUST_BE_PHYSICAL_200_400G')
+    if asset['scene_id']!=s['scene_id']:raise ValueError('CORE_PARENT_SCENE_ID_MISMATCH')
+
+
+class CoreProbeSkills(FeedbackPassageSkills):
+    def build_task(self,stage):
+        super().build_task(stage)
+        if read(self.args.scene_config)['scene_config']['geometry']['kind']=='rigid_board':self.kind='rigid'
+        self.core_docked=not self.protocol.get('core_rgbd_approach',False)
+        self.core_docking=False
+        self.core_navigation_map=None
+        self.core_rows=[];self.core_chunks=[];self.core_part=0;self.core_progress=np.zeros(2);self.core_stall=np.zeros(2)
+        self.core_frozen=np.zeros(2,bool);self.core_baseline=None;self.core_phase='STAND_SETTLE';self.core_prev_fk=None
+        self.core_peak_progress=np.zeros(2);self.core_quiet_bias=None
+        self.core_probe_done=False;self.core_cutoff_step=None;self.core_block_events=[];self.core_settled=0.
+        self.core_record_dir=self.args.run_root/'legal_proprio_200hz';self.core_record_dir.mkdir()
+        from pxr import UsdPhysics
+        attrs={}
+        for prim in stage.Traverse():
+            values={a.GetName():str(a.Get())for a in prim.GetAttributes()if a.GetName().startswith(('omniphysics:','physx','physics:mass'))and any(k in a.GetName().lower()for k in ('density','thickness','stiffness','damping','friction','mass'))}
+            if values:attrs[str(prim.GetPath())]=values
+        from pxr import UsdGeom
+        geometry=[]
+        for info in getattr(getattr(self,'bundle',None),'infos',[]):
+            mesh=UsdGeom.Mesh(stage.GetPrimAtPath(info.prim_path));points=np.asarray(mesh.GetPointsAttr().Get())
+            geometry.append(dict(path=info.prim_path,authored_local_min=points.min(0).tolist(),authored_local_max=points.max(0).tolist(),note='Authored geometry before simulation settling; native nodal motion may sag.'))
+        write(self.args.run_root/'core_native_material_readback.json',dict(actual_attributes=attrs,authored_meshes=geometry,source_sha256=sha(self.args.scene_config),nominal=read(self.args.scene_config).get('core_material'),native_sheet_total_mass_read_back=False,no_assumed_native_mass=True))
+
+    def initialize_task(self,stage):
+        super().initialize_task(stage)
+        # Real initialization check uses native geometry; never supplied to rules.
+        from audit_sim5090_cloth import world_aabb
+        from collision_clearance import _rotations
+        d=self.robot.data;pos=d.body_link_pos_w[0].cpu().numpy();quat=d.body_link_quat_w[0].cpu().numpy();rr,_=_rotations(quat,1e-4)
+        wall=self.bundle.evaluation_metadata.get('wall')if self.kind!='empty'else None
+        if wall:
+            center=np.asarray(wall['center_xyz']);size=np.asarray(wall['size_xyz']);front=float(center[0]-size[0]/2)
+            bounds=[world_aabb(x['geometry']['aabb'],rr[x['body_index']],pos[x['body_index']])for x in self.parts]
+            relevant=[b for b in bounds if b[1][1]>=center[1]-size[1]/2 and b[0][1]<=center[1]+size[1]/2 and b[1][2]>=center[2]-size[2]/2 and b[0][2]<=center[2]+size[2]/2]
+            gap=front-max(b[1][0]for b in relevant)
+            write(self.args.run_root/'core_initial_rigid_clearance.json',dict(actual_front_x_m=front,minimum_native_AABB_gap_m=float(gap),contact_offset_m=.005,scope='Initialization validity only; not a controller or classification input'))
+            if gap<.005:raise ValueError('CORE_INITIAL_RIGID_GEOMETRY_CLEARANCE_INVALID')
+
+    def accept_visual_map_candidate(self,candidate):
+        # The task's obstacle and behind-plane goal are identified before
+        # contact. A backside depth fit after crossing can reverse the fitted
+        # normal; it must never redefine that original navigation task.
+        return getattr(self,'core_navigation_map',None) is None
+
+    def freeze_navigation_map(self):
+        if self.core_navigation_map is None and self.visual_map is not None:
+            self.core_navigation_map=copy.deepcopy(self.visual_map)
+            write(self.args.run_root/'core_navigation_map.json',dict(
+                revision='PRECONTACT_RGBD_MAP_V1',frozen_at_step=self.elapsed,
+                map=self.core_navigation_map,source='Onboard RGB-D and legal foot odometry',
+                reason='Keep the original obstacle normal and PointGoal after contact/crossing; never use simulator geometry.'))
+
+    def refresh_feedback_target(self):
+        if self.visual_map is None:return
+        m=self.visual_map;p=np.asarray(m['point']);n=np.asarray(m['normal']);tan=np.asarray(m['tangent']);side=self.protocol['passage_side']
+        offset=(1 if side=='left'else -1 if side=='right'else 0)*m['allowance_m']
+        target=(p+n*self.protocol.get('core_dock_stand_off_m',.405) if self.feedback_leg=='dock' else p+n*self.side_normal_offset+tan*offset if self.feedback_leg=='side' else p-n*self.protocol['goal_behind_visible_plane_m']+tan*offset)
+        self.feedback_target=target[:2];self.feedback_yaw=float(np.arctan2(-n[1],-n[0]))
+
+    def set_feedback_target(self,which):
+        if which!='dock' and self.core_probe_done:self.freeze_navigation_map()
+        if which=='side':self.side_normal_offset=float((self.odom.pose[:3,3]-np.asarray(self.visual_map['point']))@np.asarray(self.visual_map['normal']))
+        self.feedback_leg=which;self.refresh_feedback_target();self.transition('normal_side_tap'if which=='side'else'normal_pass_tap','CORE_VISIBLE_GEOMETRY_DIRECT_REFERENCE')
+
+    def start_motion(self):
+        self.core_docking=False
+        self.freeze_navigation_map()
+        self.motion_origin=self.elapsed*self.dt;self.core_progress[:]=0.;self.core_stall[:]=0.;self.core_frozen[:]=False
+        self.transition('extend','CORE_BOUNDED_STANDING_ADVANCE');self.core_phase='ADVANCE'
+
+    def commands(self):
+        if not self.ready:return super().commands()
+        t=self.elapsed*self.dt;p=self.protocol
+        if self.phase=='settle':
+            if t>=10 and self.elapsed-self.last_capture>=40:self.capture()
+            if t>=p['settle_s']:
+                if self.core_docked:self.start_motion()
+                elif self.visual_map is not None:self.core_docking=True;self.set_feedback_target('dock')
+                elif t>23:self.abort('CORE_FAR_RGBD_MAP_UNAVAILABLE')
+        if self.phase=='core_dock_settle':
+            if t-self.phase_entered>=6.:self.core_docked=True;self.start_motion()
+            else:return self.stationary_command(self.initial_reference.cpu().numpy())
+        if self.phase in ('extend','hold','retract','final_settle'):
+            return self.standing_commands()
+        if self.phase=='core_map_prepare':
+            self.capture()
+            if self.visual_map is not None:self.set_feedback_target('pass'if p['passage_side']=='center'else'side')
+            elif t-self.phase_entered>5:self.abort('CORE_NO_REAL_VISIBLE_PASSAGE_MAP')
+            else:return self.stationary_command(self.initial_reference.cpu().numpy())
+        if self.phase in ('normal_side_tap','normal_side_move','normal_pass_tap','normal_pass_advance','normal_brake'):
+            self.core_phase='APPROACH'if self.core_docking else'REFERENCE_PASSAGE'
+            command=super().commands()
+            if self.core_docking and self.phase=='complete':self.transition('core_dock_settle','CORE_RGBD_NORMAL_GAIT_STOP_THEN_STANDING_PROBE')
+            return command
+        return self.stationary_command(self.initial_reference.cpu().numpy())
+
+    def standing_commands(self):
+        t=self.elapsed*self.dt;p=self.protocol;q=self.robot.data.joint_pos[0,self.to_official]
+        err=(self.target[0,15:]-q[15:]).reshape(2,7).square().mean(-1).sqrt().cpu().numpy()
+        load=(self.robot.data.applied_torque[0,self.to_official].abs()/self.elim)[15:].reshape(2,7).max(-1).values.cpu().numpy()
+        if self.core_baseline is None:
+            self.core_baseline=err.copy();self.core_quiet_bias=(self.target[0,15:]-q[15:]).detach().clone()
+        duration=self.path_timing.duration;desired=self.upper[0].cpu().numpy().copy()
+        speed=float(np.max(self.legal_surface_velocity.max_abs_x));norm=float(np.max(self.legal_surface_velocity.max_norm))
+        self.governor_scale=float(np.clip(min((.13-speed)/.07,(.32-norm)/.14),0.,1.))
+        if self.phase=='extend':
+            self.core_phase='ADVANCE'
+            for h in range(2):
+                ahead=min(1.,self.core_progress[h]+.02/duration)
+                now_tip=self._fk(self.path_reference(self.core_progress[h]))[h,0]
+                next_tip=self._fk(self.path_reference(ahead))[h,0]
+                ref_velocity=(next_tip-now_tip)/.02
+                actual_velocity=float(self.legal_tip_velocity[h,0])
+                lag=ref_velocity>.012 and actual_velocity<.012 and err[h]-self.core_baseline[h]>.012
+                response=lag or err[h]-self.core_baseline[h]>.08 or load[h]>.70
+                self.core_stall[h]=self.core_stall[h]+.02 if response else 0.
+                if self.core_stall[h]>=.15 and not self.core_frozen[h]:
+                    self.core_frozen[h]=True;self.core_block_events.append(dict(step=self.elapsed,time_s=t,hand=h,reason='BOUNDED_MOTOR_RESPONSE_HOLD_NOT_REFERENCE_LABEL',error_increase_rad=float(err[h]-self.core_baseline[h]),load_ratio=float(load[h])))
+                if not self.core_frozen[h]:self.core_progress[h]=min(1.,self.core_progress[h]+.02*self.governor_scale/duration)
+                desired[h*7:h*7+7]=self.path_reference(self.core_progress[h])[h*7:h*7+7]
+            self.core_peak_progress=np.maximum(self.core_peak_progress,self.core_progress)
+            if np.all(self.core_frozen|(self.core_progress>=1.)) or t-self.motion_origin>=p.get('advance_budget_s',35.):
+                self.core_cutoff_step=self.elapsed;self.transition('hold','CORE_ADVANCE_BUDGET_OR_BOUNDED_PER_ARM_HOLD')
+        elif self.phase=='hold':
+            self.core_phase='HOLD'
+            for h in range(2):desired[h*7:h*7+7]=self.path_reference(self.core_progress[h])[h*7:h*7+7]
+            if t-self.phase_entered>=p['hold_s']:
+                self.core_cutoff_step=self.elapsed;self.transition('retract','CORE_CONTINUOUS_SUPPORTED_RETURN')
+        elif self.phase=='retract':
+            self.core_phase='RETRACT';self.core_progress=np.maximum(0.,self.core_progress-.02*self.governor_scale/duration)
+            for h in range(2):desired[h*7:h*7+7]=self.path_reference(self.core_progress[h])[h*7:h*7+7]
+            if np.max(self.core_progress)<=1e-6:self.transition('final_settle','CORE_REFERENCE_FULL_RETURN')
+            elif t-self.phase_entered>45:self.abort('CORE_RETRACT_REFERENCE_TIMEOUT')
+        elif self.phase=='final_settle':
+            self.core_phase='RETRACT';desired=self.initial_reference.cpu().numpy()
+            if t-self.phase_entered>=p['final_settle_s']:
+                self.motion_complete=True;self.core_probe_done=True
+                if p['core_role']=='reference_pass':self.transition('core_map_prepare','CORE_REFERENCE_AFTER_FULL_PROBE_AND_RETURN')
+                else:self.transition('complete','CORE_STANDING_PROBE_RETURN_COMPLETE')
+        return self.stationary_command(desired)
+
+    def stationary_command(self,desired):
+        self.upper+=(self.torch.as_tensor(np.asarray(desired),device=self.device)[None]-self.upper).clamp(-self.args.upper_target_rate*.02,self.args.upper_target_rate*.02)
+        old=self.reference_local.clone();self.reference_local[:]=self.torch.tensor(self._fk(self.upper[0].cpu().numpy()),device=self.device)
+        self.reference_velocity_local=(self.reference_local-old)/.02
+        self.heights+=(self.args.height-self.heights).clamp(-.0002,.0002)
+        self.command=self.torch.zeros((1,3),device=self.device);self.last_command=self.command.clone();self.walk=self.torch.zeros(1,device=self.device);self.goal_y=self.torch.zeros(1,device=self.device)
+        self.command_rows.append(dict(step=self.elapsed,time_s=self.elapsed*self.dt,phase=self.phase,alpha=self.core_progress.tolist(),body_command=[0.,0.,0.],upper_reference=self.upper[0].cpu().tolist(),odometry=self.odom.pose.tolist()))
+        return self.command
+
+    def task_safety(self):
+        error=super().task_safety()
+        if self.ready and self.cloth is not None and getattr(self,'audit_nodes',None)is not None:
+            from physics_scene_builder import array
+            from sim5090_cloth_step_diagnostics import record_cloth_guard
+            nodes=self.audit_nodes;velocity=array(self.cloth.get_nodal_velocities())[0]
+            edge=self.bundle.edges
+            stretch=float(np.max(np.linalg.norm(nodes[edge[:,0]]-nodes[edge[:,1]],axis=1)/np.maximum(np.linalg.norm(self.rest[edge[:,0]]-self.rest[edge[:,1]],axis=1),1e-9)))
+            drift=[]
+            for region in ('top','other'):
+                ids=[i for c in self.bundle.constraints if (c.get('region')=='top')==(region=='top') for i in c['global_vertex_indices']]
+                drift.append(float(np.linalg.norm(nodes[ids]-self.rest[ids],axis=1).max())if ids else 0.)
+            record_cloth_guard(self,nodes,velocity,drift,stretch)
+        return error
+
+    def record_physics_sample(self):
+        super().record_physics_sample()
+        if not self.ready:return
+        d=self.robot.data;poses=self.encoder_poses();fk=[]
+        for h,side in enumerate(('left','right')):
+            tt=poses[side+'_rubber_hand'];fk.append(tt[:3,3]+tt[:3,:3]@self.tip_offsets[h].cpu().numpy())
+        fk=np.asarray(fk);velocity=np.zeros_like(fk)if self.core_prev_fk is None else(fk-self.core_prev_fk)/self.dt;self.core_prev_fk=fk.copy()
+        plan=[]
+        for horizon in (.1,.25,.5):
+            progress=self.core_progress.copy()
+            if self.phase=='extend':progress=np.minimum(1.,progress+horizon/self.path_timing.duration*(~self.core_frozen))
+            elif self.phase=='retract':progress=np.maximum(0.,progress-horizon/self.path_timing.duration)
+            ref=self.upper[0].cpu().numpy().copy()
+            if self.phase in ('extend','hold','retract'):
+                for h in range(2):ref[h*7:h*7+7]=self.path_reference(progress[h])[h*7:h*7+7]
+            plan.append(ref)
+        self.core_rows.append(dict(step=np.int64(self.elapsed),time=np.float64(self.elapsed*self.dt),phase=self.core_phase,legacy_phase=self.phase,q=d.joint_pos[0].cpu().numpy().copy(),qdot=d.joint_vel[0].cpu().numpy().copy(),q_cmd=self.target[0,self.to_isaac].cpu().numpy().copy(),effort=d.applied_torque[0].cpu().numpy().copy(),fk=fk,fk_velocity=velocity,imu_ang_vel=d.root_ang_vel_b[0].cpu().numpy().copy(),gravity=d.projected_gravity_b[0].cpu().numpy().copy(),own_velocity=self.filtered_velocity.copy(),own_pose=self.odom.pose.copy(),own_height=np.float64(-min(poses[s+'_ankle_roll_link'][2,3]for s in ('left','right'))),base_command=self.command[0].cpu().numpy().copy(),upper_ref=self.upper[0].cpu().numpy().copy(),planned_upper=np.asarray(plan),candidate=np.int64(0 if self.core_phase!='REFERENCE_PASSAGE'else 1 if self.protocol['passage_side']=='left'else 2 if self.protocol['passage_side']=='right'else 0),reference_update=np.int64((self.elapsed-1)//4),valid=np.bool_(True)))
+        if len(self.core_rows)>=400:self.flush_core()
+
+    def flush_core(self):
+        if not self.core_rows:return
+        path=self.core_record_dir/f'chunk_{self.core_part:05d}.npz';tmp=path.with_suffix('.tmp')
+        with tmp.open('wb')as f:np.savez_compressed(f,**{k:np.stack([r[k]for r in self.core_rows])for k in self.core_rows[0]})
+        tmp.replace(path);self.core_chunks.append(dict(path=str(path),samples=len(self.core_rows),sha256=sha(path)));self.core_part+=1;self.core_rows=[]
+        write(self.core_record_dir/'index.json',dict(schema='CORE_V1_LEGAL_PROPRIO',physics_hz=200,policy_hz=50,joint_names=self.robot.joint_names,chunks=self.core_chunks,forbidden_fields_excluded=['root_truth','cloth_nodes','wall_geometry','RGB','depth','contact_truth','future_events'],command_repeats_are_not_independent_observations=True))
+
+    def save_task(self):
+        super().save_task();self.flush_core();
+        if hasattr(self,'cloth_guard_rows'):
+            from sim5090_cloth_step_diagnostics import flush
+            flush(self)
+        raw=read(self.args.run_root/'ordinary_skill_result.json')
+        write(self.args.run_root/'core_trial_result.json',_finite_json(dict(schema='CORE_V1_PHYSICAL_TRIAL',role=self.protocol['core_role'],controller='Frozen original FALCON + preserved standing path + direct RGBD/foot-odom feedback',no_nudge=True,no_low_level_training=True,no_traversability_model=True,probe_complete=self.core_probe_done,observation_cutoff_step=self.core_cutoff_step,per_hand_peak_reference_fraction=self.core_peak_progress,blocked_reference_events=self.core_block_events,raw_result_sha256=sha(self.args.run_root/'ordinary_skill_result.json'),legal_index=str(self.core_record_dir/'index.json'),initial_stance='RGBD_APPROACHED_AND_DOCKED'if self.protocol.get('core_rgbd_approach')else'CONTROLLED_INITIAL_STANCE',reference_label='U',reference_label_generated_independently=True)))

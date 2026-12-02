@@ -674,7 +674,10 @@ def execute(args):
         env = RGBDValidationSkills(args)
     elif args.task == 'ordinary_skills':
         from sim5090_ordinary_skills import OrdinarySkills
-        if read(args.standing_protocol).get('diagonal_contact_sweep_v47'):
+        if read(args.standing_protocol).get('core_protocol')=='CORE_V1':
+            from sim5090_core_probe import CoreProbeSkills
+            env = CoreProbeSkills(args)
+        elif read(args.standing_protocol).get('diagonal_contact_sweep_v47'):
             from sim5090_diagonal_sweep import DiagonalSweepSkills
             env = DiagonalSweepSkills(args)
         elif read(args.standing_protocol).get('single_hand_nudge_v40'):
@@ -956,8 +959,12 @@ def main():
         from sim5090_standing_preflight import validate_standing_arguments
         validate_standing_arguments(args)
     if args.task=='ordinary_skills':
-        from sim5090_ordinary_skills import validate_ordinary_arguments
-        validate_ordinary_arguments(args)
+        if read(args.standing_protocol).get('core_protocol')=='CORE_V1':
+            from sim5090_core_probe import validate_core
+            validate_core(args)
+        else:
+            from sim5090_ordinary_skills import validate_ordinary_arguments
+            validate_ordinary_arguments(args)
     if args.task=='normal_gait':
         if args.normal_gait_config is None or not args.normal_gait_config.is_file() or args.foundation_bank is None:
             p.error('Normal gait requires the versioned curriculum and existing reference bank')
