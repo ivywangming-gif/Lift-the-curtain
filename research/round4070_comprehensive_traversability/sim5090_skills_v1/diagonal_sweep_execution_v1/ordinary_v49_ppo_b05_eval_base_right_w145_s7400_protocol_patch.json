@@ -1,0 +1,14 @@
+{
+  "source_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_v49_ppo_b05_eval_base_right_w145_s7400_protocol.json",
+  "source_byte_sha256": "b75dfc44b4b9a090148d20a5284c13ac1e4e5f7b009418c4877797389af47186",
+  "common_reference_file": "COMMON_PROTOCOL_REFERENCE.json",
+  "common_reference_sha256": "14fa76f1b05d205e89087831f32bb461ac83d4dea596598abeb72d99fca37cd3",
+  "top_level_updates": {
+    "owner_authorization": "2026-12-02 owner explicitly authorizes targeted curtain-contact PPO if one revised IK skill cannot improve real opening; frozen FALCON plus bounded task-reference residual, same native guards",
+    "protocol_revision": "V49_SHARED_BOUNDED_TASK_REFERENCE_PPO_CERTIFIED_RELEASE",
+    "evaluation_reference": "FROZEN_V47_ZERO_TASK_RESIDUAL"
+  },
+  "removed_keys": [],
+  "reconstructed_JSON_equals_original": true,
+  "original_bytes_preserved_in_outputs": true
+}

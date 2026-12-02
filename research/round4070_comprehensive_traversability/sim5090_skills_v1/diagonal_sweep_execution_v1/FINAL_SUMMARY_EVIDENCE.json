@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-02T02:04:44.140959+00:00",
+  "actual_results_sha256": "db3518a91fece00950500ab5766e2f9a533a9bfb1b0d6e5ab38f88a0ad07b8aa",
+  "training_state_sha256": "6d61eb3b1a13fb51d0950c0580d14e0cc26257605977f1d7de9f0682b7020e0d",
+  "evaluation_sha256": "7ab23110ecbe14e36ca1ef0c4c73f5619341957ff683cfb244bd30df8d91c41b",
+  "final_model": {
+    "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/diagonal_task_reference_ppo_v49/checkpoint_0004.pt",
+    "sha256": "0a9ff6b90f7e59fad83953d2356c6b8b0ee1c9d3b8f3f8c6b32c66abfe79373b",
+    "update": 4
+  },
+  "actual_unique_runs": 28,
+  "actual_native_steps": 300605,
+  "qualified_complete_and_separated_runs": 5,
+  "all_nudge_opening_gains_zero": true,
+  "training_status": "BOUNDED_TRAINING_AND_EVALUATION_ENDED",
+  "rolling_status": "WAITING_FOR_NEXT_IMPLEMENTED_TASK",
+  "research_complete": false,
+  "skill_certified": false
+}
