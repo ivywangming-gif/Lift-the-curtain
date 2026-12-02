@@ -1,12 +1,12 @@
 {
   "status": "COMPLETED_OFFLINE_INITIAL_RUN",
-  "actual_histories": 23,
-  "actual_rule_evaluations": 92,
+  "actual_histories": 90,
+  "actual_rule_evaluations": 360,
   "train_reference_check": {
     "E1_0.0s": {
-      "TP": 3,
-      "TN": 0,
-      "FP": 2,
+      "TP": 7,
+      "TN": 7,
+      "FP": 10,
       "FN": 0,
       "errors": [
         {
@@ -20,6 +20,78 @@
         },
         {
           "run_id": "ordinary_core_v1r3_pilot250_BI_B_WALL_04CM_probe",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_06CM_probe_s7362",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw003_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw012_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw013_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw022_rgbdv2_BI_B_WALL_06CM_probe_s7362",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw022_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw023_rgbdv2_BI_B_WALL_06CM_probe_s7362",
           "kind": "FP",
           "side_labels": {
             "left": 0,
@@ -31,9 +103,9 @@
       "scope": "Train only; uncalibrated initial rules, not a method ranking"
     },
     "E2_0.1s": {
-      "TP": 3,
-      "TN": 0,
-      "FP": 2,
+      "TP": 7,
+      "TN": 7,
+      "FP": 10,
       "FN": 0,
       "errors": [
         {
@@ -47,6 +119,78 @@
         },
         {
           "run_id": "ordinary_core_v1r3_pilot250_BI_B_WALL_04CM_probe",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_06CM_probe_s7362",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw003_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw012_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw013_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw022_rgbdv2_BI_B_WALL_06CM_probe_s7362",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw022_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw023_rgbdv2_BI_B_WALL_06CM_probe_s7362",
           "kind": "FP",
           "side_labels": {
             "left": 0,
@@ -58,9 +202,9 @@
       "scope": "Train only; uncalibrated initial rules, not a method ranking"
     },
     "E2_0.3s": {
-      "TP": 3,
-      "TN": 0,
-      "FP": 2,
+      "TP": 7,
+      "TN": 7,
+      "FP": 10,
       "FN": 0,
       "errors": [
         {
@@ -74,6 +218,78 @@
         },
         {
           "run_id": "ordinary_core_v1r3_pilot250_BI_B_WALL_04CM_probe",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_06CM_probe_s7362",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw003_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw012_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw013_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw022_rgbdv2_BI_B_WALL_06CM_probe_s7362",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw022_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw023_rgbdv2_BI_B_WALL_06CM_probe_s7362",
           "kind": "FP",
           "side_labels": {
             "left": 0,
@@ -85,9 +301,9 @@
       "scope": "Train only; uncalibrated initial rules, not a method ranking"
     },
     "E2_0.5s": {
-      "TP": 3,
-      "TN": 0,
-      "FP": 2,
+      "TP": 7,
+      "TN": 7,
+      "FP": 10,
       "FN": 0,
       "errors": [
         {
@@ -107,10 +323,166 @@
             "right": 0
           },
           "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_06CM_probe_s7362",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw003_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw012_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw013_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw022_rgbdv2_BI_B_WALL_06CM_probe_s7362",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw022_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
+        },
+        {
+          "run_id": "ordinary_core_v1_core_draw023_rgbdv2_BI_B_WALL_06CM_probe_s7362",
+          "kind": "FP",
+          "side_labels": {
+            "left": 0,
+            "right": 0
+          },
+          "actual_decision": "PASSABLE"
         }
       ],
       "scope": "Train only; uncalibrated initial rules, not a method ranking"
     }
+  },
+  "formal_train_reference_check": {
+    "E1_0.0s": {
+      "TP": 5,
+      "TN": 7,
+      "FP": 8,
+      "FN": 0
+    },
+    "E2_0.1s": {
+      "TP": 5,
+      "TN": 7,
+      "FP": 8,
+      "FN": 0
+    },
+    "E2_0.3s": {
+      "TP": 5,
+      "TN": 7,
+      "FP": 8,
+      "FN": 0
+    },
+    "E2_0.5s": {
+      "TP": 5,
+      "TN": 7,
+      "FP": 8,
+      "FN": 0
+    }
+  },
+  "evaluation_scope": {
+    "cohort_sha256": "9a3bf8896e48b31806d07e6239ea46306c016803f45e64b1a726cba7ee5ea770",
+    "all_train_reference_ids": [
+      "ordinary_core_recovery_v2_draw002_left_reference",
+      "ordinary_core_recovery_v2_draw003_right_reference",
+      "ordinary_core_recovery_v2_recovery_matched_train_001_BI_B_WALL_NOWALL_reference_right_s7364",
+      "ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_04CM_probe_s7362",
+      "ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_04CM_probe_s7363",
+      "ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_06CM_probe_s7362",
+      "ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+      "ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_NOWALL_reference_right_s7362",
+      "ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_NOWALL_reference_right_s7363",
+      "ordinary_core_v1_core_draw003_rgbdv2_BI_B_WALL_04CM_probe_s7362",
+      "ordinary_core_v1_core_draw003_rgbdv2_BI_B_WALL_04CM_probe_s7363",
+      "ordinary_core_v1_core_draw003_rgbdv2_BI_B_WALL_06CM_probe_s7362",
+      "ordinary_core_v1_core_draw003_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+      "ordinary_core_v1_core_draw012_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+      "ordinary_core_v1_core_draw013_rgbdv2_BI_B_WALL_06CM_probe_s7362",
+      "ordinary_core_v1_core_draw013_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+      "ordinary_core_v1_core_draw022_rgbdv2_BI_B_WALL_06CM_probe_s7362",
+      "ordinary_core_v1_core_draw022_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+      "ordinary_core_v1_core_draw023_rgbdv2_BI_B_WALL_06CM_probe_s7362",
+      "ordinary_core_v1_core_draw023_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+      "ordinary_core_v1r2_pilot250_BI_B_WALL_06CM_probe",
+      "ordinary_core_v1r2_pilot250_BI_B_WALL_NOWALL_reference_right",
+      "ordinary_core_v1r3_pilot250_BI_B_WALL_04CM_probe",
+      "ordinary_core_v1r4_heavy350_reference_right"
+    ],
+    "formal_train_reference_ids": [
+      "ordinary_core_recovery_v2_draw002_left_reference",
+      "ordinary_core_recovery_v2_draw003_right_reference",
+      "ordinary_core_recovery_v2_recovery_matched_train_001_BI_B_WALL_NOWALL_reference_right_s7364",
+      "ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_04CM_probe_s7362",
+      "ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_04CM_probe_s7363",
+      "ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_06CM_probe_s7362",
+      "ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+      "ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_NOWALL_reference_right_s7362",
+      "ordinary_core_v1_core_draw002_rgbdv2_BI_B_WALL_NOWALL_reference_right_s7363",
+      "ordinary_core_v1_core_draw003_rgbdv2_BI_B_WALL_04CM_probe_s7362",
+      "ordinary_core_v1_core_draw003_rgbdv2_BI_B_WALL_04CM_probe_s7363",
+      "ordinary_core_v1_core_draw003_rgbdv2_BI_B_WALL_06CM_probe_s7362",
+      "ordinary_core_v1_core_draw003_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+      "ordinary_core_v1_core_draw012_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+      "ordinary_core_v1_core_draw013_rgbdv2_BI_B_WALL_06CM_probe_s7362",
+      "ordinary_core_v1_core_draw013_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+      "ordinary_core_v1_core_draw022_rgbdv2_BI_B_WALL_06CM_probe_s7362",
+      "ordinary_core_v1_core_draw022_rgbdv2_BI_B_WALL_06CM_probe_s7363",
+      "ordinary_core_v1_core_draw023_rgbdv2_BI_B_WALL_06CM_probe_s7362",
+      "ordinary_core_v1_core_draw023_rgbdv2_BI_B_WALL_06CM_probe_s7363"
+    ],
+    "pilot_reference_ids": [
+      "ordinary_core_v1r2_pilot250_BI_B_WALL_06CM_probe",
+      "ordinary_core_v1r2_pilot250_BI_B_WALL_NOWALL_reference_right",
+      "ordinary_core_v1r3_pilot250_BI_B_WALL_04CM_probe",
+      "ordinary_core_v1r4_heavy350_reference_right"
+    ],
+    "legacy_initial_check_includes_pilots": true
   },
   "trained_or_calibrated": false,
   "online_robot_control": false,

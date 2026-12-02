@@ -1,0 +1,426 @@
+{
+  "utc": "2026-12-02T13:31:37.305139+00:00",
+  "recovery_state": {
+    "status": "RUNNING_PHYSICS",
+    "pid": 4094652,
+    "heartbeat_utc": "2026-12-02T13:28:08.051665+00:00",
+    "research_complete": false,
+    "manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v91.json"
+  },
+  "native_current": {
+    "status": "RUNNING",
+    "current_job": "ordinary_core_recovery_v2_recovery_normal_test_001_BI_B_WALL_NOWALL_reference_right_s7364",
+    "worker_pid": 4107008,
+    "heartbeat_utc": "2026-12-02T13:31:36.003376+00:00"
+  },
+  "formal_splits": {
+    "train": {
+      "P": 5,
+      "B": 15,
+      "episodes": 20,
+      "families": 7,
+      "physical_configs": 11,
+      "P_families": 3
+    },
+    "validation": {
+      "P": 2,
+      "B": 13,
+      "episodes": 15,
+      "families": 8,
+      "physical_configs": 9,
+      "P_families": 2
+    },
+    "calibration": {
+      "P": 1,
+      "B": 9,
+      "episodes": 10,
+      "families": 6,
+      "physical_configs": 6,
+      "P_families": 1
+    },
+    "test": {
+      "P": 0,
+      "B": 7,
+      "episodes": 7,
+      "families": 4,
+      "physical_configs": 4,
+      "P_families": 0
+    }
+  },
+  "formal_training": {
+    "status": "COMPLETED",
+    "actual_fits": 95,
+    "selected": 75,
+    "cohort_sha256": "2f28bc72bd99b479963047578cd71f630029fa3267591169f7fbbd399ba9eb7f",
+    "no_final_method_claim": true
+  },
+  "formal_evaluation": {
+    "status": "WAITING_FOR_DATA",
+    "reason": "Independent Calibration and Test need both reference classes",
+    "confirmation_not_opened": true
+  },
+  "response_training": {
+    "status": "SMOKE_PASSED",
+    "actual_physical_histories": 33,
+    "actual_response_training_updates": 99,
+    "valid_horizon_targets_across_epochs": 26100,
+    "curve": [
+      {
+        "epoch": 1,
+        "mean_huber_loss": 0.2826926123463746
+      },
+      {
+        "epoch": 2,
+        "mean_huber_loss": 0.22794678062200546
+      },
+      {
+        "epoch": 3,
+        "mean_huber_loss": 0.21281484006480736
+      }
+    ],
+    "causal_prefix_max_abs_error": 0.0,
+    "checkpoint_sha256": "fec63a2f0f7d88493980ee6a5a701cfcfb697d2f5ac421a257de07a26593c882",
+    "supervised_labels_used": 0,
+    "formal_traversability_metrics": false,
+    "main_method_selected": false
+  },
+  "development_training": {
+    "status": "DEVELOPMENT_TRAINING_COMPLETED",
+    "epochs": 3,
+    "seed": 50900,
+    "actual_train_episodes": 21,
+    "results": [
+      {
+        "method": "MLP-S",
+        "parameters": 48004,
+        "actual_masked_reference_updates": 63,
+        "mean_train_loss": 0.6005127210288294,
+        "causal_prefix_max_error": null,
+        "streaming_max_error": null,
+        "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/model_development_recovery_v2/MLP-S.pt",
+        "checkpoint_sha256": "b0c0e605ea9a85ba65ce2fd6e03a85cfa124246abff40a6e252f5f28ff39ac23"
+      },
+      {
+        "method": "MLP-H",
+        "parameters": 326916,
+        "actual_masked_reference_updates": 63,
+        "mean_train_loss": 0.8109207453510299,
+        "causal_prefix_max_error": null,
+        "streaming_max_error": null,
+        "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/model_development_recovery_v2/MLP-H.pt",
+        "checkpoint_sha256": "f7927ed60cedaa36aba5a80e2e4dcd5ffc4b8c9f3cca94d02c28771eed853c14"
+      },
+      {
+        "method": "Causal-TCN",
+        "parameters": 228612,
+        "actual_masked_reference_updates": 63,
+        "mean_train_loss": 0.8834088308875463,
+        "causal_prefix_max_error": null,
+        "streaming_max_error": null,
+        "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/model_development_recovery_v2/Causal-TCN.pt",
+        "checkpoint_sha256": "7c50caef7bff3c96493411cf35a1cded35d85b61d704992f37cdaa15aebbfcac"
+      },
+      {
+        "method": "R1",
+        "parameters": 100868,
+        "actual_masked_reference_updates": 63,
+        "mean_train_loss": 0.5361873755852381,
+        "causal_prefix_max_error": 0.0,
+        "streaming_max_error": 1.1920928955078125e-07,
+        "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/model_development_recovery_v2/R1.pt",
+        "checkpoint_sha256": "b2369557702267583ceaf6ef95f9e1ca97c47df5b22f3f01a20d21151c819c66"
+      },
+      {
+        "method": "R2-M",
+        "parameters": 195844,
+        "actual_masked_reference_updates": 63,
+        "mean_train_loss": 0.9529428643656993,
+        "causal_prefix_max_error": 0.0,
+        "streaming_max_error": 5.21540641784668e-08,
+        "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/model_development_recovery_v2/R2-M.pt",
+        "checkpoint_sha256": "42fa3511afa27c47000b1336a46e8b198411c20cb561b7e7cda35683af7ef47a"
+      },
+      {
+        "method": "R2-P",
+        "parameters": 153451,
+        "actual_masked_reference_updates": 63,
+        "mean_train_loss": 0.5361873755852381,
+        "causal_prefix_max_error": 0.0,
+        "streaming_max_error": 1.1920928955078125e-07,
+        "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/model_development_recovery_v2/R2-P.pt",
+        "checkpoint_sha256": "c3678d04b779700f0440c033be00a16694162b384df62e6dedb60e428f41077a"
+      },
+      {
+        "method": "R2",
+        "parameters": 248427,
+        "actual_masked_reference_updates": 63,
+        "mean_train_loss": 0.9529428643656993,
+        "causal_prefix_max_error": 0.0,
+        "streaming_max_error": 5.21540641784668e-08,
+        "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/model_development_recovery_v2/R2.pt",
+        "checkpoint_sha256": "dca3eb8a5cf0c4b94e7050bade15f3686a75e62ccbee7ed66a4c6bd027c4d1bd"
+      },
+      {
+        "method": "R1_CONCAT_GRU",
+        "parameters": 59204,
+        "actual_masked_reference_updates": 63,
+        "mean_train_loss": 0.4879551249600592,
+        "causal_prefix_max_error": null,
+        "streaming_max_error": null,
+        "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/model_development_recovery_v2/R1_CONCAT_GRU.pt",
+        "checkpoint_sha256": "e23c63773cdaf2bf28828fae873485f3f8cb7d0cec36d2d8d766f19ee0c17afc"
+      },
+      {
+        "method": "R1_LEFT_ONLY",
+        "parameters": 100868,
+        "actual_masked_reference_updates": 63,
+        "mean_train_loss": 0.5926579606556703,
+        "causal_prefix_max_error": 0.0,
+        "streaming_max_error": 1.1920928955078125e-07,
+        "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/model_development_recovery_v2/R1_LEFT_ONLY.pt",
+        "checkpoint_sha256": "cbc29fc2a33bfc0938828a52547b414a8378b0c7f2e859c10db1344a747646bf"
+      },
+      {
+        "method": "R1_RIGHT_ONLY",
+        "parameters": 100868,
+        "actual_masked_reference_updates": 63,
+        "mean_train_loss": 0.6023124515537231,
+        "causal_prefix_max_error": 0.0,
+        "streaming_max_error": 1.1920928955078125e-07,
+        "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/model_development_recovery_v2/R1_RIGHT_ONLY.pt",
+        "checkpoint_sha256": "5cb316bba06ca3c42adceec80f960df82ddc9b1ca0a2f5267be932deea5e72b6"
+      },
+      {
+        "method": "R1_BOTH_NO_BODY",
+        "parameters": 100868,
+        "actual_masked_reference_updates": 63,
+        "mean_train_loss": 0.5853277002535169,
+        "causal_prefix_max_error": 0.0,
+        "streaming_max_error": 1.1920928955078125e-07,
+        "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/model_development_recovery_v2/R1_BOTH_NO_BODY.pt",
+        "checkpoint_sha256": "337fc98f8f176e25e23530f5183254eefee79c7e2939f7a423c6e2ac320d7624"
+      },
+      {
+        "method": "R1_LAST",
+        "parameters": 100868,
+        "actual_masked_reference_updates": 63,
+        "mean_train_loss": 0.5570327625388191,
+        "causal_prefix_max_error": 0.0,
+        "streaming_max_error": 1.1920928955078125e-07,
+        "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/model_development_recovery_v2/R1_LAST.pt",
+        "checkpoint_sha256": "08eab3ba6db7d649683b84018fe1343eda987df1d52c729018f4edbaf96f1642"
+      },
+      {
+        "method": "R1_TIME_SHUFFLE",
+        "parameters": 100868,
+        "actual_masked_reference_updates": 63,
+        "mean_train_loss": 0.635651364567734,
+        "causal_prefix_max_error": 0.0,
+        "streaming_max_error": 1.1920928955078125e-07,
+        "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/model_development_recovery_v2/R1_TIME_SHUFFLE.pt",
+        "checkpoint_sha256": "a69749fc676de86fdbbb9559a36d98fa62bda1106b9fa2659a32a4842ab6f1c6"
+      },
+      {
+        "method": "R1_REDUCED_10HZ",
+        "parameters": 100868,
+        "actual_masked_reference_updates": 63,
+        "mean_train_loss": 0.5439781295874763,
+        "causal_prefix_max_error": 0.0,
+        "streaming_max_error": 1.6391277313232422e-07,
+        "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/model_development_recovery_v2/R1_REDUCED_10HZ.pt",
+        "checkpoint_sha256": "fa1458b124873886509eefb4b2523c1edf7242ea7eacb77df01ac00f6c1a202b"
+      },
+      {
+        "method": "R1_SHORT_1S",
+        "parameters": 100868,
+        "actual_masked_reference_updates": 63,
+        "mean_train_loss": 0.5379402591359048,
+        "causal_prefix_max_error": 0.0,
+        "streaming_max_error": 1.1920928955078125e-07,
+        "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/model_development_recovery_v2/R1_SHORT_1S.pt",
+        "checkpoint_sha256": "1b0a0460f4b7cdf81b67c57c693e3368197dbbf32e78dd07123668a39d46d3f1"
+      }
+    ],
+    "formal_method_comparison": false,
+    "no_test_or_confirmation_used": true,
+    "notes": [
+      "These Train-only development updates do not support a performance ranking.",
+      "R2-P/R2 response training is performed in the separate response-only run; this path audits classification gradients.",
+      "R1_LAST and R1_RESET_EACH_FRAME have equivalent no-memory semantics.",
+      "Single-arm controls retain common actions; body sensor masking retains phase/mask."
+    ]
+  },
+  "bounded_continuation": {
+    "valid_for_reference_retry": true,
+    "actual_steps": 12341,
+    "physical_error": "CORE_BOUNDED_SPEED_DIAGNOSTIC_ENDED_NOT_A_LABEL",
+    "peak_speed_mps": 5.236045837402344,
+    "last_250ms_speed_max_mps": 0.04519970715045929,
+    "max_stretch": 1.1123400926589966,
+    "max_attachment_drift_m": 0.00013190065510571003,
+    "no_supervised_label": true,
+    "source_sha256": "1aa100d6b6e5c8cf8cddd459249922d1659f9230079d1133d0e8ba00d9c81dc7"
+  },
+  "new_physics": [
+    {
+      "id": "ordinary_core_recovery_v2_cloth_speed_tail2s",
+      "scene_id": "BI_B_WALL_NOWALL",
+      "split": "train",
+      "role": "diagnostic",
+      "status": "TECHNICALLY_BLOCKED",
+      "technical_reason": "CORE_BOUNDED_SPEED_DIAGNOSTIC_ENDED_NOT_A_LABEL",
+      "label": null,
+      "passage_proof": null
+    },
+    {
+      "id": "ordinary_core_recovery_v2_wall4_hand_gate_pair",
+      "scene_id": "BI_B_WALL_04CM",
+      "split": "validation",
+      "role": "probe",
+      "status": "TECHNICALLY_BLOCKED",
+      "technical_reason": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+      "label": null,
+      "passage_proof": null
+    },
+    {
+      "id": "ordinary_core_recovery_v2_draw003_right_reference",
+      "scene_id": "BI_B_WALL_NOWALL",
+      "split": "train",
+      "role": "reference_right",
+      "status": "PHYSICS_VALID_UNLABELLED",
+      "technical_reason": [],
+      "label": 1,
+      "passage_proof": {
+        "valid": true,
+        "complete_cloth_behind_native_body_gap_m": 1.648069542589532,
+        "full_body_record": {
+          "step": 12278,
+          "native_all_body_min_x": 2.2390273152522817,
+          "inside_original_width": true,
+          "full_body": true,
+          "stable_settle_s": 0.5
+        },
+        "goal_error_m": 0.030032551078733642,
+        "map_source": "Actual onboard RGBD/DINO/SAM/depth + encoder FK/IMU/foot odometry; no simulator truth"
+      }
+    },
+    {
+      "id": "ordinary_core_recovery_v2_draw002_left_reference",
+      "scene_id": "BI_B_WALL_NOWALL",
+      "split": "train",
+      "role": "reference_left",
+      "status": "PHYSICS_VALID_UNLABELLED",
+      "technical_reason": [],
+      "label": 1,
+      "passage_proof": {
+        "valid": true,
+        "complete_cloth_behind_native_body_gap_m": 1.658989988045299,
+        "full_body_record": {
+          "step": 10784,
+          "native_all_body_min_x": 1.080460238182566,
+          "inside_original_width": true,
+          "full_body": true,
+          "stable_settle_s": 0.5
+        },
+        "goal_error_m": 0.04883576945012823,
+        "map_source": "Actual onboard RGBD/DINO/SAM/depth + encoder FK/IMU/foot odometry; no simulator truth"
+      }
+    },
+    {
+      "id": "ordinary_core_recovery_v2_recovery_heavy_val_001_BI_A01_BASIC_CLOTH_reference_right_s7364",
+      "scene_id": "BI_A01_BASIC_CLOTH",
+      "split": "validation",
+      "role": "reference_right",
+      "status": "PHYSICS_VALID_UNLABELLED",
+      "technical_reason": [],
+      "label": 1,
+      "passage_proof": {
+        "valid": true,
+        "complete_cloth_behind_native_body_gap_m": 1.6925884472358046,
+        "full_body_record": {
+          "step": 12087,
+          "native_all_body_min_x": 2.476312106986767,
+          "inside_original_width": true,
+          "full_body": true,
+          "stable_settle_s": 0.5
+        },
+        "goal_error_m": 0.050143345036393616,
+        "map_source": "Actual onboard RGBD/DINO/SAM/depth + encoder FK/IMU/foot odometry; no simulator truth"
+      }
+    },
+    {
+      "id": "ordinary_core_recovery_v2_recovery_matched_train_001_BI_B_WALL_NOWALL_reference_right_s7364",
+      "scene_id": "BI_B_WALL_NOWALL",
+      "split": "train",
+      "role": "reference_right",
+      "status": "PHYSICS_VALID_UNLABELLED",
+      "technical_reason": [],
+      "label": 1,
+      "passage_proof": {
+        "valid": true,
+        "complete_cloth_behind_native_body_gap_m": 1.7303193082226764,
+        "full_body_record": {
+          "step": 12151,
+          "native_all_body_min_x": 2.3051699500687035,
+          "inside_original_width": true,
+          "full_body": true,
+          "stable_settle_s": 0.5
+        },
+        "goal_error_m": 0.02993968789524795,
+        "map_source": "Actual onboard RGBD/DINO/SAM/depth + encoder FK/IMU/foot odometry; no simulator truth"
+      }
+    },
+    {
+      "id": "ordinary_core_recovery_v2_recovery_normal_val_002_BI_B_WALL_NOWALL_reference_right_s7364",
+      "scene_id": "BI_B_WALL_NOWALL",
+      "split": "validation",
+      "role": "reference_right",
+      "status": "PHYSICS_VALID_UNLABELLED",
+      "technical_reason": [],
+      "label": 1,
+      "passage_proof": {
+        "valid": true,
+        "complete_cloth_behind_native_body_gap_m": 1.6290939633657837,
+        "full_body_record": {
+          "step": 12253,
+          "native_all_body_min_x": 2.337609330340457,
+          "inside_original_width": true,
+          "full_body": true,
+          "stable_settle_s": 0.5
+        },
+        "goal_error_m": 0.028905706465661044,
+        "map_source": "Actual onboard RGBD/DINO/SAM/depth + encoder FK/IMU/foot odometry; no simulator truth"
+      }
+    },
+    {
+      "id": "ordinary_core_recovery_v2_recovery_normal_cal_001_BI_B_WALL_NOWALL_reference_right_s7364",
+      "scene_id": "BI_B_WALL_NOWALL",
+      "split": "calibration",
+      "role": "reference_right",
+      "status": "PHYSICS_VALID_UNLABELLED",
+      "technical_reason": [],
+      "label": 1,
+      "passage_proof": {
+        "valid": true,
+        "complete_cloth_behind_native_body_gap_m": 1.6354728340030906,
+        "full_body_record": {
+          "step": 12292,
+          "native_all_body_min_x": 2.3554459720158603,
+          "inside_original_width": true,
+          "full_body": true,
+          "stable_settle_s": 0.5
+        },
+        "goal_error_m": 0.05255352393479256,
+        "map_source": "Actual onboard RGBD/DINO/SAM/depth + encoder FK/IMU/foot odometry; no simulator truth"
+      }
+    }
+  ],
+  "video_paths": [
+    "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/videos/01_original_cloth_speed_failure.mp4",
+    "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/videos/02_original_heavy350_complete_pass.mp4",
+    "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/videos/03_original_wall4_hand_gate.mp4",
+    "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/videos/04_repaired_wall4_probe_actual.mp4",
+    "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/videos/05_new_independent_passage.mp4"
+  ],
+  "research_complete": false
+}

@@ -7,7 +7,7 @@ cohort and independent weight files. Test never selects a checkpoint/threshold.
 """
 import os
 os.environ.setdefault('OMP_NUM_THREADS','1');os.environ.setdefault('OPENBLAS_NUM_THREADS','1')
-import argparse,copy,time
+import argparse,copy,time,hashlib,json,fcntl
 from pathlib import Path
 import numpy as np
 import torch
@@ -133,7 +133,9 @@ def smoke(output_name='response_smoke_v1'):
         causal_error=float((a-b).abs().max())
     write(dest/'result.json',dict(status='SMOKE_PASSED'if mask_count and causal_error<1e-5 else'TECHNICALLY_BLOCKED',actual_physical_histories=len(rows),actual_response_training_updates=len(rows)*3,valid_horizon_targets_across_epochs=mask_count,curve=curve,causal_prefix_max_abs_error=causal_error,checkpoint_sha256=sha(dest/'model.pt'),supervised_labels_used=0,formal_traversability_metrics=False,main_method_selected=False))
 
-def audit_models():
+def audit_models(output_name='model_development_recovery_v2'):
+    dest=OUT/output_name
+    if (dest/'result.json').exists():return
     cohort=read(OUT/'cohort_v1.json');rows=[e for e in cohort['episodes']if e['split']=='train']
     if not rows:raise ValueError('Actual Train reference data required for model audit')
     data,names,groups=load(rows);mean,std=normalize(data,names,groups);results=[];fields=response_fields(names)
@@ -147,25 +149,42 @@ def audit_models():
                 stream_error=float((short-torch.stack(stream)).abs().max())
             if causal_error>1e-5 or stream_error>1e-5:raise ValueError('Core recurrent/attention causality or streaming mismatch:'+method)
         opt=torch.optim.AdamW(model.parameters(),lr=.001);losses=[]
-        for r in data:
-            model.train();logits,_,_=infer(model,method,r,names,groups,mean,std);loss=marginal_loss(logits,r['labels'].expand(len(logits),-1))
-            if not torch.isfinite(loss):raise ValueError('Core model audit nonfinite:'+method)
-            opt.zero_grad();loss.backward();torch.nn.utils.clip_grad_norm_(model.parameters(),5);opt.step();losses.append(float(loss.detach()))
-        results.append(dict(method=method,parameters=sum(p.numel()for p in model.parameters()),actual_masked_reference_updates=len(losses),mean_train_loss=float(np.mean(losses)),causal_prefix_max_error=causal_error,streaming_max_error=stream_error))
-    write(REP/'MODEL_IMPLEMENTATION_AUDIT.json',dict(status='SMOKE_PASSED',actual_train_episodes=len(data),results=results,formal_method_comparison=False,no_test_or_confirmation_used=True,notes=['R1_LAST and R1_RESET_EACH_FRAME have equivalent no-memory semantics.','Single-arm controls retain common actions; body sensor masking retains phase/mask.']))
+        for epoch in range(3):
+            for r in data:
+                model.train();logits,_,_=infer(model,method,r,names,groups,mean,std);loss=marginal_loss(logits,r['labels'].expand(len(logits),-1))
+                if not torch.isfinite(loss):raise ValueError('Core model audit nonfinite:'+method)
+                opt.zero_grad();loss.backward();torch.nn.utils.clip_grad_norm_(model.parameters(),5);opt.step();losses.append(float(loss.detach()))
+        checkpoint=dest/(method+'.pt')
+        atomic_save(dict(model=model.state_dict(),method=method,seed=SEEDS[0],normalizer_mean=mean,normalizer_std=std,train_history_shas=[r['e']['histories']for r in data],development_only=True),checkpoint)
+        results.append(dict(method=method,parameters=sum(p.numel()for p in model.parameters()),actual_masked_reference_updates=len(losses),mean_train_loss=float(np.mean(losses)),causal_prefix_max_error=causal_error,streaming_max_error=stream_error,checkpoint=str(checkpoint),checkpoint_sha256=sha(checkpoint)))
+        write(dest/'progress.json',dict(completed_methods=results,formal_method_comparison=False))
+    result=dict(status='DEVELOPMENT_TRAINING_COMPLETED',epochs=3,seed=SEEDS[0],actual_train_episodes=len(data),results=results,formal_method_comparison=False,no_test_or_confirmation_used=True,notes=['These Train-only development updates do not support a performance ranking.','R2-P/R2 response training is performed in the separate response-only run; this path audits classification gradients.','R1_LAST and R1_RESET_EACH_FRAME have equivalent no-memory semantics.','Single-arm controls retain common actions; body sensor masking retains phase/mask.'])
+    write(dest/'result.json',result)
+    write(REP/'MODEL_DEVELOPMENT_RECOVERY_V2.json',result)
 
 def formal():
-    cohort=read(OUT/'cohort_v1.json');eligible=[e for e in cohort['episodes']if e.get('formal_eligible',False)]
+    with(OUT/'formal_training.lock').open('a+')as handle:
+        try:fcntl.flock(handle,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError:return
+        return _formal()
+
+def _formal():
+    # Hash the exact parsed cohort bytes, even if acquisition writes a newer
+    # version while this independent CPU fit is in progress.
+    cohort_bytes=(OUT/'cohort_v1.json').read_bytes();cohort=json.loads(cohort_bytes)
+    digest=hashlib.sha256(cohort_bytes).hexdigest()
+    eligible=[e for e in cohort['episodes']if e.get('formal_eligible',False)]
     counts={r:{'P':sum(e['split']==r and 1 in e['labels'].values()for e in eligible),'B':sum(e['split']==r and set(e['labels'].values())=={0}for e in eligible)}for r in ('train','validation','calibration','test')}
     families={r:len({e['matched_family']for e in eligible if e['split']==r})for r in counts}
-    support=all(counts[r][c]>0 for r in ('train','validation')for c in ('P','B'))and all(families[r]>=2 for r in ('train','validation'))
+    positive_families={r:len({e['matched_family']for e in eligible if e['split']==r and 1 in e['labels'].values()})for r in counts}
+    support=all(counts[r][c]>0 for r in ('train','validation')for c in ('P','B'))and all(positive_families[r]>=2 for r in ('train','validation'))
     if not support:
-        write(OUT/'training_status.json',dict(status='WAITING_FOR_DATA',reason='Need both reference classes and >=2 matched all-RGBD physical families in Train and Validation; pilot mixed-start histories are mechanism/response-only',counts=counts,groups=cohort['group_counts'],families=families,entry=__file__,methods=METHODS,controls=CONTROLS,five_seeds=SEEDS,old400_not_mixed=True));return
+        write(OUT/'training_status.json',dict(status='WAITING_FOR_DATA',reason='Need both reference classes and >=2 independent P families in each of Train and Validation; pilot mixed-start histories are mechanism/response-only. This is a development-fit minimum, not statistical sufficiency.',counts=counts,groups=cohort['group_counts'],families=families,positive_families=positive_families,cohort_sha256=digest,entry=__file__,methods=METHODS,controls=CONTROLS,five_seeds=SEEDS,old400_not_mixed=True));return
     data,names,groups=load([e for e in eligible if e['split']in('train','validation')]);train=[r for r in data if r['e']['split']=='train'];val=[r for r in data if r['e']['split']=='validation'];mean,std=normalize(train,names,groups)
     fields=response_fields(names)
     plans=dict(names=names,indices=[[i for i,n in enumerate(names)if n.startswith('known_plan/'+s+'/')]for s in ('100ms','250ms','500ms')])
     targets={r['e']['episode_id']:responses(r,fields,plans)for r in train};known=[t[m]for t,m in targets.values()if m.any()];scale=torch.cat(known).std(0,unbiased=False).clamp_min(.001)
-    digest=sha(OUT/'cohort_v1.json');dest=OUT/'training'/digest;dest.mkdir(parents=True,exist_ok=True)
+    dest=OUT/'training'/digest;dest.mkdir(parents=True,exist_ok=True)
     source_names=['train_sim5090_core.py','sim5090_core_models.py','sim5090_core_dataset.py','sim5090_predictive_memory.py','sim5090_predictive_memory_v5.py']
     source_hashes={name:sha(Path(__file__).parent/name)for name in source_names}
     frozen=dict(cohort=cohort,cohort_sha256=digest,settings=SETTINGS,methods=METHODS,controls=CONTROLS,source_hashes=source_hashes)
@@ -214,7 +233,7 @@ def formal():
     write(OUT/'training_status.json',dict(status='COMPLETED',actual_fits=sum(len(SETTINGS['lambda_d_candidates'])if m in ('R2-P','R2')else 1 for m in METHODS+CONTROLS)*len(SEEDS),selected=len(results),cohort_sha256=digest,no_final_method_claim=True))
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--response-smoke',action='store_true');p.add_argument('--response-output-name',default='response_smoke_v1');p.add_argument('--audit-models',action='store_true');a=p.parse_args();torch.set_num_threads(1)
-    if a.audit_models:audit_models()
+    p=argparse.ArgumentParser();p.add_argument('--response-smoke',action='store_true');p.add_argument('--response-output-name',default='response_smoke_v1');p.add_argument('--audit-models',action='store_true');p.add_argument('--development-output-name',default='model_development_recovery_v2');a=p.parse_args();torch.set_num_threads(1)
+    if a.audit_models:audit_models(a.development_output_name)
     elif a.response_smoke:smoke(a.response_output_name)
     else:formal()

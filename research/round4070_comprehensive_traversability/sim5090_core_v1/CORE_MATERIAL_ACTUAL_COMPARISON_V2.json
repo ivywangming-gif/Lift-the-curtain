@@ -1,0 +1,222 @@
+{
+  "rows": [
+    {
+      "id": "ordinary_core_v1r4_heavy350_reference_right",
+      "geometry": {
+        "kind": "surface",
+        "width_m": 1.2,
+        "height_m": 1.9850025192652725,
+        "bottom_z_m": 0.03499748073472758,
+        "center_x_m": 0.72,
+        "center_y_m": 0.0,
+        "columns": 25,
+        "rows": 33,
+        "pleat_amplitude_m": 0.0,
+        "pleat_waves": 2,
+        "net_hole_period": 0,
+        "net_hole_size": 1
+      },
+      "configured_areal_mass_g_m2": 349.99999999999994,
+      "nominal_full_sheet_mass_kg": 0.8337010580914144,
+      "actual_native_material_attributes": {
+        "/World/Bimanual/sheet_00/Sheet": {
+          "omniphysics:mass": "0.0",
+          "omniphysics:vertexVelocityDamping": "0.05000000074505806"
+        },
+        "/World/Bimanual/sheet_00/Sheet_PhysicsMaterial": {
+          "omniphysics:density": "175.0",
+          "omniphysics:dynamicFriction": "0.4000000059604645",
+          "omniphysics:staticFriction": "0.5",
+          "omniphysics:surfaceBendStiffness": "0.019999999552965164",
+          "omniphysics:surfaceShearStiffness": "250.0",
+          "omniphysics:surfaceStretchStiffness": "500.0",
+          "omniphysics:surfaceThickness": "0.0020000000949949026"
+        },
+        "/World/Bimanual/sheet_00/Sheet_Attachment/vtx_xform_attachment": {
+          "omniphysics:damping": "0.0",
+          "omniphysics:stiffness": "inf"
+        }
+      },
+      "source_sha256": "6a5c627a235e5755a21c4d6649af60cd4f807489f44c4336b2d6e23f311b3dc6",
+      "native_mass_semantics": "omniphysics:mass=0 requests automatic mass from density/thickness; no direct solver-total-mass measurement claimed",
+      "physical_error": null,
+      "complete": true,
+      "passage": true
+    },
+    {
+      "id": "ordinary_core_v1_core_draw003_rgbdv2_BI_B_WALL_NOWALL_reference_right_s7362",
+      "geometry": {
+        "kind": "surface",
+        "width_m": 1.4941571219882992,
+        "height_m": 1.9850025192652725,
+        "bottom_z_m": 0.03499748073472758,
+        "center_x_m": 0.72,
+        "center_y_m": 0.0,
+        "columns": 25,
+        "rows": 33,
+        "pleat_amplitude_m": 0.0,
+        "pleat_waves": 2,
+        "net_hole_period": 0,
+        "net_hole_size": 1
+      },
+      "configured_areal_mass_g_m2": 216.5471486380975,
+      "nominal_full_sheet_mass_kg": 0.6422584119240314,
+      "actual_native_material_attributes": {
+        "/World/Bimanual/sheet_00/Sheet": {
+          "omniphysics:mass": "0.0",
+          "omniphysics:vertexVelocityDamping": "0.056719813495874405"
+        },
+        "/World/Bimanual/sheet_00/Sheet_PhysicsMaterial": {
+          "omniphysics:density": "108.27357482910156",
+          "omniphysics:dynamicFriction": "0.4365626871585846",
+          "omniphysics:staticFriction": "0.5457033514976501",
+          "omniphysics:surfaceBendStiffness": "0.019999999552965164",
+          "omniphysics:surfaceShearStiffness": "250.0",
+          "omniphysics:surfaceStretchStiffness": "500.0",
+          "omniphysics:surfaceThickness": "0.0020000000949949026"
+        },
+        "/World/Bimanual/sheet_00/Sheet_Attachment/vtx_xform_attachment": {
+          "omniphysics:damping": "0.0",
+          "omniphysics:stiffness": "inf"
+        }
+      },
+      "source_sha256": "51f95d90530b5f628d0b0db42a39bce4af14aa83d7a0a7a8c97c3bbc8633eda2",
+      "native_mass_semantics": "omniphysics:mass=0 requests automatic mass from density/thickness; no direct solver-total-mass measurement claimed",
+      "physical_error": "CLOTH_ATTACHMENT_STRETCH_OR_SPEED",
+      "complete": false,
+      "passage": false
+    },
+    {
+      "id": "ordinary_core_recovery_v2_draw003_right_reference",
+      "geometry": {
+        "kind": "surface",
+        "width_m": 1.4941571219882992,
+        "height_m": 1.9850025192652725,
+        "bottom_z_m": 0.03499748073472758,
+        "center_x_m": 0.72,
+        "center_y_m": 0.0,
+        "columns": 25,
+        "rows": 33,
+        "pleat_amplitude_m": 0.0,
+        "pleat_waves": 2,
+        "net_hole_period": 0,
+        "net_hole_size": 1
+      },
+      "configured_areal_mass_g_m2": 216.5471486380975,
+      "nominal_full_sheet_mass_kg": 0.6422584119240314,
+      "actual_native_material_attributes": {
+        "/World/Bimanual/sheet_00/Sheet": {
+          "omniphysics:mass": "0.0",
+          "omniphysics:vertexVelocityDamping": "0.056719813495874405"
+        },
+        "/World/Bimanual/sheet_00/Sheet_PhysicsMaterial": {
+          "omniphysics:density": "108.27357482910156",
+          "omniphysics:dynamicFriction": "0.4365626871585846",
+          "omniphysics:staticFriction": "0.5457033514976501",
+          "omniphysics:surfaceBendStiffness": "0.019999999552965164",
+          "omniphysics:surfaceShearStiffness": "250.0",
+          "omniphysics:surfaceStretchStiffness": "500.0",
+          "omniphysics:surfaceThickness": "0.0020000000949949026"
+        },
+        "/World/Bimanual/sheet_00/Sheet_Attachment/vtx_xform_attachment": {
+          "omniphysics:damping": "0.0",
+          "omniphysics:stiffness": "inf"
+        }
+      },
+      "source_sha256": "51f95d90530b5f628d0b0db42a39bce4af14aa83d7a0a7a8c97c3bbc8633eda2",
+      "native_mass_semantics": "omniphysics:mass=0 requests automatic mass from density/thickness; no direct solver-total-mass measurement claimed",
+      "physical_error": null,
+      "complete": true,
+      "passage": true
+    },
+    {
+      "id": "ordinary_core_recovery_v2_draw002_left_reference",
+      "geometry": {
+        "kind": "surface",
+        "width_m": 1.2937273050144877,
+        "height_m": 1.9850025192652725,
+        "bottom_z_m": 0.03499748073472758,
+        "center_x_m": 0.72,
+        "center_y_m": 0.0,
+        "columns": 25,
+        "rows": 33,
+        "pleat_amplitude_m": 0.0,
+        "pleat_waves": 2,
+        "net_hole_period": 0,
+        "net_hole_size": 1
+      },
+      "configured_areal_mass_g_m2": 288.8793956162018,
+      "nominal_full_sheet_mass_kg": 0.7418572980279918,
+      "actual_native_material_attributes": {
+        "/World/Bimanual/sheet_00/Sheet": {
+          "omniphysics:mass": "0.0",
+          "omniphysics:vertexVelocityDamping": "0.04666825383901596"
+        },
+        "/World/Bimanual/sheet_00/Sheet_PhysicsMaterial": {
+          "omniphysics:density": "144.439697265625",
+          "omniphysics:dynamicFriction": "0.4583282768726349",
+          "omniphysics:staticFriction": "0.5729103088378906",
+          "omniphysics:surfaceBendStiffness": "0.019999999552965164",
+          "omniphysics:surfaceShearStiffness": "250.0",
+          "omniphysics:surfaceStretchStiffness": "500.0",
+          "omniphysics:surfaceThickness": "0.0020000000949949026"
+        },
+        "/World/Bimanual/sheet_00/Sheet_Attachment/vtx_xform_attachment": {
+          "omniphysics:damping": "0.0",
+          "omniphysics:stiffness": "inf"
+        }
+      },
+      "source_sha256": "4e98fce0af8a5f478a8c835c9ce5fb7f6972057de80f11fb9897a3b776532917",
+      "native_mass_semantics": "omniphysics:mass=0 requests automatic mass from density/thickness; no direct solver-total-mass measurement claimed",
+      "physical_error": null,
+      "complete": true,
+      "passage": true
+    },
+    {
+      "id": "ordinary_core_recovery_v2_recovery_heavy_val_001_BI_A01_BASIC_CLOTH_reference_right_s7364",
+      "geometry": {
+        "kind": "surface",
+        "width_m": 1.28,
+        "height_m": 1.9850025192652725,
+        "bottom_z_m": 0.03499748073472758,
+        "center_x_m": 0.72,
+        "center_y_m": 0.0,
+        "columns": 25,
+        "rows": 33,
+        "pleat_amplitude_m": 0.0,
+        "pleat_waves": 2,
+        "net_hole_period": 0,
+        "net_hole_size": 1
+      },
+      "configured_areal_mass_g_m2": 349.99999999999994,
+      "nominal_full_sheet_mass_kg": 0.8892811286308419,
+      "actual_native_material_attributes": {
+        "/World/Bimanual/sheet_00/Sheet": {
+          "omniphysics:mass": "0.0",
+          "omniphysics:vertexVelocityDamping": "0.054999999701976776"
+        },
+        "/World/Bimanual/sheet_00/Sheet_PhysicsMaterial": {
+          "omniphysics:density": "175.0",
+          "omniphysics:dynamicFriction": "0.3840000033378601",
+          "omniphysics:staticFriction": "0.47999998927116394",
+          "omniphysics:surfaceBendStiffness": "0.019999999552965164",
+          "omniphysics:surfaceShearStiffness": "250.0",
+          "omniphysics:surfaceStretchStiffness": "500.0",
+          "omniphysics:surfaceThickness": "0.0020000000949949026"
+        },
+        "/World/Bimanual/sheet_00/Sheet_Attachment/vtx_xform_attachment": {
+          "omniphysics:damping": "0.0",
+          "omniphysics:stiffness": "inf"
+        }
+      },
+      "source_sha256": "a739e36c09db4097ca83a01a3c6ba36b89ea2a6f6cb5344a896713204a17ac5d",
+      "native_mass_semantics": "omniphysics:mass=0 requests automatic mass from density/thickness; no direct solver-total-mass measurement claimed",
+      "physical_error": null,
+      "complete": true,
+      "passage": true
+    }
+  ],
+  "material_proxy_uncalibrated": true,
+  "controller": "Unchanged original FALCON ONNX + bounded standing probe + direct RGBD/foot-odom feedback",
+  "weight_optimization_not_performed": true
+}

@@ -1,0 +1,31 @@
+{
+  "status": "VERIFIED_COMPLETED_FITS_NOT_FINAL_COMPARISON",
+  "cohort_sha256": "2f28bc72bd99b479963047578cd71f630029fa3267591169f7fbbd399ba9eb7f",
+  "actual_fits": 95,
+  "selected_by_validation": 75,
+  "training_initializations": [
+    50900,
+    50901,
+    50902,
+    50903,
+    50904
+  ],
+  "epochs_per_fit": 12,
+  "actual_eligible_train_episodes": 20,
+  "response_targets_at_trained_prefixes_by_100_250_500ms": [
+    84,
+    82,
+    78
+  ],
+  "response_module_parameter_names": [
+    "response_indices",
+    "plan_response.0.weight",
+    "plan_response.0.bias",
+    "plan_response.2.weight",
+    "plan_response.2.bias"
+  ],
+  "response_module_squared_difference_between_lambda003_and03": 1.0359993100792053,
+  "checkpoint_file_shas_verified": true,
+  "training_source_shas_verified": true,
+  "calibration_or_test_not_used_for_weight_selection": true
+}

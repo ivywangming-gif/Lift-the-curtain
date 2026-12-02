@@ -76,6 +76,17 @@ def run():
             pred=int(r['final']['decision']=='PASSABLE');key=('TP'if pred else'FN')if target else('FP'if pred else'TN');counts[key]+=1
             if pred!=target:errors.append(dict(run_id=r['run_id'],kind=key,side_labels=labels,actual_decision=r['final']['decision']))
         preliminary[f'{kind}_{w}s']=dict(**counts,errors=errors,scope='Train only; uncalibrated initial rules, not a method ranking')
-    write(REP/'E1_E2_EXECUTION_STATUS.json',dict(status='COMPLETED_OFFLINE_INITIAL_RUN'if results else'WAITING_FOR_DATA',actual_histories=len({r['run_id']for r in results}),actual_rule_evaluations=len(results),train_reference_check=preliminary,trained_or_calibrated=False,online_robot_control=False,test_and_confirmation_not_opened=True))
+    formal_truths={run:e['labels']for e in cohort['episodes']if e['split']=='train'and e.get('formal_eligible')for run in e['source_runs']}
+    formal={}
+    for kind,w in [('E1',0.),('E2',.1),('E2',.3),('E2',.5)]:
+        counts={k:0 for k in('TP','TN','FP','FN')}
+        for r in results:
+            if r['kind']!=kind or r['window_s']!=w or r['run_id']not in formal_truths:continue
+            labels=formal_truths[r['run_id']];y=1 if 1 in labels.values()else 0 if set(labels.values())=={0}else None
+            if y is not None:
+                pred=int(r['final']['decision']=='PASSABLE');counts[('TP'if pred else'FN')if y else('FP'if pred else'TN')]+=1
+        formal[f'{kind}_{w}s']=counts
+    scope=dict(cohort_sha256=sha(OUT/'cohort_v1.json'),all_train_reference_ids=sorted(truths),formal_train_reference_ids=sorted(formal_truths),pilot_reference_ids=sorted(set(truths)-set(formal_truths)),legacy_initial_check_includes_pilots=True)
+    write(REP/'E1_E2_EXECUTION_STATUS.json',dict(status='COMPLETED_OFFLINE_INITIAL_RUN'if results else'WAITING_FOR_DATA',actual_histories=len({r['run_id']for r in results}),actual_rule_evaluations=len(results),train_reference_check=preliminary,formal_train_reference_check=formal,evaluation_scope=scope,trained_or_calibrated=False,online_robot_control=False,test_and_confirmation_not_opened=True))
     return results
 if __name__=='__main__':run()

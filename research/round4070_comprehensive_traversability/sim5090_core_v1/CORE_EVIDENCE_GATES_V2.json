@@ -1,0 +1,33 @@
+{
+  "schema": "CORE_EVIDENCE_GATES_V2",
+  "owner_instruction": "/home/ivy/.codex/attachments/0ad8c112-1e94-48d3-87a5-894cfedbaddd/Pasted text.txt",
+  "owner_instruction_sha256": "1240dc60a823ab422db35c3cabcbaa4a90403b6e32267acbf6b82174ff22aaf5",
+  "authorization": "Owner explicitly authorizes versioned removal of project-only unjustified endpoints/node-speed terminations in independent controlled software simulation. No signatures requested.",
+  "source_hashes": {
+    "sim5090_ordinary_speed_policy.py": "ae63125126d1ec15bb0f3e925572c42aa82e8b66ef3a9cbe1f3025a085f98041",
+    "sim5090_falcon_foundation_contact.py": "7507eec1e4e4346ed2418881d4e84a253d8eabfb2f654819d2fda9320982705a",
+    "sim5090_core_probe.py": "7728cec2fa1f4681ba5429289c9cac894f452319da463ded4c9ef9ff5ebc0bfc",
+    "run_sim5090_ordinary_skills_queue.py": "c463d784f650864a490b3eeaa49bf739598567991c3df63e0a2e77cead89c27e",
+    "run_sim5090_core_recovery.py": "9207be141e7ca4852e2d59738b58c09fa03faca03ee6f88df4fea623fb5e2688"
+  },
+  "changes": {
+    "hand_world_x_abs_mps": 0.2,
+    "hand_surface_norm_mps": 0.5,
+    "hand_speed_policy": "200Hz diagnostics, not a standalone hard termination",
+    "cloth_node_speed_mps": 5.0,
+    "cloth_speed_policy": "200Hz diagnostic; actual bounded continuation performed before full references",
+    "attachment_drift_m": 0.02,
+    "neighbor_stretch_ratio": 3.0,
+    "structural_policy": "Hard stops retained",
+    "penetration_policy": "Original native/conservative mixed geometry guard retained including UNKNOWN",
+    "robot_native_limits": "Original position, joint velocity, applied torque, nonfinite, fall and tilt hard stops retained"
+  },
+  "paired_evidence": {
+    "bounded_cloth": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/BOUNDED_CLOTH_CONTINUATION_V2.json",
+    "wall4_new": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_recovery_v2_wall4_hand_gate_pair/ordinary_skill_result.json"
+  },
+  "old_trials_and_protocols_unchanged": true,
+  "frozen_falcon_sha256": "8ac8f51875b878a79d9b5782e702b66572697e204ed262e2002b55631f3105d0",
+  "registered_manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v90.json",
+  "utc": "2026-12-02T12:52:11.669007+00:00"
+}

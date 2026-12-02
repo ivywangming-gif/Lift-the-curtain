@@ -219,7 +219,7 @@ def render(args, app):
                     text.append(f'Test={test} | reference speed={timing if timing else "legacy timing"} m/s | guard={policy}')
                     if ordinary_commands:
                         command=ordinary_commands[max(0,min(np.searchsorted(command_times,t,side='right')-1,len(ordinary_commands)-1))]
-                        text.append(f'Reference progress={command.get("alpha",0):.3f} | body command='+str(np.round(command.get('body_command',[0,0,0]),3)))
+                        text.append(f'Reference progress={np.round(command.get("alpha",0),3)} | body command='+str(np.round(command.get('body_command',[0,0,0]),3)))
                     # Compact truthful labels leave the main body's head and
                     # arms visible; details remain in the linked JSON evidence.
                     text=[f'ORIGINAL FALCON | t={t:.2f}s | {phase}',
@@ -258,7 +258,31 @@ def render(args, app):
                         cv2.putText(canvas,'OBLIQUE FULL BODY',(1420,45),cv2.FONT_HERSHEY_SIMPLEX,.52,(255,255,255),2)
                         cv2.putText(canvas,'OVERHEAD HAND / CLOTH DIAGNOSTIC',(1420,335),cv2.FONT_HERSHEY_SIMPLEX,.48,(255,255,255),2)
 
-                    if ordinary_commands:text.append(f'Reference progress={command.get("alpha",0):.3f} | executed body command='+str(np.round(command.get('body_command',[0,0,0]),3)))
+                    if ordinary_commands:text.append(f'Reference progress={np.round(command.get("alpha",0),3)} | executed body command='+str(np.round(command.get('body_command',[0,0,0]),3)))
+                    if control_protocol.get('core_protocol')=='CORE_V1':
+                        phase=command['phase'] if ordinary_commands else phase
+                        text=[f'CORE V1 | ORIGINAL FALCON | t={t:.2f}s | {phase}',
+                            'EPISODE: '+args.source.name,
+                            'NO TRAVERSABILITY MODEL | OFFLINE STATE REPLAY | actual robot + cloth, 10 Hz',
+                            f'Actual fixed-tip depth: L={depth[0]:+.2f}cm R={depth[1]:+.2f}cm',
+                            standing_line,
+                            'Gate revision: '+control_protocol.get('core_gate_revision','HISTORICAL_CORE_V1'),
+                            ('POST-RUN STOP: '+str(error)) if error else 'POST-RUN: '+ordinary['phase']+' | all-body crossings='+str(len(ordinary.get('full_body_passage_records',[])))]
+                        audit_path=ROOT/'research/round4070_comprehensive_traversability/sim5090_core_v1/GATE_AUDIT_V2.json'
+                        if audit_path.exists():
+                            audit=read(audit_path)
+                            for failure in audit['hand_failures']:
+                                if failure['id']==args.source.name:
+                                    text.append(f'POST-RUN RAW GUARD t={failure["time_s"]:.3f}s phase={failure["phase"]}')
+                                    text.append('Surface |vx|='+str(np.round(failure['max_abs_world_x_mps'],4))+' m/s; legacy limit=0.20')
+                                    text.append('Surface norm='+str(np.round(failure['max_surface_norm_mps'],4))+' m/s; legacy limit=0.50')
+                        trigger=args.source/'cloth_guard_200hz/trigger.json'
+                        if trigger.exists():
+                            alert=read(trigger)
+                            text.append(f'POST-RUN node-speed ALERT: {alert["node_speed_mps"]:.3f}m/s > legacy5; t={alert["time_s"]:.3f}s')
+                            text.append(f'Edge stretch={alert["neighbor_stretch"]:.3f}/3; attachment={1000*max(alert["attachment_drift_m"]):.3f}mm/20')
+                        cv2.putText(canvas,'OBLIQUE FULL BODY',(1420,45),cv2.FONT_HERSHEY_SIMPLEX,.52,(255,255,255),2)
+                        cv2.putText(canvas,'HAND / CLOTH INTERACTION',(1420,335),cv2.FONT_HERSHEY_SIMPLEX,.52,(255,255,255),2)
                 else:text.append('POST-RUN OUTCOME: '+str(standing_result.get('physical_error') or standing_result.get('technical_incomplete_reason') or ('motion program complete; verify actual retreat' if standing_result['program_complete'] else 'incomplete')))
             import textwrap
             wrapped=[line for message in text for line in textwrap.wrap(message,width=90)]

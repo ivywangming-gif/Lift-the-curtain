@@ -12,8 +12,9 @@ from run_sim5090_v1 import ROOT,read,write,sha
 from sim5090_core_dataset import OUT,REP
 
 
-def analyze():
-    ids={
+def analyze(ids=None,prefix='MATCHED_WALL',mass_g_m2=250,seed=7362):
+    recovery=ids is not None
+    ids=ids or {
         'No wall':'ordinary_core_v1r2_pilot250_BI_B_WALL_NOWALL_probe',
         '2 cm':'ordinary_core_v1r2_pilot250_BI_B_WALL_02CM_probe',
         '4 cm':'ordinary_core_v1r3_pilot250_BI_B_WALL_04CM_probe',
@@ -34,6 +35,7 @@ def analyze():
         run_result=read(ROOT/'outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue'/run/'ordinary_skill_result.json')
         data[label]=dict(t=t,phase=phase,upper_reference=x[:,[i for i,n in enumerate(names)if n.startswith('action/upper_reference_')]],progress=x[:,[lookup[s+'/delta/x']for s in('left','right')]],reference=x[:,[lookup[s+'/reference_progress/x']for s in('left','right')]],tracking=np.stack(track,1),effort=np.stack(load,1))
         stats.append(dict(condition=label,run_id=run,physics_status=row['status'],physics_steps=run_result['native_steps'],actual_history_s=float(t[-1]),physical_error=run_result.get('physical_error'),peak_depth_m=run_result['peak_depth_behind_initial_plane_m'],full_return=run_result['acceptance']['full_return'],observations_sha256=sha(path)))
+    if len(data)<2:return
     common=min(v['t'][-1]for v in data.values());fig,axes=plt.subplots(4,2,figsize=(12,11),sharex=True)
     for col,side in enumerate(('Left','Right')):
         for r,(key,unit)in enumerate((('reference','Reference progress (m)'),('progress','Actual progress (m)'),('tracking','Tracking RMS (rad)'),('effort','Effort proxy norm (Nm)'))):
@@ -43,8 +45,8 @@ def analyze():
             ax.set_ylabel(unit);ax.grid(alpha=.25)
             if r==0:ax.set_title(side+' — common observed interval')
         axes[-1,col].set_xlabel('Time since actual ADVANCE began (s)')
-    axes[0,0].legend(ncol=2);fig.suptitle('Core V1 matched 250 g/m² histories — one physical draw; no inferred future samples')
-    fig.tight_layout();path=REP/'MATCHED_WALL_COMMON_TIME.png';fig.savefig(path,dpi=160);plt.close(fig)
+    axes[0,0].legend(ncol=2);fig.suptitle(f'Core V1 matched {mass_g_m2} g/m² histories — one physical draw; no inferred future samples')
+    fig.tight_layout();path=REP/(prefix+'_COMMON_TIME.png');fig.savefig(path,dpi=160);plt.close(fig)
     fig,axes=plt.subplots(3,2,figsize=(12,8),sharex=True)
     for col,side in enumerate(('Left','Right')):
         for rr,(key,unit)in enumerate((('progress','Actual progress (m)'),('tracking','Tracking RMS (rad)'),('effort','Effort proxy norm (Nm)'))):
@@ -53,8 +55,8 @@ def analyze():
             ax.axvspan(0,common,color='gray',alpha=.12);ax.set_ylabel(unit);ax.grid(alpha=.25)
             if rr==0:ax.set_title(side+' — each recorded history ends at its actual cutoff')
         axes[-1,col].set_xlabel('Time since ADVANCE began (s)')
-    axes[0,0].legend(ncol=2);fig.suptitle('Available measured histories; 2 cm technical stop has no fabricated tail')
-    fig.tight_layout();fig.savefig(REP/'MATCHED_WALL_AVAILABLE_HISTORY.png',dpi=160);plt.close(fig)
+    axes[0,0].legend(ncol=2);fig.suptitle('Available measured histories; technical stops have no fabricated tail')
+    fig.tight_layout();fig.savefig(REP/(prefix+'_AVAILABLE_HISTORY.png'),dpi=160);plt.close(fig)
     differences=[];base=data['No wall']
     for label,d in data.items():
         if label=='No wall':continue
@@ -76,10 +78,22 @@ def analyze():
             reached=np.flatnonzero(d['reference'].mean(1)>=level)
             if not len(reached):progress_rows.append(dict(condition=label,reference_m=level,status='NOT_OBSERVED'));continue
             i=int(reached[0]);progress_rows.append(dict(condition=label,reference_m=level,status='ACTUALLY_OBSERVED',time_since_advance_s=float(d['t'][i]),left_actual_m=float(d['progress'][i,0]),right_actual_m=float(d['progress'][i,1]),left_tracking_rad=float(d['tracking'][i,0]),right_tracking_rad=float(d['tracking'][i,1])))
-    result=dict(status='COMPLETED_DESCRIPTIVE_ONLY',matched_material_g_m2=250,controlled_stand_off_m=.425,seed=7362,common_time_s=float(common),runs=stats,by_actual_reference_progress=progress_rows,pairwise_measured_differences=differences,
+    result=dict(status='COMPLETED_DESCRIPTIVE_ONLY',matched_material_g_m2=mass_g_m2,controlled_stand_off_m=.425,seed=seed,common_time_s=float(common),runs=stats,by_actual_reference_progress=progress_rows,pairwise_measured_differences=differences,
         first_divergence_statistically_established=False,independent_draws=1,early_stop_valid_labels=False,technical_failures_not_blocked=True,
-        limitation='2cm protection ends the common all-four interval. Later 4/6cm signals remain available individually; do not fill the missing 2cm future or infer time normalization from future run duration.')
-    write(REP/'MATCHED_WALL_RESPONSE_ANALYSIS.json',result);print(json.dumps(dict(common_time_s=common,runs=len(data),figure=str(path))))
+        limitation='Only actually recorded common intervals and command progress are compared. RGBD docking has real initial-state variation. Do not fill missing future or claim statistically established onset from one family.'if recovery else'2cm protection ends the common all-four interval. Later 4/6cm signals remain available individually; do not fill the missing 2cm future or infer time normalization from future run duration.')
+    write(REP/(prefix+'_RESPONSE_ANALYSIS.json'),result);print(json.dumps(dict(common_time_s=common,runs=len(data),figure=str(path))))
+
+def recovery_analysis():
+    audit=read(OUT/'run_audit_v1.json')['jobs']
+    candidates={r['scene_id']:r for r in audit if r.get('matched_family')=='recovery_matched_train_001'and r['role']=='probe'and r.get('history')}
+    cases=[('RECOVERY_MATCHED_WALL',{'BI_B_WALL_NOWALL':'No wall','BI_B_WALL_02CM':'2 cm','BI_B_WALL_04CM':'4 cm','BI_B_WALL_06CM':'6 cm'}),('RECOVERY_MATCHED_TOPOLOGY',{'BI_B_WALL_NOWALL':'No wall','BI_C_LEFT_BOTTOM_CORNER':'Left fixed','BI_C_RIGHT_BOTTOM_CORNER':'Right fixed','BI_C_THREE_MISSING_BOTTOM_LEFT':'Triangle L','BI_C_THREE_MISSING_BOTTOM_RIGHT':'Triangle R','BI_C_FOUR_CORNERS':'Four corners','BI_F_TOP_RAIL':'Top rail'})]
+    for prefix,scenes in cases:
+        ids={name:candidates[sid]['id']for sid,name in scenes.items()if sid in candidates}
+        if 'No wall'in ids and len(ids)>=2:
+            signature={sid:candidates[sid]['history']['observations_sha256']for sid in scenes if sid in candidates}
+            marker=REP/(prefix+'_SOURCE_SIGNATURE.json')
+            if not marker.exists()or read(marker)!=signature:
+                analyze(ids,prefix,252,7364);write(marker,signature)
 
 
 if __name__=='__main__':analyze()

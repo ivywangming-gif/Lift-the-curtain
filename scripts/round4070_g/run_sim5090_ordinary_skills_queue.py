@@ -590,6 +590,12 @@ def classify_ordinary_result(job, attempt, observed, actual, summary, failure):
         "dock": ("docking",), "side": ("side",), "pass": ("safe_advance" if job.get('foundation_contact')=='empty' else "passage",),
         "locomotion": ("locomotion",), "workflow": ("docking","side","passage"),
     }[job["ordinary_test"]]
+    protocol=read(job['standing_protocol'])if job.get('standing_protocol')else{}
+    if protocol.get('core_protocol')=='CORE_V1':
+        # Core uses a normal-gait approach, not the legacy workflow's docking
+        # acceptance object. Completed execution is distinct from a reference
+        # label; the independent dataset auditor still certifies P/B/U.
+        required=('full_return','passage')if protocol['core_role']=='reference_pass'else('full_return',)
     acceptance = actual.get("acceptance")
     if isinstance(acceptance, dict):
         missing = [key for key in required if acceptance.get(key) is not True]
@@ -735,7 +741,8 @@ def run_queue(manifest_path, *, max_jobs=None, recover=False):
                     save("FINITE_QUEUE_ENDED", current_job=None, worker_pid=None)
                     return
                 if stopped or (max_jobs is not None and admitted >= max_jobs):
-                    save("PAUSED_AT_JOB_BOUNDARY", current_job=None, worker_pid=None)
+                    save("PAUSED_AT_JOB_BOUNDARY", current_job=None, worker_pid=None,
+                         boundary_stop_requested=bool(stopped))
                     return
                 if window_exceeded():
                     save("WALLTIME_BOUNDARY", current_job=None, worker_pid=None)

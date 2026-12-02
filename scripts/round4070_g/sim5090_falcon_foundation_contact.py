@@ -414,7 +414,14 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
                 if self.protocol.get('single_hand_nudge_v40') if hasattr(self,'protocol') else False:
                     from sim5090_cloth_step_diagnostics import record_cloth_guard
                     record_cloth_guard(self,nodes,velocity,drift,stretch)
-                if max(drift) > .02 or stretch > 3 or np.linalg.norm(velocity, axis=1).max() > 5:
+                if getattr(self,'protocol',{}).get('core_gate_revision')=='CORE_EVIDENCE_GATES_V2':
+                    # Do not confuse a project node-speed alert with native
+                    # solver validity. Structural/attachment/penetration and
+                    # all robot guards remain hard stops; old protocols retain
+                    # the exact original composite guard below.
+                    if max(drift)>.02:self.physical_error='CLOTH_ATTACHMENT_DRIFT'
+                    elif stretch>3:self.physical_error='CLOTH_NEIGHBOR_STRETCH'
+                elif max(drift) > .02 or stretch > 3 or np.linalg.norm(velocity, axis=1).max() > 5:
                     self.physical_error = 'CLOTH_ATTACHMENT_STRETCH_OR_SPEED'
                 failure = self.guard.check(self.elapsed + 1, nodes,
                     self.robot.data.body_link_pos_w[0].cpu().numpy(),

@@ -17,6 +17,9 @@ def validate_core(a):
     finally:a.scene_config=original
     p=read(a.standing_protocol);asset=read(original);s=asset['scene_config'];g=s['geometry']
     if p.get('core_protocol')!='CORE_V1' or not s.get('core_protocol_asset'):raise ValueError('CORE_PROTOCOL_ASSET_REQUIRED')
+    if 'core_speed_diagnostic_tail_s'in p:
+        if p.get('core_gate_revision')!='CORE_EVIDENCE_GATES_V2'or not 0<float(p['core_speed_diagnostic_tail_s'])<=2.:
+            raise ValueError('CORE_DIAGNOSTIC_CONTINUATION_MUST_BE_BOUNDED_2S')
     if p.get('single_hand_nudge_v40') or p.get('diagonal_task_residual_v48') or a.checkpoint:raise ValueError('CORE_NO_NUDGE_OR_PPO')
     if not .2<=p['hold_s']<=.5 or not 1.2<=g['width_m']<=1.6:raise ValueError('CORE_HOLD_OR_WIDTH_RANGE')
     if g['kind']=='surface':
@@ -184,11 +187,16 @@ class CoreProbeSkills(FeedbackPassageSkills):
             nodes=self.audit_nodes;velocity=array(self.cloth.get_nodal_velocities())[0]
             edge=self.bundle.edges
             stretch=float(np.max(np.linalg.norm(nodes[edge[:,0]]-nodes[edge[:,1]],axis=1)/np.maximum(np.linalg.norm(self.rest[edge[:,0]]-self.rest[edge[:,1]],axis=1),1e-9)))
-            drift=[]
-            for region in ('top','other'):
-                ids=[i for c in self.bundle.constraints if (c.get('region')=='top')==(region=='top') for i in c['global_vertex_indices']]
-                drift.append(float(np.linalg.norm(nodes[ids]-self.rest[ids],axis=1).max())if ids else 0.)
+            drift=self.bundle.constraint_drifts(nodes,self.rest)
             record_cloth_guard(self,nodes,velocity,drift,stretch)
+            if self.protocol.get('core_gate_revision')=='CORE_EVIDENCE_GATES_V2':
+                peak=float(np.linalg.norm(velocity,axis=1).max())
+                if peak>5 and not hasattr(self,'core_speed_alert_step'):
+                    self.core_speed_alert_step=self.elapsed+1
+                tail=self.protocol.get('core_speed_diagnostic_tail_s')
+                if tail is not None and hasattr(self,'core_speed_alert_step') and (self.elapsed+1-self.core_speed_alert_step)*self.dt>=tail and not error:
+                    self.physical_error='CORE_BOUNDED_SPEED_DIAGNOSTIC_ENDED_NOT_A_LABEL'
+                    return self.physical_error
         return error
 
     def record_physics_sample(self):

@@ -17,6 +17,20 @@ def hand_speed_violation(env, points, velocities):
     protocol=getattr(env,'protocol',{})
     policy=protocol.get('hand_speed_policy','absolute_world_v1')
     phase=getattr(env,'phase','')
+    if protocol.get('core_gate_revision')=='CORE_EVIDENCE_GATES_V2':
+        # Pure simulation revision: these are project diagnostics, not G1
+        # hardware endpoint limits. All native motor/collision/fall protections
+        # remain in their owners; bounded reference progression is unchanged.
+        if protocol.get('core_protocol')!='CORE_V1':raise ValueError('CORE_GATE_SCOPE_REQUIRED')
+        speed=float(np.max(np.linalg.norm(velocities,axis=-1)))
+        forward=float(np.max(np.abs(velocities[...,0])))
+        if not hasattr(env,'hand_speed_diagnostics'):env.hand_speed_diagnostics={}
+        key=(int(env.elapsed)+1,phase)
+        row=env.hand_speed_diagnostics.setdefault(key,dict(step=int(env.elapsed)+1,time_s=(env.elapsed+1)*env.dt,phase=phase,max_abs_world_x_mps=0.,max_surface_norm_mps=0.,legacy_gate_would_stop=False,policy='CORE_EVIDENCE_GATES_V2_DIAGNOSTIC'))
+        row['max_abs_world_x_mps']=max(row['max_abs_world_x_mps'],forward)
+        row['max_surface_norm_mps']=max(row['max_surface_norm_mps'],speed)
+        row['legacy_gate_would_stop']|=bool(forward>.20 or speed>.50)
+        return False
     moving=(phase.startswith(('normal_pass_','normal_side_')) or phase in
             ('normal_gait_prepare','normal_tap','normal_move','normal_approach',
              'normal_brake','normal_visual_align'))
