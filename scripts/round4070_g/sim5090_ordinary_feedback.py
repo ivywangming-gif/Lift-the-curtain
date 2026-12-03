@@ -5,6 +5,7 @@ pose/cloth geometry occurs only in construction, independent safety and audit.
 No material/traversability decision, learned residual controller or new PPO.
 """
 import numpy as np
+from sim5090_expa_route_budget import leg_budget_s
 from run_sim5090_v1 import read,write
 from sim5090_ordinary_skills import OrdinarySkills
 from sim5090_falcon_foundation_contact import _finite_json
@@ -203,7 +204,7 @@ class FeedbackPassageSkills(OrdinarySkills):
                 self.brake_next='pass' if self.feedback_leg=='side' else 'done'
                 self.transition('normal_brake','ESTIMATED_POSITION_VELOCITY_BRAKING_BOUNDARY')
                 self.feedback_settle=0.;self.stop_window=[]
-            elif t-self.phase_entered>35:self.abort('FEEDBACK_LEG_TIME_BUDGET')
+            elif t-self.phase_entered>leg_budget_s(p):self.abort('FEEDBACK_LEG_TIME_BUDGET')
             else:velocity=feedback_command(error,self.filtered_velocity,vyaw,self.odom.last_yaw_rate,rot,self.previous_feedback,p)
             self.feedback_rows.append(dict(time_s=t,phase=self.phase,target_odom_m=self.feedback_target.tolist(),position_odom_m=pos.tolist(),error_odom_m=error.tolist(),yaw_error_rad=vyaw,velocity_odom_mps=self.filtered_velocity.tolist(),yaw_rate_rad_s=self.odom.last_yaw_rate,braking_boundary_m=boundary,command=velocity.tolist(),map_source_step=None if self.visual_map is None else self.visual_map['source_step']))
         if self.phase=='normal_brake':

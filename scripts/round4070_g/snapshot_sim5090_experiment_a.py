@@ -17,7 +17,7 @@ def main(service='sim5090-experiment-a-roll-r5-localfix.service'):
     support={label:len({cat[r['id']]['physical_config_id']for r in valid if r['label']==code})for label,code in [('P',1),('B',0)]}
     _,manifest_path,results_path,manifest,fits=training_identity()
     code=[p for p in(ROOT/'scripts/round4070_g').glob('*experiment_a*.py')]
-    code +=[ROOT/'scripts/round4070_g'/s for s in ('sim5090_core_probe.py','sim5090_core_v4_dataset.py','sim5090_core_v4_online.py','run_sim5090_core_v4_online.py','render_sim5090_falcon_skills.py','sim5090_passage_video_overlay.py','sim5090_standing_probe.py','sim5090_expa_robust_plane.py')]
+    code +=[ROOT/'scripts/round4070_g'/s for s in ('sim5090_core_probe.py','sim5090_core_v4_dataset.py','sim5090_core_v4_online.py','run_sim5090_core_v4_online.py','render_sim5090_falcon_skills.py','sim5090_passage_video_overlay.py','sim5090_standing_probe.py','sim5090_expa_robust_plane.py','audit_sim5090_expa_face_proximity.py')]
     stamp=queue.now()
     status=subprocess.check_output(['systemctl','--user','show',service,'--property=ActiveState,SubState,MainPID'],text=True)
     videos=read(R/'VIDEO_INDEX.json')if(R/'VIDEO_INDEX.json').exists()else dict(videos=[])
@@ -50,8 +50,11 @@ def main(service='sim5090-experiment-a-roll-r5-localfix.service'):
         '初始裸墙参考的实际回位误差约 7.5/4.7cm，身体 XY 范围约 12.3/17.6cm，未通过原验收。初始 2/4/6cm 全预算参考触发 OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN，原记录保留 U，没有删除保护或用模型输出替代真值。后续独立参考如成立，只绑定相同物理配置，不改写原始失败状态。', '',
         'PVC 和网状初始参考已实际启动，但近场 RGB-D 平面拟合失败。缺少平面属于该场景的前置条件失败，尚未启动的相同依赖任务保留 ID 并记为 CANCELLED_BEFORE_NATIVE；不计为 Native 实验，不再阻止其他材料。零物理步、导入和资源故障仍保留全局熔断。', '',
         '针对负例参考，追加统一模型无关的 1s 前伸上界接触验证，保留原 HOLD、完整撤回和所有物理保护；同时包含无墙对照和裸墙/2/4/6cm。短参考历史不混入共同全预算训练队列，正式在线方法仍克隆原完整预算。是否获得 B 由独立几何、真实交互和有效回位审核决定，不由任务名称或已训练模型决定。', '',
+        '独立参考审计新增 EXPA_CLOTH_FACE_PROXIMITY_V1：原粗网格节点近手判据会漏掉三角面内的近邻点。新版使用同一物理步的真实三角面可行点到原生手部局部 AABB 的欧氏距离，仍为原 5mm 上限；安静基线、至少1cm形变、原始回位和通道覆盖检查全部保留。4/6cm 的有界独立参考通过；原节点版 U 证据已经归档。它是保守手部包络的布料交互代理，不能宣称原生接触回调或直接手墙接触，也不能单独证明6cm墙约束已可观测。两个墙距仍属于同一个外层物理家族。', '',
+        'PVC/网状背景与地面混入掩码的问题采用独立版本的机载深度共识拟合修正，只使用 RGB-D 和合法 FK；六个保存帧的原拟合0/6、新拟合6/6只是离线先验检查。新 Native 任务以 rgbd_consensus_v1 单独登记，是否有效以原始物理结果为准。S9 原生 USD 有动态0.2kg滑块、Y轴±0.3m行程及真实布料连接，但未显式设置非零摩擦或驱动阻尼；目前只覆盖惯性滑轨代理，尚不能代表经阻力标定的真实滑轨。', '',
+        '新网状独立参考已实际完成全身通过、脱离及目标到达，建立 P。PVC 独立参考已越过条片并向目标前进，但35s通行路段预算耗尽时合法里程计距目标仍约0.49m，因此保持U。另一次PVC在线运行在接触前对齐超时，没有终局判断。两种失败分开保存，不将参考动作完成或局部通过冒充完整P。仅针对前者登记一个新ID，将通行路段上界由35s改为50s；原任务默认35s、探测预算、速度和全部保护保持不变。它不修复对齐超时，也不会重复该失败在线任务。', '',
         '初始化共同问题已通过新受控起点、真实局部 RGB-D 平面及合法里程计对齐修复。旧缺失宽度的视频格式错误已修复；失败渲染和首个编码片段保留。控制器、FALCON 和运动保护上限没有为获得成功而放宽。', '',
-        '共同历史已实际读取冻结模型逐前缀评价；使用原 Train 归一化。模型跨协议迁移结果只作开发诊断。若 P/B、独立 Train/Validation 家族不足，不启动该协议的正式排名；没有以新训练次数代替机制证据。R2-P/R2 原保存训练有联合分类与动作响应损失，当前没有把离线前缀评价说成重新训练。', '',
+        '共同历史已实际读取冻结模型逐前缀评价；使用原 Train 归一化。可加入独立B标签成立且完整撤回的在线历史，但明确标注其长度由当时R2停止策略决定：所有模型共享同一真实截断前缀，不补造全预算历史，不进入新训练cohort。模型跨协议迁移结果只作开发诊断。若 P/B、独立 Train/Validation 家族不足，不启动该协议的正式排名；没有以新训练次数代替机制证据。R2-P/R2 原保存训练有联合分类与动作响应损失，当前没有把离线前缀评价说成重新训练。', '',
         '滚动依赖：完成九家族初始面板；独立有界参考验证；精确匹配配置上的完整方法面板；Train 无接触响应对照及独立外层物理家族。有 P 参考时先比较错误拒绝及实际 P 执行，B 缺失不阻止这一独立任务；只有独立 Train/Validation 双类支持满足条件才启动五初始化探索性联合训练。Calibration、双向早停、R3 价值训练及共同独立 Test/Confirmation 尚未完成，不宣称风险保证或最佳方法。', '',
         '视频（真实同一步机器人及布料状态重渲染，无新物理、无补帧，保存的在线因果预测；事后标签仅在结果卡显示）：']
     for v in videos['videos']:lines.append(f'- [{Path(v["path"]).name}]({v["path"]})；SHA256 `{v["sha256"]}`。')

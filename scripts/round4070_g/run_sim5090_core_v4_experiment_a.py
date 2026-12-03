@@ -76,12 +76,15 @@ def plan():
     return d
 
 
-def pair(family,sid,mass,method='REFERENCE',seed=7550,outer=None,adapter=None):
+def pair(family,sid,mass,method='REFERENCE',seed=7550,outer=None,adapter=None,passage_leg_s=None):
     outer=outer or {}
     family_id=outer.get('family','expa_panel_'+family)
     width=outer.get('width_m',1.4);split=outer.get('split','train')
     tag='expa1r5_'+family+('_'+outer['family']if outer else'')
     if adapter:tag+='_rgbd_consensus_v1'
+    if passage_leg_s is not None:
+        if passage_leg_s!=50.:raise ValueError('UNREGISTERED_POSTDECISION_ROUTE_TIME')
+        tag+='_route50s_v1'
     is_wall=family in ('S3','S4','S5','S6')
     role='probe' if is_wall or method!='REFERENCE' else 'reference_right'
     job,item=prepare(sid,.04,mass=mass,width=width,role=role,seed=seed,split=split,tag=tag,family=family_id,quality='q06_h80')
@@ -103,6 +106,9 @@ def pair(family,sid,mass,method='REFERENCE',seed=7550,outer=None,adapter=None):
     s.pop('physical_config_id',None);cfgid=queue.digest(s)[:16];s['physical_config_id']=asset['physical_config_id']=cfgid
     cfg=A/'configs'/f'{family}_{cfgid}.json';immutable(cfg,asset)
     p.update(core_protocol_data_version=REV,core_rgbd_approach=False,experiment_a_controlled_alignment=True,experiment_a_fast_mode=True,experiment_a_phase='A1',core_v4_unified_reference_protocol=REFERENCE,goal_behind_visible_plane_m=3.,passage_side='center',side_then_pass=False)
+    if passage_leg_s is not None:
+        p.update(feedback_leg_time_budget_s=passage_leg_s,
+                 postdecision_execution_revision='EXPA_ROUTE_LEG_50S_V1')
     if adapter:
         if adapter!='ONBOARD_MASK_DEPTH_FRONTAL_CONSENSUS_V1':raise ValueError('UNREGISTERED_INITIALIZATION_ADAPTER')
         p.update(core_visible_plane_adapter=adapter,core_initialization_revision=adapter)
@@ -120,7 +126,12 @@ def pair(family,sid,mass,method='REFERENCE',seed=7550,outer=None,adapter=None):
     pp=A/'protocols'/f'{task}.json';immutable(pp,p)
     job.update(id=task,scene_config=str(cfg),standing_protocol=str(pp),initial_pose=str(initial),cloth_stand_off_m=init['chosen_stand_off_m'],controlled_initialization=True,episode_s=150.)
     item.update(id=task,run=str(BASE/'ordinary_skills_queue'/task),protocol=str(pp),scene_config=str(cfg),physical_config_id=cfgid,physical_family=family_id,split=split,role='reference'if method=='REFERENCE'else'online',method=method,scene_family=family,protocol_revision=REV,acquisition_contract=REV,reference_protocol=REFERENCE,formal_eligible=False,physical_parameters=dict(mass_kg_m2=mass,width_m=width,damping=s['physics']['damping'],static_friction=s['physics']['static_friction']))
-    if adapter:item['initialization_adapter']=adapter
+    if adapter:
+        item['initialization_adapter']=adapter
+        item['physical_parameters'].update(requested_mass_parameter_kg_m2=mass,
+            mass_kg_m2=float(s['physics']['density_kg_m3']*s['physics']['thickness_m']),
+            mass_value_is_authored_density_times_thickness=True,native_total_mass_verified=False)
+    if passage_leg_s is not None:item['postdecision_execution_revision']='EXPA_ROUTE_LEG_50S_V1'
     return job,item
 
 
@@ -145,7 +156,27 @@ def execute(group,pairs):
         cp=read(BASE/'ORDINARY_SKILLS_CHECKPOINT.json');done={r['id']for r in cp['completed']};todo=[s for s in reg['ids']if s not in done]
         write(A/'CHECKPOINT.json',dict(status='RUNNING_ACTUAL_ISAAC'if todo else'GROUP_FINISHED_RESEARCH_CONTINUES',group=group,remaining=todo,research_complete=False,pid=os.getpid(),utc=queue.now(),manifest=reg['manifest']))
         if not todo:return
-        queue.run_queue(reg['manifest'],recover=True,max_jobs=1)
+        manifest=reg['manifest']
+        old=read(manifest)
+        if any(sha(ROOT/name)!=digest for name,digest in old['sources'].items()):
+            # A documented source-only compatible repair never rewrites the
+            # frozen group registration. Require identical job/input bindings
+            # in a newer registered manifest and preserve the rebinding.
+            if not(A/'POSTDECISION_ROUTE_TIME_REVISION_V1.json').exists():
+                raise ValueError('UNDOCUMENTED_SOURCE_REBINDING')
+            latest=queue.versions()[-1];new=queue.validate_manifest(latest)
+            before={j['id']:j for j in old['jobs']};after={j['id']:j for j in new['jobs']}
+            if any(after.get(k)!=v for k,v in before.items()) or any(new['inputs'].get(k)!=v for k,v in old['inputs'].items()):
+                raise ValueError('SOURCE_REPAIR_CANNOT_REVISE_FROZEN_JOBS_OR_INPUTS')
+            for name,digest in new['sources'].items():
+                if sha(ROOT/name)!=digest:raise ValueError('NEW_SOURCE_REBINDING_HASH_MISMATCH')
+            binding=A/'source_manifest_bindings'/(group+'_'+sha(latest)[:16]+'.json')
+            immutable(binding,dict(original_registration_sha256=sha(mark),
+                original_manifest_sha256=sha(manifest),execution_manifest=str(latest),
+                execution_manifest_sha256=sha(latest),jobs_and_inputs_unchanged=True,
+                reason='Versioned optional postdecision route timeout; existing tasks keep original35s default'))
+            manifest=str(latest)
+        queue.run_queue(manifest,recover=True,max_jobs=1)
         from report_sim5090_experiment_a import report
         report()
         for task in reg['ids']:

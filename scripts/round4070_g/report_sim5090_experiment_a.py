@@ -72,6 +72,27 @@ def evidence(item):
             out.update(label=1,reason='INDEPENDENT_FULL_BODY_DIRECT_3M_AND_RELEASE',passage_proof=proof)
         elif (scene.get('wall')or{}).get('fixed'):
             cov=wall_coverage(scene,protocol,item['reference_protocol'],run,h);inter=cloth_interaction(run,h,diagnostic_speed_only=True)
+            from run_sim5090_core_v4_experiment_a import REV
+            if not rigid and item['protocol_revision']==REV and not inter['valid']:
+                # A coarse mesh node can miss a face touching the same hand
+                # AABB. Preserve the old result and Euclidean 5mm tolerance;
+                # only an explicit same-step triangle witness can supplement
+                # proximity. This remains a proxy, never native contact.
+                from audit_sim5090_expa_face_proximity import audit,REVISION
+                face=audit(run,h,A/'face_proximity_audits')
+                out['node_only_interaction_before_face_revision']=inter.copy()
+                thresholds=inter.get('thresholds',{})
+                baseline=inter.get('preprobe_last_second_motion_m')
+                response=inter.get('cloth_deformation_from_last_preprobe_sample_m',0)
+                structural=inter.get('structural_guard_triggers',{})
+                other=bool(baseline is not None and baseline<=thresholds.get('preprobe_motion_m_max',.005)
+                           and response>=thresholds.get('deformation_m',.01)
+                           and not any(v for k,v in structural.items()if k!='speed_trigger'))
+                inter.update(face_proximity_revision=REVISION,face_proximity_audit=face,
+                             valid=bool(other and face['valid_proximity_proxy']))
+                if inter['valid']:
+                    inter.update(mode='CLOTH_MEDIATED_FACE_PROXIMITY',
+                        reason='DEFORMED_CLOTH_WITH_SAME_STEP_FACE_NEAR_HAND_AND_QUIET_BASELINE')
             if rigid:
                 contact=run/'standing_result.json'
                 records=read(contact).get('board_contact_records',[])if contact.exists()else[]
@@ -172,9 +193,10 @@ def report():
     csvout(R/'ONLINE_TRIALS.csv',rows)
     groups=[]
     for s in read(A/'PLAN.json')['scenes']:
-        rr=[r for r in rows if r['scene_family']==s['family']];done=[r for r in rr if r['actual_native_launched']]
+        previous=[r for r in rows if r['scene_family']==s['family']and not r['comparison_eligible']]
+        rr=[r for r in rows if r['scene_family']==s['family']and r['comparison_eligible']];done=[r for r in rr if r['actual_native_launched']]
         valid=[r for r in done if r['label']in('P','B')]
-        groups.append(dict(scene_family=s['family'],scene_id=s['scene_id'],registered=len(rr),actual_runs=len(done),worker_invocations=sum(r['actual_worker_invocations']for r in rr),native_calls_charged=sum(r['native_calls_charged']for r in rr),cancelled_before_native=sum(r['status']=='CANCELLED_BEFORE_NATIVE'for r in rr),independent_configs=len({r['physical_config_id']for r in done}),independent_P_configs=len({r['physical_config_id']for r in valid if r['label']=='P'}),independent_B_configs=len({r['physical_config_id']for r in valid if r['label']=='B'}),U=sum(r['label']=='U'for r in done),online_complete=sum(r['role']=='online'and r['status']=='COMPLETED'for r in done),technical_stops=sum(r['status']in('PHYSICAL_OR_TECHNICAL_STOP','TECHNICAL_FAILURE')for r in done)))
+        groups.append(dict(scene_family=s['family'],scene_id=s['scene_id'],protocol=REV,registered=len(rr),actual_runs=len(done),historical_other_protocol_native_runs=sum(r['actual_native_launched']for r in previous),worker_invocations=sum(r['actual_worker_invocations']for r in rr),native_calls_charged=sum(r['native_calls_charged']for r in rr),cancelled_before_native=sum(r['status']=='CANCELLED_BEFORE_NATIVE'for r in rr),independent_configs=len({r['physical_config_id']for r in done}),independent_P_configs=len({r['physical_config_id']for r in valid if r['label']=='P'}),independent_B_configs=len({r['physical_config_id']for r in valid if r['label']=='B'}),U=sum(r['label']=='U'for r in done),online_complete=sum(r['role']=='online'and r['status']=='COMPLETED'for r in done),technical_stops=sum(r['status']in('PHYSICAL_OR_TECHNICAL_STOP','TECHNICAL_FAILURE')for r in done)))
     csvout(R/'SCENE_COVERAGE.csv',groups)
     complete_metrics=[];complete_deadlines=[];scene_metrics=[]
     for method in sorted({r['method']for r in rows if r['role']=='online'}):

@@ -69,7 +69,7 @@ def method_panel():
     for item in valid:
         # A shortened independent label check never shortens the methods'
         # common maximum budget. Clone its original full-budget registration.
-        source=next((i for i in full_captures if i['physical_config_id']==item['physical_config_id']
+        source=item if item.get('classification_history_eligible')is not False else next((i for i in full_captures if i['physical_config_id']==item['physical_config_id']
                     and i['physical_family']==item['physical_family']and i['seed']==item['seed']
                     and i.get('initialization_adapter')==item.get('initialization_adapter')),None)
         if source is not None:selected.setdefault(item['scene_family'],source)
@@ -134,6 +134,22 @@ def repaired_proxy_checks():
         execute('a1r5_consensus_v1_'+family,[pair(family,sid,mass,method,adapter=adapter)for method in('REFERENCE','R2')])
 
 
+def pvc_passage_time_recheck():
+    """One targeted reference recheck, not a replay of the failed alignment."""
+    items=read(A/'CATALOG.json')['jobs']
+    source=next((i for i in items if i['scene_family']=='S7'and i['role']=='reference'
+        and i.get('initialization_adapter')=='ONBOARD_MASK_DEPTH_FRONTAL_CONSENSUS_V1'
+        and not i.get('postdecision_execution_revision')),None)
+    if source is None:return
+    result=read(Path(source['run'])/'ordinary_skill_result.json')
+    if result.get('technical_error')!='FEEDBACK_LEG_TIME_BUDGET':return
+    state('RUNNING_PVC_POSTPROBE_ROUTE_TIME_RECHECK',old_reference=source['id'],route_time_s=50.,
+          exploration_protocol_changed=False,alignment_failure_not_retried=True)
+    execute('a1r5_consensus_v1_S7_reference_route50s',[
+        pair('S7','BI_E_PVC_INDEPENDENT_PROXY',.26,'REFERENCE',
+             adapter='ONBOARD_MASK_DEPTH_FRONTAL_CONSENSUS_V1',passage_leg_s=50.)])
+
+
 def free_response_controls():
     for k,x in enumerate((1.35,1.50)):
         outer=dict(family=f'expa_free_response_{k}',split='train',width_m=1.4,damping=.055,static_friction=.48)
@@ -174,7 +190,6 @@ def expand():
     if prior['status']!='A1_INITIAL_NINE_FAMILY_PANEL_FINISHED':
         state('DEPENDENCY_NOT_MET_INITIAL_PANEL',actual_state=prior);return
     report()
-    render_evidence('materials')
     cat=read(A/'CATALOG.json')['jobs'];valid,evidence=valid_references()
     if not any(evidence[i['id']]['label']==1 for i in valid):
         state('NO_VALID_DIRECT_PASSAGE_REFERENCE_REQUIRES_TARGETED_TECHNICAL_REPAIR',references=[dict(id=i['id'],reason=evidence.get(i['id'],{}).get('reason'))for i in cat if i['role']=='reference'and i['protocol_revision']==REV]);return
@@ -184,6 +199,8 @@ def expand():
     cpu('summarize_sim5090_experiment_a_prefixes.py')
     bounded_reference_checks()
     repaired_proxy_checks()
+    pvc_passage_time_recheck()
+    render_evidence('materials')
     method_panel()
     free_response_controls()
     # Diverse Train/Validation references, no frozen Test/Confirmation tasks.

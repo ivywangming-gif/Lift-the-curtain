@@ -6,6 +6,29 @@ from sim5090_experiment_a_geometry import center_plane_map
 
 
 class ExperimentATests(unittest.TestCase):
+    def test_optional_route_budget_does_not_change_legacy_or_exploration(self):
+        from sim5090_expa_route_budget import leg_budget_s
+        self.assertEqual(leg_budget_s({}),35.)
+        self.assertEqual(leg_budget_s(dict(feedback_leg_time_budget_s=50.,
+            postdecision_execution_revision='EXPA_ROUTE_LEG_50S_V1',experiment_a_fast_mode=True)),50.)
+        for p in [dict(feedback_leg_time_budget_s=50.),dict(feedback_leg_time_budget_s=float('inf'))]:
+            with self.assertRaises(ValueError):leg_budget_s(p)
+
+    def test_face_proxy_detects_edge_crossing_missed_by_nodes(self):
+        from audit_sim5090_expa_face_proximity import triangle_box_witness
+        triangle=np.array([[-1.,0,0],[1.,0,0],[0,1.,0]])
+        low,high=np.full(3,-.01),np.full(3,.01)
+        self.assertGreater(np.linalg.norm(np.maximum(np.maximum(low-triangle,triangle-high),0),axis=1).min(),.005)
+        witness=triangle_box_witness(triangle,low,high)
+        self.assertIsNotNone(witness)
+        self.assertLessEqual(witness['euclidean_point_to_native_local_aabb_m'],.005)
+
+    def test_face_proxy_does_not_replace_euclidean_with_box_padding(self):
+        from audit_sim5090_expa_face_proximity import triangle_box_witness
+        # Both X/Y gaps are 4mm, but radial gap is >5mm.
+        triangle=np.array([[.014,.014,-.01],[.014,.014,.01],[.025,.025,0]])
+        self.assertIsNone(triangle_box_witness(triangle,np.full(3,-.01),np.full(3,.01)))
+
     def test_fragmented_surface_fit_rejects_background_and_floor(self):
         from sim5090_expa_robust_plane import visible_plane
         # Optical Z -> robot X, optical X/Y -> robot Y/Z.

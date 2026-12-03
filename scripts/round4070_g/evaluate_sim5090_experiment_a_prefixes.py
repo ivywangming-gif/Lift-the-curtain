@@ -16,11 +16,36 @@ from evaluate_sim5090_core_v4_frozen import restore_checkpoint,infer,prefix_row
 from sim5090_core_rules import CoreRules,DEFAULT
 from train_sim5090_core_v4 import load_histories,validate_cohort
 from report_sim5090_experiment_a import csvout,R
+from sim5090_core_v4_dataset import causal_history,raw_probe_return
 
 
 def evaluate():
     cp=A/'COHORT_DEVELOPMENT.json';cohort=read(cp)
     episodes=[e for e in cohort['episodes']if e['split']in('train','validation')]
+    # A clean early-stopped online history can be compared offline using an
+    # independently established exact-configuration label. It is explicitly
+    # model-stopped/truncated, never a full-budget capture or new training data.
+    # Every frozen fit receives the identical actually available history.
+    catalog=read(A/'CATALOG.json')['jobs']
+    from run_sim5090_core_v4_experiment_a import REV
+    from report_sim5090_experiment_a import analysis_family
+    results={r['id']:r for r in read(A/'RESULTS.json')['rows']}
+    existing={(e['physical_config_id'],e['label'])for e in episodes if e['label']>=0}
+    for item in catalog:
+        if item['role']!='online' or item['protocol_revision']!=REV or item['split']not in('train','validation'):continue
+        row=results[item['id']];label={'P':1,'B':0}.get(row['label'],-1)
+        if label<0 or (item['physical_config_id'],label)in existing or row['status']!='COMPLETED':continue
+        if row.get('execution_status')!='DECISION_COMPLETE_AND_RETRACTED':continue
+        history=causal_history(item,A/'histories')
+        returned=raw_probe_return(Path(item['run']),history,quality_annotation_only=True)
+        if not returned['valid'] or history.get('truncated_technical'):continue
+        episodes.append(dict(episode_id=item['id'],split=item['split'],physical_config_id=item['physical_config_id'],
+            physical_family=analysis_family(item),scene_id=item['scene_id'],label=label,history=history,
+            label_evidence=dict(reason=row['reference_reason'],truth_from_model=False,raw_return=returned),
+            protocol_revision=REV,formal_eligible=False,
+            role='OFFLINE_SHARED_MODEL_STOPPED_PREFIX_NOT_FULL_BUDGET',
+            model_conditioned_history_length=True,classification_training_eligible=False))
+        existing.add((item['physical_config_id'],label))
     if not episodes:
         write(A/'PREFIX_EVALUATION_STATUS.json',dict(status='WAITING_FOR_ACTUAL_REFERENCE_HISTORIES',research_complete=False));return
     cohort=dict(cohort,episodes=episodes);cohort.pop('utc',None)
@@ -31,7 +56,10 @@ def evaluate():
     if not snapshot.exists():write(snapshot,cohort)
     training,manifest_path,results_path,manifest,fits=training_identity()
     dest=directory/(sha(manifest_path)+'_predictions.json')
-    if dest.exists():return read(dest)
+    if dest.exists():
+        result=read(dest)
+        csvout(R/'SHARED_HISTORY_FROZEN_PREFIX_PREDICTIONS.csv',result['predictions'])
+        return result
     for name,digest in manifest['source_sha256'].items():
         if sha(ROOT/'scripts/round4070_g'/name)!=digest:raise ValueError('FROZEN_SOURCE_CHANGED:'+name)
     data,names,groups=load_histories(cohort,snapshot,'exploratory')
@@ -49,7 +77,7 @@ def evaluate():
                 indices.append((float(elapsed[-1]),len(elapsed)-1,True))
                 for deadline,index,final in indices:
                     output=infer(model,state,prefix_row(row,index));p=float(output['p_trav'][0,-1])
-                    e=row['e'];predictions.append(dict(episode_id=e['episode_id'],split=e['split'],physical_family=e['physical_family'],physical_config_id=e['physical_config_id'],scene_id=e['scene_id'],label=e['label'],method=fit['method'],seed=fit['seed'],checkpoint_sha256=fit['checkpoint_sha256'],history_sha256=e['history']['observations_sha256'],prefix_s=deadline,is_full_available_history=final,p_trav=p,diagnostic_prediction_0p5=int(p>=.5),scope='OFFLINE_PREFIX_REPLAY_PROTOCOL_TRANSFER_UNCALIBRATED',robot_control=False))
+                    e=row['e'];predictions.append(dict(episode_id=e['episode_id'],split=e['split'],physical_family=e['physical_family'],physical_config_id=e['physical_config_id'],scene_id=e['scene_id'],label=e['label'],method=fit['method'],seed=fit['seed'],checkpoint_sha256=fit['checkpoint_sha256'],history_sha256=e['history']['observations_sha256'],prefix_s=deadline,is_full_available_history=final,p_trav=p,diagnostic_prediction_0p5=int(p>=.5),scope='OFFLINE_PREFIX_REPLAY_PROTOCOL_TRANSFER_UNCALIBRATED',robot_control=False,model_conditioned_history_length=e.get('model_conditioned_history_length',False),role=e.get('role')))
     rule_rows=[]
     for row in data:
         for kind,window in [('E1',0.),('E2',.3)]:
