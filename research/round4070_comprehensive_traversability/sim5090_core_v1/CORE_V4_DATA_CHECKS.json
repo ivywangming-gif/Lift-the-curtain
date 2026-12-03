@@ -1,0 +1,52 @@
+{
+  "schema": "CORE_V4_DATA_CHECKS_V1",
+  "scope": "CPU mechanism checks and saved real histories only; no training or new physics",
+  "passed": 10,
+  "checks": [
+    {
+      "check": "CPU syntax",
+      "passed": true
+    },
+    {
+      "check": "Reconstructed real legacy history equals every frozen 241-channel array exactly",
+      "passed": true
+    },
+    {
+      "check": "Cloth-mediated B interaction succeeds without any rigid callback or HOLD",
+      "passed": true
+    },
+    {
+      "check": "Arbitrarily many global ground contacts plus motor HOLD cannot replace deformation",
+      "passed": true
+    },
+    {
+      "check": "Deformation without near hands stays uncertified",
+      "passed": true
+    },
+    {
+      "check": "Physical guard trigger excludes effective interaction proof",
+      "passed": true
+    },
+    {
+      "check": "Clean completion requires full return, motion quality and no control/physics failures",
+      "passed": true
+    },
+    {
+      "check": "P transfer requires exact config, scene hash, family, protocol, split, completed eligible probe; no opposite-side truth",
+      "passed": true
+    },
+    {
+      "check": "B is conjunction of independent wall coverage, cloth interaction and verified clean return; revision mismatch stays U",
+      "passed": true
+    },
+    {
+      "check": "Actual frozen wall6 geometry covers walking body/channel despite cloth top2.02m; narrow wall and unregistered route fail (legacy not relabelled)",
+      "passed": true
+    }
+  ],
+  "collector": {
+    "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_core_v4_dataset.py",
+    "sha256": "3bc4d46bcd546b2db359ddd5dbfb766e6bf682ebf6108e8208f7196323f02dce"
+  },
+  "threshold_provenance": "Return/quality .06/.08m use existing save_task gates. Interaction .01m deformation, .005m near-hand/quiet baseline and .05m wall-above-body margin are explicit conservative audit requirements, not fitted to heldout or used by controls."
+}

@@ -1,0 +1,254 @@
+{
+  "schema": "CORE_V4_CAUSAL_BINARY_COHORT_V1",
+  "protocol_versions": [
+    "CORE_V4_DOCK_40_Q06"
+  ],
+  "reference_protocols": [
+    "CORE_V4_RGBD_DIRECT_RIGHT_V1"
+  ],
+  "protocol_selector": "CORE_V4_DOCK_40_Q06",
+  "created_utc": "2026-12-03T01:40:27.507244+00:00",
+  "catalog": {
+    "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/job_catalog.json",
+    "sha256": "333a804748c46894293f2e336897a3fe12b0282a5de7a41f45ea12fb17197d2f"
+  },
+  "episodes": [
+    {
+      "episode_id": "ordinary_core_v4_range_q06_BI_B_WALL_NOWALL_d040_probe_s7364",
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_range_q06_BI_B_WALL_NOWALL_d040_probe_s7364",
+      "scene_id": "BI_B_WALL_NOWALL",
+      "split": "train",
+      "physical_config_id": "f3ea61fc4a18b555",
+      "physical_family": "v4_development_matched252",
+      "protocol_revision": "CORE_V4_DOCK_40_Q06",
+      "reference_protocol": "CORE_V4_RGBD_DIRECT_RIGHT_V1",
+      "dock_shift_m": 0.04,
+      "role": "probe",
+      "label": -1,
+      "history": {
+        "observations_path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/CORE_V4_DATA_DOCK40_Q06_histories/ordinary_core_v4_range_q06_BI_B_WALL_NOWALL_d040_probe_s7364_probe_prefix.npz",
+        "observations_sha256": "0a0697c65eecc4b6b67ea02428d41d6da3592699af57d920d6c8471dad71ebdd",
+        "samples": 136,
+        "cutoff_step": 9056,
+        "cutoff_s": 45.235,
+        "truncated_technical": false,
+        "feature_count": 241,
+        "schema": "CORE_V1_LEGAL_CAUSAL_20HZ",
+        "probe_complete": true,
+        "source_legal_index": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_range_q06_BI_B_WALL_NOWALL_d040_probe_s7364/legal_proprio_200hz/index.json",
+          "sha256": "477af42d411515fe5b17079ec6de7a5cec28e2e70116dacd1b83092ab1e78cb2"
+        }
+      },
+      "label_evidence": {
+        "label": -1,
+        "reason": "NO_INDEPENDENT_REGISTERED_CHANNEL_BLOCK_PROOF",
+        "source_run_id": "ordinary_core_v4_range_q06_BI_B_WALL_NOWALL_d040_probe_s7364",
+        "result_sources": [
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_range_q06_BI_B_WALL_NOWALL_d040_probe_s7364/ordinary_skill_result.json",
+            "sha256": "712eed46cbd23d4cb65ea8569ee5aafe66689ff6a083da2081bb72a4008956b0"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_range_q06_BI_B_WALL_NOWALL_d040_probe_s7364/core_trial_result.json",
+            "sha256": "2ca4537b39676605d4e1e419f54eb5bdb6de41bf9f978b0bec6f878bf6da73bd"
+          }
+        ],
+        "clean_complete_full_return": true,
+        "motor_holds_are_labels": false,
+        "scene_binding": {
+          "physical_config_id": "f3ea61fc4a18b555",
+          "actual_physical_scene_sha256": "87c7ea137a5bc5b094dd5d5124b9d8ac0d6b18bb11b8d387648827491f31c3a9",
+          "declared_scene": {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/configs/v4_development_matched252_BI_B_WALL_NOWALL_f3ea61fc4a18b555.json",
+            "sha256": "3e08600b7b6bcc0e6d4548dcb9bdcd9dad6bb1cba5633bf7241857393e2d1f12"
+          },
+          "effective_scene": {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_range_q06_BI_B_WALL_NOWALL_d040_probe_s7364/effective_scene.json",
+            "sha256": "c6d5302a2644077a99a3bd72fc7ed78bb8e68dc7c605dacde50a301674c5fd44"
+          }
+        },
+        "actual_protocol": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/protocols/ordinary_core_v4_range_q06_BI_B_WALL_NOWALL_d040_probe_s7364.json",
+          "sha256": "5eed74d71a1424717c11dac7d4efaca21529c2c6a79a5aae95dd9d2aa0efdd88"
+        },
+        "registered_channel": {
+          "right_inside_only": true,
+          "left_fallback": false,
+          "feasible": true,
+          "measured_allowance_m": 0.13897252051536021,
+          "source": {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_range_q06_BI_B_WALL_NOWALL_d040_probe_s7364/core_navigation_map.json",
+            "sha256": "5ff90ed60727ecb088eda0576ebaed649e1a0576e0ba382812898e90d289cb8d"
+          }
+        },
+        "protocol_identity_verified": true,
+        "independent_raw_return": {
+          "valid": true,
+          "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+          "world_return_error_LR_m": [
+            1.0745379768195562e-06,
+            1.3447420315060299e-06
+          ],
+          "pelvis_xyz_range_m": [
+            0.018395841121673584,
+            0.007540706545114517,
+            0.004642605781555176
+          ],
+          "hand_height_range_LR_m": [
+            0.020748019218444824,
+            0.020774126052856445
+          ],
+          "native_guard_clean_all_samples": true,
+          "baseline_window_s": [
+            37.480000000000004,
+            38.475
+          ],
+          "final_window_s": [
+            54.985,
+            55.480000000000004
+          ],
+          "final_palm_speed_max_mps": 0.024199534207582474,
+          "thresholds": {
+            "world_return_m": 0.06,
+            "pelvis_xy_range_m": 0.08,
+            "hand_height_range_m": 0.08
+          },
+          "sources": [
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_range_q06_BI_B_WALL_NOWALL_d040_probe_s7364/legal_proprio_200hz/index.json",
+              "sha256": "477af42d411515fe5b17079ec6de7a5cec28e2e70116dacd1b83092ab1e78cb2"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_range_q06_BI_B_WALL_NOWALL_d040_probe_s7364/standing_trace.npz",
+              "sha256": "f5b8820b2eed6a351d11ba800a3cb1874e1d4f33b0144128872993ff05630ea2"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_range_q06_BI_B_WALL_NOWALL_d040_probe_s7364/cloth_skill_result.json",
+              "sha256": "25a5fc98d4c61da269c4da87b9e4f4d3ce1fbcc97fcf19059ac34956e45ab48f"
+            }
+          ],
+          "all_legal_chunks_sha256_verified": 28
+        },
+        "truth_transfer_eligible": true,
+        "independent_wall_coverage": {
+          "valid": false,
+          "reference_protocol": "CORE_V4_RGBD_DIRECT_RIGHT_V1",
+          "registered_policy": "RGBD right-inside only; no fallback; geometrically infeasible stays U",
+          "source": "Independent actual scene geometry; never a motor event or model prediction",
+          "reason": "MISSING_COVERAGE_GEOMETRY"
+        }
+      },
+      "formal_eligible": false,
+      "disabled_reason": null
+    },
+    {
+      "episode_id": "ordinary_core_v4_matched_q06_BI_B_WALL_06CM_d040_probe_s7364",
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_matched_q06_BI_B_WALL_06CM_d040_probe_s7364",
+      "scene_id": "BI_B_WALL_06CM",
+      "split": "train",
+      "physical_config_id": "f6d9513513d6b5b1",
+      "physical_family": "v4_development_matched252",
+      "protocol_revision": "CORE_V4_DOCK_40_Q06",
+      "reference_protocol": "CORE_V4_RGBD_DIRECT_RIGHT_V1",
+      "dock_shift_m": 0.04,
+      "role": "probe",
+      "label": -1,
+      "history": {
+        "observations_path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/CORE_V4_DATA_DOCK40_Q06_histories/ordinary_core_v4_matched_q06_BI_B_WALL_06CM_d040_probe_s7364_probe_prefix.npz",
+        "observations_sha256": "74d3e80c6e06a36d885df999fa94eb169d086e607ddcb552128a63039ee0c98c",
+        "samples": 100,
+        "cutoff_step": 8633,
+        "cutoff_s": 43.135,
+        "truncated_technical": true,
+        "feature_count": 241,
+        "schema": "CORE_V1_LEGAL_CAUSAL_20HZ",
+        "probe_complete": false,
+        "source_legal_index": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_matched_q06_BI_B_WALL_06CM_d040_probe_s7364/legal_proprio_200hz/index.json",
+          "sha256": "9ab4f563b3e538538b01b8d5db67498217ffdcbf6316aef104f6603be765d512"
+        }
+      },
+      "label_evidence": {
+        "label": -1,
+        "reason": "INCOMPLETE_OR_FAILED_CONTROL_IS_UNKNOWN",
+        "source_run_id": "ordinary_core_v4_matched_q06_BI_B_WALL_06CM_d040_probe_s7364",
+        "result_sources": [
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_matched_q06_BI_B_WALL_06CM_d040_probe_s7364/ordinary_skill_result.json",
+            "sha256": "26c9575dcff1ebb993f2baa67f5d12daa3f1b219b32dae51ebf26c8ee32e62d1"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_matched_q06_BI_B_WALL_06CM_d040_probe_s7364/core_trial_result.json",
+            "sha256": "93cc2d76d4b18bc8dd012d2e0901f5c11362f49deee113477f19171ae067acb9"
+          }
+        ],
+        "clean_complete_full_return": false,
+        "motor_holds_are_labels": false,
+        "physical_error": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+        "technical_error": null,
+        "full_return": false
+      },
+      "formal_eligible": false,
+      "disabled_reason": null
+    }
+  ],
+  "unavailable_runs": [
+    {
+      "id": "ordinary_core_v4_matched_q06_BI_B_WALL_02CM_d040_probe_s7364",
+      "status": "NOT_COMPLETE_OR_NOT_RUN",
+      "label": -1
+    },
+    {
+      "id": "ordinary_core_v4_matched_q06_BI_B_WALL_04CM_d040_probe_s7364",
+      "status": "NOT_COMPLETE_OR_NOT_RUN",
+      "label": -1
+    },
+    {
+      "id": "ordinary_core_v4_heavy_q06_BI_D_DENSITY_HIGH_d040_probe_s7364",
+      "status": "NOT_COMPLETE_OR_NOT_RUN",
+      "label": -1
+    }
+  ],
+  "excluded_runs": [
+    {
+      "id": "ordinary_core_v4_range_BI_B_WALL_NOWALL_d020_probe_s7364",
+      "reason": "OTHER_PROTOCOL"
+    },
+    {
+      "id": "ordinary_core_v4_range_BI_B_WALL_NOWALL_d040_probe_s7364",
+      "reason": "OTHER_PROTOCOL"
+    }
+  ],
+  "summary": {
+    "selected_runs": 5,
+    "episodes_with_history": 2,
+    "label_counts": {
+      "0": 0,
+      "1": 0,
+      "-1": 2
+    },
+    "independent_passage_runs": 0,
+    "exact_config_P_transfers": 0,
+    "formal_eligible_episodes": 0
+  },
+  "contract": {
+    "target": "One obstacle binary label, not per-side classes",
+    "label_codes": {
+      "1": "P",
+      "0": "B",
+      "-1": "U"
+    },
+    "legacy_formal_pooling": false,
+    "multi_dock_revision_formal_pooling": false,
+    "new_development_formal_default": false,
+    "right_inside_only": true,
+    "left_fallback": false,
+    "infeasible_geometry_label": -1,
+    "motor_holds_are_not_B": true,
+    "global_rigid_callbacks_are_not_interaction": true,
+    "actual_truth_used_only_for_label_audit": true,
+    "causal_features": "Existing Core 241-channel legal 20Hz ADVANCE/HOLD prefix; no truth or labels in observations",
+    "disabled_topology_not_training_data": true
+  }
+}

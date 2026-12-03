@@ -1,0 +1,142 @@
+{
+  "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_align_v3_BI_B_WALL_NOWALL_rgbd_r6_s7364",
+  "source_sha256": "11b1a81244e503142ced9faf2591cebb46f6985a90a35ddc67695260bb44e886",
+  "scope": "Offline10Hz native actual-body support/outerAABB envelope; projected whole-record shifts are conservative feasibility estimates, not executed clearances.",
+  "nearest_nonhand": [
+    {
+      "body": "left_wrist_yaw_link",
+      "native_shape": "convex",
+      "minimum_plane_gap_m": 0.010462356598992417,
+      "initial_gap_m": 0.17148323396127663
+    },
+    {
+      "body": "left_wrist_pitch_link",
+      "native_shape": "convex",
+      "minimum_plane_gap_m": 0.02472381722935102,
+      "initial_gap_m": 0.18273455986402665
+    },
+    {
+      "body": "right_wrist_yaw_link",
+      "native_shape": "convex",
+      "minimum_plane_gap_m": 0.06092279534230094,
+      "initial_gap_m": 0.17810050566614177
+    },
+    {
+      "body": "right_wrist_pitch_link",
+      "native_shape": "convex",
+      "minimum_plane_gap_m": 0.07495115585697787,
+      "initial_gap_m": 0.18938755258185724
+    },
+    {
+      "body": "left_wrist_roll_link",
+      "native_shape": "convex",
+      "minimum_plane_gap_m": 0.08098964624417937,
+      "initial_gap_m": 0.2111959194036328
+    },
+    {
+      "body": "right_wrist_roll_link",
+      "native_shape": "convex",
+      "minimum_plane_gap_m": 0.12512929052087296,
+      "initial_gap_m": 0.2172484859202256
+    },
+    {
+      "body": "left_elbow_link",
+      "native_shape": "convex",
+      "minimum_plane_gap_m": 0.12799508994554099,
+      "initial_gap_m": 0.25619300281697954
+    },
+    {
+      "body": "right_elbow_link",
+      "native_shape": "convex",
+      "minimum_plane_gap_m": 0.17054883520547792,
+      "initial_gap_m": 0.26280496314454876
+    },
+    {
+      "body": "left_shoulder_yaw_link",
+      "native_shape": "convex",
+      "minimum_plane_gap_m": 0.19640940532403528,
+      "initial_gap_m": 0.32648603683216154
+    },
+    {
+      "body": "left_knee_link",
+      "native_shape": "convex",
+      "minimum_plane_gap_m": 0.2158288239532955,
+      "initial_gap_m": 0.21586892590293405
+    },
+    {
+      "body": "left_hip_yaw_link",
+      "native_shape": "convex",
+      "minimum_plane_gap_m": 0.2308400322204136,
+      "initial_gap_m": 0.2308801226579385
+    },
+    {
+      "body": "right_shoulder_yaw_link",
+      "native_shape": "convex",
+      "minimum_plane_gap_m": 0.23324854493065011,
+      "initial_gap_m": 0.33122217356806405
+    },
+    {
+      "body": "right_knee_link",
+      "native_shape": "convex",
+      "minimum_plane_gap_m": 0.24225501712354025,
+      "initial_gap_m": 0.24228206201188818
+    },
+    {
+      "body": "left_ankle_roll_link",
+      "native_shape": "sphere",
+      "minimum_plane_gap_m": 0.24924812025608545,
+      "initial_gap_m": 0.24924953984545
+    },
+    {
+      "body": "left_ankle_roll_link",
+      "native_shape": "sphere",
+      "minimum_plane_gap_m": 0.2507625524537056,
+      "initial_gap_m": 0.25076377153116547
+    }
+  ],
+  "candidate_shifts_m": [
+    0,
+    0.02,
+    0.04
+  ],
+  "minimum_gap_minus_shift_m": {
+    "0": 0.010462356598992417,
+    "0.02": -0.009537643401007583,
+    "0.04": -0.029537643401007584
+  },
+  "major_body_envelope_nearest": [
+    {
+      "body": "left_knee_link",
+      "native_shape": "convex",
+      "minimum_plane_gap_m": 0.2158288239532955,
+      "initial_gap_m": 0.21586892590293405
+    },
+    {
+      "body": "left_hip_yaw_link",
+      "native_shape": "convex",
+      "minimum_plane_gap_m": 0.2308400322204136,
+      "initial_gap_m": 0.2308801226579385
+    },
+    {
+      "body": "right_knee_link",
+      "native_shape": "convex",
+      "minimum_plane_gap_m": 0.24225501712354025,
+      "initial_gap_m": 0.24228206201188818
+    },
+    {
+      "body": "left_ankle_roll_link",
+      "native_shape": "sphere",
+      "minimum_plane_gap_m": 0.24924812025608545,
+      "initial_gap_m": 0.24924953984545
+    },
+    {
+      "body": "left_ankle_roll_link",
+      "native_shape": "sphere",
+      "minimum_plane_gap_m": 0.2507625524537056,
+      "initial_gap_m": 0.25076377153116547
+    }
+  ],
+  "major_body_predicted_minimum_gap_after4cm_m": 0.1758288239532955,
+  "initial_all_nonhand_minimum_gap_after4cm_m": 0.13148323396127662,
+  "interpretation": "Wrists/forearms may meet deforming cloth after hands; negative projected wrist distance later in the motion is not an initial knee/torso collision.10Hz projection only; actual runtime protection unchanged."
+}

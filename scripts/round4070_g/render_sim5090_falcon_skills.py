@@ -299,11 +299,12 @@ def render(args, app):
                 ai=int(np.argmin(abs(np.asarray(alignment_trace['time_s'])-t)))
                 if abs(alignment_trace['time_s'][ai]-t)>1e-7:raise ValueError('OVERLAY_MUST_MATCH_NATIVE_PHYSICS_TIME')
                 ad=np.asarray(alignment_trace['depth_m'][ai])*100;av=np.asarray(alignment_trace['velocity_mps'][ai])[:,0]
-                text=[f'PRECONTACT ALIGNMENT AUDIT | t={t:.2f}s | {phase}',
+                title='CORE V4 BOUNDED BIMANUAL EXPLORATION'if control_protocol.get('core_v4_obstacle_binary')else'PRECONTACT ALIGNMENT AUDIT'
+                text=[f'{title} | t={t:.2f}s | {phase}',
                       'EPISODE: '+args.source.name,
                       'ORIGINAL FALCON | NO TRAVERSABILITY MODEL | same recorded robot + cloth',
                       '10 Hz native state replay; no temporal interpolation / no new physics',
-                      'Protocol: '+control_protocol.get('core_alignment_revision','BEFORE REPAIR / RGBD V2'),
+                      'Protocol: '+control_protocol.get('core_protocol_data_version',control_protocol.get('core_alignment_revision','BEFORE REPAIR / RGBD V2')),
                       f'Actual fixed-tip depth L/R: {ad[0]:+.2f} / {ad[1]:+.2f} cm',
                       f'Initial L-R depth: {100*alignment_trace["initial_lr_difference_m"]:+.2f} cm',
                       f'Offline body yaw vs original plane: {alignment_trace["yaw_deg"][ai]:+.2f} deg',

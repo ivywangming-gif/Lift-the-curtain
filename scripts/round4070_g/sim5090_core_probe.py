@@ -21,6 +21,8 @@ def validate_core(a):
         if p.get('core_gate_revision')!='CORE_EVIDENCE_GATES_V2'or not 0<float(p['core_speed_diagnostic_tail_s'])<=2.:
             raise ValueError('CORE_DIAGNOSTIC_CONTINUATION_MUST_BE_BOUNDED_2S')
     if p.get('single_hand_nudge_v40') or p.get('diagonal_task_residual_v48') or a.checkpoint:raise ValueError('CORE_NO_NUDGE_OR_PPO')
+    if 'core_v4_first_response_hold_grace_s'in p and not 0<float(p['core_v4_first_response_hold_grace_s'])<=1.:
+        raise ValueError('CORE_V4_RESPONSE_INFORMATION_GRACE_MUST_BE_BOUNDED_1S')
     if not .2<=p['hold_s']<=.5 or not 1.2<=g['width_m']<=1.6:raise ValueError('CORE_HOLD_OR_WIDTH_RANGE')
     if g['kind']=='surface':
         areal=s['physics']['density_kg_m3']*s['physics']['thickness_m']
@@ -289,8 +291,16 @@ class CoreProbeSkills(FeedbackPassageSkills):
                 if not self.core_frozen[h]:self.core_progress[h]=min(1.,self.core_progress[h]+.02*self.governor_scale/duration)
                 desired[h*7:h*7+7]=self.path_reference(self.core_progress[h])[h*7:h*7+7]
             self.core_peak_progress=np.maximum(self.core_peak_progress,self.core_progress)
-            if np.all(self.core_frozen|(self.core_progress>=1.)) or t-self.motion_origin>=p.get('advance_budget_s',35.):
-                self.core_cutoff_step=self.elapsed;self.transition('hold','CORE_ADVANCE_BUDGET_OR_BOUNDED_PER_ARM_HOLD')
+            # V4 revision: after a legal motor-response HOLD on either hand,
+            # the other hand has only a registered finite information budget.
+            # This does not label the obstacle or force actual hand symmetry.
+            # The original motor/collision/velocity protections stay intact.
+            grace=p.get('core_v4_first_response_hold_grace_s')
+            response_budget_end=(grace is not None and bool(self.core_block_events)
+                                 and t-self.core_block_events[0]['time_s']>=float(grace))
+            if np.all(self.core_frozen|(self.core_progress>=1.)) or response_budget_end or t-self.motion_origin>=p.get('advance_budget_s',35.):
+                self.core_cutoff_step=self.elapsed
+                self.transition('hold','CORE_V4_FIRST_RESPONSE_BOUNDED_INFORMATION_END'if response_budget_end else'CORE_ADVANCE_BUDGET_OR_BOUNDED_PER_ARM_HOLD')
         elif self.phase=='hold':
             self.core_phase='HOLD'
             for h in range(2):desired[h*7:h*7+7]=self.path_reference(self.core_progress[h])[h*7:h*7+7]
@@ -348,7 +358,12 @@ class CoreProbeSkills(FeedbackPassageSkills):
         plan=[]
         for horizon in (.1,.25,.5):
             progress=self.core_progress.copy()
-            if self.phase=='extend':progress=np.minimum(1.,progress+horizon/self.path_timing.duration*(~self.core_frozen))
+            if self.phase=='extend':
+                budget=horizon
+                grace=self.protocol.get('core_v4_first_response_hold_grace_s')
+                if grace is not None and self.core_block_events:
+                    budget=min(budget,max(0.,float(grace)-(self.elapsed*self.dt-self.core_block_events[0]['time_s'])))
+                progress=np.minimum(1.,progress+budget/self.path_timing.duration*(~self.core_frozen))
             elif self.phase=='retract':progress=np.maximum(0.,progress-horizon/self.path_timing.duration)
             ref=self.upper[0].cpu().numpy().copy()
             if self.phase in ('extend','hold','retract'):

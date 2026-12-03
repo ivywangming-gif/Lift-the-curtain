@@ -43,6 +43,8 @@ def snapshot(items):
 
 
 def main():
+    if (OUT/'core_v4/SCOPE.json').exists():
+        raise RuntimeError('CORE_V4_SCOPE_ACTIVE: preserve completed V3 tasks; use run_sim5090_core_v4.py, no new topology collection')
     with (OUT/'aligned_research_v3.lock').open('a+')as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         actual=read(REP/'ALIGNMENT_PAIRED_ACTUAL_V3.json')

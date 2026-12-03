@@ -1,0 +1,141 @@
+{
+  "schema": "CORE_V4_DATA_HANDOFF_V1",
+  "created_utc": "2026-12-03T01:42:02.053273+00:00",
+  "collector_frozen": {
+    "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_core_v4_dataset.py",
+    "sha256": "3bc4d46bcd546b2db359ddd5dbfb766e6bf682ebf6108e8208f7196323f02dce"
+  },
+  "cli": {
+    "catalog": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/job_catalog.json",
+    "output": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/CORE_V4_DATA_DOCK40_Q06.json",
+    "protocol": "CORE_V4_DOCK_40_Q06"
+  },
+  "selected_protocol": {
+    "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/SELECTED_PROTOCOL.json",
+    "sha256": "c38199ced2ae76d7795958094451ad29adb880beba17193ee005144904d329d6"
+  },
+  "contract": {
+    "schema": "CORE_V4_CAUSAL_BINARY_COHORT_V1",
+    "protocol_versions": [
+      "CORE_V4_DOCK_40_Q06"
+    ],
+    "reference_protocols": [
+      "CORE_V4_RGBD_DIRECT_RIGHT_V1"
+    ],
+    "episodes": [
+      {
+        "episode_id": "string: catalog id",
+        "split": "train|validation|calibration|test|confirmation",
+        "physical_config_id": "exact physical config id",
+        "physical_family": "split grouping id",
+        "label": "integer 1=P, 0=B, -1=U",
+        "history": {
+          "schema": "CORE_V1_LEGAL_CAUSAL_20HZ",
+          "observations_path": "absolute or repo-relative NPZ",
+          "observations_sha256": "sha256",
+          "samples": "integer",
+          "feature_count": 241,
+          "cutoff_step": "integer native200Hz step",
+          "cutoff_s": "last downsample time",
+          "probe_complete": "boolean",
+          "truncated_technical": "boolean"
+        },
+        "label_evidence": "independent source hashes and proof; never input features",
+        "protocol_revision": "exact selected revision",
+        "role": "probe|reference_right",
+        "formal_eligible": "false for all current development runs",
+        "disabled_reason": "null or exclusion reason"
+      }
+    ]
+  },
+  "selected_snapshot": {
+    "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/CORE_V4_DATA_DOCK40_Q06.json",
+    "selected_runs": 5,
+    "episodes_with_history": 2,
+    "label_counts": {
+      "0": 0,
+      "1": 0,
+      "-1": 2
+    },
+    "independent_passage_runs": 0,
+    "exact_config_P_transfers": 0,
+    "formal_eligible_episodes": 0,
+    "episodes": [
+      {
+        "id": "ordinary_core_v4_range_q06_BI_B_WALL_NOWALL_d040_probe_s7364",
+        "label": -1,
+        "samples": 136,
+        "probe_complete": true,
+        "reason": "NO_INDEPENDENT_REGISTERED_CHANNEL_BLOCK_PROOF"
+      },
+      {
+        "id": "ordinary_core_v4_matched_q06_BI_B_WALL_06CM_d040_probe_s7364",
+        "label": -1,
+        "samples": 100,
+        "probe_complete": false,
+        "reason": "INCOMPLETE_OR_FAILED_CONTROL_IS_UNKNOWN"
+      }
+    ],
+    "pending": [
+      {
+        "id": "ordinary_core_v4_matched_q06_BI_B_WALL_02CM_d040_probe_s7364",
+        "status": "NOT_COMPLETE_OR_NOT_RUN",
+        "label": -1
+      },
+      {
+        "id": "ordinary_core_v4_matched_q06_BI_B_WALL_04CM_d040_probe_s7364",
+        "status": "NOT_COMPLETE_OR_NOT_RUN",
+        "label": -1
+      },
+      {
+        "id": "ordinary_core_v4_heavy_q06_BI_D_DENSITY_HIGH_d040_probe_s7364",
+        "status": "NOT_COMPLETE_OR_NOT_RUN",
+        "label": -1
+      }
+    ]
+  },
+  "legacy_separate": {
+    "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/CORE_V4_DATA_LEGACY_ALIGNED.json",
+    "protocol": "LEGACY_ALIGNED_V3R6_ANY_VALID_REFERENCE_V1",
+    "selected_runs": 8,
+    "episodes_with_history": 8,
+    "label_counts": {
+      "0": 0,
+      "1": 4,
+      "-1": 4
+    },
+    "independent_passage_runs": 3,
+    "exact_config_P_transfers": 1,
+    "formal_eligible_episodes": 0,
+    "interpretation": "8 audited V3 runs, 3 independent passage P; 1 additional exact-config P transfer into its clean probe, 4 U. No opposite-reference/probe truth or V4 truth invented."
+  },
+  "B_contract": [
+    "Fixed wall independently covers registered right-inside grounded walking channel; actual scene and native body geometry bound to run.",
+    "Clean completion/fullreturn/motionquality and raw200Hz reconstructed return plus clean all-sample cloth guard.",
+    "Quiet preprobe cloth, observed deformation >=.01m, near-hand node/AABB proxy <=.005m, no speed/stretch/attachment guard trigger.",
+    "Global reported_contact_points and motor HOLD never used as interaction. Direct rigid callback not required. Mode CLOTH_MEDIATED; direct_rigid_contact_certified=false.",
+    "Rigid-board independent B extension is unsupported; unproven cases remain U."
+  ],
+  "P_contract": "Independent existing _passage_proof fullbody+PointGoal+release; V4 right-only reference. Probe transfer requires exact config AND actual scene hash, physical family, split, same dock revision/reference policy, clean complete eligible probe.",
+  "isolation": "No V3/V4 pooling, q05/Q06 strict episode revisions, no material/model-conditioned route or left fallback. Geometry infeasible U. All current data train/development formalfalse.",
+  "causality": "Existing 241 legal features, hash-pinned ADVANCE/HOLD20Hz prefix, backward differences, no truth/labels in inputs. All arrays for a reconstructed actual legacy reference match frozen history exactly.",
+  "checks": {
+    "path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/CORE_V4_DATA_CHECKS.json",
+    "sha256": "37d4d4e4988ef3e9673569f24081646db500e997dc7796b5a463ec4eeb624521"
+  },
+  "checks_passed": 10,
+  "original_failure_diagnosis": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/CORE_V4_LOCAL_FAILURE_DIAGNOSIS.json",
+  "latest_wall6_failure": {
+    "run": "ordinary_core_v4_matched_q06_BI_B_WALL_06CM_d040_probe_s7364",
+    "phase": "extend",
+    "body": "left_rubber_hand",
+    "face": 703,
+    "step": 8633,
+    "time_s": 43.165,
+    "inner_witness_clearance_m": 0.005011429876853976,
+    "status": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+    "label": -1
+  },
+  "physics_resolved": false,
+  "scope": "Only new collector and owned new reports/histories written. No Kit, GPU, models, control/worker edits, commits, or historical evidence changes. No more code changes after handoff."
+}

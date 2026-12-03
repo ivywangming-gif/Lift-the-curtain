@@ -1,0 +1,486 @@
+{
+  "schema": "CORE_V4_DATA_COLLISION_ROOT_CERTIFICATE_V1",
+  "read_only_analysis": true,
+  "no_Kit_no_GPU": true,
+  "collector_unchanged": true,
+  "library_binding_verified_for_each_run": true,
+  "library": {
+    "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/native_calibration01/native_collision_library_5090.json",
+    "sha256": "8baeec922acf936d16ece36d3a931788c976aa39a294b96d4cbe0518ce75bcd9"
+  },
+  "source_logic": [
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/physics_pvd_extract.py",
+      "lines": "198-253",
+      "meaning": "Native vertices hull used only after original native face-convexity rejection; not URDF"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/physics_native_bind.py",
+      "lines": "95-121",
+      "meaning": "Preserves exact/conservative flags; isotropic native scale and local pose binding"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_v4_cloth_guard.py",
+      "lines": "39-67",
+      "meaning": "Actual current cloth triangles vs native hull, same200Hz frame"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/audit_sim5090_cloth.py",
+      "lines": "69-79",
+      "meaning": "Overlapping unverified native outer envelope staysUNKNOWN"
+    }
+  ],
+  "rows": [
+    {
+      "run_id": "ordinary_core_v4_matched_q06_BI_B_WALL_06CM_d040_probe_s7364",
+      "source_protocol_revision": "CORE_V4_DOCK_40_Q06",
+      "failure": {
+        "step": 8633,
+        "body": "left_rubber_hand",
+        "face": 703,
+        "status": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+        "inner_witness_clearance_m": 0.005011429876853976,
+        "time_s": 43.165,
+        "phase": "extend",
+        "legal_phase": "ADVANCE",
+        "is_last_recorded_200hz_sample": true
+      },
+      "same_tick_verification": {
+        "step": 8633,
+        "dt_s": 0.005,
+        "legal_q_matches_failure": true,
+        "standing_trace_hand_position_max_difference_m": 0.0,
+        "standing_trace_hand_quaternion_max_difference": 0.0,
+        "legal_source_index": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_matched_q06_BI_B_WALL_06CM_d040_probe_s7364/legal_proprio_200hz/index.json",
+          "sha256": "9ab4f563b3e538538b01b8d5db67498217ffdcbf6316aef104f6603be765d512"
+        },
+        "legal_chunks_sha_verified": 22
+      },
+      "geometry_source": {
+        "body": "left_rubber_hand",
+        "native_class": "convexmesh_ref",
+        "native_mesh_handle": 95761732535280,
+        "native_mesh_source_path": "/Shared/Meshes/ConvexMeshes/PxConvexMesh_28",
+        "native_mesh_scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "evidence_mode": "NATIVE_VERTEX_CONSERVATIVE_ENVELOPE",
+        "exact_intersection_allowed": false,
+        "inside_witness_allowed": false,
+        "native_vertex_count": 34,
+        "original_native_triangles": 64,
+        "outer_hull_planes": 64,
+        "native_face_inconsistency": {
+          "exact_rejection": "Recorded native mesh is nonconvex or incomplete",
+          "maximum_vertex_outside_face_plane_m": 0.0005733595558896959,
+          "minimum_native_triangle_area_m2": 4.7745762898438884e-05,
+          "worst_violating_face_area_m2": 0.00016154590997023412,
+          "envelope_point_containment_max_error_m": 2.7755575615628914e-17
+        },
+        "shape_local_pose": [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cloth_face_node_indices": [
+        365,
+        391,
+        390
+      ],
+      "cloth_triangle_world_m": [
+        [
+          0.7779892683029175,
+          0.1653139889240265,
+          1.1519103050231934
+        ],
+        [
+          0.7609174847602844,
+          0.21645407378673553,
+          1.0893303155899048
+        ],
+        [
+          0.7759312987327576,
+          0.16543462872505188,
+          1.0890023708343506
+        ]
+      ],
+      "cloth_triangle_hand_body_m": [
+        [
+          0.13884003046731416,
+          -0.03252081601722793,
+          0.0006366923498908625
+        ],
+        [
+          0.09292311628641184,
+          0.01947265193630152,
+          -0.04421111063789292
+        ],
+        [
+          0.10672280621217778,
+          -0.031047371000643646,
+          -0.05347403526071749
+        ]
+      ],
+      "hand_body_to_world": {
+        "position_m": [
+          0.6576432585716248,
+          0.19997751712799072,
+          1.0837205648422241
+        ],
+        "rotation_matrix": [
+          [
+            0.8761109245020631,
+            0.030347053934459117,
+            -0.4811535142609263
+          ],
+          [
+            -0.01575760614469551,
+            0.9992861783863564,
+            0.034334116190457765
+          ],
+          [
+            0.48185199575879006,
+            -0.022498666704723398,
+            0.8759637345117552
+          ]
+        ]
+      },
+      "reproduced_envelope_witness_m": 0.005011429876853976,
+      "reproduction_abs_error_m": 0.0,
+      "witness_excess_above5mm_m": 1.1429876853976013e-05,
+      "original_native_triangle_diagnostic_at_guard_witness": {
+        "point_hand_body_m": [
+          0.11437586790636423,
+          -0.025006972766380208,
+          -0.03641475629789168
+        ],
+        "point_world_m": [
+          0.7746114059562023,
+          0.17193583652655772,
+          1.1074974226870777
+        ],
+        "nearest_original_native_triangle": 48,
+        "nearest_original_native_vertex_indices": [
+          31,
+          25,
+          24
+        ],
+        "distance_to_original_native_triangle_boundary_m": 0.005011429876853994,
+        "oriented_winding_number": 1.0,
+        "minimum_inward_original_face_plane_distance_m": 0.005011429876853976,
+        "conditional_mesh_interpretation": "Inside retained closed native exported triangle surface, >5mm from every triangle; not a validated exact PhysX halfspace certificate"
+      },
+      "maximum_envelope_triangle_depth": {
+        "depth_m": 0.005012983875815787,
+        "triangle_barycentric_weights": [
+          0.2932730315770685,
+          0.12805979906057585,
+          0.5786671693623556
+        ],
+        "original_surface_diagnostic": {
+          "point_hand_body_m": [
+            0.11437473641633034,
+            -0.02500990870167856,
+            -0.03641860986760122
+          ],
+          "point_world_m": [
+            0.774612179707044,
+            0.17193278820765762,
+            1.1074935679436624
+          ],
+          "nearest_original_native_triangle": 36,
+          "nearest_original_native_vertex_indices": [
+            28,
+            25,
+            12
+          ],
+          "distance_to_original_native_triangle_boundary_m": 0.005012983875815782,
+          "oriented_winding_number": 1.0,
+          "minimum_inward_original_face_plane_distance_m": 0.00501298387581578,
+          "conditional_mesh_interpretation": "Inside retained closed native exported triangle surface, >5mm from every triangle; not a validated exact PhysX halfspace certificate"
+        },
+        "method": "LP maximizing d with point barycentric in actual recorded cloth face and every normalized envelope plane distance >=d"
+      },
+      "native_volume_checks": {
+        "native_property_query_m3": 0.00035056655178777874,
+        "retained_original_triangle_signed_volume_m3": 0.00035056655764246895,
+        "convex_envelope_m3": 0.00035063977342483825,
+        "original_mesh_minus_property_query_m3": 5.8546902135386825e-12,
+        "envelope_excess_relative_to_native_volume": 0.00020886658092767864
+      },
+      "wall_comparison": {
+        "actual_wall_front_x_m": 0.78,
+        "maximum_conservative_native_hand_vertex_x_m": 0.7800012214192267,
+        "conservative_hand_wall_gap_m": -1.2214192266490898e-06,
+        "interpretation": "Cloth/hand overlap stop; this is not a direct hand/wall contact certificate"
+      },
+      "sources": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_matched_q06_BI_B_WALL_06CM_d040_probe_s7364/standing_result.json",
+          "sha256": "8d7558cc25e987c607455f7a4c5e8f368aea5aa58ec43a22fee52d777c72742d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_matched_q06_BI_B_WALL_06CM_d040_probe_s7364/cloth_skill_result.json",
+          "sha256": "4f7213ac99b7c463fa3e13c79851e9800dcdf3f8ac73d874f9e29f57efdf529f"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_matched_q06_BI_B_WALL_06CM_d040_probe_s7364/standing_trace.npz",
+          "sha256": "fec490645a206cdb40e610a1c8451af28b01f8868c16881945d87b8d3358fdac"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_matched_q06_BI_B_WALL_06CM_d040_probe_s7364/g1_safety_scene.usd",
+          "sha256": "8be3cc11fbb033e5f4675d45a95bf46156a3ec07b03ed6f3be0855e823ab34eb"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_matched_q06_BI_B_WALL_06CM_d040_probe_s7364/native_body_inventory.json",
+          "sha256": "fdf678614b3188859055536d4b4e003a8b38ec42e0a87b5fd94a509e4d98b4e5"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_matched_q06_BI_B_WALL_06CM_d040_probe_s7364/effective_scene.json",
+          "sha256": "038237011da050b0b610d6b05b8305de6f0593820e6f36eda37dd359ca707bd4"
+        }
+      ],
+      "physical_status": "UNKNOWN_PRESERVED",
+      "label": -1,
+      "clearance_certificate": false
+    },
+    {
+      "run_id": "ordinary_core_align_v3_BI_B_WALL_02CM_rgbd_r6_s7364",
+      "source_protocol_revision": "CORE_V3R6_ALIGNMENT_DEVELOPMENT",
+      "failure": {
+        "step": 8205,
+        "body": "left_rubber_hand",
+        "face": 748,
+        "status": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+        "inner_witness_clearance_m": 0.005030779143883793,
+        "time_s": 41.025,
+        "phase": "extend",
+        "legal_phase": "ADVANCE",
+        "is_last_recorded_200hz_sample": true
+      },
+      "same_tick_verification": {
+        "step": 8205,
+        "dt_s": 0.005,
+        "legal_q_matches_failure": true,
+        "standing_trace_hand_position_max_difference_m": 0.0,
+        "standing_trace_hand_quaternion_max_difference": 0.0,
+        "legal_source_index": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_align_v3_BI_B_WALL_02CM_rgbd_r6_s7364/legal_proprio_200hz/index.json",
+          "sha256": "3913b8ba5f05935e2eab81cb222ebebee3b7cdce54f6eab24745740981ed5c3b"
+        },
+        "legal_chunks_sha_verified": 21
+      },
+      "geometry_source": {
+        "body": "left_rubber_hand",
+        "native_class": "convexmesh_ref",
+        "native_mesh_handle": 95761732535280,
+        "native_mesh_source_path": "/Shared/Meshes/ConvexMeshes/PxConvexMesh_28",
+        "native_mesh_scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "evidence_mode": "NATIVE_VERTEX_CONSERVATIVE_ENVELOPE",
+        "exact_intersection_allowed": false,
+        "inside_witness_allowed": false,
+        "native_vertex_count": 34,
+        "original_native_triangles": 64,
+        "outer_hull_planes": 64,
+        "native_face_inconsistency": {
+          "exact_rejection": "Recorded native mesh is nonconvex or incomplete",
+          "maximum_vertex_outside_face_plane_m": 0.0005733595558896959,
+          "minimum_native_triangle_area_m2": 4.7745762898438884e-05,
+          "worst_violating_face_area_m2": 0.00016154590997023412,
+          "envelope_point_containment_max_error_m": 2.7755575615628914e-17
+        },
+        "shape_local_pose": [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cloth_face_node_indices": [
+        389,
+        390,
+        415
+      ],
+      "cloth_triangle_world_m": [
+        [
+          0.720181405544281,
+          0.09989500790834427,
+          1.0896776914596558
+        ],
+        [
+          0.7376188635826111,
+          0.1503961980342865,
+          1.0886754989624023
+        ],
+        [
+          0.7306771874427795,
+          0.148469939827919,
+          1.0261218547821045
+        ]
+      ],
+      "cloth_triangle_hand_body_m": [
+        [
+          0.12342774732005245,
+          -0.07912834744601867,
+          -0.01355803989252328
+        ],
+        [
+          0.13217862141228223,
+          -0.027136169785090803,
+          -0.02225718936089623
+        ],
+        [
+          0.08486427220372489,
+          -0.029109776594148137,
+          -0.06375794807296256
+        ]
+      ],
+      "hand_body_to_world": {
+        "position_m": [
+          0.628463089466095,
+          0.18782928586006165,
+          1.0152812004089355
+        ],
+        "rotation_matrix": [
+          [
+            0.7329014901491873,
+            0.09942133303666041,
+            -0.673031057436664
+          ],
+          [
+            -0.0663447377382712,
+            0.9949939429554345,
+            0.07473572945009246
+          ],
+          [
+            0.6770921514177672,
+            -0.01012185848601245,
+            0.7358286257473601
+          ]
+        ]
+      },
+      "reproduced_envelope_witness_m": 0.005030779143883793,
+      "reproduction_abs_error_m": 0.0,
+      "witness_excess_above5mm_m": 3.077914388379278e-05,
+      "original_native_triangle_diagnostic_at_guard_witness": {
+        "point_hand_body_m": [
+          0.11314966257468735,
+          -0.034737162832785,
+          -0.03678894849025413
+        ],
+        "point_world_m": [
+          0.7326971356465928,
+          0.1430096856561714,
+          1.06517519210995
+        ],
+        "nearest_original_native_triangle": 61,
+        "nearest_original_native_vertex_indices": [
+          33,
+          28,
+          10
+        ],
+        "distance_to_original_native_triangle_boundary_m": 0.005030779143883789,
+        "oriented_winding_number": 1.0,
+        "minimum_inward_original_face_plane_distance_m": 0.005030779143883779,
+        "conditional_mesh_interpretation": "Inside retained closed native exported triangle surface, >5mm from every triangle; not a validated exact PhysX halfspace certificate"
+      },
+      "maximum_envelope_triangle_depth": {
+        "depth_m": 0.005038721416267166,
+        "triangle_barycentric_weights": [
+          0.12610051268408956,
+          0.49507123588989577,
+          0.3788282514260147
+        ],
+        "original_surface_diagnostic": {
+          "point_hand_body_m": [
+            0.11315111952478052,
+            -0.03444006806017374,
+            -0.03688188200876391
+          ],
+          "point_world_m": [
+            0.7327902881500523,
+            0.1432982510401353,
+            1.0651047883049667
+          ],
+          "nearest_original_native_triangle": 62,
+          "nearest_original_native_vertex_indices": [
+            33,
+            10,
+            22
+          ],
+          "distance_to_original_native_triangle_boundary_m": 0.0050387214162671634,
+          "oriented_winding_number": 1.0,
+          "minimum_inward_original_face_plane_distance_m": 0.005038721416267156,
+          "conditional_mesh_interpretation": "Inside retained closed native exported triangle surface, >5mm from every triangle; not a validated exact PhysX halfspace certificate"
+        },
+        "method": "LP maximizing d with point barycentric in actual recorded cloth face and every normalized envelope plane distance >=d"
+      },
+      "native_volume_checks": {
+        "native_property_query_m3": 0.00035056655178777874,
+        "retained_original_triangle_signed_volume_m3": 0.00035056655764246895,
+        "convex_envelope_m3": 0.00035063977342483825,
+        "original_mesh_minus_property_query_m3": 5.8546902135386825e-12,
+        "envelope_excess_relative_to_native_volume": 0.00020886658092767864
+      },
+      "wall_comparison": {
+        "actual_wall_front_x_m": 0.74,
+        "maximum_conservative_native_hand_vertex_x_m": 0.7399997220625442,
+        "conservative_hand_wall_gap_m": 2.779374558281589e-07,
+        "interpretation": "Cloth/hand overlap stop; this is not a direct hand/wall contact certificate"
+      },
+      "sources": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_align_v3_BI_B_WALL_02CM_rgbd_r6_s7364/standing_result.json",
+          "sha256": "46bbf9240a656dcf85009af9f7cd7cf203e48c282b7c84424a5845434123bc44"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_align_v3_BI_B_WALL_02CM_rgbd_r6_s7364/cloth_skill_result.json",
+          "sha256": "4330f868f42d782017a82b83f23b23bbfb252a402d04de77118276bcde6174d3"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_align_v3_BI_B_WALL_02CM_rgbd_r6_s7364/standing_trace.npz",
+          "sha256": "49a76e1d29b77eef59162c754de09d6c77d568b302a5425c12617aae3545141d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_align_v3_BI_B_WALL_02CM_rgbd_r6_s7364/g1_safety_scene.usd",
+          "sha256": "9379b02715cd24ac2489a4e442fbc4618b05fe1931f68270c56312837e9e63d3"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_align_v3_BI_B_WALL_02CM_rgbd_r6_s7364/native_body_inventory.json",
+          "sha256": "fdf678614b3188859055536d4b4e003a8b38ec42e0a87b5fd94a509e4d98b4e5"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_align_v3_BI_B_WALL_02CM_rgbd_r6_s7364/effective_scene.json",
+          "sha256": "854e151906f1a851c4f6ed644f9a33cb537e0d448bc22d99a4527dc960adf13b"
+        }
+      ],
+      "physical_status": "UNKNOWN_PRESERVED",
+      "label": -1,
+      "clearance_certificate": false
+    }
+  ],
+  "conclusions": [
+    "The tested collider is a convex hull of recorded native PxConvexMesh vertices. It is not a URDF/visual/AABB hand substitute.",
+    "The exact same-tick saved cloth face reproduces each reported guard depth to float64 precision.",
+    "Retained original native triangle surface also places the guard witness >5mm inside in both runs. A simple local original-triangle distance refinement would not clear either stop.",
+    "Native mesh export has up to0.5733596mm face-convexity inconsistency; actual collision planes/polygon topology are not fully certified by this library. Do not promote the hull or the original triangulation to EXACT_NATIVE based on class name or matching volume.",
+    "A future exact refinement needs native PxHullPolygon plane equations/index buffer from the actual cooked shape and shape/body pose+mesh-scale binding, or a validated exact convex decomposition whose union matches that shape. Validate support/vertices/volume and same-tick witness against native queries before changing guard semantics.",
+    "Re-cooking URDF/STL points or flipping exact_intersection_allowed is not an exact native refinement. No completion, penetration orB label is fabricated."
+  ],
+  "scope": "Local last-true200Hz collision-root certificate only. Diagnostic original-triangle distance is conditional, not a replacement physical-contact or continuous-time certificate."
+}

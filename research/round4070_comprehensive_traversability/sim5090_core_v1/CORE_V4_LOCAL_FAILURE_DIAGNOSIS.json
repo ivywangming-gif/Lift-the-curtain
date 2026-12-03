@@ -1,0 +1,418 @@
+{
+  "schema": "CORE_V4_LOCAL_FAILURE_DIAGNOSIS_V1",
+  "scope": "Original R6 2cm/4cm only, CPU raw200Hz reconstruction. New V4 dock20/dock40/Q06 outcomes must stay separate.",
+  "rows": [
+    {
+      "run_id": "ordinary_core_align_v3_BI_B_WALL_02CM_rgbd_r6_s7364",
+      "scene_id": "BI_B_WALL_02CM",
+      "protocol_stratum": "RGBD_MIRROR_ALIGNMENT_V3R6_ORIGINAL_NO_DOCK_SHIFT",
+      "label": -1,
+      "phase": "extend",
+      "physical_error": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+      "technical_error": null,
+      "native_steps": 8205,
+      "last_200hz_sample_s": 41.025,
+      "probe_complete": false,
+      "probe_cutoff_step": null,
+      "per_hand_peak_reference_fraction_LR": [
+        0.41264990587311645,
+        0.41264990587311645
+      ],
+      "motor_holds": [
+        {
+          "step": 8204,
+          "time_s": 41.02,
+          "hand": 0,
+          "reason": "BOUNDED_MOTOR_RESPONSE_HOLD_NOT_REFERENCE_LABEL",
+          "error_increase_rad": 0.08578337728977203,
+          "load_ratio": 0.18729111552238464,
+          "hand_body": "left_rubber_hand",
+          "recorded_200hz_tracking_error": {
+            "left": {
+              "joint": "left_wrist_pitch_joint",
+              "max_abs_q_cmd_minus_q_rad": 0.27599912881851196
+            },
+            "right": {
+              "joint": "right_wrist_pitch_joint",
+              "max_abs_q_cmd_minus_q_rad": 0.23368540406227112
+            }
+          }
+        }
+      ],
+      "guard": {
+        "schema": "SIM5090_V4_ONLINE_NATIVE_CLOTH_GUARD_V1",
+        "library_sha256": "8baeec922acf936d16ece36d3a931788c976aa39a294b96d4cbe0518ce75bcd9",
+        "strict_tolerance_m": 0.005,
+        "counts": {
+          "checked_samples": 8204,
+          "narrow_phase_tests": 214,
+          "EXCLUDES_PENETRATION_BEYOND_TOLERANCE": 214,
+          "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN": 1
+        },
+        "failures": [
+          {
+            "step": 8205,
+            "body": "left_rubber_hand",
+            "face": 748,
+            "status": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+            "inner_witness_clearance_m": 0.005030779143883793
+          }
+        ],
+        "scope": "Sampled safety check, not continuous-time certification or a traversability label"
+      },
+      "first_recorded_phase_samples": [
+        {
+          "step": 7621,
+          "time_s": 38.105000000000004,
+          "phase": "extend"
+        }
+      ],
+      "minimum_hand_cloth_node_aabb_gap_probe_m": {
+        "left": 0.0,
+        "right": 0.010697911621877422
+      },
+      "reported_full_return": false,
+      "reported_motion_quality": false,
+      "reported_return_error_LR_m": [
+        0.14503124356269836,
+        0.12925206124782562
+      ],
+      "active_pelvis_xyz_range_m": [
+        0.009974747896194458,
+        0.007033839821815491,
+        0.00498807430267334
+      ],
+      "sources": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_align_v3_BI_B_WALL_02CM_rgbd_r6_s7364/ordinary_skill_result.json",
+          "sha256": "74338fdf6d0a820edd5d375ba997aa1b9d4485484ccfaed6d28b1faff60c2056"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_align_v3_BI_B_WALL_02CM_rgbd_r6_s7364/core_trial_result.json",
+          "sha256": "7b2aac2784285f2db8afa9cec0be637c7be5d4f633f75d3529374790f438714d"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_align_v3_BI_B_WALL_02CM_rgbd_r6_s7364/cloth_skill_result.json",
+          "sha256": "4330f868f42d782017a82b83f23b23bbfb252a402d04de77118276bcde6174d3"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_align_v3_BI_B_WALL_02CM_rgbd_r6_s7364/standing_result.json",
+          "sha256": "46bbf9240a656dcf85009af9f7cd7cf203e48c282b7c84424a5845434123bc44"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_align_v3_BI_B_WALL_02CM_rgbd_r6_s7364/standing_trace.npz",
+          "sha256": "49a76e1d29b77eef59162c754de09d6c77d568b302a5425c12617aae3545141d"
+        }
+      ],
+      "raw_200hz_verification": {
+        "legal_index": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_align_v3_BI_B_WALL_02CM_rgbd_r6_s7364/legal_proprio_200hz/index.json",
+          "sha256": "3913b8ba5f05935e2eab81cb222ebebee3b7cdce54f6eab24745740981ed5c3b"
+        },
+        "legal_chunks_sha256_verified": 21,
+        "cloth_guard_index": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_align_v3_BI_B_WALL_02CM_rgbd_r6_s7364/cloth_guard_200hz/index.json",
+          "sha256": "6852ac9f251e52b5e3237e6061426cd959a696aa93021b2d32ba64c62f734022"
+        },
+        "cloth_guard_chunks_sha256_verified": 21,
+        "contiguous_dt_s": 0.005
+      },
+      "exact_failure": {
+        "step": 8205,
+        "body": "left_rubber_hand",
+        "face": 748,
+        "status": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+        "inner_witness_clearance_m": 0.005030779143883793,
+        "time_s": 41.025,
+        "phase": "extend",
+        "phase_elapsed_from_transition_s": 2.924999999999997,
+        "root_xyz_m": [
+          0.2840754985809326,
+          -0.014752067625522614,
+          0.7422953844070435
+        ],
+        "native_tip_world_LR_m": [
+          [
+            0.7389788627624512,
+            0.14315922558307648,
+            1.0624645948410034
+          ],
+          [
+            0.7000679969787598,
+            -0.2745371162891388,
+            1.060785174369812
+          ]
+        ],
+        "max_tracking_errors_rad": [
+          {
+            "joint": "left_ankle_pitch_joint",
+            "q_cmd_minus_q_rad": -0.5299777984619141
+          },
+          {
+            "joint": "left_wrist_pitch_joint",
+            "q_cmd_minus_q_rad": 0.27147579193115234
+          },
+          {
+            "joint": "left_ankle_roll_joint",
+            "q_cmd_minus_q_rad": -0.23476026952266693
+          },
+          {
+            "joint": "right_wrist_pitch_joint",
+            "q_cmd_minus_q_rad": 0.23218360543251038
+          },
+          {
+            "joint": "left_knee_joint",
+            "q_cmd_minus_q_rad": -0.20614737272262573
+          }
+        ],
+        "witness_exceeds_tolerance_m": 3.077914388379278e-05,
+        "interpretation": "Conservative collision-envelope interior overlap unresolved; actual penetration is not certified. Motor hold preceded guard by one 200Hz step; incomplete return is censored, not B."
+      }
+    },
+    {
+      "run_id": "ordinary_core_align_v3_BI_B_WALL_04CM_rgbd_r6_s7364",
+      "scene_id": "BI_B_WALL_04CM",
+      "protocol_stratum": "RGBD_MIRROR_ALIGNMENT_V3R6_ORIGINAL_NO_DOCK_SHIFT",
+      "label": -1,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "native_steps": 10892,
+      "last_200hz_sample_s": 54.46,
+      "probe_complete": true,
+      "probe_cutoff_step": 8820,
+      "per_hand_peak_reference_fraction_LR": [
+        0.8784727132956929,
+        0.5973749394195156
+      ],
+      "motor_holds": [
+        {
+          "step": 8392,
+          "time_s": 41.96,
+          "hand": 1,
+          "reason": "BOUNDED_MOTOR_RESPONSE_HOLD_NOT_REFERENCE_LABEL",
+          "error_increase_rad": 0.01558639109134674,
+          "load_ratio": 0.22439630329608917,
+          "hand_body": "right_rubber_hand",
+          "recorded_200hz_tracking_error": {
+            "left": {
+              "joint": "left_shoulder_pitch_joint",
+              "max_abs_q_cmd_minus_q_rad": 0.06496614217758179
+            },
+            "right": {
+              "joint": "right_wrist_pitch_joint",
+              "max_abs_q_cmd_minus_q_rad": 0.07504026591777802
+            }
+          }
+        },
+        {
+          "step": 8736,
+          "time_s": 43.68,
+          "hand": 0,
+          "reason": "BOUNDED_MOTOR_RESPONSE_HOLD_NOT_REFERENCE_LABEL",
+          "error_increase_rad": 0.01368902437388897,
+          "load_ratio": 0.2442649006843567,
+          "hand_body": "left_rubber_hand",
+          "recorded_200hz_tracking_error": {
+            "left": {
+              "joint": "left_shoulder_pitch_joint",
+              "max_abs_q_cmd_minus_q_rad": 0.07117986679077148
+            },
+            "right": {
+              "joint": "right_wrist_pitch_joint",
+              "max_abs_q_cmd_minus_q_rad": 0.0860700011253357
+            }
+          }
+        }
+      ],
+      "guard": {
+        "schema": "SIM5090_V4_ONLINE_NATIVE_CLOTH_GUARD_V1",
+        "library_sha256": "8baeec922acf936d16ece36d3a931788c976aa39a294b96d4cbe0518ce75bcd9",
+        "strict_tolerance_m": 0.005,
+        "counts": {
+          "checked_samples": 10892,
+          "narrow_phase_tests": 0
+        },
+        "failures": [],
+        "scope": "Sampled safety check, not continuous-time certification or a traversability label"
+      },
+      "first_recorded_phase_samples": [
+        {
+          "step": 7609,
+          "time_s": 38.045,
+          "phase": "extend"
+        },
+        {
+          "step": 8737,
+          "time_s": 43.685,
+          "phase": "hold"
+        },
+        {
+          "step": 8821,
+          "time_s": 44.105000000000004,
+          "phase": "retract"
+        },
+        {
+          "step": 10089,
+          "time_s": 50.445,
+          "phase": "final_settle"
+        },
+        {
+          "step": 10889,
+          "time_s": 54.445,
+          "phase": "complete"
+        }
+      ],
+      "minimum_hand_cloth_node_aabb_gap_probe_m": {
+        "left": 0.0,
+        "right": 0.008282399500373239
+      },
+      "reported_full_return": false,
+      "reported_motion_quality": false,
+      "reported_return_error_LR_m": [
+        0.07302755117416382,
+        0.13203108310699463
+      ],
+      "active_pelvis_xyz_range_m": [
+        0.12675710022449493,
+        0.026164639741182327,
+        0.02285170555114746
+      ],
+      "sources": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_align_v3_BI_B_WALL_04CM_rgbd_r6_s7364/ordinary_skill_result.json",
+          "sha256": "e4b0474006524423d4f165f6058c178c7c719553c6c925db4c9142f1dab19ee7"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_align_v3_BI_B_WALL_04CM_rgbd_r6_s7364/core_trial_result.json",
+          "sha256": "c995c63d7a4611c62ffead506049bfb480702062566ab8ea8c1cb7d747ddf78e"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_align_v3_BI_B_WALL_04CM_rgbd_r6_s7364/cloth_skill_result.json",
+          "sha256": "ff3a1322d393153cff78593bfb0e8539b0820f19640fd35c8fe9cb06fe5bb48f"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_align_v3_BI_B_WALL_04CM_rgbd_r6_s7364/standing_result.json",
+          "sha256": "34279e847e3531f6af422979e554d5c0f712bc34da62400f084e9918adaefa62"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_align_v3_BI_B_WALL_04CM_rgbd_r6_s7364/standing_trace.npz",
+          "sha256": "6fdf2192911a1c9d8b4283a71a622ca9d2c957012d1b473e31e5f10bb11da08f"
+        }
+      ],
+      "raw_200hz_verification": {
+        "legal_index": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_align_v3_BI_B_WALL_04CM_rgbd_r6_s7364/legal_proprio_200hz/index.json",
+          "sha256": "8fe59dbb4b3303b3a097efb47639719724be8b17187f9ee7d78393e02a4b055d"
+        },
+        "legal_chunks_sha256_verified": 28,
+        "cloth_guard_index": {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_align_v3_BI_B_WALL_04CM_rgbd_r6_s7364/cloth_guard_200hz/index.json",
+          "sha256": "9ce9624a0f5297695227ccb946efa7c549fe69fff393074b5b90752a1f83e537"
+        },
+        "cloth_guard_chunks_sha256_verified": 28,
+        "contiguous_dt_s": 0.005
+      },
+      "return_reconstruction": {
+        "world_return_threshold_m": 0.06,
+        "baseline_times_s": [
+          37.04,
+          38.035000000000004
+        ],
+        "final_settle_last100_times_s": [
+          53.945,
+          54.44
+        ],
+        "world_tip_delta_LR_m": [
+          [
+            -0.04703933000564575,
+            -0.05577568709850311,
+            0.00306546688079834
+          ],
+          [
+            -0.12372949719429016,
+            -0.04607711732387543,
+            0.00034296512603759766
+          ]
+        ],
+        "world_return_error_LR_m": [
+          0.07302754908859699,
+          0.13203108286274
+        ],
+        "root_translation_delta_xyz_m": [
+          -0.08051943778991699,
+          0.012339551409240812,
+          0.0030654072761535645
+        ],
+        "root_yaw_baseline_final_deg": [
+          -0.6991783065746466,
+          -12.3075218049965
+        ],
+        "root_local_tip_delta_LR_m": [
+          [
+            0.0010708795512799352,
+            -0.00040723250080570983,
+            -0.00038735391248395645
+          ],
+          [
+            0.0009832709843953236,
+            0.0006487175095038489,
+            -0.0009641247377223383
+          ]
+        ],
+        "root_local_tip_return_error_LR_m": [
+          0.001209406621686278,
+          0.0015222328158921
+        ],
+        "orientation_contribution_at_initial_local_tips_LR_m": [
+          [
+            0.03253037832868705,
+            -0.06749004297703519,
+            0.0004112400078821188
+          ],
+          [
+            -0.04428350165144357,
+            -0.05884308623180878,
+            -0.0017300594254633928
+          ]
+        ],
+        "remaining_local_motion_in_world_LR_m": [
+          [
+            0.0009493682514366743,
+            -0.0006251280680299158,
+            -0.0004130123519945264
+          ],
+          [
+            0.0010742248560562581,
+            0.0004266412745525027,
+            -0.0009905609086852118
+          ]
+        ],
+        "decomposition_residual_max_m": 1.8319487571829955e-06,
+        "motion_quality_pelvis_xy_range_limit_m": 0.08,
+        "interpretation": "World-frame failure is dominated by pelvis translation/rotation despite near-complete root-local hand return. Root X excursion .126757m also exceeds the .08m motion-quality gate. No guard-body failure in this run."
+      }
+    }
+  ],
+  "source_logic": [
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_v4_cloth_guard.py",
+      "lines": "39-67",
+      "meaning": "guard body/face and conservative early stop"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/audit_sim5090_cloth.py",
+      "lines": "68-79",
+      "meaning": "exact-intersection flag determines actual versus outer-envelope unknown"
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_ordinary_skills.py",
+      "lines": "407-415",
+      "meaning": "world return .06m and motion-quality pelvis XY .08m"
+    }
+  ],
+  "actionable_findings": [
+    "2cm: examine left_rubber_hand conservative native collision envelope and face748 at step8205. Preserve unresolved safety result; do not relabel motor hold or envelope unknown as blocked.",
+    "4cm: investigate support/base pose during hold/retract; root-local hands returned within1.6mm while pelvis translated/rotated. No evidence here for an arm reference-return failure."
+  ]
+}
