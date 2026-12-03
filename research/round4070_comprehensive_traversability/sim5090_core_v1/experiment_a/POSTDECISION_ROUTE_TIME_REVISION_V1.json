@@ -1,0 +1,17 @@
+{
+  "id": "EXPA_ROUTE_LEG_50S_V1",
+  "utc": "2026-12-03T12:00:20.974240+00:00",
+  "diagnosis_sha256": "4c5e33e66c56fa1ac09c85098468a9e1e4cebb484151c94eb1ff554e521472ab",
+  "default_legacy_s": 35.0,
+  "opt_in_postdecision_s": 50.0,
+  "exploration_budget_unchanged": true,
+  "only_new_reference_task_initially": true,
+  "body_speed_and_physical_guards_unchanged": true,
+  "single_task1830s_timeout_unchanged": true,
+  "old_failed_raw_preserved": true,
+  "not_A2_early_P": true,
+  "source_sha256": {
+    "sim5090_ordinary_feedback.py": "338071b5e536aa1e2e39eb27ca46a8ae37d7c2180dfc6a7cf1abd0297e6ed923",
+    "sim5090_expa_route_budget.py": "135655ba957de6fe0cbcc2632f2ba4ef4a77d2a91a3d43e58e2d1b015623bd94"
+  }
+}

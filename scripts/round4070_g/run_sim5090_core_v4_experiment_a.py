@@ -76,6 +76,11 @@ def plan():
     return d
 
 
+def task_id(name):
+    """Keep new semantic IDs within the existing immutable queue contract."""
+    return name if len(name)<=120 else name[:98]+'_'+queue.digest(name)[:16]
+
+
 def pair(family,sid,mass,method='REFERENCE',seed=7550,outer=None,adapter=None,passage_leg_s=None):
     outer=outer or {}
     family_id=outer.get('family','expa_panel_'+family)
@@ -89,7 +94,7 @@ def pair(family,sid,mass,method='REFERENCE',seed=7550,outer=None,adapter=None,pa
     role='probe' if is_wall or method!='REFERENCE' else 'reference_right'
     job,item=prepare(sid,.04,mass=mass,width=width,role=role,seed=seed,split=split,tag=tag,family=family_id,quality='q06_h80')
     p=read(job['standing_protocol'])
-    task=job['id']+'_'+method.lower().replace('-','_')
+    task=task_id(job['id']+'_'+method.lower().replace('-','_'))
     # Explicit mechanical/material revision; source proxy properties are not
     # replaced by a fabric-density guess. All source topology is retained.
     asset=read(job['scene_config']);s=asset['scene_config']

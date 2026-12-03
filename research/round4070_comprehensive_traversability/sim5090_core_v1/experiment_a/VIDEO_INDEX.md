@@ -1,0 +1,6 @@
+# Experiment A 视频索引
+
+1920×1080，真实10Hz采样；机器人与布料同一步保存状态，无补帧、无重跑物理。ONLINE 合集来自真实在线控制，概率只读取已保存的因果预测；独立参考仅显示在运行后卡片。6cm参考经独立三角面交互审计补齐，原U版本视频仍保留。
+
+- [EXPERIMENT_A_VIDEO_01_online_actual_P_and_B_development_r2](/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/videos/01_online_actual_P_and_B_development_r2_audited_controlled_reference_v1.mp4)；SHA256 `128e59acb8c3f3e5706d6b19bf334f5d3f06bee4fdf215a4baaf6dc89f836d7c`。
+- [EXPERIMENT_A_VIDEO_02_independent_cloth_direct3m_reference](/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/videos/02_independent_cloth_direct3m_reference.mp4)；SHA256 `a244d92490f8932a7a7e3944ac6765c82ebf7418365fbdd0939ba3601130893f`。

@@ -1,0 +1,56 @@
+{
+  "utc": "2026-12-03T11:56:10.657051+00:00",
+  "source_reference": "ordinary_core_v4_expa1r5_S7_rgbd_consensus_v1_q06_h80_BI_E_PVC_INDEPENDENT_PROXY_d040_reference_right_s7550_reference",
+  "error": "FEEDBACK_LEG_TIME_BUDGET",
+  "final_feedback": {
+    "time_s": 74.4,
+    "phase": "aborted",
+    "target_odom_m": [
+      3.347887715071013,
+      0.17741994186416143
+    ],
+    "position_odom_m": [
+      2.9379001846088757,
+      -0.08364240867786053
+    ],
+    "error_odom_m": [
+      0.40998753046213743,
+      0.261062350542022
+    ],
+    "yaw_error_rad": -0.2280273835982664,
+    "velocity_odom_mps": [
+      0.15080398986171456,
+      0.03982318894045947
+    ],
+    "yaw_rate_rad_s": -0.05392613078896752,
+    "braking_boundary_m": 0.06866913168648311,
+    "command": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "map_source_step": 2000
+  },
+  "final_actual_pelvis_xyz": [
+    3.163278818130493,
+    -0.10580887645483017,
+    0.7460698485374451
+  ],
+  "last_35s_mean_actual_progress_m": 2.8649957180023193,
+  "actual_completed_probe": true,
+  "reference_label": "U",
+  "sources": {
+    "standing_trace.npz": "6469e54d09fb032d106b5375d07bfd9390ebacb4fc8f9abd3a2d8adddd00e0ee",
+    "feedback_navigation.json": "3c0b65a5a09dc1e3ce93dc99b63e1b22f3ae543d6bd15724296e02bd90808ce0",
+    "ordinary_skill_result.json": "86e089bff3c105e77d26933b36d28a5f6c6f9ca58862699d72da79d202928266",
+    "core_trial_result.json": "75a64ab7c140ae90ed58fabef3c42c27eba798355de5edc66e48cee40633e61a"
+  },
+  "proposed_recheck": {
+    "postdecision_route_time_s": 50.0,
+    "same_three_m_goal": true,
+    "exploration_unchanged": true,
+    "physical_limits_unchanged": true,
+    "independent_reference_only": true
+  },
+  "separate_R2_failure": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT; changing route timeout does not fix this, no identical R2 retry"
+}

@@ -6,6 +6,13 @@ from sim5090_experiment_a_geometry import center_plane_map
 
 
 class ExperimentATests(unittest.TestCase):
+    def test_new_long_ids_obey_existing_queue_contract_without_collision(self):
+        from run_sim5090_core_v4_experiment_a import task_id
+        prefix='ordinary_core_v4_'+'x'*130
+        self.assertLessEqual(len(task_id(prefix)),120)
+        self.assertNotEqual(task_id(prefix+'E1'),task_id(prefix+'R2'))
+        self.assertEqual(task_id('old_registered_id'),'old_registered_id')
+
     def test_optional_route_budget_does_not_change_legacy_or_exploration(self):
         from sim5090_expa_route_budget import leg_budget_s
         self.assertEqual(leg_budget_s({}),35.)

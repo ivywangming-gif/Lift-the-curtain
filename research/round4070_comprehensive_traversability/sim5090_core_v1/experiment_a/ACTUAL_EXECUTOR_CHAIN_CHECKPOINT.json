@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-03T12:11:57.115339+00:00",
+  "services": {
+    "sim5090-experiment-a-rolling-v2.service": "MainPID=1171703\nActiveState=active\nSubState=running",
+    "sim5090-experiment-a-continuous-v3.service": "MainPID=1173979\nActiveState=active\nSubState=running"
+  },
+  "actual_worker": {
+    "status": "RUNNING",
+    "current_job": "ordinary_core_v4_expa1r5_S7_rgbd_consensus_v1_route50s_v1_q06_h80_BI_E_PVC_INDEPENDENT_PROXY_d040__c5380789dce7d0c1",
+    "worker_pid": 1171928,
+    "runner_pid": 1171823,
+    "native_physics_steps": 5800,
+    "native_invocations_used": 395
+  },
+  "current_native_worker_kept_running": true,
+  "next_executor_waits_for_completed_worker_and_coordinator_lock": true,
+  "waiting_executor_does_not_launch_second_Kit": true,
+  "source_commit": "1e6145ab2ded1ddb41f17ea43f7201590c347fed",
+  "research_complete": false
+}

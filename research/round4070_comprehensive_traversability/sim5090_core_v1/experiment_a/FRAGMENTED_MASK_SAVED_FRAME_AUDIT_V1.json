@@ -1,0 +1,199 @@
+{
+  "schema": "EXPA_FRAGMENTED_MASK_INITIALIZATION_ADAPTER_V1",
+  "utc": "2026-12-03T11:21:02.512401+00:00",
+  "adapter": "ONBOARD_MASK_DEPTH_FRONTAL_CONSENSUS_V1",
+  "rows": [
+    {
+      "episode_id": "ordinary_core_v4_expa1r5_S7_q06_h80_BI_E_PVC_INDEPENDENT_PROXY_d040_reference_right_s7550_reference",
+      "scene_family": "S7",
+      "source_frame": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_expa1r5_S7_q06_h80_BI_E_PVC_INDEPENDENT_PROXY_d040_reference_right_s7550_reference/rgbd_frames/00000000.npz",
+      "source_sha256": "2e0d35136ab7c9b8e7ace5e94688cf595eb56a143f8cffe3b3c0c66231afdeb9",
+      "physics_step": 2000,
+      "simulation_time_s": 10.0,
+      "original_accepted": false,
+      "candidate_accepted": true,
+      "candidate_processing_ms": 10.705749038606882,
+      "offline_only": true,
+      "truth_used": false,
+      "candidate_plane": {
+        "point": [
+          0.34424869663092245,
+          -0.011720978244615115,
+          0.19737427704344063
+        ],
+        "normal": [
+          -0.9992718030468399,
+          -0.032341689910547124,
+          -0.020245461942066445
+        ],
+        "visible_samples": 3251,
+        "residual_p95_m": 0.016561238204371574,
+        "observed_mask_samples": 4000,
+        "consensus_fraction": 0.81275,
+        "estimator": "ONBOARD_MASK_DEPTH_FRONTAL_CONSENSUS_V1",
+        "truth_used": false
+      }
+    },
+    {
+      "episode_id": "ordinary_core_v4_expa1r5_S7_q06_h80_BI_E_PVC_INDEPENDENT_PROXY_d040_reference_right_s7550_reference",
+      "scene_family": "S7",
+      "source_frame": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_expa1r5_S7_q06_h80_BI_E_PVC_INDEPENDENT_PROXY_d040_reference_right_s7550_reference/rgbd_frames/00000010.npz",
+      "source_sha256": "9a25fde562d827371c2c8d792e3f608e75c8afec59a84d1867847c2bea385778",
+      "physics_step": 2400,
+      "simulation_time_s": 12.0,
+      "original_accepted": false,
+      "candidate_accepted": true,
+      "candidate_processing_ms": 10.819556191563606,
+      "offline_only": true,
+      "truth_used": false,
+      "candidate_plane": {
+        "point": [
+          0.34474119315087937,
+          -0.030696406821496287,
+          0.21346516307791175
+        ],
+        "normal": [
+          -0.9992196104338643,
+          -0.03410542727303149,
+          -0.01992460676952167
+        ],
+        "visible_samples": 3548,
+        "residual_p95_m": 0.015126180445132024,
+        "observed_mask_samples": 4000,
+        "consensus_fraction": 0.887,
+        "estimator": "ONBOARD_MASK_DEPTH_FRONTAL_CONSENSUS_V1",
+        "truth_used": false
+      }
+    },
+    {
+      "episode_id": "ordinary_core_v4_expa1r5_S7_q06_h80_BI_E_PVC_INDEPENDENT_PROXY_d040_reference_right_s7550_reference",
+      "scene_family": "S7",
+      "source_frame": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_expa1r5_S7_q06_h80_BI_E_PVC_INDEPENDENT_PROXY_d040_reference_right_s7550_reference/rgbd_frames/00000020.npz",
+      "source_sha256": "44af848297fa6c8667b8828830c8ccbf5a17cbb4757ada526ae1a4916ab04ca9",
+      "physics_step": 2800,
+      "simulation_time_s": 14.0,
+      "original_accepted": false,
+      "candidate_accepted": true,
+      "candidate_processing_ms": 11.922394391149282,
+      "offline_only": true,
+      "truth_used": false,
+      "candidate_plane": {
+        "point": [
+          0.34462368151483236,
+          -0.028539518219492955,
+          0.21419849977325187
+        ],
+        "normal": [
+          -0.9991279517277597,
+          -0.03651920512705788,
+          -0.020240645572201253
+        ],
+        "visible_samples": 3556,
+        "residual_p95_m": 0.01566768973036383,
+        "observed_mask_samples": 4000,
+        "consensus_fraction": 0.889,
+        "estimator": "ONBOARD_MASK_DEPTH_FRONTAL_CONSENSUS_V1",
+        "truth_used": false
+      }
+    },
+    {
+      "episode_id": "ordinary_core_v4_expa1r5_S8_q06_h80_BI_E_OPEN_MESH_PROXY_d040_reference_right_s7550_reference",
+      "scene_family": "S8",
+      "source_frame": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_expa1r5_S8_q06_h80_BI_E_OPEN_MESH_PROXY_d040_reference_right_s7550_reference/rgbd_frames/00000000.npz",
+      "source_sha256": "6d5a36c557afa4e22cd4f953b8c6fa0f3b9ecd63acd57f6b97f9b02c3faa5ed0",
+      "physics_step": 2000,
+      "simulation_time_s": 10.0,
+      "original_accepted": false,
+      "candidate_accepted": true,
+      "candidate_processing_ms": 9.065122809261084,
+      "offline_only": true,
+      "truth_used": false,
+      "candidate_plane": {
+        "point": [
+          0.3446660375989399,
+          0.0022183500457491866,
+          0.1684010568468354
+        ],
+        "normal": [
+          -0.9991037427735924,
+          -0.0360559613631838,
+          -0.022173832009289896
+        ],
+        "visible_samples": 3308,
+        "residual_p95_m": 0.00028549672462017354,
+        "observed_mask_samples": 4000,
+        "consensus_fraction": 0.827,
+        "estimator": "ONBOARD_MASK_DEPTH_FRONTAL_CONSENSUS_V1",
+        "truth_used": false
+      }
+    },
+    {
+      "episode_id": "ordinary_core_v4_expa1r5_S8_q06_h80_BI_E_OPEN_MESH_PROXY_d040_reference_right_s7550_reference",
+      "scene_family": "S8",
+      "source_frame": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_expa1r5_S8_q06_h80_BI_E_OPEN_MESH_PROXY_d040_reference_right_s7550_reference/rgbd_frames/00000010.npz",
+      "source_sha256": "f330734b6792b9d766a8accc87e3627ceca0d71b9055ab3459440849826a6c53",
+      "physics_step": 2400,
+      "simulation_time_s": 12.0,
+      "original_accepted": false,
+      "candidate_accepted": true,
+      "candidate_processing_ms": 61.4686761982739,
+      "offline_only": true,
+      "truth_used": false,
+      "candidate_plane": {
+        "point": [
+          0.34471951937590595,
+          0.0028530366101540547,
+          0.16650188807414454
+        ],
+        "normal": [
+          -0.9991016822847276,
+          -0.03611096269637967,
+          -0.02217716909273753
+        ],
+        "visible_samples": 3341,
+        "residual_p95_m": 0.00025357294469751876,
+        "observed_mask_samples": 4000,
+        "consensus_fraction": 0.83525,
+        "estimator": "ONBOARD_MASK_DEPTH_FRONTAL_CONSENSUS_V1",
+        "truth_used": false
+      }
+    },
+    {
+      "episode_id": "ordinary_core_v4_expa1r5_S8_q06_h80_BI_E_OPEN_MESH_PROXY_d040_reference_right_s7550_reference",
+      "scene_family": "S8",
+      "source_frame": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_expa1r5_S8_q06_h80_BI_E_OPEN_MESH_PROXY_d040_reference_right_s7550_reference/rgbd_frames/00000020.npz",
+      "source_sha256": "e98478a89aa159cb3e4c9e6c761ee6eeb83af235d5ab80d446796f710277a02e",
+      "physics_step": 2800,
+      "simulation_time_s": 14.0,
+      "original_accepted": false,
+      "candidate_accepted": true,
+      "candidate_processing_ms": 10.831519030034542,
+      "offline_only": true,
+      "truth_used": false,
+      "candidate_plane": {
+        "point": [
+          0.3445871320395725,
+          0.001728452605297189,
+          0.16874891752417484
+        ],
+        "normal": [
+          -0.9990969715818464,
+          -0.0361402536732008,
+          -0.02234107070889074
+        ],
+        "visible_samples": 3316,
+        "residual_p95_m": 0.00041201537740188736,
+        "observed_mask_samples": 4000,
+        "consensus_fraction": 0.829,
+        "estimator": "ONBOARD_MASK_DEPTH_FRONTAL_CONSENSUS_V1",
+        "truth_used": false
+      }
+    }
+  ],
+  "source_sha256": "f3c49fd7b816bb53c10ca4f387294875caac1930b510ed452a84ce75d2fd8d43",
+  "action_protocol_unchanged": "CORE_V4_DOCK_40_Q06_HOLD80_EXPA1R5",
+  "physical_protections_unchanged": true,
+  "existing_runs_and_protocols_preserved": true,
+  "new_native_task_ids_required": true,
+  "scope": "Saved RGB-D/encoder-extrinsic/mask data only. Successful offline fits are not physical validation or a reference label."
+}

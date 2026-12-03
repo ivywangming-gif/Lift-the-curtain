@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-03T11:25:22.177485+00:00",
+  "adapter": "ONBOARD_MASK_DEPTH_FRONTAL_CONSENSUS_V1",
+  "source_revision_boundary": {
+    "utc": "2026-12-03T11:18:36.625871+00:00",
+    "reason": "Offline actual PVC/mesh frames show fragmented-mask depth outliers. Complete in-flight S9 panel and reference render, then revise opt-in RGB-D fitter before any new Native registration. No active worker is interrupted.",
+    "preserve_all_registered_jobs": true
+  },
+  "all_initial_panel_jobs_disposed": true,
+  "physical_worker_active": false,
+  "opt_in_only": true,
+  "default_legacy_behavior_preserved": true,
+  "action_protocol_unchanged": true,
+  "physical_protection_limits_unchanged": true,
+  "paired_saved_frames": 6,
+  "offline_original_fits": 0,
+  "offline_candidate_fits": 6,
+  "tests_passed": 15,
+  "preflight_passed": 4,
+  "initialization_change_not_a_physics_result": true,
+  "source_sha256": {
+    "sim5090_standing_probe.py": "199f0f1ca3ca921f8532a2759996b6669bc6bc8697ea4fc6677c5c9caaae6e04",
+    "sim5090_expa_robust_plane.py": "f3c49fd7b816bb53c10ca4f387294875caac1930b510ed452a84ce75d2fd8d43",
+    "run_sim5090_core_v4_experiment_a.py": "26835e48ed9e096c1eaac6d9333daab09a8f935ef59aa457448b766292bf84f9",
+    "continue_sim5090_experiment_a.py": "a7ba4259342c5340477b6f63ba45c9ff550ca11f37340d2c1cb4a5c6d65b3e47"
+  }
+}

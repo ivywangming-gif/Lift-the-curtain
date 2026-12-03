@@ -1,0 +1,17 @@
+{
+  "id": "EXPA_CLOTH_FACE_PROXIMITY_V1",
+  "utc": "2026-12-03T11:44:22.691255+00:00",
+  "previous_evidence_archive": "outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/evidence_revisions/node_proxy_v1_before_face_audit",
+  "previous_sha256": {
+    "REFERENCE_EVIDENCE.json": "9a198355c24e21b89adce8c5ddeca28a5dfba99d150b0f8d116f3894d7098bdd",
+    "RESULTS.json": "80a28824343a891d78736369ff7d7b49631e72260d1eb79f23f74072fc096967",
+    "COHORT_DEVELOPMENT.json": "d97634b6028761b2dcb7fdbdc30affbd7b55fc762ad1e3f0473b0c1a6ff271e4"
+  },
+  "tolerance_m": 0.005,
+  "physical_motion_guards_unchanged": true,
+  "criterion": "Actual triangle feasible point within existing Euclidean hand local AABB 5mm, same recorded physics step; quiet baseline, deformation, clean raw return and wall coverage still required",
+  "direct_native_contact_certificate": false,
+  "conservative_hand_envelope": true,
+  "applies_only_to": "Current Experiment A revision independent reference label audits",
+  "no_technical_failure_becomes_valid": true
+}

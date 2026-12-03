@@ -6,7 +6,7 @@ with the preserved resource ledger before execution.
 """
 from pathlib import Path
 import copy,subprocess,sys
-from run_sim5090_core_v4_experiment_a import A,BASE,ROOT,SCENES,METHODS,REV,pair,execute,plan,queue,read,write,sha,immutable,catalog,local_prerequisite_faults,LOCAL_VISUAL_PREREQUISITES
+from run_sim5090_core_v4_experiment_a import A,BASE,ROOT,SCENES,METHODS,REV,pair,task_id,execute,plan,queue,read,write,sha,immutable,catalog,local_prerequisite_faults,LOCAL_VISUAL_PREREQUISITES
 from report_sim5090_experiment_a import report
 
 
@@ -83,7 +83,7 @@ def method_panel():
                    and i.get('initialization_adapter')==item.get('initialization_adapter')for i in existing):continue
             from run_sim5090_core_v4_online import controller_spec,training_identity
             job=copy.deepcopy(jobs[item['id']]);new=copy.deepcopy(item)
-            task=item['id']+'_compare_'+method.lower().replace('-','_')
+            task=task_id(item['id']+'_compare_'+method.lower().replace('-','_'))
             protocol=read(item['protocol']);actual=method.removesuffix('_FIXED')
             protocol['core_role']='probe'
             spec=controller_spec(method,'FIXED_BUDGET'if method.endswith('_FIXED')else actual,actual,training_identity())
@@ -117,7 +117,7 @@ def bounded_reference_checks():
         p=read(job['standing_protocol']);p.pop('core_online_controller',None)
         p.update(core_role='probe',advance_budget_s=policy['advance_cap_s'],
                  independent_reference_capture_policy=policy['id'])
-        task=job['id']+'_bounded1s';pp=A/'protocols'/(task+'.json');immutable(pp,p)
+        task=task_id(job['id']+'_bounded1s');pp=A/'protocols'/(task+'.json');immutable(pp,p)
         job.update(id=task,standing_protocol=str(pp))
         item.update(id=task,protocol=str(pp),run=str(BASE/'ordinary_skills_queue'/task),
                     reference_capture_policy=policy['id'],classification_history_eligible=False)
@@ -158,7 +158,7 @@ def free_response_controls():
         scene.pop('physical_config_id',None);cfgid=queue.digest(scene)[:16];scene['physical_config_id']=asset['physical_config_id']=cfgid
         cfg=A/'configs'/('FREE_'+cfgid+'.json');immutable(cfg,asset)
         protocol=read(job['standing_protocol']);protocol['core_role']='probe'
-        task=job['id']+'_far_no_contact_control';pp=A/'protocols'/(task+'.json');immutable(pp,protocol)
+        task=task_id(job['id']+'_far_no_contact_control');pp=A/'protocols'/(task+'.json');immutable(pp,protocol)
         job.update(id=task,scene_config=str(cfg),standing_protocol=str(pp))
         item.update(id=task,scene_config=str(cfg),protocol=str(pp),physical_config_id=cfgid,scene_family='S0_FAR_CONTROL',
                     role='free_response_control',method='NO_MODEL_CONTROL',run=str(BASE/'ordinary_skills_queue'/task))
@@ -225,4 +225,5 @@ def expand():
                 execute(f'a2r5_{family}_extra{k}_repeat{repeat}',[pair(family,sid,mass,'REFERENCE',7700+2*k+repeat,outer,adapter=adapter)])
     report();train_if_supported();method_panel();cpu('evaluate_sim5090_experiment_a_prefixes.py')
     cpu('summarize_sim5090_experiment_a_prefixes.py');cpu('plot_sim5090_experiment_a.py')
+    cpu('plot_sim5090_expa_online_summary.py')
     state('IMPLEMENTED_DEVELOPMENT_QUEUE_DISPOSED_RESEARCH_NOT_COMPLETE',next='Inspect actual P/B support, technical failures and own-protocol five-seed fits; freeze episode-level Calibration before A2 early P and independent Test',test_confirmation_still_reserved=True,A2_early_P_implemented=False,R3_value_training_completed=False)

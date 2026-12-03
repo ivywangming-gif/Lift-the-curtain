@@ -1,0 +1,104 @@
+{
+  "schema": "EXPA_S9_ACTUAL_SAVED_USD_MECHANICS_READBACK_V1",
+  "utc": "2026-12-03T11:30:02.773446+00:00",
+  "source_usd": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_expa1r5_S9_q06_h80_BI_F_TOP_RAIL_d040_reference_right_s7550_reference/g1_safety_scene.usd",
+  "source_sha256": "9e16c64190cc1721481599d7a236612022867157ef0203d894d1273c150f65ab",
+  "rows": [
+    {
+      "path": "/World/Bimanual/sheet_00/Sheet_TopRail",
+      "type": "Cube",
+      "attributes": {
+        "physics:angularVelocity": "(0, 0, 0)",
+        "physics:centerOfMass": "(-inf, -inf, -inf)",
+        "physics:collisionEnabled": "True",
+        "physics:density": "0.0",
+        "physics:diagonalInertia": "(0, 0, 0)",
+        "physics:kinematicEnabled": "False",
+        "physics:mass": "0.20000000298023224",
+        "physics:principalAxes": "(0, 0, 0, 0)",
+        "physics:rigidBodyEnabled": "True",
+        "physics:startsAsleep": "False",
+        "physics:velocity": "(0, 0, 0)"
+      },
+      "relationships": {
+        "physics:simulationOwner": [],
+        "proxyPrim": []
+      }
+    },
+    {
+      "path": "/World/Bimanual/sheet_00/Sheet_TopRail_Rail",
+      "type": "PhysicsPrismaticJoint",
+      "attributes": {
+        "physics:axis": "Y",
+        "physics:breakForce": "inf",
+        "physics:breakTorque": "inf",
+        "physics:collisionEnabled": "False",
+        "physics:excludeFromArticulation": "False",
+        "physics:jointEnabled": "True",
+        "physics:localPos0": "(0.72, 0, 2.02)",
+        "physics:localPos1": "(0, 0, 0)",
+        "physics:localRot0": "(1, 0, 0, 0)",
+        "physics:localRot1": "(1, 0, 0, 0)",
+        "physics:lowerLimit": "-0.30000001192092896",
+        "physics:upperLimit": "0.30000001192092896"
+      },
+      "relationships": {
+        "physics:body0": [],
+        "physics:body1": [
+          "/World/Bimanual/sheet_00/Sheet_TopRail"
+        ],
+        "proxyPrim": []
+      }
+    },
+    {
+      "path": "/World/Bimanual/sheet_00/Sheet_TopRail_Attachment",
+      "type": "Scope",
+      "attributes": {},
+      "relationships": {
+        "physxAutoDeformableAttachment:attachable0": [
+          "/World/Bimanual/sheet_00/Sheet"
+        ],
+        "physxAutoDeformableAttachment:attachable1": [
+          "/World/Bimanual/sheet_00/Sheet_TopRail"
+        ],
+        "proxyPrim": []
+      }
+    },
+    {
+      "path": "/World/Bimanual/sheet_00/Sheet_TopRail_Attachment/vtx_xform_attachment",
+      "type": "OmniPhysicsVtxXformAttachment",
+      "attributes": {},
+      "relationships": {
+        "omniphysics:src0": [
+          "/World/Bimanual/sheet_00/Sheet"
+        ],
+        "omniphysics:src1": [
+          "/World/Bimanual/sheet_00/Sheet_TopRail"
+        ]
+      }
+    },
+    {
+      "path": "/World/Bimanual/sheet_00/Sheet_TopRail_Attachment/element_filter_0",
+      "type": "OmniPhysicsElementCollisionFilter",
+      "attributes": {},
+      "relationships": {
+        "omniphysics:src0": [
+          "/World/Bimanual/sheet_00/Sheet"
+        ],
+        "omniphysics:src1": [
+          "/World/Bimanual/sheet_00/Sheet_TopRail"
+        ]
+      }
+    }
+  ],
+  "actual_enabled_prismatic_joint": true,
+  "axis": "Y",
+  "limits_m": [
+    -0.3,
+    0.3
+  ],
+  "support_mass_kg": 0.2,
+  "sheet_attached_to_dynamic_support": true,
+  "nonzero_rail_resistance_authored": false,
+  "scope": "Actual inertial prismatic rail proxy, not a visual animation. No nonzero joint friction/drive damping was authored; passage evidence does not validate a calibrated resistant real rail or its parameter variation. Readback is not a new physical run."
+}

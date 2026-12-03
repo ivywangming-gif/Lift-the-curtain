@@ -1,0 +1,100 @@
+{
+  "schema": "EXPERIMENT_A_ACTUAL_STAGE_SNAPSHOT_V1",
+  "utc": "2026-12-03T11:02:02.618750+00:00",
+  "protocol": "CORE_V4_DOCK_40_Q06_HOLD80_EXPA1R5",
+  "base_plan_sha256": "30853c1d25524a7584fc897e82458cd963bfaed4f25594dda81631be1bfedcc1",
+  "current_revision_record_sha256": "8e61a4a6a9b64ca67262f6ea472c786d839e61ade39b6bf6941f18013c306bbe",
+  "current_protocol_native_launched": 13,
+  "current_protocol_finished": 12,
+  "current_protocol_physics_stepping_runs": 12,
+  "current_protocol_online_decisions": 6,
+  "independent_reference_support": {
+    "P": 2,
+    "B": 0
+  },
+  "queue": {
+    "status": "RUNNING",
+    "current_job": "ordinary_core_v4_expa1r5_S7_q06_h80_BI_E_PVC_INDEPENDENT_PROXY_d040_reference_right_s7550_reference",
+    "worker_pid": 1099880,
+    "native_physics_steps": 0,
+    "native_invocations_used": 382,
+    "runner_pid": 1086411
+  },
+  "service": {
+    "name": "sim5090-experiment-a-roll-r5-video2.service",
+    "actual_show": "MainPID=1082166\nActiveState=active\nSubState=running\n"
+  },
+  "resources": {
+    "gpu_mib": 7228,
+    "rss_mib": 100.8984375,
+    "available_ram_mib": 26574.98828125,
+    "disk_gib": 802.0650825500488
+  },
+  "source_sha256": {
+    "scripts/round4070_g/analyze_sim5090_experiment_a.py": "bcd9366bff90bdfa8aa843d438eac7a4dcc9ee6cc6c6b953263a222a1eb022c5",
+    "scripts/round4070_g/continue_sim5090_experiment_a.py": "1e020e299eaec0628b1404f36bff27bb983a2164455217d227a26b4a0e5baa44",
+    "scripts/round4070_g/evaluate_sim5090_experiment_a_prefixes.py": "b4b52c6db131dd7242c3057fd73e313c37d50598edc0074267bb9409f9a9d81d",
+    "scripts/round4070_g/finalize_sim5090_experiment_a_video.py": "2c423ed5d1f748793becff4f0f1635562365856faac1a27ca6bad8c4d4e6432b",
+    "scripts/round4070_g/plot_sim5090_experiment_a.py": "4a56b5d7bcaebc987dc224f9813fe30d308a9ade757089361e9c3b6b15e6a944",
+    "scripts/round4070_g/render_sim5090_experiment_a.py": "7a0063e8669282df1a1273288ef7dd50186c756d584b728a98de937184790f34",
+    "scripts/round4070_g/render_sim5090_falcon_skills.py": "f4580bc10de43fbca8ef0712d417059c4ba01e4d5f7634c92d3d813a1186fd26",
+    "scripts/round4070_g/report_sim5090_experiment_a.py": "07e541be4a3fac0347e133a3fc36d71ab627cf0f95d0c1bef736b01776533218",
+    "scripts/round4070_g/run_sim5090_core_v4_experiment_a.py": "c712f5e7a8f669a8be2e2ee05f6cc90152088c31e6fb9a5be3c272c9702a9c08",
+    "scripts/round4070_g/run_sim5090_core_v4_online.py": "0c8c6817294ae090ab00a706c13741abe25b2108b568ab2eeb130ac3a20ed179",
+    "scripts/round4070_g/sim5090_core_probe.py": "a3133d7a8fc40ace268af30e487cec8536b79f1766295edd54dfb58a51191448",
+    "scripts/round4070_g/sim5090_core_v4_dataset.py": "6c6e4159b6f710f64d774fc2f0fc01f125b52473f9e26e7d2f9dc095844ccd15",
+    "scripts/round4070_g/sim5090_core_v4_online.py": "ca55049af98a470d4c7d5096138fe4b4c3070248b40a2e1f4ecf58af81be631b",
+    "scripts/round4070_g/sim5090_experiment_a_geometry.py": "c7ce143e614f28cca9ac2147234da4fe7311f4764918022f1e20bf8543e87522",
+    "scripts/round4070_g/sim5090_passage_video_overlay.py": "1dee63acce47865829f5f79ed7ad0aaf456f27e51414d57873d0f82ffa62f80e",
+    "scripts/round4070_g/snapshot_sim5090_experiment_a.py": "647898be6d579b3ad143ea96e6ab6d6fea999152ed354533333380907e6433a7",
+    "scripts/round4070_g/summarize_sim5090_experiment_a_prefixes.py": "a7a1f5a8776c92c7e9843370e57d4f85d8d1a0c7321c69aeca4a326837a988ad",
+    "scripts/round4070_g/supervise_sim5090_experiment_a.py": "332a159ac6c434f6558247332479a4e5f2120820101d888354ca19a42e3b869a",
+    "scripts/round4070_g/test_sim5090_experiment_a.py": "6ba4fe7c942f24561063ced0eafb73f1ee5cf1f9b9ba1ca438f8073d3e758ce0"
+  },
+  "aggregates_sha256": {
+    "ONLINE_TRIALS.csv": "67dfae491a6b9fe59ceadbea544ac4ff95627f3ec9cdd6f5fee5c45acb470258",
+    "SCENE_COVERAGE.csv": "342b425005b5e98cbb1fb1ae00a68c57ae9929d01d40954505a75b2fcd4a5aeb",
+    "METHOD_METRICS.csv": "ed912950de254aeb5055b3786cef3a41391cc4b4d6ae6df87290159e4970da46"
+  },
+  "frozen_development_models": {
+    "manifest": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/training/2150dccb7996/frozen_training_manifest.json",
+    "manifest_sha256": "702384141523040d35b6ffe7c9c25ed867d7da0999fefbb57dacf0fbdc1b31c1",
+    "results_sha256": "72201606edf1a8ef358e0607961815b5da9fa061a9b80271ca2c041b5a8fda14",
+    "fits": 55,
+    "training_performed_for_experiment_a": false,
+    "protocol_transfer_only": true
+  },
+  "videos": [
+    {
+      "video_id": "EXPERIMENT_A_VIDEO_01_online_actual_P_and_B_development_r2",
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/videos/01_online_actual_P_and_B_development_r2_audited.mp4",
+      "proof_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/videos/01_online_actual_P_and_B_development_r2_audited.json",
+      "sha256": "3243a86fae3929a98a5033f79909e57b091b3b106ed373319762bfdf23e7772f",
+      "sources": [
+        {
+          "id": "ordinary_core_v4_expa1r5_S1_q06_h80_BI_B_WALL_NOWALL_d040_probe_s7550_r2",
+          "label": "P",
+          "role": "online"
+        },
+        {
+          "id": "ordinary_core_v4_expa1r5_S2_q06_h80_BI_D_DENSITY_HIGH_d040_probe_s7550_r2",
+          "label": "P",
+          "role": "online"
+        },
+        {
+          "id": "ordinary_core_v4_expa1r5_S6_q06_h80_BI_B_WALL_06CM_d040_probe_s7550_r2",
+          "label": "U",
+          "role": "online"
+        }
+      ],
+      "kind": "online",
+      "annotation_revision": "AUDITED_POSTRUN_CARDS_V1"
+    }
+  ],
+  "budget_ledger_snapshot_sha256": "4250851810ca00417329cc87f4d0db063d39ffd2a7695e302cb4b10742288b13",
+  "A2_early_pass_calibrated": false,
+  "R3_value_online_ready": false,
+  "formal_ranking_supported": false,
+  "test_confirmation_used_for_selection": false,
+  "research_complete": false
+}

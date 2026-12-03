@@ -1,0 +1,15 @@
+{
+  "id": "EXPA_REFERENCE_INTERACTION_CAP_1S_V1",
+  "advance_cap_s": 1.0,
+  "retain_original_hold_and_return": true,
+  "model_used": false,
+  "materials": [
+    "S1",
+    "S3",
+    "S4",
+    "S5",
+    "S6"
+  ],
+  "classification_history_eligible": false,
+  "reason": "Full-budget independent wall references encountered conservative cloth-envelope uncertainty; validate bounded interaction and clean return without weakening protection or using online predictions as truth"
+}
