@@ -1,0 +1,298 @@
+{
+  "videos": [
+    {
+      "episode_id": "ordinary_core_v4_safepair_q06_h80_BI_B_WALL_NOWALL_d040_probe_s7364",
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/01_rgbd_closer_dock_full_return.mp4",
+      "physical_error": null,
+      "technical_error": null,
+      "full_return": true,
+      "status": "VERIFIED",
+      "frames": 526,
+      "fps": 10,
+      "duration_s": 52.6,
+      "width": 1920,
+      "height": 1080,
+      "black_frames": 0,
+      "black_frames_each_native_view": {
+        "main": 0,
+        "front": 0,
+        "hands": 0
+      },
+      "actual_frame_qa_images": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/01_rgbd_closer_dock_full_return_qa_0000.jpg",
+          "frame": 0,
+          "simulation_time_s": 0.1,
+          "phase": "settle"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/01_rgbd_closer_dock_full_return_qa_0149.jpg",
+          "frame": 149,
+          "simulation_time_s": 15.0,
+          "phase": "normal_pass_advance"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/01_rgbd_closer_dock_full_return_qa_0386.jpg",
+          "frame": 386,
+          "simulation_time_s": 38.7,
+          "phase": "extend"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/01_rgbd_closer_dock_full_return_qa_0420.jpg",
+          "frame": 420,
+          "simulation_time_s": 42.1,
+          "phase": "extend"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/01_rgbd_closer_dock_full_return_qa_0435.jpg",
+          "frame": 435,
+          "simulation_time_s": 43.6,
+          "phase": "hold"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/01_rgbd_closer_dock_full_return_qa_0439.jpg",
+          "frame": 439,
+          "simulation_time_s": 44.0,
+          "phase": "retract"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/01_rgbd_closer_dock_full_return_qa_0525.jpg",
+          "frame": 525,
+          "simulation_time_s": 52.6,
+          "phase": "final_settle"
+        }
+      ],
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_safepair_q06_h80_BI_B_WALL_NOWALL_d040_probe_s7364",
+      "source_states_sha256": "87b96009be780812b349dad77c33824361950c3e2b2641bc1baf8ddb5021a46f",
+      "source_summary_sha256": "23f2334bcdabd56d610f5d89c08ccb054d576c8e3f8ef16f6a2c548bc5776ad1",
+      "mp4_sha256": "c08f18d0a76933f5dd9b94c24fefe55081e348bef9637f2eea3cd3e9f17c568d",
+      "temporal_interpolation": false,
+      "actual_physics_reexecuted": false,
+      "no_traversability_model": true,
+      "source_physics_status": "COMPLETED",
+      "source_ordinary_result_sha256": "303f01d329498485cf9145448d0ff81c517b737bbaac6f774d438e3dcf6bc6ea",
+      "actual_skill_acceptance": {
+        "motion_quality": true,
+        "full_return": true,
+        "reach": true,
+        "ordinary_probe": true,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "technical_stop": null,
+      "controlled_initial_stance": false,
+      "source_standing_trace_sha256": "637e2a16251f589cad9a30c2f30feffdf2212bec2c9788e0a91dd3a25842c966",
+      "renderer_sha256": "2531192e9b1a3708b80a604871139770940824e7d57b39693a387c9d226a2a0a",
+      "alignment_audit_trace_sha256": "b1d880d7d52d78fc50b3b22378e2665b57bb4dbb0dee751b056fc50dcc5783d9",
+      "overhead_heading_diagnostic_view": true,
+      "contact_overlay": "No exact cloth callback claimed; raw proximity and response remain in audit",
+      "source_cloth_states_sha256": "74acb87b64ab04c08fde53190f97959e3bf4b6cde5afefa9ca1d8e5628b6a304",
+      "source_cloth_result_sha256": "17ff3a48ee50869a035fb2bf2b49d33152ac1b80a54dae6e2e018178ee9dc773",
+      "same_physics_step_cloth": true,
+      "cloth_outcome": "TASK_NOT_COMPLETED",
+      "actual_all_body_passes": 0
+    },
+    {
+      "episode_id": "ordinary_core_v4_ref_q06_h80_BI_B_WALL_NOWALL_d040_reference_right_s7364",
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/02_ordinary_cloth_probe_and_registered_reference.mp4",
+      "physical_error": null,
+      "technical_error": null,
+      "full_return": true,
+      "status": "VERIFIED",
+      "frames": 771,
+      "fps": 10,
+      "duration_s": 77.1,
+      "width": 1920,
+      "height": 1080,
+      "black_frames": 0,
+      "black_frames_each_native_view": {
+        "main": 0,
+        "front": 0,
+        "hands": 0
+      },
+      "actual_frame_qa_images": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/02_ordinary_cloth_probe_and_registered_reference_qa_0000.jpg",
+          "frame": 0,
+          "simulation_time_s": 0.1,
+          "phase": "settle"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/02_ordinary_cloth_probe_and_registered_reference_qa_0149.jpg",
+          "frame": 149,
+          "simulation_time_s": 15.0,
+          "phase": "normal_pass_advance"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/02_ordinary_cloth_probe_and_registered_reference_qa_0384.jpg",
+          "frame": 384,
+          "simulation_time_s": 38.5,
+          "phase": "extend"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/02_ordinary_cloth_probe_and_registered_reference_qa_0418.jpg",
+          "frame": 418,
+          "simulation_time_s": 41.9,
+          "phase": "extend"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/02_ordinary_cloth_probe_and_registered_reference_qa_0443.jpg",
+          "frame": 443,
+          "simulation_time_s": 44.4,
+          "phase": "hold"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/02_ordinary_cloth_probe_and_registered_reference_qa_0447.jpg",
+          "frame": 447,
+          "simulation_time_s": 44.800000000000004,
+          "phase": "retract"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/02_ordinary_cloth_probe_and_registered_reference_qa_0555.jpg",
+          "frame": 555,
+          "simulation_time_s": 55.6,
+          "phase": "normal_side_move"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/02_ordinary_cloth_probe_and_registered_reference_qa_0770.jpg",
+          "frame": 770,
+          "simulation_time_s": 77.10000000000001,
+          "phase": "normal_brake"
+        }
+      ],
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_ref_q06_h80_BI_B_WALL_NOWALL_d040_reference_right_s7364",
+      "source_states_sha256": "865827b7b18f61e5019e57793caa571be819632cd83c7cd6f49d7f491b651eae",
+      "source_summary_sha256": "db636bab46eb0a847931dd16c652f6949bf7499b97d550d5ca2b206fd3c8e9ce",
+      "mp4_sha256": "c40b4e09c92ec5902a8183468a3f80fc89db252812ca009b646062f309a35530",
+      "temporal_interpolation": false,
+      "actual_physics_reexecuted": false,
+      "no_traversability_model": true,
+      "source_physics_status": "COMPLETED",
+      "source_ordinary_result_sha256": "1d561e3e2c2396a966fe43eb9f8f06df23509d63ef88ddc74481a40ff83634d5",
+      "actual_skill_acceptance": {
+        "motion_quality": true,
+        "full_return": true,
+        "reach": true,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": true,
+        "passage": true
+      },
+      "technical_stop": null,
+      "controlled_initial_stance": false,
+      "source_standing_trace_sha256": "f8db3c1c4e7606e58168d75821f1ae97bbb5cad72e2918eda5ff879c388455fb",
+      "renderer_sha256": "2531192e9b1a3708b80a604871139770940824e7d57b39693a387c9d226a2a0a",
+      "alignment_audit_trace_sha256": "5d96f9cf7d0eab35a9dd955bd76ae1741e04e4c81d6d22453d4dac82ba554c5f",
+      "overhead_heading_diagnostic_view": true,
+      "contact_overlay": "No exact cloth callback claimed; raw proximity and response remain in audit",
+      "source_cloth_states_sha256": "2dd7694073e35199e2d3c30407cf40a299e3f45aaac337be30964d776cf6bff2",
+      "source_cloth_result_sha256": "04405128d51d18674596ce456987a85e70cf6e12064495ac9edb1adf73c4170e",
+      "same_physics_step_cloth": true,
+      "cloth_outcome": "PASSAGE_EVIDENCE",
+      "actual_all_body_passes": 1
+    },
+    {
+      "episode_id": "ordinary_core_v4_safepair_q06_h80_BI_B_WALL_06CM_d040_probe_s7364",
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/03_hidden_wall6_response_hold_return.mp4",
+      "physical_error": null,
+      "technical_error": null,
+      "full_return": true,
+      "status": "VERIFIED",
+      "frames": 517,
+      "fps": 10,
+      "duration_s": 51.7,
+      "width": 1920,
+      "height": 1080,
+      "black_frames": 0,
+      "black_frames_each_native_view": {
+        "main": 0,
+        "front": 0,
+        "hands": 0
+      },
+      "actual_frame_qa_images": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/03_hidden_wall6_response_hold_return_qa_0000.jpg",
+          "frame": 0,
+          "simulation_time_s": 0.1,
+          "phase": "settle"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/03_hidden_wall6_response_hold_return_qa_0149.jpg",
+          "frame": 149,
+          "simulation_time_s": 15.0,
+          "phase": "normal_pass_advance"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/03_hidden_wall6_response_hold_return_qa_0382.jpg",
+          "frame": 382,
+          "simulation_time_s": 38.300000000000004,
+          "phase": "extend"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/03_hidden_wall6_response_hold_return_qa_0415.jpg",
+          "frame": 415,
+          "simulation_time_s": 41.6,
+          "phase": "extend"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/03_hidden_wall6_response_hold_return_qa_0424.jpg",
+          "frame": 424,
+          "simulation_time_s": 42.5,
+          "phase": "hold"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/03_hidden_wall6_response_hold_return_qa_0428.jpg",
+          "frame": 428,
+          "simulation_time_s": 42.9,
+          "phase": "retract"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/03_hidden_wall6_response_hold_return_qa_0516.jpg",
+          "frame": 516,
+          "simulation_time_s": 51.7,
+          "phase": "final_settle"
+        }
+      ],
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_safepair_q06_h80_BI_B_WALL_06CM_d040_probe_s7364",
+      "source_states_sha256": "7cdad32483cd2b7dbf20d6442a94e71f5dc84c9ac74c4ba59ab88bdbdd1a2798",
+      "source_summary_sha256": "61fdbd54f93b61bec5d519e3019246353468e49f9a8f2e54457bf3fba1aebe80",
+      "mp4_sha256": "ac5205ba0d432719e8accf89edf979152cfc6d41fbe39ab0a7889274e94c2f89",
+      "temporal_interpolation": false,
+      "actual_physics_reexecuted": false,
+      "no_traversability_model": true,
+      "source_physics_status": "COMPLETED",
+      "source_ordinary_result_sha256": "8bda1bcb55fba79253ca50fcbdffc04d31bd8c9be0d85e715b862d367f4ae790",
+      "actual_skill_acceptance": {
+        "motion_quality": false,
+        "full_return": true,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "technical_stop": null,
+      "controlled_initial_stance": false,
+      "source_standing_trace_sha256": "79a9e1004f46732139caafa4b6476528130ff67559f2d0725412c2669f02d867",
+      "renderer_sha256": "2531192e9b1a3708b80a604871139770940824e7d57b39693a387c9d226a2a0a",
+      "alignment_audit_trace_sha256": "db25a73d73bac700f97bb6694ff2dd0f218b58517ecb89fc2eebd881e8b388cd",
+      "overhead_heading_diagnostic_view": true,
+      "contact_overlay": "No exact cloth callback claimed; raw proximity and response remain in audit",
+      "source_cloth_states_sha256": "9a2731109e2a0c400a5cc507b50043ec8bf7d538f2d2dea0d66a16240735e89f",
+      "source_cloth_result_sha256": "707a4744fbe18e7e7b2fc40a394f9922701f99b78caab918252e96059bfa3781",
+      "same_physics_step_cloth": true,
+      "cloth_outcome": "TASK_NOT_COMPLETED",
+      "actual_all_body_passes": 0
+    }
+  ],
+  "actual_recorded_cloth": true,
+  "no_new_physics": true,
+  "no_model_predictions": true
+}

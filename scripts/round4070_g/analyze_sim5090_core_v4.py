@@ -67,10 +67,20 @@ def main():
     comparisons=[]
     for item in catalog:
         if item['id']not in series or item['scene_id']not in('BI_B_WALL_02CM','BI_B_WALL_04CM','BI_B_WALL_06CM'):continue
-        controls=[c for c in catalog if c['scene_id']=='BI_B_WALL_NOWALL'and c['role']=='probe'and c['id']in series
+        controls=[c for c in catalog if c['scene_id']=='BI_B_WALL_NOWALL'and c['id']in series
                   and c['protocol_revision']==item['protocol_revision']and c['physical_family']==item['physical_family']]
         if not controls:continue
-        control=controls[0];a=series[control['id']];b=series[item['id']];points=[]
+        audited={r['id']:r for r in rows};wr=audited[item['id']]
+        def start_distance(c):
+            cr=audited[c['id']]
+            return sum((cr[k]-wr[k])**2 for k in('left_initial_depth_m','right_initial_depth_m'))+(.01*(cr['pelvis_yaw_deg']-wr['pelvis_yaw_deg']))**2
+        # The registered reference episodes have the identical bounded probe
+        # before their cutoff. Include those prefixes; match ONLY initial state,
+        # never labels, classifier predictions or later physics outcomes.
+        control=min(controls,key=start_distance);cr=audited[control['id']]
+        start_gaps=[abs(cr[k]-wr[k])for k in('left_initial_depth_m','right_initial_depth_m')]
+        comparable=max(start_gaps)<=.02 and abs(cr['pelvis_yaw_deg']-wr['pelvis_yaw_deg'])<=2.
+        a=series[control['id']];b=series[item['id']];points=[]
         for t in(.5,1.,2.,3.,4.,5.,6.):
             if min(a['t'][-1],b['t'][-1])<t:continue
             ka=abs(a['t']-t).argmin();kb=abs(b['t']-t).argmin()
@@ -81,7 +91,32 @@ def main():
                 normal_tracking_LR_rad=a['error'][ka].tolist(),wall_tracking_LR_rad=b['error'][kb].tolist(),
                 normal_effort_LR_nm=a['effort'][ka].tolist(),wall_effort_LR_nm=b['effort'][kb].tolist()))
         comparisons.append(dict(control=control['id'],wall=item['id'],protocol=item['protocol_revision'],points=points,
+             matching_rule='Initial fixed-tip gaps plus1cm/degree pelvis yaw distance, no labels/predictions/outcomes; reference episodes supply only their same registered pre-cutoff probe.',
+             initial_gap_differences_LR_m=start_gaps,initial_yaw_difference_deg=abs(cr['pelvis_yaw_deg']-wr['pelvis_yaw_deg']),
+             comparable_initial_state_2cm_2deg=comparable,
              interpretation='Single paired development trial, descriptive only. Actual references may diverge after motor HOLD; not a causal effect estimate or complete traversability supervision.'))
+        if comparable and item['scene_id']=='BI_B_WALL_06CM'and item['protocol_revision'].endswith('HOLD80'):
+            import matplotlib;matplotlib.use('Agg')
+            import matplotlib.pyplot as plt
+            fig,axs=plt.subplots(4,2,figsize=(12,11),sharex=True)
+            for label,s in [('No wall: registered reference prefix',a),('6cm wall: same outer cloth',b)]:
+                mask=(s['t']>=-.5)&(s['t']<=5)&np.isin(s['legal']['phase'],['ADVANCE','HOLD'])
+                for h in range(2):
+                    for k,key,scale,title in((0,'depth',100,'Fixed-tip depth (cm)'),(1,'alpha',1,'Executed reference fraction'),(2,'error',1,'Tracking RMS (rad)'),(3,'effort',1,'Effort proxy norm (Nm)')):
+                        axs[k,h].plot(s['t'][mask],s[key][mask,h]*scale,label=label)
+                        axs[k,h].set_title(('Left: 'if h==0 else'Right: ')+title);axs[k,h].grid(alpha=.25)
+            for ax in axs[0]:ax.legend(fontsize=7)
+            for ax in axs[-1]:ax.set_xlabel('Seconds from shared ADVANCE; stop at recorded cutoff, no suffix imputation')
+            fig.suptitle('Development matched outer-cloth pair: closest initial state, not outcome-selected',fontsize=11)
+            fig.tight_layout();FIG.mkdir(exist_ok=True,parents=True)
+            # Keep each new pair separate. A later, failed draw must not replace
+            # the named development comparison already cited in the report.
+            pair_figure=FIG/('PAIR_'+item['id']+'.png')
+            fig.savefig(pair_figure,dpi=150)
+            comparisons[-1]['figure_path']=str(pair_figure)
+            if item['id']=='ordinary_core_v4_safepair_q06_h80_BI_B_WALL_06CM_d040_probe_s7364':
+                fig.savefig(FIG/'PAIRED_WALL6_HOLD80.png',dpi=150)
+            plt.close(fig)
     write(REP/'CORE_V4_MATCHED_RESPONSE_WINDOWS.json',dict(utc=queue.now(),comparisons=comparisons,
         preserved_200hz_source=True,wall_truth_is_audit_only=True,no_future_completion_imputed=True))
     import matplotlib;matplotlib.use('Agg')

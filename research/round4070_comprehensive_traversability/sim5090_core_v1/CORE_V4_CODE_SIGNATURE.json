@@ -1,12 +1,12 @@
 {
   "base_commit": "ce41405b929a55c2f0276c7cc092dc80de69f50f",
-  "scope": "Current source bytes; past native executions are pinned separately by their immutable queue manifests and archived worker source closures",
+  "scope": "Current source bytes after result/report corrections; historical native executions retain their immutable manifests and archived source closures. This signature does not rewrite past run hashes.",
   "sources": {
     "scripts/round4070_g/run_sim5090_core_v4.py": "21a10402dddf059156b66a37bd9c2488b55261e92aea203548ae42980b281ab3",
-    "scripts/round4070_g/continue_sim5090_core_v4.py": "9b09682f1898479262adbc7af95e195a2e379ce85c6e10772b4af560e684c23f",
-    "scripts/round4070_g/analyze_sim5090_core_v4.py": "5ba12a3be8003e81e482919cd26492699a287ccbdda5aa26ef142b749bb6c9b1",
+    "scripts/round4070_g/continue_sim5090_core_v4.py": "86c78f3ef659bf0f3760d171b2de6b62d4334896ae9a2fc5e6cfe3d03cf48251",
+    "scripts/round4070_g/analyze_sim5090_core_v4.py": "784ed1c03ffb7fb0943d72ad626b248f4fb49d46cd2a1bf423eb8084cad74103",
     "scripts/round4070_g/render_sim5090_core_v4.py": "e4a6f3b371a6a7c74483f089d4cce0a015d6efef319e18fdbc46e74f3916b5a0",
-    "scripts/round4070_g/report_sim5090_core_v4.py": "ee7891595e124e643278a1a9d1f67dc78df88d37a1d687b5b6d18c2479d901c8",
+    "scripts/round4070_g/report_sim5090_core_v4.py": "0b050a57d008a5ac138319be9695a073f6150fba4dd43a8e8afbee821d2a4050",
     "scripts/round4070_g/sim5090_core_v4_dataset.py": "6881dfe2603ebcab27bea453026267697c2b04bede4f95b4025a01ddeef9f74e",
     "scripts/round4070_g/sim5090_core_v4_models.py": "e0620494d0a1eab03aec57437c07d21a6b84b0301326309df22ad599b02a3f78",
     "scripts/round4070_g/train_sim5090_core_v4.py": "8440102d2f833628bd69333d7fcb6447956be8d26e3ddf8056bc7287933619b7",
@@ -15,5 +15,6 @@
     "scripts/round4070_g/resume_sim5090_core_aligned_research.py": "153c1efe2e09ce9e3b8d30c1885d884d64479aed32da509e74d68ade83f46682",
     "tests/test_sim5090_core_v4.py": "1e02666bc588a0f12558eb4040d45355583606b00d4d14607981336082db547a",
     "tests/test_sim5090_core_v4_response_budget.py": "e5a4c9b77b929b4e423786a39997ac97b85ff29c331583f59420ee58b5eec45d"
-  }
+  },
+  "local_implementation_commit": "00466ce"
 }

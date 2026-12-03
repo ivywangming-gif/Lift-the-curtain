@@ -47,7 +47,10 @@ def train_if_supported(cohort):
             return
     destination=V/'training'/key[:12]
     destination.mkdir(exist_ok=True,parents=True)
-    snapshot=destination/'cohort_snapshot.json'
+    # Trainer deliberately rejects nonempty outputs without its own manifest.
+    # Pin the input cohort beside outputs, rather than pre-populating them.
+    snapshots=V/'training_cohorts';snapshots.mkdir(exist_ok=True)
+    snapshot=snapshots/(key+'.json')
     if not snapshot.exists():snapshot.write_bytes((V/'cohort.json').read_bytes())
     state('ACTUAL_BINARY_TRAINING',output=str(destination),cohort_sha256=sha(snapshot))
     cpu('train_sim5090_core_v4.py','--cohort',snapshot,'--output',destination,'--mode','exploratory','--epochs','12')
