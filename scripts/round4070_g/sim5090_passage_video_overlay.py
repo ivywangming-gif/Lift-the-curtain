@@ -16,7 +16,10 @@ def annotate(picture,frame,command,map_record):
         uv=(k@camera_point[:3]);uv=uv[:2]/uv[2];x,y=np.rint(np.clip(uv,[12,12],[w-12,h-12])).astype(int)
         cv2.drawMarker(image,(int(x),int(y)),(0,0,255),cv2.MARKER_CROSS,24,2)
     cv2.putText(image,'SAVED RGB-D BODY TARGET / OWN ODOM',(10,h-35),cv2.FONT_HERSHEY_SIMPLEX,.48,(0,0,255),2)
-    cv2.putText(image,f"visible width={map_record['width_m']:.2f}m; side allowance={map_record['allowance_m']:.2f}m",(10,h-12),cv2.FONT_HERSHEY_SIMPLEX,.43,(0,255,255),1)
+    width=map_record.get('width_m')
+    geometry_text=(f"visible width={width:.2f}m; side allowance={map_record['allowance_m']:.2f}m"
+                   if width is not None else 'OBSERVED LOCAL PLANE; APERTURE EDGES NOT OBSERVED; CENTER ROUTE')
+    cv2.putText(image,geometry_text,(10,h-12),cv2.FONT_HERSHEY_SIMPLEX,.43,(0,255,255),1)
     return image
 
 

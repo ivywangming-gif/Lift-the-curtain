@@ -22,6 +22,20 @@ def render(args, app):
     native = read(args.source/'native_contract.json')
     summary = read(args.source/'summary.json')
     ordinary = read(args.source/'ordinary_skill_result.json') if (args.source/'ordinary_skill_result.json').exists() else None
+    online_trace = None
+    online_rows = []
+    online_row_times = np.empty(0, dtype=float)
+    if getattr(args, 'online_diagnostic', False):
+        trace_path = args.source/'online_decision_trace.json'
+        if ordinary is None or not trace_path.exists():
+            raise ValueError('ONLINE_RENDER_REQUIRES_RECORDED_CONTROLLER_AND_RESULT')
+        online_trace = read(trace_path)
+        online_rows = online_trace.get('trace', [])
+        if not online_rows:
+            raise ValueError('ONLINE_RENDER_TRACE_EMPTY')
+        online_row_times = np.asarray([float(row['simulation_time_s']) for row in online_rows])
+        if np.any(np.diff(online_row_times) < 0):
+            raise ValueError('ONLINE_TRACE_TIME_NOT_MONOTONIC')
     ordinary_commands=read(args.source/'ordinary_commands.json')['rows'] if ordinary is not None else []
     control_protocol=read(config['standing_protocol']) if ordinary is not None else {}
     alignment_trace=None
@@ -316,6 +330,77 @@ def render(args, app):
                 for caption,where in [('OVERHEAD: HEADING / BOTH HANDS',(1420,45)),('FREE-SPACE SIDE: HAND / CLOTH',(1420,335))]:
                     cv2.putText(canvas,caption,where,cv2.FONT_HERSHEY_SIMPLEX,.47,(0,0,0),3,cv2.LINE_AA)
                     cv2.putText(canvas,caption,where,cv2.FONT_HERSHEY_SIMPLEX,.47,(255,255,255),1,cv2.LINE_AA)
+            if online_trace is not None:
+                probe_start = float(online_row_times[0])
+                prediction_index = int(np.searchsorted(online_row_times, t, side='right') - 1)
+                if prediction_index >= 0:
+                    prediction = online_rows[prediction_index]
+                    action = prediction.get('action', 'CONTINUE')
+                    probability = prediction.get('p_trav')
+                    elapsed_probe = max(0., t - probe_start)
+                    probability_text = 'p_trav=NA' if probability is None else f'p_trav={float(probability):.3f}'
+                else:
+                    prediction = None
+                    action = 'NO UPDATE YET'
+                    probability_text = 'p_trav=NA'
+                    elapsed_probe = 0.
+                committed = online_trace.get('committed_decision') or {}
+                control_timing = committed.get('control_timing') or {}
+                decision_time = committed.get('simulation_time_s')
+                stage_text = 'NO MODEL UPDATE YET'
+                if decision_time is not None and t >= float(decision_time):
+                    action = 'COMMITTED ' + str(committed.get('decision', ''))
+                    stage_text = f"DECISION COMMITTED @ {float(decision_time):.3f}s"
+                    event_labels = (
+                        ('t_stop_advance_command', 'STOP COMMAND ISSUED'),
+                        ('t_actual_advance_stopped', 'ADVANCE STOPPED'),
+                        ('t_retract_start', 'RETRACT STARTED'),
+                        ('t_retract_complete', 'RETRACT COMPLETE'),
+                    )
+                    events = []
+                    for key, label in event_labels:
+                        event_time = control_timing.get(key)
+                        if event_time is not None:
+                            events.append((float(event_time), label))
+                    for event_time, label in sorted(events):
+                        if t >= event_time:
+                            stage_text = f'{label} @ {event_time:.3f}s'
+                failure_rows = ordinary.get('failures') or []
+                failure = next((row for row in failure_rows if row.get('technical_failure')), None)
+                if failure and t >= float(failure.get('time_s', float('inf'))):
+                    stage_text = 'POST-DECISION PHYSICAL STOP: ' + str(failure['technical_failure'])
+                checkpoint = (online_trace.get('fit') or {}).get('checkpoint_sha256')
+                method = online_trace.get('comparison_name', online_trace.get('contract', {}).get('method', 'ONLINE'))
+                tip_delta = 'FK tip delta: waiting for probe'
+                if prediction_index >= 0 and 'standing_trace' in locals():
+                    current_index = int(np.searchsorted(standing_trace['time_s'], t, side='right') - 1)
+                    probe_index = int(np.searchsorted(standing_trace['time_s'], probe_start, side='left'))
+                    if current_index >= 0 and probe_index < len(standing_trace['time_s']):
+                        delta_x = 100. * (standing_trace['tip'][current_index, :, 0] -
+                                           standing_trace['tip'][probe_index, :, 0])
+                        tip_delta = f'FK tip delta world-X from first probe update L/R={delta_x[0]:+.1f}/{delta_x[1]:+.1f}cm'
+                text = [
+                    f'RECORDED ONLINE CONTROL | {method} | sim t={t:.2f}s | {phase}',
+                    'DEVELOPMENT ONLINE / UNCALIBRATED | visual replay of saved real Kit/PhysX states',
+                    'NO PHYSICS RE-RUN | online outputs are read from the saved causal trace only',
+                    'EPISODE: ' + args.source.name,
+                    f'probe elapsed={elapsed_probe:.2f}s | {probability_text} | action={action}',
+                    stage_text,
+                    tip_delta,
+                    ('checkpoint SHA256=' + checkpoint[:16]) if checkpoint else 'frozen rule baseline; no learned checkpoint',
+                ]
+                if control_protocol.get('experiment_a_controlled_alignment'):
+                    text.append('CONTROLLED_INITIAL_STANCE | A1: early BLOCKED / full-budget PASS only')
+                if prediction_index>=0 and 'standing_trace' in locals() and current_index>=0:
+                    plane_x=float(read(args.source/'effective_scene.json')['asset']['scene_config']['geometry']['center_x_m'])
+                    depths=100*(standing_trace['tip'][current_index,:,0]-plane_x)
+                    text.append(f'Actual fixed-tip depth vs initial plane L/R={depths[0]:+.1f}/{depths[1]:+.1f}cm')
+                if decision_time is not None and t>=float(decision_time):
+                    text.append('decision_source='+str(committed.get('decision_source','LEGACY_NOT_RELABELED')))
+                if failure and t >= float(failure.get('time_s', float('inf'))):
+                    text.append('Task outcome unresolved (U): route stopped by the independent physical guard')
+                if getattr(args, 'segment_label', None):
+                    text.insert(1, args.segment_label)
             import textwrap
             wrapped=[line for message in text for line in textwrap.wrap(message,width=90)]
             for j, message in enumerate(wrapped):
@@ -362,12 +447,16 @@ def render(args, app):
         source=str(args.source), source_states_sha256=sha(args.source/'native_states.npz'),
         source_summary_sha256=sha(args.source/'summary.json'), mp4_sha256=sha(args.output),
         temporal_interpolation=False, actual_physics_reexecuted=False,
-        no_traversability_model=True, source_physics_status=summary['status']))
+        no_traversability_model=online_trace is None, source_physics_status=summary['status'],
+        recorded_online_trace_sha256=sha(args.source/'online_decision_trace.json') if online_trace is not None else None,
+        prediction_overlay_source='saved online_decision_trace.json; causal latest-row-at-or-before-frame' if online_trace is not None else None,
+        recorded_online_control=True if online_trace is not None else False,
+        rendering_without_physics=True))
     if ordinary is not None:
         evidence=read(args.output.with_suffix('.json'))
         evidence.update(source_ordinary_result_sha256=sha(args.source/'ordinary_skill_result.json'),
             actual_skill_acceptance=ordinary.get('acceptance'),technical_stop=ordinary.get('physical_error') or ordinary.get('technical_error') or next((f.get('technical_failure') for f in ordinary.get('failures',[]) if f.get('technical_failure')),None),
-            controlled_initial_stance=config.get('ordinary_test') in ('reach','pass'),
+            controlled_initial_stance=(read(args.source/'core_trial_result.json').get('initial_stance')=='CONTROLLED_INITIAL_STANCE')if(args.source/'core_trial_result.json').exists()else config.get('ordinary_test') in ('reach','pass'),
             source_standing_trace_sha256=sha(args.source/'standing_trace.npz'),renderer_sha256=sha(Path(__file__)))
         write(args.output.with_suffix('.json'),evidence)
     if alignment_trace is not None:
@@ -385,14 +474,54 @@ def render(args, app):
 def render_sequence(args,app):
     """Explicit separate episodes in one diagnostic; never one fake rollout."""
     import copy,subprocess,cv2
-    sequence=read(args.sequence_json);parts=[];start=time.monotonic()
+    sequence=read(args.sequence_json);parts=[];cards=[];start=time.monotonic()
     folder=args.output.parent/(args.output.stem+'_segments');folder.mkdir(exist_ok=False)
     for i,spec in enumerate(sequence['segments']):
         part=copy.copy(args);part.source=Path(spec['source']);part.start_s=spec['start_s'];part.end_s=spec['end_s']
         part.output=folder/f'{i:02d}.mp4';part.segment_label=f'DIAGNOSTIC {i+1}/{len(sequence["segments"])}: '+spec['label']+' | SEPARATE EPISODES'
         part.wall_limit_s=args.wall_limit_s-(time.monotonic()-start)
         render(part,app);parts.append(read(part.output.with_suffix('.json')))
-    listing=folder/'concat.txt';listing.write_text(''.join("file '"+str((folder/f'{i:02d}.mp4').resolve())+"'\n" for i in range(len(parts))))
+        if getattr(args,'online_diagnostic',False):
+            result=read(Path(spec['source'])/'ordinary_skill_result.json')
+            failure=next((row for row in result.get('failures',[]) if row.get('technical_failure')),None)
+            reason=result.get('physical_error') or (failure or {}).get('technical_failure') or result.get('technical_error')
+            outcome='U / ROUTE NOT VALIDATED' if reason or not result.get('acceptance',{}).get('passage') else 'PASSAGE VERIFIED'
+            execution=Path(spec['source'])/'experiment_a_execution.json'
+            if execution.exists():
+                ex=read(execution)
+                if ex['status']=='DECISION_COMPLETE_AND_RETRACTED':
+                    outcome='DECISION COMPLETE AND RETRACTED; BYPASS NOT REQUIRED'
+                    reason='Independent reference label: '+str(spec.get('reference_label','U; pending independent proof'))
+                elif ex['status']=='DIRECT_PASSAGE_COMPLETE':
+                    outcome='DIRECT PASSAGE COMPLETE (independent reference audited separately)'
+                    reason='No physical/technical error; see the independent reference audit for the label'
+            card=np.full((1080,1920,3),(35,43,52),dtype=np.uint8)
+            lines=['POST-RUN PHYSICAL RESULT | '+str(spec.get('online_method') or 'ONLINE METHOD'),
+                   outcome,
+                   'Independent reference label: '+str(spec.get('reference_label','U / NOT YET ESTABLISHED')),
+                   'reason: '+str(reason or 'no independent accepted passage record'),
+                   'This is a post-run evidence card, not a physical observation or model input.']
+            for line_no,line in enumerate(lines):
+                cv2.putText(card,line,(90,330+line_no*92),cv2.FONT_HERSHEY_SIMPLEX,
+                            1.15 if line_no<2 else .82,(245,247,250),2,cv2.LINE_AA)
+            card_raw=folder/f'{i:02d}_postrun_raw.mp4'
+            card_path=folder/f'{i:02d}_postrun.mp4'
+            writer=cv2.VideoWriter(str(card_raw),cv2.VideoWriter_fourcc(*'mp4v'),10.,(1920,1080))
+            if not writer.isOpened():raise RuntimeError('POSTRUN_CARD_ENCODER_UNAVAILABLE')
+            for _ in range(20):writer.write(card)
+            writer.release()
+            subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i',str(card_raw),'-an','-c:v','libx264',
+                '-preset','fast','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',str(card_path)],
+                check=True,timeout=120)
+            card_raw.unlink()
+            cards.append(dict(path=str(card_path),frames=20,duration_s=2.,outcome=outcome,reason=reason,
+                              post_run_only=True,source_result_sha256=sha(Path(spec['source'])/'ordinary_skill_result.json')))
+    listing=folder/'concat.txt'
+    entries=[]
+    for i in range(len(parts)):
+        entries.append("file '"+str((folder/f'{i:02d}.mp4').resolve())+"'\n")
+        if cards:entries.append("file '"+str((folder/f'{i:02d}_postrun.mp4').resolve())+"'\n")
+    listing.write_text(''.join(entries))
     subprocess.run(['ffmpeg','-nostdin','-v','error','-f','concat','-safe','0','-i',str(listing),'-c','copy','-movflags','+faststart',str(args.output)],check=True,timeout=180)
     cap=cv2.VideoCapture(str(args.output));count=0;black=0
     while True:
@@ -401,10 +530,13 @@ def render_sequence(args,app):
         if frame.shape[:2]!=(1080,1920):raise ValueError('COMPOSITE_RESOLUTION')
         black+=bool(np.mean(frame[::8,::8].max(2)<=2)>.98);count+=1
     cap.release()
-    if count!=sum(p['frames'] for p in parts) or black:raise ValueError('COMPOSITE_DECODE_FAILED')
+    expected=sum(p['frames'] for p in parts)+sum(card['frames'] for card in cards)
+    if count!=expected or black:raise ValueError('COMPOSITE_DECODE_FAILED')
     write(args.output.with_suffix('.json'),dict(status='VERIFIED',width=1920,height=1080,fps=10,frames=count,duration_s=count/10,
-        black_frames=black,mp4_sha256=sha(args.output),sequence_sha256=sha(args.sequence_json),segments=parts,
-        separate_actual_episodes=True,end_to_end_demonstrated=False,temporal_interpolation=False,actual_physics_reexecuted=False,no_traversability_model=True))
+        black_frames=black,mp4_sha256=sha(args.output),sequence_sha256=sha(args.sequence_json),segments=parts,postrun_cards=cards,
+        separate_actual_episodes=True,end_to_end_demonstrated=False,temporal_interpolation=False,actual_physics_reexecuted=False,
+        no_traversability_model=not getattr(args,'online_diagnostic',False),
+        recorded_online_prediction_source_only=bool(getattr(args,'online_diagnostic',False))))
 
 
 if __name__ == '__main__':
@@ -417,6 +549,7 @@ if __name__ == '__main__':
     p.add_argument('--end-s', type=float, default=42)
     p.add_argument('--wall-limit-s', type=float, default=900)
     p.add_argument('--alignment-diagnostic',action='store_true')
+    p.add_argument('--online-diagnostic',action='store_true',help='Annotate a replay using only its saved causal online decision trace')
     a=p.parse_args();a.output=a.output.resolve()
     if not a.source and not a.sequence_json:p.error('--source or --sequence-json required')
     if a.source:a.source=a.source.resolve()
@@ -427,6 +560,17 @@ if __name__ == '__main__':
         app=AppLauncher(headless=True, enable_cameras=True, device='cuda:0').app
         try:
             render_sequence(a,app) if a.sequence_json else render(a,app)
+        except BaseException as exc:
+            # Kit fast shutdown can terminate Python before an exception
+            # escaping this finally is printed. Preserve the actual cause.
+            import traceback
+            traceback.print_exc()
+            write(a.output.with_name(a.output.stem+'_failure.json'),dict(
+                status='RENDER_FAILED',error=type(exc).__name__+': '+str(exc),
+                traceback=traceback.format_exc(),renderer_sha256=sha(Path(__file__))))
+            import sys
+            sys.stdout.flush();sys.stderr.flush()
+            raise
         finally:
             from isaaclab.sim import SimulationContext
             SimulationContext.clear_instance()

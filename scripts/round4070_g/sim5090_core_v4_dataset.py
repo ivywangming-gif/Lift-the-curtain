@@ -265,7 +265,10 @@ def wall_coverage(scene, protocol, reference, run=None, history=None):
     """Grounded wall spans the registered walking channel, not the cloth top."""
     wall, geometry = scene.get("wall") or {}, scene.get("geometry") or {}
     out = {"valid": False, "reference_protocol": reference, "registered_policy": "RGBD right-inside only; no fallback; geometrically infeasible stays U", "source": "Independent actual scene geometry; never a motor event or model prediction"}
-    if reference != REFERENCE:
+    experiment_a=bool(reference == 'EXPERIMENT_A_RGBD_CENTER_DIRECT_3M_V1' and protocol.get('experiment_a_fast_mode') and protocol.get('passage_side')=='center' and protocol.get('goal_behind_visible_plane_m')==3.)
+    if experiment_a:
+        out['registered_policy']='Experiment A RGB-D center direct 3m; no fallback or bypass'
+    if reference != REFERENCE and not experiment_a:
         out["reason"] = "UNREGISTERED_UNIFIED_CHANNEL"
         return out
     try:
@@ -283,7 +286,8 @@ def wall_coverage(scene, protocol, reference, run=None, history=None):
             return out
         nav_path = run / "core_navigation_map.json"
         nav = read(nav_path)["map"]
-        feasible = float(nav["allowance_m"]) > 0 and float(nav["width_m"]) > 0
+        controlled_center=bool(experiment_a and nav.get('channel_policy')=='CONTROLLED_INITIAL_CENTER_ROUTE_NO_LATERAL_SELECTION')
+        feasible = controlled_center or (float(nav["allowance_m"]) > 0 and float(nav["width_m"]) > 0)
         # This registered path is a grounded walking path. A wall covering the
         # full original aperture laterally and the whole native walking body
         # vertically blocks that channel even when the cloth hangs above it.
@@ -303,6 +307,11 @@ def wall_coverage(scene, protocol, reference, run=None, history=None):
         rotations, _ = _rotations(body[:, 3:7], 1e-4)
         bounds = [world_aabb(g["aabb"], rotations[p["body_index"]], body[p["body_index"], :3]) for p, g in prepared_parts(library)]
         body_top = max(float(b[1][2]) for b in bounds)
+        if controlled_center:
+            body_lo=min(float(b[0][1]) for b in bounds);body_hi=max(float(b[1][1]) for b in bounds)
+            feasible=bool(body_lo>cy-half+.02 and body_hi<cy+half-.02)
+            out.update(controlled_center_initial_body_inside_aperture=feasible,
+                       observed_width_used=False,initial_body_y_bounds_m=[body_lo,body_hi])
         out.update(registered_right_inside_feasible=feasible, measured_allowance_m=float(nav["allowance_m"]), preprobe_native_body_top_m=body_top, preprobe_native_time_s=native_time, vertical_body_margin_m=wt-body_top, vertical_scope="Registered grounded walking channel; no over/under-wall route or side fallback", sources=[source(nav_path), source(native_path), source(library_path)])
         out["valid"] = bool(feasible and protocol.get("normal_gait_navigation") is True and wall.get("fixed") is True and wy - whalf <= cy - half + 1e-6 and wy + whalf >= cy + half - 1e-6 and wb <= .005 and wt >= body_top + .05 and 0 <= gap < goal and float(wall["thickness_m"]) > 0)
         out["reason"] = "FIXED_WALL_COVERS_ALL_REGISTERED_INSIDE_CHANNELS" if out["valid"] else "COVERAGE_NOT_PROVEN"

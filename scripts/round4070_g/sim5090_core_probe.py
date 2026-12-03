@@ -4,6 +4,7 @@ No nudge or low-level training. Simulator geometry is construction/audit only.
 """
 import copy
 import numpy as np
+from pathlib import Path
 from run_sim5090_v1 import ROOT,read,write,sha
 from sim5090_ordinary_feedback import FeedbackPassageSkills
 from sim5090_falcon_foundation_contact import _finite_json
@@ -26,7 +27,9 @@ def validate_core(a):
     if not .2<=p['hold_s']<=.5 or not 1.2<=g['width_m']<=1.6:raise ValueError('CORE_HOLD_OR_WIDTH_RANGE')
     if g['kind']=='surface':
         areal=s['physics']['density_kg_m3']*s['physics']['thickness_m']
-        if not .2<=areal<=.400001:raise ValueError('CORE_AREAL_MASS_MUST_BE_PHYSICAL_200_400G')
+        proxy=bool(p.get('experiment_a_fast_mode') and asset['scene_id'] in ('BI_E_PVC_INDEPENDENT_PROXY','BI_E_OPEN_MESH_PROXY') and asset.get('core_material',{}).get('source_physics_preserved'))
+        if not proxy and not .2<=areal<=.400001:raise ValueError('CORE_AREAL_MASS_MUST_BE_PHYSICAL_200_400G')
+        if proxy and (not np.isfinite(areal) or areal<=0):raise ValueError('CORE_PROXY_INVALID_MASS')
     if asset['scene_id']!=s['scene_id']:raise ValueError('CORE_PARENT_SCENE_ID_MISMATCH')
 
 
@@ -43,6 +46,7 @@ class CoreProbeSkills(FeedbackPassageSkills):
         self.core_probe_done=False;self.core_cutoff_step=None;self.core_block_events=[];self.core_settled=0.
         self.core_alignment_rows=[];self.core_alignment_quiet=0.;self.core_alignment_started=None;self.core_yaw_command=0.;self.core_heading_integral=0.;self.core_redock_attempts=0;self.core_heading_filtered_rate=0.
         self.core_trim_offset=np.zeros(14);self.core_trim_rows=[]
+        self.core_online=None;self.core_online_stop_event=None;self.core_online_retract_complete_pending=False
         self.core_record_dir=self.args.run_root/'legal_proprio_200hz';self.core_record_dir.mkdir()
         from pxr import UsdPhysics
         attrs={}
@@ -58,10 +62,28 @@ class CoreProbeSkills(FeedbackPassageSkills):
 
     def initialize_task(self,stage):
         super().initialize_task(stage)
+        online_spec=self.protocol.get('core_online_controller')
+        if online_spec is not None:
+            from sim5090_core_v4_online import CoreV4OnlineRuntime
+            self.core_online=CoreV4OnlineRuntime(online_spec,self.args.run_root,self.robot.joint_names,
+                                                  self.kinematics,self.protocol)
+            write(self.args.run_root/'online_controller_manifest.json',dict(
+                protocol_sha256=sha(self.args.standing_protocol),**self.core_online.metadata(),
+                source_sha256=sha(__file__),no_rgbd_class_or_simulator_truth_input=True))
         # Real initialization check uses native geometry; never supplied to rules.
         from audit_sim5090_cloth import world_aabb
         from collision_clearance import _rotations
         d=self.robot.data;pos=d.body_link_pos_w[0].cpu().numpy();quat=d.body_link_quat_w[0].cpu().numpy();rr,_=_rotations(quat,1e-4)
+        if self.protocol.get('experiment_a_fast_mode') and self.kind not in ('empty','rigid'):
+            # Check the reset pose before the first physical step. An invalid
+            # reset must not be multiplied across the shared method panel.
+            plane=float(self.plane)
+            bounds=[world_aabb(x['geometry']['aabb'],rr[x['body_index']],pos[x['body_index']])for x in self.parts]
+            gap=plane-max(b[1][0]for b in bounds)
+            write(self.args.run_root/'experiment_a_initial_cloth_envelope.json',dict(
+                minimum_native_AABB_plane_gap_m=float(gap),plane_x_m=plane,
+                scope='Conservative reset-pose screening only; not penetration truth, controller input, or B evidence'))
+            if gap<0:raise ValueError('EXPERIMENT_A_RESET_ENVELOPE_REQUIRES_REVIEW')
         wall=self.bundle.evaluation_metadata.get('wall')if self.kind!='empty'else None
         if wall:
             center=np.asarray(wall['center_xyz']);size=np.asarray(wall['size_xyz']);front=float(center[0]-size[0]/2)
@@ -76,6 +98,22 @@ class CoreProbeSkills(FeedbackPassageSkills):
         # contact. A backside depth fit after crossing can reverse the fitted
         # normal; it must never redefine that original navigation task.
         return getattr(self,'core_navigation_map',None) is None
+
+    def capture(self):
+        super().capture()
+        # A docked camera cannot see both aperture edges. For the explicitly
+        # controlled center route, use its real local depth plane for heading
+        # and the 3m target; do not invent clipped edges or lateral candidates.
+        if (self.visual_map is None and self.protocol.get('experiment_a_fast_mode')
+                and self.protocol.get('experiment_a_controlled_alignment')
+                and self.phase=='settle' and self.protocol['passage_side']=='center'
+                and getattr(self,'frontal_observation',None) is not None
+                and np.linalg.norm(self.filtered_velocity)<.03):
+            from sim5090_experiment_a_geometry import center_plane_map
+            self.visual_map=center_plane_map(self.frontal_observation,self.odom.pose,
+                self.robot.data.projected_gravity_b[0].cpu().numpy(),self.elapsed,
+                self.args.run_root/'rgbd_frames'/f'{len(self.visual_records)-1:08d}.npz')
+            self.map_history.append(copy.deepcopy(self.visual_map))
 
     def freeze_navigation_map(self):
         if self.core_navigation_map is None and self.visual_map is not None:
@@ -106,6 +144,11 @@ class CoreProbeSkills(FeedbackPassageSkills):
     def begin_precontact_alignment(self):
         self.core_docking=False
         self.freeze_navigation_map()
+        if self.protocol.get('experiment_a_controlled_alignment') and self.feedback_target is None:
+            # The approach controller normally sets this readiness reference.
+            # Controlled initialization skips that leg; use the current legal
+            # odometry position for drift checking, not a simulator root pose.
+            self.feedback_target=self.odom.pose[:2,3].copy()
         self.core_alignment_started=self.elapsed*self.dt
         self.core_alignment_quiet=0.
         if self.protocol.get('core_alignment_reset_command_state'):
@@ -228,7 +271,9 @@ class CoreProbeSkills(FeedbackPassageSkills):
         if self.phase=='settle':
             if t>=10 and self.elapsed-self.last_capture>=40:self.capture()
             if t>=p['settle_s']:
-                if self.core_docked:self.start_motion()
+                if self.core_docked:
+                    if p.get('experiment_a_controlled_alignment'):self.begin_precontact_alignment()
+                    else:self.start_motion()
                 elif self.visual_map is not None:self.core_docking=True;self.set_feedback_target('dock')
                 elif t>23:self.abort('CORE_FAR_RGBD_MAP_UNAVAILABLE')
         if self.phase=='core_dock_settle':
@@ -243,7 +288,13 @@ class CoreProbeSkills(FeedbackPassageSkills):
             return self.standing_commands()
         if self.phase=='core_map_prepare':
             self.capture()
-            if self.visual_map is not None:self.set_feedback_target('pass'if p['passage_side']=='center'else'side')
+            if self.visual_map is not None:
+                if self.core_online is not None:
+                    decision=None if self.core_online.committed is None else self.core_online.committed['decision']
+                    if decision=='PASSABLE':self.set_feedback_target('pass')
+                    elif decision=='BLOCKED':self.set_feedback_target('side')
+                    else:self.abort('ONLINE_NO_VALID_DECISION_NO_NAVIGATION_LABEL')
+                else:self.set_feedback_target('pass'if p['passage_side']=='center'else'side')
             elif t-self.phase_entered>5:self.abort('CORE_NO_REAL_VISIBLE_PASSAGE_MAP')
             else:return self.stationary_command(self.initial_reference.cpu().numpy())
         if self.phase in ('normal_side_tap','normal_side_move','normal_pass_tap','normal_pass_advance','normal_brake'):
@@ -263,11 +314,19 @@ class CoreProbeSkills(FeedbackPassageSkills):
                 self.command_rows[-1].update(body_command=self.command[0].cpu().tolist(),legal_heading_error_rad=error,heading_integral_rad_s=self.core_heading_integral)
                 command=self.command
             if self.core_docking and self.phase=='complete':self.transition('core_dock_settle','CORE_RGBD_NORMAL_GAIT_STOP_THEN_STANDING_PROBE')
+            if self.core_online is not None and self.phase=='complete':
+                self.core_online.observe_phase('complete',self.elapsed*self.dt,self.core_progress.tolist())
             return command
         return self.stationary_command(self.initial_reference.cpu().numpy())
 
     def standing_commands(self):
         t=self.elapsed*self.dt;p=self.protocol;q=self.robot.data.joint_pos[0,self.to_official]
+        if (self.core_online is not None and self.core_online.committed is not None
+                and not self.core_online.applied and self.phase in ('extend','hold')):
+            self.core_online_stop_event=self.core_online.mark_control_command(t)
+            self.core_cutoff_step=self.elapsed
+            decision=self.core_online.committed['decision']
+            self.transition('retract','ONLINE_'+decision+'_COMMITTED_STOP_ADVANCE_NOW')
         err=(self.target[0,15:]-q[15:]).reshape(2,7).square().mean(-1).sqrt().cpu().numpy()
         load=(self.robot.data.applied_torque[0,self.to_official].abs()/self.elim)[15:].reshape(2,7).max(-1).values.cpu().numpy()
         if self.core_baseline is None:
@@ -305,6 +364,9 @@ class CoreProbeSkills(FeedbackPassageSkills):
             self.core_phase='HOLD'
             for h in range(2):desired[h*7:h*7+7]=self.path_reference(self.core_progress[h])[h*7:h*7+7]
             if t-self.phase_entered>=p['hold_s']:
+                if self.core_online is not None:
+                    self.core_online.finish_budget(t)
+                    self.core_online_stop_event=self.core_online.mark_control_command(t)
                 self.core_cutoff_step=self.elapsed;self.transition('retract','CORE_CONTINUOUS_SUPPORTED_RETURN')
         elif self.phase=='retract':
             self.core_phase='RETRACT';self.core_progress=np.maximum(0.,self.core_progress-.02*self.governor_scale/duration)
@@ -315,7 +377,16 @@ class CoreProbeSkills(FeedbackPassageSkills):
             self.core_phase='RETRACT';desired=self.initial_reference.cpu().numpy()
             if t-self.phase_entered>=p['final_settle_s']:
                 self.motion_complete=True;self.core_probe_done=True
-                if p['core_role']=='reference_pass':self.transition('core_map_prepare','CORE_REFERENCE_AFTER_FULL_PROBE_AND_RETURN')
+                if self.core_online is not None:
+                    if self.core_online.committed is None:self.core_online.finish_budget(t)
+                    if self.core_online.committed['decision'] not in ('PASSABLE','BLOCKED'):
+                        self.abort('ONLINE_NO_VALID_DECISION_NO_NAVIGATION_LABEL')
+                    else:
+                        self.core_online_retract_complete_pending=True
+                        if p.get('experiment_a_fast_mode') and self.core_online.committed['decision']=='BLOCKED':
+                            self.transition('complete','DECISION_COMPLETE_AND_RETRACTED')
+                        else:self.transition('core_map_prepare','ONLINE_DECISION_AFTER_FULL_RETURN')
+                elif p['core_role']=='reference_pass':self.transition('core_map_prepare','CORE_REFERENCE_AFTER_FULL_PROBE_AND_RETURN')
                 else:self.transition('complete','CORE_STANDING_PROBE_RETURN_COMPLETE')
         return self.stationary_command(desired)
 
@@ -370,6 +441,17 @@ class CoreProbeSkills(FeedbackPassageSkills):
                 for h in range(2):ref[h*7:h*7+7]=self.path_reference(progress[h])[h*7:h*7+7]
             plan.append(ref)
         self.core_rows.append(dict(step=np.int64(self.elapsed),time=np.float64(self.elapsed*self.dt),phase=self.core_phase,legacy_phase=self.phase,q=d.joint_pos[0].cpu().numpy().copy(),qdot=d.joint_vel[0].cpu().numpy().copy(),q_cmd=self.target[0,self.to_isaac].cpu().numpy().copy(),effort=d.applied_torque[0].cpu().numpy().copy(),fk=fk,fk_velocity=velocity,imu_ang_vel=d.root_ang_vel_b[0].cpu().numpy().copy(),gravity=d.projected_gravity_b[0].cpu().numpy().copy(),own_velocity=self.filtered_velocity.copy(),own_pose=self.odom.pose.copy(),own_height=np.float64(-min(poses[s+'_ankle_roll_link'][2,3]for s in ('left','right'))),base_command=self.command[0].cpu().numpy().copy(),upper_ref=self.upper[0].cpu().numpy().copy(),planned_upper=np.asarray(plan),candidate=np.int64(0 if self.core_phase!='REFERENCE_PASSAGE'else 1 if self.protocol['passage_side']=='left'else 2 if self.protocol['passage_side']=='right'else 0),reference_update=np.int64((self.elapsed-1)//4),valid=np.bool_(True)))
+        if self.core_online is not None:
+            online_row=self.core_online.observe(self.core_rows[-1])
+            self.core_online.observe_physics(self.core_rows[-1])
+            if self.core_online_retract_complete_pending:
+                self.core_online.observe_phase('RETRACT_COMPLETE',self.elapsed*self.dt,self.core_progress.tolist())
+                self.core_online_retract_complete_pending=False
+            self.core_online.observe_phase(self.phase,self.elapsed*self.dt,self.core_progress.tolist())
+            if online_row is not None and self.elapsed%200==0:
+                write(self.args.run_root/'ordinary_progress.json',dict(physics_steps=self.elapsed,time_s=self.elapsed*self.dt,
+                    phase=self.phase,online_method=self.core_online.method,online_decision=self.core_online.committed,
+                    no_traversability_model=False))
         if len(self.core_rows)>=400:self.flush_core()
 
     def flush_core(self):
@@ -387,4 +469,38 @@ class CoreProbeSkills(FeedbackPassageSkills):
         if self.protocol.get('core_alignment_revision','').startswith('RGBD_MIRROR_ALIGNMENT_V3') and not (self.args.run_root/'precontact_alignment.json').exists():
             write(self.args.run_root/'precontact_alignment.json',dict(revision=self.protocol['core_alignment_revision'],rows=self.core_alignment_rows,completed=False,probe_completed=self.core_probe_done,alignment_performed=bool(self.core_alignment_rows),truth_used_for_control=False))
         raw=read(self.args.run_root/'ordinary_skill_result.json')
+        online_metadata=self.core_online.metadata()if self.core_online is not None else None
+        if online_metadata is not None:
+            write(self.args.run_root/'online_decision_trace.json',_finite_json(online_metadata))
         write(self.args.run_root/'core_trial_result.json',_finite_json(dict(schema='CORE_V1_PHYSICAL_TRIAL',role=self.protocol['core_role'],controller='Frozen original FALCON + preserved standing path + direct RGBD/foot-odom feedback',no_nudge=True,no_low_level_training=True,no_traversability_model=True,probe_complete=self.core_probe_done,observation_cutoff_step=self.core_cutoff_step,per_hand_peak_reference_fraction=self.core_peak_progress,blocked_reference_events=self.core_block_events,raw_result_sha256=sha(self.args.run_root/'ordinary_skill_result.json'),legal_index=str(self.core_record_dir/'index.json'),initial_stance='RGBD_APPROACHED_AND_DOCKED'if self.protocol.get('core_rgbd_approach')else'CONTROLLED_INITIAL_STANCE',reference_label='U',reference_label_generated_independently=True)))
+        if online_metadata is not None:
+            core=read(self.args.run_root/'core_trial_result.json')
+            core.update(no_traversability_model=False,online_method=self.core_online.method,
+                        online_status=online_metadata['scope'],online_decision=online_metadata['committed_decision'],
+                        online_controller_sha256=sha(Path(__file__).with_name('sim5090_core_v4_online.py')))
+            write(self.args.run_root/'core_trial_result.json',_finite_json(core))
+            if self.protocol.get('experiment_a_fast_mode'):
+                result=raw
+                decision=online_metadata['committed_decision']
+                clean=not any(result.get(k) for k in ('physical_error','technical_error','failures'))
+                finished=bool(clean and self.phase=='complete' and self.core_probe_done)
+                blocked=bool(decision and decision['decision']=='BLOCKED')
+                timing={} if decision is None else decision.get('control_timing',{})
+                status=('DECISION_COMPLETE_AND_RETRACTED' if blocked else 'DIRECT_PASSAGE_COMPLETE') if finished else 'INCOMPLETE_OR_TECHNICAL_STOP'
+                write(self.args.run_root/'experiment_a_execution.json',_finite_json(dict(
+                    schema='CORE_V4_EXPERIMENT_A_EXECUTION_V1',status=status,
+                    initial_stance=core['initial_stance'],decision=decision,
+                    decision_source=(decision.get('decision_source') if decision else 'SAFETY_OVERRIDE' if self.physical_error else 'TECHNICAL_INVALID'),
+                    retract_complete=bool(timing.get('t_retract_complete') is not None),
+                    bypass_status='NOT_REQUIRED_IN_FAST_MODE',
+                    full_passage=bool(result.get('acceptance',{}).get('passage')),
+                    goal_behind_plane_m=self.protocol['goal_behind_visible_plane_m'],
+                    physical_error=result.get('physical_error'),technical_error=result.get('technical_error'),
+                    classifier_reference_label='U_INDEPENDENT_EVIDENCE_REQUIRED')))
+            result=read(self.args.run_root/'ordinary_skill_result.json')
+            result.update(no_traversability_model=False,online_method=self.core_online.method,
+                          online_status=online_metadata['scope'],online_decision=online_metadata['committed_decision'],
+                          online_control_timing=None if online_metadata['committed_decision'] is None else online_metadata['committed_decision'].get('control_timing'))
+            write(self.args.run_root/'ordinary_skill_result.json',_finite_json(result))
+            core['raw_result_sha256']=sha(self.args.run_root/'ordinary_skill_result.json')
+            write(self.args.run_root/'core_trial_result.json',_finite_json(core))
