@@ -40,7 +40,7 @@ def report():
     write(REP/'CORE_V4_ACTUAL_SNAPSHOT.json',snapshot)
     with (REP/'SCENE56_CORE_V4_STATUS.csv').open('w',newline='')as f:
         fields=['scene_id','current_scope','original_builder','completed_v4_native_runs','clean_full_returns','physical_stops','P','B','U','labeled_configs','labeled_families','splits','video_paths','historical_evidence_preserved']
-        w=csv.DictWriter(f,fieldnames=fields);w.writeheader()
+        w=csv.DictWriter(f,fieldnames=fields,lineterminator='\n');w.writeheader()
         for row in scope_rows:
             sid=row['scene_id'];trials=[r for r in completed if r['scene_id']==sid]
             ep=[e for e in cohort['episodes']if e['scene_id']==sid]if cohort else[]
