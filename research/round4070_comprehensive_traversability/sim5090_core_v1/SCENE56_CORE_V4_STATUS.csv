@@ -4,9 +4,9 @@ BI_A02_RIGID_BOARD,ACTIVE_PRIORITY,BUILDER_READY,0,0,0,0,0,0,0,0,,,True
 BI_A03_EMPTY_CONTROL,AVAILABLE_DEFERRED,BUILDER_READY,0,0,0,0,0,0,0,0,,,True
 BI_B_WALL_02CM,ACTIVE_PRIORITY,BUILDER_READY,1,0,1,0,0,0,0,0,,,True
 BI_B_WALL_04CM,ACTIVE_PRIORITY,BUILDER_READY,1,0,1,0,0,0,0,0,,,True
-BI_B_WALL_06CM,ACTIVE_PRIORITY,BUILDER_READY,3,1,2,0,1,1,1,1,train,/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/03_hidden_wall6_response_hold_return.mp4,True
+BI_B_WALL_06CM,ACTIVE_PRIORITY,BUILDER_READY,7,4,3,0,4,2,4,4,train;validation,/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/03_hidden_wall6_response_hold_return.mp4,True
 BI_B_WALL_08CM,AVAILABLE_DEFERRED,BUILDER_READY,0,0,0,0,0,0,0,0,,,True
-BI_B_WALL_NOWALL,ACTIVE_PRIORITY,BUILDER_READY,7,6,0,4,0,0,2,2,train,/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/01_rgbd_closer_dock_full_return.mp4;/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/02_ordinary_cloth_probe_and_registered_reference.mp4,True
+BI_B_WALL_NOWALL,ACTIVE_PRIORITY,BUILDER_READY,15,14,0,10,0,2,5,5,train;validation,/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/01_rgbd_closer_dock_full_return.mp4;/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/videos/02_ordinary_cloth_probe_and_registered_reference.mp4,True
 BI_C_LEFT_EDGE_FIXED,PAUSED_CURRENT_PROTOCOL,BUILDER_READY,0,0,0,0,0,0,0,0,,,True
 BI_C_RIGHT_EDGE_FIXED,PAUSED_CURRENT_PROTOCOL,BUILDER_READY,0,0,0,0,0,0,0,0,,,True
 BI_C_LEFT_BOTTOM_CORNER,PAUSED_CURRENT_PROTOCOL,BUILDER_READY,0,0,0,0,0,0,0,0,,,True

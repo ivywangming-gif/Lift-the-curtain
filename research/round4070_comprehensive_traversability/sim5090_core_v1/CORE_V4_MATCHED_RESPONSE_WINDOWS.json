@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-03T02:40:11.299476+00:00",
+  "utc": "2026-12-03T03:43:08.117170+00:00",
   "comparisons": [
     {
       "control": "ordinary_core_v4_range_q06_BI_B_WALL_NOWALL_d040_probe_s7364",
@@ -777,6 +777,700 @@
       "comparable_initial_state_2cm_2deg": true,
       "interpretation": "Single paired development trial, descriptive only. Actual references may diverge after motor HOLD; not a causal effect estimate or complete traversability supervision.",
       "figure_path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/CORE_V4_FIGURES/PAIR_ordinary_core_v4_draw001_q06_h80_BI_B_WALL_06CM_d040_probe_s7402.png"
+    },
+    {
+      "control": "ordinary_core_v4_draw002_q06_h80_BI_B_WALL_NOWALL_d040_reference_right_s7404",
+      "wall": "ordinary_core_v4_draw002_q06_h80_BI_B_WALL_06CM_d040_probe_s7404",
+      "protocol": "CORE_V4_DOCK_40_Q06_HOLD80",
+      "points": [
+        {
+          "seconds_from_shared_advance": 0.5,
+          "normal_depth_LR_m": [
+            -0.07166806851418894,
+            -0.07360963478016602
+          ],
+          "wall_depth_LR_m": [
+            -0.07230818524640004,
+            -0.07294626780537738
+          ],
+          "normal_reference_LR": [
+            0.08261740907047432,
+            0.08261740907047432
+          ],
+          "wall_reference_LR": [
+            0.0818674015979893,
+            0.0818674015979893
+          ],
+          "normal_tracking_LR_rad": [
+            0.02564479410648346,
+            0.027299020439386368
+          ],
+          "wall_tracking_LR_rad": [
+            0.02576122246682644,
+            0.027083339169621468
+          ],
+          "normal_effort_LR_nm": [
+            3.793966293334961,
+            4.071195125579834
+          ],
+          "wall_effort_LR_nm": [
+            3.810922861099243,
+            4.059669494628906
+          ]
+        },
+        {
+          "seconds_from_shared_advance": 1.0,
+          "normal_depth_LR_m": [
+            -0.0449222428769549,
+            -0.04798895039928719
+          ],
+          "wall_depth_LR_m": [
+            -0.045361544102211826,
+            -0.04739967681245938
+          ],
+          "normal_reference_LR": [
+            0.15876032224706568,
+            0.15876032224706568
+          ],
+          "wall_reference_LR": [
+            0.15589757076223454,
+            0.15589757076223454
+          ],
+          "normal_tracking_LR_rad": [
+            0.028279289603233337,
+            0.02983110025525093
+          ],
+          "wall_tracking_LR_rad": [
+            0.028347453102469444,
+            0.029629072174429893
+          ],
+          "normal_effort_LR_nm": [
+            4.134130477905273,
+            4.401818752288818
+          ],
+          "wall_effort_LR_nm": [
+            4.140940189361572,
+            4.381744384765625
+          ]
+        },
+        {
+          "seconds_from_shared_advance": 2.0,
+          "normal_depth_LR_m": [
+            0.006616355565292498,
+            -0.0004900209542845202
+          ],
+          "wall_depth_LR_m": [
+            0.007123065102753623,
+            -0.00025280854755216353
+          ],
+          "normal_reference_LR": [
+            0.3097806426909176,
+            0.3097806426909176
+          ],
+          "wall_reference_LR": [
+            0.30069594157226376,
+            0.30069594157226376
+          ],
+          "normal_tracking_LR_rad": [
+            0.029751231893897057,
+            0.032229550182819366
+          ],
+          "wall_tracking_LR_rad": [
+            0.032499320805072784,
+            0.030043095350265503
+          ],
+          "normal_effort_LR_nm": [
+            4.8295817375183105,
+            5.075191497802734
+          ],
+          "wall_effort_LR_nm": [
+            4.858057022094727,
+            4.959471702575684
+          ]
+        },
+        {
+          "seconds_from_shared_advance": 3.0,
+          "normal_depth_LR_m": [
+            0.05550676270378585,
+            0.040938198568897466
+          ],
+          "wall_depth_LR_m": [
+            0.04517217996309475,
+            0.019102280948302575
+          ],
+          "normal_reference_LR": [
+            0.46284827394653716,
+            0.46284827394653716
+          ],
+          "wall_reference_LR": [
+            0.4500752911844166,
+            0.4500752911844166
+          ],
+          "normal_tracking_LR_rad": [
+            0.025985553860664368,
+            0.036862343549728394
+          ],
+          "wall_tracking_LR_rad": [
+            0.06420720368623734,
+            0.05031973868608475
+          ],
+          "normal_effort_LR_nm": [
+            5.2214274406433105,
+            5.866397380828857
+          ],
+          "wall_effort_LR_nm": [
+            5.684250354766846,
+            6.6654276847839355
+          ]
+        },
+        {
+          "seconds_from_shared_advance": 4.0,
+          "normal_depth_LR_m": [
+            0.0827496425488542,
+            0.06390941208968348
+          ],
+          "wall_depth_LR_m": [
+            0.03846066347700727,
+            0.016064542944560056
+          ],
+          "normal_reference_LR": [
+            0.6252439879161255,
+            0.6252439879161255
+          ],
+          "wall_reference_LR": [
+            0.5541930729772853,
+            0.5443873366792791
+          ],
+          "normal_tracking_LR_rad": [
+            0.03095122054219246,
+            0.04277932271361351
+          ],
+          "wall_tracking_LR_rad": [
+            0.03519600257277489,
+            0.04267418757081032
+          ],
+          "normal_effort_LR_nm": [
+            5.7361040115356445,
+            6.389283657073975
+          ],
+          "wall_effort_LR_nm": [
+            5.83836030960083,
+            6.108962535858154
+          ]
+        }
+      ],
+      "matching_rule": "Initial fixed-tip gaps plus1cm/degree pelvis yaw distance, no labels/predictions/outcomes; reference episodes supply only their same registered pre-cutoff probe.",
+      "initial_gap_differences_LR_m": [
+        0.0007214685211036631,
+        0.0007693864549545015
+      ],
+      "initial_yaw_difference_deg": 0.5220055453437145,
+      "comparable_initial_state_2cm_2deg": true,
+      "interpretation": "Single paired development trial, descriptive only. Actual references may diverge after motor HOLD; not a causal effect estimate or complete traversability supervision.",
+      "figure_path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/CORE_V4_FIGURES/PAIR_ordinary_core_v4_draw002_q06_h80_BI_B_WALL_06CM_d040_probe_s7404.png"
+    },
+    {
+      "control": "ordinary_core_v4_draw003_q06_h80_BI_B_WALL_NOWALL_d040_probe_s7406",
+      "wall": "ordinary_core_v4_draw003_q06_h80_BI_B_WALL_06CM_d040_probe_s7406",
+      "protocol": "CORE_V4_DOCK_40_Q06_HOLD80",
+      "points": [
+        {
+          "seconds_from_shared_advance": 0.5,
+          "normal_depth_LR_m": [
+            -0.051723098954687075,
+            -0.05546544118416008
+          ],
+          "wall_depth_LR_m": [
+            -0.05303753417341417,
+            -0.05781718423051485
+          ],
+          "normal_reference_LR": [
+            0.0830618466654005,
+            0.0830618466654005
+          ],
+          "wall_reference_LR": [
+            0.08303701187974405,
+            0.08303701187974405
+          ],
+          "normal_tracking_LR_rad": [
+            0.02589757926762104,
+            0.02702941559255123
+          ],
+          "wall_tracking_LR_rad": [
+            0.025861576199531555,
+            0.027046578004956245
+          ],
+          "normal_effort_LR_nm": [
+            3.8436977863311768,
+            4.029046058654785
+          ],
+          "wall_effort_LR_nm": [
+            3.8230459690093994,
+            4.038558006286621
+          ]
+        },
+        {
+          "seconds_from_shared_advance": 1.0,
+          "normal_depth_LR_m": [
+            -0.024092277330053147,
+            -0.029084674765112783
+          ],
+          "wall_depth_LR_m": [
+            -0.02555919884977964,
+            -0.03159390186590971
+          ],
+          "normal_reference_LR": [
+            0.15938935279198982,
+            0.15938935279198982
+          ],
+          "wall_reference_LR": [
+            0.15950550298006583,
+            0.15950550298006583
+          ],
+          "normal_tracking_LR_rad": [
+            0.028512021526694298,
+            0.02955089695751667
+          ],
+          "wall_tracking_LR_rad": [
+            0.028486531227827072,
+            0.029568852856755257
+          ],
+          "normal_effort_LR_nm": [
+            4.19236946105957,
+            4.367841720581055
+          ],
+          "wall_effort_LR_nm": [
+            4.176766872406006,
+            4.38701868057251
+          ]
+        },
+        {
+          "seconds_from_shared_advance": 2.0,
+          "normal_depth_LR_m": [
+            0.029193419786267327,
+            0.018164816012540275
+          ],
+          "wall_depth_LR_m": [
+            0.022110204561746505,
+            0.015892471242973105
+          ],
+          "normal_reference_LR": [
+            0.307902470476683,
+            0.307902470476683
+          ],
+          "wall_reference_LR": [
+            0.3111896914952074,
+            0.3111896914952074
+          ],
+          "normal_tracking_LR_rad": [
+            0.028710560873150826,
+            0.026065414771437645
+          ],
+          "wall_tracking_LR_rad": [
+            0.03061712346971035,
+            0.026039235293865204
+          ],
+          "normal_effort_LR_nm": [
+            4.787694454193115,
+            4.664595127105713
+          ],
+          "wall_effort_LR_nm": [
+            5.256701469421387,
+            5.052544116973877
+          ]
+        },
+        {
+          "seconds_from_shared_advance": 3.0,
+          "normal_depth_LR_m": [
+            0.08073525846870899,
+            0.06118699879497358
+          ],
+          "wall_depth_LR_m": [
+            0.058390342472068535,
+            0.019567132178121227
+          ],
+          "normal_reference_LR": [
+            0.4534935055952192,
+            0.4534935055952192
+          ],
+          "wall_reference_LR": [
+            0.4668115109827212,
+            0.4668115109827212
+          ],
+          "normal_tracking_LR_rad": [
+            0.02572406269609928,
+            0.031234461814165115
+          ],
+          "wall_tracking_LR_rad": [
+            0.09666844457387924,
+            0.03422270342707634
+          ],
+          "normal_effort_LR_nm": [
+            5.280189514160156,
+            5.524994373321533
+          ],
+          "wall_effort_LR_nm": [
+            6.680511474609375,
+            6.759929656982422
+          ]
+        }
+      ],
+      "matching_rule": "Initial fixed-tip gaps plus1cm/degree pelvis yaw distance, no labels/predictions/outcomes; reference episodes supply only their same registered pre-cutoff probe.",
+      "initial_gap_differences_LR_m": [
+        0.001411904960971766,
+        0.002386696563114299
+      ],
+      "initial_yaw_difference_deg": 0.3376720202665384,
+      "comparable_initial_state_2cm_2deg": true,
+      "interpretation": "Single paired development trial, descriptive only. Actual references may diverge after motor HOLD; not a causal effect estimate or complete traversability supervision.",
+      "figure_path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/CORE_V4_FIGURES/PAIR_ordinary_core_v4_draw003_q06_h80_BI_B_WALL_06CM_d040_probe_s7406.png"
+    },
+    {
+      "control": "ordinary_core_v4_draw004_q06_h80_BI_B_WALL_NOWALL_d040_reference_right_s7408",
+      "wall": "ordinary_core_v4_draw004_q06_h80_BI_B_WALL_06CM_d040_probe_s7408",
+      "protocol": "CORE_V4_DOCK_40_Q06_HOLD80",
+      "points": [
+        {
+          "seconds_from_shared_advance": 0.5,
+          "normal_depth_LR_m": [
+            -0.07571673844478821,
+            -0.0761085148113062
+          ],
+          "wall_depth_LR_m": [
+            -0.07332510001484649,
+            -0.07486477585850204
+          ],
+          "normal_reference_LR": [
+            0.08282242899560731,
+            0.08282242899560731
+          ],
+          "wall_reference_LR": [
+            0.08272928793637634,
+            0.08272928793637634
+          ],
+          "normal_tracking_LR_rad": [
+            0.0259596835821867,
+            0.027064548805356026
+          ],
+          "wall_tracking_LR_rad": [
+            0.02584783174097538,
+            0.02710076794028282
+          ],
+          "normal_effort_LR_nm": [
+            3.83537220954895,
+            4.029507637023926
+          ],
+          "wall_effort_LR_nm": [
+            3.819697380065918,
+            4.049507141113281
+          ]
+        },
+        {
+          "seconds_from_shared_advance": 1.0,
+          "normal_depth_LR_m": [
+            -0.04843818322473625,
+            -0.05000619261818495
+          ],
+          "wall_depth_LR_m": [
+            -0.04595583864673236,
+            -0.04883763882032921
+          ],
+          "normal_reference_LR": [
+            0.15869043953889503,
+            0.15869043953889503
+          ],
+          "wall_reference_LR": [
+            0.15831634749096857,
+            0.15831634749096857
+          ],
+          "normal_tracking_LR_rad": [
+            0.02858334593474865,
+            0.029568688943982124
+          ],
+          "wall_tracking_LR_rad": [
+            0.028454285115003586,
+            0.02962021343410015
+          ],
+          "normal_effort_LR_nm": [
+            4.174479007720947,
+            4.350704193115234
+          ],
+          "wall_effort_LR_nm": [
+            4.162677764892578,
+            4.383301734924316
+          ]
+        },
+        {
+          "seconds_from_shared_advance": 2.0,
+          "normal_depth_LR_m": [
+            0.0035918251465549833,
+            -0.002569552659404284
+          ],
+          "wall_depth_LR_m": [
+            0.007520262488158069,
+            -0.000596941399636286
+          ],
+          "normal_reference_LR": [
+            0.30717612937090344,
+            0.30717612937090344
+          ],
+          "wall_reference_LR": [
+            0.3062897397197542,
+            0.3062897397197542
+          ],
+          "normal_tracking_LR_rad": [
+            0.032471202313899994,
+            0.029530400410294533
+          ],
+          "wall_tracking_LR_rad": [
+            0.03261063992977142,
+            0.03209242597222328
+          ],
+          "normal_effort_LR_nm": [
+            4.894497394561768,
+            4.96033239364624
+          ],
+          "wall_effort_LR_nm": [
+            4.9252777099609375,
+            5.082228660583496
+          ]
+        },
+        {
+          "seconds_from_shared_advance": 3.0,
+          "normal_depth_LR_m": [
+            0.0535189156854623,
+            0.04100148992049224
+          ],
+          "wall_depth_LR_m": [
+            0.04044485144697996,
+            0.017603745160416073
+          ],
+          "normal_reference_LR": [
+            0.45270955915068384,
+            0.45270955915068384
+          ],
+          "wall_reference_LR": [
+            0.46014039364622455,
+            0.46014039364622455
+          ],
+          "normal_tracking_LR_rad": [
+            0.025926534086465836,
+            0.03695071488618851
+          ],
+          "wall_tracking_LR_rad": [
+            0.03379833698272705,
+            0.05859552323818207
+          ],
+          "normal_effort_LR_nm": [
+            5.219369888305664,
+            5.732662677764893
+          ],
+          "wall_effort_LR_nm": [
+            6.527182579040527,
+            5.89707612991333
+          ]
+        },
+        {
+          "seconds_from_shared_advance": 4.0,
+          "normal_depth_LR_m": [
+            0.08717102284250877,
+            0.06867592744909823
+          ],
+          "wall_depth_LR_m": [
+            0.039792410388437505,
+            0.0032947746573689374
+          ],
+          "normal_reference_LR": [
+            0.6155661575132966,
+            0.6155661575132966
+          ],
+          "wall_reference_LR": [
+            0.5559795356495936,
+            0.5459217608484762
+          ],
+          "normal_tracking_LR_rad": [
+            0.03136882930994034,
+            0.04332062229514122
+          ],
+          "wall_tracking_LR_rad": [
+            0.05384412407875061,
+            0.042325668036937714
+          ],
+          "normal_effort_LR_nm": [
+            5.581432342529297,
+            6.324825763702393
+          ],
+          "wall_effort_LR_nm": [
+            5.057272911071777,
+            6.245828151702881
+          ]
+        }
+      ],
+      "matching_rule": "Initial fixed-tip gaps plus1cm/degree pelvis yaw distance, no labels/predictions/outcomes; reference episodes supply only their same registered pre-cutoff probe.",
+      "initial_gap_differences_LR_m": [
+        0.0023156179201130334,
+        0.00147137687730714
+      ],
+      "initial_yaw_difference_deg": 0.5897200020717327,
+      "comparable_initial_state_2cm_2deg": true,
+      "interpretation": "Single paired development trial, descriptive only. Actual references may diverge after motor HOLD; not a causal effect estimate or complete traversability supervision.",
+      "figure_path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/CORE_V4_FIGURES/PAIR_ordinary_core_v4_draw004_q06_h80_BI_B_WALL_06CM_d040_probe_s7408.png"
+    },
+    {
+      "control": "ordinary_core_v4_draw005_q06_h80_BI_B_WALL_NOWALL_d040_reference_right_s7410",
+      "wall": "ordinary_core_v4_draw005_q06_h80_BI_B_WALL_06CM_d040_probe_s7410",
+      "protocol": "CORE_V4_DOCK_40_Q06_HOLD80",
+      "points": [
+        {
+          "seconds_from_shared_advance": 0.5,
+          "normal_depth_LR_m": [
+            -0.06330821829708799,
+            -0.06606970769489706
+          ],
+          "wall_depth_LR_m": [
+            -0.061850440550952235,
+            -0.06292144480786133
+          ],
+          "normal_reference_LR": [
+            0.08301538372240695,
+            0.08301538372240695
+          ],
+          "wall_reference_LR": [
+            0.08282117474569267,
+            0.08282117474569267
+          ],
+          "normal_tracking_LR_rad": [
+            0.025955718010663986,
+            0.02702401578426361
+          ],
+          "wall_tracking_LR_rad": [
+            0.025827884674072266,
+            0.02712688408792019
+          ],
+          "normal_effort_LR_nm": [
+            3.838056802749634,
+            4.033255577087402
+          ],
+          "wall_effort_LR_nm": [
+            3.818906545639038,
+            4.047131061553955
+          ]
+        },
+        {
+          "seconds_from_shared_advance": 1.0,
+          "normal_depth_LR_m": [
+            -0.03569322058300739,
+            -0.03965593476713147
+          ],
+          "wall_depth_LR_m": [
+            -0.034463672032427506,
+            -0.03678419709028735
+          ],
+          "normal_reference_LR": [
+            0.1591695880664798,
+            0.1591695880664798
+          ],
+          "wall_reference_LR": [
+            0.15868193424235527,
+            0.15868193424235527
+          ],
+          "normal_tracking_LR_rad": [
+            0.028570957481861115,
+            0.029540477320551872
+          ],
+          "wall_tracking_LR_rad": [
+            0.028432605788111687,
+            0.029702721163630486
+          ],
+          "normal_effort_LR_nm": [
+            4.186829090118408,
+            4.370820045471191
+          ],
+          "wall_effort_LR_nm": [
+            4.168125629425049,
+            4.378947734832764
+          ]
+        },
+        {
+          "seconds_from_shared_advance": 2.0,
+          "normal_depth_LR_m": [
+            0.017219177876761416,
+            0.008541207063707201
+          ],
+          "wall_depth_LR_m": [
+            0.018613270766824064,
+            0.011304927785562247
+          ],
+          "normal_reference_LR": [
+            0.3060351886142861,
+            0.3060351886142861
+          ],
+          "wall_reference_LR": [
+            0.30702014919619486,
+            0.30702014919619486
+          ],
+          "normal_tracking_LR_rad": [
+            0.02884814329445362,
+            0.029021918773651123
+          ],
+          "wall_tracking_LR_rad": [
+            0.02909565158188343,
+            0.028488997370004654
+          ],
+          "normal_effort_LR_nm": [
+            4.784095287322998,
+            4.948719024658203
+          ],
+          "wall_effort_LR_nm": [
+            4.944262981414795,
+            4.982310771942139
+          ]
+        },
+        {
+          "seconds_from_shared_advance": 3.0,
+          "normal_depth_LR_m": [
+            0.07084463033123445,
+            0.05120011472962549
+          ],
+          "wall_depth_LR_m": [
+            0.05497334115935493,
+            0.01992916129319
+          ],
+          "normal_reference_LR": [
+            0.4493320815922559,
+            0.4493320815922559
+          ],
+          "wall_reference_LR": [
+            0.45584806043827425,
+            0.45584806043827425
+          ],
+          "normal_tracking_LR_rad": [
+            0.026710372418165207,
+            0.03847961872816086
+          ],
+          "wall_tracking_LR_rad": [
+            0.0764588862657547,
+            0.043889764696359634
+          ],
+          "normal_effort_LR_nm": [
+            5.2681708335876465,
+            5.594618797302246
+          ],
+          "wall_effort_LR_nm": [
+            6.080477237701416,
+            7.163880825042725
+          ]
+        }
+      ],
+      "matching_rule": "Initial fixed-tip gaps plus1cm/degree pelvis yaw distance, no labels/predictions/outcomes; reference episodes supply only their same registered pre-cutoff probe.",
+      "initial_gap_differences_LR_m": [
+        0.0015323258574738707,
+        0.003278514878926053
+      ],
+      "initial_yaw_difference_deg": 0.13273188392323676,
+      "comparable_initial_state_2cm_2deg": true,
+      "interpretation": "Single paired development trial, descriptive only. Actual references may diverge after motor HOLD; not a causal effect estimate or complete traversability supervision.",
+      "figure_path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/CORE_V4_FIGURES/PAIR_ordinary_core_v4_draw005_q06_h80_BI_B_WALL_06CM_d040_probe_s7410.png"
     }
   ],
   "preserved_200hz_source": true,

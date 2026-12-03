@@ -1,12 +1,12 @@
 {
   "base_commit": "ce41405b929a55c2f0276c7cc092dc80de69f50f",
-  "scope": "Current source bytes after result/report corrections; historical native executions retain their immutable manifests and archived source closures. This signature does not rewrite past run hashes.",
+  "scope": "Current Core V4 source bytes, including read-only training audit and frozen Validation inference. Historical native executions, training snapshots and evaluator outputs retain their own immutable source closures; this signature does not rewrite past hashes.",
   "sources": {
     "scripts/round4070_g/run_sim5090_core_v4.py": "21a10402dddf059156b66a37bd9c2488b55261e92aea203548ae42980b281ab3",
     "scripts/round4070_g/continue_sim5090_core_v4.py": "86c78f3ef659bf0f3760d171b2de6b62d4334896ae9a2fc5e6cfe3d03cf48251",
     "scripts/round4070_g/analyze_sim5090_core_v4.py": "784ed1c03ffb7fb0943d72ad626b248f4fb49d46cd2a1bf423eb8084cad74103",
     "scripts/round4070_g/render_sim5090_core_v4.py": "e4a6f3b371a6a7c74483f089d4cce0a015d6efef319e18fdbc46e74f3916b5a0",
-    "scripts/round4070_g/report_sim5090_core_v4.py": "6295436d091b71c6e713a696e5ac24bcf199ed7b2611d3263ef6f3dbef06234d",
+    "scripts/round4070_g/report_sim5090_core_v4.py": "60fd4bc7abc3f1cbcc607c2b8875c39f9d1f321334d3f548fee989ecd6026156",
     "scripts/round4070_g/sim5090_core_v4_dataset.py": "6881dfe2603ebcab27bea453026267697c2b04bede4f95b4025a01ddeef9f74e",
     "scripts/round4070_g/sim5090_core_v4_models.py": "e0620494d0a1eab03aec57437c07d21a6b84b0301326309df22ad599b02a3f78",
     "scripts/round4070_g/train_sim5090_core_v4.py": "8440102d2f833628bd69333d7fcb6447956be8d26e3ddf8056bc7287933619b7",
@@ -14,7 +14,10 @@
     "scripts/round4070_g/render_sim5090_falcon_skills.py": "2531192e9b1a3708b80a604871139770940824e7d57b39693a387c9d226a2a0a",
     "scripts/round4070_g/resume_sim5090_core_aligned_research.py": "153c1efe2e09ce9e3b8d30c1885d884d64479aed32da509e74d68ade83f46682",
     "tests/test_sim5090_core_v4.py": "1e02666bc588a0f12558eb4040d45355583606b00d4d14607981336082db547a",
-    "tests/test_sim5090_core_v4_response_budget.py": "e5a4c9b77b929b4e423786a39997ac97b85ff29c331583f59420ee58b5eec45d"
+    "tests/test_sim5090_core_v4_response_budget.py": "e5a4c9b77b929b4e423786a39997ac97b85ff29c331583f59420ee58b5eec45d",
+    "scripts/round4070_g/evaluate_sim5090_core_v4_frozen.py": "0b5abfb10a9ac19cac84f4069f849d74d4a897d5012680311a52ea1f46cdff00",
+    "scripts/round4070_g/summarize_sim5090_core_v4_training.py": "dad0213a4b6e19b4f7e34a01756a4f2ceb65d1af070c2fa53c08d80a3e3904e0",
+    "scripts/round4070_g/summarize_sim5090_core_v4_validation.py": "1a62235449ab1870f00278380c4cf44063ecff5d179c6cf60483b7aec77353fd"
   },
   "local_implementation_commit": "00466ce"
 }
