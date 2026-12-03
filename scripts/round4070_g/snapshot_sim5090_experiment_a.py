@@ -17,7 +17,7 @@ def main(service='sim5090-experiment-a-roll-r5-localfix.service'):
     support={label:len({cat[r['id']]['physical_config_id']for r in valid if r['label']==code})for label,code in [('P',1),('B',0)]}
     _,manifest_path,results_path,manifest,fits=training_identity()
     code=[p for p in(ROOT/'scripts/round4070_g').glob('*experiment_a*.py')]
-    code +=[ROOT/'scripts/round4070_g'/s for s in ('sim5090_core_probe.py','sim5090_core_v4_dataset.py','sim5090_core_v4_online.py','run_sim5090_core_v4_online.py','render_sim5090_falcon_skills.py','sim5090_passage_video_overlay.py')]
+    code +=[ROOT/'scripts/round4070_g'/s for s in ('sim5090_core_probe.py','sim5090_core_v4_dataset.py','sim5090_core_v4_online.py','run_sim5090_core_v4_online.py','render_sim5090_falcon_skills.py','sim5090_passage_video_overlay.py','sim5090_standing_probe.py','sim5090_expa_robust_plane.py')]
     stamp=queue.now()
     status=subprocess.check_output(['systemctl','--user','show',service,'--property=ActiveState,SubState,MainPID'],text=True)
     videos=read(R/'VIDEO_INDEX.json')if(R/'VIDEO_INDEX.json').exists()else dict(videos=[])

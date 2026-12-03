@@ -6,12 +6,33 @@ from sim5090_experiment_a_geometry import center_plane_map
 
 
 class ExperimentATests(unittest.TestCase):
+    def test_fragmented_surface_fit_rejects_background_and_floor(self):
+        from sim5090_expa_robust_plane import visible_plane
+        # Optical Z -> robot X, optical X/Y -> robot Y/Z.
+        tr=np.eye(4);tr[:3,:3]=[[0,0,1],[1,0,0],[0,1,0]]
+        depth=np.full((80,100),.5);depth[::5,:]=4.
+        k=np.array([[100.,0,50],[0,100.,40],[0,0,1.]])
+        fit=visible_plane(depth,k,tr,np.ones(depth.shape,dtype=bool))
+        self.assertIsNotNone(fit)
+        self.assertAlmostEqual(fit['point'][0],.5)
+        self.assertFalse(fit['truth_used'])
+        depth[:55,:]=4.
+        # A tiny foreground patch is not allowed to stand for the whole target.
+        depth[55:,:]=.5
+        fit=visible_plane(depth,k,tr,np.ones(depth.shape,dtype=bool))
+        self.assertIsNotNone(fit)
+        self.assertAlmostEqual(fit['point'][0],4.)
+
     def test_local_visual_prerequisite_does_not_reclassify_zero_step_faults(self):
         from run_sim5090_core_v4_experiment_a import local_prerequisite_faults
         items=[dict(id='pvc',scene_id='PVC'),dict(id='mesh',scene_id='MESH')]
         cp=dict(completed=[dict(id='pvc',technical_error='CORE_ALIGNMENT_NO_VISIBLE_PLANE',native_physics_steps=2804),
                            dict(id='mesh',technical_error='CORE_ALIGNMENT_NO_VISIBLE_PLANE',native_physics_steps=0)])
         self.assertEqual([f['scene_id']for f in local_prerequisite_faults(cp,items)],['PVC'])
+        # A genuinely revised initialization adapter is not the unchanged
+        # failed prerequisite; retain its separate circuit identity.
+        items[0]['initialization_adapter']='REPAIRED_ADAPTER'
+        self.assertEqual(local_prerequisite_faults(cp,items)[0]['initialization_adapter'],'REPAIRED_ADAPTER')
 
     def test_initial_matched_walls_do_not_invent_independent_outer_families(self):
         from report_sim5090_experiment_a import analysis_family

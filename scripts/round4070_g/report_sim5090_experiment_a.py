@@ -117,6 +117,7 @@ def report():
     for item in cat:
         run=Path(item['run']);p=run/'ordinary_skill_result.json'
         row={k:item[k]for k in('id','scene_id','scene_family','physical_config_id','physical_family','split','method','role')}
+        row['initialization_adapter']=item.get('initialization_adapter','LEGACY_SVD')
         row['analysis_outer_family']=analysis_family(item)
         row.update(status='NOT_RUN',label='U',decision=None,decision_source=None,decision_time_s=None,execution_success=False)
         row.update(t_first_contact_proxy=None,first_contact_proxy_status='NO_CERTIFIED_FIRST_CONTACT_TIME',
@@ -162,6 +163,7 @@ def report():
         episodes.append(dict(episode_id=item['id'],split=item['split'],physical_config_id=item['physical_config_id'],
             physical_family=analysis_family(item),original_catalog_family=item['physical_family'],scene_id=item['scene_id'],label=proof['label'],history=proof['history'],
             label_evidence={k:v for k,v in proof.items()if k!='history'},protocol_revision=REV,
+            initialization_adapter=item.get('initialization_adapter','LEGACY_SVD'),
             role='independent_reference_full_budget',formal_eligible=False))
         if proof.get('free_response')is True:episodes[-1]['is_free_response']=True
     write(A/'COHORT_DEVELOPMENT.json',dict(schema='EXPERIMENT_A_CAUSAL_REFERENCE_COHORT_V1',protocol_versions=[REV],

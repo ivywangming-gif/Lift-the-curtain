@@ -102,7 +102,10 @@ class StandingProbeSkills(FoundationContactSkills):
         row['phase']=self.phase
         write(self.args.run_root/'rgbd_validation_progress.json',dict(record_count=len(self.visual_records),latest=row))
     def observe_surface(self,depth,k,extrinsic,mask):
-        from sim5090_standing_surface import visible_plane
+        if self.protocol.get('core_visible_plane_adapter')=='ONBOARD_MASK_DEPTH_FRONTAL_CONSENSUS_V1':
+            from sim5090_expa_robust_plane import visible_plane
+        else:
+            from sim5090_standing_surface import visible_plane
         self.frontal_observation=visible_plane(depth,k,extrinsic,mask)
         if self.frontal_observation is not None:
             point=self.frontal_observation['point'];normal=self.frontal_observation['normal']

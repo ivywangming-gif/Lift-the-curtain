@@ -30,18 +30,19 @@ def render_evidence(kind):
     write(A/('CONTINUATION_VIDEO_'+kind+'.json'),result)
 
 
-def isolated():
+def isolated(adapter='LEGACY_SVD'):
     cp=read(BASE/'ORDINARY_SKILLS_CHECKPOINT.json');done={r['id']:r for r in cp['completed']}
     cat=read(A/'CATALOG.json')['jobs'];faults={}
     for item in cat:
         if item['protocol_revision']!=REV:continue
+        if item.get('initialization_adapter','LEGACY_SVD')!=adapter:continue
         row=done.get(item['id'],{})
         if row.get('status')not in('TECHNICAL_FAILURE','PHYSICAL_PROTECTION_STOP','TASK_INCOMPLETE','PREFLIGHT_FAILED'):continue
         key=(item['scene_id'],str(row.get('reason')))
         faults.setdefault(key,[]).append(item['id'])
     blocked={s for(s,r),ids in faults.items()if len(ids)>=2}
-    blocked.update(f['scene_id']for f in local_prerequisite_faults(cp,[i for i in cat if i['protocol_revision']==REV]))
-    write(A/'LOCAL_BRANCH_ISOLATION.json',dict(rows=[dict(scene_id=s,reason=r,ids=ids,
+    blocked.update(f['scene_id']for f in local_prerequisite_faults(cp,[i for i in cat if i['protocol_revision']==REV])if f['initialization_adapter']==adapter)
+    write(A/'LOCAL_BRANCH_ISOLATION.json',dict(initialization_adapter=adapter,rows=[dict(scene_id=s,reason=r,ids=ids,
         isolated=len(ids)>=2 or r in LOCAL_VISUAL_PREREQUISITES)for(s,r),ids in faults.items()],old_records_preserved=True))
     return blocked
 
@@ -69,15 +70,17 @@ def method_panel():
         # A shortened independent label check never shortens the methods'
         # common maximum budget. Clone its original full-budget registration.
         source=next((i for i in full_captures if i['physical_config_id']==item['physical_config_id']
-                    and i['physical_family']==item['physical_family']and i['seed']==item['seed']),None)
+                    and i['physical_family']==item['physical_family']and i['seed']==item['seed']
+                    and i.get('initialization_adapter')==item.get('initialization_adapter')),None)
         if source is not None:selected.setdefault(item['scene_family'],source)
     cp=read(BASE/'ORDINARY_SKILLS_CHECKPOINT.json');jobs={j['id']:j for j in cp['manifest_jobs']}
     for method in METHODS:
         for family,item in selected.items():
-            if item['scene_id']in isolated():continue
+            if item['scene_id']in isolated(item.get('initialization_adapter','LEGACY_SVD')):continue
             existing=read(A/'CATALOG.json')['jobs']
             if any(i['role']=='online'and i.get('method')==method and i['physical_config_id']==item['physical_config_id']
-                   and i['seed']==item['seed']and i['protocol_revision']==REV for i in existing):continue
+                   and i['seed']==item['seed']and i['protocol_revision']==REV
+                   and i.get('initialization_adapter')==item.get('initialization_adapter')for i in existing):continue
             from run_sim5090_core_v4_online import controller_spec,training_identity
             job=copy.deepcopy(jobs[item['id']]);new=copy.deepcopy(item)
             task=item['id']+'_compare_'+method.lower().replace('-','_')
@@ -122,6 +125,15 @@ def bounded_reference_checks():
         execute('a1r5_bounded1s_'+family,[(job,item)])
 
 
+def repaired_proxy_checks():
+    adapter='ONBOARD_MASK_DEPTH_FRONTAL_CONSENSUS_V1'
+    for family,sid,mass in SCENES:
+        if family not in('S7','S8'):continue
+        if sid in isolated(adapter):continue
+        state('RUNNING_VERSIONED_FRAGMENTED_MASK_RGBD_REPAIR',scene=family,adapter=adapter)
+        execute('a1r5_consensus_v1_'+family,[pair(family,sid,mass,method,adapter=adapter)for method in('REFERENCE','R2')])
+
+
 def free_response_controls():
     for k,x in enumerate((1.35,1.50)):
         outer=dict(family=f'expa_free_response_{k}',split='train',width_m=1.4,damping=.055,static_friction=.48)
@@ -156,6 +168,8 @@ def train_if_supported():
 
 
 def expand():
+    if (A/'SOURCE_ADAPTER_BOUNDARY_PENDING.json').exists():
+        state('SOURCE_ADAPTER_REPAIR_AT_COMPLETED_PANEL_BOUNDARY');return
     prior=read(A/'CHECKPOINT.json')
     if prior['status']!='A1_INITIAL_NINE_FAMILY_PANEL_FINISHED':
         state('DEPENDENCY_NOT_MET_INITIAL_PANEL',actual_state=prior);return
@@ -169,6 +183,7 @@ def expand():
     cpu('evaluate_sim5090_experiment_a_prefixes.py')
     cpu('summarize_sim5090_experiment_a_prefixes.py')
     bounded_reference_checks()
+    repaired_proxy_checks()
     method_panel()
     free_response_controls()
     # Diverse Train/Validation references, no frozen Test/Confirmation tasks.
@@ -186,10 +201,11 @@ def expand():
     for family,sid,mass in SCENES:
         if family not in('S3','S7','S8','S9'):continue
         for k,width in enumerate((1.26,1.38,1.52)):
-            if sid in isolated():break
+            adapter='ONBOARD_MASK_DEPTH_FRONTAL_CONSENSUS_V1'if family in('S7','S8')else None
+            if sid in isolated(adapter or'LEGACY_SVD'):break
             outer=dict(family=f'expa_{family}_extra{k:02d}',split='train'if k<2 else'validation',width_m=width,damping=.05+k*.005,static_friction=.44+k*.04)
             for repeat in range(2):
-                execute(f'a2r5_{family}_extra{k}_repeat{repeat}',[pair(family,sid,mass,'REFERENCE',7700+2*k+repeat,outer)])
+                execute(f'a2r5_{family}_extra{k}_repeat{repeat}',[pair(family,sid,mass,'REFERENCE',7700+2*k+repeat,outer,adapter=adapter)])
     report();train_if_supported();method_panel();cpu('evaluate_sim5090_experiment_a_prefixes.py')
     cpu('summarize_sim5090_experiment_a_prefixes.py');cpu('plot_sim5090_experiment_a.py')
     state('IMPLEMENTED_DEVELOPMENT_QUEUE_DISPOSED_RESEARCH_NOT_COMPLETE',next='Inspect actual P/B support, technical failures and own-protocol five-seed fits; freeze episode-level Calibration before A2 early P and independent Test',test_confirmation_still_reserved=True,A2_early_P_implemented=False,R3_value_training_completed=False)

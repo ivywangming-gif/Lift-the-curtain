@@ -23,7 +23,8 @@ LOCAL_VISUAL_PREREQUISITES={'CORE_ALIGNMENT_NO_VISIBLE_PLANE','CORE_FAR_RGBD_MAP
 def local_prerequisite_faults(cp,items):
     """A missing visible plane after real stepping isolates its scene, not Kit."""
     by_id={i['id']:i for i in items}
-    return [dict(scene_id=by_id[r['id']]['scene_id'],task=r['id'],reason=r.get('technical_error')or r.get('reason'))
+    return [dict(scene_id=by_id[r['id']]['scene_id'],task=r['id'],reason=r.get('technical_error')or r.get('reason'),
+                 initialization_adapter=by_id[r['id']].get('initialization_adapter','LEGACY_SVD'))
             for r in cp['completed'] if r['id']in by_id
             and (r.get('technical_error')or r.get('reason'))in LOCAL_VISUAL_PREREQUISITES
             and r.get('native_physics_steps',0)>1]
@@ -38,10 +39,10 @@ def isolate_unstarted_visual_dependents():
         if not faults:return
         if cp.get('worker_pid')or cp.get('current_job'):
             raise RuntimeError('LOCAL_ISOLATION_REQUIRES_IDLE_TASK_BOUNDARY')
-        blocked={f['scene_id']for f in faults};done={r['id']for r in cp['completed']}
+        blocked={(f['scene_id'],f['initialization_adapter'])for f in faults};done={r['id']for r in cp['completed']}
         for item in items:
             task=item['id']
-            if task in done or item['scene_id']not in blocked:continue
+            if task in done or (item['scene_id'],item.get('initialization_adapter','LEGACY_SVD'))not in blocked:continue
             if any(a['id']==task for a in cp.get('attempts',[]))or Path(item['run']).exists():
                 raise RuntimeError('PRESERVE_UNDISPOSED_ATTEMPT_BEFORE_LOCAL_ISOLATION:'+task)
             cp['completed'].append(dict(id=task,status='CANCELLED_BEFORE_NATIVE',
@@ -52,7 +53,7 @@ def isolate_unstarted_visual_dependents():
         cp['remaining_jobs']=[j['id']for j in cp['manifest_jobs']if j['id']not in disposed]
         write(path,cp)
         write(A/'LOCAL_VISUAL_PREREQUISITE_ISOLATION.json',dict(utc=queue.now(),faults=faults,
-              isolated_scene_ids=sorted(blocked),preserve_prior_common_stop=True,
+              isolated_scene_adapters=sorted(blocked),preserve_prior_common_stop=True,
               policy='Scene-local after actual stepping; zero-step, shared imports and resource faults still stop executor'))
 
 def immutable(p,d):
@@ -75,11 +76,12 @@ def plan():
     return d
 
 
-def pair(family,sid,mass,method='REFERENCE',seed=7550,outer=None):
+def pair(family,sid,mass,method='REFERENCE',seed=7550,outer=None,adapter=None):
     outer=outer or {}
     family_id=outer.get('family','expa_panel_'+family)
     width=outer.get('width_m',1.4);split=outer.get('split','train')
     tag='expa1r5_'+family+('_'+outer['family']if outer else'')
+    if adapter:tag+='_rgbd_consensus_v1'
     is_wall=family in ('S3','S4','S5','S6')
     role='probe' if is_wall or method!='REFERENCE' else 'reference_right'
     job,item=prepare(sid,.04,mass=mass,width=width,role=role,seed=seed,split=split,tag=tag,family=family_id,quality='q06_h80')
@@ -101,6 +103,9 @@ def pair(family,sid,mass,method='REFERENCE',seed=7550,outer=None):
     s.pop('physical_config_id',None);cfgid=queue.digest(s)[:16];s['physical_config_id']=asset['physical_config_id']=cfgid
     cfg=A/'configs'/f'{family}_{cfgid}.json';immutable(cfg,asset)
     p.update(core_protocol_data_version=REV,core_rgbd_approach=False,experiment_a_controlled_alignment=True,experiment_a_fast_mode=True,experiment_a_phase='A1',core_v4_unified_reference_protocol=REFERENCE,goal_behind_visible_plane_m=3.,passage_side='center',side_then_pass=False)
+    if adapter:
+        if adapter!='ONBOARD_MASK_DEPTH_FRONTAL_CONSENSUS_V1':raise ValueError('UNREGISTERED_INITIALIZATION_ADAPTER')
+        p.update(core_visible_plane_adapter=adapter,core_initialization_revision=adapter)
     initial=A/'controlled_docked_initial_v2.json';init=read(initial)
     # Preserve the successful registered path plus its existing legal FK trim.
     offset=np.asarray(init['upper_reference'])-np.asarray(p['initial_upper_reference'])
@@ -115,6 +120,7 @@ def pair(family,sid,mass,method='REFERENCE',seed=7550,outer=None):
     pp=A/'protocols'/f'{task}.json';immutable(pp,p)
     job.update(id=task,scene_config=str(cfg),standing_protocol=str(pp),initial_pose=str(initial),cloth_stand_off_m=init['chosen_stand_off_m'],controlled_initialization=True,episode_s=150.)
     item.update(id=task,run=str(BASE/'ordinary_skills_queue'/task),protocol=str(pp),scene_config=str(cfg),physical_config_id=cfgid,physical_family=family_id,split=split,role='reference'if method=='REFERENCE'else'online',method=method,scene_family=family,protocol_revision=REV,acquisition_contract=REV,reference_protocol=REFERENCE,formal_eligible=False,physical_parameters=dict(mass_kg_m2=mass,width_m=width,damping=s['physics']['damping'],static_friction=s['physics']['static_friction']))
+    if adapter:item['initialization_adapter']=adapter
     return job,item
 
 
@@ -132,7 +138,7 @@ def execute(group,pairs):
     if mark.exists():reg=read(mark)
     else:
         for j,i in pairs:preflight(j)
-        m=queue.register([j for j,i in pairs], 'Experiment A '+group+': nine-family reference/online panel; B retract/end, P center direct 3m; no bypass/PPO; '+str(REQUEST),repair_reason='Implemented versioned Experiment A terminal semantics and evidence/fallback source accounting; all native physical protections retained.',rolling=True)
+        m=queue.register([j for j,i in pairs], 'Experiment A '+group+': nine-family reference/online panel; B retract/end, P center direct 3m; no bypass/PPO; '+str(REQUEST),repair_reason='Versioned Experiment A terminal semantics, local prerequisite circuits and independently capped reference validation. Opt-in fragmented-mask RGB-D adapter is recorded per task; old default behavior and native physical protections retained.',rolling=True)
         reg=dict(manifest=m['manifest_path'],ids=[j['id']for j,i in pairs]);catalog(pairs);immutable(mark,reg)
     while True:
         isolate_unstarted_visual_dependents()
@@ -168,12 +174,19 @@ def main(stage):
             write(A/'PREFLIGHT.json',dict(resources=queue.resources(),jobs=[j['id']for j,i in pairs],status='PREFLIGHT_OK_NO_KIT',research_complete=False));return
         # First real check of B terminal semantics, then independent positive
         # references and new online runs in all nine enabled research families.
-        initial=[pair('S6','BI_B_WALL_06CM',.252,'R2')]
-        execute('a0r5_real_blocked_smoke',initial)
-        smoke=read(Path(initial[0][1]['run'])/'experiment_a_execution.json')
+        def disposed(group):
+            marker=A/(group+'_registration.json')
+            if not marker.exists():return False
+            done={r['id']for r in read(BASE/'ORDINARY_SKILLS_CHECKPOINT.json')['completed']}
+            return set(read(marker)['ids'])<=done
+        group='a0r5_real_blocked_smoke'
+        if not disposed(group):execute(group,[pair('S6','BI_B_WALL_06CM',.252,'R2')])
+        smoke_id=read(A/(group+'_registration.json'))['ids'][0]
+        smoke=read(BASE/'ordinary_skills_queue'/smoke_id/'experiment_a_execution.json')
         if smoke['status']!='DECISION_COMPLETE_AND_RETRACTED':
             raise RuntimeError('A0_TERMINAL_SEMANTICS_NOT_YET_VERIFIED')
         for f,s,m in SCENES:
+            if disposed('a1r5_'+f):continue
             execute('a1r5_'+f,[pair(f,s,m,'REFERENCE'),pair(f,s,m,'R2')]if f!='S6'else[pair(f,s,m,'REFERENCE')])
         write(A/'CHECKPOINT.json',dict(status='A1_INITIAL_NINE_FAMILY_PANEL_FINISHED',utc=queue.now(),research_complete=False,next='Review independent references and local faults before scaling; A2 requires supported P/B Calibration and frozen models',no_automatic_test_open=True))
 
