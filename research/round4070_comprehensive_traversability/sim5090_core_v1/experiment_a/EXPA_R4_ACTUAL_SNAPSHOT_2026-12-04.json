@@ -1,6 +1,6 @@
 {
   "schema": "EXPA_R4_ACTUAL_RESEARCH_SNAPSHOT_V1",
-  "utc": "2026-12-04T15:15:36.594528+00:00",
+  "utc": "2026-12-04T15:23:57.731849+00:00",
   "request": {
     "path": "/home/ivy/.codex/attachments/6878a787-a697-4bf9-bfb8-6bcf2ff60cdd/Pasted text.txt",
     "sha256": "562a38fc24ccf37f35de9300c1bdedb600c03d7199e33f6e503f39653f978fa6"
@@ -10,12 +10,12 @@
   "current": {
     "status": "RUNNING",
     "runner_pid": 2567672,
-    "worker_pid": 2570897,
-    "current_job": "expa_r4_own_S7_Causal_TCN_8751b9ede0e732ca",
-    "native_physics_steps": 5000,
-    "heartbeat_utc": "2026-12-04T15:15:28.677572+00:00",
-    "native_invocations_used": 562,
-    "native_allocation": 563
+    "worker_pid": 2579081,
+    "current_job": "ordinary_core_v4_expa1r5_S3_expa_recovery_S3_1_registryv2_stationaryv2_q06_h80_BI_A02_RIGID_BOARD__506465d79d57a923",
+    "native_physics_steps": 3600,
+    "heartbeat_utc": "2026-12-04T15:23:57.101396+00:00",
+    "native_invocations_used": 563,
+    "native_allocation": 564
   },
   "planned_reference_and_diagnostic_tasks": 257,
   "actual_new_disposed": [
@@ -88,10 +88,20 @@
       "reason": null,
       "steps": 6088,
       "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r4_own_S5_Causal_TCN_b18b71f35b18e6a4"
+    },
+    {
+      "id": "expa_r4_own_S7_Causal_TCN_8751b9ede0e732ca",
+      "scene": "S7",
+      "role": "online",
+      "method": "Causal-TCN",
+      "status": "COMPLETED",
+      "reason": null,
+      "steps": 15692,
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r4_own_S7_Causal_TCN_8751b9ede0e732ca"
     }
   ],
   "actual_new_counts": {
-    "COMPLETED": 6,
+    "COMPLETED": 7,
     "TASK_INCOMPLETE": 1
   },
   "standalone_native_diagnostics": [
@@ -281,7 +291,6 @@
         }
       },
       "updates": 114,
-      "p50_ms": 1.0821855,
       "source_sha256": "315b0a99d18620561f50ff78d1f87541b87a83c5ee1d7b51dd2a591c4058a512"
     },
     {
@@ -329,7 +338,6 @@
         }
       },
       "updates": 29,
-      "p50_ms": 0.852436,
       "source_sha256": "4d1d027717a9788505a31354ecf457d46e62960b5c2742e99e429d38d2c62a18"
     },
     {
@@ -380,7 +388,6 @@
         }
       },
       "updates": 100,
-      "p50_ms": 1.067763,
       "source_sha256": "3832109c219b73ab5674818d81b0873069f39155b9f2f1e7b961f5dab3dfb54d"
     },
     {
@@ -428,8 +435,57 @@
         }
       },
       "updates": 22,
-      "p50_ms": 0.856486,
       "source_sha256": "7edadb3224ef2577e249406301dc82f442855f5bfb3887910a693b4c1fd5038a"
+    },
+    {
+      "id": "expa_r4_own_S7_Causal_TCN_8751b9ede0e732ca",
+      "scene": "S7",
+      "method": "Causal-TCN",
+      "status": "COMPLETED",
+      "fit": {
+        "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/training/2b68583b675b96dc5f0221144fd0e015a07f7b07b7eb7f581647d07303338f3a/Causal-TCN_seed50900_lambda0/model.pt",
+        "checkpoint_sha256": "a1ca871d93f82700e4c5975219b2ac6635cad10dea02f1bb0721b15baada5f68",
+        "training_cohort_sha256": "a440097a92645e6df334f5dcd633c861d7f47db302eb5cb7b34bb1916cca29c9",
+        "method": "Causal-TCN",
+        "seed": 50900
+      },
+      "decision": {
+        "decision": "PASSABLE",
+        "reason": "FULL_BUDGET_BINARY_DECISION",
+        "simulation_time_s": 28.92,
+        "elapsed_probe_s": 5.415000000000003,
+        "evidence": {
+          "final_budget_probability": 1.0,
+          "threshold": 0.5
+        },
+        "decision_source": "FULL_BUDGET_EVIDENCE_PASSABLE",
+        "control_timing": {
+          "decision": "PASSABLE",
+          "t_committed_decision": 28.92,
+          "t_stop_advance_command": 28.92,
+          "t_actual_advance_stopped": 28.945,
+          "t_retract_start": 28.925,
+          "t_retract_complete": 38.065,
+          "t_passage_or_bypass_complete": 78.46000000000001,
+          "world_fk_at_stop_command": [
+            [
+              0.5072445042310436,
+              0.17967430105896978,
+              0.33054376009684927
+            ],
+            [
+              0.47097123417659414,
+              -0.2447216537443381,
+              0.3352270392302561
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.0,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        }
+      },
+      "updates": 109,
+      "source_sha256": "2f2168e901682c5e43c7333ef31a695439d3dd7271694b81b769ed55e742a67b"
     }
   ],
   "new_complete_only_separate_cohorts": {
@@ -525,5 +581,34 @@
     "families": 14,
     "old_B_prefixes_preserved": true,
     "old_B_are_not_complete_safe_return_runs": true
+  },
+  "local_scoped_implementation_commit": "2105c40",
+  "reference_matrix_summary": {
+    "utc": "2026-12-04T15:22:38.175291+00:00",
+    "planned": 257,
+    "actual": 3,
+    "statuses": {
+      "COMPLETED": 2,
+      "TASK_INCOMPLETE": 1,
+      "NOT_RUN": 254
+    },
+    "research_complete": false,
+    "unexecuted_reason": "Reserved splits require a frozen comparison; locally fused configurations preserve all failed attempts"
+  },
+  "own_method_matrix_summary": {
+    "utc": "2026-12-04T15:22:12.875366+00:00",
+    "planned": 66,
+    "attempted": 5,
+    "scope_planned": 99,
+    "missing_reference_tasks": 33,
+    "completed": 5,
+    "missing_scene_reference": [
+      "S3",
+      "S4",
+      "S9"
+    ],
+    "latest_training_weights_used": true,
+    "all_failures_in_denominator": true,
+    "risk_certified": false
   }
 }

@@ -89,3 +89,9 @@ journalctl --user -u sim5090-expa-r4.service -f
 ```
 
 服务为 `sim5090-expa-r4.service`。实时状态目录：`outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/continuation_r4/`。读取 `HEARTBEAT.json`、`CHECKPOINT.json`、`TASK_MATRIX.json`，并以主队列实际 worker、progress 和原始结果为准。快照时 coordinator PID 2567672、物理 worker PID 2570897；PID 随实际任务切换。
+
+## 23:24 实际续跑更新
+
+PVC 新 checkpoint 在线试验也已 COMPLETED：Causal-TCN 在5.415 s预算末端提交PASSABLE，t=38.065 s回位完成，t=78.460 s直接通行完成。当前已完成5项新模型在线试验（普通帘、重帘、4/6cm墙、PVC），均为同一个Causal-TCN初始化，不能称为5种算法对比。主队列累计本轮处置8项（7 COMPLETED、1 TASK_INCOMPLETE），不含独立机制控制；当前已继续裸墙另一独立宽度/初值的真实参考任务。方法面板已登记66个可执行格子，目标99格中33格仍缺S3/S4/修复后S9独立参考。
+
+本地实现提交为 `2105c40`，未push。原始冻结训练cohort仍为49监督（27P/22B），新完整参考尚无可靠双类支持，因此没有重复声称新增监督规模或新cohort训练已经完成。实时PID、heartbeat和步数以同目录最新快照及outputs原始checkpoint为准。
