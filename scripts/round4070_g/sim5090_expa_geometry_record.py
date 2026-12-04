@@ -19,11 +19,13 @@ def capture(skill, event=None):
     nodes=array(skill.cloth.get_nodal_positions()[0])[0].copy()
     velocity=array(skill.cloth.get_nodal_velocities())[0].copy()
     d=skill.robot.data
+    supports=skill.bundle.support_metrics()
     skill.expa_geometry_rows.append(dict(step=np.int64(skill.elapsed),time_s=np.float64(skill.elapsed*skill.dt),
         phase=skill.phase,event=event or ('decision_committed'if committed else 'phase_change'if changed else 'interaction'),
         positions=nodes,velocities=velocity,body_pos=d.body_link_pos_w[0].cpu().numpy().copy(),
         body_quat=d.body_link_quat_w[0].cpu().numpy().copy(),
-        reference_progress=skill.core_progress.copy(),motor_hold=skill.core_frozen.copy()))
+        reference_progress=skill.core_progress.copy(),motor_hold=skill.core_frozen.copy(),
+        dynamic_support_position=np.asarray([s['position_w']for s in supports],dtype=np.float64).reshape(-1,3)))
     skill.expa_geometry_phase=skill.phase;skill.expa_geometry_decision=bool(decision)
     if len(skill.expa_geometry_rows)>=200:flush(skill)
 
@@ -43,4 +45,5 @@ def flush(skill):
         other_sampling='Initialization and actual phase changes only',
         simulated_nodal_positions=True,authored_rest_mesh_substitution=False,
         simulator_truth_for_offline_audit_only=True,model_input=False,
+        dynamic_support_paths=list(skill.bundle.dynamic_bodies),
         chunks=skill.expa_geometry_chunks))

@@ -196,8 +196,10 @@ class CoreProbeSkills(FeedbackPassageSkills):
             desired=float(np.clip(.8*error+.5*self.core_heading_integral-.15*rate,-.30,.30))
         else:desired=float(np.clip(p['yaw_kp']*error-p['yaw_rate_kd']*rate,-.15,.15))
         active=self.phase=='core_precontact_align'
-        if active and p.get('core_alignment_position_closure') and t-self.core_alignment_started<.03 and abs(error)<readiness:
+        stationary_initial=p.get('core_controlled_stationary_alignment_revision')=='EXPA_CONTROLLED_STATIONARY_ALIGNMENT_V2'
+        if active and (p.get('core_alignment_position_closure') or stationary_initial) and t-self.core_alignment_started<.03 and abs(error)<readiness:
             self.transition('core_alignment_settle','HEADING_ALREADY_READY_STOP_RECHECK_POSITION');active=False;desired=0.
+            if stationary_initial:self.core_yaw_command=0.
         if active:
             stop_then_check=p.get('core_alignment_readiness')=='STOP_THEN_WINDOW_RECHECK_V3R3'
             ready=abs(error)<readiness if stop_then_check else abs(error)<.018 and abs(rate)<.045

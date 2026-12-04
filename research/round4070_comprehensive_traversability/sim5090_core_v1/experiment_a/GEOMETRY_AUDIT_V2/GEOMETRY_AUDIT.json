@@ -1,0 +1,3514 @@
+{
+  "schema": "EXPA_ACTUAL_USD_SIMULATED_GEOMETRY_V2",
+  "source": "34d2efd27aef8e826b642d0152e9ff2046d78176e1e09bbee4c53ff370cd8516",
+  "geometries": [
+    {
+      "id": "ordinary_core_v4_expa1r5_S6_q06_h80_BI_B_WALL_06CM_d040_probe_s7550_r2",
+      "family": "expa_panel_matched_outer252",
+      "scene": "S6",
+      "method": "R2",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "ccf65c04eb7c04777b35ffde6164b396ecf0819f5cd182c628f3a092b013b03d",
+        "meters_per_unit": 1.0,
+        "collider_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+        "front_x_m": 0.7800000123679638,
+        "center_x_m": 0.800000011920929,
+        "thickness_x_m": 0.03999999910593033,
+        "world_min_m": [
+          0.7800000123679638,
+          -0.6999999843537807,
+          2.2351741790771484e-08
+        ],
+        "world_max_m": [
+          0.8200000114738941,
+          0.6999999843537807,
+          1.9999999776482582
+        ],
+        "world_matrix_row_convention": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            35.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0
+          ],
+          [
+            0.800000011920929,
+            0.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "linear_offdiagonal_max": 0.0,
+        "type": "Cube",
+        "cube_size": 0.04,
+        "collision_enabled": true,
+        "authored_contact_offset": 0.004999999888241291,
+        "authored_rest_offset": 0.0,
+        "same_render_collision_prim": true,
+        "parent_paths": [
+          "/World/Bimanual/RigidBarrier/geometry",
+          "/World/Bimanual/RigidBarrier"
+        ],
+        "caveat": "Axis-normal separation exact for this unrotated authored cube; hand envelopes are not cooked-hull contact certificates"
+      },
+      "reference_gap_m": 0.06,
+      "source_scene_sha256": "e0be99e4f45284d626b2e4ee5c4cb36e2bfcc9a2ad0a79b0c82af09a5ab820a7",
+      "actual_front_gap_m": 0.06000001236796382,
+      "probe_start_s": 23.505,
+      "decision": {
+        "decision": "BLOCKED",
+        "reason": "EARLY_BLOCKED_THRESHOLD",
+        "simulation_time_s": 25.105,
+        "elapsed_probe_s": 1.6000000000000014,
+        "evidence": null,
+        "decision_source": "EARLY_EVIDENCE_BLOCKED",
+        "control_timing": {
+          "decision": "BLOCKED",
+          "t_committed_decision": 25.105,
+          "t_stop_advance_command": 25.12,
+          "t_actual_advance_stopped": 25.165,
+          "t_retract_start": 25.125,
+          "t_retract_complete": 31.505,
+          "t_passage_or_bypass_complete": null,
+          "world_fk_at_stop_command": [
+            [
+              0.3688627444563263,
+              0.18664516169156317,
+              0.3490658819877738
+            ],
+            [
+              0.3764293627058384,
+              -0.2018538467663481,
+              0.34254743802430887
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.0026994212997023858,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        }
+      },
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S1_q06_h80_BI_B_WALL_NOWALL_d040_reference_right_s7550_reference",
+      "family": "expa_panel_matched_outer252",
+      "scene": "S1",
+      "method": "REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "21e9dcfe9ed97ebe9bf5b1563a204e52ec720dd9b5b93c0b6a6b16d97cec3650",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "reference_gap_m": null,
+      "source_scene_sha256": "446fba7db2e40de34739dcdfbc62f1d4e8f17a4933cdfa2db7428c50b007421d",
+      "probe_start_s": 23.505,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S1_q06_h80_BI_B_WALL_NOWALL_d040_probe_s7550_r2",
+      "family": "expa_panel_matched_outer252",
+      "scene": "S1",
+      "method": "R2",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "21e9dcfe9ed97ebe9bf5b1563a204e52ec720dd9b5b93c0b6a6b16d97cec3650",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "reference_gap_m": null,
+      "source_scene_sha256": "446fba7db2e40de34739dcdfbc62f1d4e8f17a4933cdfa2db7428c50b007421d",
+      "probe_start_s": 23.505,
+      "decision": {
+        "decision": "PASSABLE",
+        "reason": "FULL_BUDGET_BINARY_DECISION",
+        "simulation_time_s": 29.060000000000002,
+        "elapsed_probe_s": 5.555000000000003,
+        "evidence": {
+          "final_budget_probability": 0.9998438358306885,
+          "threshold": 0.5
+        },
+        "decision_source": "FULL_BUDGET_EVIDENCE_PASSABLE",
+        "control_timing": {
+          "decision": "PASSABLE",
+          "t_committed_decision": 29.060000000000002,
+          "t_stop_advance_command": 29.060000000000002,
+          "t_actual_advance_stopped": 29.085,
+          "t_retract_start": 29.065,
+          "t_retract_complete": 38.285000000000004,
+          "t_passage_or_bypass_complete": 61.24,
+          "world_fk_at_stop_command": [
+            [
+              0.5108990771631458,
+              0.18362145104303143,
+              0.33413057917835187
+            ],
+            [
+              0.4791462818246629,
+              -0.24459542073068002,
+              0.33873489037037513
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.0,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        }
+      },
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S4_q06_h80_BI_B_WALL_02CM_d040_probe_s7550_reference",
+      "family": "expa_panel_matched_outer252",
+      "scene": "S4",
+      "method": "REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "d8b2358f9c8c20369e21e855eccb68001fd48a57bb7d476d6046b2ba48faff2e",
+        "meters_per_unit": 1.0,
+        "collider_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+        "front_x_m": 0.7399999909102917,
+        "center_x_m": 0.7599999904632568,
+        "thickness_x_m": 0.03999999910593033,
+        "world_min_m": [
+          0.7399999909102917,
+          -0.6999999843537807,
+          2.2351741790771484e-08
+        ],
+        "world_max_m": [
+          0.779999990016222,
+          0.6999999843537807,
+          1.9999999776482582
+        ],
+        "world_matrix_row_convention": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            35.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0
+          ],
+          [
+            0.7599999904632568,
+            0.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "linear_offdiagonal_max": 0.0,
+        "type": "Cube",
+        "cube_size": 0.04,
+        "collision_enabled": true,
+        "authored_contact_offset": 0.004999999888241291,
+        "authored_rest_offset": 0.0,
+        "same_render_collision_prim": true,
+        "parent_paths": [
+          "/World/Bimanual/RigidBarrier/geometry",
+          "/World/Bimanual/RigidBarrier"
+        ],
+        "caveat": "Axis-normal separation exact for this unrotated authored cube; hand envelopes are not cooked-hull contact certificates"
+      },
+      "reference_gap_m": 0.02,
+      "source_scene_sha256": "08eca6e7d64ff461fcfaea1e50222a8ed680b5994d6ddb7fda085d7f61f300cb",
+      "actual_front_gap_m": 0.0199999909102917,
+      "probe_start_s": 23.505,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S4_q06_h80_BI_B_WALL_02CM_d040_probe_s7550_r2",
+      "family": "expa_panel_matched_outer252",
+      "scene": "S4",
+      "method": "R2",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "d8b2358f9c8c20369e21e855eccb68001fd48a57bb7d476d6046b2ba48faff2e",
+        "meters_per_unit": 1.0,
+        "collider_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+        "front_x_m": 0.7399999909102917,
+        "center_x_m": 0.7599999904632568,
+        "thickness_x_m": 0.03999999910593033,
+        "world_min_m": [
+          0.7399999909102917,
+          -0.6999999843537807,
+          2.2351741790771484e-08
+        ],
+        "world_max_m": [
+          0.779999990016222,
+          0.6999999843537807,
+          1.9999999776482582
+        ],
+        "world_matrix_row_convention": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            35.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0
+          ],
+          [
+            0.7599999904632568,
+            0.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "linear_offdiagonal_max": 0.0,
+        "type": "Cube",
+        "cube_size": 0.04,
+        "collision_enabled": true,
+        "authored_contact_offset": 0.004999999888241291,
+        "authored_rest_offset": 0.0,
+        "same_render_collision_prim": true,
+        "parent_paths": [
+          "/World/Bimanual/RigidBarrier/geometry",
+          "/World/Bimanual/RigidBarrier"
+        ],
+        "caveat": "Axis-normal separation exact for this unrotated authored cube; hand envelopes are not cooked-hull contact certificates"
+      },
+      "reference_gap_m": 0.02,
+      "source_scene_sha256": "08eca6e7d64ff461fcfaea1e50222a8ed680b5994d6ddb7fda085d7f61f300cb",
+      "actual_front_gap_m": 0.0199999909102917,
+      "probe_start_s": 23.505,
+      "decision": {
+        "decision": "BLOCKED",
+        "reason": "EARLY_BLOCKED_THRESHOLD",
+        "simulation_time_s": 24.555,
+        "elapsed_probe_s": 1.0500000000000007,
+        "evidence": null,
+        "decision_source": "EARLY_EVIDENCE_BLOCKED",
+        "control_timing": {
+          "decision": "BLOCKED",
+          "t_committed_decision": 24.555,
+          "t_stop_advance_command": 24.560000000000002,
+          "t_actual_advance_stopped": 24.73,
+          "t_retract_start": 24.565,
+          "t_retract_complete": 29.845,
+          "t_passage_or_bypass_complete": null,
+          "world_fk_at_stop_command": [
+            [
+              0.32850568148039394,
+              0.19083213377978733,
+              0.35136671940009134
+            ],
+            [
+              0.34517499456065526,
+              -0.20027826807824187,
+              0.3427267424326811
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.012064285169192461,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        }
+      },
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S5_q06_h80_BI_B_WALL_04CM_d040_probe_s7550_reference",
+      "family": "expa_panel_matched_outer252",
+      "scene": "S5",
+      "method": "REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "760d9213a538f73edb133ebb06f9d8df058a4a8b9447181b90bebe5b69f9f741",
+        "meters_per_unit": 1.0,
+        "collider_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+        "front_x_m": 0.7599999718368053,
+        "center_x_m": 0.7799999713897705,
+        "thickness_x_m": 0.03999999910593033,
+        "world_min_m": [
+          0.7599999718368053,
+          -0.6999999843537807,
+          2.2351741790771484e-08
+        ],
+        "world_max_m": [
+          0.7999999709427357,
+          0.6999999843537807,
+          1.9999999776482582
+        ],
+        "world_matrix_row_convention": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            35.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0
+          ],
+          [
+            0.7799999713897705,
+            0.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "linear_offdiagonal_max": 0.0,
+        "type": "Cube",
+        "cube_size": 0.04,
+        "collision_enabled": true,
+        "authored_contact_offset": 0.004999999888241291,
+        "authored_rest_offset": 0.0,
+        "same_render_collision_prim": true,
+        "parent_paths": [
+          "/World/Bimanual/RigidBarrier/geometry",
+          "/World/Bimanual/RigidBarrier"
+        ],
+        "caveat": "Axis-normal separation exact for this unrotated authored cube; hand envelopes are not cooked-hull contact certificates"
+      },
+      "reference_gap_m": 0.04,
+      "source_scene_sha256": "4230e9d119002ce5af1cd092224578d22114bfcfdfe2d7ebf69b8894c30c3378",
+      "actual_front_gap_m": 0.03999997183680537,
+      "probe_start_s": 23.505,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S5_q06_h80_BI_B_WALL_04CM_d040_probe_s7550_r2",
+      "family": "expa_panel_matched_outer252",
+      "scene": "S5",
+      "method": "R2",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "760d9213a538f73edb133ebb06f9d8df058a4a8b9447181b90bebe5b69f9f741",
+        "meters_per_unit": 1.0,
+        "collider_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+        "front_x_m": 0.7599999718368053,
+        "center_x_m": 0.7799999713897705,
+        "thickness_x_m": 0.03999999910593033,
+        "world_min_m": [
+          0.7599999718368053,
+          -0.6999999843537807,
+          2.2351741790771484e-08
+        ],
+        "world_max_m": [
+          0.7999999709427357,
+          0.6999999843537807,
+          1.9999999776482582
+        ],
+        "world_matrix_row_convention": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            35.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0
+          ],
+          [
+            0.7799999713897705,
+            0.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "linear_offdiagonal_max": 0.0,
+        "type": "Cube",
+        "cube_size": 0.04,
+        "collision_enabled": true,
+        "authored_contact_offset": 0.004999999888241291,
+        "authored_rest_offset": 0.0,
+        "same_render_collision_prim": true,
+        "parent_paths": [
+          "/World/Bimanual/RigidBarrier/geometry",
+          "/World/Bimanual/RigidBarrier"
+        ],
+        "caveat": "Axis-normal separation exact for this unrotated authored cube; hand envelopes are not cooked-hull contact certificates"
+      },
+      "reference_gap_m": 0.04,
+      "source_scene_sha256": "4230e9d119002ce5af1cd092224578d22114bfcfdfe2d7ebf69b8894c30c3378",
+      "actual_front_gap_m": 0.03999997183680537,
+      "probe_start_s": 23.505,
+      "decision": {
+        "decision": "BLOCKED",
+        "reason": "EARLY_BLOCKED_THRESHOLD",
+        "simulation_time_s": 24.805,
+        "elapsed_probe_s": 1.3000000000000007,
+        "evidence": null,
+        "decision_source": "EARLY_EVIDENCE_BLOCKED",
+        "control_timing": {
+          "decision": "BLOCKED",
+          "t_committed_decision": 24.805,
+          "t_stop_advance_command": 24.82,
+          "t_actual_advance_stopped": 25.0,
+          "t_retract_start": 24.825,
+          "t_retract_complete": null,
+          "t_passage_or_bypass_complete": null,
+          "world_fk_at_stop_command": [
+            [
+              0.3486584708432357,
+              0.18666718231035545,
+              0.3511728111588079
+            ],
+            [
+              0.3593387317979319,
+              -0.19859309170731682,
+              0.34397785875513925
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.02055396097227942,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        }
+      },
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S6_q06_h80_BI_B_WALL_06CM_d040_probe_s7550_reference",
+      "family": "expa_panel_matched_outer252",
+      "scene": "S6",
+      "method": "REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "ccf65c04eb7c04777b35ffde6164b396ecf0819f5cd182c628f3a092b013b03d",
+        "meters_per_unit": 1.0,
+        "collider_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+        "front_x_m": 0.7800000123679638,
+        "center_x_m": 0.800000011920929,
+        "thickness_x_m": 0.03999999910593033,
+        "world_min_m": [
+          0.7800000123679638,
+          -0.6999999843537807,
+          2.2351741790771484e-08
+        ],
+        "world_max_m": [
+          0.8200000114738941,
+          0.6999999843537807,
+          1.9999999776482582
+        ],
+        "world_matrix_row_convention": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            35.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0
+          ],
+          [
+            0.800000011920929,
+            0.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "linear_offdiagonal_max": 0.0,
+        "type": "Cube",
+        "cube_size": 0.04,
+        "collision_enabled": true,
+        "authored_contact_offset": 0.004999999888241291,
+        "authored_rest_offset": 0.0,
+        "same_render_collision_prim": true,
+        "parent_paths": [
+          "/World/Bimanual/RigidBarrier/geometry",
+          "/World/Bimanual/RigidBarrier"
+        ],
+        "caveat": "Axis-normal separation exact for this unrotated authored cube; hand envelopes are not cooked-hull contact certificates"
+      },
+      "reference_gap_m": 0.06,
+      "source_scene_sha256": "e0be99e4f45284d626b2e4ee5c4cb36e2bfcc9a2ad0a79b0c82af09a5ab820a7",
+      "actual_front_gap_m": 0.06000001236796382,
+      "probe_start_s": 23.505,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S1_q06_h80_BI_B_WALL_NOWALL_d040_reference_right_s7550_reference_bounded1s",
+      "family": "expa_panel_matched_outer252",
+      "scene": "S1",
+      "method": "REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "21e9dcfe9ed97ebe9bf5b1563a204e52ec720dd9b5b93c0b6a6b16d97cec3650",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "reference_gap_m": null,
+      "source_scene_sha256": "446fba7db2e40de34739dcdfbc62f1d4e8f17a4933cdfa2db7428c50b007421d",
+      "probe_start_s": 23.505,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S4_q06_h80_BI_B_WALL_02CM_d040_probe_s7550_reference_bounded1s",
+      "family": "expa_panel_matched_outer252",
+      "scene": "S4",
+      "method": "REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "d8b2358f9c8c20369e21e855eccb68001fd48a57bb7d476d6046b2ba48faff2e",
+        "meters_per_unit": 1.0,
+        "collider_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+        "front_x_m": 0.7399999909102917,
+        "center_x_m": 0.7599999904632568,
+        "thickness_x_m": 0.03999999910593033,
+        "world_min_m": [
+          0.7399999909102917,
+          -0.6999999843537807,
+          2.2351741790771484e-08
+        ],
+        "world_max_m": [
+          0.779999990016222,
+          0.6999999843537807,
+          1.9999999776482582
+        ],
+        "world_matrix_row_convention": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            35.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0
+          ],
+          [
+            0.7599999904632568,
+            0.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "linear_offdiagonal_max": 0.0,
+        "type": "Cube",
+        "cube_size": 0.04,
+        "collision_enabled": true,
+        "authored_contact_offset": 0.004999999888241291,
+        "authored_rest_offset": 0.0,
+        "same_render_collision_prim": true,
+        "parent_paths": [
+          "/World/Bimanual/RigidBarrier/geometry",
+          "/World/Bimanual/RigidBarrier"
+        ],
+        "caveat": "Axis-normal separation exact for this unrotated authored cube; hand envelopes are not cooked-hull contact certificates"
+      },
+      "reference_gap_m": 0.02,
+      "source_scene_sha256": "08eca6e7d64ff461fcfaea1e50222a8ed680b5994d6ddb7fda085d7f61f300cb",
+      "actual_front_gap_m": 0.0199999909102917,
+      "probe_start_s": 23.505,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S5_q06_h80_BI_B_WALL_04CM_d040_probe_s7550_reference_bounded1s",
+      "family": "expa_panel_matched_outer252",
+      "scene": "S5",
+      "method": "REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "760d9213a538f73edb133ebb06f9d8df058a4a8b9447181b90bebe5b69f9f741",
+        "meters_per_unit": 1.0,
+        "collider_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+        "front_x_m": 0.7599999718368053,
+        "center_x_m": 0.7799999713897705,
+        "thickness_x_m": 0.03999999910593033,
+        "world_min_m": [
+          0.7599999718368053,
+          -0.6999999843537807,
+          2.2351741790771484e-08
+        ],
+        "world_max_m": [
+          0.7999999709427357,
+          0.6999999843537807,
+          1.9999999776482582
+        ],
+        "world_matrix_row_convention": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            35.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0
+          ],
+          [
+            0.7799999713897705,
+            0.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "linear_offdiagonal_max": 0.0,
+        "type": "Cube",
+        "cube_size": 0.04,
+        "collision_enabled": true,
+        "authored_contact_offset": 0.004999999888241291,
+        "authored_rest_offset": 0.0,
+        "same_render_collision_prim": true,
+        "parent_paths": [
+          "/World/Bimanual/RigidBarrier/geometry",
+          "/World/Bimanual/RigidBarrier"
+        ],
+        "caveat": "Axis-normal separation exact for this unrotated authored cube; hand envelopes are not cooked-hull contact certificates"
+      },
+      "reference_gap_m": 0.04,
+      "source_scene_sha256": "4230e9d119002ce5af1cd092224578d22114bfcfdfe2d7ebf69b8894c30c3378",
+      "actual_front_gap_m": 0.03999997183680537,
+      "probe_start_s": 23.505,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S6_q06_h80_BI_B_WALL_06CM_d040_probe_s7550_reference_bounded1s",
+      "family": "expa_panel_matched_outer252",
+      "scene": "S6",
+      "method": "REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "ccf65c04eb7c04777b35ffde6164b396ecf0819f5cd182c628f3a092b013b03d",
+        "meters_per_unit": 1.0,
+        "collider_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+        "front_x_m": 0.7800000123679638,
+        "center_x_m": 0.800000011920929,
+        "thickness_x_m": 0.03999999910593033,
+        "world_min_m": [
+          0.7800000123679638,
+          -0.6999999843537807,
+          2.2351741790771484e-08
+        ],
+        "world_max_m": [
+          0.8200000114738941,
+          0.6999999843537807,
+          1.9999999776482582
+        ],
+        "world_matrix_row_convention": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            35.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0
+          ],
+          [
+            0.800000011920929,
+            0.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "linear_offdiagonal_max": 0.0,
+        "type": "Cube",
+        "cube_size": 0.04,
+        "collision_enabled": true,
+        "authored_contact_offset": 0.004999999888241291,
+        "authored_rest_offset": 0.0,
+        "same_render_collision_prim": true,
+        "parent_paths": [
+          "/World/Bimanual/RigidBarrier/geometry",
+          "/World/Bimanual/RigidBarrier"
+        ],
+        "caveat": "Axis-normal separation exact for this unrotated authored cube; hand envelopes are not cooked-hull contact certificates"
+      },
+      "reference_gap_m": 0.06,
+      "source_scene_sha256": "e0be99e4f45284d626b2e4ee5c4cb36e2bfcc9a2ad0a79b0c82af09a5ab820a7",
+      "actual_front_gap_m": 0.06000001236796382,
+      "probe_start_s": 23.505,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S1_q06_h80_BI_B_WALL_NOWALL_d040_reference_right_s7550_reference_compare_e1",
+      "family": "expa_panel_matched_outer252",
+      "scene": "S1",
+      "method": "E1",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "21e9dcfe9ed97ebe9bf5b1563a204e52ec720dd9b5b93c0b6a6b16d97cec3650",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "reference_gap_m": null,
+      "source_scene_sha256": "446fba7db2e40de34739dcdfbc62f1d4e8f17a4933cdfa2db7428c50b007421d",
+      "probe_start_s": 23.505,
+      "decision": {
+        "decision": "PASSABLE",
+        "reason": "FULL_BUDGET_BINARY_DECISION",
+        "simulation_time_s": 29.32,
+        "elapsed_probe_s": 5.815000000000001,
+        "evidence": {
+          "time_s": 5.800000000000001,
+          "phase": "HOLD",
+          "action": "CONTINUE",
+          "votes": {
+            "left": {
+              "state": "RESPONSIVE_CONTINUE",
+              "progress_m": 0.22236929833889008,
+              "reference_progress_m": 0.2235763520002365,
+              "progress_ratio": null,
+              "tracking_rms_rad": 0.028623415157198906,
+              "load_change_nm": 2.820875406265259,
+              "velocity_mps": 0.00015160199836827815,
+              "admissible_at_full_budget": true
+            },
+            "right": {
+              "state": "RESPONSIVE_CONTINUE",
+              "progress_m": 0.17583443224430084,
+              "reference_progress_m": 0.1678926646709442,
+              "progress_ratio": null,
+              "tracking_rms_rad": 0.0379595011472702,
+              "load_change_nm": 2.565497636795044,
+              "velocity_mps": -0.0027083931490778923,
+              "admissible_at_full_budget": true
+            }
+          },
+          "candidate": "left",
+          "decision": "PASSABLE",
+          "binary_budget_mapping": "Lack of sufficient PASS evidence at budget -> BLOCKED; positive truth then counts FN"
+        },
+        "decision_source": "FULL_BUDGET_EVIDENCE_PASSABLE",
+        "control_timing": {
+          "decision": "PASSABLE",
+          "t_committed_decision": 29.32,
+          "t_stop_advance_command": 29.32,
+          "t_actual_advance_stopped": 29.345,
+          "t_retract_start": 29.325,
+          "t_retract_complete": 38.805,
+          "t_passage_or_bypass_complete": 61.34,
+          "world_fk_at_stop_command": [
+            [
+              0.5142667700473935,
+              0.18224624694214756,
+              0.3353277205194888
+            ],
+            [
+              0.48123577113891525,
+              -0.24750875773307376,
+              0.3397225244864467
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.0,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        }
+      },
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S6_q06_h80_BI_B_WALL_06CM_d040_probe_s7550_reference_compare_e1",
+      "family": "expa_panel_matched_outer252",
+      "scene": "S6",
+      "method": "E1",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "ccf65c04eb7c04777b35ffde6164b396ecf0819f5cd182c628f3a092b013b03d",
+        "meters_per_unit": 1.0,
+        "collider_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+        "front_x_m": 0.7800000123679638,
+        "center_x_m": 0.800000011920929,
+        "thickness_x_m": 0.03999999910593033,
+        "world_min_m": [
+          0.7800000123679638,
+          -0.6999999843537807,
+          2.2351741790771484e-08
+        ],
+        "world_max_m": [
+          0.8200000114738941,
+          0.6999999843537807,
+          1.9999999776482582
+        ],
+        "world_matrix_row_convention": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            35.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0
+          ],
+          [
+            0.800000011920929,
+            0.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "linear_offdiagonal_max": 0.0,
+        "type": "Cube",
+        "cube_size": 0.04,
+        "collision_enabled": true,
+        "authored_contact_offset": 0.004999999888241291,
+        "authored_rest_offset": 0.0,
+        "same_render_collision_prim": true,
+        "parent_paths": [
+          "/World/Bimanual/RigidBarrier/geometry",
+          "/World/Bimanual/RigidBarrier"
+        ],
+        "caveat": "Axis-normal separation exact for this unrotated authored cube; hand envelopes are not cooked-hull contact certificates"
+      },
+      "reference_gap_m": 0.06,
+      "source_scene_sha256": "e0be99e4f45284d626b2e4ee5c4cb36e2bfcc9a2ad0a79b0c82af09a5ab820a7",
+      "actual_front_gap_m": 0.06000001236796382,
+      "probe_start_s": 23.505,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S1_q06_h80_BI_B_WALL_NOWALL_d040_reference_right_s7550_reference_compare_e2",
+      "family": "expa_panel_matched_outer252",
+      "scene": "S1",
+      "method": "E2",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "21e9dcfe9ed97ebe9bf5b1563a204e52ec720dd9b5b93c0b6a6b16d97cec3650",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "reference_gap_m": null,
+      "source_scene_sha256": "446fba7db2e40de34739dcdfbc62f1d4e8f17a4933cdfa2db7428c50b007421d",
+      "probe_start_s": 23.505,
+      "decision": {
+        "decision": "PASSABLE",
+        "reason": "FULL_BUDGET_BINARY_DECISION",
+        "simulation_time_s": 29.36,
+        "elapsed_probe_s": 5.855,
+        "evidence": {
+          "time_s": 5.850000000000001,
+          "phase": "HOLD",
+          "action": "CONTINUE",
+          "votes": {
+            "left": {
+              "state": "RESPONSIVE_CONTINUE",
+              "progress_m": 0.22295348346233368,
+              "reference_progress_m": 0.2242291271686554,
+              "progress_ratio": null,
+              "tracking_rms_rad": 0.02992425300180912,
+              "load_change_nm": 2.8770430088043213,
+              "velocity_mps": -0.002085844287648797,
+              "admissible_at_full_budget": true
+            },
+            "right": {
+              "state": "RESPONSIVE_CONTINUE",
+              "progress_m": 0.17585571110248566,
+              "reference_progress_m": 0.16797500848770142,
+              "progress_ratio": null,
+              "tracking_rms_rad": 0.039475031197071075,
+              "load_change_nm": 2.636384963989258,
+              "velocity_mps": -0.0022457570303231478,
+              "admissible_at_full_budget": true
+            }
+          },
+          "candidate": "left",
+          "decision": "PASSABLE",
+          "binary_budget_mapping": "Lack of sufficient PASS evidence at budget -> BLOCKED; positive truth then counts FN"
+        },
+        "decision_source": "FULL_BUDGET_EVIDENCE_PASSABLE",
+        "control_timing": {
+          "decision": "PASSABLE",
+          "t_committed_decision": 29.36,
+          "t_stop_advance_command": 29.36,
+          "t_actual_advance_stopped": 29.385,
+          "t_retract_start": 29.365000000000002,
+          "t_retract_complete": 38.865,
+          "t_passage_or_bypass_complete": 62.28,
+          "world_fk_at_stop_command": [
+            [
+              0.5148444441868851,
+              0.1816195873995865,
+              0.3351459551907576
+            ],
+            [
+              0.4812831657132815,
+              -0.24852434731408035,
+              0.33962273613131705
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.0,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        }
+      },
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S1_q06_h80_BI_B_WALL_NOWALL_d040_reference_right_s7550_reference_compare_mlp_s",
+      "family": "expa_panel_matched_outer252",
+      "scene": "S1",
+      "method": "MLP-S",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "21e9dcfe9ed97ebe9bf5b1563a204e52ec720dd9b5b93c0b6a6b16d97cec3650",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "reference_gap_m": null,
+      "source_scene_sha256": "446fba7db2e40de34739dcdfbc62f1d4e8f17a4933cdfa2db7428c50b007421d",
+      "probe_start_s": 23.505,
+      "decision": {
+        "decision": "PASSABLE",
+        "reason": "FULL_BUDGET_BINARY_DECISION",
+        "simulation_time_s": 29.36,
+        "elapsed_probe_s": 5.855,
+        "evidence": {
+          "final_budget_probability": 0.9999961853027344,
+          "threshold": 0.5
+        },
+        "decision_source": "FULL_BUDGET_EVIDENCE_PASSABLE",
+        "control_timing": {
+          "decision": "PASSABLE",
+          "t_committed_decision": 29.36,
+          "t_stop_advance_command": 29.36,
+          "t_actual_advance_stopped": 29.385,
+          "t_retract_start": 29.365000000000002,
+          "t_retract_complete": 38.845,
+          "t_passage_or_bypass_complete": 61.74,
+          "world_fk_at_stop_command": [
+            [
+              0.5145070605343697,
+              0.1817063868597273,
+              0.3347885822877689
+            ],
+            [
+              0.4812277333668348,
+              -0.24816814911483231,
+              0.33957569904026935
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.0,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        }
+      },
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S1_q06_h80_BI_B_WALL_NOWALL_d040_reference_right_s7550_reference_compare_mlp_h",
+      "family": "expa_panel_matched_outer252",
+      "scene": "S1",
+      "method": "MLP-H",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "21e9dcfe9ed97ebe9bf5b1563a204e52ec720dd9b5b93c0b6a6b16d97cec3650",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "reference_gap_m": null,
+      "source_scene_sha256": "446fba7db2e40de34739dcdfbc62f1d4e8f17a4933cdfa2db7428c50b007421d",
+      "probe_start_s": 23.505,
+      "decision": {
+        "decision": "PASSABLE",
+        "reason": "FULL_BUDGET_BINARY_DECISION",
+        "simulation_time_s": 29.42,
+        "elapsed_probe_s": 5.915000000000003,
+        "evidence": {
+          "final_budget_probability": 0.9999988079071045,
+          "threshold": 0.5
+        },
+        "decision_source": "FULL_BUDGET_EVIDENCE_PASSABLE",
+        "control_timing": {
+          "decision": "PASSABLE",
+          "t_committed_decision": 29.42,
+          "t_stop_advance_command": 29.42,
+          "t_actual_advance_stopped": 29.445,
+          "t_retract_start": 29.425,
+          "t_retract_complete": 39.005,
+          "t_passage_or_bypass_complete": 61.76,
+          "world_fk_at_stop_command": [
+            [
+              0.5156131537337314,
+              0.18240098228582138,
+              0.33563111557881387
+            ],
+            [
+              0.4814886895760444,
+              -0.24727554446788758,
+              0.34101553288745373
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 2.35051652349086e-05,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        }
+      },
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S1_q06_h80_BI_B_WALL_NOWALL_d040_reference_right_s7550_reference_compare_causal_tcn",
+      "family": "expa_panel_matched_outer252",
+      "scene": "S1",
+      "method": "Causal-TCN",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "21e9dcfe9ed97ebe9bf5b1563a204e52ec720dd9b5b93c0b6a6b16d97cec3650",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "reference_gap_m": null,
+      "source_scene_sha256": "446fba7db2e40de34739dcdfbc62f1d4e8f17a4933cdfa2db7428c50b007421d",
+      "probe_start_s": 23.505,
+      "decision": {
+        "decision": "PASSABLE",
+        "reason": "FULL_BUDGET_BINARY_DECISION",
+        "simulation_time_s": 28.98,
+        "elapsed_probe_s": 5.475000000000001,
+        "evidence": {
+          "final_budget_probability": 0.9999980926513672,
+          "threshold": 0.5
+        },
+        "decision_source": "FULL_BUDGET_EVIDENCE_PASSABLE",
+        "control_timing": {
+          "decision": "PASSABLE",
+          "t_committed_decision": 28.98,
+          "t_stop_advance_command": 28.98,
+          "t_actual_advance_stopped": 29.005,
+          "t_retract_start": 28.985,
+          "t_retract_complete": 38.085,
+          "t_passage_or_bypass_complete": 62.0,
+          "world_fk_at_stop_command": [
+            [
+              0.5083786596587629,
+              0.1848450349949184,
+              0.33180718608525434
+            ],
+            [
+              0.4764596805033986,
+              -0.24188927022873372,
+              0.3383887188768108
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.0,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        }
+      },
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S1_q06_h80_BI_B_WALL_NOWALL_d040_reference_right_s7550_reference_compare_r1",
+      "family": "expa_panel_matched_outer252",
+      "scene": "S1",
+      "method": "R1",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "21e9dcfe9ed97ebe9bf5b1563a204e52ec720dd9b5b93c0b6a6b16d97cec3650",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "reference_gap_m": null,
+      "source_scene_sha256": "446fba7db2e40de34739dcdfbc62f1d4e8f17a4933cdfa2db7428c50b007421d",
+      "probe_start_s": 23.505,
+      "decision": {
+        "decision": "PASSABLE",
+        "reason": "FULL_BUDGET_BINARY_DECISION",
+        "simulation_time_s": 29.36,
+        "elapsed_probe_s": 5.855,
+        "evidence": {
+          "final_budget_probability": 0.9985859394073486,
+          "threshold": 0.5
+        },
+        "decision_source": "FULL_BUDGET_EVIDENCE_PASSABLE",
+        "control_timing": {
+          "decision": "PASSABLE",
+          "t_committed_decision": 29.36,
+          "t_stop_advance_command": 29.36,
+          "t_actual_advance_stopped": 29.385,
+          "t_retract_start": 29.365000000000002,
+          "t_retract_complete": 38.905,
+          "t_passage_or_bypass_complete": 62.88,
+          "world_fk_at_stop_command": [
+            [
+              0.51713468517186,
+              0.17946712684021146,
+              0.33364062613051554
+            ],
+            [
+              0.4812894638825095,
+              -0.24938471571830836,
+              0.34040760798352776
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.0,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        }
+      },
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S1_q06_h80_BI_B_WALL_NOWALL_d040_reference_right_s7550_reference_compare_r2_m",
+      "family": "expa_panel_matched_outer252",
+      "scene": "S1",
+      "method": "R2-M",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "21e9dcfe9ed97ebe9bf5b1563a204e52ec720dd9b5b93c0b6a6b16d97cec3650",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "reference_gap_m": null,
+      "source_scene_sha256": "446fba7db2e40de34739dcdfbc62f1d4e8f17a4933cdfa2db7428c50b007421d",
+      "probe_start_s": 23.505,
+      "decision": {
+        "decision": "PASSABLE",
+        "reason": "FULL_BUDGET_BINARY_DECISION",
+        "simulation_time_s": 29.36,
+        "elapsed_probe_s": 5.855,
+        "evidence": {
+          "final_budget_probability": 0.9999659061431885,
+          "threshold": 0.5
+        },
+        "decision_source": "FULL_BUDGET_EVIDENCE_PASSABLE",
+        "control_timing": {
+          "decision": "PASSABLE",
+          "t_committed_decision": 29.36,
+          "t_stop_advance_command": 29.36,
+          "t_actual_advance_stopped": 29.385,
+          "t_retract_start": 29.365000000000002,
+          "t_retract_complete": 38.885,
+          "t_passage_or_bypass_complete": 61.7,
+          "world_fk_at_stop_command": [
+            [
+              0.5162694227730689,
+              0.17945906493869557,
+              0.33309262854800276
+            ],
+            [
+              0.4813216705446957,
+              -0.24941981340499442,
+              0.33921709520004945
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.0,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        }
+      },
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S1_q06_h80_BI_B_WALL_NOWALL_d040_reference_right_s7550_reference_compare_r2_p",
+      "family": "expa_panel_matched_outer252",
+      "scene": "S1",
+      "method": "R2-P",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "21e9dcfe9ed97ebe9bf5b1563a204e52ec720dd9b5b93c0b6a6b16d97cec3650",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "reference_gap_m": null,
+      "source_scene_sha256": "446fba7db2e40de34739dcdfbc62f1d4e8f17a4933cdfa2db7428c50b007421d",
+      "probe_start_s": 23.505,
+      "decision": {
+        "decision": "PASSABLE",
+        "reason": "FULL_BUDGET_BINARY_DECISION",
+        "simulation_time_s": 29.38,
+        "elapsed_probe_s": 5.875,
+        "evidence": {
+          "final_budget_probability": 0.9984525442123413,
+          "threshold": 0.5
+        },
+        "decision_source": "FULL_BUDGET_EVIDENCE_PASSABLE",
+        "control_timing": {
+          "decision": "PASSABLE",
+          "t_committed_decision": 29.38,
+          "t_stop_advance_command": 29.38,
+          "t_actual_advance_stopped": 29.405,
+          "t_retract_start": 29.385,
+          "t_retract_complete": 38.885,
+          "t_passage_or_bypass_complete": 61.72,
+          "world_fk_at_stop_command": [
+            [
+              0.5161173864484162,
+              0.180304232583083,
+              0.33438036609971794
+            ],
+            [
+              0.48132577214273403,
+              -0.248871640182577,
+              0.34052762849653223
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 5.945032747392127e-07,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        }
+      },
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S1_q06_h80_BI_B_WALL_NOWALL_d040_reference_right_s7550_reference_compare_r1_fixed",
+      "family": "expa_panel_matched_outer252",
+      "scene": "S1",
+      "method": "R1_FIXED",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "21e9dcfe9ed97ebe9bf5b1563a204e52ec720dd9b5b93c0b6a6b16d97cec3650",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "reference_gap_m": null,
+      "source_scene_sha256": "446fba7db2e40de34739dcdfbc62f1d4e8f17a4933cdfa2db7428c50b007421d",
+      "probe_start_s": 23.505,
+      "decision": {
+        "decision": "PASSABLE",
+        "reason": "FULL_BUDGET_BINARY_DECISION",
+        "simulation_time_s": 29.400000000000002,
+        "elapsed_probe_s": 5.895000000000003,
+        "evidence": {
+          "final_budget_probability": 0.99860018491745,
+          "threshold": 0.5
+        },
+        "decision_source": "FULL_BUDGET_EVIDENCE_PASSABLE",
+        "control_timing": {
+          "decision": "PASSABLE",
+          "t_committed_decision": 29.400000000000002,
+          "t_stop_advance_command": 29.400000000000002,
+          "t_actual_advance_stopped": 29.425,
+          "t_retract_start": 29.405,
+          "t_retract_complete": 38.925000000000004,
+          "t_passage_or_bypass_complete": 61.38,
+          "world_fk_at_stop_command": [
+            [
+              0.5150102864623106,
+              0.1810136076537204,
+              0.33483241708460615
+            ],
+            [
+              0.48077438889888663,
+              -0.248742009696633,
+              0.33986491527015067
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.0,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        }
+      },
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S1_q06_h80_BI_B_WALL_NOWALL_d040_reference_right_s7550_reference_compare_r2_fixed",
+      "family": "expa_panel_matched_outer252",
+      "scene": "S1",
+      "method": "R2_FIXED",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "21e9dcfe9ed97ebe9bf5b1563a204e52ec720dd9b5b93c0b6a6b16d97cec3650",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "reference_gap_m": null,
+      "source_scene_sha256": "446fba7db2e40de34739dcdfbc62f1d4e8f17a4933cdfa2db7428c50b007421d",
+      "probe_start_s": 23.505,
+      "decision": {
+        "decision": "PASSABLE",
+        "reason": "FULL_BUDGET_BINARY_DECISION",
+        "simulation_time_s": 29.48,
+        "elapsed_probe_s": 5.975000000000001,
+        "evidence": {
+          "final_budget_probability": 0.9999001026153564,
+          "threshold": 0.5
+        },
+        "decision_source": "FULL_BUDGET_EVIDENCE_PASSABLE",
+        "control_timing": {
+          "decision": "PASSABLE",
+          "t_committed_decision": 29.48,
+          "t_stop_advance_command": 29.48,
+          "t_actual_advance_stopped": 29.505,
+          "t_retract_start": 29.485,
+          "t_retract_complete": 39.065,
+          "t_passage_or_bypass_complete": 62.300000000000004,
+          "world_fk_at_stop_command": [
+            [
+              0.5153265473660124,
+              0.18073960875487388,
+              0.3357934031316524
+            ],
+            [
+              0.48050069610927976,
+              -0.24993589964021448,
+              0.3397321480748727
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.0,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        }
+      },
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S6_q06_h80_BI_B_WALL_06CM_d040_probe_s7550_reference_recoveryv2_E2",
+      "family": "expa_panel_matched_outer252",
+      "scene": "S6",
+      "method": "E2",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "ccf65c04eb7c04777b35ffde6164b396ecf0819f5cd182c628f3a092b013b03d",
+        "meters_per_unit": 1.0,
+        "collider_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+        "front_x_m": 0.7800000123679638,
+        "center_x_m": 0.800000011920929,
+        "thickness_x_m": 0.03999999910593033,
+        "world_min_m": [
+          0.7800000123679638,
+          -0.6999999843537807,
+          2.2351741790771484e-08
+        ],
+        "world_max_m": [
+          0.8200000114738941,
+          0.6999999843537807,
+          1.9999999776482582
+        ],
+        "world_matrix_row_convention": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            35.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0
+          ],
+          [
+            0.800000011920929,
+            0.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "linear_offdiagonal_max": 0.0,
+        "type": "Cube",
+        "cube_size": 0.04,
+        "collision_enabled": true,
+        "authored_contact_offset": 0.004999999888241291,
+        "authored_rest_offset": 0.0,
+        "same_render_collision_prim": true,
+        "parent_paths": [
+          "/World/Bimanual/RigidBarrier/geometry",
+          "/World/Bimanual/RigidBarrier"
+        ],
+        "caveat": "Axis-normal separation exact for this unrotated authored cube; hand envelopes are not cooked-hull contact certificates"
+      },
+      "reference_gap_m": 0.06,
+      "source_scene_sha256": "e0be99e4f45284d626b2e4ee5c4cb36e2bfcc9a2ad0a79b0c82af09a5ab820a7",
+      "actual_front_gap_m": 0.06000001236796382,
+      "probe_start_s": 23.505,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S6_q06_h80_BI_B_WALL_06CM_d040_probe_s7550_reference_recoveryv2_MLP_S",
+      "family": "expa_panel_matched_outer252",
+      "scene": "S6",
+      "method": "MLP-S",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "ccf65c04eb7c04777b35ffde6164b396ecf0819f5cd182c628f3a092b013b03d",
+        "meters_per_unit": 1.0,
+        "collider_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+        "front_x_m": 0.7800000123679638,
+        "center_x_m": 0.800000011920929,
+        "thickness_x_m": 0.03999999910593033,
+        "world_min_m": [
+          0.7800000123679638,
+          -0.6999999843537807,
+          2.2351741790771484e-08
+        ],
+        "world_max_m": [
+          0.8200000114738941,
+          0.6999999843537807,
+          1.9999999776482582
+        ],
+        "world_matrix_row_convention": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            35.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0
+          ],
+          [
+            0.800000011920929,
+            0.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "linear_offdiagonal_max": 0.0,
+        "type": "Cube",
+        "cube_size": 0.04,
+        "collision_enabled": true,
+        "authored_contact_offset": 0.004999999888241291,
+        "authored_rest_offset": 0.0,
+        "same_render_collision_prim": true,
+        "parent_paths": [
+          "/World/Bimanual/RigidBarrier/geometry",
+          "/World/Bimanual/RigidBarrier"
+        ],
+        "caveat": "Axis-normal separation exact for this unrotated authored cube; hand envelopes are not cooked-hull contact certificates"
+      },
+      "reference_gap_m": 0.06,
+      "source_scene_sha256": "e0be99e4f45284d626b2e4ee5c4cb36e2bfcc9a2ad0a79b0c82af09a5ab820a7",
+      "actual_front_gap_m": 0.06000001236796382,
+      "probe_start_s": 23.505,
+      "decision": {
+        "decision": "BLOCKED",
+        "reason": "EARLY_BLOCKED_THRESHOLD",
+        "simulation_time_s": 25.155,
+        "elapsed_probe_s": 1.6500000000000021,
+        "evidence": null,
+        "decision_source": "EARLY_EVIDENCE_BLOCKED",
+        "control_timing": {
+          "decision": "BLOCKED",
+          "t_committed_decision": 25.155,
+          "t_stop_advance_command": 25.16,
+          "t_actual_advance_stopped": 25.21,
+          "t_retract_start": 25.165,
+          "t_retract_complete": null,
+          "t_passage_or_bypass_complete": null,
+          "world_fk_at_stop_command": [
+            [
+              0.3701986619910699,
+              0.18615082448576928,
+              0.3489496756061167
+            ],
+            [
+              0.3772758237248332,
+              -0.2017563682148848,
+              0.342369372201191
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.009560430839755558,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        }
+      },
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_range_BI_B_WALL_NOWALL_d020_probe_s7364",
+      "family": "v4_development_matched252",
+      "scene": "S1",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "44f0d4767319a13c06569c01f3b777c56815bf5a1839d4b6528d2787404a1942",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "reference_gap_m": null,
+      "source_scene_sha256": "3e08600b7b6bcc0e6d4548dcb9bdcd9dad6bb1cba5633bf7241857393e2d1f12",
+      "probe_start_s": 38.165,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_range_BI_B_WALL_NOWALL_d040_probe_s7364",
+      "family": "v4_development_matched252",
+      "scene": "S1",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "44f0d4767319a13c06569c01f3b777c56815bf5a1839d4b6528d2787404a1942",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "reference_gap_m": null,
+      "source_scene_sha256": "3e08600b7b6bcc0e6d4548dcb9bdcd9dad6bb1cba5633bf7241857393e2d1f12"
+    },
+    {
+      "id": "ordinary_core_v4_range_q06_BI_B_WALL_NOWALL_d040_probe_s7364",
+      "family": "v4_development_matched252",
+      "scene": "S1",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "44f0d4767319a13c06569c01f3b777c56815bf5a1839d4b6528d2787404a1942",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "reference_gap_m": null,
+      "source_scene_sha256": "3e08600b7b6bcc0e6d4548dcb9bdcd9dad6bb1cba5633bf7241857393e2d1f12",
+      "probe_start_s": 38.485,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_matched_q06_BI_B_WALL_06CM_d040_probe_s7364",
+      "family": "v4_development_matched252",
+      "scene": "S6",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "8be3cc11fbb033e5f4675d45a95bf46156a3ec07b03ed6f3be0855e823ab34eb",
+        "meters_per_unit": 1.0,
+        "collider_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+        "front_x_m": 0.7800000123679638,
+        "center_x_m": 0.800000011920929,
+        "thickness_x_m": 0.03999999910593033,
+        "world_min_m": [
+          0.7800000123679638,
+          -0.6399999856948853,
+          2.2351741790771484e-08
+        ],
+        "world_max_m": [
+          0.8200000114738941,
+          0.6399999856948853,
+          1.9999999776482582
+        ],
+        "world_matrix_row_convention": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            32.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0
+          ],
+          [
+            0.800000011920929,
+            0.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "linear_offdiagonal_max": 0.0,
+        "type": "Cube",
+        "cube_size": 0.04,
+        "collision_enabled": true,
+        "authored_contact_offset": 0.004999999888241291,
+        "authored_rest_offset": 0.0,
+        "same_render_collision_prim": true,
+        "parent_paths": [
+          "/World/Bimanual/RigidBarrier/geometry",
+          "/World/Bimanual/RigidBarrier"
+        ],
+        "caveat": "Axis-normal separation exact for this unrotated authored cube; hand envelopes are not cooked-hull contact certificates"
+      },
+      "reference_gap_m": 0.06,
+      "source_scene_sha256": "801c5ea7b9ff8fabc3b95c9a7f920468cad91517ee6d639934db7161ec3e8bc6",
+      "actual_front_gap_m": 0.06000001236796382,
+      "probe_start_s": 38.185,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_matched_q06_BI_B_WALL_02CM_d040_probe_s7364",
+      "family": "v4_development_matched252",
+      "scene": "S4",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "9379b02715cd24ac2489a4e442fbc4618b05fe1931f68270c56312837e9e63d3",
+        "meters_per_unit": 1.0,
+        "collider_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+        "front_x_m": 0.7399999909102917,
+        "center_x_m": 0.7599999904632568,
+        "thickness_x_m": 0.03999999910593033,
+        "world_min_m": [
+          0.7399999909102917,
+          -0.6399999856948853,
+          2.2351741790771484e-08
+        ],
+        "world_max_m": [
+          0.779999990016222,
+          0.6399999856948853,
+          1.9999999776482582
+        ],
+        "world_matrix_row_convention": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            32.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0
+          ],
+          [
+            0.7599999904632568,
+            0.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "linear_offdiagonal_max": 0.0,
+        "type": "Cube",
+        "cube_size": 0.04,
+        "collision_enabled": true,
+        "authored_contact_offset": 0.004999999888241291,
+        "authored_rest_offset": 0.0,
+        "same_render_collision_prim": true,
+        "parent_paths": [
+          "/World/Bimanual/RigidBarrier/geometry",
+          "/World/Bimanual/RigidBarrier"
+        ],
+        "caveat": "Axis-normal separation exact for this unrotated authored cube; hand envelopes are not cooked-hull contact certificates"
+      },
+      "reference_gap_m": 0.02,
+      "source_scene_sha256": "db2197bd301989d698043693b24a2648819cfdafa1ad8fc4d38df43765665b3f",
+      "actual_front_gap_m": 0.0199999909102917,
+      "probe_start_s": 38.225,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_matched_q06_BI_B_WALL_04CM_d040_probe_s7364",
+      "family": "v4_development_matched252",
+      "scene": "S5",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "81e1c45d7f9db6a7fd7d9957d4cbf1a860e3fc00da59c18a9b90b9e0c38d6a8d",
+        "meters_per_unit": 1.0,
+        "collider_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+        "front_x_m": 0.7599999718368053,
+        "center_x_m": 0.7799999713897705,
+        "thickness_x_m": 0.03999999910593033,
+        "world_min_m": [
+          0.7599999718368053,
+          -0.6399999856948853,
+          2.2351741790771484e-08
+        ],
+        "world_max_m": [
+          0.7999999709427357,
+          0.6399999856948853,
+          1.9999999776482582
+        ],
+        "world_matrix_row_convention": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            32.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0
+          ],
+          [
+            0.7799999713897705,
+            0.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "linear_offdiagonal_max": 0.0,
+        "type": "Cube",
+        "cube_size": 0.04,
+        "collision_enabled": true,
+        "authored_contact_offset": 0.004999999888241291,
+        "authored_rest_offset": 0.0,
+        "same_render_collision_prim": true,
+        "parent_paths": [
+          "/World/Bimanual/RigidBarrier/geometry",
+          "/World/Bimanual/RigidBarrier"
+        ],
+        "caveat": "Axis-normal separation exact for this unrotated authored cube; hand envelopes are not cooked-hull contact certificates"
+      },
+      "reference_gap_m": 0.04,
+      "source_scene_sha256": "2bb5545e8d11271e3bba32ee9aa26f0631b025dc2e970e065578c2c679c8fb03",
+      "actual_front_gap_m": 0.03999997183680537,
+      "probe_start_s": 38.225,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_safepair_q06_h80_BI_B_WALL_NOWALL_d040_probe_s7364",
+      "family": "v4_development_matched252",
+      "scene": "S1",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "44f0d4767319a13c06569c01f3b777c56815bf5a1839d4b6528d2787404a1942",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "reference_gap_m": null,
+      "source_scene_sha256": "3e08600b7b6bcc0e6d4548dcb9bdcd9dad6bb1cba5633bf7241857393e2d1f12",
+      "probe_start_s": 38.645,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_safepair_q06_h80_BI_B_WALL_06CM_d040_probe_s7364",
+      "family": "v4_development_matched252",
+      "scene": "S6",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "8be3cc11fbb033e5f4675d45a95bf46156a3ec07b03ed6f3be0855e823ab34eb",
+        "meters_per_unit": 1.0,
+        "collider_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+        "front_x_m": 0.7800000123679638,
+        "center_x_m": 0.800000011920929,
+        "thickness_x_m": 0.03999999910593033,
+        "world_min_m": [
+          0.7800000123679638,
+          -0.6399999856948853,
+          2.2351741790771484e-08
+        ],
+        "world_max_m": [
+          0.8200000114738941,
+          0.6399999856948853,
+          1.9999999776482582
+        ],
+        "world_matrix_row_convention": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            32.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0
+          ],
+          [
+            0.800000011920929,
+            0.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "linear_offdiagonal_max": 0.0,
+        "type": "Cube",
+        "cube_size": 0.04,
+        "collision_enabled": true,
+        "authored_contact_offset": 0.004999999888241291,
+        "authored_rest_offset": 0.0,
+        "same_render_collision_prim": true,
+        "parent_paths": [
+          "/World/Bimanual/RigidBarrier/geometry",
+          "/World/Bimanual/RigidBarrier"
+        ],
+        "caveat": "Axis-normal separation exact for this unrotated authored cube; hand envelopes are not cooked-hull contact certificates"
+      },
+      "reference_gap_m": 0.06,
+      "source_scene_sha256": "801c5ea7b9ff8fabc3b95c9a7f920468cad91517ee6d639934db7161ec3e8bc6",
+      "actual_front_gap_m": 0.06000001236796382,
+      "probe_start_s": 38.285000000000004,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_ref_q06_h80_BI_B_WALL_NOWALL_d040_reference_right_s7364",
+      "family": "v4_development_matched252",
+      "scene": "S1",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "44f0d4767319a13c06569c01f3b777c56815bf5a1839d4b6528d2787404a1942",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "reference_gap_m": null,
+      "source_scene_sha256": "3e08600b7b6bcc0e6d4548dcb9bdcd9dad6bb1cba5633bf7241857393e2d1f12",
+      "probe_start_s": 38.465,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_draw001_q06_h80_BI_B_WALL_NOWALL_d040_reference_right_s7402",
+      "family": "v4_outer_001_train",
+      "scene": "S1",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "83f101bbec9ea5d8d67adba08910a8bc1fbc24482b20a5ca53ba16931057c6dc",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "reference_gap_m": null,
+      "source_scene_sha256": "fa95fd6a3ee213230d6bc405b96c2ebd5ff7fa2a3e69b3f42b66a8e90ae2c540",
+      "probe_start_s": 38.065,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_draw001_q06_h80_BI_B_WALL_NOWALL_d040_probe_s7402",
+      "family": "v4_outer_001_train",
+      "scene": "S1",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "83f101bbec9ea5d8d67adba08910a8bc1fbc24482b20a5ca53ba16931057c6dc",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "reference_gap_m": null,
+      "source_scene_sha256": "fa95fd6a3ee213230d6bc405b96c2ebd5ff7fa2a3e69b3f42b66a8e90ae2c540",
+      "probe_start_s": 38.045,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_draw001_q06_h80_BI_B_WALL_06CM_d040_probe_s7402",
+      "family": "v4_outer_001_train",
+      "scene": "S6",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "3fedb289e2b63a19608541476182414fc58acee8ffb8cd645916b8ad5bc18336",
+        "meters_per_unit": 1.0,
+        "collider_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+        "front_x_m": 0.7800000123679638,
+        "center_x_m": 0.800000011920929,
+        "thickness_x_m": 0.03999999910593033,
+        "world_min_m": [
+          0.7800000123679638,
+          -0.6199999861419201,
+          2.2351741790771484e-08
+        ],
+        "world_max_m": [
+          0.8200000114738941,
+          0.6199999861419201,
+          1.9999999776482582
+        ],
+        "world_matrix_row_convention": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            31.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0
+          ],
+          [
+            0.800000011920929,
+            0.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "linear_offdiagonal_max": 0.0,
+        "type": "Cube",
+        "cube_size": 0.04,
+        "collision_enabled": true,
+        "authored_contact_offset": 0.004999999888241291,
+        "authored_rest_offset": 0.0,
+        "same_render_collision_prim": true,
+        "parent_paths": [
+          "/World/Bimanual/RigidBarrier/geometry",
+          "/World/Bimanual/RigidBarrier"
+        ],
+        "caveat": "Axis-normal separation exact for this unrotated authored cube; hand envelopes are not cooked-hull contact certificates"
+      },
+      "reference_gap_m": 0.06,
+      "source_scene_sha256": "358300d7caaa73902086e3af8117efa7e019b6ba7aeb053aebc51e5aa860b6f2",
+      "actual_front_gap_m": 0.06000001236796382,
+      "probe_start_s": 38.165,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_draw002_q06_h80_BI_B_WALL_NOWALL_d040_reference_right_s7404",
+      "family": "v4_outer_002_train",
+      "scene": "S1",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "6edb320b8db1607294bafe2cc40937db6723ae89ee7d03eb411ccc3ab7cdba43",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "reference_gap_m": null,
+      "source_scene_sha256": "37283bc163151214a2204ddb06a55a0a46bf556f75b6465ea63677264c82ed29",
+      "probe_start_s": 38.465,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_draw002_q06_h80_BI_B_WALL_NOWALL_d040_probe_s7404",
+      "family": "v4_outer_002_train",
+      "scene": "S1",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "6edb320b8db1607294bafe2cc40937db6723ae89ee7d03eb411ccc3ab7cdba43",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "reference_gap_m": null,
+      "source_scene_sha256": "37283bc163151214a2204ddb06a55a0a46bf556f75b6465ea63677264c82ed29",
+      "probe_start_s": 38.025,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_draw002_q06_h80_BI_B_WALL_06CM_d040_probe_s7404",
+      "family": "v4_outer_002_train",
+      "scene": "S6",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "17321c5c1a8b45771b564451b3343c0db20789869a15a1998426dc1bd2fc28e8",
+        "meters_per_unit": 1.0,
+        "collider_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+        "front_x_m": 0.7800000123679638,
+        "center_x_m": 0.800000011920929,
+        "thickness_x_m": 0.03999999910593033,
+        "world_min_m": [
+          0.7800000123679638,
+          -0.6999999843537807,
+          2.2351741790771484e-08
+        ],
+        "world_max_m": [
+          0.8200000114738941,
+          0.6999999843537807,
+          1.9999999776482582
+        ],
+        "world_matrix_row_convention": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            35.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0
+          ],
+          [
+            0.800000011920929,
+            0.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "linear_offdiagonal_max": 0.0,
+        "type": "Cube",
+        "cube_size": 0.04,
+        "collision_enabled": true,
+        "authored_contact_offset": 0.004999999888241291,
+        "authored_rest_offset": 0.0,
+        "same_render_collision_prim": true,
+        "parent_paths": [
+          "/World/Bimanual/RigidBarrier/geometry",
+          "/World/Bimanual/RigidBarrier"
+        ],
+        "caveat": "Axis-normal separation exact for this unrotated authored cube; hand envelopes are not cooked-hull contact certificates"
+      },
+      "reference_gap_m": 0.06,
+      "source_scene_sha256": "e9c045b251617de1ccb6def6ff7be51e914481b64a8fb87a591230c3697a29f8",
+      "actual_front_gap_m": 0.06000001236796382,
+      "probe_start_s": 38.185,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_draw003_q06_h80_BI_B_WALL_NOWALL_d040_reference_right_s7406",
+      "family": "v4_outer_003_train",
+      "scene": "S1",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "3316898ec1bf1b0a6b571010bd234ce08d08831baee63819e919431c7a56021c",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "reference_gap_m": null,
+      "source_scene_sha256": "9b8b3f21d51daf38f22b9f966a10e7bfac483622c481961fcacfc5b5005f94fc",
+      "probe_start_s": 38.465,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_draw003_q06_h80_BI_B_WALL_NOWALL_d040_probe_s7406",
+      "family": "v4_outer_003_train",
+      "scene": "S1",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "3316898ec1bf1b0a6b571010bd234ce08d08831baee63819e919431c7a56021c",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "reference_gap_m": null,
+      "source_scene_sha256": "9b8b3f21d51daf38f22b9f966a10e7bfac483622c481961fcacfc5b5005f94fc",
+      "probe_start_s": 38.105000000000004,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_draw003_q06_h80_BI_B_WALL_06CM_d040_probe_s7406",
+      "family": "v4_outer_003_train",
+      "scene": "S6",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "f1623055c7e939800b399f1867514fc1e695052dd99bbe7374eefde7557a535f",
+        "meters_per_unit": 1.0,
+        "collider_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+        "front_x_m": 0.7800000123679638,
+        "center_x_m": 0.800000011920929,
+        "thickness_x_m": 0.03999999910593033,
+        "world_min_m": [
+          0.7800000123679638,
+          -0.6799999848008156,
+          2.2351741790771484e-08
+        ],
+        "world_max_m": [
+          0.8200000114738941,
+          0.6799999848008156,
+          1.9999999776482582
+        ],
+        "world_matrix_row_convention": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            34.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0
+          ],
+          [
+            0.800000011920929,
+            0.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "linear_offdiagonal_max": 0.0,
+        "type": "Cube",
+        "cube_size": 0.04,
+        "collision_enabled": true,
+        "authored_contact_offset": 0.004999999888241291,
+        "authored_rest_offset": 0.0,
+        "same_render_collision_prim": true,
+        "parent_paths": [
+          "/World/Bimanual/RigidBarrier/geometry",
+          "/World/Bimanual/RigidBarrier"
+        ],
+        "caveat": "Axis-normal separation exact for this unrotated authored cube; hand envelopes are not cooked-hull contact certificates"
+      },
+      "reference_gap_m": 0.06,
+      "source_scene_sha256": "fecdecf9d352cc9f25fca154826ba655180c5e0746b99921e7c83b70be22982a",
+      "actual_front_gap_m": 0.06000001236796382,
+      "probe_start_s": 38.185,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_draw004_q06_h80_BI_B_WALL_NOWALL_d040_reference_right_s7408",
+      "family": "v4_outer_004_validation",
+      "scene": "S1",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "e7f9118346b93561614287679c2ddc6704206c71ea4ecabd3f32404e7ae54e6c",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "reference_gap_m": null,
+      "source_scene_sha256": "4230f094472a07677462a07e0718a29182f9001e4b88d7605c21d5041c7ee1de",
+      "probe_start_s": 38.325,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_draw004_q06_h80_BI_B_WALL_NOWALL_d040_probe_s7408",
+      "family": "v4_outer_004_validation",
+      "scene": "S1",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "e7f9118346b93561614287679c2ddc6704206c71ea4ecabd3f32404e7ae54e6c",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "reference_gap_m": null,
+      "source_scene_sha256": "4230f094472a07677462a07e0718a29182f9001e4b88d7605c21d5041c7ee1de",
+      "probe_start_s": 38.205,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_draw004_q06_h80_BI_B_WALL_06CM_d040_probe_s7408",
+      "family": "v4_outer_004_validation",
+      "scene": "S6",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "b04048db16e49803266de820296e56047b9555a38c8b46f2d7b9dad07e8b1fdb",
+        "meters_per_unit": 1.0,
+        "collider_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+        "front_x_m": 0.7800000123679638,
+        "center_x_m": 0.800000011920929,
+        "thickness_x_m": 0.03999999910593033,
+        "world_min_m": [
+          0.7800000123679638,
+          -0.6599999852478504,
+          2.2351741790771484e-08
+        ],
+        "world_max_m": [
+          0.8200000114738941,
+          0.6599999852478504,
+          1.9999999776482582
+        ],
+        "world_matrix_row_convention": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            33.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0
+          ],
+          [
+            0.800000011920929,
+            0.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "linear_offdiagonal_max": 0.0,
+        "type": "Cube",
+        "cube_size": 0.04,
+        "collision_enabled": true,
+        "authored_contact_offset": 0.004999999888241291,
+        "authored_rest_offset": 0.0,
+        "same_render_collision_prim": true,
+        "parent_paths": [
+          "/World/Bimanual/RigidBarrier/geometry",
+          "/World/Bimanual/RigidBarrier"
+        ],
+        "caveat": "Axis-normal separation exact for this unrotated authored cube; hand envelopes are not cooked-hull contact certificates"
+      },
+      "reference_gap_m": 0.06,
+      "source_scene_sha256": "cf6120cbefa2d251854d24945dc3320262fb3214c70a135da0d183a18ea53ebd",
+      "actual_front_gap_m": 0.06000001236796382,
+      "probe_start_s": 38.205,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_draw005_q06_h80_BI_B_WALL_NOWALL_d040_reference_right_s7410",
+      "family": "v4_outer_005_validation",
+      "scene": "S1",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "19a22c981fb8fd3699d13a06b924ad125c5ff04428d0fabfc2b81ad801ba4f2b",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "reference_gap_m": null,
+      "source_scene_sha256": "45ecaa8a4f1e36883c5ec21033833490eaaa667d7c78e59a859cbe8b17cbf3fa",
+      "probe_start_s": 38.185,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_draw005_q06_h80_BI_B_WALL_NOWALL_d040_probe_s7410",
+      "family": "v4_outer_005_validation",
+      "scene": "S1",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "19a22c981fb8fd3699d13a06b924ad125c5ff04428d0fabfc2b81ad801ba4f2b",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "reference_gap_m": null,
+      "source_scene_sha256": "45ecaa8a4f1e36883c5ec21033833490eaaa667d7c78e59a859cbe8b17cbf3fa",
+      "probe_start_s": 38.645,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_draw005_q06_h80_BI_B_WALL_06CM_d040_probe_s7410",
+      "family": "v4_outer_005_validation",
+      "scene": "S6",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "cd88400005b564824c3f355f41cf0eb27458d94ca02ba3aa378025c4cb8e1d20",
+        "meters_per_unit": 1.0,
+        "collider_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+        "front_x_m": 0.7800000123679638,
+        "center_x_m": 0.800000011920929,
+        "thickness_x_m": 0.03999999910593033,
+        "world_min_m": [
+          0.7800000123679638,
+          -0.6499999854713678,
+          2.2351741790771484e-08
+        ],
+        "world_max_m": [
+          0.8200000114738941,
+          0.6499999854713678,
+          1.9999999776482582
+        ],
+        "world_matrix_row_convention": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            32.5,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0
+          ],
+          [
+            0.800000011920929,
+            0.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "linear_offdiagonal_max": 0.0,
+        "type": "Cube",
+        "cube_size": 0.04,
+        "collision_enabled": true,
+        "authored_contact_offset": 0.004999999888241291,
+        "authored_rest_offset": 0.0,
+        "same_render_collision_prim": true,
+        "parent_paths": [
+          "/World/Bimanual/RigidBarrier/geometry",
+          "/World/Bimanual/RigidBarrier"
+        ],
+        "caveat": "Axis-normal separation exact for this unrotated authored cube; hand envelopes are not cooked-hull contact certificates"
+      },
+      "reference_gap_m": 0.06,
+      "source_scene_sha256": "96cf83040e1462202a99de6415403e4d4aaeb41cc9a5113a5c1e1bb1e8e72f06",
+      "actual_front_gap_m": 0.06000001236796382,
+      "probe_start_s": 38.165,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_online_dev_q06_h80_BI_B_WALL_06CM_d040_probe_s7364_e1_online",
+      "family": "v4_development_matched252",
+      "scene": "S6",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "8be3cc11fbb033e5f4675d45a95bf46156a3ec07b03ed6f3be0855e823ab34eb",
+        "meters_per_unit": 1.0,
+        "collider_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+        "front_x_m": 0.7800000123679638,
+        "center_x_m": 0.800000011920929,
+        "thickness_x_m": 0.03999999910593033,
+        "world_min_m": [
+          0.7800000123679638,
+          -0.6399999856948853,
+          2.2351741790771484e-08
+        ],
+        "world_max_m": [
+          0.8200000114738941,
+          0.6399999856948853,
+          1.9999999776482582
+        ],
+        "world_matrix_row_convention": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            32.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0
+          ],
+          [
+            0.800000011920929,
+            0.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "linear_offdiagonal_max": 0.0,
+        "type": "Cube",
+        "cube_size": 0.04,
+        "collision_enabled": true,
+        "authored_contact_offset": 0.004999999888241291,
+        "authored_rest_offset": 0.0,
+        "same_render_collision_prim": true,
+        "parent_paths": [
+          "/World/Bimanual/RigidBarrier/geometry",
+          "/World/Bimanual/RigidBarrier"
+        ],
+        "caveat": "Axis-normal separation exact for this unrotated authored cube; hand envelopes are not cooked-hull contact certificates"
+      },
+      "reference_gap_m": 0.06,
+      "source_scene_sha256": "801c5ea7b9ff8fabc3b95c9a7f920468cad91517ee6d639934db7161ec3e8bc6",
+      "actual_front_gap_m": 0.06000001236796382,
+      "probe_start_s": 38.565,
+      "decision": {},
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_online_dev_q06_h80_BI_B_WALL_06CM_d040_probe_s7364_e2_online",
+      "family": "v4_development_matched252",
+      "scene": "S6",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "8be3cc11fbb033e5f4675d45a95bf46156a3ec07b03ed6f3be0855e823ab34eb",
+        "meters_per_unit": 1.0,
+        "collider_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+        "front_x_m": 0.7800000123679638,
+        "center_x_m": 0.800000011920929,
+        "thickness_x_m": 0.03999999910593033,
+        "world_min_m": [
+          0.7800000123679638,
+          -0.6399999856948853,
+          2.2351741790771484e-08
+        ],
+        "world_max_m": [
+          0.8200000114738941,
+          0.6399999856948853,
+          1.9999999776482582
+        ],
+        "world_matrix_row_convention": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            32.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0
+          ],
+          [
+            0.800000011920929,
+            0.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "linear_offdiagonal_max": 0.0,
+        "type": "Cube",
+        "cube_size": 0.04,
+        "collision_enabled": true,
+        "authored_contact_offset": 0.004999999888241291,
+        "authored_rest_offset": 0.0,
+        "same_render_collision_prim": true,
+        "parent_paths": [
+          "/World/Bimanual/RigidBarrier/geometry",
+          "/World/Bimanual/RigidBarrier"
+        ],
+        "caveat": "Axis-normal separation exact for this unrotated authored cube; hand envelopes are not cooked-hull contact certificates"
+      },
+      "reference_gap_m": 0.06,
+      "source_scene_sha256": "801c5ea7b9ff8fabc3b95c9a7f920468cad91517ee6d639934db7161ec3e8bc6",
+      "actual_front_gap_m": 0.06000001236796382,
+      "probe_start_s": 38.205,
+      "decision": {
+        "decision": "BLOCKED",
+        "reason": "FULL_BUDGET_BINARY_DECISION",
+        "simulation_time_s": 42.52,
+        "elapsed_probe_s": 4.315000000000005,
+        "evidence": {
+          "time_s": 4.300000000000004,
+          "phase": "HOLD",
+          "action": "CONTINUE",
+          "votes": {
+            "left": {
+              "state": "RESPONSIVE_CONTINUE",
+              "progress_m": 0.14448769390583038,
+              "reference_progress_m": 0.14470604062080383,
+              "progress_ratio": null,
+              "tracking_rms_rad": 0.05070362240076065,
+              "load_change_nm": 2.0742645263671875,
+              "velocity_mps": -0.016165712848305702,
+              "admissible_at_full_budget": false
+            },
+            "right": {
+              "state": "RESPONSIVE_CONTINUE",
+              "progress_m": 0.12786686420440674,
+              "reference_progress_m": 0.11675635725259781,
+              "progress_ratio": null,
+              "tracking_rms_rad": 0.07242083549499512,
+              "load_change_nm": 3.756498336791992,
+              "velocity_mps": 0.0015634270384907722,
+              "admissible_at_full_budget": false
+            }
+          },
+          "candidate": null,
+          "decision": "BLOCKED",
+          "binary_budget_mapping": "Lack of sufficient PASS evidence at budget -> BLOCKED; positive truth then counts FN"
+        },
+        "control_timing": {
+          "decision": "BLOCKED",
+          "t_committed_decision": 42.52,
+          "t_stop_advance_command": 42.52,
+          "t_actual_advance_stopped": 42.545,
+          "t_retract_start": 42.525,
+          "t_retract_complete": 50.765,
+          "t_passage_or_bypass_complete": null,
+          "world_fk_at_stop_command": [
+            [
+              1.1455182029597246,
+              0.3386287339832195,
+              0.34321712234737306
+            ],
+            [
+              1.1777913404884846,
+              -0.08419441108861002,
+              0.3282968002966491
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.11729348886758607,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        }
+      },
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_online_dev_v2_q06_h80_BI_B_WALL_06CM_d040_probe_s7364_r1_online_threshold",
+      "family": "v4_development_matched252",
+      "scene": "S6",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "8be3cc11fbb033e5f4675d45a95bf46156a3ec07b03ed6f3be0855e823ab34eb",
+        "meters_per_unit": 1.0,
+        "collider_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+        "front_x_m": 0.7800000123679638,
+        "center_x_m": 0.800000011920929,
+        "thickness_x_m": 0.03999999910593033,
+        "world_min_m": [
+          0.7800000123679638,
+          -0.6399999856948853,
+          2.2351741790771484e-08
+        ],
+        "world_max_m": [
+          0.8200000114738941,
+          0.6399999856948853,
+          1.9999999776482582
+        ],
+        "world_matrix_row_convention": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            32.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0
+          ],
+          [
+            0.800000011920929,
+            0.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "linear_offdiagonal_max": 0.0,
+        "type": "Cube",
+        "cube_size": 0.04,
+        "collision_enabled": true,
+        "authored_contact_offset": 0.004999999888241291,
+        "authored_rest_offset": 0.0,
+        "same_render_collision_prim": true,
+        "parent_paths": [
+          "/World/Bimanual/RigidBarrier/geometry",
+          "/World/Bimanual/RigidBarrier"
+        ],
+        "caveat": "Axis-normal separation exact for this unrotated authored cube; hand envelopes are not cooked-hull contact certificates"
+      },
+      "reference_gap_m": 0.06,
+      "source_scene_sha256": "801c5ea7b9ff8fabc3b95c9a7f920468cad91517ee6d639934db7161ec3e8bc6",
+      "actual_front_gap_m": 0.06000001236796382,
+      "probe_start_s": 38.225,
+      "decision": {
+        "decision": "BLOCKED",
+        "reason": "EARLY_BLOCKED_THRESHOLD",
+        "simulation_time_s": 40.825,
+        "elapsed_probe_s": 2.6000000000000014,
+        "evidence": null,
+        "control_timing": {
+          "decision": "BLOCKED",
+          "t_committed_decision": 40.825,
+          "t_stop_advance_command": 40.84,
+          "t_actual_advance_stopped": 40.885,
+          "t_retract_start": 40.845,
+          "t_retract_complete": 48.665,
+          "t_passage_or_bypass_complete": null,
+          "world_fk_at_stop_command": [
+            [
+              1.1383880869933873,
+              0.3176753532902146,
+              0.3389107038967025
+            ],
+            [
+              1.1740095509041284,
+              -0.07447674096876225,
+              0.33178304025168154
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.00040875353503777085,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        }
+      },
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_online_dev_v2_q06_h80_BI_B_WALL_06CM_d040_probe_s7364_r2_online_threshold",
+      "family": "v4_development_matched252",
+      "scene": "S6",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "8be3cc11fbb033e5f4675d45a95bf46156a3ec07b03ed6f3be0855e823ab34eb",
+        "meters_per_unit": 1.0,
+        "collider_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+        "front_x_m": 0.7800000123679638,
+        "center_x_m": 0.800000011920929,
+        "thickness_x_m": 0.03999999910593033,
+        "world_min_m": [
+          0.7800000123679638,
+          -0.6399999856948853,
+          2.2351741790771484e-08
+        ],
+        "world_max_m": [
+          0.8200000114738941,
+          0.6399999856948853,
+          1.9999999776482582
+        ],
+        "world_matrix_row_convention": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            32.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0
+          ],
+          [
+            0.800000011920929,
+            0.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "linear_offdiagonal_max": 0.0,
+        "type": "Cube",
+        "cube_size": 0.04,
+        "collision_enabled": true,
+        "authored_contact_offset": 0.004999999888241291,
+        "authored_rest_offset": 0.0,
+        "same_render_collision_prim": true,
+        "parent_paths": [
+          "/World/Bimanual/RigidBarrier/geometry",
+          "/World/Bimanual/RigidBarrier"
+        ],
+        "caveat": "Axis-normal separation exact for this unrotated authored cube; hand envelopes are not cooked-hull contact certificates"
+      },
+      "reference_gap_m": 0.06,
+      "source_scene_sha256": "801c5ea7b9ff8fabc3b95c9a7f920468cad91517ee6d639934db7161ec3e8bc6",
+      "actual_front_gap_m": 0.06000001236796382,
+      "probe_start_s": 38.245,
+      "decision": {
+        "decision": "BLOCKED",
+        "reason": "EARLY_BLOCKED_THRESHOLD",
+        "simulation_time_s": 40.745,
+        "elapsed_probe_s": 2.5,
+        "evidence": null,
+        "control_timing": {
+          "decision": "BLOCKED",
+          "t_committed_decision": 40.745,
+          "t_stop_advance_command": 40.76,
+          "t_actual_advance_stopped": 40.805,
+          "t_retract_start": 40.765,
+          "t_retract_complete": 47.705,
+          "t_passage_or_bypass_complete": null,
+          "world_fk_at_stop_command": [
+            [
+              1.1236659090844259,
+              0.30181814637442905,
+              0.3441109985976551
+            ],
+            [
+              1.163491592946836,
+              -0.09019488578323015,
+              0.33236983965235817
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.00022058851092672557,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        }
+      },
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    },
+    {
+      "id": "ordinary_core_v4_online_dev_v2_q06_h80_BI_B_WALL_06CM_d040_probe_s7364_r2_fixed_budget",
+      "family": "v4_development_matched252",
+      "scene": "S6",
+      "method": "NO_MODEL_REFERENCE",
+      "plane_x_m": 0.72,
+      "nominal_normal": [
+        1,
+        0,
+        0
+      ],
+      "plane_definition": "Authored sheet geometry.center_x_m; builder translation, not current simulated surface",
+      "wall": {
+        "usd_sha256": "8be3cc11fbb033e5f4675d45a95bf46156a3ec07b03ed6f3be0855e823ab34eb",
+        "meters_per_unit": 1.0,
+        "collider_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+        "front_x_m": 0.7800000123679638,
+        "center_x_m": 0.800000011920929,
+        "thickness_x_m": 0.03999999910593033,
+        "world_min_m": [
+          0.7800000123679638,
+          -0.6399999856948853,
+          2.2351741790771484e-08
+        ],
+        "world_max_m": [
+          0.8200000114738941,
+          0.6399999856948853,
+          1.9999999776482582
+        ],
+        "world_matrix_row_convention": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            32.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0
+          ],
+          [
+            0.800000011920929,
+            0.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "linear_offdiagonal_max": 0.0,
+        "type": "Cube",
+        "cube_size": 0.04,
+        "collision_enabled": true,
+        "authored_contact_offset": 0.004999999888241291,
+        "authored_rest_offset": 0.0,
+        "same_render_collision_prim": true,
+        "parent_paths": [
+          "/World/Bimanual/RigidBarrier/geometry",
+          "/World/Bimanual/RigidBarrier"
+        ],
+        "caveat": "Axis-normal separation exact for this unrotated authored cube; hand envelopes are not cooked-hull contact certificates"
+      },
+      "reference_gap_m": 0.06,
+      "source_scene_sha256": "801c5ea7b9ff8fabc3b95c9a7f920468cad91517ee6d639934db7161ec3e8bc6",
+      "actual_front_gap_m": 0.06000001236796382,
+      "probe_start_s": 38.145,
+      "decision": {
+        "decision": "BLOCKED",
+        "reason": "FULL_BUDGET_BINARY_DECISION",
+        "simulation_time_s": 42.76,
+        "elapsed_probe_s": 4.614999999999995,
+        "evidence": {
+          "final_budget_probability": 3.3532804081914946e-05,
+          "threshold": 0.5
+        },
+        "control_timing": {
+          "decision": "BLOCKED",
+          "t_committed_decision": 42.76,
+          "t_stop_advance_command": 42.76,
+          "t_actual_advance_stopped": 42.805,
+          "t_retract_start": 42.765,
+          "t_retract_complete": 50.285000000000004,
+          "t_passage_or_bypass_complete": null,
+          "world_fk_at_stop_command": [
+            [
+              1.1556253181649705,
+              0.3193201767706085,
+              0.3435494349578005
+            ],
+            [
+              1.1779721475868592,
+              -0.09644482410438149,
+              0.3320140834595121
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.00012695146245222345,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        }
+      },
+      "cloth_sample_hz": 10,
+      "cloth_interpolation": false,
+      "hand_geometry_mode": "Native extracted local vertices; conservative library classification, not certified cooked hull",
+      "physics_truth_for_audit_only": true,
+      "model_input": false
+    }
+  ],
+  "errors": [],
+  "contact_offset_caveat": "Un-authored hand/deformable offsets cannot be inferred as zero; only authored USD offsets and surface thickness can be certified offline",
+  "no_native_contact_force_or_exact_contact_time_claim": true
+}

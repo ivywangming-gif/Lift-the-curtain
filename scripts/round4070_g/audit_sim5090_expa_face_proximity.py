@@ -48,7 +48,6 @@ def triangle_box_witness(triangle, low, high, tolerance=TOLERANCE_M):
 
 
 def audit(run, history, output_root):
-    from pxr import Usd, UsdGeom
     run, output_root = Path(run), Path(output_root)
     names = ('g1_safety_scene.usd', 'standing_trace.npz', 'cloth_states.npz',
              'native_body_inventory.json', 'asset_evidence.json')
@@ -67,6 +66,7 @@ def audit(run, history, output_root):
         if result['identity'] != identity:
             raise ValueError('FACE_PROXIMITY_CACHE_IDENTITY_MISMATCH')
         return result
+    from pxr import Usd, UsdGeom
     library = bind_library(run, library_path)
     parts = [(p, g) for p, g in prepared_parts(library) if p['body_name'] in
              ('left_rubber_hand', 'right_rubber_hand')]

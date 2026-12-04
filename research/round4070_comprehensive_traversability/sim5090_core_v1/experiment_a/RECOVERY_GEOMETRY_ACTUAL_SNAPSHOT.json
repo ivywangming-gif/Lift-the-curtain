@@ -1,0 +1,338 @@
+{
+  "utc": "2026-12-04T12:38:55.689052+08:00",
+  "current_revision": "CORE_V4_DOCK_40_Q06_HOLD80_EXPA1R5",
+  "actual_experiment_a_native_tasks_all_versions": 88,
+  "actual_current_revision_tasks": 78,
+  "completed_current_revision": 77,
+  "completed_current_revision_steps": 793580,
+  "current_revision_statuses": {
+    "COMPLETED": 60,
+    "TASK_INCOMPLETE": 8,
+    "PHYSICAL_PROTECTION_STOP": 8,
+    "TECHNICAL_FAILURE": 1,
+    "RUNNING": 1
+  },
+  "new_tasks": [
+    {
+      "id": "ordinary_core_v4_expa1r5_S1_expa_free_response_0_registryv2_q06_h80_BI_B_WALL_NOWALL_d040_referenc_5589a9c96a094deb",
+      "scene": "S0_FAR_CONTROL",
+      "role": "free_response_control",
+      "method": "NO_MODEL_CONTROL",
+      "physical_config_id": "faa199a8da661ce3",
+      "outer_family": "expa_free_response_0",
+      "split": "train",
+      "status": "TASK_INCOMPLETE",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT",
+      "native_steps": 7808,
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_expa1r5_S1_expa_free_response_0_registryv2_q06_h80_BI_B_WALL_NOWALL_d040_referenc_5589a9c96a094deb"
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S1_expa_free_response_0_registryv2_stationaryv2_q06_h80_BI_B_WALL_NOWALL__8e03262675215f75",
+      "scene": "S0_FAR_CONTROL",
+      "role": "free_response_control",
+      "method": "NO_MODEL_CONTROL",
+      "physical_config_id": "faa199a8da661ce3",
+      "outer_family": "expa_free_response_0",
+      "split": "train",
+      "status": "COMPLETED",
+      "reason": null,
+      "native_steps": 7816,
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_expa1r5_S1_expa_free_response_0_registryv2_stationaryv2_q06_h80_BI_B_WALL_NOWALL__8e03262675215f75"
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S1_expa_free_response_1_registryv2_stationaryv2_q06_h80_BI_B_WALL_NOWALL__b9174cc986bcc2cd",
+      "scene": "S0_FAR_CONTROL",
+      "role": "free_response_control",
+      "method": "NO_MODEL_CONTROL",
+      "physical_config_id": "e11fa186b4a87983",
+      "outer_family": "expa_free_response_1",
+      "split": "train",
+      "status": "COMPLETED",
+      "reason": null,
+      "native_steps": 7808,
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_expa1r5_S1_expa_free_response_1_registryv2_stationaryv2_q06_h80_BI_B_WALL_NOWALL__b9174cc986bcc2cd"
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S7_registryv2_stationaryv2_q06_h80_BI_E_PVC_INDEPENDENT_PROXY_d040_refere_8864d08f5bdefb8e",
+      "scene": "S7",
+      "role": "reference",
+      "method": "REFERENCE",
+      "physical_config_id": "00677767f715f043",
+      "outer_family": "expa_panel_S7",
+      "split": "train",
+      "status": "CANCELLED_BEFORE_NATIVE",
+      "reason": "SCENE_LOCAL_VISIBLE_PLANE_PREREQUISITE_FAILED_NO_IDENTICAL_RETRY",
+      "native_steps": 0,
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_expa1r5_S7_registryv2_stationaryv2_q06_h80_BI_E_PVC_INDEPENDENT_PROXY_d040_refere_8864d08f5bdefb8e"
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S6_q06_h80_BI_B_WALL_06CM_d040_probe_s7550_reference_recoveryv2_E2",
+      "scene": "S6",
+      "role": "online",
+      "method": "E2",
+      "physical_config_id": "47e51d99f5f77589",
+      "outer_family": "expa_panel_S6",
+      "split": "train",
+      "status": "PHYSICAL_PROTECTION_STOP",
+      "reason": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+      "native_steps": 5095,
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_expa1r5_S6_q06_h80_BI_B_WALL_06CM_d040_probe_s7550_reference_recoveryv2_E2"
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S6_q06_h80_BI_B_WALL_06CM_d040_probe_s7550_reference_recoveryv2_MLP_S",
+      "scene": "S6",
+      "role": "online",
+      "method": "MLP-S",
+      "physical_config_id": "47e51d99f5f77589",
+      "outer_family": "expa_panel_S6",
+      "split": "train",
+      "status": "PHYSICAL_PROTECTION_STOP",
+      "reason": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+      "native_steps": 5675,
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_expa1r5_S6_q06_h80_BI_B_WALL_06CM_d040_probe_s7550_reference_recoveryv2_MLP_S"
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S7_registryv2_stationaryv2_q06_h80_BI_E_PVC_INDEPENDENT_PROXY_d040_refere_c0e5e2470f308494",
+      "scene": "S7",
+      "role": "reference",
+      "method": "REFERENCE",
+      "physical_config_id": "00677767f715f043",
+      "outer_family": "expa_panel_S7",
+      "split": "train",
+      "status": "TASK_INCOMPLETE",
+      "reason": "CORE_ALIGNMENT_NO_VISIBLE_PLANE",
+      "native_steps": 2804,
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_expa1r5_S7_registryv2_stationaryv2_q06_h80_BI_E_PVC_INDEPENDENT_PROXY_d040_refere_c0e5e2470f308494"
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S1_expa_outer_00_train_registryv2_stationaryv2_q06_h80_BI_B_WALL_NOWALL_d_80f4c8ff784d42d7",
+      "scene": "S1",
+      "role": "reference",
+      "method": "REFERENCE",
+      "physical_config_id": "a7ff8aa6fde753ac",
+      "outer_family": "expa_outer_00_train",
+      "split": "train",
+      "status": "COMPLETED",
+      "reason": null,
+      "native_steps": 12360,
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_expa1r5_S1_expa_outer_00_train_registryv2_stationaryv2_q06_h80_BI_B_WALL_NOWALL_d_80f4c8ff784d42d7"
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S7_registryv2_rgbd_consensus_v1_stationaryv2_q06_h80_BI_E_PVC_INDEPENDENT_e28d1a1429d0e755",
+      "scene": "S7",
+      "role": "reference",
+      "method": "REFERENCE",
+      "physical_config_id": "00677767f715f043",
+      "outer_family": "expa_panel_S7",
+      "split": "train",
+      "status": "TECHNICAL_FAILURE",
+      "reason": "UNREGISTERED_FEEDBACK_ROUTE_TIME_BUDGET",
+      "native_steps": 7880,
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_expa1r5_S7_registryv2_rgbd_consensus_v1_stationaryv2_q06_h80_BI_E_PVC_INDEPENDENT_e28d1a1429d0e755"
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S1_expa_outer_00_train_registryv2_stationaryv2_q06_h80_BI_B_WALL_NOWALL_d_de92c79026f40483",
+      "scene": "S1",
+      "role": "reference",
+      "method": "REFERENCE",
+      "physical_config_id": "a7ff8aa6fde753ac",
+      "outer_family": "expa_outer_00_train",
+      "split": "train",
+      "status": "RUNNING",
+      "reason": null,
+      "native_steps": 8800,
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_expa1r5_S1_expa_outer_00_train_registryv2_stationaryv2_q06_h80_BI_B_WALL_NOWALL_d_de92c79026f40483"
+    }
+  ],
+  "coverage": [
+    {
+      "scene": "S1",
+      "scene_id": "BI_B_WALL_NOWALL",
+      "actual_runs": 15,
+      "actual_configs": 2,
+      "P_configs": 2,
+      "B_configs": 0,
+      "U_or_pending_configs": 0,
+      "attempted_online_methods": "Causal-TCN;E1;E2;MLP-H;MLP-S;R1;R1_FIXED;R2;R2-M;R2-P;R2_FIXED",
+      "online_complete": 11
+    },
+    {
+      "scene": "S2",
+      "scene_id": "BI_D_DENSITY_HIGH",
+      "actual_runs": 12,
+      "actual_configs": 1,
+      "P_configs": 1,
+      "B_configs": 0,
+      "U_or_pending_configs": 0,
+      "attempted_online_methods": "Causal-TCN;E1;E2;MLP-H;MLP-S;R1;R1_FIXED;R2;R2-M;R2-P;R2_FIXED",
+      "online_complete": 11
+    },
+    {
+      "scene": "S3",
+      "scene_id": "BI_A02_RIGID_BOARD",
+      "actual_runs": 3,
+      "actual_configs": 1,
+      "P_configs": 0,
+      "B_configs": 0,
+      "U_or_pending_configs": 1,
+      "attempted_online_methods": "R2",
+      "online_complete": 1
+    },
+    {
+      "scene": "S4",
+      "scene_id": "BI_B_WALL_02CM",
+      "actual_runs": 3,
+      "actual_configs": 1,
+      "P_configs": 0,
+      "B_configs": 0,
+      "U_or_pending_configs": 1,
+      "attempted_online_methods": "R2",
+      "online_complete": 1
+    },
+    {
+      "scene": "S5",
+      "scene_id": "BI_B_WALL_04CM",
+      "actual_runs": 3,
+      "actual_configs": 1,
+      "P_configs": 0,
+      "B_configs": 1,
+      "U_or_pending_configs": 0,
+      "attempted_online_methods": "R2",
+      "online_complete": 0
+    },
+    {
+      "scene": "S6",
+      "scene_id": "BI_B_WALL_06CM",
+      "actual_runs": 6,
+      "actual_configs": 1,
+      "P_configs": 0,
+      "B_configs": 1,
+      "U_or_pending_configs": 0,
+      "attempted_online_methods": "E1;E2;MLP-S;R2",
+      "online_complete": 1
+    },
+    {
+      "scene": "S7",
+      "scene_id": "BI_E_PVC_INDEPENDENT_PROXY",
+      "actual_runs": 8,
+      "actual_configs": 1,
+      "P_configs": 1,
+      "B_configs": 0,
+      "U_or_pending_configs": 0,
+      "attempted_online_methods": "E1;E2;R2",
+      "online_complete": 1
+    },
+    {
+      "scene": "S8",
+      "scene_id": "BI_E_OPEN_MESH_PROXY",
+      "actual_runs": 13,
+      "actual_configs": 1,
+      "P_configs": 1,
+      "B_configs": 0,
+      "U_or_pending_configs": 0,
+      "attempted_online_methods": "Causal-TCN;E1;E2;MLP-H;MLP-S;R1;R1_FIXED;R2;R2-M;R2-P;R2_FIXED",
+      "online_complete": 11
+    },
+    {
+      "scene": "S9",
+      "scene_id": "BI_F_TOP_RAIL",
+      "actual_runs": 12,
+      "actual_configs": 1,
+      "P_configs": 1,
+      "B_configs": 0,
+      "U_or_pending_configs": 0,
+      "attempted_online_methods": "Causal-TCN;E1;E2;MLP-H;MLP-S;R1;R1_FIXED;R2;R2-M;R2-P;R2_FIXED",
+      "online_complete": 11
+    }
+  ],
+  "verified_no_contact_histories": 2,
+  "frozen_models": {
+    "fits": 55,
+    "checkpoint_hash_failures": [],
+    "source_hash_failures": []
+  },
+  "normal_response": {
+    "status": "ACTUALLY_FITTED_TRAIN_ONLY_RIDGE_RESPONSE_MODEL",
+    "source_episode_ids": [
+      "ordinary_core_v4_expa1r5_S1_expa_free_response_0_registryv2_stationaryv2_q06_h80_BI_B_WALL_NOWALL__8e03262675215f75"
+    ],
+    "checkpoint_sha256": "0cecc83995caa37e47176721105630805f7a9caea512d8df87c96632f0f24fd5",
+    "not_classifier_training": true,
+    "independent_evaluation_pending": true
+  },
+  "normal_heldout_run": {
+    "status": "ACTUAL_HELDOUT_NO_CONTACT_RUN_EVALUATION",
+    "training_source_ids": [
+      "ordinary_core_v4_expa1r5_S1_expa_free_response_0_registryv2_stationaryv2_q06_h80_BI_B_WALL_NOWALL__8e03262675215f75"
+    ],
+    "rows": [
+      {
+        "episode_id": "ordinary_core_v4_expa1r5_S1_expa_free_response_1_registryv2_stationaryv2_q06_h80_BI_B_WALL_NOWALL__b9174cc986bcc2cd",
+        "horizon_s": 0.1,
+        "targets": 114,
+        "raw_feature_rmse": 0.14306633174419403,
+        "zero_change_raw_feature_rmse": 0.03418697416782379,
+        "standardized_rmse": 3.073259115219116,
+        "independent_run": true,
+        "independent_outer_family": false
+      },
+      {
+        "episode_id": "ordinary_core_v4_expa1r5_S1_expa_free_response_1_registryv2_stationaryv2_q06_h80_BI_B_WALL_NOWALL__b9174cc986bcc2cd",
+        "horizon_s": 0.25,
+        "targets": 107,
+        "raw_feature_rmse": 0.1245884895324707,
+        "zero_change_raw_feature_rmse": 0.09094955027103424,
+        "standardized_rmse": 2.9131484031677246,
+        "independent_run": true,
+        "independent_outer_family": false
+      },
+      {
+        "episode_id": "ordinary_core_v4_expa1r5_S1_expa_free_response_1_registryv2_stationaryv2_q06_h80_BI_B_WALL_NOWALL__b9174cc986bcc2cd",
+        "horizon_s": 0.5,
+        "targets": 95,
+        "raw_feature_rmse": 0.1203402653336525,
+        "zero_change_raw_feature_rmse": 0.15563850104808807,
+        "standardized_rmse": 3.131643295288086,
+        "independent_run": true,
+        "independent_outer_family": false
+      }
+    ],
+    "classification_labels_used": false,
+    "not_a_classifier_or_physical_family_generalization_test": true
+  },
+  "actual_classifier_training_pointer": null,
+  "current_job": "ordinary_core_v4_expa1r5_S1_expa_outer_00_train_registryv2_stationaryv2_q06_h80_BI_B_WALL_NOWALL_d_de92c79026f40483",
+  "worker_pid": 2001441,
+  "runner_pid": 1995732,
+  "native_physics_steps_live": 8800,
+  "native_allocation": 448,
+  "charged_native_attempts": 447,
+  "services": {
+    "sim5090-expa-recovery-v4b": "MainPID=1995732\nActiveState=active",
+    "sim5090-expa-recovery-v5": "MainPID=2003760\nActiveState=active"
+  },
+  "live_resources": {
+    "gpu_mib": 12490,
+    "rss_mib": 7933.734375,
+    "available_ram_mib": 22814.8671875,
+    "disk_gib": 791.4155311584473
+  },
+  "geometry_runs": 54,
+  "geometry_landmarks": 300,
+  "geometry_errors": [],
+  "video_path": "/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/experiment_a/GEOMETRY_AUDIT_V2/HIDDEN_WALL6_ACTUAL_GEOMETRY_1080p.mp4",
+  "video_sha256": "3155ffd0ce2b78c57752d908db47407ce7875bb8ebd63911be6650d0ca786ea1",
+  "video_decode": {
+    "programs": [],
+    "streams": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "10/1",
+        "duration": "9.000000",
+        "nb_read_frames": "90"
+      }
+    ]
+  },
+  "research_complete": false
+}

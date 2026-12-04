@@ -82,7 +82,7 @@ def task_id(name):
 
 
 def pair(family,sid,mass,method='REFERENCE',seed=7550,outer=None,adapter=None,passage_leg_s=None,
-         scene_overrides=None,registry_revision=None):
+         scene_overrides=None,registry_revision=None,alignment_revision=None):
     outer=outer or {}
     family_id=outer.get('family','expa_panel_'+family)
     width=outer.get('width_m',1.4);split=outer.get('split','train')
@@ -92,6 +92,9 @@ def pair(family,sid,mass,method='REFERENCE',seed=7550,outer=None,adapter=None,pa
         if registry_revision!=REVISION:raise ValueError('UNREGISTERED_EXPA_REGISTRY_REVISION')
         tag+='_registryv2'
     if adapter:tag+='_rgbd_consensus_v1'
+    if alignment_revision:
+        if alignment_revision!='EXPA_CONTROLLED_STATIONARY_ALIGNMENT_V2':raise ValueError('UNREGISTERED_ALIGNMENT_REVISION')
+        tag+='_stationaryv2'
     if passage_leg_s is not None:
         if passage_leg_s!=50.:raise ValueError('UNREGISTERED_POSTDECISION_ROUTE_TIME')
         tag+='_route50s_v1'
@@ -121,6 +124,7 @@ def pair(family,sid,mass,method='REFERENCE',seed=7550,outer=None,adapter=None,pa
     p.update(core_protocol_data_version=REV,core_rgbd_approach=False,experiment_a_controlled_alignment=True,experiment_a_fast_mode=True,experiment_a_phase='A1',core_v4_unified_reference_protocol=REFERENCE,goal_behind_visible_plane_m=3.,passage_side='center',side_then_pass=False)
     if registry_revision:
         p.update(experiment_a_registry_revision=registry_revision,core_geometry_audit_v1=True)
+    if alignment_revision:p['core_controlled_stationary_alignment_revision']=alignment_revision
     if passage_leg_s is not None:
         p.update(feedback_leg_time_budget_s=passage_leg_s,
                  postdecision_execution_revision='EXPA_ROUTE_LEG_50S_V1')
@@ -169,7 +173,12 @@ def execute(group,pairs):
     if mark.exists():reg=read(mark)
     else:
         catalog(pairs,persist=False)
-        for j,i in pairs:preflight(j)
+        for j,i in pairs:
+            # Validate the identical execution-time route contract before Kit,
+            # including the optional 50s revision flag; no native charge.
+            from sim5090_expa_route_budget import leg_budget_s
+            leg_budget_s(read(j['standing_protocol']))
+            preflight(j)
         m=queue.register([j for j,i in pairs], 'Experiment A '+group+': nine-family reference/online panel; B retract/end, P center direct 3m; no bypass/PPO; '+str(REQUEST),repair_reason='Versioned Experiment A terminal semantics, local prerequisite circuits and independently capped reference validation. Opt-in fragmented-mask RGB-D adapter is recorded per task; old default behavior and native physical protections retained.',rolling=True)
         reg=dict(manifest=m['manifest_path'],ids=[j['id']for j,i in pairs]);catalog(pairs);immutable(mark,reg)
     while True:

@@ -1,0 +1,5 @@
+Experiment A 恢复阶段真实视频
+
+[几何视频](/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/experiment_a/GEOMETRY_AUDIT_V2/HIDDEN_WALL6_ACTUAL_GEOMETRY_1080p.mp4) · [匹配曲线](/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/experiment_a/GEOMETRY_AUDIT_V2/MATCHED_REAL_RESPONSE_CURVES.png) · [完整原始指标表](/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/experiment_a/GEOMETRY_AUDIT_V2/ACTUAL_GEOMETRY_LANDMARKS.csv) · [响应分化时刻](/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/experiment_a/GEOMETRY_AUDIT_V2/DESCRIPTIVE_PREDECISION_ONSET.csv) · [方法缺失矩阵](/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/experiment_a/MISSING_METHOD_CONFIG_MATRIX_V2.csv)
+
+几何视频源：ordinary_core_v4_expa1r5_S6_q06_h80_BI_B_WALL_06CM_d040_probe_s7550_r2；离线模拟状态几何可视化，10Hz真实采样，无新物理、无补帧观测。SHA256 3155ffd0ce2b78c57752d908db47407ce7875bb8ebd63911be6650d0ca786ea1。

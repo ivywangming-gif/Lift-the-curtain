@@ -155,7 +155,8 @@ def free_response_controls(count=2):
     for k,x in enumerate((1.35,1.50)[:count]):
         outer=dict(family=f'expa_free_response_{k}',split='train',width_m=1.4,damping=.055,static_friction=.48)
         job,item=pair('S1','BI_B_WALL_NOWALL',.252,'REFERENCE',7800+k,outer,
-                      scene_overrides={'geometry':{'center_x_m':x}},registry_revision=REVISION)
+                      scene_overrides={'geometry':{'center_x_m':x}},registry_revision=REVISION,
+                      alignment_revision='EXPA_CONTROLLED_STATIONARY_ALIGNMENT_V2')
         protocol=read(job['standing_protocol']);protocol['core_role']='probe'
         protocol.update(core_authored_plane_revision='EXPA_AUTHORED_PLANE_FIXED_ROBOT_V1',
                         core_alignment_position_closure=False)
@@ -167,7 +168,7 @@ def free_response_controls(count=2):
                     outer_physical_family_id='expa_panel_matched_outer252',
                     role='free_response_control',method='NO_MODEL_CONTROL',run=str(BASE/'ordinary_skills_queue'/task))
         state('RUNNING_TRAIN_ONLY_FAR_NO_CONTACT_RESPONSE_CONTROL',plane_x_m=x)
-        execute('a1r5_registryv2_free_response_'+str(k),[(job,item)])
+        execute('a1r5_registryv2_stationaryv2_free_response_'+str(k),[(job,item)])
 
 
 def train_if_supported():

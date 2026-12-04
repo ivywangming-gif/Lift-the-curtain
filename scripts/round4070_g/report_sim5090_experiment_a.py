@@ -103,6 +103,22 @@ def evidence(item):
                     source_sha256=sha(contact)if contact.exists()else None,global_contacts_not_used=True)
             out.update(coverage=cov,interaction=inter)
             initial=read(run/'core_initial_rigid_clearance.json')if(run/'core_initial_rigid_clearance.json').exists()else{}
+            if rigid and protocol.get('independent_reference_capture_policy')=='EXPA_RECOVERY_STATIONARY_FULL_REFERENCE_V3':
+                # Registered new rule only: a native fixed barrier spanning the
+                # walking aperture does not require deliberate collision. The
+                # reference's clean return was independently checked above.
+                from audit_sim5090_expa_hidden_geometry import wall_geometry
+                native=wall_geometry(run)
+                span=native.get('world_max_m',[0,0,0])[1]-native.get('world_min_m',[0,0,0])[1]
+                valid=bool(cov['valid']and native.get('collision_enabled')and native.get('meters_per_unit')==1.
+                    and span>=scene['geometry']['width_m']-.001
+                    and native.get('world_min_m',[0,0,1])[2]<=.005
+                    and initial.get('minimum_native_AABB_gap_m',-1)>=.005)
+                out['registered_native_barrier_geometry_v3']=dict(valid=valid,actual_usd=native,
+                    hand_contact_required=False,reference_motion_return_separately_validated=True,legacy_evidence_unchanged=True)
+                if valid:
+                    out.update(label=0,reason='V3_INDEPENDENT_NATIVE_FIXED_BARRIER_COVERAGE_AND_CLEAN_REFERENCE_RETURN')
+                    return out
             if cov['valid']and inter['valid']and initial.get('minimum_native_AABB_gap_m',-1)>=.005:
                 out.update(label=0,reason='INDEPENDENT_COVERAGE_AND_'+inter.get('mode','CLOTH_MEDIATED')+'_INTERACTION')
             else:out['reason']='RIGID_OR_CLOTH_INTERACTION_NOT_ESTABLISHED'

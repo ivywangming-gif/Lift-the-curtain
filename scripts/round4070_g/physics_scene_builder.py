@@ -201,6 +201,14 @@ def create_scene(stage,spec,prim_root='/World/GScene'):
                 UsdPhysics.RigidBodyAPI.Apply(prim.GetPrim());UsdPhysics.MassAPI.Apply(prim.GetPrim()).CreateMassAttr(float(mass))
                 if mechanism=='PRISMATIC_RAIL':
                     joint=UsdPhysics.PrismaticJoint.Define(stage,path+'_Rail');joint.CreateBody1Rel().SetTargets([Sdf.Path(path)]);joint.CreateAxisAttr('Y');joint.CreateLocalPos0Attr(Gf.Vec3f(*center));joint.CreateLowerLimitAttr(-t['rail_limit_m']);joint.CreateUpperLimitAttr(t['rail_limit_m'])
+                    # Optional parameterized proxy: F=-damping*v, never a
+                    # claim of measured track friction. Legacy rails unchanged.
+                    if 'rail_viscous_damping_ns_m' in t:
+                        damping=float(t['rail_viscous_damping_ns_m']);limit=float(t['rail_resistance_force_limit_n'])
+                        if not 0<damping<=10 or not 0<limit<=10:raise ValueError('RAIL_PROXY_RESISTANCE_RANGE')
+                        drive=UsdPhysics.DriveAPI.Apply(joint.GetPrim(),'linear')
+                        drive.CreateTypeAttr('force');drive.CreateStiffnessAttr(0.)
+                        drive.CreateDampingAttr(damping);drive.CreateTargetVelocityAttr(0.);drive.CreateMaxForceAttr(limit)
             ap=path+'_Attachment'
             if not deformableUtils.create_auto_deformable_attachment(stage,Sdf.Path(ap),Sdf.Path(mesh_path),Sdf.Path(path)):raise RuntimeError('Could not create '+ap)
             a=stage.GetPrimAtPath(ap)

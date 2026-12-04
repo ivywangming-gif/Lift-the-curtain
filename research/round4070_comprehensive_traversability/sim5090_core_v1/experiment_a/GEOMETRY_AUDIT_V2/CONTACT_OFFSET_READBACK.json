@@ -1,0 +1,110 @@
+{
+  "source_episode": "ordinary_core_v4_expa1r5_S6_q06_h80_BI_B_WALL_06CM_d040_probe_s7550_r2",
+  "actual_saved_usd": [
+    {
+      "path": "/World/envs/env_0/Robot/left_rubber_hand/collisions/left_rubber_hand/node_STL_BINARY_",
+      "attributes": {
+        "physxCollision:contactOffset": {
+          "authored": false,
+          "saved_value": null
+        },
+        "physxCollision:restOffset": {
+          "authored": false,
+          "saved_value": null
+        },
+        "omniphysics:surfaceThickness": {
+          "authored": false,
+          "saved_value": null
+        }
+      },
+      "schemas": "SdfTokenListOp(Explicit Items: [PhysicsCollisionAPI, PhysicsMeshCollisionAPI])"
+    },
+    {
+      "path": "/World/envs/env_0/Robot/right_rubber_hand/collisions/right_rubber_hand/node_STL_BINARY_",
+      "attributes": {
+        "physxCollision:contactOffset": {
+          "authored": false,
+          "saved_value": null
+        },
+        "physxCollision:restOffset": {
+          "authored": false,
+          "saved_value": null
+        },
+        "omniphysics:surfaceThickness": {
+          "authored": false,
+          "saved_value": null
+        }
+      },
+      "schemas": "SdfTokenListOp(Explicit Items: [PhysicsCollisionAPI, PhysicsMeshCollisionAPI])"
+    },
+    {
+      "path": "/World/Bimanual/sheet_00/Sheet",
+      "attributes": {
+        "physxCollision:contactOffset": {
+          "authored": false,
+          "saved_value": null
+        },
+        "physxCollision:restOffset": {
+          "authored": false,
+          "saved_value": null
+        },
+        "omniphysics:surfaceThickness": {
+          "authored": false,
+          "saved_value": null
+        }
+      },
+      "schemas": "SdfTokenListOp(Explicit Items: [OmniPhysicsDeformableBodyAPI, OmniPhysicsSurfaceDeformableSimAPI, PhysicsCollisionAPI])"
+    },
+    {
+      "path": "/World/Bimanual/sheet_00/Sheet_PhysicsMaterial",
+      "attributes": {
+        "physxCollision:contactOffset": {
+          "authored": false,
+          "saved_value": null
+        },
+        "physxCollision:restOffset": {
+          "authored": false,
+          "saved_value": null
+        },
+        "omniphysics:surfaceThickness": {
+          "authored": true,
+          "saved_value": 0.0020000000949949026
+        }
+      },
+      "schemas": "SdfTokenListOp(Explicit Items: [OmniPhysicsDeformableMaterialAPI, OmniPhysicsSurfaceDeformableMaterialAPI])"
+    },
+    {
+      "path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+      "attributes": {
+        "physxCollision:contactOffset": {
+          "authored": true,
+          "saved_value": 0.004999999888241291
+        },
+        "physxCollision:restOffset": {
+          "authored": true,
+          "saved_value": 0.0
+        },
+        "omniphysics:surfaceThickness": {
+          "authored": false,
+          "saved_value": null
+        }
+      },
+      "schemas": "SdfTokenListOp(Explicit Items: [PhysicsCollisionAPI, PhysxCollisionAPI])"
+    }
+  ],
+  "installed_schema_sources": [
+    {
+      "path": "/home/ivy/miniconda3/envs/falcon_isaaclab/lib/python3.11/site-packages/isaacsim/extscache/omni.usd.schema.physx-107.3.26+107.3.3.lx64.r.cp311.u353/plugins/PhysxSchema/resources/generatedSchema.usda",
+      "sha256": "d2dd1873e165d280ac302f2b2e6e95cc5c4c1f72580478492990ea0f711e00f8"
+    },
+    {
+      "path": "/home/ivy/miniconda3/envs/falcon_isaaclab/lib/python3.11/site-packages/isaacsim/extscache/omni.usd.schema.physx-107.3.26+107.3.3.lx64.r.cp311.u353/plugins/OmniUsdPhysicsDeformableSchema/resources/generatedSchema.usda",
+      "sha256": "8e3ed43027037a4d20c69290cef0a7e64be45b4040a440212e8c27207f127f80"
+    }
+  ],
+  "contact_offset_default": "-inf: simulation chooses according to shape extent",
+  "rest_offset_default": "-inf: simulation chooses; rigid body default zero per installed schema",
+  "effective_auto_selected_solver_offsets": "NOT_RECORDED_NOT_RECOVERABLE_FROM_THIS_USD",
+  "cloth_surface_thickness_m": 0.002,
+  "no_5mm_proxy_as_contact_certificate": true
+}
