@@ -1,0 +1,12 @@
+method,actual_online,P,B,U,TP,TN,FP,FN,no_decision_valid,correct_all_valid,valid_reference_denominator,correct_all_valid_rate,completed_decision_accuracy,execution_success_valid,early_correct_P,early_correct_B,reference_coverage,formal_ranking_allowed
+E1,6,5,1,0,5,0,0,0,1,5,6,0.8333333333333334,1.0,5,0,0,1.0,False
+E2,5,5,0,0,4,0,0,0,1,4,5,0.8,1.0,4,0,0,1.0,False
+MLP-S,4,4,0,0,4,0,0,0,0,4,4,1.0,1.0,4,0,0,1.0,False
+MLP-H,4,4,0,0,4,0,0,0,0,4,4,1.0,1.0,4,0,0,1.0,False
+Causal-TCN,4,4,0,0,4,0,0,0,0,4,4,1.0,1.0,4,0,0,1.0,False
+R1,4,4,0,0,4,0,0,0,0,4,4,1.0,1.0,4,0,0,1.0,False
+R2-M,4,4,0,0,4,0,0,0,0,4,4,1.0,1.0,4,0,0,1.0,False
+R2-P,4,4,0,0,4,0,0,0,0,4,4,1.0,1.0,4,0,0,1.0,False
+R2,9,5,2,2,4,2,0,0,1,6,7,0.8571428571428571,1.0,5,0,2,0.7777777777777778,False
+R1_FIXED,4,4,0,0,4,0,0,0,0,4,4,1.0,1.0,4,0,0,1.0,False
+R2_FIXED,4,4,0,0,4,0,0,0,0,4,4,1.0,1.0,4,0,0,1.0,False
