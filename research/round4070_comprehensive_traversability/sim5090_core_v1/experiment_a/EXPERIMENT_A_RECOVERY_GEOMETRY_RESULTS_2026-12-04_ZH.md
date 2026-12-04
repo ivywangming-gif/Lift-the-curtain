@@ -1,10 +1,12 @@
 Experiment A 恢复执行与隐藏墙几何审计实际报告
 
-统计时刻：2026-12-04T12:38:55.689052+08:00。这是可恢复的进行中结果，研究未完成；没有 push。
+统计时刻：2026-12-04T12:48:28.112572+08:00。这是可恢复的进行中结果，研究未完成；没有 push。
 
-**实际结论。** 配置登记冲突已修复，并已取得两条真实无接触 Train 历史、实际拟合正常响应回归模型，恢复了独立物理家族采集。困难负例的附加 E2、MLP-S 实际运行仍触发几何保护，未把失败计作正确判断。PVC 曾在平面提取失败；补回既有碎片 mask 共识适配后已完成对齐及探测，但随后因50秒路由缺少版本标志触发校验，未完成通行。已改用现有route50注册接口，并将同一执行期校验移到Native启动前；修复后的完整通过仍待实际验收。当前不能确定最佳方法，也不能宣称误放行风险低于5%。
+**实际结论。** 配置登记冲突已修复，并已取得两条真实无接触 Train 历史、实际拟合正常响应回归模型，恢复了独立物理家族采集。困难负例的附加 E2、MLP-S 实际运行仍触发几何保护，未把失败计作正确判断。PVC 曾在平面提取失败；补回既有碎片 mask 共识适配后已完成对齐及探测，但随后因50秒路由缺少版本标志触发校验，未完成通行。已改用现有route50注册接口，并将同一执行期校验移到Native启动前。最近修订的PVC任务状态为 RUNNING，实际物理步 12800，停止原因为 尚无。 当前不能确定最佳方法，也不能宣称误放行风险低于5%。
 
-**完成量与后台。** Experiment A 各版本至少有一步实际物理步进的任务 88 项；当前修订实际启动 78 项，其中已结束 77 项、已结束任务累计 793580 步。当前 worker PID 2001441，任务 `ordinary_core_v4_expa1r5_S1_expa_outer_00_train_registryv2_stationaryv2_q06_h80_BI_B_WALL_NOWALL_d_de92c79026f40483`，已记录 8800 步。完整原始任务及取消原因见 RECOVERY_ACTUAL_TASKS.csv；零步取消未计作 Native 实验。
+**本轮新数据。** 新采集的完整、干净独立参考：Train P 2 条/1 个物理配置，B 0 条/0 个物理配置；Validation P 0 条/0 个物理配置，B 0 条/0 个物理配置。重复初值不是独立物理配置；保护前派生前缀及1秒标签检查不计入这些干净完整参考数量。
+
+**完成量与后台。** Experiment A 各版本至少有一步实际物理步进的任务 89 项；当前修订实际启动 79 项，其中已结束 78 项、已结束任务累计 805976 步。当前 worker PID 2007316，任务 `ordinary_core_v4_expa1r5_S7_registryv2_rgbd_consensus_v1_stationaryv2_route50s_v1_q06_h80_BI_E_PVC_04478a153a8954fa`，已记录 12800 步。完整原始任务及取消原因见 RECOVERY_ACTUAL_TASKS.csv；零步取消未计作 Native 实验。
 
 |新增/恢复场景|方法|实际状态|物理步|停止原因|
 |---|---|---|---:|---|
@@ -17,7 +19,8 @@ Experiment A 恢复执行与隐藏墙几何审计实际报告
 |S7|REFERENCE|TASK_INCOMPLETE|2804|CORE_ALIGNMENT_NO_VISIBLE_PLANE|
 |S1|REFERENCE|COMPLETED|12360|—|
 |S7|REFERENCE|TECHNICAL_FAILURE|7880|UNREGISTERED_FEEDBACK_ROUTE_TIME_BUDGET|
-|S1|REFERENCE|RUNNING|8800|—|
+|S1|REFERENCE|COMPLETED|12396|—|
+|S7|REFERENCE|RUNNING|12800|—|
 
 **登记及启动修复。** 先修改物理属性再计算摘要；物理配置、完整文件和匹配外层家族分开登记；不可变检查及旧字节保留。另修复 worker 将远帘位置强行写回0.72m的问题，新对照保留机器人世界初态并把布料真正移远。初始航向已在现有约3.44度容差内时，采用静止复核而不启动不必要的转向步态。首次远帘对照7808步后对齐超时，证据保留；修复后两个对照7816/7808步完成，无保护中断。报告进程的 pxr 导入问题通过统一 USD 运行环境处理，未伪装成物理崩溃。独立协调器在任务边界加载修订，未中断正在步进的 worker。
 
@@ -33,7 +36,7 @@ Experiment A 恢复执行与隐藏墙几何审计实际报告
 |S4|3|1|0|0|1|R2|
 |S5|3|1|0|1|0|R2|
 |S6|6|1|0|1|0|E1;E2;MLP-S;R2|
-|S7|8|1|1|0|0|E1;E2;R2|
+|S7|9|1|1|0|0|E1;E2;R2|
 |S8|13|1|1|0|0|Causal-TCN;E1;E2;MLP-H;MLP-S;R1;R1_FIXED;R2;R2-M;R2-P;R2_FIXED|
 |S9|12|1|1|0|0|Causal-TCN;E1;E2;MLP-H;MLP-S;R1;R1_FIXED;R2;R2-M;R2-P;R2_FIXED|
 
@@ -53,7 +56,7 @@ Experiment A 恢复执行与隐藏墙几何审计实际报告
 
 **实际后续执行。** 沿用原14外层家族安排，先执行7个Train/Validation外层家族×4条件×2seed共56条完整有界独立参考，再执行已有裸墙/PVC/mesh/rail代理的参数化参考。1秒短参考只用于独立标签验收，不冒充完整预算历史。完整任务若因保守包络不确定性中断，只可使用首次保护前至少200ms、已有独立同配置真值绑定的真实前缀及mask；原失败仍为失败，不从保护直接生成B。新裸墙规则独立记录Native覆盖几何和干净回位，不要求危险撞墙；旧U记录不改写。S9新增2N·s/m、5N上限的参数化粘滞阻力，保存动态滑块位置；其实际可移动性仍待相应Native运行验收，未宣称已标定材料。
 
-当前服务：`{'sim5090-expa-recovery-v4b': 'MainPID=1995732\nActiveState=active', 'sim5090-expa-recovery-v5': 'MainPID=2003760\nActiveState=active'}`。单Kit锁、资源保护、任务超时及配置局部熔断保留；账本累计保留，已用Native 447、本队列分配 448，没有重置旧438/439账目。每个新任务执行前追加登记。独立服务无需Codex会话持续等待；结束已实现的开发队列也不等于研究完成。Calibration、A2双向早停、R3和Test/Confirmation仍待前置真实结果，不存在已完成声明。
+当前服务：`{'sim5090-expa-recovery-v4b': 'MainPID=0\nActiveState=inactive', 'sim5090-expa-recovery-v5': 'MainPID=2003760\nActiveState=active'}`。单Kit锁、资源保护、任务超时及配置局部熔断保留；账本累计保留，已用Native 448、本队列分配 449，没有重置旧438/439账目。每个新任务执行前追加登记。独立服务无需Codex会话持续等待；结束已实现的开发队列也不等于研究完成。Calibration、A2双向早停、R3和Test/Confirmation仍待前置真实结果，不存在已完成声明。
 
 [几何视频](/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/experiment_a/GEOMETRY_AUDIT_V2/HIDDEN_WALL6_ACTUAL_GEOMETRY_1080p.mp4) · [匹配曲线](/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/experiment_a/GEOMETRY_AUDIT_V2/MATCHED_REAL_RESPONSE_CURVES.png) · [完整原始指标表](/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/experiment_a/GEOMETRY_AUDIT_V2/ACTUAL_GEOMETRY_LANDMARKS.csv) · [响应分化时刻](/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/experiment_a/GEOMETRY_AUDIT_V2/DESCRIPTIVE_PREDECISION_ONSET.csv) · [方法缺失矩阵](/home/ivy/curtein/round4070-g-5090/research/round4070_comprehensive_traversability/sim5090_core_v1/experiment_a/MISSING_METHOD_CONFIG_MATRIX_V2.csv)
 

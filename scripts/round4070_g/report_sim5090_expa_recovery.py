@@ -33,7 +33,14 @@ def main():
         p=subprocess.run(['systemctl','--user','show',name+'.service','-p','ActiveState','-p','MainPID'],capture_output=True,text=True);services[name]=p.stdout.strip()
     geo=read(R/'GEOMETRY_AUDIT_V2/GEOMETRY_AUDIT.json');video=R/'GEOMETRY_AUDIT_V2/HIDDEN_WALL6_ACTUAL_GEOMETRY_1080p.mp4';vproof=read(video.with_suffix('.json'))
     free=[e for e in refs if e.get('free_response')];normal=read(A/'normal_response_v2/manifest.json');held=read(A/'normal_response_v2/heldout_run_evaluation.json')
+    new_reference_ids={i['id'] for i in cat if i.get('recovery_capture_policy') and i['role']=='reference' and not i.get('independent_short_label_check')}
+    clean_new=[e for e in refs if e['id'] in new_reference_ids and e['label']>=0]
+    new_support={s:{str(y):dict(episodes=sum(e['label']==y and next(i for i in cat if i['id']==e['id'])['split']==s for e in clean_new),
+        physical_configs=len({next(i for i in cat if i['id']==e['id'])['physical_config_id'] for e in clean_new if e['label']==y and next(i for i in cat if i['id']==e['id'])['split']==s})) for y in (0,1)} for s in ('train','validation')}
+    pvc_rows=[r for r in rows if r['scene']=='S7' and r['method']=='REFERENCE' and r['status']!='NOT_RUN'];pvc_latest=pvc_rows[-1] if pvc_rows else None
+    pvc_note=('最近修订的PVC任务状态为 '+str(pvc_latest['status'])+'，实际物理步 '+str(pvc_latest['native_steps'])+'，停止原因为 '+str(pvc_latest['reason'] or '尚无')+'。') if pvc_latest else '没有新的PVC实际任务。'
     snap=dict(utc=now,current_revision=REV,actual_experiment_a_native_tasks_all_versions=len(actual),actual_current_revision_tasks=len(current),completed_current_revision=sum(i['id']in done for i in current),completed_current_revision_steps=sum(done.get(i['id'],{}).get('native_physics_steps',0)for i in current),current_revision_statuses=dict(Counter(done.get(i['id'],{}).get('status','RUNNING')for i in current)),new_tasks=rows,coverage=coverage,verified_no_contact_histories=len(free),frozen_models=frozen,normal_response=normal,normal_heldout_run=held,actual_classifier_training_pointer=read(A/'LATEST_TRAINING.json')if(A/'LATEST_TRAINING.json').exists()else None,current_job=cp.get('current_job'),worker_pid=cp.get('worker_pid'),runner_pid=cp.get('runner_pid'),native_physics_steps_live=cp.get('native_physics_steps'),native_allocation=cp.get('native_allocation'),charged_native_attempts=sum(bool(a.get('native_charged'))for a in cp['attempts']),services=services,live_resources=queue.resources(cp.get('worker_pid')),geometry_runs=len(geo['geometries']),geometry_landmarks=sum(1 for _ in csv.DictReader((R/'GEOMETRY_AUDIT_V2/ACTUAL_GEOMETRY_LANDMARKS.csv').open())),geometry_errors=geo['errors'],video_path=str(video),video_sha256=sha(video),video_decode=vproof['probe'],research_complete=False)
+    snap.update(new_clean_full_reference_support=new_support,latest_pvc_task=pvc_latest)
     write(R/'RECOVERY_GEOMETRY_ACTUAL_SNAPSHOT.json',snap)
     geom=[x for x in csv.DictReader((R/'GEOMETRY_AUDIT_V2/ACTUAL_GEOMETRY_LANDMARKS.csv').open())if x['id']=='ordinary_core_v4_expa1r5_S6_q06_h80_BI_B_WALL_06CM_d040_probe_s7550_r2'and x['event']=='committed_decision'][0]
     table='\n'.join('|{scene}|{actual_runs}|{actual_configs}|{P_configs}|{B_configs}|{U_or_pending_configs}|{attempted_online_methods}|'.format(**x)for x in coverage)
@@ -43,7 +50,9 @@ def main():
 
 统计时刻：{now}。这是可恢复的进行中结果，研究未完成；没有 push。
 
-**实际结论。** 配置登记冲突已修复，并已取得两条真实无接触 Train 历史、实际拟合正常响应回归模型，恢复了独立物理家族采集。困难负例的附加 E2、MLP-S 实际运行仍触发几何保护，未把失败计作正确判断。PVC 曾在平面提取失败；补回既有碎片 mask 共识适配后已完成对齐及探测，但随后因50秒路由缺少版本标志触发校验，未完成通行。已改用现有route50注册接口，并将同一执行期校验移到Native启动前；修复后的完整通过仍待实际验收。当前不能确定最佳方法，也不能宣称误放行风险低于5%。
+**实际结论。** 配置登记冲突已修复，并已取得两条真实无接触 Train 历史、实际拟合正常响应回归模型，恢复了独立物理家族采集。困难负例的附加 E2、MLP-S 实际运行仍触发几何保护，未把失败计作正确判断。PVC 曾在平面提取失败；补回既有碎片 mask 共识适配后已完成对齐及探测，但随后因50秒路由缺少版本标志触发校验，未完成通行。已改用现有route50注册接口，并将同一执行期校验移到Native启动前。{pvc_note} 当前不能确定最佳方法，也不能宣称误放行风险低于5%。
+
+**本轮新数据。** 新采集的完整、干净独立参考：Train P {new_support['train']['1']['episodes']} 条/{new_support['train']['1']['physical_configs']} 个物理配置，B {new_support['train']['0']['episodes']} 条/{new_support['train']['0']['physical_configs']} 个物理配置；Validation P {new_support['validation']['1']['episodes']} 条/{new_support['validation']['1']['physical_configs']} 个物理配置，B {new_support['validation']['0']['episodes']} 条/{new_support['validation']['0']['physical_configs']} 个物理配置。重复初值不是独立物理配置；保护前派生前缀及1秒标签检查不计入这些干净完整参考数量。
 
 **完成量与后台。** Experiment A 各版本至少有一步实际物理步进的任务 {len(actual)} 项；当前修订实际启动 {len(current)} 项，其中已结束 {snap['completed_current_revision']} 项、已结束任务累计 {snap['completed_current_revision_steps']} 步。当前 worker PID {snap['worker_pid']}，任务 `{snap['current_job']}`，已记录 {snap['native_physics_steps_live']} 步。完整原始任务及取消原因见 RECOVERY_ACTUAL_TASKS.csv；零步取消未计作 Native 实验。
 

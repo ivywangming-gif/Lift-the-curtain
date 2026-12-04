@@ -1,12 +1,12 @@
 {
-  "utc": "2026-12-04T12:38:55.689052+08:00",
+  "utc": "2026-12-04T12:48:28.112572+08:00",
   "current_revision": "CORE_V4_DOCK_40_Q06_HOLD80_EXPA1R5",
-  "actual_experiment_a_native_tasks_all_versions": 88,
-  "actual_current_revision_tasks": 78,
-  "completed_current_revision": 77,
-  "completed_current_revision_steps": 793580,
+  "actual_experiment_a_native_tasks_all_versions": 89,
+  "actual_current_revision_tasks": 79,
+  "completed_current_revision": 78,
+  "completed_current_revision_steps": 805976,
   "current_revision_statuses": {
-    "COMPLETED": 60,
+    "COMPLETED": 61,
     "TASK_INCOMPLETE": 8,
     "PHYSICAL_PROTECTION_STOP": 8,
     "TECHNICAL_FAILURE": 1,
@@ -138,10 +138,23 @@
       "physical_config_id": "a7ff8aa6fde753ac",
       "outer_family": "expa_outer_00_train",
       "split": "train",
+      "status": "COMPLETED",
+      "reason": null,
+      "native_steps": 12396,
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_expa1r5_S1_expa_outer_00_train_registryv2_stationaryv2_q06_h80_BI_B_WALL_NOWALL_d_de92c79026f40483"
+    },
+    {
+      "id": "ordinary_core_v4_expa1r5_S7_registryv2_rgbd_consensus_v1_stationaryv2_route50s_v1_q06_h80_BI_E_PVC_04478a153a8954fa",
+      "scene": "S7",
+      "role": "reference",
+      "method": "REFERENCE",
+      "physical_config_id": "00677767f715f043",
+      "outer_family": "expa_panel_S7",
+      "split": "train",
       "status": "RUNNING",
       "reason": null,
-      "native_steps": 8800,
-      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_expa1r5_S1_expa_outer_00_train_registryv2_stationaryv2_q06_h80_BI_B_WALL_NOWALL_d_de92c79026f40483"
+      "native_steps": 12800,
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_expa1r5_S7_registryv2_rgbd_consensus_v1_stationaryv2_route50s_v1_q06_h80_BI_E_PVC_04478a153a8954fa"
     }
   ],
   "coverage": [
@@ -214,7 +227,7 @@
     {
       "scene": "S7",
       "scene_id": "BI_E_PVC_INDEPENDENT_PROXY",
-      "actual_runs": 8,
+      "actual_runs": 9,
       "actual_configs": 1,
       "P_configs": 1,
       "B_configs": 0,
@@ -301,21 +314,21 @@
     "not_a_classifier_or_physical_family_generalization_test": true
   },
   "actual_classifier_training_pointer": null,
-  "current_job": "ordinary_core_v4_expa1r5_S1_expa_outer_00_train_registryv2_stationaryv2_q06_h80_BI_B_WALL_NOWALL_d_de92c79026f40483",
-  "worker_pid": 2001441,
-  "runner_pid": 1995732,
-  "native_physics_steps_live": 8800,
-  "native_allocation": 448,
-  "charged_native_attempts": 447,
+  "current_job": "ordinary_core_v4_expa1r5_S7_registryv2_rgbd_consensus_v1_stationaryv2_route50s_v1_q06_h80_BI_E_PVC_04478a153a8954fa",
+  "worker_pid": 2007316,
+  "runner_pid": 2003760,
+  "native_physics_steps_live": 12800,
+  "native_allocation": 449,
+  "charged_native_attempts": 448,
   "services": {
-    "sim5090-expa-recovery-v4b": "MainPID=1995732\nActiveState=active",
+    "sim5090-expa-recovery-v4b": "MainPID=0\nActiveState=inactive",
     "sim5090-expa-recovery-v5": "MainPID=2003760\nActiveState=active"
   },
   "live_resources": {
-    "gpu_mib": 12490,
-    "rss_mib": 7933.734375,
-    "available_ram_mib": 22814.8671875,
-    "disk_gib": 791.4155311584473
+    "gpu_mib": 12491,
+    "rss_mib": 7996.828125,
+    "available_ram_mib": 22600.89453125,
+    "disk_gib": 791.062557220459
   },
   "geometry_runs": 54,
   "geometry_landmarks": 300,
@@ -334,5 +347,40 @@
       }
     ]
   },
-  "research_complete": false
+  "research_complete": false,
+  "new_clean_full_reference_support": {
+    "train": {
+      "0": {
+        "episodes": 0,
+        "physical_configs": 0
+      },
+      "1": {
+        "episodes": 2,
+        "physical_configs": 1
+      }
+    },
+    "validation": {
+      "0": {
+        "episodes": 0,
+        "physical_configs": 0
+      },
+      "1": {
+        "episodes": 0,
+        "physical_configs": 0
+      }
+    }
+  },
+  "latest_pvc_task": {
+    "id": "ordinary_core_v4_expa1r5_S7_registryv2_rgbd_consensus_v1_stationaryv2_route50s_v1_q06_h80_BI_E_PVC_04478a153a8954fa",
+    "scene": "S7",
+    "role": "reference",
+    "method": "REFERENCE",
+    "physical_config_id": "00677767f715f043",
+    "outer_family": "expa_panel_S7",
+    "split": "train",
+    "status": "RUNNING",
+    "reason": null,
+    "native_steps": 12800,
+    "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/ordinary_core_v4_expa1r5_S7_registryv2_rgbd_consensus_v1_stationaryv2_route50s_v1_q06_h80_BI_E_PVC_04478a153a8954fa"
+  }
 }
