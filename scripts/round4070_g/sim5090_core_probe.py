@@ -24,6 +24,10 @@ def validate_core(a):
     if p.get('single_hand_nudge_v40') or p.get('diagonal_task_residual_v48') or a.checkpoint:raise ValueError('CORE_NO_NUDGE_OR_PPO')
     if 'core_v4_first_response_hold_grace_s'in p and not 0<float(p['core_v4_first_response_hold_grace_s'])<=1.:
         raise ValueError('CORE_V4_RESPONSE_INFORMATION_GRACE_MUST_BE_BOUNDED_1S')
+    if p.get('expa_reference_response_revision') not in (None,'EXPA_R4_EARLY_REFERENCE_HOLD_V1'):
+        raise ValueError('UNKNOWN_EXPA_REFERENCE_RESPONSE_REVISION')
+    if p.get('expa_rail_mobility_diagnostic') not in (None,'EXPA_R4_RAIL_FORCE_V1'):
+        raise ValueError('UNKNOWN_EXPA_RAIL_DIAGNOSTIC')
     if not .2<=p['hold_s']<=.5 or not 1.2<=g['width_m']<=1.6:raise ValueError('CORE_HOLD_OR_WIDTH_RANGE')
     if g['kind']=='surface':
         areal=s['physics']['density_kg_m3']*s['physics']['thickness_m']
@@ -348,8 +352,13 @@ class CoreProbeSkills(FeedbackPassageSkills):
                 actual_velocity=float(self.legal_tip_velocity[h,0])
                 lag=ref_velocity>.012 and actual_velocity<.012 and err[h]-self.core_baseline[h]>.012
                 response=lag or err[h]-self.core_baseline[h]>.08 or load[h]>.70
+                # New reference-only protocol: stop accumulating an infeasible
+                # target sooner. This never changes a motor/physics protection
+                # or generates a traversability label, and applies to P/B alike.
+                early_reference=p.get('expa_reference_response_revision')=='EXPA_R4_EARLY_REFERENCE_HOLD_V1'
+                if early_reference:response=response or err[h]-self.core_baseline[h]>.03
                 self.core_stall[h]=self.core_stall[h]+.02 if response else 0.
-                if self.core_stall[h]>=.15 and not self.core_frozen[h]:
+                if self.core_stall[h]>=(.04 if early_reference else .15) and not self.core_frozen[h]:
                     self.core_frozen[h]=True;self.core_block_events.append(dict(step=self.elapsed,time_s=t,hand=h,reason='BOUNDED_MOTOR_RESPONSE_HOLD_NOT_REFERENCE_LABEL',error_increase_rad=float(err[h]-self.core_baseline[h]),load_ratio=float(load[h])))
                 if not self.core_frozen[h]:self.core_progress[h]=min(1.,self.core_progress[h]+.02*self.governor_scale/duration)
                 desired[h*7:h*7+7]=self.path_reference(self.core_progress[h])[h*7:h*7+7]
@@ -402,6 +411,13 @@ class CoreProbeSkills(FeedbackPassageSkills):
         self.command=self.torch.zeros((1,3),device=self.device);self.last_command=self.command.clone();self.walk=self.torch.zeros(1,device=self.device);self.goal_y=self.torch.zeros(1,device=self.device)
         self.command_rows.append(dict(step=self.elapsed,time_s=self.elapsed*self.dt,phase=self.phase,alpha=self.core_progress.tolist(),body_command=[0.,0.,0.],upper_reference=self.upper[0].cpu().tolist(),odometry=self.odom.pose.tolist()))
         return self.command
+
+    def external_forces(self):
+        result=super().external_forces()
+        if self.protocol.get('expa_rail_mobility_diagnostic'):
+            from sim5090_expa_rail_diagnostic import apply_force
+            apply_force(self)
+        return result
 
     def task_safety(self):
         error=super().task_safety()
@@ -469,6 +485,9 @@ class CoreProbeSkills(FeedbackPassageSkills):
 
     def save_task(self):
         super().save_task();self.flush_core();
+        if self.protocol.get('expa_rail_mobility_diagnostic'):
+            from sim5090_expa_rail_diagnostic import save
+            save(self)
         from sim5090_expa_geometry_record import flush as flush_geometry
         flush_geometry(self)
         if hasattr(self,'cloth_guard_rows'):

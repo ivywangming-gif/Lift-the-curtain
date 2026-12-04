@@ -53,7 +53,7 @@ def metrics(rows):
     conf=Counter(('TP'if r['decision']=='PASSABLE'else'FN')if r['label']=='P'else('FP'if r['decision']=='PASSABLE'else'TN')for r in decided)
     tp,tn,fp,fn=[conf[k]for k in('TP','TN','FP','FN')]
     nP=sum(r['label']=='P'for r in valid);nB=sum(r['label']=='B'for r in valid)
-    early=lambda r:bool(r.get('correct')and str(r.get('decision_source','')).startswith('EARLY_EVIDENCE_'))
+    early=lambda r:bool(r.get('correct')and(str(r.get('decision_source','')).startswith('EARLY_EVIDENCE_')or r.get('decision_source')=='EARLY_CALIBRATED_PASSABLE'))
     tP=rate(sum(early(r)and r['label']=='P'for r in valid),nP);tB=rate(sum(early(r)and r['label']=='B'for r in valid),nB)
     out=dict(actual_runs=len(rows),valid_reference=len(valid),P=nP,B=nB,U=len(rows)-len(valid),
              independent_configurations=len({r['physical_config_id']for r in valid}),
@@ -88,7 +88,7 @@ def deadlines(rows):
             for label in ('P','B'):
                 rr=[r for r in valid if r['label']==label]
                 good=sum(bool(r.get('correct')and r.get('decision_time_s')is not None and r['decision_time_s']<=t and
-                              (not evidence_only or r.get('decision_source')in('EARLY_EVIDENCE_PASSABLE','EARLY_EVIDENCE_BLOCKED','FULL_BUDGET_EVIDENCE_PASSABLE','FULL_BUDGET_EVIDENCE_BLOCKED')))for r in rr)
+                              (not evidence_only or r.get('decision_source')in('EARLY_EVIDENCE_PASSABLE','EARLY_CALIBRATED_PASSABLE','EARLY_EVIDENCE_BLOCKED','FULL_BUDGET_EVIDENCE_PASSABLE','FULL_BUDGET_EVIDENCE_BLOCKED')))for r in rr)
                 row[label]=rate(good,len(rr));rates.append(row[label])
             row['balanced']=sum(rates)/2 if all(x is not None for x in rates)else None
             out.append(row)

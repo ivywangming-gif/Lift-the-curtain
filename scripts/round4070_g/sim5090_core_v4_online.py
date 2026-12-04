@@ -147,6 +147,10 @@ class CoreV4OnlineRuntime:
         self.method = str(spec["method"])
         self.display_name = str(spec.get("comparison_name", self.method))
         self.kind = str(spec["kind"])
+        if spec.get('model_implementation')=='EXPA_V2_FROZEN_IMPLEMENTATION':
+            from sim5090_expa_v2_models import make_model
+        elif spec.get('model_implementation') is not None:
+            raise ValueError('UNKNOWN_FROZEN_MODEL_IMPLEMENTATION')
         self.status = str(spec.get("status", "DEVELOPMENT_ONLINE_UNCALIBRATED"))
         self.update_period_steps = 10
         self.block_threshold = float(spec.get("block_probability_threshold", .10))
@@ -190,11 +194,19 @@ class CoreV4OnlineRuntime:
                 raise ValueError("FROZEN_RULES_HASH_REQUIRED")
             from pathlib import Path as P
             rules_path = P(__file__).with_name("sim5090_core_rules.py")
-            if sha(rules_path) != spec["rules_sha256"] or RULE_DEFAULT != spec["rule_settings"]:
+            if sha(rules_path) != spec["rules_sha256"]:
                 raise ValueError("FROZEN_RULES_CHANGED")
+            settings=spec['rule_settings'];window=.0 if self.kind=='E1' else .3
+            if spec.get('rule_selection_revision')=='EXPA_R4_TRAIN_VALIDATION_RULES_V1':
+                selection=Path(spec['rule_selection_path'])
+                if sha(selection)!=spec['rule_selection_sha256']:raise ValueError('RULE_SELECTION_CHANGED')
+                chosen=read(selection)['selected'][self.kind]
+                if chosen['settings']!=settings:raise ValueError('RULE_SELECTION_BINDING_CHANGED')
+                window=float(chosen['window_s'])
+            elif settings!=RULE_DEFAULT:raise ValueError('FROZEN_RULES_CHANGED')
             self.names = list(spec["feature_names"])
             self.groups = list(spec["feature_groups"])
-            self.rules = CoreRules(self.names, self.kind, .0 if self.kind == "E1" else .3, dict(RULE_DEFAULT))
+            self.rules = CoreRules(self.names, self.kind, window, dict(settings))
         else:
             training_dir = Path(spec["training_dir"])
             manifest_path = training_dir / "frozen_training_manifest.json"
@@ -243,6 +255,10 @@ class CoreV4OnlineRuntime:
                                      simulator_truth_inputs=False, future_inputs=False,
                                      online_inputs="241-channel causal proprioception and known action history",
                                      actual_stop_measurement="world FK hand velocity projected on observed probe direction; 5 consecutive 200Hz samples <= 0.005m/s")
+        self.early_pass_enabled=False
+        if spec.get('sequential_policy_revision'):
+            from sim5090_expa_sequential import bind
+            bind(self)
 
     def observe(self, row):
         values = self.encoder.observe(row)
@@ -275,6 +291,10 @@ class CoreV4OnlineRuntime:
         self.timings_ms.append(elapsed_ms)
 
         prior = self.committed
+        sequential=None
+        if self.spec.get('sequential_policy_revision'):
+            from sim5090_expa_sequential import decide
+            sequential=decide(self,p_trav,values,phase,t)
         if self.early_block_enabled and self.block_run >= self.persistence_updates:
             self._commit("BLOCKED", "EARLY_BLOCKED_THRESHOLD", t)
         committed_now = prior is None and self.committed is not None
@@ -286,6 +306,7 @@ class CoreV4OnlineRuntime:
                        block_persistence=self.block_run, decision_before=prior,
                        committed_decision=self.committed, decision_event=dict(self.committed) if committed_now else None,
                        inference_time_ms=elapsed_ms, action="CONTINUE" if self.committed is None else self.committed["decision"])
+        if sequential is not None:row_out.update(sequential)
         self.records.append(row_out)
         return row_out
 
@@ -353,6 +374,8 @@ class CoreV4OnlineRuntime:
                     source = "TECHNICAL_INVALID"
                 elif reason == "EARLY_BLOCKED_THRESHOLD":
                     source = "EARLY_EVIDENCE_BLOCKED"
+                elif reason == "EARLY_PASSABLE_CALIBRATED":
+                    source = "EARLY_CALIBRATED_PASSABLE"
                 elif reason == "FULL_BUDGET_BINARY_DECISION":
                     if decision == "PASSABLE":
                         source = "FULL_BUDGET_EVIDENCE_PASSABLE"
@@ -406,6 +429,6 @@ class CoreV4OnlineRuntime:
                     inference_time_ms_p95=None if not len(timings) else float(np.percentile(timings, 95)),
                     committed_decision=self.committed, trace=self.records,
                     stopped_after_early_block=bool(self.committed and self.committed["reason"] == "EARLY_BLOCKED_THRESHOLD"),
-                    independent_physical_protection_unchanged=True, early_pass_disabled=True,
-                    scope="DEVELOPMENT_ONLINE_UNCALIBRATED")
+                    independent_physical_protection_unchanged=True, early_pass_disabled=not self.early_pass_enabled,
+                    scope="CALIBRATION_SELECTED_DEVELOPMENT_NOT_RISK_CERTIFIED" if self.spec.get('sequential_policy_revision') else "DEVELOPMENT_ONLINE_UNCALIBRATED")
 

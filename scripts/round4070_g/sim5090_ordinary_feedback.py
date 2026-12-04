@@ -48,11 +48,19 @@ class FeedbackPassageSkills(OrdinarySkills):
         # Actual visible, fixed colliders; their transforms are NEVER controller inputs.
         from pxr import UsdGeom,UsdPhysics,Gf
         w=float(read(self.args.scene_config)['scene_config']['geometry']['width_m']) if (self.protocol.get('single_hand_nudge_v40') or self.protocol.get('core_protocol')=='CORE_V1') and self.args.scene_config else 1.2;self.wall_inner_y=w/2
+        wall_height=2.1
+        if self.protocol.get('core_protocol')=='CORE_V1'and self.args.scene_config:
+            topology=read(self.args.scene_config)['scene_config']['topology']
+            if 'rail_jamb_height_m'in topology:
+                if topology.get('suspension')!='WHOLE_RAIL'or topology['rail_jamb_height_m']!=2.:raise ValueError('UNREGISTERED_RAIL_JAMB_GEOMETRY')
+                # New physically hashed S9 variant: jambs end below the moving
+                # overhead support. All rigid wall collisions remain enabled.
+                wall_height=2.
         for sign,name in ((-1,'Right'),(1,'Left')):
             wall=UsdGeom.Cube.Define(stage,'/World/OrdinarySideWall'+name)
             wall.CreateSizeAttr(1.)
-            wall.AddTranslateOp().Set(Gf.Vec3d(self.plane,sign*(w/2+.60),1.05))
-            wall.AddScaleOp().Set(Gf.Vec3d(.16,1.20,2.10))
+            wall.AddTranslateOp().Set(Gf.Vec3d(self.plane,sign*(w/2+.60),wall_height/2))
+            wall.AddScaleOp().Set(Gf.Vec3d(.16,1.20,wall_height))
             wall.CreateDisplayColorAttr([Gf.Vec3f(.42,.48,.54)])
             UsdPhysics.CollisionAPI.Apply(wall.GetPrim())
         # Native contact reports on actual articulation rigid links, no asset
@@ -69,7 +77,7 @@ class FeedbackPassageSkills(OrdinarySkills):
                 for i in range(h.contact_data_offset,h.contact_data_offset+h.num_contact_data):
                     self.sidewall_contacts.append(dict(step=int(self.elapsed),actors=actors,separation_m=float(data[i].separation),impulse=np.asarray(data[i].impulse).tolist()))
         self.wall_contact_subscription=get_physx_simulation_interface().subscribe_contact_report_events(wall_contact)
-        write(self.args.run_root/'side_wall_construction.json',dict(inner_y_m=[-self.wall_inner_y,self.wall_inner_y],x_extent_m=[self.plane-.08,self.plane+.08],height_m=2.1,cloth_side_anchors_added=False,control_reads_wall_truth=False))
+        write(self.args.run_root/'side_wall_construction.json',dict(inner_y_m=[-self.wall_inner_y,self.wall_inner_y],x_extent_m=[self.plane-.08,self.plane+.08],height_m=wall_height,cloth_side_anchors_added=False,control_reads_wall_truth=False))
 
     def initialize_task(self,stage):
         super().initialize_task(stage)

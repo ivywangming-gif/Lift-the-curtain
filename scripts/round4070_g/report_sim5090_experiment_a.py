@@ -103,7 +103,7 @@ def evidence(item):
                     source_sha256=sha(contact)if contact.exists()else None,global_contacts_not_used=True)
             out.update(coverage=cov,interaction=inter)
             initial=read(run/'core_initial_rigid_clearance.json')if(run/'core_initial_rigid_clearance.json').exists()else{}
-            if rigid and protocol.get('independent_reference_capture_policy')=='EXPA_RECOVERY_STATIONARY_FULL_REFERENCE_V3':
+            if rigid and protocol.get('independent_reference_capture_policy') in ('EXPA_RECOVERY_STATIONARY_FULL_REFERENCE_V3','EXPA_R4_UNIFORM_REFERENCE_V1'):
                 # Registered new rule only: a native fixed barrier spanning the
                 # walking aperture does not require deliberate collision. The
                 # reference's clean return was independently checked above.
