@@ -150,20 +150,24 @@ def pvc_passage_time_recheck():
              adapter='ONBOARD_MASK_DEPTH_FRONTAL_CONSENSUS_V1',passage_leg_s=50.)])
 
 
-def free_response_controls():
-    for k,x in enumerate((1.35,1.50)):
+def free_response_controls(count=2):
+    from sim5090_expa_registry import REVISION
+    for k,x in enumerate((1.35,1.50)[:count]):
         outer=dict(family=f'expa_free_response_{k}',split='train',width_m=1.4,damping=.055,static_friction=.48)
-        job,item=pair('S1','BI_B_WALL_NOWALL',.252,'REFERENCE',7800+k,outer)
-        asset=read(job['scene_config']);scene=asset['scene_config'];scene['geometry']['center_x_m']=x
-        scene.pop('physical_config_id',None);cfgid=queue.digest(scene)[:16];scene['physical_config_id']=asset['physical_config_id']=cfgid
-        cfg=A/'configs'/('FREE_'+cfgid+'.json');immutable(cfg,asset)
+        job,item=pair('S1','BI_B_WALL_NOWALL',.252,'REFERENCE',7800+k,outer,
+                      scene_overrides={'geometry':{'center_x_m':x}},registry_revision=REVISION)
         protocol=read(job['standing_protocol']);protocol['core_role']='probe'
+        protocol.update(core_authored_plane_revision='EXPA_AUTHORED_PLANE_FIXED_ROBOT_V1',
+                        core_alignment_position_closure=False)
         task=task_id(job['id']+'_far_no_contact_control');pp=A/'protocols'/(task+'.json');immutable(pp,protocol)
-        job.update(id=task,scene_config=str(cfg),standing_protocol=str(pp))
-        item.update(id=task,scene_config=str(cfg),protocol=str(pp),physical_config_id=cfgid,scene_family='S0_FAR_CONTROL',
+        # The worker resets relative to its obstacle plane. Preserve the SAME
+        # robot world location; moving the sheet must not move the robot too.
+        job.update(id=task,standing_protocol=str(pp),cloth_stand_off_m=job['cloth_stand_off_m']+x-.72)
+        item.update(id=task,protocol=str(pp),scene_family='S0_FAR_CONTROL',
+                    outer_physical_family_id='expa_panel_matched_outer252',
                     role='free_response_control',method='NO_MODEL_CONTROL',run=str(BASE/'ordinary_skills_queue'/task))
         state('RUNNING_TRAIN_ONLY_FAR_NO_CONTACT_RESPONSE_CONTROL',plane_x_m=x)
-        execute('a1r5_free_response_'+str(k),[(job,item)])
+        execute('a1r5_registryv2_free_response_'+str(k),[(job,item)])
 
 
 def train_if_supported():
@@ -186,9 +190,12 @@ def train_if_supported():
 def expand():
     if (A/'SOURCE_ADAPTER_BOUNDARY_PENDING.json').exists():
         state('SOURCE_ADAPTER_REPAIR_AT_COMPLETED_PANEL_BOUNDARY');return
-    prior=read(A/'CHECKPOINT.json')
-    if prior['status']!='A1_INITIAL_NINE_FAMILY_PANEL_FINISHED':
-        state('DEPENDENCY_NOT_MET_INITIAL_PANEL',actual_state=prior);return
+    # CHECKPOINT tracks the last child group, not the lifetime panel. A later
+    # completed comparison must not erase the nine original disposed groups.
+    done={r['id']for r in read(BASE/'ORDINARY_SKILLS_CHECKPOINT.json')['completed']}
+    markers=[A/('a1r5_'+family+'_registration.json')for family,_,_ in SCENES]
+    if not all(p.exists()and set(read(p)['ids'])<=done for p in markers):
+        state('DEPENDENCY_NOT_MET_INITIAL_PANEL',missing=[str(p)for p in markers if not p.exists()or not set(read(p)['ids'])<=done]);return
     report()
     cat=read(A/'CATALOG.json')['jobs'];valid,evidence=valid_references()
     if not any(evidence[i['id']]['label']==1 for i in valid):

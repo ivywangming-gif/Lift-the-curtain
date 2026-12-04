@@ -191,6 +191,13 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
                 comparison='True empty-scene paired control; same robot, commands, guards, state and physical parameters'))
             return
         source = a.scene_config or ROOT/'research/round4070_comprehensive_traversability/bimanual_v1_assets/scene_specs/BI_A01_BASIC_CLOTH.json'
+        if getattr(self,'protocol',{}).get('core_authored_plane_revision')=='EXPA_AUTHORED_PLANE_FIXED_ROBOT_V1':
+            # Opt-in physical placement for new registered Train controls.
+            # Old protocols retain their exact 0.72m placement. Robot root is
+            # kept at the common initialization by the registered stand-off.
+            self.plane=float(read(source)['scene_config']['geometry']['center_x_m'])
+            if not np.isfinite(self.plane)or not .72<=self.plane<=1.50:
+                raise ValueError('EXPA_AUTHORED_PLANE_OUTSIDE_REGISTERED_CONTROL_RANGE')
         if getattr(a,'task','') in ('standing_probe','ordinary_skills') and read(source)['scene_id'] in ('BI_C_LEFT_EDGE_FIXED','BI_C_RIGHT_EDGE_FIXED'):
             self.asset=copy.deepcopy(read(source));spec=self.asset['scene_config'];spec['geometry']['center_x_m']=self.plane;spec['geometry']['center_y_m']=0.
             import hashlib

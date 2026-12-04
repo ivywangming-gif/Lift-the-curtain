@@ -15,6 +15,7 @@ def analysis_family(item):
     # The initial no-wall/2/4/6cm panel shares one outer cloth. Preserve its
     # original task/catalog identifiers, while grouping related conditions
     # together for analysis and any new training split/support calculation.
+    if item.get('outer_physical_family_id'):return item['outer_physical_family_id']
     if item['physical_family'] in ('expa_panel_S1','expa_panel_S4','expa_panel_S5','expa_panel_S6'):
         return 'expa_panel_matched_outer252'
     return item['physical_family']

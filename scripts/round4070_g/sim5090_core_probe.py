@@ -92,6 +92,8 @@ class CoreProbeSkills(FeedbackPassageSkills):
             gap=front-max(b[1][0]for b in relevant)
             write(self.args.run_root/'core_initial_rigid_clearance.json',dict(actual_front_x_m=front,minimum_native_AABB_gap_m=float(gap),contact_offset_m=.005,scope='Initialization validity only; not a controller or classification input'))
             if gap<.005:raise ValueError('CORE_INITIAL_RIGID_GEOMETRY_CLEARANCE_INVALID')
+        from sim5090_expa_geometry_record import capture
+        capture(self,event='initialized_native_state')
 
     def accept_visual_map_candidate(self,candidate):
         # The task's obstacle and behind-plane goal are identified before
@@ -452,6 +454,8 @@ class CoreProbeSkills(FeedbackPassageSkills):
                 write(self.args.run_root/'ordinary_progress.json',dict(physics_steps=self.elapsed,time_s=self.elapsed*self.dt,
                     phase=self.phase,online_method=self.core_online.method,online_decision=self.core_online.committed,
                     no_traversability_model=False))
+        from sim5090_expa_geometry_record import capture
+        capture(self)
         if len(self.core_rows)>=400:self.flush_core()
 
     def flush_core(self):
@@ -463,6 +467,8 @@ class CoreProbeSkills(FeedbackPassageSkills):
 
     def save_task(self):
         super().save_task();self.flush_core();
+        from sim5090_expa_geometry_record import flush as flush_geometry
+        flush_geometry(self)
         if hasattr(self,'cloth_guard_rows'):
             from sim5090_cloth_step_diagnostics import flush
             flush(self)

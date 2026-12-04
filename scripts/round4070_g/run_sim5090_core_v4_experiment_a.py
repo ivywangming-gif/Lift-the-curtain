@@ -81,11 +81,16 @@ def task_id(name):
     return name if len(name)<=120 else name[:98]+'_'+queue.digest(name)[:16]
 
 
-def pair(family,sid,mass,method='REFERENCE',seed=7550,outer=None,adapter=None,passage_leg_s=None):
+def pair(family,sid,mass,method='REFERENCE',seed=7550,outer=None,adapter=None,passage_leg_s=None,
+         scene_overrides=None,registry_revision=None):
     outer=outer or {}
     family_id=outer.get('family','expa_panel_'+family)
     width=outer.get('width_m',1.4);split=outer.get('split','train')
     tag='expa1r5_'+family+('_'+outer['family']if outer else'')
+    if registry_revision:
+        from sim5090_expa_registry import REVISION
+        if registry_revision!=REVISION:raise ValueError('UNREGISTERED_EXPA_REGISTRY_REVISION')
+        tag+='_registryv2'
     if adapter:tag+='_rgbd_consensus_v1'
     if passage_leg_s is not None:
         if passage_leg_s!=50.:raise ValueError('UNREGISTERED_POSTDECISION_ROUTE_TIME')
@@ -108,9 +113,14 @@ def pair(family,sid,mass,method='REFERENCE',seed=7550,outer=None,adapter=None,pa
     for key in ('damping','static_friction'):
         if key in outer:s['physics'][key]=outer[key]
     if 'static_friction'in outer:s['physics']['dynamic_friction']=.8*outer['static_friction']
-    s.pop('physical_config_id',None);cfgid=queue.digest(s)[:16];s['physical_config_id']=asset['physical_config_id']=cfgid
-    cfg=A/'configs'/f'{family}_{cfgid}.json';immutable(cfg,asset)
+    from sim5090_expa_registry import changed_scene,asset_path,identities
+    # All physical changes precede hashing, including far-control placement.
+    s=changed_scene(s,scene_overrides);asset['scene_config']=s
+    cfgid=queue.digest(s)[:16];s['physical_config_id']=asset['physical_config_id']=cfgid
+    cfg=asset_path(A/'configs',family,cfgid,asset,read);immutable(cfg,asset)
     p.update(core_protocol_data_version=REV,core_rgbd_approach=False,experiment_a_controlled_alignment=True,experiment_a_fast_mode=True,experiment_a_phase='A1',core_v4_unified_reference_protocol=REFERENCE,goal_behind_visible_plane_m=3.,passage_side='center',side_then_pass=False)
+    if registry_revision:
+        p.update(experiment_a_registry_revision=registry_revision,core_geometry_audit_v1=True)
     if passage_leg_s is not None:
         p.update(feedback_leg_time_budget_s=passage_leg_s,
                  postdecision_execution_revision='EXPA_ROUTE_LEG_50S_V1')
@@ -131,6 +141,8 @@ def pair(family,sid,mass,method='REFERENCE',seed=7550,outer=None,adapter=None,pa
     pp=A/'protocols'/f'{task}.json';immutable(pp,p)
     job.update(id=task,scene_config=str(cfg),standing_protocol=str(pp),initial_pose=str(initial),cloth_stand_off_m=init['chosen_stand_off_m'],controlled_initialization=True,episode_s=150.)
     item.update(id=task,run=str(BASE/'ordinary_skills_queue'/task),protocol=str(pp),scene_config=str(cfg),physical_config_id=cfgid,physical_family=family_id,split=split,role='reference'if method=='REFERENCE'else'online',method=method,scene_family=family,protocol_revision=REV,acquisition_contract=REV,reference_protocol=REFERENCE,formal_eligible=False,physical_parameters=dict(mass_kg_m2=mass,width_m=width,damping=s['physics']['damping'],static_friction=s['physics']['static_friction']))
+    if registry_revision:
+        item.update(registry_revision=registry_revision,file_identity=queue.digest(asset),**identities(s))
     if adapter:
         item['initialization_adapter']=adapter
         item['physical_parameters'].update(requested_mass_parameter_kg_m2=mass,
@@ -140,19 +152,23 @@ def pair(family,sid,mass,method='REFERENCE',seed=7550,outer=None,adapter=None,pa
     return job,item
 
 
-def catalog(pairs):
+def catalog(pairs,persist=True):
     p=A/'CATALOG.json';d=read(p)if p.exists()else dict(schema='EXPERIMENT_A_JOB_CATALOG',jobs=[])
     old={x['id']:x for x in d['jobs']}
     for j,i in pairs:
         if i['id']in old and old[i['id']]!=i:raise ValueError('CATALOG_ID_CHANGED')
         old[i['id']]=i
-    d['jobs']=list(old.values());write(p,d)
+    d['jobs']=list(old.values())
+    from sim5090_expa_registry import validate_partitions
+    validate_partitions([i for i in d['jobs']if i['protocol_revision']==REV],read)
+    if persist:write(p,d)
 
 
 def execute(group,pairs):
     mark=A/(group+'_registration.json')
     if mark.exists():reg=read(mark)
     else:
+        catalog(pairs,persist=False)
         for j,i in pairs:preflight(j)
         m=queue.register([j for j,i in pairs], 'Experiment A '+group+': nine-family reference/online panel; B retract/end, P center direct 3m; no bypass/PPO; '+str(REQUEST),repair_reason='Versioned Experiment A terminal semantics, local prerequisite circuits and independently capped reference validation. Opt-in fragmented-mask RGB-D adapter is recorded per task; old default behavior and native physical protections retained.',rolling=True)
         reg=dict(manifest=m['manifest_path'],ids=[j['id']for j,i in pairs]);catalog(pairs);immutable(mark,reg)
@@ -204,6 +220,9 @@ def main(stage):
         if stage=='expand':
             from continue_sim5090_experiment_a import expand
             expand();return
+        if stage=='recovery-control':
+            from continue_sim5090_experiment_a import free_response_controls
+            free_response_controls(count=1);return
         if stage=='preflight':
             pairs=[pair(f,s,m,'R2')for f,s,m in SCENES]
             for j,i in pairs:preflight(j)
@@ -227,4 +246,4 @@ def main(stage):
         write(A/'CHECKPOINT.json',dict(status='A1_INITIAL_NINE_FAMILY_PANEL_FINISHED',utc=queue.now(),research_complete=False,next='Review independent references and local faults before scaling; A2 requires supported P/B Calibration and frozen models',no_automatic_test_open=True))
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--stage',choices=['preflight','run','expand'],default='preflight');a=p.parse_args();main(a.stage)
+    p=argparse.ArgumentParser();p.add_argument('--stage',choices=['preflight','run','expand','recovery-control'],default='preflight');a=p.parse_args();main(a.stage)
