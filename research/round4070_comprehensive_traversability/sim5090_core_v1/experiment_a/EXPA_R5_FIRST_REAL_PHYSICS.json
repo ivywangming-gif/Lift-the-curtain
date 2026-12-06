@@ -1,0 +1,186 @@
+{
+  "utc": "2026-12-06T13:52:24.790471+00:00",
+  "episodes": [
+    {
+      "id": "expa_r5_train_S1_REFERENCE_1e377e49659ef4406bea",
+      "scene": "S1",
+      "native_steps": 12116,
+      "label": 1,
+      "physical_family": "expa_r5_train_000_outer",
+      "physics": {
+        "density_kg_m3": 109.53174433068601,
+        "thickness_m": 0.0020541990029913624,
+        "stretch_stiffness": 523.5257091640838,
+        "shear_stiffness": 250.0,
+        "bend_stiffness": 0.020292909020519865,
+        "damping": 0.05580362671571333,
+        "static_friction": 0.4484193241167502,
+        "dynamic_friction": 0.35873545929340017,
+        "hem_mass_kg": 0.0
+      },
+      "actual_probe_duration_s": 5.095000000000002,
+      "max_fixed_tip_depth_LR_m": [
+        0.1647762656211853,
+        0.13073009252548218
+      ],
+      "phase_relative_times_s": {
+        "hold": 4.780000000000001,
+        "retract": 5.080000000000002,
+        "final_settle": 9.940000000000001
+      },
+      "independent_passage": {
+        "valid": true,
+        "complete_cloth_behind_native_body_gap_m": 2.8250026807491486,
+        "full_body_record": {
+          "step": 8671,
+          "native_all_body_min_x": 0.8853965322465724,
+          "inside_original_width": true,
+          "full_body": true,
+          "stable_settle_s": 0.5
+        },
+        "goal_error_m": 0.02145010068928239,
+        "map_source": "Actual stationary onboard RGB-D frontal depth plane + encoder FK/IMU/foot odometry; aperture width not inferred"
+      },
+      "return_audit": {
+        "valid": true,
+        "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+        "world_return_error_LR_m": [
+          1.2674258869083133e-05,
+          9.242372470907867e-06
+        ],
+        "pelvis_xyz_range_m": [
+          0.006152749061584473,
+          0.007461762521415949,
+          0.0033876895904541016
+        ],
+        "hand_height_range_LR_m": [
+          0.01966989040374756,
+          0.021029949188232422
+        ],
+        "hand_height_quality_pass": true,
+        "hand_height_is_quality_annotation_only": true,
+        "native_guard_clean_all_samples": true,
+        "baseline_window_s": [
+          22.5,
+          23.495
+        ],
+        "final_window_s": [
+          36.945,
+          37.44
+        ],
+        "final_palm_speed_max_mps": 0.024292826652526855,
+        "thresholds": {
+          "world_return_m": 0.06,
+          "pelvis_xy_range_m": 0.08,
+          "hand_height_range_m": 0.08
+        },
+        "sources": [
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S1_REFERENCE_1e377e49659ef4406bea/legal_proprio_200hz/index.json",
+            "sha256": "fc31d0ec149b969c77b925b4d9ce1b5e7f77394b093e2e1a01cc8101fb427436"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S1_REFERENCE_1e377e49659ef4406bea/standing_trace.npz",
+            "sha256": "141febe8e200e7c781ab1ceeed8586e3f976eadea30b9d2c7067597a6e004258"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S1_REFERENCE_1e377e49659ef4406bea/cloth_skill_result.json",
+            "sha256": "6005f5ac2f2be11b93c9586887293ff628511b0b3308805dcdb670c310588c61"
+          }
+        ],
+        "all_legal_chunks_sha256_verified": 31
+      }
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_c963b74f394e45f11e5e",
+      "scene": "S2",
+      "native_steps": 11780,
+      "label": 1,
+      "physical_family": "expa_r5_train_000_outer_S2",
+      "physics": {
+        "density_kg_m3": 156.26333530812906,
+        "thickness_m": 0.0020541990029913624,
+        "stretch_stiffness": 523.5257091640838,
+        "shear_stiffness": 250.0,
+        "bend_stiffness": 0.020292909020519865,
+        "damping": 0.05580362671571333,
+        "static_friction": 0.4484193241167502,
+        "dynamic_friction": 0.35873545929340017,
+        "hem_mass_kg": 0.0
+      },
+      "actual_probe_duration_s": 4.855,
+      "max_fixed_tip_depth_LR_m": [
+        0.1573435664176941,
+        0.1263490915298462
+      ],
+      "phase_relative_times_s": {
+        "hold": 4.540000000000003,
+        "retract": 4.84,
+        "final_settle": 9.48
+      },
+      "independent_passage": {
+        "valid": true,
+        "complete_cloth_behind_native_body_gap_m": 2.85212918233614,
+        "full_body_record": {
+          "step": 8649,
+          "native_all_body_min_x": 1.0240487303848742,
+          "inside_original_width": true,
+          "full_body": true,
+          "stable_settle_s": 0.5
+        },
+        "goal_error_m": 0.051358401598088854,
+        "map_source": "Actual stationary onboard RGB-D frontal depth plane + encoder FK/IMU/foot odometry; aperture width not inferred"
+      },
+      "return_audit": {
+        "valid": true,
+        "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+        "world_return_error_LR_m": [
+          1.348135992884636e-05,
+          1.3225685506768059e-05
+        ],
+        "pelvis_xyz_range_m": [
+          0.005860507488250732,
+          0.007711798418313265,
+          0.0031278133392333984
+        ],
+        "hand_height_range_LR_m": [
+          0.0168612003326416,
+          0.02150416374206543
+        ],
+        "hand_height_quality_pass": true,
+        "hand_height_is_quality_annotation_only": true,
+        "native_guard_clean_all_samples": true,
+        "baseline_window_s": [
+          22.5,
+          23.495
+        ],
+        "final_window_s": [
+          36.485,
+          36.980000000000004
+        ],
+        "final_palm_speed_max_mps": 0.0243145152926445,
+        "thresholds": {
+          "world_return_m": 0.06,
+          "pelvis_xy_range_m": 0.08,
+          "hand_height_range_m": 0.08
+        },
+        "sources": [
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S2_REFERENCE_c963b74f394e45f11e5e/legal_proprio_200hz/index.json",
+            "sha256": "d8725f5a71cc40398482de9bb74dc515f790710adc0800401426cf744de9c31b"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S2_REFERENCE_c963b74f394e45f11e5e/standing_trace.npz",
+            "sha256": "98dd013676e383a303c2ee3601e0af10e7b58986090b92e2755c8625904635de"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S2_REFERENCE_c963b74f394e45f11e5e/cloth_skill_result.json",
+            "sha256": "ecb79874c3405a38f4d8a56284fb48c4472cf3a7b8d12025e932275d7cb2e3e0"
+          }
+        ],
+        "all_legal_chunks_sha256_verified": 30
+      }
+    }
+  ],
+  "network_output_absent": true
+}

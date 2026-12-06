@@ -1,0 +1,1467 @@
+{
+  "input_channels": 241,
+  "models": {
+    "Causal-TCN": {
+      "module": "FullBudgetTCN(\n  (inp): Conv1d(241, 128, kernel_size=(1,), stride=(1,))\n  (blocks): ModuleList(\n    (0): Conv1d(128, 128, kernel_size=(3,), stride=(1,))\n    (1): Conv1d(128, 128, kernel_size=(3,), stride=(1,), dilation=(2,))\n    (2): Conv1d(128, 128, kernel_size=(3,), stride=(1,), dilation=(4,))\n    (3): Conv1d(128, 128, kernel_size=(3,), stride=(1,), dilation=(8,))\n    (4): Conv1d(128, 128, kernel_size=(3,), stride=(1,), dilation=(16,))\n    (5): Conv1d(128, 128, kernel_size=(3,), stride=(1,), dilation=(32,))\n  )\n  (trav): Linear(in_features=128, out_features=1, bias=True)\n)",
+      "parameters": 326785
+    },
+    "R2-M": {
+      "module": "CoreV4Memory(\n  (arm): GRU(109, 64, batch_first=True)\n  (body_action): GRU(153, 64, batch_first=True)\n  (fusion): Sequential(\n    (0): Linear(in_features=192, out_features=128, bias=True)\n    (1): ReLU()\n  )\n  (stage_memory): StageMemory(\n    (q): Linear(in_features=177, out_features=128, bias=True)\n    (k): Linear(in_features=177, out_features=128, bias=True)\n    (v): Linear(in_features=128, out_features=128, bias=True)\n    (fuse): Sequential(\n      (0): Linear(in_features=256, out_features=128, bias=True)\n      (1): ReLU()\n    )\n  )\n  (heads): BinaryResponseHeads(\n    (trav): Linear(in_features=128, out_features=1, bias=True)\n    (response_heads): ModuleDict()\n  )\n)",
+      "parameters": 195457
+    }
+  },
+  "features": [
+    {
+      "index": 0,
+      "name": "position/left_hip_pitch_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 1,
+      "name": "position/right_hip_pitch_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 2,
+      "name": "position/waist_yaw_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 3,
+      "name": "position/left_hip_roll_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 4,
+      "name": "position/right_hip_roll_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 5,
+      "name": "position/waist_roll_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 6,
+      "name": "position/left_hip_yaw_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 7,
+      "name": "position/right_hip_yaw_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 8,
+      "name": "position/waist_pitch_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 9,
+      "name": "position/left_knee_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 10,
+      "name": "position/right_knee_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 11,
+      "name": "position/left_shoulder_pitch_joint",
+      "group": "left",
+      "unit": "rad"
+    },
+    {
+      "index": 12,
+      "name": "position/right_shoulder_pitch_joint",
+      "group": "right",
+      "unit": "rad"
+    },
+    {
+      "index": 13,
+      "name": "position/left_ankle_pitch_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 14,
+      "name": "position/right_ankle_pitch_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 15,
+      "name": "position/left_shoulder_roll_joint",
+      "group": "left",
+      "unit": "rad"
+    },
+    {
+      "index": 16,
+      "name": "position/right_shoulder_roll_joint",
+      "group": "right",
+      "unit": "rad"
+    },
+    {
+      "index": 17,
+      "name": "position/left_ankle_roll_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 18,
+      "name": "position/right_ankle_roll_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 19,
+      "name": "position/left_shoulder_yaw_joint",
+      "group": "left",
+      "unit": "rad"
+    },
+    {
+      "index": 20,
+      "name": "position/right_shoulder_yaw_joint",
+      "group": "right",
+      "unit": "rad"
+    },
+    {
+      "index": 21,
+      "name": "position/left_elbow_joint",
+      "group": "left",
+      "unit": "rad"
+    },
+    {
+      "index": 22,
+      "name": "position/right_elbow_joint",
+      "group": "right",
+      "unit": "rad"
+    },
+    {
+      "index": 23,
+      "name": "position/left_wrist_roll_joint",
+      "group": "left",
+      "unit": "rad"
+    },
+    {
+      "index": 24,
+      "name": "position/right_wrist_roll_joint",
+      "group": "right",
+      "unit": "rad"
+    },
+    {
+      "index": 25,
+      "name": "position/left_wrist_pitch_joint",
+      "group": "left",
+      "unit": "rad"
+    },
+    {
+      "index": 26,
+      "name": "position/right_wrist_pitch_joint",
+      "group": "right",
+      "unit": "rad"
+    },
+    {
+      "index": 27,
+      "name": "position/left_wrist_yaw_joint",
+      "group": "left",
+      "unit": "rad"
+    },
+    {
+      "index": 28,
+      "name": "position/right_wrist_yaw_joint",
+      "group": "right",
+      "unit": "rad"
+    },
+    {
+      "index": 29,
+      "name": "velocity/left_hip_pitch_joint",
+      "group": "body",
+      "unit": "rad/s"
+    },
+    {
+      "index": 30,
+      "name": "velocity/right_hip_pitch_joint",
+      "group": "body",
+      "unit": "rad/s"
+    },
+    {
+      "index": 31,
+      "name": "velocity/waist_yaw_joint",
+      "group": "body",
+      "unit": "rad/s"
+    },
+    {
+      "index": 32,
+      "name": "velocity/left_hip_roll_joint",
+      "group": "body",
+      "unit": "rad/s"
+    },
+    {
+      "index": 33,
+      "name": "velocity/right_hip_roll_joint",
+      "group": "body",
+      "unit": "rad/s"
+    },
+    {
+      "index": 34,
+      "name": "velocity/waist_roll_joint",
+      "group": "body",
+      "unit": "rad/s"
+    },
+    {
+      "index": 35,
+      "name": "velocity/left_hip_yaw_joint",
+      "group": "body",
+      "unit": "rad/s"
+    },
+    {
+      "index": 36,
+      "name": "velocity/right_hip_yaw_joint",
+      "group": "body",
+      "unit": "rad/s"
+    },
+    {
+      "index": 37,
+      "name": "velocity/waist_pitch_joint",
+      "group": "body",
+      "unit": "rad/s"
+    },
+    {
+      "index": 38,
+      "name": "velocity/left_knee_joint",
+      "group": "body",
+      "unit": "rad/s"
+    },
+    {
+      "index": 39,
+      "name": "velocity/right_knee_joint",
+      "group": "body",
+      "unit": "rad/s"
+    },
+    {
+      "index": 40,
+      "name": "velocity/left_shoulder_pitch_joint",
+      "group": "left",
+      "unit": "rad/s"
+    },
+    {
+      "index": 41,
+      "name": "velocity/right_shoulder_pitch_joint",
+      "group": "right",
+      "unit": "rad/s"
+    },
+    {
+      "index": 42,
+      "name": "velocity/left_ankle_pitch_joint",
+      "group": "body",
+      "unit": "rad/s"
+    },
+    {
+      "index": 43,
+      "name": "velocity/right_ankle_pitch_joint",
+      "group": "body",
+      "unit": "rad/s"
+    },
+    {
+      "index": 44,
+      "name": "velocity/left_shoulder_roll_joint",
+      "group": "left",
+      "unit": "rad/s"
+    },
+    {
+      "index": 45,
+      "name": "velocity/right_shoulder_roll_joint",
+      "group": "right",
+      "unit": "rad/s"
+    },
+    {
+      "index": 46,
+      "name": "velocity/left_ankle_roll_joint",
+      "group": "body",
+      "unit": "rad/s"
+    },
+    {
+      "index": 47,
+      "name": "velocity/right_ankle_roll_joint",
+      "group": "body",
+      "unit": "rad/s"
+    },
+    {
+      "index": 48,
+      "name": "velocity/left_shoulder_yaw_joint",
+      "group": "left",
+      "unit": "rad/s"
+    },
+    {
+      "index": 49,
+      "name": "velocity/right_shoulder_yaw_joint",
+      "group": "right",
+      "unit": "rad/s"
+    },
+    {
+      "index": 50,
+      "name": "velocity/left_elbow_joint",
+      "group": "left",
+      "unit": "rad/s"
+    },
+    {
+      "index": 51,
+      "name": "velocity/right_elbow_joint",
+      "group": "right",
+      "unit": "rad/s"
+    },
+    {
+      "index": 52,
+      "name": "velocity/left_wrist_roll_joint",
+      "group": "left",
+      "unit": "rad/s"
+    },
+    {
+      "index": 53,
+      "name": "velocity/right_wrist_roll_joint",
+      "group": "right",
+      "unit": "rad/s"
+    },
+    {
+      "index": 54,
+      "name": "velocity/left_wrist_pitch_joint",
+      "group": "left",
+      "unit": "rad/s"
+    },
+    {
+      "index": 55,
+      "name": "velocity/right_wrist_pitch_joint",
+      "group": "right",
+      "unit": "rad/s"
+    },
+    {
+      "index": 56,
+      "name": "velocity/left_wrist_yaw_joint",
+      "group": "left",
+      "unit": "rad/s"
+    },
+    {
+      "index": 57,
+      "name": "velocity/right_wrist_yaw_joint",
+      "group": "right",
+      "unit": "rad/s"
+    },
+    {
+      "index": 58,
+      "name": "target/left_hip_pitch_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 59,
+      "name": "target/right_hip_pitch_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 60,
+      "name": "target/waist_yaw_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 61,
+      "name": "target/left_hip_roll_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 62,
+      "name": "target/right_hip_roll_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 63,
+      "name": "target/waist_roll_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 64,
+      "name": "target/left_hip_yaw_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 65,
+      "name": "target/right_hip_yaw_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 66,
+      "name": "target/waist_pitch_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 67,
+      "name": "target/left_knee_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 68,
+      "name": "target/right_knee_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 69,
+      "name": "target/left_shoulder_pitch_joint",
+      "group": "left",
+      "unit": "rad"
+    },
+    {
+      "index": 70,
+      "name": "target/right_shoulder_pitch_joint",
+      "group": "right",
+      "unit": "rad"
+    },
+    {
+      "index": 71,
+      "name": "target/left_ankle_pitch_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 72,
+      "name": "target/right_ankle_pitch_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 73,
+      "name": "target/left_shoulder_roll_joint",
+      "group": "left",
+      "unit": "rad"
+    },
+    {
+      "index": 74,
+      "name": "target/right_shoulder_roll_joint",
+      "group": "right",
+      "unit": "rad"
+    },
+    {
+      "index": 75,
+      "name": "target/left_ankle_roll_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 76,
+      "name": "target/right_ankle_roll_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 77,
+      "name": "target/left_shoulder_yaw_joint",
+      "group": "left",
+      "unit": "rad"
+    },
+    {
+      "index": 78,
+      "name": "target/right_shoulder_yaw_joint",
+      "group": "right",
+      "unit": "rad"
+    },
+    {
+      "index": 79,
+      "name": "target/left_elbow_joint",
+      "group": "left",
+      "unit": "rad"
+    },
+    {
+      "index": 80,
+      "name": "target/right_elbow_joint",
+      "group": "right",
+      "unit": "rad"
+    },
+    {
+      "index": 81,
+      "name": "target/left_wrist_roll_joint",
+      "group": "left",
+      "unit": "rad"
+    },
+    {
+      "index": 82,
+      "name": "target/right_wrist_roll_joint",
+      "group": "right",
+      "unit": "rad"
+    },
+    {
+      "index": 83,
+      "name": "target/left_wrist_pitch_joint",
+      "group": "left",
+      "unit": "rad"
+    },
+    {
+      "index": 84,
+      "name": "target/right_wrist_pitch_joint",
+      "group": "right",
+      "unit": "rad"
+    },
+    {
+      "index": 85,
+      "name": "target/left_wrist_yaw_joint",
+      "group": "left",
+      "unit": "rad"
+    },
+    {
+      "index": 86,
+      "name": "target/right_wrist_yaw_joint",
+      "group": "right",
+      "unit": "rad"
+    },
+    {
+      "index": 87,
+      "name": "effort/left_hip_pitch_joint",
+      "group": "body",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 88,
+      "name": "effort/right_hip_pitch_joint",
+      "group": "body",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 89,
+      "name": "effort/waist_yaw_joint",
+      "group": "body",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 90,
+      "name": "effort/left_hip_roll_joint",
+      "group": "body",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 91,
+      "name": "effort/right_hip_roll_joint",
+      "group": "body",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 92,
+      "name": "effort/waist_roll_joint",
+      "group": "body",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 93,
+      "name": "effort/left_hip_yaw_joint",
+      "group": "body",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 94,
+      "name": "effort/right_hip_yaw_joint",
+      "group": "body",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 95,
+      "name": "effort/waist_pitch_joint",
+      "group": "body",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 96,
+      "name": "effort/left_knee_joint",
+      "group": "body",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 97,
+      "name": "effort/right_knee_joint",
+      "group": "body",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 98,
+      "name": "effort/left_shoulder_pitch_joint",
+      "group": "left",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 99,
+      "name": "effort/right_shoulder_pitch_joint",
+      "group": "right",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 100,
+      "name": "effort/left_ankle_pitch_joint",
+      "group": "body",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 101,
+      "name": "effort/right_ankle_pitch_joint",
+      "group": "body",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 102,
+      "name": "effort/left_shoulder_roll_joint",
+      "group": "left",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 103,
+      "name": "effort/right_shoulder_roll_joint",
+      "group": "right",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 104,
+      "name": "effort/left_ankle_roll_joint",
+      "group": "body",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 105,
+      "name": "effort/right_ankle_roll_joint",
+      "group": "body",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 106,
+      "name": "effort/left_shoulder_yaw_joint",
+      "group": "left",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 107,
+      "name": "effort/right_shoulder_yaw_joint",
+      "group": "right",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 108,
+      "name": "effort/left_elbow_joint",
+      "group": "left",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 109,
+      "name": "effort/right_elbow_joint",
+      "group": "right",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 110,
+      "name": "effort/left_wrist_roll_joint",
+      "group": "left",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 111,
+      "name": "effort/right_wrist_roll_joint",
+      "group": "right",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 112,
+      "name": "effort/left_wrist_pitch_joint",
+      "group": "left",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 113,
+      "name": "effort/right_wrist_pitch_joint",
+      "group": "right",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 114,
+      "name": "effort/left_wrist_yaw_joint",
+      "group": "left",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 115,
+      "name": "effort/right_wrist_yaw_joint",
+      "group": "right",
+      "unit": "N m, simulated motor effort proxy"
+    },
+    {
+      "index": 116,
+      "name": "tracking_error/left_hip_pitch_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 117,
+      "name": "tracking_error/right_hip_pitch_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 118,
+      "name": "tracking_error/waist_yaw_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 119,
+      "name": "tracking_error/left_hip_roll_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 120,
+      "name": "tracking_error/right_hip_roll_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 121,
+      "name": "tracking_error/waist_roll_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 122,
+      "name": "tracking_error/left_hip_yaw_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 123,
+      "name": "tracking_error/right_hip_yaw_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 124,
+      "name": "tracking_error/waist_pitch_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 125,
+      "name": "tracking_error/left_knee_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 126,
+      "name": "tracking_error/right_knee_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 127,
+      "name": "tracking_error/left_shoulder_pitch_joint",
+      "group": "left",
+      "unit": "rad"
+    },
+    {
+      "index": 128,
+      "name": "tracking_error/right_shoulder_pitch_joint",
+      "group": "right",
+      "unit": "rad"
+    },
+    {
+      "index": 129,
+      "name": "tracking_error/left_ankle_pitch_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 130,
+      "name": "tracking_error/right_ankle_pitch_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 131,
+      "name": "tracking_error/left_shoulder_roll_joint",
+      "group": "left",
+      "unit": "rad"
+    },
+    {
+      "index": 132,
+      "name": "tracking_error/right_shoulder_roll_joint",
+      "group": "right",
+      "unit": "rad"
+    },
+    {
+      "index": 133,
+      "name": "tracking_error/left_ankle_roll_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 134,
+      "name": "tracking_error/right_ankle_roll_joint",
+      "group": "body",
+      "unit": "rad"
+    },
+    {
+      "index": 135,
+      "name": "tracking_error/left_shoulder_yaw_joint",
+      "group": "left",
+      "unit": "rad"
+    },
+    {
+      "index": 136,
+      "name": "tracking_error/right_shoulder_yaw_joint",
+      "group": "right",
+      "unit": "rad"
+    },
+    {
+      "index": 137,
+      "name": "tracking_error/left_elbow_joint",
+      "group": "left",
+      "unit": "rad"
+    },
+    {
+      "index": 138,
+      "name": "tracking_error/right_elbow_joint",
+      "group": "right",
+      "unit": "rad"
+    },
+    {
+      "index": 139,
+      "name": "tracking_error/left_wrist_roll_joint",
+      "group": "left",
+      "unit": "rad"
+    },
+    {
+      "index": 140,
+      "name": "tracking_error/right_wrist_roll_joint",
+      "group": "right",
+      "unit": "rad"
+    },
+    {
+      "index": 141,
+      "name": "tracking_error/left_wrist_pitch_joint",
+      "group": "left",
+      "unit": "rad"
+    },
+    {
+      "index": 142,
+      "name": "tracking_error/right_wrist_pitch_joint",
+      "group": "right",
+      "unit": "rad"
+    },
+    {
+      "index": 143,
+      "name": "tracking_error/left_wrist_yaw_joint",
+      "group": "left",
+      "unit": "rad"
+    },
+    {
+      "index": 144,
+      "name": "tracking_error/right_wrist_yaw_joint",
+      "group": "right",
+      "unit": "rad"
+    },
+    {
+      "index": 145,
+      "name": "left/reference_progress/x",
+      "group": "left",
+      "unit": "m"
+    },
+    {
+      "index": 146,
+      "name": "left/hand_fk/x",
+      "group": "left",
+      "unit": "m"
+    },
+    {
+      "index": 147,
+      "name": "left/delta/x",
+      "group": "left",
+      "unit": "m"
+    },
+    {
+      "index": 148,
+      "name": "left/velocity/x",
+      "group": "left",
+      "unit": "m/s"
+    },
+    {
+      "index": 149,
+      "name": "left/hand_fk/y",
+      "group": "left",
+      "unit": "m"
+    },
+    {
+      "index": 150,
+      "name": "left/delta/y",
+      "group": "left",
+      "unit": "m"
+    },
+    {
+      "index": 151,
+      "name": "left/velocity/y",
+      "group": "left",
+      "unit": "m/s"
+    },
+    {
+      "index": 152,
+      "name": "left/hand_fk/z",
+      "group": "left",
+      "unit": "m"
+    },
+    {
+      "index": 153,
+      "name": "left/delta/z",
+      "group": "left",
+      "unit": "m"
+    },
+    {
+      "index": 154,
+      "name": "left/velocity/z",
+      "group": "left",
+      "unit": "m/s"
+    },
+    {
+      "index": 155,
+      "name": "right/reference_progress/x",
+      "group": "right",
+      "unit": "m"
+    },
+    {
+      "index": 156,
+      "name": "right/hand_fk/x",
+      "group": "right",
+      "unit": "m"
+    },
+    {
+      "index": 157,
+      "name": "right/delta/x",
+      "group": "right",
+      "unit": "m"
+    },
+    {
+      "index": 158,
+      "name": "right/velocity/x",
+      "group": "right",
+      "unit": "m/s"
+    },
+    {
+      "index": 159,
+      "name": "right/hand_fk/y",
+      "group": "right",
+      "unit": "m"
+    },
+    {
+      "index": 160,
+      "name": "right/delta/y",
+      "group": "right",
+      "unit": "m"
+    },
+    {
+      "index": 161,
+      "name": "right/velocity/y",
+      "group": "right",
+      "unit": "m/s"
+    },
+    {
+      "index": 162,
+      "name": "right/hand_fk/z",
+      "group": "right",
+      "unit": "m"
+    },
+    {
+      "index": 163,
+      "name": "right/delta/z",
+      "group": "right",
+      "unit": "m"
+    },
+    {
+      "index": 164,
+      "name": "right/velocity/z",
+      "group": "right",
+      "unit": "m/s"
+    },
+    {
+      "index": 165,
+      "name": "body/imu_angular_velocity_x",
+      "group": "body",
+      "unit": "rad/s"
+    },
+    {
+      "index": 166,
+      "name": "body/projected_gravity_x",
+      "group": "body",
+      "unit": "dimensionless"
+    },
+    {
+      "index": 167,
+      "name": "body/odometry_velocity_x",
+      "group": "body",
+      "unit": "m/s"
+    },
+    {
+      "index": 168,
+      "name": "body/imu_angular_velocity_y",
+      "group": "body",
+      "unit": "rad/s"
+    },
+    {
+      "index": 169,
+      "name": "body/projected_gravity_y",
+      "group": "body",
+      "unit": "dimensionless"
+    },
+    {
+      "index": 170,
+      "name": "body/odometry_velocity_y",
+      "group": "body",
+      "unit": "m/s"
+    },
+    {
+      "index": 171,
+      "name": "body/imu_angular_velocity_z",
+      "group": "body",
+      "unit": "rad/s"
+    },
+    {
+      "index": 172,
+      "name": "body/projected_gravity_z",
+      "group": "body",
+      "unit": "dimensionless"
+    },
+    {
+      "index": 173,
+      "name": "body/ankle_fk_height",
+      "group": "body",
+      "unit": "m"
+    },
+    {
+      "index": 174,
+      "name": "action/base_forward",
+      "group": "action",
+      "unit": "m/s"
+    },
+    {
+      "index": 175,
+      "name": "action/base_lateral",
+      "group": "action",
+      "unit": "m/s"
+    },
+    {
+      "index": 176,
+      "name": "action/base_yaw_rate",
+      "group": "action",
+      "unit": "rad/s"
+    },
+    {
+      "index": 177,
+      "name": "action/upper_reference_0",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 178,
+      "name": "action/upper_reference_1",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 179,
+      "name": "action/upper_reference_2",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 180,
+      "name": "action/upper_reference_3",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 181,
+      "name": "action/upper_reference_4",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 182,
+      "name": "action/upper_reference_5",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 183,
+      "name": "action/upper_reference_6",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 184,
+      "name": "action/upper_reference_7",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 185,
+      "name": "action/upper_reference_8",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 186,
+      "name": "action/upper_reference_9",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 187,
+      "name": "action/upper_reference_10",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 188,
+      "name": "action/upper_reference_11",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 189,
+      "name": "action/upper_reference_12",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 190,
+      "name": "action/upper_reference_13",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 191,
+      "name": "known_plan/100ms/upper_reference_0",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 192,
+      "name": "known_plan/100ms/upper_reference_1",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 193,
+      "name": "known_plan/100ms/upper_reference_2",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 194,
+      "name": "known_plan/100ms/upper_reference_3",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 195,
+      "name": "known_plan/100ms/upper_reference_4",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 196,
+      "name": "known_plan/100ms/upper_reference_5",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 197,
+      "name": "known_plan/100ms/upper_reference_6",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 198,
+      "name": "known_plan/100ms/upper_reference_7",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 199,
+      "name": "known_plan/100ms/upper_reference_8",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 200,
+      "name": "known_plan/100ms/upper_reference_9",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 201,
+      "name": "known_plan/100ms/upper_reference_10",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 202,
+      "name": "known_plan/100ms/upper_reference_11",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 203,
+      "name": "known_plan/100ms/upper_reference_12",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 204,
+      "name": "known_plan/100ms/upper_reference_13",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 205,
+      "name": "known_plan/250ms/upper_reference_0",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 206,
+      "name": "known_plan/250ms/upper_reference_1",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 207,
+      "name": "known_plan/250ms/upper_reference_2",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 208,
+      "name": "known_plan/250ms/upper_reference_3",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 209,
+      "name": "known_plan/250ms/upper_reference_4",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 210,
+      "name": "known_plan/250ms/upper_reference_5",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 211,
+      "name": "known_plan/250ms/upper_reference_6",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 212,
+      "name": "known_plan/250ms/upper_reference_7",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 213,
+      "name": "known_plan/250ms/upper_reference_8",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 214,
+      "name": "known_plan/250ms/upper_reference_9",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 215,
+      "name": "known_plan/250ms/upper_reference_10",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 216,
+      "name": "known_plan/250ms/upper_reference_11",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 217,
+      "name": "known_plan/250ms/upper_reference_12",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 218,
+      "name": "known_plan/250ms/upper_reference_13",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 219,
+      "name": "known_plan/500ms/upper_reference_0",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 220,
+      "name": "known_plan/500ms/upper_reference_1",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 221,
+      "name": "known_plan/500ms/upper_reference_2",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 222,
+      "name": "known_plan/500ms/upper_reference_3",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 223,
+      "name": "known_plan/500ms/upper_reference_4",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 224,
+      "name": "known_plan/500ms/upper_reference_5",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 225,
+      "name": "known_plan/500ms/upper_reference_6",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 226,
+      "name": "known_plan/500ms/upper_reference_7",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 227,
+      "name": "known_plan/500ms/upper_reference_8",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 228,
+      "name": "known_plan/500ms/upper_reference_9",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 229,
+      "name": "known_plan/500ms/upper_reference_10",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 230,
+      "name": "known_plan/500ms/upper_reference_11",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 231,
+      "name": "known_plan/500ms/upper_reference_12",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 232,
+      "name": "known_plan/500ms/upper_reference_13",
+      "group": "action",
+      "unit": "rad"
+    },
+    {
+      "index": 233,
+      "name": "v5_phase/STAND_SETTLE",
+      "group": "body",
+      "unit": "dimensionless"
+    },
+    {
+      "index": 234,
+      "name": "v5_phase/ADVANCE",
+      "group": "body",
+      "unit": "dimensionless"
+    },
+    {
+      "index": 235,
+      "name": "v5_phase/HOLD",
+      "group": "body",
+      "unit": "dimensionless"
+    },
+    {
+      "index": 236,
+      "name": "v5_phase/RETRACT",
+      "group": "body",
+      "unit": "dimensionless"
+    },
+    {
+      "index": 237,
+      "name": "v5_phase/REFERENCE_PASSAGE",
+      "group": "body",
+      "unit": "dimensionless"
+    },
+    {
+      "index": 238,
+      "name": "candidate/left",
+      "group": "action",
+      "unit": "dimensionless"
+    },
+    {
+      "index": 239,
+      "name": "candidate/right",
+      "group": "action",
+      "unit": "dimensionless"
+    },
+    {
+      "index": 240,
+      "name": "observation/valid",
+      "group": "body",
+      "unit": "dimensionless"
+    }
+  ],
+  "TCN_old_receptive_frames": 31,
+  "TCN_R5_receptive_frames": 127,
+  "TCN_R5_history_span_s": 6.3,
+  "R2M_attention_frames": 1800,
+  "R2M_episode_max_frames": 127,
+  "loss": "classification BCE only"
+}

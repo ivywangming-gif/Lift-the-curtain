@@ -149,6 +149,8 @@ class CoreV4OnlineRuntime:
         self.kind = str(spec["kind"])
         if spec.get('model_implementation')=='EXPA_V2_FROZEN_IMPLEMENTATION':
             from sim5090_expa_v2_models import make_model
+        elif spec.get('model_implementation')=='EXPA_R5_FINAL_TWO_CANDIDATES_V1':
+            from sim5090_expa_r5_models import make_model
         elif spec.get('model_implementation') is not None:
             raise ValueError('UNKNOWN_FROZEN_MODEL_IMPLEMENTATION')
         self.status = str(spec.get("status", "DEVELOPMENT_ONLINE_UNCALIBRATED"))

@@ -676,6 +676,8 @@ def execute(args):
         from sim5090_ordinary_skills import OrdinarySkills
         if read(args.standing_protocol).get('core_protocol')=='CORE_V1':
             from sim5090_core_probe import CoreProbeSkills
+            if read(args.standing_protocol).get('expa_r5_revision')=='EXPA_R5_FINAL_V1':
+                from sim5090_expa_r5_worker import R5Skills as CoreProbeSkills
             env = CoreProbeSkills(args)
         elif read(args.standing_protocol).get('diagonal_contact_sweep_v47'):
             from sim5090_diagonal_sweep import DiagonalSweepSkills

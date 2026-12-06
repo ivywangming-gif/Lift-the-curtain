@@ -1,0 +1,242 @@
+index,name,group,unit
+0,position/left_hip_pitch_joint,body,rad
+1,position/right_hip_pitch_joint,body,rad
+2,position/waist_yaw_joint,body,rad
+3,position/left_hip_roll_joint,body,rad
+4,position/right_hip_roll_joint,body,rad
+5,position/waist_roll_joint,body,rad
+6,position/left_hip_yaw_joint,body,rad
+7,position/right_hip_yaw_joint,body,rad
+8,position/waist_pitch_joint,body,rad
+9,position/left_knee_joint,body,rad
+10,position/right_knee_joint,body,rad
+11,position/left_shoulder_pitch_joint,left,rad
+12,position/right_shoulder_pitch_joint,right,rad
+13,position/left_ankle_pitch_joint,body,rad
+14,position/right_ankle_pitch_joint,body,rad
+15,position/left_shoulder_roll_joint,left,rad
+16,position/right_shoulder_roll_joint,right,rad
+17,position/left_ankle_roll_joint,body,rad
+18,position/right_ankle_roll_joint,body,rad
+19,position/left_shoulder_yaw_joint,left,rad
+20,position/right_shoulder_yaw_joint,right,rad
+21,position/left_elbow_joint,left,rad
+22,position/right_elbow_joint,right,rad
+23,position/left_wrist_roll_joint,left,rad
+24,position/right_wrist_roll_joint,right,rad
+25,position/left_wrist_pitch_joint,left,rad
+26,position/right_wrist_pitch_joint,right,rad
+27,position/left_wrist_yaw_joint,left,rad
+28,position/right_wrist_yaw_joint,right,rad
+29,velocity/left_hip_pitch_joint,body,rad/s
+30,velocity/right_hip_pitch_joint,body,rad/s
+31,velocity/waist_yaw_joint,body,rad/s
+32,velocity/left_hip_roll_joint,body,rad/s
+33,velocity/right_hip_roll_joint,body,rad/s
+34,velocity/waist_roll_joint,body,rad/s
+35,velocity/left_hip_yaw_joint,body,rad/s
+36,velocity/right_hip_yaw_joint,body,rad/s
+37,velocity/waist_pitch_joint,body,rad/s
+38,velocity/left_knee_joint,body,rad/s
+39,velocity/right_knee_joint,body,rad/s
+40,velocity/left_shoulder_pitch_joint,left,rad/s
+41,velocity/right_shoulder_pitch_joint,right,rad/s
+42,velocity/left_ankle_pitch_joint,body,rad/s
+43,velocity/right_ankle_pitch_joint,body,rad/s
+44,velocity/left_shoulder_roll_joint,left,rad/s
+45,velocity/right_shoulder_roll_joint,right,rad/s
+46,velocity/left_ankle_roll_joint,body,rad/s
+47,velocity/right_ankle_roll_joint,body,rad/s
+48,velocity/left_shoulder_yaw_joint,left,rad/s
+49,velocity/right_shoulder_yaw_joint,right,rad/s
+50,velocity/left_elbow_joint,left,rad/s
+51,velocity/right_elbow_joint,right,rad/s
+52,velocity/left_wrist_roll_joint,left,rad/s
+53,velocity/right_wrist_roll_joint,right,rad/s
+54,velocity/left_wrist_pitch_joint,left,rad/s
+55,velocity/right_wrist_pitch_joint,right,rad/s
+56,velocity/left_wrist_yaw_joint,left,rad/s
+57,velocity/right_wrist_yaw_joint,right,rad/s
+58,target/left_hip_pitch_joint,body,rad
+59,target/right_hip_pitch_joint,body,rad
+60,target/waist_yaw_joint,body,rad
+61,target/left_hip_roll_joint,body,rad
+62,target/right_hip_roll_joint,body,rad
+63,target/waist_roll_joint,body,rad
+64,target/left_hip_yaw_joint,body,rad
+65,target/right_hip_yaw_joint,body,rad
+66,target/waist_pitch_joint,body,rad
+67,target/left_knee_joint,body,rad
+68,target/right_knee_joint,body,rad
+69,target/left_shoulder_pitch_joint,left,rad
+70,target/right_shoulder_pitch_joint,right,rad
+71,target/left_ankle_pitch_joint,body,rad
+72,target/right_ankle_pitch_joint,body,rad
+73,target/left_shoulder_roll_joint,left,rad
+74,target/right_shoulder_roll_joint,right,rad
+75,target/left_ankle_roll_joint,body,rad
+76,target/right_ankle_roll_joint,body,rad
+77,target/left_shoulder_yaw_joint,left,rad
+78,target/right_shoulder_yaw_joint,right,rad
+79,target/left_elbow_joint,left,rad
+80,target/right_elbow_joint,right,rad
+81,target/left_wrist_roll_joint,left,rad
+82,target/right_wrist_roll_joint,right,rad
+83,target/left_wrist_pitch_joint,left,rad
+84,target/right_wrist_pitch_joint,right,rad
+85,target/left_wrist_yaw_joint,left,rad
+86,target/right_wrist_yaw_joint,right,rad
+87,effort/left_hip_pitch_joint,body,"N m, simulated motor effort proxy"
+88,effort/right_hip_pitch_joint,body,"N m, simulated motor effort proxy"
+89,effort/waist_yaw_joint,body,"N m, simulated motor effort proxy"
+90,effort/left_hip_roll_joint,body,"N m, simulated motor effort proxy"
+91,effort/right_hip_roll_joint,body,"N m, simulated motor effort proxy"
+92,effort/waist_roll_joint,body,"N m, simulated motor effort proxy"
+93,effort/left_hip_yaw_joint,body,"N m, simulated motor effort proxy"
+94,effort/right_hip_yaw_joint,body,"N m, simulated motor effort proxy"
+95,effort/waist_pitch_joint,body,"N m, simulated motor effort proxy"
+96,effort/left_knee_joint,body,"N m, simulated motor effort proxy"
+97,effort/right_knee_joint,body,"N m, simulated motor effort proxy"
+98,effort/left_shoulder_pitch_joint,left,"N m, simulated motor effort proxy"
+99,effort/right_shoulder_pitch_joint,right,"N m, simulated motor effort proxy"
+100,effort/left_ankle_pitch_joint,body,"N m, simulated motor effort proxy"
+101,effort/right_ankle_pitch_joint,body,"N m, simulated motor effort proxy"
+102,effort/left_shoulder_roll_joint,left,"N m, simulated motor effort proxy"
+103,effort/right_shoulder_roll_joint,right,"N m, simulated motor effort proxy"
+104,effort/left_ankle_roll_joint,body,"N m, simulated motor effort proxy"
+105,effort/right_ankle_roll_joint,body,"N m, simulated motor effort proxy"
+106,effort/left_shoulder_yaw_joint,left,"N m, simulated motor effort proxy"
+107,effort/right_shoulder_yaw_joint,right,"N m, simulated motor effort proxy"
+108,effort/left_elbow_joint,left,"N m, simulated motor effort proxy"
+109,effort/right_elbow_joint,right,"N m, simulated motor effort proxy"
+110,effort/left_wrist_roll_joint,left,"N m, simulated motor effort proxy"
+111,effort/right_wrist_roll_joint,right,"N m, simulated motor effort proxy"
+112,effort/left_wrist_pitch_joint,left,"N m, simulated motor effort proxy"
+113,effort/right_wrist_pitch_joint,right,"N m, simulated motor effort proxy"
+114,effort/left_wrist_yaw_joint,left,"N m, simulated motor effort proxy"
+115,effort/right_wrist_yaw_joint,right,"N m, simulated motor effort proxy"
+116,tracking_error/left_hip_pitch_joint,body,rad
+117,tracking_error/right_hip_pitch_joint,body,rad
+118,tracking_error/waist_yaw_joint,body,rad
+119,tracking_error/left_hip_roll_joint,body,rad
+120,tracking_error/right_hip_roll_joint,body,rad
+121,tracking_error/waist_roll_joint,body,rad
+122,tracking_error/left_hip_yaw_joint,body,rad
+123,tracking_error/right_hip_yaw_joint,body,rad
+124,tracking_error/waist_pitch_joint,body,rad
+125,tracking_error/left_knee_joint,body,rad
+126,tracking_error/right_knee_joint,body,rad
+127,tracking_error/left_shoulder_pitch_joint,left,rad
+128,tracking_error/right_shoulder_pitch_joint,right,rad
+129,tracking_error/left_ankle_pitch_joint,body,rad
+130,tracking_error/right_ankle_pitch_joint,body,rad
+131,tracking_error/left_shoulder_roll_joint,left,rad
+132,tracking_error/right_shoulder_roll_joint,right,rad
+133,tracking_error/left_ankle_roll_joint,body,rad
+134,tracking_error/right_ankle_roll_joint,body,rad
+135,tracking_error/left_shoulder_yaw_joint,left,rad
+136,tracking_error/right_shoulder_yaw_joint,right,rad
+137,tracking_error/left_elbow_joint,left,rad
+138,tracking_error/right_elbow_joint,right,rad
+139,tracking_error/left_wrist_roll_joint,left,rad
+140,tracking_error/right_wrist_roll_joint,right,rad
+141,tracking_error/left_wrist_pitch_joint,left,rad
+142,tracking_error/right_wrist_pitch_joint,right,rad
+143,tracking_error/left_wrist_yaw_joint,left,rad
+144,tracking_error/right_wrist_yaw_joint,right,rad
+145,left/reference_progress/x,left,m
+146,left/hand_fk/x,left,m
+147,left/delta/x,left,m
+148,left/velocity/x,left,m/s
+149,left/hand_fk/y,left,m
+150,left/delta/y,left,m
+151,left/velocity/y,left,m/s
+152,left/hand_fk/z,left,m
+153,left/delta/z,left,m
+154,left/velocity/z,left,m/s
+155,right/reference_progress/x,right,m
+156,right/hand_fk/x,right,m
+157,right/delta/x,right,m
+158,right/velocity/x,right,m/s
+159,right/hand_fk/y,right,m
+160,right/delta/y,right,m
+161,right/velocity/y,right,m/s
+162,right/hand_fk/z,right,m
+163,right/delta/z,right,m
+164,right/velocity/z,right,m/s
+165,body/imu_angular_velocity_x,body,rad/s
+166,body/projected_gravity_x,body,dimensionless
+167,body/odometry_velocity_x,body,m/s
+168,body/imu_angular_velocity_y,body,rad/s
+169,body/projected_gravity_y,body,dimensionless
+170,body/odometry_velocity_y,body,m/s
+171,body/imu_angular_velocity_z,body,rad/s
+172,body/projected_gravity_z,body,dimensionless
+173,body/ankle_fk_height,body,m
+174,action/base_forward,action,m/s
+175,action/base_lateral,action,m/s
+176,action/base_yaw_rate,action,rad/s
+177,action/upper_reference_0,action,rad
+178,action/upper_reference_1,action,rad
+179,action/upper_reference_2,action,rad
+180,action/upper_reference_3,action,rad
+181,action/upper_reference_4,action,rad
+182,action/upper_reference_5,action,rad
+183,action/upper_reference_6,action,rad
+184,action/upper_reference_7,action,rad
+185,action/upper_reference_8,action,rad
+186,action/upper_reference_9,action,rad
+187,action/upper_reference_10,action,rad
+188,action/upper_reference_11,action,rad
+189,action/upper_reference_12,action,rad
+190,action/upper_reference_13,action,rad
+191,known_plan/100ms/upper_reference_0,action,rad
+192,known_plan/100ms/upper_reference_1,action,rad
+193,known_plan/100ms/upper_reference_2,action,rad
+194,known_plan/100ms/upper_reference_3,action,rad
+195,known_plan/100ms/upper_reference_4,action,rad
+196,known_plan/100ms/upper_reference_5,action,rad
+197,known_plan/100ms/upper_reference_6,action,rad
+198,known_plan/100ms/upper_reference_7,action,rad
+199,known_plan/100ms/upper_reference_8,action,rad
+200,known_plan/100ms/upper_reference_9,action,rad
+201,known_plan/100ms/upper_reference_10,action,rad
+202,known_plan/100ms/upper_reference_11,action,rad
+203,known_plan/100ms/upper_reference_12,action,rad
+204,known_plan/100ms/upper_reference_13,action,rad
+205,known_plan/250ms/upper_reference_0,action,rad
+206,known_plan/250ms/upper_reference_1,action,rad
+207,known_plan/250ms/upper_reference_2,action,rad
+208,known_plan/250ms/upper_reference_3,action,rad
+209,known_plan/250ms/upper_reference_4,action,rad
+210,known_plan/250ms/upper_reference_5,action,rad
+211,known_plan/250ms/upper_reference_6,action,rad
+212,known_plan/250ms/upper_reference_7,action,rad
+213,known_plan/250ms/upper_reference_8,action,rad
+214,known_plan/250ms/upper_reference_9,action,rad
+215,known_plan/250ms/upper_reference_10,action,rad
+216,known_plan/250ms/upper_reference_11,action,rad
+217,known_plan/250ms/upper_reference_12,action,rad
+218,known_plan/250ms/upper_reference_13,action,rad
+219,known_plan/500ms/upper_reference_0,action,rad
+220,known_plan/500ms/upper_reference_1,action,rad
+221,known_plan/500ms/upper_reference_2,action,rad
+222,known_plan/500ms/upper_reference_3,action,rad
+223,known_plan/500ms/upper_reference_4,action,rad
+224,known_plan/500ms/upper_reference_5,action,rad
+225,known_plan/500ms/upper_reference_6,action,rad
+226,known_plan/500ms/upper_reference_7,action,rad
+227,known_plan/500ms/upper_reference_8,action,rad
+228,known_plan/500ms/upper_reference_9,action,rad
+229,known_plan/500ms/upper_reference_10,action,rad
+230,known_plan/500ms/upper_reference_11,action,rad
+231,known_plan/500ms/upper_reference_12,action,rad
+232,known_plan/500ms/upper_reference_13,action,rad
+233,v5_phase/STAND_SETTLE,body,dimensionless
+234,v5_phase/ADVANCE,body,dimensionless
+235,v5_phase/HOLD,body,dimensionless
+236,v5_phase/RETRACT,body,dimensionless
+237,v5_phase/REFERENCE_PASSAGE,body,dimensionless
+238,candidate/left,action,dimensionless
+239,candidate/right,action,dimensionless
+240,observation/valid,body,dimensionless

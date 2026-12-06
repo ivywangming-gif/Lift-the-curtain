@@ -1,0 +1,68 @@
+{
+  "id": "expa_r5_train_S1_REFERENCE_25becfc3259861ee3b79",
+  "actual_native_frames": 148,
+  "valid_frames": 38,
+  "median_latency_s": 0.30833614035509527,
+  "p95_latency_s": 0.41077762844506654,
+  "mask_sources": {
+    "DINO_SAM_RELOCALIZE": 148
+  },
+  "invalid_reasons": {
+    "BOTH_LATERAL_EDGES_CLIPPED": 103,
+    "UNCERTAIN_OR_NONFRONTAL_SURFACE": 2,
+    "MASK_OCCLUDED_OR_FRAGMENTED": 3,
+    "DEGENERATE_SURFACE": 2
+  },
+  "no_world_truth_in_control": true,
+  "native_appearance": {
+    "materials": [
+      {
+        "path": "/World/Bimanual/sheet_00/Sheet",
+        "bound_material": "/World/R5Appearance/Curtain"
+      }
+    ],
+    "shader_inputs": {
+      "info:id": "UsdPreviewSurface",
+      "info:implementationSource": "id",
+      "inputs:diffuseColor": "(0.458357, 0.5150639, 0.58822536)",
+      "inputs:roughness": "0.8458150625228882",
+      "outputs:surface": "None"
+    },
+    "lights": [
+      "/World/Ground/SphereLight",
+      "/World/StandingLight"
+    ],
+    "assumptions": {
+      "seed": 512578,
+      "cloth_rgb": [
+        0.4583569962074706,
+        0.515063881289975,
+        0.5882253795031296
+      ],
+      "roughness": 0.8458150367084413,
+      "light_intensity": 1717.5186285158577,
+      "light_rgb": [
+        0.9977841274424954,
+        0.9362370947388758,
+        0.9931233301407909
+      ],
+      "exposure": 1.0295861872354195,
+      "rgb_noise_std": 1.0,
+      "depth_noise_std_m": 0.001,
+      "depth_dropout": 0.002,
+      "focal_scale": 0.9990454305129111
+    },
+    "physical_collision_unchanged": true,
+    "texture_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S1_REFERENCE_25becfc3259861ee3b79/r5_native_stripe_texture.png",
+    "environment_material_bound": [
+      "/World/Ground/GroundPlane/CollisionPlane",
+      "/World/Ground/Environment/Geometry",
+      "/World/OrdinarySideWallRight",
+      "/World/OrdinarySideWallLeft"
+    ],
+    "appearance_revision": "R5_NATIVE_STRIPES_ENVIRONMENT_V2",
+    "native_rgbd_required": true
+  },
+  "no_claim_all_frames_valid": true,
+  "no_claim_all_nine_rgbd_validated": true
+}

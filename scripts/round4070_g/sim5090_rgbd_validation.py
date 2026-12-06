@@ -67,6 +67,8 @@ class RGBDValidationSkills(FoundationContactSkills):
         rgb=self.camera.data.output['rgb'][0,:,:,:3].cpu().numpy().copy()
         depth=self.camera.data.output['distance_to_image_plane'][0].cpu().numpy().squeeze().copy()
         k=self.camera.data.intrinsic_matrices[0].cpu().numpy().copy();poses=self.encoder_poses();fk=self.camera_extrinsic(poses[c['parent_link']])
+        if hasattr(self,'transform_sensor_observation'):
+            rgb,depth,k,fk=self.transform_sensor_observation(rgb,depth,k,fk)
         acquired=time.monotonic();mask=np.zeros(depth.shape,bool);error=None;mask_source='DINO_SAM'
         joints=dict(zip(self.robot.joint_names,self.robot.data.joint_pos[0].cpu().numpy()))
         try:

@@ -31,7 +31,7 @@ def validate_core(a):
     if not .2<=p['hold_s']<=.5 or not 1.2<=g['width_m']<=1.6:raise ValueError('CORE_HOLD_OR_WIDTH_RANGE')
     if g['kind']=='surface':
         areal=s['physics']['density_kg_m3']*s['physics']['thickness_m']
-        proxy=bool(p.get('experiment_a_fast_mode') and asset['scene_id'] in ('BI_E_PVC_INDEPENDENT_PROXY','BI_E_OPEN_MESH_PROXY') and asset.get('core_material',{}).get('source_physics_preserved'))
+        proxy=bool(p.get('experiment_a_fast_mode') and asset['scene_id'] in ('BI_E_PVC_INDEPENDENT_PROXY','BI_E_OPEN_MESH_PROXY') and (asset.get('core_material',{}).get('source_physics_preserved') or (p.get('expa_r5_revision')=='EXPA_R5_FINAL_V1' and asset.get('core_material',{}).get('source_base_then_bounded_R5_physical_DR'))))
         if not proxy and not .2<=areal<=.400001:raise ValueError('CORE_AREAL_MASS_MUST_BE_PHYSICAL_200_400G')
         if proxy and (not np.isfinite(areal) or areal<=0):raise ValueError('CORE_PROXY_INVALID_MASS')
     if asset['scene_id']!=s['scene_id']:raise ValueError('CORE_PARENT_SCENE_ID_MISMATCH')
@@ -69,6 +69,8 @@ class CoreProbeSkills(FeedbackPassageSkills):
         online_spec=self.protocol.get('core_online_controller')
         if online_spec is not None:
             from sim5090_core_v4_online import CoreV4OnlineRuntime
+            if self.protocol.get('expa_r5_revision')=='EXPA_R5_FINAL_V1':
+                from sim5090_expa_r5_online import R5OnlineRuntime as CoreV4OnlineRuntime
             self.core_online=CoreV4OnlineRuntime(online_spec,self.args.run_root,self.robot.joint_names,
                                                   self.kinematics,self.protocol)
             write(self.args.run_root/'online_controller_manifest.json',dict(

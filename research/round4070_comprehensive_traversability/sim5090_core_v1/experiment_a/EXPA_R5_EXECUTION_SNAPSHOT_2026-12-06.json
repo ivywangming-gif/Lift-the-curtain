@@ -1,0 +1,1007 @@
+{
+  "utc": "2026-12-06T14:11:33.058275+00:00",
+  "request_sha256": "a3a6499926508bffef52c3b36f0b4a10ae2785f914dfcbc380d694eb24345ea6",
+  "git_head_before_scoped_commit": "5852bc25c070f7ff5d691c1b51da6861fee04f6b",
+  "references": [
+    {
+      "id": "expa_r5_train_S1_REFERENCE_1e377e49659ef4406bea",
+      "scene": "S1",
+      "initialization": "controlled",
+      "label": 1,
+      "native_steps": 12116,
+      "acceptance": {
+        "motion_quality": true,
+        "full_return": true,
+        "reach": true,
+        "ordinary_probe": true,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": true,
+        "passage": true
+      },
+      "physical_error": null,
+      "technical_error": null,
+      "peak_depth_LR_m": [
+        0.16478091478347778,
+        0.13073009252548218
+      ],
+      "world_travel_LR_m": [
+        0.2069595456123352,
+        0.17573487758636475
+      ],
+      "resource_peak": {
+        "gpu_mib": 12490,
+        "rss_mib": 7933.91015625,
+        "available_ram_mib": 27957.29296875,
+        "disk_gib": 731.6749153137207
+      },
+      "independent_reference": {
+        "id": "expa_r5_train_S1_REFERENCE_1e377e49659ef4406bea",
+        "label": 1,
+        "reason": "INDEPENDENT_FULL_BODY_3M_RELEASE",
+        "return_success": true,
+        "history": {
+          "observations_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/histories/expa_r5_train_S1_REFERENCE_1e377e49659ef4406bea_probe_prefix.npz",
+          "observations_sha256": "4cc3f0597c7662923d50186709b42a99d209fb423c0fb16f58086cc14967ea05",
+          "samples": 102,
+          "cutoff_step": 5716,
+          "cutoff_s": 28.555,
+          "truncated_technical": false,
+          "feature_count": 241,
+          "schema": "CORE_V1_LEGAL_CAUSAL_20HZ",
+          "probe_complete": true,
+          "source_legal_index": {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S1_REFERENCE_1e377e49659ef4406bea/legal_proprio_200hz/index.json",
+            "sha256": "fc31d0ec149b969c77b925b4d9ce1b5e7f77394b093e2e1a01cc8101fb427436"
+          }
+        },
+        "scene_binding": {
+          "physical_config_id": "87ae32ca44cbcd43",
+          "actual_physical_scene_sha256": "c67e26dd979fe3d5511bde3c812524a7495844e39680bc553703d0edda2763b9",
+          "declared_scene": {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/configs/S1_87ae32ca44cbcd43.json",
+            "sha256": "8ec49e7e6eece91fcb946dbb890484eff270f46838bf5e04b0c1c910c6fb5ba1"
+          },
+          "effective_scene": {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S1_REFERENCE_1e377e49659ef4406bea/effective_scene.json",
+            "sha256": "fcf52bfdbf0cc27bbe5d550b66641be26d21a9b3ff5e2123d77403d25a942968"
+          }
+        },
+        "return_audit": {
+          "valid": true,
+          "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+          "world_return_error_LR_m": [
+            1.2674258869083133e-05,
+            9.242372470907867e-06
+          ],
+          "pelvis_xyz_range_m": [
+            0.006152749061584473,
+            0.007461762521415949,
+            0.0033876895904541016
+          ],
+          "hand_height_range_LR_m": [
+            0.01966989040374756,
+            0.021029949188232422
+          ],
+          "hand_height_quality_pass": true,
+          "hand_height_is_quality_annotation_only": true,
+          "native_guard_clean_all_samples": true,
+          "baseline_window_s": [
+            22.5,
+            23.495
+          ],
+          "final_window_s": [
+            36.945,
+            37.44
+          ],
+          "final_palm_speed_max_mps": 0.024292826652526855,
+          "thresholds": {
+            "world_return_m": 0.06,
+            "pelvis_xy_range_m": 0.08,
+            "hand_height_range_m": 0.08
+          },
+          "sources": [
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S1_REFERENCE_1e377e49659ef4406bea/legal_proprio_200hz/index.json",
+              "sha256": "fc31d0ec149b969c77b925b4d9ce1b5e7f77394b093e2e1a01cc8101fb427436"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S1_REFERENCE_1e377e49659ef4406bea/standing_trace.npz",
+              "sha256": "141febe8e200e7c781ab1ceeed8586e3f976eadea30b9d2c7067597a6e004258"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S1_REFERENCE_1e377e49659ef4406bea/cloth_skill_result.json",
+              "sha256": "6005f5ac2f2be11b93c9586887293ff628511b0b3308805dcdb670c310588c61"
+            }
+          ],
+          "all_legal_chunks_sha256_verified": 31
+        },
+        "passage": {
+          "valid": true,
+          "complete_cloth_behind_native_body_gap_m": 2.8250026807491486,
+          "full_body_record": {
+            "step": 8671,
+            "native_all_body_min_x": 0.8853965322465724,
+            "inside_original_width": true,
+            "full_body": true,
+            "stable_settle_s": 0.5
+          },
+          "goal_error_m": 0.02145010068928239,
+          "map_source": "Actual stationary onboard RGB-D frontal depth plane + encoder FK/IMU/foot odometry; aperture width not inferred"
+        }
+      },
+      "result_sha256": "680ed33a0395f5aff79ecbcdd0408a21a599b3177c89e5458a6335b99813bacc"
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_c963b74f394e45f11e5e",
+      "scene": "S2",
+      "initialization": "controlled",
+      "label": 1,
+      "native_steps": 11780,
+      "acceptance": {
+        "motion_quality": true,
+        "full_return": true,
+        "reach": true,
+        "ordinary_probe": true,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": true,
+        "passage": true
+      },
+      "physical_error": null,
+      "technical_error": null,
+      "peak_depth_LR_m": [
+        0.1573435664176941,
+        0.1263490915298462
+      ],
+      "world_travel_LR_m": [
+        0.19952458143234253,
+        0.17139548063278198
+      ],
+      "resource_peak": {
+        "gpu_mib": 12490,
+        "rss_mib": 7969.0546875,
+        "available_ram_mib": 27866.16015625,
+        "disk_gib": 731.3609466552734
+      },
+      "independent_reference": {
+        "id": "expa_r5_train_S2_REFERENCE_c963b74f394e45f11e5e",
+        "label": 1,
+        "reason": "INDEPENDENT_FULL_BODY_3M_RELEASE",
+        "return_success": true,
+        "history": {
+          "observations_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/histories/expa_r5_train_S2_REFERENCE_c963b74f394e45f11e5e_probe_prefix.npz",
+          "observations_sha256": "75b6b78b652a7329753ea4808532915e338646b83167a15ac68919db29295230",
+          "samples": 97,
+          "cutoff_step": 5668,
+          "cutoff_s": 28.305,
+          "truncated_technical": false,
+          "feature_count": 241,
+          "schema": "CORE_V1_LEGAL_CAUSAL_20HZ",
+          "probe_complete": true,
+          "source_legal_index": {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S2_REFERENCE_c963b74f394e45f11e5e/legal_proprio_200hz/index.json",
+            "sha256": "d8725f5a71cc40398482de9bb74dc515f790710adc0800401426cf744de9c31b"
+          }
+        },
+        "scene_binding": {
+          "physical_config_id": "0cb076776bab4aa5",
+          "actual_physical_scene_sha256": "47791ad601eb7cc1af653eb87d981b5428ea5cdf71306a8c63df53da1b96ea11",
+          "declared_scene": {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/configs/S2_0cb076776bab4aa5.json",
+            "sha256": "9ced7f37a7fcd891c3fc6b3f91829bcff1baba598f09dfeeaae88abd52a92ea1"
+          },
+          "effective_scene": {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S2_REFERENCE_c963b74f394e45f11e5e/effective_scene.json",
+            "sha256": "b052e61a9cfd2ab62abef3e4ad277abe79614bba3d4e963d867f32bbe562b55f"
+          }
+        },
+        "return_audit": {
+          "valid": true,
+          "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+          "world_return_error_LR_m": [
+            1.348135992884636e-05,
+            1.3225685506768059e-05
+          ],
+          "pelvis_xyz_range_m": [
+            0.005860507488250732,
+            0.007711798418313265,
+            0.0031278133392333984
+          ],
+          "hand_height_range_LR_m": [
+            0.0168612003326416,
+            0.02150416374206543
+          ],
+          "hand_height_quality_pass": true,
+          "hand_height_is_quality_annotation_only": true,
+          "native_guard_clean_all_samples": true,
+          "baseline_window_s": [
+            22.5,
+            23.495
+          ],
+          "final_window_s": [
+            36.485,
+            36.980000000000004
+          ],
+          "final_palm_speed_max_mps": 0.0243145152926445,
+          "thresholds": {
+            "world_return_m": 0.06,
+            "pelvis_xy_range_m": 0.08,
+            "hand_height_range_m": 0.08
+          },
+          "sources": [
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S2_REFERENCE_c963b74f394e45f11e5e/legal_proprio_200hz/index.json",
+              "sha256": "d8725f5a71cc40398482de9bb74dc515f790710adc0800401426cf744de9c31b"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S2_REFERENCE_c963b74f394e45f11e5e/standing_trace.npz",
+              "sha256": "98dd013676e383a303c2ee3601e0af10e7b58986090b92e2755c8625904635de"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S2_REFERENCE_c963b74f394e45f11e5e/cloth_skill_result.json",
+              "sha256": "ecb79874c3405a38f4d8a56284fb48c4472cf3a7b8d12025e932275d7cb2e3e0"
+            }
+          ],
+          "all_legal_chunks_sha256_verified": 30
+        },
+        "passage": {
+          "valid": true,
+          "complete_cloth_behind_native_body_gap_m": 2.85212918233614,
+          "full_body_record": {
+            "step": 8649,
+            "native_all_body_min_x": 1.0240487303848742,
+            "inside_original_width": true,
+            "full_body": true,
+            "stable_settle_s": 0.5
+          },
+          "goal_error_m": 0.051358401598088854,
+          "map_source": "Actual stationary onboard RGB-D frontal depth plane + encoder FK/IMU/foot odometry; aperture width not inferred"
+        }
+      },
+      "result_sha256": "73be6a30da9371097bbfe85800e3d9a653a9f03a8e3f6356368f4cce732ad84e"
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_25becfc3259861ee3b79",
+      "scene": "S1",
+      "initialization": "rgbd",
+      "label": 1,
+      "native_steps": 15056,
+      "acceptance": {
+        "motion_quality": true,
+        "full_return": true,
+        "reach": true,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": true,
+        "passage": true
+      },
+      "physical_error": null,
+      "technical_error": null,
+      "peak_depth_LR_m": [
+        0.1086776852607727,
+        0.07373744249343872
+      ],
+      "world_travel_LR_m": [
+        0.1978384256362915,
+        0.16766929626464844
+      ],
+      "resource_peak": {
+        "gpu_mib": 12490,
+        "rss_mib": 7924.01171875,
+        "available_ram_mib": 28538.2734375,
+        "disk_gib": 731.0586471557617
+      },
+      "independent_reference": {
+        "id": "expa_r5_train_S1_REFERENCE_25becfc3259861ee3b79",
+        "label": 1,
+        "reason": "INDEPENDENT_FULL_BODY_3M_RELEASE",
+        "return_success": true,
+        "history": {
+          "observations_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/histories/expa_r5_train_S1_REFERENCE_25becfc3259861ee3b79_probe_prefix.npz",
+          "observations_sha256": "bee8c8f2e844734193f1984a02e3eb91ff1af8ad17f693e30396479563e12872",
+          "samples": 102,
+          "cutoff_step": 8512,
+          "cutoff_s": 42.535000000000004,
+          "truncated_technical": false,
+          "feature_count": 241,
+          "schema": "CORE_V1_LEGAL_CAUSAL_20HZ",
+          "probe_complete": true,
+          "source_legal_index": {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S1_REFERENCE_25becfc3259861ee3b79/legal_proprio_200hz/index.json",
+            "sha256": "19e0e7ec8c98b71146413ee7bb857bb16f2458108eaa872ad6463edfa668e643"
+          }
+        },
+        "scene_binding": {
+          "physical_config_id": "6496677e246ce4ed",
+          "actual_physical_scene_sha256": "56854c5e2041c9502e1a7db159cbc0dcc78c899bd6578468e3e68059dc5576d4",
+          "declared_scene": {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/configs/S1_6496677e246ce4ed.json",
+            "sha256": "62b54210e4973035ec19b40b1657979767d8fc19e3902d740e9120bd29cf4143"
+          },
+          "effective_scene": {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S1_REFERENCE_25becfc3259861ee3b79/effective_scene.json",
+            "sha256": "31459c9fe82fc9a0608193a15b744962dee6a101a19b411dbf16cbfbed82bc8e"
+          }
+        },
+        "return_audit": {
+          "valid": true,
+          "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+          "world_return_error_LR_m": [
+            0.00012176878954051062,
+            8.726897794986144e-05
+          ],
+          "pelvis_xyz_range_m": [
+            0.01210758090019226,
+            0.0066255624406039715,
+            0.004357397556304932
+          ],
+          "hand_height_range_LR_m": [
+            0.015058279037475586,
+            0.016953110694885254
+          ],
+          "hand_height_quality_pass": true,
+          "hand_height_is_quality_annotation_only": true,
+          "native_guard_clean_all_samples": true,
+          "baseline_window_s": [
+            36.480000000000004,
+            37.475
+          ],
+          "final_window_s": [
+            50.705,
+            51.2
+          ],
+          "final_palm_speed_max_mps": 0.024114079773426056,
+          "thresholds": {
+            "world_return_m": 0.06,
+            "pelvis_xy_range_m": 0.08,
+            "hand_height_range_m": 0.08
+          },
+          "sources": [
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S1_REFERENCE_25becfc3259861ee3b79/legal_proprio_200hz/index.json",
+              "sha256": "19e0e7ec8c98b71146413ee7bb857bb16f2458108eaa872ad6463edfa668e643"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S1_REFERENCE_25becfc3259861ee3b79/standing_trace.npz",
+              "sha256": "b73fc7012fffd75b4f247479dcf77ba72f4d46db2b6a924f256d6ebd51302dd0"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S1_REFERENCE_25becfc3259861ee3b79/cloth_skill_result.json",
+              "sha256": "3d4bc82474183baf0ba161d78d0a03cea1b64b757579aa47bde288a923f45d2b"
+            }
+          ],
+          "all_legal_chunks_sha256_verified": 38
+        },
+        "passage": {
+          "valid": true,
+          "complete_cloth_behind_native_body_gap_m": 2.7009699211029425,
+          "full_body_record": {
+            "step": 11485,
+            "native_all_body_min_x": 0.882992262611163,
+            "inside_original_width": true,
+            "full_body": true,
+            "stable_settle_s": 0.5
+          },
+          "goal_error_m": 0.047045707151554726,
+          "map_source": "Actual onboard RGBD/DINO/SAM/depth + encoder FK/IMU/foot odometry; no simulator truth"
+        }
+      },
+      "result_sha256": "a9cdfefe251ca7d45a486ae3f2f2aee033160cb4ce0b6ee4d7d516c88b21cf67"
+    },
+    {
+      "id": "expa_r5_train_S3_REFERENCE_f86b5752d776dd500db8",
+      "scene": "S3",
+      "initialization": "controlled",
+      "label": 0,
+      "native_steps": 6200,
+      "acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "physical_error": null,
+      "technical_error": null,
+      "peak_depth_LR_m": [
+        1.2099742889404297e-05,
+        0.003974497318267822
+      ],
+      "world_travel_LR_m": [
+        0.043569087982177734,
+        0.04767560958862305
+      ],
+      "resource_peak": {
+        "gpu_mib": 11528,
+        "rss_mib": 7804.703125,
+        "available_ram_mib": 28638.9765625,
+        "disk_gib": 730.7137413024902
+      },
+      "independent_reference": {
+        "id": "expa_r5_train_S3_REFERENCE_f86b5752d776dd500db8",
+        "label": 0,
+        "reason": "R5_INDEPENDENT_NATIVE_BARRIER_AND_VALID_PHYSICAL_HISTORY_RETURN_SEPARATE",
+        "return_success": false,
+        "history": {
+          "observations_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/histories/expa_r5_train_S3_REFERENCE_f86b5752d776dd500db8_probe_prefix.npz",
+          "observations_sha256": "afc2341f2113f62ad159617ff6b68d23f1eada94929b8c5d77f36994ed7e2d7a",
+          "samples": 29,
+          "cutoff_step": 4988,
+          "cutoff_s": 24.905,
+          "truncated_technical": false,
+          "feature_count": 241,
+          "schema": "CORE_V1_LEGAL_CAUSAL_20HZ",
+          "probe_complete": true,
+          "source_legal_index": {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S3_REFERENCE_f86b5752d776dd500db8/legal_proprio_200hz/index.json",
+            "sha256": "5ecb1a12424b4546ef81504716a74cf33e087954c2fab3a76224780874cb346d"
+          }
+        },
+        "scene_binding": {
+          "physical_config_id": "026879a054474311",
+          "actual_physical_scene_sha256": "51c6c6fc200cc00fa09af2437763f1eafc98ee361623fba375b166113567c9d7",
+          "declared_scene": {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/configs/S3_026879a054474311.json",
+            "sha256": "608ab8397c58b3fd5ea27803de8398e295549aeb8a9b4ed9acb6d952d1a57f28"
+          },
+          "effective_scene": {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S3_REFERENCE_f86b5752d776dd500db8/effective_scene.json",
+            "sha256": "ba0d8c22f99ce26ce7e684a0345d385770ff4e4423031abaecc02c5bf070e83f"
+          }
+        },
+        "return_audit": {
+          "valid": false,
+          "reason": "RAW_RIGID_RETURN_SAME_6CM_HAND_8CM_BODY_LIMITS",
+          "world_return_error_LR_m": [
+            0.15300384163856506,
+            0.16221080720424652
+          ],
+          "pelvis_xyz_range_m": [
+            0.13818702101707458,
+            0.16150106489658356,
+            0.022802352905273438
+          ],
+          "native_rigid_audit_clean": true,
+          "cloth_guard_applicable": false,
+          "sources": [
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S3_REFERENCE_f86b5752d776dd500db8/legal_proprio_200hz/index.json",
+              "sha256": "5ecb1a12424b4546ef81504716a74cf33e087954c2fab3a76224780874cb346d"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S3_REFERENCE_f86b5752d776dd500db8/native_contact_audit.json",
+              "sha256": "d570640cc0586398869768f9c8723535944a1a18958d402beb3247e692210d73"
+            }
+          ]
+        },
+        "coverage": {
+          "valid": true,
+          "reference_protocol": "EXPERIMENT_A_RGBD_CENTER_DIRECT_3M_V1",
+          "registered_policy": "Experiment A RGB-D center direct 3m; no fallback or bypass",
+          "source": "Independent actual scene geometry; never a motor event or model prediction",
+          "curtain_y_bounds_m": [
+            -0.6936328544162245,
+            0.6936328544162245
+          ],
+          "wall_y_bounds_m": [
+            -0.6936328544162245,
+            0.6936328544162245
+          ],
+          "curtain_z_bounds_m": [
+            0.030220875908303524,
+            2.02
+          ],
+          "wall_z_bounds_m": [
+            0.0,
+            2.02
+          ],
+          "wall_initial_gap_m": 0.0,
+          "goal_behind_plane_m": 3.0,
+          "controlled_center_initial_body_inside_aperture": true,
+          "observed_width_used": false,
+          "initial_body_y_bounds_m": [
+            -0.26923406413293194,
+            0.24892627198329573
+          ],
+          "registered_right_inside_feasible": true,
+          "measured_allowance_m": 0.0,
+          "preprobe_native_body_top_m": 1.2773316390604872,
+          "preprobe_native_time_s": 23.5,
+          "vertical_body_margin_m": 0.7426683609395128,
+          "vertical_scope": "Registered grounded walking channel; no over/under-wall route or side fallback",
+          "sources": [
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S3_REFERENCE_f86b5752d776dd500db8/core_navigation_map.json",
+              "sha256": "0bf337e4ce4602972cf111e2a2c08e859b3000927e8f923073010021cdca3d37"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S3_REFERENCE_f86b5752d776dd500db8/native_states.npz",
+              "sha256": "f07d5af748940da96610b9b8e248662cb7658b89a17bb19a3bfa57b11f24655d"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_v2/native_calibration01/native_collision_library_5090.json",
+              "sha256": "8baeec922acf936d16ece36d3a931788c976aa39a294b96d4cbe0518ce75bcd9"
+            }
+          ],
+          "reason": "FIXED_WALL_COVERS_ALL_REGISTERED_INSIDE_CHANNELS"
+        },
+        "interaction": {
+          "valid": true,
+          "mode": "NATIVE_EXTRACTED_HAND_SURFACE_PROXIMITY_AND_MEASURED_JOINT_RESPONSE",
+          "geometry": {
+            "usd_sha256": "397a354d68864c05fa6f8184587ab17c6a0dede92016150d38f980a158c00d2d",
+            "meters_per_unit": 1.0,
+            "collider_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+            "front_x_m": 0.720000009983778,
+            "center_x_m": 0.7400000095367432,
+            "thickness_x_m": 0.03999999910593033,
+            "world_min_m": [
+              0.720000009983778,
+              -0.6936328732900421,
+              1.30385160446167e-08
+            ],
+            "world_max_m": [
+              0.7600000090897083,
+              0.6936328732900421,
+              2.0199999678879976
+            ],
+            "world_matrix_row_convention": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                34.681644439697266,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                50.5,
+                0.0
+              ],
+              [
+                0.7400000095367432,
+                0.0,
+                1.0099999904632568,
+                1.0
+              ]
+            ],
+            "linear_offdiagonal_max": 0.0,
+            "type": "Cube",
+            "cube_size": 0.04,
+            "collision_enabled": true,
+            "authored_contact_offset": 0.004999999888241291,
+            "authored_rest_offset": 0.0,
+            "same_render_collision_prim": true,
+            "parent_paths": [
+              "/World/Bimanual/RigidBarrier/geometry",
+              "/World/Bimanual/RigidBarrier"
+            ],
+            "caveat": "Axis-normal separation exact for this unrotated authored cube; hand envelopes are not cooked-hull contact certificates"
+          },
+          "minimum_hand_front_wall_gap_m": -1.1434186099612553e-05,
+          "tracking_rmse_increase_rad": 0.10397985577583313,
+          "exact_cooked_hull_contact_certificate": false,
+          "no_contact_callback_assumption": true,
+          "predeclared_proxy_limits": {
+            "proximity_m": 0.01,
+            "minimum_gap_m": -0.005,
+            "tracking_increase_rad": 0.01
+          }
+        }
+      },
+      "result_sha256": "cfc53919a533f02506c567eaaabe5942ce9f21b611ea4eded4cae9f507d8266b"
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_64ab11032ab45dcc1de3",
+      "scene": "S4",
+      "initialization": "controlled",
+      "label": -1,
+      "native_steps": 4996,
+      "acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "physical_error": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+      "technical_error": null,
+      "peak_depth_LR_m": [
+        -0.011913001537322998,
+        0.022174715995788574
+      ],
+      "world_travel_LR_m": [
+        0.03244227170944214,
+        0.06508171558380127
+      ],
+      "resource_peak": {
+        "gpu_mib": 11672,
+        "rss_mib": 7847.16015625,
+        "available_ram_mib": 28518.8203125,
+        "disk_gib": 730.6416358947754
+      },
+      "independent_reference": {
+        "id": "expa_r5_train_S4_REFERENCE_64ab11032ab45dcc1de3",
+        "label": -1,
+        "reason": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+        "return_success": false
+      },
+      "result_sha256": "f71ddbca0ba06600ff70a6a7d637dd616075d975a7046a9e26992ede97af2805"
+    },
+    {
+      "id": "expa_r5_train_S5_REFERENCE_84409b4825a8bbf2341d",
+      "scene": "S5",
+      "initialization": "controlled",
+      "label": -1,
+      "native_steps": 5171,
+      "acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "physical_error": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+      "technical_error": null,
+      "peak_depth_LR_m": [
+        0.003085017204284668,
+        0.041050851345062256
+      ],
+      "world_travel_LR_m": [
+        0.04715120792388916,
+        0.08424490690231323
+      ],
+      "resource_peak": {
+        "gpu_mib": 11672,
+        "rss_mib": 7875.484375,
+        "available_ram_mib": 28525.28125,
+        "disk_gib": 730.5776748657227
+      },
+      "independent_reference": {
+        "id": "expa_r5_train_S5_REFERENCE_84409b4825a8bbf2341d",
+        "label": -1,
+        "reason": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+        "return_success": false
+      },
+      "result_sha256": "76b1bd4151e7d4407bb46b88026ff8d06708bc87c19369cdfd39d060e8de83fe"
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_e59d8ce6772d6226f896",
+      "scene": "S6",
+      "initialization": "controlled",
+      "label": -1,
+      "native_steps": 5096,
+      "acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "physical_error": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+      "technical_error": null,
+      "peak_depth_LR_m": [
+        0.05575668811798096,
+        0.026257574558258057
+      ],
+      "world_travel_LR_m": [
+        0.09816181659698486,
+        0.07103729248046875
+      ],
+      "resource_peak": {
+        "gpu_mib": 11672,
+        "rss_mib": 7828.22265625,
+        "available_ram_mib": 28582.6875,
+        "disk_gib": 730.4362182617188
+      },
+      "independent_reference": {
+        "id": "expa_r5_train_S6_REFERENCE_e59d8ce6772d6226f896",
+        "label": -1,
+        "reason": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+        "return_success": false
+      },
+      "result_sha256": "13d403abcb1dc5f4c09ac03c2789bcaeebfc966c7f6827b5f79164ef2a6b6b15"
+    }
+  ],
+  "vision": {
+    "id": "expa_r5_train_S1_REFERENCE_25becfc3259861ee3b79",
+    "actual_native_frames": 148,
+    "valid_frames": 38,
+    "median_latency_s": 0.30833614035509527,
+    "p95_latency_s": 0.41077762844506654,
+    "mask_sources": {
+      "DINO_SAM_RELOCALIZE": 148
+    },
+    "invalid_reasons": {
+      "BOTH_LATERAL_EDGES_CLIPPED": 103,
+      "UNCERTAIN_OR_NONFRONTAL_SURFACE": 2,
+      "MASK_OCCLUDED_OR_FRAGMENTED": 3,
+      "DEGENERATE_SURFACE": 2
+    },
+    "no_world_truth_in_control": true,
+    "native_appearance": {
+      "materials": [
+        {
+          "path": "/World/Bimanual/sheet_00/Sheet",
+          "bound_material": "/World/R5Appearance/Curtain"
+        }
+      ],
+      "shader_inputs": {
+        "info:id": "UsdPreviewSurface",
+        "info:implementationSource": "id",
+        "inputs:diffuseColor": "(0.458357, 0.5150639, 0.58822536)",
+        "inputs:roughness": "0.8458150625228882",
+        "outputs:surface": "None"
+      },
+      "lights": [
+        "/World/Ground/SphereLight",
+        "/World/StandingLight"
+      ],
+      "assumptions": {
+        "seed": 512578,
+        "cloth_rgb": [
+          0.4583569962074706,
+          0.515063881289975,
+          0.5882253795031296
+        ],
+        "roughness": 0.8458150367084413,
+        "light_intensity": 1717.5186285158577,
+        "light_rgb": [
+          0.9977841274424954,
+          0.9362370947388758,
+          0.9931233301407909
+        ],
+        "exposure": 1.0295861872354195,
+        "rgb_noise_std": 1.0,
+        "depth_noise_std_m": 0.001,
+        "depth_dropout": 0.002,
+        "focal_scale": 0.9990454305129111
+      },
+      "physical_collision_unchanged": true,
+      "texture_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S1_REFERENCE_25becfc3259861ee3b79/r5_native_stripe_texture.png",
+      "environment_material_bound": [
+        "/World/Ground/GroundPlane/CollisionPlane",
+        "/World/Ground/Environment/Geometry",
+        "/World/OrdinarySideWallRight",
+        "/World/OrdinarySideWallLeft"
+      ],
+      "appearance_revision": "R5_NATIVE_STRIPES_ENVIRONMENT_V2",
+      "native_rgbd_required": true
+    },
+    "no_claim_all_frames_valid": true,
+    "no_claim_all_nine_rgbd_validated": true
+  },
+  "bootstrap_short_training": {
+    "Causal-TCN": {
+      "fits": 5,
+      "optimizer_updates": 840,
+      "best_epochs": [
+        3,
+        3,
+        3,
+        4,
+        3
+      ],
+      "inference_p95_ms": [
+        0.7728399,
+        0.79017765,
+        0.75653335,
+        0.7697589,
+        0.7498028
+      ]
+    },
+    "R2-M": {
+      "fits": 5,
+      "optimizer_updates": 1110,
+      "best_epochs": [
+        3,
+        9,
+        8,
+        8,
+        6
+      ],
+      "inference_p95_ms": [
+        0.1831803,
+        0.18947274999999997,
+        0.1908527,
+        0.1858727,
+        0.18307985000000002
+      ]
+    }
+  },
+  "runtime_audit": {
+    "actual_episode": "expa_r5_train_S1_REFERENCE_1e377e49659ef4406bea",
+    "actual_feature_samples": 102,
+    "channels": 241,
+    "bit_exact_200Hz_to_20Hz_training_online_features": true,
+    "full_range_checks": [
+      {
+        "method": "Causal-TCN",
+        "seed": 50900,
+        "frames": 127,
+        "synthetic_implementation_check": true,
+        "max_logit_error": 5.7220458984375e-06
+      },
+      {
+        "method": "Causal-TCN",
+        "seed": 50901,
+        "frames": 127,
+        "synthetic_implementation_check": true,
+        "max_logit_error": 3.337860107421875e-06
+      },
+      {
+        "method": "Causal-TCN",
+        "seed": 50902,
+        "frames": 127,
+        "synthetic_implementation_check": true,
+        "max_logit_error": 3.814697265625e-06
+      },
+      {
+        "method": "Causal-TCN",
+        "seed": 50903,
+        "frames": 127,
+        "synthetic_implementation_check": true,
+        "max_logit_error": 2.86102294921875e-06
+      },
+      {
+        "method": "Causal-TCN",
+        "seed": 50904,
+        "frames": 127,
+        "synthetic_implementation_check": true,
+        "max_logit_error": 4.291534423828125e-06
+      },
+      {
+        "method": "R2-M",
+        "seed": 50900,
+        "frames": 127,
+        "synthetic_implementation_check": true,
+        "max_logit_error": 5.960464477539062e-07
+      },
+      {
+        "method": "R2-M",
+        "seed": 50901,
+        "frames": 127,
+        "synthetic_implementation_check": true,
+        "max_logit_error": 1.9669532775878906e-06
+      },
+      {
+        "method": "R2-M",
+        "seed": 50902,
+        "frames": 127,
+        "synthetic_implementation_check": true,
+        "max_logit_error": 1.4901161193847656e-06
+      },
+      {
+        "method": "R2-M",
+        "seed": 50903,
+        "frames": 127,
+        "synthetic_implementation_check": true,
+        "max_logit_error": 1.1920928955078125e-06
+      },
+      {
+        "method": "R2-M",
+        "seed": 50904,
+        "frames": 127,
+        "synthetic_implementation_check": true,
+        "max_logit_error": 1.1920928955078125e-06
+      }
+    ],
+    "HOLD_actual_latch_check": {
+      "decision": "BLOCKED",
+      "reason": "EARLY_BLOCKED_THRESHOLD",
+      "simulation_time_s": 0.7,
+      "elapsed_probe_s": 0.7,
+      "evidence": {
+        "p_block": 0.9900000002235174
+      },
+      "decision_source": "EARLY_EVIDENCE_BLOCKED"
+    },
+    "no_early_PASS_check": true,
+    "synthetic_tests_are_not_online_physics_results": true
+  },
+  "heartbeat": {
+    "utc": "2026-12-06T14:11:26.137707+00:00",
+    "coordinator_pid": 515460,
+    "worker_pid": 524157,
+    "task": "expa_r5_train_S7_REFERENCE_03c0d428f0735ddcdb0a",
+    "native_physics_steps": 2400,
+    "queue_status": "RUNNING"
+  },
+  "checkpoint": {
+    "utc": "2026-12-06T14:10:07.503286+00:00",
+    "status": "RUNNING_ACTUAL_ISAAC",
+    "coordinator_pid": 515460,
+    "research_complete": false,
+    "task": "expa_r5_train_S7_REFERENCE_03c0d428f0735ddcdb0a",
+    "method": "REFERENCE",
+    "scene": "S7"
+  },
+  "videos": {
+    "utc": "2026-12-06T14:02:58.470176+00:00",
+    "videos": [
+      {
+        "scene": "S1",
+        "method": "REFERENCE",
+        "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/videos/01_R5_full_budget_cloth_reference_recorded.mp4",
+        "proof": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/videos/01_R5_full_budget_cloth_reference_recorded.json",
+        "sha256": "9d8d1a22ddb329397925c2d2fb7f9d82713423237502fe4bbc683d5190c1bc80",
+        "frames": 605,
+        "duration_s": 60.5,
+        "id": "expa_r5_train_S1_REFERENCE_1e377e49659ef4406bea",
+        "initialization_mode": "controlled",
+        "actual_online_control": false,
+        "presentation": "Offline replay of saved actual robot and cloth; 10Hz source, no interpolation; RGB-D inset last timestamped camera frame; post-run annotations are evaluation"
+      },
+      {
+        "scene": "S2",
+        "method": "REFERENCE",
+        "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/videos/S2_REFERENCE_c963b74f394e45f11e5e.mp4",
+        "proof": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/videos/S2_REFERENCE_c963b74f394e45f11e5e.json",
+        "sha256": "593608ec3e7b1cbd03f0d959693edb9d2f34fb772d45f72bea0ac7c400d59185",
+        "frames": 589,
+        "duration_s": 58.9,
+        "id": "expa_r5_train_S2_REFERENCE_c963b74f394e45f11e5e",
+        "initialization_mode": "controlled",
+        "actual_online_control": false,
+        "presentation": "Offline replay of saved actual robot and cloth; 10Hz source, no interpolation; RGB-D inset last timestamped camera frame; post-run annotations are evaluation"
+      },
+      {
+        "scene": "S1",
+        "method": "REFERENCE",
+        "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/videos/S1_REFERENCE_25becfc3259861ee3b79.mp4",
+        "proof": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/videos/S1_REFERENCE_25becfc3259861ee3b79.json",
+        "sha256": "6afef80153f7ebf4b3bd23b768509b2668f5cdeafb064c0bb704defbd9a535b2",
+        "frames": 752,
+        "duration_s": 75.2,
+        "id": "expa_r5_train_S1_REFERENCE_25becfc3259861ee3b79",
+        "initialization_mode": "rgbd",
+        "actual_online_control": false,
+        "presentation": "Offline replay of saved actual robot and cloth; 10Hz source, no interpolation; RGB-D inset last timestamped camera frame; post-run annotations are evaluation"
+      }
+    ],
+    "research_complete": false,
+    "failed_render_files_preserved": true
+  },
+  "research_complete": false,
+  "final_method_selected": null,
+  "missing": [
+    "Nine-scene valid independent B/P references and paired online matrix",
+    "New R5 full-budget Train/Validation binary training",
+    "Held-out calibration and new Test/Confirmation pairs",
+    "Hardware-grounded sensor noise/delay ranges; current noise is explicitly simulation assumption",
+    "Extrinsic/delay/background/decor variants and all-nine native camera validation",
+    "Model decision-time response mechanism and family uncertainty; not available before actual paired outputs"
+  ],
+  "label_counts": {
+    "1": 3,
+    "0": 1,
+    "-1": 3
+  }
+}
