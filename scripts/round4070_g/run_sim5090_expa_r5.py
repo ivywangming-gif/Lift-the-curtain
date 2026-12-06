@@ -52,11 +52,12 @@ def plan():
         robot_noise_not_hardware_calibrated=True)
     immutable(path,d);return d
 
-def design(counts=None):
+def design(counts=None,starts=None):
     cfg=plan();rows=[]
     for split,original_n in cfg['split_configurations'].items():
         n=(counts or {}).get(split,original_n)
-        for k in range(n):
+        start=(starts or {}).get(split,0)
+        for k in range(start,start+n):
             rng=np.random.default_rng(int(queue.digest([cfg['seed'],split,k])[:12],16))
             common=dict(family=f'expa_r5_{split}_{k:03d}_outer',split=split,
                 width_m=float(rng.uniform(1.22,1.58)),damping=float(rng.uniform(.045,.06)),static_friction=float(rng.uniform(.44,.54)))
@@ -82,6 +83,7 @@ def build(row,method='REFERENCE',frozen=None):
     if f=='S9':overrides['topology']=dict(rail_jamb_height_m=2.,rail_viscous_damping_ns_m=2.+.15*(row['index']%5),rail_resistance_force_limit_n=1.,rail_limit_m=.28+.005*(row['index']%5))
     j,i=pair(f,row['scene_id'],row['mass'],'REFERENCE',row['seed'],outer,
         adapter='ONBOARD_MASK_DEPTH_FRONTAL_CONSENSUS_V1' if f in ('S7','S8') else None,
+        passage_leg_s=50. if row.get('execution_revision')=='R5_EXISTING_ROUTE_50S_REPAIR_V1' else None,
         registry_revision=REVISION,alignment_revision='EXPA_CONTROLLED_STATIONARY_ALIGNMENT_V2',scene_overrides=overrides)
     p=read(j['standing_protocol']);asset=copy.deepcopy(read(j['scene_config']));scene=asset['scene_config'];ph=scene['physics']
     if scene['geometry']['kind']=='surface':
@@ -262,15 +264,15 @@ def initial_development_finished():
     rows=read(D/'ACTUAL_TASK_MATRIX.json')['rows']
     return all(ids.get((r['split'],r['index'],r['scene'])) in finished or fused(r,rows) for r in design() if r['split'] in ('train','validation'))
 
-def calibrate(frozen,c):
+def calibrate(frozen,c,policy_path=None,methods=METHODS):
     import torch
     from sim5090_expa_r5_models import make_model
     es=[e for e in c['episodes'] if e['split']=='calibration']
     if not all(len({e['physical_family'] for e in es if e['label']==y})>=2 for y in (0,1)):return None
-    path=D/'POLICY_FREEZE.json'
+    path=Path(policy_path) if policy_path is not None else D/'POLICY_FREEZE.json'
     if path.exists():return dict(frozen,policy_path=str(path))
     result=read(Path(frozen['training_dir'])/'results.json');selected={}
-    for method in METHODS:
+    for method in methods:
         f=next(f for f in result['selected'] if f['method']==method and f['seed']==50900);z=torch.load(f['checkpoint'],map_location='cpu',weights_only=True)
         model=make_model(method,z['feature_names'],z['feature_groups'],z['mean'],z['std'],False);model.load_state_dict(z['model']);model.eval();hist=[]
         for e in es:
@@ -291,7 +293,7 @@ def calibrate(frozen,c):
         bcount=sum(e['label']==0 for e in es)
         allowed=[x for x in candidates if x['FP']/bcount<=.05]
         if not allowed:
-            write(D/'CALIBRATION_BLOCKER.json',dict(method=method,reason='NO_REGISTERED_STOPPING_THRESHOLD_MEETS_EMPIRICAL_FP_TARGET',candidates=candidates,
+            write(path.with_name(path.stem+'_BLOCKER.json'),dict(method=method,reason='NO_REGISTERED_STOPPING_THRESHOLD_MEETS_EMPIRICAL_FP_TARGET',candidates=candidates,
                 action='No Test/Confirmation deployment; additional independent Calibration evidence or specific technical repair required'))
             return None
         selected[method]=min(allowed,key=lambda x:x['score'])
@@ -310,6 +312,24 @@ def expanded_design():
     rows=design()
     for path in sorted((D/'supplements').glob('*.json')):rows+=read(path)['configurations']
     return rows
+
+def append_route_repairs():
+    """One evidence-based route fix, not retries of unchanged PVC timeouts."""
+    cp=done();added=False
+    for item in catalog():
+        if item['scene_family']!='S7' or item['method']!='REFERENCE':continue
+        if cp.get(item['id'],{}).get('reason')!='FEEDBACK_LEG_TIME_BUDGET':continue
+        if item['r5_design'].get('execution_revision'):continue
+        path=D/'supplements'/('route50_'+item['id']+'.json')
+        if path.exists():continue
+        row=copy.deepcopy(item['r5_design']);row['execution_revision']='R5_EXISTING_ROUTE_50S_REPAIR_V1'
+        row['repair_of_task']=item['id']
+        immutable(path,dict(utc=queue.now(),configurations=[row],
+            reason='Reuse existing registered 50s feedback-route implementation; original35s timeout retained U',
+            probe_reference_unchanged=True,new_independent_physical_configuration=False,
+            bounded_one_repair_per_source=True))
+        added=True
+    return added
 
 def append_validation_gap(rows,proofs):
     # Add genuinely new physical families, never extra model architectures or
@@ -349,14 +369,19 @@ def main():
             configurations=design_rows,planned_reference=len(design_rows),planned_model_pairs=2*len(design_rows),
             all_nine_scenes=True,not_executed_until_actual_matrix=True,confirmation_unseen_physical_families=True))
         state('ROLLING_GAP_DRIVEN_EXECUTION')
+        if (D/'FINAL_SELECTION.json').exists():
+            from sim5090_expa_r5_scaling import continue_selected
+            continue_selected(read(D/'FINAL_SELECTION.json'))
+            return
         # The outer loop checks real coverage after every batch. It has no call
         # ceiling or short campaign timer. Blocked scenes are never silently
         # replaced by more copies of S1/S6.
         while True:
+            append_route_repairs()
             design_rows=expanded_design()
             # Validate one genuinely randomized RGB-D approach early, before
             # spending many controlled-start references on untested perception.
-            design_rows.sort(key=lambda r:0 if (r['split']=='train' and r['index']==1 and r['scene']=='S1') else 1)
+            design_rows.sort(key=lambda r:0 if r.get('execution_revision') else 1 if (r['split']=='train' and r['index']==1 and r['scene']=='S1') else 2)
             rows,proofs=refresh();c=cohort();policy=read(D/'CANDIDATE_FREEZE.json') if (D/'CANDIDATE_FREEZE.json').exists() else None
             frozen=policy or train_if_ready(c)
             # Freeze both candidates before opening any Calibration family.
@@ -397,12 +422,12 @@ def main():
                     from report_sim5090_expa_r5 import actual_rows
                     confirmation_rows=actual_rows()
                     if confirmed['balanced_task_success'] is not None and confirmed['balanced_task_success']>=.8 and all(confirmed[k]>=.8 for k in ('P_task_success','B_task_success')) and confirmed['false_pass']<=.05 and all(sum(r['executed'] and r['reference_label']>=0 and r['split']=='confirmation' and r['scene']==s and r['method']==selection['method'] for r in confirmation_rows)>=5 for s,_,_ in SCENES):
-                        write(D/'FINAL_SELECTION.json',dict(utc=queue.now(),method=selection['method'],independent_confirmation=confirmed,
+                        final=dict(utc=queue.now(),method=selection['method'],independent_confirmation=confirmed,
                             input_architecture_and_protocol_frozen=True,risk_below5_percent_certified=False,
-                            next_phase='selected-model-only supervised scaling; independent test remains reserved'))
-                        state('TWO_MODEL_SELECTION_COMPLETED_SCALING_ENTRY_TECHNICALLY_BLOCKED',
-                            selected_method=selection['method'],next_phase='selected-model-only supervised scaling',
-                            blocker='Selected-model-only large-scale training plus fresh recalibration/confirmation entry remains to be implemented; no claim of automatic scaling')
+                            next_phase='selected-model-only supervised scaling with fresh independent Calibration/Test/Confirmation')
+                        immutable(D/'FINAL_SELECTION.json',final)
+                        from sim5090_expa_r5_scaling import continue_selected
+                        continue_selected(final)
                         return
                 missing=[dict(scene=f,reason='local repeated physical/technical fault' if any(fused(dict(scene=f,mode=m),rows) for m in ('controlled','rgbd')) else 'missing independent P/B training/calibration, valid paired coverage or sufficient selection/confirmation evidence') for f,_,_ in SCENES]
                 state('TECHNICALLY_BLOCKED',blockers=missing,

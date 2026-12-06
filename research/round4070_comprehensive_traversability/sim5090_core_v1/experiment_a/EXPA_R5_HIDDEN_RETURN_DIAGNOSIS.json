@@ -1,0 +1,389 @@
+{
+  "utc": "2026-12-06T14:23:18.157673+00:00",
+  "rows": [
+    {
+      "scene": "S1",
+      "episode_id": "expa_r5_train_S1_REFERENCE_1e377e49659ef4406bea",
+      "source_result_sha256": "680ed33a0395f5aff79ecbcdd0408a21a599b3177c89e5458a6335b99813bacc",
+      "raw_sample_hz": 200.0,
+      "exact_legal_native_step_alignment": true,
+      "independent_label": "P",
+      "first_probe_time_s": 23.505,
+      "first_motor_response": {
+        "step": 5612,
+        "time_s": 28.060000000000002,
+        "hand": 1,
+        "reason": "BOUNDED_MOTOR_RESPONSE_HOLD_NOT_REFERENCE_LABEL",
+        "error_increase_rad": 0.017748607322573662,
+        "load_ratio": 0.2240568995475769
+      },
+      "retract_start_s": 28.580000000000002,
+      "failure": null,
+      "failure_time_s": null,
+      "guard_witnesses": [],
+      "time_first_motor_hold_to_failure_s": null,
+      "time_retract_to_failure_s": null,
+      "terminal_native_root_drift_from_preprobe_m": [
+        -0.0036735832691192627,
+        -0.0070085665211081505,
+        0.002507627010345459
+      ],
+      "terminal_tip_velocity_mps": [
+        [
+          -0.029421012848615646,
+          -0.002653412753716111,
+          0.012312179431319237
+        ],
+        [
+          -0.0240300465375185,
+          0.01286364533007145,
+          0.004205652978271246
+        ]
+      ],
+      "terminal_hand_angular_velocity_rad_s": [
+        [
+          -0.0004891909193247557,
+          -0.0670512393116951,
+          -0.011578508652746677
+        ],
+        [
+          -0.007765496149659157,
+          -0.0695967897772789,
+          0.017339713871479034
+        ]
+      ],
+      "terminal_tracking_rmse_rad": [
+        0.044290874153375626,
+        0.04424474760890007
+      ],
+      "terminal_effort_proxy_joint_L2_Nm": [
+        5.8804931640625,
+        5.898189544677734
+      ],
+      "no_reference_accumulation_after_frozen": true,
+      "inference": "All hidden-wall stops occur during retraction. Bounded reference froze, but actual hand/cloth motion remained; conservative native outer hull overlap is unresolved, not proven deep penetration or a B label.",
+      "per_frozen_hand_reference_checks": [
+        {
+          "hand": 1,
+          "first_fraction": 0.6947616672153273,
+          "maximum_later_fraction": 0.6947616672153273,
+          "additional_fraction": 0.0
+        }
+      ]
+    },
+    {
+      "scene": "S2",
+      "episode_id": "expa_r5_train_S2_REFERENCE_c963b74f394e45f11e5e",
+      "source_result_sha256": "73be6a30da9371097bbfe85800e3d9a653a9f03a8e3f6356368f4cce732ad84e",
+      "raw_sample_hz": 200.0,
+      "exact_legal_native_step_alignment": true,
+      "independent_label": "P",
+      "first_probe_time_s": 23.505,
+      "first_motor_response": {
+        "step": 5564,
+        "time_s": 27.82,
+        "hand": 1,
+        "reason": "BOUNDED_MOTOR_RESPONSE_HOLD_NOT_REFERENCE_LABEL",
+        "error_increase_rad": 0.021190593019127846,
+        "load_ratio": 0.23128725588321686
+      },
+      "retract_start_s": 28.34,
+      "failure": null,
+      "failure_time_s": null,
+      "guard_witnesses": [],
+      "time_first_motor_hold_to_failure_s": null,
+      "time_retract_to_failure_s": null,
+      "terminal_native_root_drift_from_preprobe_m": [
+        -0.0022863447666168213,
+        -0.007128738332539797,
+        0.0021291375160217285
+      ],
+      "terminal_tip_velocity_mps": [
+        [
+          -0.04030259698629379,
+          -0.005605355370789766,
+          0.01941864565014839
+        ],
+        [
+          -0.035805512219667435,
+          0.011469495482742786,
+          0.005756972823292017
+        ]
+      ],
+      "terminal_hand_angular_velocity_rad_s": [
+        [
+          -0.005838182754814625,
+          -0.14696289598941803,
+          -0.012899124063551426
+        ],
+        [
+          -0.00951114296913147,
+          -0.12139127403497696,
+          0.006398877594619989
+        ]
+      ],
+      "terminal_tracking_rmse_rad": [
+        0.04476182535290718,
+        0.043994102627038956
+      ],
+      "terminal_effort_proxy_joint_L2_Nm": [
+        5.6274261474609375,
+        5.608191967010498
+      ],
+      "no_reference_accumulation_after_frozen": true,
+      "inference": "All hidden-wall stops occur during retraction. Bounded reference froze, but actual hand/cloth motion remained; conservative native outer hull overlap is unresolved, not proven deep penetration or a B label.",
+      "per_frozen_hand_reference_checks": [
+        {
+          "hand": 1,
+          "first_fraction": 0.6575492555898427,
+          "maximum_later_fraction": 0.6575492555898427,
+          "additional_fraction": 0.0
+        }
+      ]
+    },
+    {
+      "scene": "S4",
+      "episode_id": "expa_r5_train_S4_REFERENCE_64ab11032ab45dcc1de3",
+      "source_result_sha256": "f71ddbca0ba06600ff70a6a7d637dd616075d975a7046a9e26992ede97af2805",
+      "raw_sample_hz": 200.0,
+      "exact_legal_native_step_alignment": true,
+      "independent_label": "U",
+      "first_probe_time_s": 23.505,
+      "first_motor_response": {
+        "step": 4844,
+        "time_s": 24.22,
+        "hand": 0,
+        "reason": "BOUNDED_MOTOR_RESPONSE_HOLD_NOT_REFERENCE_LABEL",
+        "error_increase_rad": 0.017078373581171036,
+        "load_ratio": 0.1336512416601181
+      },
+      "retract_start_s": 24.740000000000002,
+      "failure": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+      "failure_time_s": 24.98,
+      "guard_witnesses": [
+        {
+          "step": 4996,
+          "body": "right_rubber_hand",
+          "face": 734,
+          "status": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+          "inner_witness_clearance_m": 0.005140878684436252
+        }
+      ],
+      "time_first_motor_hold_to_failure_s": 0.7600000000000016,
+      "time_retract_to_failure_s": 0.23999999999999844,
+      "terminal_native_root_drift_from_preprobe_m": [
+        0.050399720668792725,
+        -0.016265559941530228,
+        -0.003480374813079834
+      ],
+      "terminal_tip_velocity_mps": [
+        [
+          -0.003933187574148178,
+          -0.13913124799728394,
+          0.04978625476360321
+        ],
+        [
+          0.017524227499961853,
+          -0.002290166914463043,
+          0.028358349576592445
+        ]
+      ],
+      "terminal_hand_angular_velocity_rad_s": [
+        [
+          0.40075117349624634,
+          -0.733169674873352,
+          -0.0449862964451313
+        ],
+        [
+          -0.47630175948143005,
+          -0.7777623534202576,
+          0.3693409860134125
+        ]
+      ],
+      "terminal_tracking_rmse_rad": [
+        0.19601617753505707,
+        0.10182828456163406
+      ],
+      "terminal_effort_proxy_joint_L2_Nm": [
+        4.91082239151001,
+        4.077324390411377
+      ],
+      "no_reference_accumulation_after_frozen": true,
+      "inference": "All hidden-wall stops occur during retraction. Bounded reference froze, but actual hand/cloth motion remained; conservative native outer hull overlap is unresolved, not proven deep penetration or a B label.",
+      "per_frozen_hand_reference_checks": [
+        {
+          "hand": 0,
+          "first_fraction": 0.11355815234294814,
+          "maximum_later_fraction": 0.11355815234294814,
+          "additional_fraction": 0.0
+        }
+      ]
+    },
+    {
+      "scene": "S5",
+      "episode_id": "expa_r5_train_S5_REFERENCE_84409b4825a8bbf2341d",
+      "source_result_sha256": "76b1bd4151e7d4407bb46b88026ff8d06708bc87c19369cdfd39d060e8de83fe",
+      "raw_sample_hz": 200.0,
+      "exact_legal_native_step_alignment": true,
+      "independent_label": "U",
+      "first_probe_time_s": 23.505,
+      "first_motor_response": {
+        "step": 4916,
+        "time_s": 24.580000000000002,
+        "hand": 0,
+        "reason": "BOUNDED_MOTOR_RESPONSE_HOLD_NOT_REFERENCE_LABEL",
+        "error_increase_rad": 0.01804187521338463,
+        "load_ratio": 0.14811387658119202
+      },
+      "retract_start_s": 25.1,
+      "failure": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+      "failure_time_s": 25.855,
+      "guard_witnesses": [
+        {
+          "step": 5171,
+          "body": "right_rubber_hand",
+          "face": 734,
+          "status": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+          "inner_witness_clearance_m": 0.005114997905457205
+        }
+      ],
+      "time_first_motor_hold_to_failure_s": 1.2749999999999986,
+      "time_retract_to_failure_s": 0.754999999999999,
+      "terminal_native_root_drift_from_preprobe_m": [
+        0.0686715841293335,
+        -0.020346365869045258,
+        -0.003161787986755371
+      ],
+      "terminal_tip_velocity_mps": [
+        [
+          0.013125816360116005,
+          -0.00797378458082676,
+          0.0002941191487479955
+        ],
+        [
+          0.09817242622375488,
+          -0.023385021835565567,
+          -0.02542724832892418
+        ]
+      ],
+      "terminal_hand_angular_velocity_rad_s": [
+        [
+          -0.08017848432064056,
+          -0.11895088851451874,
+          -0.07066188752651215
+        ],
+        [
+          0.11753913015127182,
+          0.24001510441303253,
+          -0.011611363850533962
+        ]
+      ],
+      "terminal_tracking_rmse_rad": [
+        0.19360868632793427,
+        0.09882310777902603
+      ],
+      "terminal_effort_proxy_joint_L2_Nm": [
+        4.66240119934082,
+        3.207634925842285
+      ],
+      "no_reference_accumulation_after_frozen": true,
+      "inference": "All hidden-wall stops occur during retraction. Bounded reference froze, but actual hand/cloth motion remained; conservative native outer hull overlap is unresolved, not proven deep penetration or a B label.",
+      "per_frozen_hand_reference_checks": [
+        {
+          "hand": 0,
+          "first_fraction": 0.16928229339942902,
+          "maximum_later_fraction": 0.16928229339942902,
+          "additional_fraction": 0.0
+        }
+      ]
+    },
+    {
+      "scene": "S6",
+      "episode_id": "expa_r5_train_S6_REFERENCE_e59d8ce6772d6226f896",
+      "source_result_sha256": "13d403abcb1dc5f4c09ac03c2789bcaeebfc966c7f6827b5f79164ef2a6b6b15",
+      "raw_sample_hz": 200.0,
+      "exact_legal_native_step_alignment": true,
+      "independent_label": "U",
+      "first_probe_time_s": 23.505,
+      "first_motor_response": {
+        "step": 5012,
+        "time_s": 25.060000000000002,
+        "hand": 0,
+        "reason": "BOUNDED_MOTOR_RESPONSE_HOLD_NOT_REFERENCE_LABEL",
+        "error_increase_rad": 0.03585996478796005,
+        "load_ratio": 0.16982780396938324
+      },
+      "retract_start_s": 25.46,
+      "failure": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+      "failure_time_s": 25.48,
+      "guard_witnesses": [
+        {
+          "step": 5096,
+          "body": "left_rubber_hand",
+          "face": 748,
+          "status": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+          "inner_witness_clearance_m": 0.005809648865350445
+        }
+      ],
+      "time_first_motor_hold_to_failure_s": 0.41999999999999815,
+      "time_retract_to_failure_s": 0.019999999999999574,
+      "terminal_native_root_drift_from_preprobe_m": [
+        0.008975178003311157,
+        -0.007155703380703926,
+        -0.00021648406982421875
+      ],
+      "terminal_tip_velocity_mps": [
+        [
+          0.08141674846410751,
+          -0.13277080655097961,
+          -0.01703144796192646
+        ],
+        [
+          -0.01369998324662447,
+          -0.06598424166440964,
+          0.015180623158812523
+        ]
+      ],
+      "terminal_hand_angular_velocity_rad_s": [
+        [
+          0.29420626163482666,
+          -0.025233758613467216,
+          -0.2660317122936249
+        ],
+        [
+          -0.09292848408222198,
+          -0.2709026038646698,
+          -0.12831221520900726
+        ]
+      ],
+      "terminal_tracking_rmse_rad": [
+        0.07879915833473206,
+        0.10894608497619629
+      ],
+      "terminal_effort_proxy_joint_L2_Nm": [
+        4.010167121887207,
+        4.485988140106201
+      ],
+      "no_reference_accumulation_after_frozen": true,
+      "inference": "All hidden-wall stops occur during retraction. Bounded reference froze, but actual hand/cloth motion remained; conservative native outer hull overlap is unresolved, not proven deep penetration or a B label.",
+      "per_frozen_hand_reference_checks": [
+        {
+          "hand": 0,
+          "first_fraction": 0.2409880268274462,
+          "maximum_later_fraction": 0.2409880268274462,
+          "additional_fraction": 0.0
+        },
+        {
+          "hand": 1,
+          "first_fraction": 0.2541403961391502,
+          "maximum_later_fraction": 0.2541403961391502,
+          "additional_fraction": 0.0
+        }
+      ]
+    }
+  ],
+  "threshold_unchanged_m": 0.005,
+  "identified_common_failure": "Residual physical interaction during return; exact cooked native geometry intersection remains unresolved",
+  "not_claimed_fixed": true,
+  "no_new_label_from_technical_stop": true
+}

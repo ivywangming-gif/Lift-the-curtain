@@ -7,11 +7,12 @@ from run_sim5090_expa_r5 import D,R,SCENES,METHODS,read,write,queue
 
 def optional(p):return read(p) if Path(p).is_file() else {}
 
-def key(r):return (r['split'],r['index'],r['scene'])
+def key(r):return (r['split'],r['index'],r['scene'],r.get('execution_revision','R5_BASE'))
 
-def actual_rows():
-    design=read(D/'PAIRED_EXPERIMENT_DESIGN.json')['configurations']
-    for p in sorted((D/'supplements').glob('*.json')):design+=read(p)['configurations']
+def actual_rows(design_rows=None):
+    design=design_rows if design_rows is not None else read(D/'PAIRED_EXPERIMENT_DESIGN.json')['configurations']
+    if design_rows is None:
+        for p in sorted((D/'supplements').glob('*.json')):design+=read(p)['configurations']
     cat=optional(D/'CATALOG.json').get('jobs',[])
     evidence={x['id']:x for x in optional(D/'REFERENCE_EVIDENCE.json').get('references',[])}
     jobs={(key(i['r5_design']),i['method']):i for i in cat}
@@ -39,6 +40,7 @@ def actual_rows():
             active=bool(label==0 and pred=='BLOCKED' and source=='EARLY_EVIDENCE_BLOCKED')
             timings=decision.get('control_timing') or {};stop=timings.get('t_actual_advance_stopped');commit=decision.get('simulation_time_s')
             rows.append(dict(split=row['split'],index=row['index'],scene=row['scene'],scene_id=row['scene_id'],method=method,
+                execution_revision=row.get('execution_revision','R5_BASE'),repair_of_task=row.get('repair_of_task'),
                 physical_family=ref.get('physical_family',row['outer']['family']+('' if row['scene'] in ('S1','S4','S5','S6') else '_'+row['scene'])),
                 physical_config_id=ref.get('physical_config_id'),reference_id=ref.get('id'),reference_label=label,
                 reference_reason=truth.get('reason','REFERENCE_NOT_RUN'),initialization_mode=row['mode'],

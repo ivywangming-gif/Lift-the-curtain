@@ -12,7 +12,7 @@ from train_sim5090_expa_v2 import load_histories,normalization,sha,write_json,sa
 from sim5090_expa_r5_models import make_model,METHODS,MAX_FRAMES
 
 SOURCE_NAMES=('sim5090_expa_r5_models.py','sim5090_expa_v2_models.py','sim5090_core_models.py',
-              'sim5090_predictive_memory.py','sim5090_predictive_memory_v5.py')
+              'sim5090_predictive_memory.py','sim5090_predictive_memory_v5.py','train_sim5090_expa_r5.py')
 
 def selected_indices(n):
     # Fixed past times, no normalization by future final record length.
@@ -53,7 +53,10 @@ def run(args):
             if len(r['x'])>MAX_FRAMES:raise ValueError('R5_COMMON_HISTORY_RANGE_EXCEEDED')
         mean,std=normalization(training,names,groups)
         sources={n:sha(Path(__file__).parent/n) for n in SOURCE_NAMES}
-        settings=dict(methods=list(METHODS),seeds=[50900,50901,50902,50903,50904],max_epochs=args.epochs,
+        methods=tuple(args.method) if getattr(args,'method',None) else METHODS
+        if len(set(methods))!=len(methods) or any(m not in METHODS for m in methods):
+            raise ValueError('R5_ONLY_REGISTERED_CANDIDATES')
+        settings=dict(methods=list(methods),seeds=[50900,50901,50902,50903,50904],max_epochs=args.epochs,
             patience=8,learning_rate=.001,weight_decay=.01,gradient_clip=5.,sample_hz=20,device='cpu',
             loss='mean BCE at fixed causal 0.5s increments and last valid observation; no response/value loss',
             max_frames=MAX_FRAMES,history_scope=cohort.get('history_scope','short_only_not_long_deployment_certified'))
@@ -62,7 +65,7 @@ def run(args):
         mp=out/'frozen_training_manifest.json'
         if mp.exists() and json.loads(mp.read_text())!=manifest:raise ValueError('R5_IMMUTABLE_TRAINING_MANIFEST')
         write_json(mp,manifest);selected=[]
-        for method in METHODS:
+        for method in methods:
             for seed in settings['seeds']:
                 dest=out/f'{method}_seed{seed}';dest.mkdir(exist_ok=True);rp=dest/'result.json'
                 if rp.exists():
@@ -117,4 +120,6 @@ def run(args):
         print(json.dumps(dict(status='COMPLETED',fits=len(selected),output=str(out))),flush=True)
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--cohort',required=True);p.add_argument('--output',required=True);p.add_argument('--epochs',type=int,default=60);run(p.parse_args())
+    p=argparse.ArgumentParser();p.add_argument('--cohort',required=True);p.add_argument('--output',required=True);p.add_argument('--epochs',type=int,default=60)
+    p.add_argument('--method',choices=METHODS,action='append',help='Only for the independently confirmed selected-model phase; omitted means both candidates.')
+    run(p.parse_args())

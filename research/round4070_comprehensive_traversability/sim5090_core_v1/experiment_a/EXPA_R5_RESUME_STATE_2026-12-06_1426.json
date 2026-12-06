@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-06T14:27:18.892282+00:00",
+  "checkpoint": {
+    "utc": "2026-12-06T14:25:50.601616+00:00",
+    "status": "RUNNING_ACTUAL_ISAAC",
+    "coordinator_pid": 538797,
+    "research_complete": false,
+    "task": "expa_r5_train_S7_REFERENCE_96283c4b7d0d46cf7d27",
+    "method": "REFERENCE",
+    "scene": "S7"
+  },
+  "heartbeat": {
+    "utc": "2026-12-06T14:27:05.185673+00:00",
+    "coordinator_pid": 538797,
+    "worker_pid": 539770,
+    "task": "expa_r5_train_S7_REFERENCE_96283c4b7d0d46cf7d27",
+    "native_physics_steps": 2200,
+    "queue_status": "RUNNING"
+  },
+  "selected_scaling_entry": "scripts/round4070_g/sim5090_expa_r5_scaling.py",
+  "scaling_executed": false
+}
