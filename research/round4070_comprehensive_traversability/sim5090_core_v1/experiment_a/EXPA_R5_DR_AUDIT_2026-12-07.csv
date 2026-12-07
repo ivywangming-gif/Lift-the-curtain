@@ -1,0 +1,25 @@
+parameter,configured_range,native_readback_range,executed_range,executed_config_count,verified,evidence
+ankle_hem_m,"[0.020369519621857835, 0.03511827581730535]",,"[0.020369519621857835, 0.03511827581730535]",56,False,R5 design and executed scene record; no native parameter readback for this field
+bend_scale,"[0.9359642953521428, 1.0942518220011996]",,"[0.9399478014862488, 1.0942518220011996]",56,False,R5 design and executed scene record; no native parameter readback for this field
+cloth_rgb_b,"[0.27091752850805195, 0.8258141242695398]","[0.27091752850805195, 0.8258141242695398]","[0.27091752850805195, 0.8258141242695398]",56,True,R5 design and executed scene record; native visual readback assumptions
+cloth_rgb_g,"[0.2528880490545071, 0.8442947424121218]","[0.2528880490545071, 0.8442947424121218]","[0.2528880490545071, 0.8442947424121218]",56,True,R5 design and executed scene record; native visual readback assumptions
+cloth_rgb_r,"[0.2862262465036196, 0.8480571341918062]","[0.2862262465036196, 0.8480571341918062]","[0.2862262465036196, 0.8480571341918062]",56,True,R5 design and executed scene record; native visual readback assumptions
+damping,"[0.046074535332000004, 0.057950828621419356]",,"[0.046074535332000004, 0.057950828621419356]",56,False,R5 design and executed scene record; no native parameter readback for this field
+depth_dropout,"[0.002, 0.002]","[0.002, 0.002]","[0.002, 0.002]",56,True,R5 design and executed scene record; native visual readback assumptions
+depth_noise_std_m,"[0.001, 0.001]","[0.001, 0.001]","[0.001, 0.001]",56,True,R5 design and executed scene record; native visual readback assumptions
+exposure,"[0.9607786425298943, 1.0295861872354195]","[0.9607786425298943, 1.0295861872354195]","[0.9607786425298943, 1.0295861872354195]",56,True,R5 design and executed scene record; native visual readback assumptions
+focal_scale,"[0.9981271670646039, 1.0019313188910581]","[0.9981271670646039, 1.0019313188910581]","[0.9981271670646039, 1.0019313188910581]",56,True,R5 design and executed scene record; native visual readback assumptions
+light_intensity,"[1501.965513712271, 2090.6994450037923]","[1501.965513712271, 2090.6994450037923]","[1501.965513712271, 2090.6994450037923]",56,True,R5 design and executed scene record; native visual readback assumptions
+light_rgb_b,"[0.8576462744152158, 0.9931233301407909]","[0.8576462744152158, 0.9931233301407909]","[0.8576462744152158, 0.9931233301407909]",56,True,R5 design and executed scene record; native visual readback assumptions
+light_rgb_g,"[0.8536457022088978, 0.9900649027079933]","[0.8536457022088978, 0.9892550167800438]","[0.8536457022088978, 0.9892550167800438]",56,True,R5 design and executed scene record; native visual readback assumptions
+light_rgb_r,"[0.8613537702071612, 0.9977841274424954]","[0.8613537702071612, 0.9977841274424954]","[0.8613537702071612, 0.9977841274424954]",56,True,R5 design and executed scene record; native visual readback assumptions
+mass_kg_m2,"[0.22283085305324427, 0.38934431615853765]",,"[0.22283085305324427, 0.38934431615853765]",56,False,R5 design and executed scene record; no native parameter readback for this field
+pleat_amplitude_m,"[0.0015173362286513051, 0.003993435789559358]",,"[0.0015173362286513051, 0.003993435789559358]",56,False,R5 design and executed scene record; no native parameter readback for this field
+rgb_noise_std,"[1.0, 1.0]","[1.0, 1.0]","[1.0, 1.0]",56,True,R5 design and executed scene record; native visual readback assumptions
+roughness,"[0.6600443785185697, 0.8801105944202718]","[0.6600443785185697, 0.8642073101126457]","[0.6600443785185697, 0.8642073101126457]",56,True,R5 design and executed scene record; native visual readback assumptions
+static_friction,"[0.4484193241167502, 0.5317722725247351]",,"[0.4484193241167502, 0.5317722725247351]",56,False,R5 design and executed scene record; no native parameter readback for this field
+stretch_scale,"[0.9037671599498107, 1.0731223076784568]",,"[0.9037671599498107, 1.0731223076784568]",56,False,R5 design and executed scene record; no native parameter readback for this field
+thickness_scale,"[0.9594163414424679, 1.0442922441762348]",,"[0.9594163414424679, 1.0442922441762348]",56,False,R5 design and executed scene record; no native parameter readback for this field
+width_m,"[1.2790399086761848, 1.5721291851559915]",,"[1.2790399086761848, 1.5721291851559915]",56,False,R5 design and executed scene record; no native parameter readback for this field
+native_visual_readback_files,,"[109, 109]",,56,True,r5_native_visual_readback.json present
+camera_extrinsic_error_sensor_delay_hardware_noise,,,,56,False,not implemented or not hardware calibrated in EXPA_R5

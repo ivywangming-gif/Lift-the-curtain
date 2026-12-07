@@ -1,0 +1,1199 @@
+{
+  "utc": "2026-12-07T08:22:19.320867+00:00",
+  "paired_configs": 53,
+  "metrics": {
+    "train": {
+      "paired_configs": 23,
+      "TCN": {
+        "n": 23,
+        "P": 17,
+        "B": 6,
+        "P_task_success": 1.0,
+        "B_task_success": 0.6666666666666666,
+        "balanced_task_success": 0.8333333333333333,
+        "classification_accuracy": 0.9130434782608695,
+        "false_pass": 0.16666666666666666,
+        "false_reject": 0.0,
+        "active_correct_B": 0.6666666666666666,
+        "decision_coverage": 0.9565217391304348,
+        "task_failure_rate": 0.08695652173913043,
+        "B_decision_time_mean_s": 2.9000000000000004,
+        "B_decision_time_median_s": 2.6250000000000036,
+        "B_decision_time_p90_s": 3.79,
+        "failure_classes": {
+          "SUCCESS": 21,
+          "PHYSICS_INVALID": 1,
+          "RGBD_APPROACH_FAILURE": 1
+        }
+      },
+      "R2-M": {
+        "n": 23,
+        "P": 17,
+        "B": 6,
+        "P_task_success": 1.0,
+        "B_task_success": 0.8333333333333334,
+        "balanced_task_success": 0.9166666666666667,
+        "classification_accuracy": 1.0,
+        "false_pass": 0.0,
+        "false_reject": 0.0,
+        "active_correct_B": 1.0,
+        "decision_coverage": 1.0,
+        "task_failure_rate": 0.043478260869565216,
+        "B_decision_time_mean_s": 2.3833333333333306,
+        "B_decision_time_median_s": 2.424999999999997,
+        "B_decision_time_p90_s": 2.7499999999999964,
+        "failure_classes": {
+          "SUCCESS": 22,
+          "RETRACT_FAILURE": 1
+        }
+      },
+      "paired_outcomes": {
+        "both_success": 21,
+        "both_failure": 1,
+        "R2-M_only": 1
+      },
+      "task_success_delta_R2M_minus_TCN": 0.043478260869565216,
+      "scene_macro": {
+        "scenes_with_any_valid_pair": 7,
+        "macro_TCN": 0.8571428571428571,
+        "macro_R2-M": 0.9285714285714286,
+        "per_scene": {
+          "S1": {
+            "paired_configs": 5,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S2": {
+            "paired_configs": 5,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S3": {
+            "paired_configs": 2,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S4": {
+            "paired_configs": 2,
+            "TCN_task_success": 0.5,
+            "R2-M_task_success": 0.5,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S5": null,
+          "S6": {
+            "paired_configs": 2,
+            "TCN_task_success": 0.5,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S7": null,
+          "S8": {
+            "paired_configs": 2,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S9": {
+            "paired_configs": 5,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          }
+        },
+        "balanced_macro_available_scenes": 0
+      },
+      "family_bootstrap_95ci_R2M_minus_TCN": {
+        "families": 19,
+        "bootstrap_samples": 1978,
+        "ci95": [
+          0.0,
+          0.2142857142857143
+        ],
+        "unit": "physical_family"
+      }
+    },
+    "validation": {
+      "paired_configs": 20,
+      "TCN": {
+        "n": 20,
+        "P": 16,
+        "B": 4,
+        "P_task_success": 1.0,
+        "B_task_success": 1.0,
+        "balanced_task_success": 1.0,
+        "classification_accuracy": 1.0,
+        "false_pass": 0.0,
+        "false_reject": 0.0,
+        "active_correct_B": 0.75,
+        "decision_coverage": 1.0,
+        "task_failure_rate": 0.0,
+        "B_decision_time_mean_s": 2.4833333333333294,
+        "B_decision_time_median_s": 2.3999999999999986,
+        "B_decision_time_p90_s": 2.7599999999999953,
+        "failure_classes": {
+          "SUCCESS": 20
+        }
+      },
+      "R2-M": {
+        "n": 20,
+        "P": 16,
+        "B": 4,
+        "P_task_success": 1.0,
+        "B_task_success": 1.0,
+        "balanced_task_success": 1.0,
+        "classification_accuracy": 1.0,
+        "false_pass": 0.0,
+        "false_reject": 0.0,
+        "active_correct_B": 1.0,
+        "decision_coverage": 1.0,
+        "task_failure_rate": 0.0,
+        "B_decision_time_mean_s": 2.4999999999999982,
+        "B_decision_time_median_s": 2.299999999999997,
+        "B_decision_time_p90_s": 3.0499999999999994,
+        "failure_classes": {
+          "SUCCESS": 20
+        }
+      },
+      "paired_outcomes": {
+        "both_success": 20
+      },
+      "task_success_delta_R2M_minus_TCN": 0.0,
+      "scene_macro": {
+        "scenes_with_any_valid_pair": 6,
+        "macro_TCN": 1.0,
+        "macro_R2-M": 1.0,
+        "per_scene": {
+          "S1": {
+            "paired_configs": 4,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S2": {
+            "paired_configs": 5,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S3": {
+            "paired_configs": 2,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S4": null,
+          "S5": null,
+          "S6": {
+            "paired_configs": 2,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S7": null,
+          "S8": {
+            "paired_configs": 2,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S9": {
+            "paired_configs": 5,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          }
+        },
+        "balanced_macro_available_scenes": 0
+      },
+      "family_bootstrap_95ci_R2M_minus_TCN": {
+        "families": 19,
+        "bootstrap_samples": 1978,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unit": "physical_family"
+      }
+    },
+    "calibration": {
+      "paired_configs": 10,
+      "TCN": {
+        "n": 10,
+        "P": 8,
+        "B": 2,
+        "P_task_success": 1.0,
+        "B_task_success": 0.5,
+        "balanced_task_success": 0.75,
+        "classification_accuracy": 0.9,
+        "false_pass": 0.5,
+        "false_reject": 0.0,
+        "active_correct_B": 0.5,
+        "decision_coverage": 1.0,
+        "task_failure_rate": 0.1,
+        "B_decision_time_mean_s": 2.5999999999999943,
+        "B_decision_time_median_s": 2.5999999999999943,
+        "B_decision_time_p90_s": 2.5999999999999943,
+        "failure_classes": {
+          "SUCCESS": 9,
+          "PHYSICS_INVALID": 1
+        }
+      },
+      "R2-M": {
+        "n": 10,
+        "P": 8,
+        "B": 2,
+        "P_task_success": 0.875,
+        "B_task_success": 1.0,
+        "balanced_task_success": 0.9375,
+        "classification_accuracy": 0.9,
+        "false_pass": 0.0,
+        "false_reject": 0.0,
+        "active_correct_B": 1.0,
+        "decision_coverage": 0.9,
+        "task_failure_rate": 0.1,
+        "B_decision_time_mean_s": 2.1999999999999993,
+        "B_decision_time_median_s": 2.1999999999999993,
+        "B_decision_time_p90_s": 2.3599999999999985,
+        "failure_classes": {
+          "SUCCESS": 9,
+          "RGBD_APPROACH_FAILURE": 1
+        }
+      },
+      "paired_outcomes": {
+        "both_success": 8,
+        "TCN_only": 1,
+        "R2-M_only": 1
+      },
+      "task_success_delta_R2M_minus_TCN": 0.0,
+      "scene_macro": {
+        "scenes_with_any_valid_pair": 6,
+        "macro_TCN": 0.8333333333333334,
+        "macro_R2-M": 0.9444444444444443,
+        "per_scene": {
+          "S1": {
+            "paired_configs": 2,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S2": {
+            "paired_configs": 3,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 0.6666666666666666,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S3": {
+            "paired_configs": 1,
+            "TCN_task_success": 0.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S4": null,
+          "S5": null,
+          "S6": {
+            "paired_configs": 1,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S7": null,
+          "S8": {
+            "paired_configs": 1,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S9": {
+            "paired_configs": 2,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          }
+        },
+        "balanced_macro_available_scenes": 0
+      },
+      "family_bootstrap_95ci_R2M_minus_TCN": {
+        "families": 10,
+        "bootstrap_samples": 1788,
+        "ci95": [
+          -0.1428571428571428,
+          0.5
+        ],
+        "unit": "physical_family"
+      }
+    },
+    "test": {
+      "paired_configs": 0,
+      "TCN": {
+        "n": 0,
+        "P": 0,
+        "B": 0,
+        "P_task_success": null,
+        "B_task_success": null,
+        "balanced_task_success": null,
+        "classification_accuracy": null,
+        "false_pass": null,
+        "false_reject": null,
+        "active_correct_B": null,
+        "decision_coverage": null,
+        "task_failure_rate": null,
+        "B_decision_time_mean_s": null,
+        "B_decision_time_median_s": null,
+        "B_decision_time_p90_s": null,
+        "failure_classes": {}
+      },
+      "R2-M": {
+        "n": 0,
+        "P": 0,
+        "B": 0,
+        "P_task_success": null,
+        "B_task_success": null,
+        "balanced_task_success": null,
+        "classification_accuracy": null,
+        "false_pass": null,
+        "false_reject": null,
+        "active_correct_B": null,
+        "decision_coverage": null,
+        "task_failure_rate": null,
+        "B_decision_time_mean_s": null,
+        "B_decision_time_median_s": null,
+        "B_decision_time_p90_s": null,
+        "failure_classes": {}
+      },
+      "paired_outcomes": {},
+      "task_success_delta_R2M_minus_TCN": null,
+      "scene_macro": {
+        "scenes_with_any_valid_pair": 0,
+        "macro_TCN": null,
+        "macro_R2-M": null,
+        "per_scene": {
+          "S1": null,
+          "S2": null,
+          "S3": null,
+          "S4": null,
+          "S5": null,
+          "S6": null,
+          "S7": null,
+          "S8": null,
+          "S9": null
+        },
+        "balanced_macro_available_scenes": 0
+      },
+      "family_bootstrap_95ci_R2M_minus_TCN": {
+        "families": 0,
+        "ci95": null
+      }
+    },
+    "confirmation": {
+      "paired_configs": 0,
+      "TCN": {
+        "n": 0,
+        "P": 0,
+        "B": 0,
+        "P_task_success": null,
+        "B_task_success": null,
+        "balanced_task_success": null,
+        "classification_accuracy": null,
+        "false_pass": null,
+        "false_reject": null,
+        "active_correct_B": null,
+        "decision_coverage": null,
+        "task_failure_rate": null,
+        "B_decision_time_mean_s": null,
+        "B_decision_time_median_s": null,
+        "B_decision_time_p90_s": null,
+        "failure_classes": {}
+      },
+      "R2-M": {
+        "n": 0,
+        "P": 0,
+        "B": 0,
+        "P_task_success": null,
+        "B_task_success": null,
+        "balanced_task_success": null,
+        "classification_accuracy": null,
+        "false_pass": null,
+        "false_reject": null,
+        "active_correct_B": null,
+        "decision_coverage": null,
+        "task_failure_rate": null,
+        "B_decision_time_mean_s": null,
+        "B_decision_time_median_s": null,
+        "B_decision_time_p90_s": null,
+        "failure_classes": {}
+      },
+      "paired_outcomes": {},
+      "task_success_delta_R2M_minus_TCN": null,
+      "scene_macro": {
+        "scenes_with_any_valid_pair": 0,
+        "macro_TCN": null,
+        "macro_R2-M": null,
+        "per_scene": {
+          "S1": null,
+          "S2": null,
+          "S3": null,
+          "S4": null,
+          "S5": null,
+          "S6": null,
+          "S7": null,
+          "S8": null,
+          "S9": null
+        },
+        "balanced_macro_available_scenes": 0
+      },
+      "family_bootstrap_95ci_R2M_minus_TCN": {
+        "families": 0,
+        "ci95": null
+      }
+    },
+    "ALL": {
+      "paired_configs": 53,
+      "TCN": {
+        "n": 53,
+        "P": 41,
+        "B": 12,
+        "P_task_success": 1.0,
+        "B_task_success": 0.75,
+        "balanced_task_success": 0.875,
+        "classification_accuracy": 0.9433962264150944,
+        "false_pass": 0.16666666666666666,
+        "false_reject": 0.0,
+        "active_correct_B": 0.6666666666666666,
+        "decision_coverage": 0.9811320754716981,
+        "task_failure_rate": 0.05660377358490566,
+        "B_decision_time_mean_s": 2.706249999999998,
+        "B_decision_time_median_s": 2.4999999999999964,
+        "B_decision_time_p90_s": 3.3100000000000014,
+        "failure_classes": {
+          "SUCCESS": 50,
+          "PHYSICS_INVALID": 2,
+          "RGBD_APPROACH_FAILURE": 1
+        }
+      },
+      "R2-M": {
+        "n": 53,
+        "P": 41,
+        "B": 12,
+        "P_task_success": 0.975609756097561,
+        "B_task_success": 0.9166666666666666,
+        "balanced_task_success": 0.9461382113821137,
+        "classification_accuracy": 0.9811320754716981,
+        "false_pass": 0.0,
+        "false_reject": 0.0,
+        "active_correct_B": 1.0,
+        "decision_coverage": 0.9811320754716981,
+        "task_failure_rate": 0.03773584905660377,
+        "B_decision_time_mean_s": 2.3916666666666644,
+        "B_decision_time_median_s": 2.3499999999999943,
+        "B_decision_time_p90_s": 2.8299999999999947,
+        "failure_classes": {
+          "SUCCESS": 51,
+          "RGBD_APPROACH_FAILURE": 1,
+          "RETRACT_FAILURE": 1
+        }
+      },
+      "paired_outcomes": {
+        "both_success": 49,
+        "TCN_only": 1,
+        "R2-M_only": 2,
+        "both_failure": 1
+      },
+      "task_success_delta_R2M_minus_TCN": 0.018867924528301886,
+      "scene_macro": {
+        "scenes_with_any_valid_pair": 7,
+        "macro_TCN": 0.8714285714285713,
+        "macro_R2-M": 0.9175824175824177,
+        "per_scene": {
+          "S1": {
+            "paired_configs": 11,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S2": {
+            "paired_configs": 13,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 0.9230769230769231,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S3": {
+            "paired_configs": 5,
+            "TCN_task_success": 0.8,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S4": {
+            "paired_configs": 2,
+            "TCN_task_success": 0.5,
+            "R2-M_task_success": 0.5,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S5": null,
+          "S6": {
+            "paired_configs": 5,
+            "TCN_task_success": 0.8,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S7": null,
+          "S8": {
+            "paired_configs": 5,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S9": {
+            "paired_configs": 12,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          }
+        },
+        "balanced_macro_available_scenes": 0
+      },
+      "family_bootstrap_95ci_R2M_minus_TCN": {
+        "families": 48,
+        "bootstrap_samples": 2000,
+        "ci95": [
+          -0.023255813953488413,
+          0.1875
+        ],
+        "unit": "physical_family"
+      }
+    }
+  },
+  "rows_read": 390,
+  "selection": {
+    "method": "R2-M",
+    "stage": "ENGINEERING_PRIMARY_AFTER_DEVELOPMENT_PAIRED_CHECK",
+    "input_architecture_and_protocol_frozen": true,
+    "paired_configs": 53,
+    "paired_metrics": {
+      "train": {
+        "paired_configs": 23,
+        "TCN": {
+          "n": 23,
+          "P": 17,
+          "B": 6,
+          "P_task_success": 1.0,
+          "B_task_success": 0.6666666666666666,
+          "balanced_task_success": 0.8333333333333333,
+          "classification_accuracy": 0.9130434782608695,
+          "false_pass": 0.16666666666666666,
+          "false_reject": 0.0,
+          "active_correct_B": 0.6666666666666666,
+          "decision_coverage": 0.9565217391304348,
+          "task_failure_rate": 0.08695652173913043,
+          "B_decision_time_mean_s": 2.9000000000000004,
+          "B_decision_time_median_s": 2.6250000000000036,
+          "B_decision_time_p90_s": 3.79,
+          "failure_classes": {
+            "SUCCESS": 21,
+            "PHYSICS_INVALID": 1,
+            "RGBD_APPROACH_FAILURE": 1
+          }
+        },
+        "R2-M": {
+          "n": 23,
+          "P": 17,
+          "B": 6,
+          "P_task_success": 1.0,
+          "B_task_success": 0.8333333333333334,
+          "balanced_task_success": 0.9166666666666667,
+          "classification_accuracy": 1.0,
+          "false_pass": 0.0,
+          "false_reject": 0.0,
+          "active_correct_B": 1.0,
+          "decision_coverage": 1.0,
+          "task_failure_rate": 0.043478260869565216,
+          "B_decision_time_mean_s": 2.3833333333333306,
+          "B_decision_time_median_s": 2.424999999999997,
+          "B_decision_time_p90_s": 2.7499999999999964,
+          "failure_classes": {
+            "SUCCESS": 22,
+            "RETRACT_FAILURE": 1
+          }
+        },
+        "paired_outcomes": {
+          "both_success": 21,
+          "both_failure": 1,
+          "R2-M_only": 1
+        },
+        "task_success_delta_R2M_minus_TCN": 0.043478260869565216,
+        "scene_macro": {
+          "scenes_with_any_valid_pair": 7,
+          "macro_TCN": 0.8571428571428571,
+          "macro_R2-M": 0.9285714285714286,
+          "per_scene": {
+            "S1": {
+              "paired_configs": 5,
+              "TCN_task_success": 1.0,
+              "R2-M_task_success": 1.0,
+              "TCN_balanced_task_success": null,
+              "R2-M_balanced_task_success": null
+            },
+            "S2": {
+              "paired_configs": 5,
+              "TCN_task_success": 1.0,
+              "R2-M_task_success": 1.0,
+              "TCN_balanced_task_success": null,
+              "R2-M_balanced_task_success": null
+            },
+            "S3": {
+              "paired_configs": 2,
+              "TCN_task_success": 1.0,
+              "R2-M_task_success": 1.0,
+              "TCN_balanced_task_success": null,
+              "R2-M_balanced_task_success": null
+            },
+            "S4": {
+              "paired_configs": 2,
+              "TCN_task_success": 0.5,
+              "R2-M_task_success": 0.5,
+              "TCN_balanced_task_success": null,
+              "R2-M_balanced_task_success": null
+            },
+            "S5": null,
+            "S6": {
+              "paired_configs": 2,
+              "TCN_task_success": 0.5,
+              "R2-M_task_success": 1.0,
+              "TCN_balanced_task_success": null,
+              "R2-M_balanced_task_success": null
+            },
+            "S7": null,
+            "S8": {
+              "paired_configs": 2,
+              "TCN_task_success": 1.0,
+              "R2-M_task_success": 1.0,
+              "TCN_balanced_task_success": null,
+              "R2-M_balanced_task_success": null
+            },
+            "S9": {
+              "paired_configs": 5,
+              "TCN_task_success": 1.0,
+              "R2-M_task_success": 1.0,
+              "TCN_balanced_task_success": null,
+              "R2-M_balanced_task_success": null
+            }
+          },
+          "balanced_macro_available_scenes": 0
+        },
+        "family_bootstrap_95ci_R2M_minus_TCN": {
+          "families": 19,
+          "bootstrap_samples": 1978,
+          "ci95": [
+            0.0,
+            0.2142857142857143
+          ],
+          "unit": "physical_family"
+        }
+      },
+      "validation": {
+        "paired_configs": 20,
+        "TCN": {
+          "n": 20,
+          "P": 16,
+          "B": 4,
+          "P_task_success": 1.0,
+          "B_task_success": 1.0,
+          "balanced_task_success": 1.0,
+          "classification_accuracy": 1.0,
+          "false_pass": 0.0,
+          "false_reject": 0.0,
+          "active_correct_B": 0.75,
+          "decision_coverage": 1.0,
+          "task_failure_rate": 0.0,
+          "B_decision_time_mean_s": 2.4833333333333294,
+          "B_decision_time_median_s": 2.3999999999999986,
+          "B_decision_time_p90_s": 2.7599999999999953,
+          "failure_classes": {
+            "SUCCESS": 20
+          }
+        },
+        "R2-M": {
+          "n": 20,
+          "P": 16,
+          "B": 4,
+          "P_task_success": 1.0,
+          "B_task_success": 1.0,
+          "balanced_task_success": 1.0,
+          "classification_accuracy": 1.0,
+          "false_pass": 0.0,
+          "false_reject": 0.0,
+          "active_correct_B": 1.0,
+          "decision_coverage": 1.0,
+          "task_failure_rate": 0.0,
+          "B_decision_time_mean_s": 2.4999999999999982,
+          "B_decision_time_median_s": 2.299999999999997,
+          "B_decision_time_p90_s": 3.0499999999999994,
+          "failure_classes": {
+            "SUCCESS": 20
+          }
+        },
+        "paired_outcomes": {
+          "both_success": 20
+        },
+        "task_success_delta_R2M_minus_TCN": 0.0,
+        "scene_macro": {
+          "scenes_with_any_valid_pair": 6,
+          "macro_TCN": 1.0,
+          "macro_R2-M": 1.0,
+          "per_scene": {
+            "S1": {
+              "paired_configs": 4,
+              "TCN_task_success": 1.0,
+              "R2-M_task_success": 1.0,
+              "TCN_balanced_task_success": null,
+              "R2-M_balanced_task_success": null
+            },
+            "S2": {
+              "paired_configs": 5,
+              "TCN_task_success": 1.0,
+              "R2-M_task_success": 1.0,
+              "TCN_balanced_task_success": null,
+              "R2-M_balanced_task_success": null
+            },
+            "S3": {
+              "paired_configs": 2,
+              "TCN_task_success": 1.0,
+              "R2-M_task_success": 1.0,
+              "TCN_balanced_task_success": null,
+              "R2-M_balanced_task_success": null
+            },
+            "S4": null,
+            "S5": null,
+            "S6": {
+              "paired_configs": 2,
+              "TCN_task_success": 1.0,
+              "R2-M_task_success": 1.0,
+              "TCN_balanced_task_success": null,
+              "R2-M_balanced_task_success": null
+            },
+            "S7": null,
+            "S8": {
+              "paired_configs": 2,
+              "TCN_task_success": 1.0,
+              "R2-M_task_success": 1.0,
+              "TCN_balanced_task_success": null,
+              "R2-M_balanced_task_success": null
+            },
+            "S9": {
+              "paired_configs": 5,
+              "TCN_task_success": 1.0,
+              "R2-M_task_success": 1.0,
+              "TCN_balanced_task_success": null,
+              "R2-M_balanced_task_success": null
+            }
+          },
+          "balanced_macro_available_scenes": 0
+        },
+        "family_bootstrap_95ci_R2M_minus_TCN": {
+          "families": 19,
+          "bootstrap_samples": 1978,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "unit": "physical_family"
+        }
+      },
+      "calibration": {
+        "paired_configs": 10,
+        "TCN": {
+          "n": 10,
+          "P": 8,
+          "B": 2,
+          "P_task_success": 1.0,
+          "B_task_success": 0.5,
+          "balanced_task_success": 0.75,
+          "classification_accuracy": 0.9,
+          "false_pass": 0.5,
+          "false_reject": 0.0,
+          "active_correct_B": 0.5,
+          "decision_coverage": 1.0,
+          "task_failure_rate": 0.1,
+          "B_decision_time_mean_s": 2.5999999999999943,
+          "B_decision_time_median_s": 2.5999999999999943,
+          "B_decision_time_p90_s": 2.5999999999999943,
+          "failure_classes": {
+            "SUCCESS": 9,
+            "PHYSICS_INVALID": 1
+          }
+        },
+        "R2-M": {
+          "n": 10,
+          "P": 8,
+          "B": 2,
+          "P_task_success": 0.875,
+          "B_task_success": 1.0,
+          "balanced_task_success": 0.9375,
+          "classification_accuracy": 0.9,
+          "false_pass": 0.0,
+          "false_reject": 0.0,
+          "active_correct_B": 1.0,
+          "decision_coverage": 0.9,
+          "task_failure_rate": 0.1,
+          "B_decision_time_mean_s": 2.1999999999999993,
+          "B_decision_time_median_s": 2.1999999999999993,
+          "B_decision_time_p90_s": 2.3599999999999985,
+          "failure_classes": {
+            "SUCCESS": 9,
+            "RGBD_APPROACH_FAILURE": 1
+          }
+        },
+        "paired_outcomes": {
+          "both_success": 8,
+          "TCN_only": 1,
+          "R2-M_only": 1
+        },
+        "task_success_delta_R2M_minus_TCN": 0.0,
+        "scene_macro": {
+          "scenes_with_any_valid_pair": 6,
+          "macro_TCN": 0.8333333333333334,
+          "macro_R2-M": 0.9444444444444443,
+          "per_scene": {
+            "S1": {
+              "paired_configs": 2,
+              "TCN_task_success": 1.0,
+              "R2-M_task_success": 1.0,
+              "TCN_balanced_task_success": null,
+              "R2-M_balanced_task_success": null
+            },
+            "S2": {
+              "paired_configs": 3,
+              "TCN_task_success": 1.0,
+              "R2-M_task_success": 0.6666666666666666,
+              "TCN_balanced_task_success": null,
+              "R2-M_balanced_task_success": null
+            },
+            "S3": {
+              "paired_configs": 1,
+              "TCN_task_success": 0.0,
+              "R2-M_task_success": 1.0,
+              "TCN_balanced_task_success": null,
+              "R2-M_balanced_task_success": null
+            },
+            "S4": null,
+            "S5": null,
+            "S6": {
+              "paired_configs": 1,
+              "TCN_task_success": 1.0,
+              "R2-M_task_success": 1.0,
+              "TCN_balanced_task_success": null,
+              "R2-M_balanced_task_success": null
+            },
+            "S7": null,
+            "S8": {
+              "paired_configs": 1,
+              "TCN_task_success": 1.0,
+              "R2-M_task_success": 1.0,
+              "TCN_balanced_task_success": null,
+              "R2-M_balanced_task_success": null
+            },
+            "S9": {
+              "paired_configs": 2,
+              "TCN_task_success": 1.0,
+              "R2-M_task_success": 1.0,
+              "TCN_balanced_task_success": null,
+              "R2-M_balanced_task_success": null
+            }
+          },
+          "balanced_macro_available_scenes": 0
+        },
+        "family_bootstrap_95ci_R2M_minus_TCN": {
+          "families": 10,
+          "bootstrap_samples": 1788,
+          "ci95": [
+            -0.1428571428571428,
+            0.5
+          ],
+          "unit": "physical_family"
+        }
+      },
+      "test": {
+        "paired_configs": 0,
+        "TCN": {
+          "n": 0,
+          "P": 0,
+          "B": 0,
+          "P_task_success": null,
+          "B_task_success": null,
+          "balanced_task_success": null,
+          "classification_accuracy": null,
+          "false_pass": null,
+          "false_reject": null,
+          "active_correct_B": null,
+          "decision_coverage": null,
+          "task_failure_rate": null,
+          "B_decision_time_mean_s": null,
+          "B_decision_time_median_s": null,
+          "B_decision_time_p90_s": null,
+          "failure_classes": {}
+        },
+        "R2-M": {
+          "n": 0,
+          "P": 0,
+          "B": 0,
+          "P_task_success": null,
+          "B_task_success": null,
+          "balanced_task_success": null,
+          "classification_accuracy": null,
+          "false_pass": null,
+          "false_reject": null,
+          "active_correct_B": null,
+          "decision_coverage": null,
+          "task_failure_rate": null,
+          "B_decision_time_mean_s": null,
+          "B_decision_time_median_s": null,
+          "B_decision_time_p90_s": null,
+          "failure_classes": {}
+        },
+        "paired_outcomes": {},
+        "task_success_delta_R2M_minus_TCN": null,
+        "scene_macro": {
+          "scenes_with_any_valid_pair": 0,
+          "macro_TCN": null,
+          "macro_R2-M": null,
+          "per_scene": {
+            "S1": null,
+            "S2": null,
+            "S3": null,
+            "S4": null,
+            "S5": null,
+            "S6": null,
+            "S7": null,
+            "S8": null,
+            "S9": null
+          },
+          "balanced_macro_available_scenes": 0
+        },
+        "family_bootstrap_95ci_R2M_minus_TCN": {
+          "families": 0,
+          "ci95": null
+        }
+      },
+      "confirmation": {
+        "paired_configs": 0,
+        "TCN": {
+          "n": 0,
+          "P": 0,
+          "B": 0,
+          "P_task_success": null,
+          "B_task_success": null,
+          "balanced_task_success": null,
+          "classification_accuracy": null,
+          "false_pass": null,
+          "false_reject": null,
+          "active_correct_B": null,
+          "decision_coverage": null,
+          "task_failure_rate": null,
+          "B_decision_time_mean_s": null,
+          "B_decision_time_median_s": null,
+          "B_decision_time_p90_s": null,
+          "failure_classes": {}
+        },
+        "R2-M": {
+          "n": 0,
+          "P": 0,
+          "B": 0,
+          "P_task_success": null,
+          "B_task_success": null,
+          "balanced_task_success": null,
+          "classification_accuracy": null,
+          "false_pass": null,
+          "false_reject": null,
+          "active_correct_B": null,
+          "decision_coverage": null,
+          "task_failure_rate": null,
+          "B_decision_time_mean_s": null,
+          "B_decision_time_median_s": null,
+          "B_decision_time_p90_s": null,
+          "failure_classes": {}
+        },
+        "paired_outcomes": {},
+        "task_success_delta_R2M_minus_TCN": null,
+        "scene_macro": {
+          "scenes_with_any_valid_pair": 0,
+          "macro_TCN": null,
+          "macro_R2-M": null,
+          "per_scene": {
+            "S1": null,
+            "S2": null,
+            "S3": null,
+            "S4": null,
+            "S5": null,
+            "S6": null,
+            "S7": null,
+            "S8": null,
+            "S9": null
+          },
+          "balanced_macro_available_scenes": 0
+        },
+        "family_bootstrap_95ci_R2M_minus_TCN": {
+          "families": 0,
+          "ci95": null
+        }
+      },
+      "ALL": {
+        "paired_configs": 53,
+        "TCN": {
+          "n": 53,
+          "P": 41,
+          "B": 12,
+          "P_task_success": 1.0,
+          "B_task_success": 0.75,
+          "balanced_task_success": 0.875,
+          "classification_accuracy": 0.9433962264150944,
+          "false_pass": 0.16666666666666666,
+          "false_reject": 0.0,
+          "active_correct_B": 0.6666666666666666,
+          "decision_coverage": 0.9811320754716981,
+          "task_failure_rate": 0.05660377358490566,
+          "B_decision_time_mean_s": 2.706249999999998,
+          "B_decision_time_median_s": 2.4999999999999964,
+          "B_decision_time_p90_s": 3.3100000000000014,
+          "failure_classes": {
+            "SUCCESS": 50,
+            "PHYSICS_INVALID": 2,
+            "RGBD_APPROACH_FAILURE": 1
+          }
+        },
+        "R2-M": {
+          "n": 53,
+          "P": 41,
+          "B": 12,
+          "P_task_success": 0.975609756097561,
+          "B_task_success": 0.9166666666666666,
+          "balanced_task_success": 0.9461382113821137,
+          "classification_accuracy": 0.9811320754716981,
+          "false_pass": 0.0,
+          "false_reject": 0.0,
+          "active_correct_B": 1.0,
+          "decision_coverage": 0.9811320754716981,
+          "task_failure_rate": 0.03773584905660377,
+          "B_decision_time_mean_s": 2.3916666666666644,
+          "B_decision_time_median_s": 2.3499999999999943,
+          "B_decision_time_p90_s": 2.8299999999999947,
+          "failure_classes": {
+            "SUCCESS": 51,
+            "RGBD_APPROACH_FAILURE": 1,
+            "RETRACT_FAILURE": 1
+          }
+        },
+        "paired_outcomes": {
+          "both_success": 49,
+          "TCN_only": 1,
+          "R2-M_only": 2,
+          "both_failure": 1
+        },
+        "task_success_delta_R2M_minus_TCN": 0.018867924528301886,
+        "scene_macro": {
+          "scenes_with_any_valid_pair": 7,
+          "macro_TCN": 0.8714285714285713,
+          "macro_R2-M": 0.9175824175824177,
+          "per_scene": {
+            "S1": {
+              "paired_configs": 11,
+              "TCN_task_success": 1.0,
+              "R2-M_task_success": 1.0,
+              "TCN_balanced_task_success": null,
+              "R2-M_balanced_task_success": null
+            },
+            "S2": {
+              "paired_configs": 13,
+              "TCN_task_success": 1.0,
+              "R2-M_task_success": 0.9230769230769231,
+              "TCN_balanced_task_success": null,
+              "R2-M_balanced_task_success": null
+            },
+            "S3": {
+              "paired_configs": 5,
+              "TCN_task_success": 0.8,
+              "R2-M_task_success": 1.0,
+              "TCN_balanced_task_success": null,
+              "R2-M_balanced_task_success": null
+            },
+            "S4": {
+              "paired_configs": 2,
+              "TCN_task_success": 0.5,
+              "R2-M_task_success": 0.5,
+              "TCN_balanced_task_success": null,
+              "R2-M_balanced_task_success": null
+            },
+            "S5": null,
+            "S6": {
+              "paired_configs": 5,
+              "TCN_task_success": 0.8,
+              "R2-M_task_success": 1.0,
+              "TCN_balanced_task_success": null,
+              "R2-M_balanced_task_success": null
+            },
+            "S7": null,
+            "S8": {
+              "paired_configs": 5,
+              "TCN_task_success": 1.0,
+              "R2-M_task_success": 1.0,
+              "TCN_balanced_task_success": null,
+              "R2-M_balanced_task_success": null
+            },
+            "S9": {
+              "paired_configs": 12,
+              "TCN_task_success": 1.0,
+              "R2-M_task_success": 1.0,
+              "TCN_balanced_task_success": null,
+              "R2-M_balanced_task_success": null
+            }
+          },
+          "balanced_macro_available_scenes": 0
+        },
+        "family_bootstrap_95ci_R2M_minus_TCN": {
+          "families": 48,
+          "bootstrap_samples": 2000,
+          "ci95": [
+            -0.023255813953488413,
+            0.1875
+          ],
+          "unit": "physical_family"
+        }
+      }
+    },
+    "test_confirmation_used": false,
+    "risk_below5_percent_certified": false,
+    "final_independent_confirmation_required": true,
+    "new_TCN_training": "STOP_AFTER_CURRENT_BOUNDARY",
+    "first_supervision_target": 120,
+    "scale_target_train_validation_labels": 400,
+    "rationale": "Matched development evidence supports R2-M as current engineering primary; this is not final independent confirmation.",
+    "utc": "2026-12-07T08:22:19.316209+00:00"
+  }
+}

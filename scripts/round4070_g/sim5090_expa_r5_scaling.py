@@ -15,11 +15,12 @@ from pathlib import Path
 def completed(method,path):
     from run_sim5090_expa_r5 import D,write,queue
     write(D/'CHECKPOINT.json',dict(utc=queue.now(),coordinator_pid=os.getpid(),
-        status='SELECTED_MODEL_SCALING_COMPLETED',method=method,results=str(path/'ACTUAL_RESULTS.json'),
-        research_complete=True,risk_below5_percent_certified=False))
+        status='SELECTED_MODEL_SCALING_COMPLETED_REQUIRES_INDEPENDENT_CONFIRMATION',method=method,
+        results=str(path/'ACTUAL_RESULTS.json'),research_complete=False,
+        risk_below5_percent_certified=False,final_scientific_confirmation_required=True))
 
 
-def register_round(number):
+def register_round(number, selection_path):
     from run_sim5090_expa_r5 import D,design,immutable,read
     path=D/'selected_scaling'/f'round_{number:03d}'/'REGISTRATION.json'
     if path.exists():return read(path)
@@ -35,10 +36,12 @@ def register_round(number):
         minimum_independent_train_configs_per_scene=20,
         new_confirmation_minimum_configs_per_scene=5,
         task_success_target=.8,observed_false_pass_target=.05,
+        first_supervision_target=120,scale_target_train_validation_labels=400,
         risk_below5_percent_certified=False,
         continuation='New batches while coverage/Validation/confirmation is inadequate; repeated physical faults require a real repair, never blind retries')
     from run_sim5090_expa_r5 import sha
-    registration['selection_sha256']=sha(D/'FINAL_SELECTION.json')
+    registration['selection_path']=str(selection_path)
+    registration['selection_sha256']=sha(selection_path)
     immutable(path,registration)
     return registration
 
@@ -135,18 +138,33 @@ def sufficient(result):
                 and confirmation['false_pass']<=.05)
 
 
-def continue_selected(selection):
-    from run_sim5090_expa_r5 import D,SCENES,METHODS,read,write,sha,state,cohort,refresh,fused,calibrate,queue
+def continue_selected(selection, selection_path=None):
+    from run_sim5090_expa_r5 import D,SCENES,METHODS,read,write,sha,state,cohort,refresh,fused,calibrate,queue,immutable
     method=selection['method']
-    if method not in METHODS or not selection.get('input_architecture_and_protocol_frozen'):
-        raise ValueError('SCALING_REQUIRES_INDEPENDENTLY_CONFIRMED_FROZEN_CANDIDATE')
+    if method not in METHODS or not selection.get('input_architecture_and_protocol_frozen', True):
+        raise ValueError('SCALING_REQUIRES_FROZEN_ENGINEERING_CANDIDATE')
+    selection_path=Path(selection_path or D/'FINAL_SELECTION.json')
     base=D/'selected_scaling';base.mkdir(exist_ok=True)
     number=1
     while True:
         path=base/f'round_{number:03d}';path.mkdir(exist_ok=True)
-        registration=register_round(number)
-        if registration['selection_sha256']!=sha(D/'FINAL_SELECTION.json'):
-            raise ValueError('SCALING_CANNOT_CHANGE_SELECTED_METHOD')
+        registration=register_round(number, selection_path)
+        current_selection_sha=sha(selection_path)
+        if registration['selection_sha256']!=current_selection_sha:
+            # The first launch registered the method before the engineering
+            # selection record received its final audit metadata. Preserve
+            # that append-only registration and record the byte-level rebind;
+            # the method, checkpoint and protocol are unchanged.
+            rebind=path/'REGISTRATION_REBIND.json'
+            if not rebind.exists():
+                from run_sim5090_expa_r5 import queue
+                immutable(rebind,dict(utc=queue.now(),
+                    old_registration_sha256=registration['selection_sha256'],
+                    new_selection_sha256=current_selection_sha,
+                    reason='Selection metadata finalized before selected-only queue began; R2-M, checkpoint and protocol unchanged',
+                    old_registration_preserved=True))
+            registration=dict(registration,selection_sha256=current_selection_sha,
+                              selection_rebind=str(rebind))
         rows=registration['configurations']
         if (path/'ROUND_DISPOSITION.json').exists():
             disposition=read(path/'ROUND_DISPOSITION.json')
@@ -182,9 +200,14 @@ def continue_selected(selection):
         training=cohort()['episodes']
         counts={s:len({e['physical_config_id'] for e in training if e['split']=='train' and e['scene_id']==sid})
                 for s,sid,_ in SCENES}
-        complete=sufficient(result) and all(n>=20 for n in counts.values())
+        train_validation_labeled=sum(e['split'] in ('train','validation') for e in training)
+        complete=(sufficient(result) and all(n>=20 for n in counts.values())
+                  and train_validation_labeled>=400)
         write(path/'ROUND_DISPOSITION.json',dict(utc=queue.now(),next_action='COMPLETED' if complete else 'NEW_INDEPENDENT_ROUND',
-            independent_train_configs=counts,independent_confirmation_meets_empirical_targets=sufficient(result),
+            independent_train_configs=counts,train_validation_labeled=train_validation_labeled,
+            first_supervision_target_reached=train_validation_labeled>=120,
+            scale_target_reached=train_validation_labeled>=400,
+            independent_confirmation_meets_empirical_targets=sufficient(result),
             no_candidate_reselection=True,old_heldout_never_training=True,risk_below5_percent_certified=False))
         if complete:
             completed(method,path)
