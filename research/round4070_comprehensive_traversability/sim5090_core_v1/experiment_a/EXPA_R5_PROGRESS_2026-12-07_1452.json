@@ -1,0 +1,148 @@
+{
+  "as_of_HKT": "2026-12-07 14:53:51 HKT",
+  "research_complete": false,
+  "service_active": true,
+  "checkpoint": {
+    "utc": "2026-12-07T06:49:24.646871+00:00",
+    "status": "RUNNING_ACTUAL_ISAAC",
+    "coordinator_pid": 538797,
+    "research_complete": false,
+    "task": "expa_r5_validation_S9_Causal_TCN_93f6a81f17bdeadfc317",
+    "method": "Causal-TCN",
+    "scene": "S9"
+  },
+  "heartbeat": {
+    "utc": "2026-12-07T06:53:48.366697+00:00",
+    "coordinator_pid": 538797,
+    "worker_pid": 1440131,
+    "task": "expa_r5_validation_S9_Causal_TCN_93f6a81f17bdeadfc317",
+    "native_physics_steps": 8400,
+    "queue_status": "RUNNING"
+  },
+  "matrix": {
+    "utc": "2026-12-07T06:49:22.375783+00:00",
+    "rows": 184,
+    "native_physics_steps": 2164064,
+    "statuses": {
+      "COMPLETED": 156,
+      "TASK_INCOMPLETE": 19,
+      "PHYSICAL_PROTECTION_STOP": 9
+    },
+    "methods": {
+      "REFERENCE": 81,
+      "Causal-TCN": 53,
+      "R2-M": 50
+    }
+  },
+  "reference_counts": {
+    "1": 44,
+    "0": 20,
+    "-1": 17
+  },
+  "online_metrics": {
+    "Causal-TCN": {
+      "executed": 53,
+      "split_counts": {
+        "train": 24,
+        "validation": 19,
+        "calibration": 10
+      },
+      "P": 39,
+      "B": 14,
+      "P_task_success": 0.9743589743589743,
+      "B_task_success": 0.6428571428571429,
+      "balanced_task_success": 0.8086080586080586,
+      "false_pass": 0.14285714285714285,
+      "false_reject": 0.0,
+      "active_correct_B": 0.7142857142857143,
+      "no_decision": 0.03773584905660377
+    },
+    "R2-M": {
+      "executed": 50,
+      "split_counts": {
+        "train": 23,
+        "validation": 17,
+        "calibration": 10
+      },
+      "P": 38,
+      "B": 12,
+      "P_task_success": 0.9736842105263158,
+      "B_task_success": 0.9166666666666666,
+      "balanced_task_success": 0.9451754385964912,
+      "false_pass": 0.0,
+      "false_reject": 0.0,
+      "active_correct_B": 1.0,
+      "no_decision": 0.02
+    }
+  },
+  "executed_paired_configurations": 50,
+  "paired_splits": {
+    "calibration": 10,
+    "train": 23,
+    "validation": 17
+  },
+  "test_confirmation_opened": false,
+  "final_selection_exists": false,
+  "local_fuses": [
+    {
+      "scene": "S1",
+      "mode": "rgbd",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT",
+      "count": 2
+    },
+    {
+      "scene": "S3",
+      "mode": "controlled",
+      "reason": "ACCEPTANCE_NOT_MET: full_return",
+      "count": 2
+    },
+    {
+      "scene": "S4",
+      "mode": "controlled",
+      "reason": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+      "count": 2
+    },
+    {
+      "scene": "S4",
+      "mode": "rgbd",
+      "reason": "ACCEPTANCE_NOT_MET: full_return",
+      "count": 2
+    },
+    {
+      "scene": "S5",
+      "mode": "controlled",
+      "reason": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+      "count": 2
+    },
+    {
+      "scene": "S5",
+      "mode": "rgbd",
+      "reason": "ACCEPTANCE_NOT_MET: full_return",
+      "count": 2
+    },
+    {
+      "scene": "S6",
+      "mode": "controlled",
+      "reason": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+      "count": 2
+    },
+    {
+      "scene": "S7",
+      "mode": "controlled",
+      "reason": "CORE_ALIGNMENT_NO_VISIBLE_PLANE",
+      "count": 2
+    },
+    {
+      "scene": "S7",
+      "mode": "rgbd",
+      "reason": "FEEDBACK_LEG_TIME_BUDGET",
+      "count": 2
+    },
+    {
+      "scene": "S8",
+      "mode": "controlled",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT",
+      "count": 2
+    }
+  ]
+}
