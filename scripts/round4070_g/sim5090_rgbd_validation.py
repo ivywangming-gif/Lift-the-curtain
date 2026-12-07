@@ -69,6 +69,14 @@ class RGBDValidationSkills(FoundationContactSkills):
         k=self.camera.data.intrinsic_matrices[0].cpu().numpy().copy();poses=self.encoder_poses();fk=self.camera_extrinsic(poses[c['parent_link']])
         if hasattr(self,'transform_sensor_observation'):
             rgb,depth,k,fk=self.transform_sensor_observation(rgb,depth,k,fk)
+        # Optional versioned camera transport: the supplied transform already
+        # compensates the old exposure using encoder/IMU/foot odometry only.
+        # Wall time and simulation time are distinct when PhysX runs slowly.
+        frame_meta=getattr(self,'perception_frame_metadata',{})
+        frame_age=float(frame_meta.get('simulation_age_s',0.))
+        perception_stamp=t0-frame_age
+        if getattr(self,'protocol',{}).get('r2m_final_dr'):
+            self.perception_rgbd=(depth,k,fk)
         acquired=time.monotonic();mask=np.zeros(depth.shape,bool);error=None;mask_source='DINO_SAM'
         joints=dict(zip(self.robot.joint_names,self.robot.data.joint_pos[0].cpu().numpy()))
         try:
@@ -86,7 +94,9 @@ class RGBDValidationSkills(FoundationContactSkills):
         if getattr(self,'protocol',{}).get('reject_tiny_disconnected_mask_islands',False):
             from sim5090_rgbd_mask_components import remove_tiny_mask_islands
             mask,removed_island_pixels=remove_tiny_mask_islands(mask)
-        inference=time.monotonic();visual=self.guidance.observe(rgb,depth,k,fk,mask,self.odom.pose,stamp=t0)
+        if frame_meta.get('stale',False):
+            mask[:]=False;error='STALE_RGBD_SIMULATION_EXPOSURE'
+        inference=time.monotonic();visual=self.guidance.observe(rgb,depth,k,fk,mask,self.odom.pose,stamp=perception_stamp)
         if hasattr(self,'observe_surface'):self.observe_surface(depth,k,fk,mask)
         # Native sensor pose is retained only as an independent audit of FK.
         from scipy.spatial.transform import Rotation
@@ -102,6 +112,7 @@ class RGBDValidationSkills(FoundationContactSkills):
             valid=visual.valid,reason=error or visual.reason,robot_to_odometry=self.odom.pose.copy(),
             raw_sam_mask=raw_sam_mask,removed_robot_pixels=removed_robot_pixels,
             removed_mask_island_pixels=removed_island_pixels,mask_source=mask_source)
+        if frame_meta:meta['camera_transport']=frame_meta
         # PNG/NPZ compression is not permitted to hold a motion command stale.
         # Only copied CPU sensor arrays are passed to the single writer thread.
         def save_images():
@@ -121,13 +132,14 @@ class RGBDValidationSkills(FoundationContactSkills):
         points=np.c_[(xx-k[0,2])*depth[yy,xx]/k[0,0],(yy-k[1,2])*depth[yy,xx]/k[1,1],depth[yy,xx]]
         robot_points=points@fk[:3,:3].T+fk[:3,3]
         world_points=robot_points@root_rot.T+root[:3]  # evaluation ONLY
-        self.visual_records.append(dict(step=self.elapsed,simulation_time_s=self.elapsed*self.dt,wall_time_s=t0,
+        self.visual_records.append(dict(step=self.elapsed,simulation_time_s=self.elapsed*self.dt,wall_time_s=perception_stamp,
             rgb_mean=float(rgb.mean()),rgb_std=float(rgb.std()),finite_depth_fraction=float(np.isfinite(depth).mean()),mask_pixels=int(mask.sum()),
             capture_latency_s=acquired-t0,inference_latency_s=inference-acquired,total_latency_s=time.monotonic()-t0,
             valid=visual.valid,reason=error or visual.reason,edges=edges,mask_source=mask_source,
-            simulation_frame_age_s=0.,  # Synchronous capture/inference does not step PhysX.
+            simulation_frame_age_s=frame_age,
+            camera_transport=frame_meta,
             simulation_capture_interval_s=max(0.,(self.elapsed-self.last_capture)*self.dt) if self.last_capture>=0 else None,
-            wall_frame_age_s=max(0.,time.monotonic()-t0),
+            wall_frame_age_s=max(0.,time.monotonic()-perception_stamp),
             removed_robot_pixels=removed_robot_pixels,
             removed_mask_island_pixels=removed_island_pixels,
             box_candidates=getattr(self.masker,'last_box_candidates',None),

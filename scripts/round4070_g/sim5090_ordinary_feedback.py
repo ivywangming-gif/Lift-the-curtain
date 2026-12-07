@@ -115,9 +115,15 @@ class FeedbackPassageSkills(OrdinarySkills):
         if edge is None or not edge.valid or not edge.left_visible or not edge.right_visible:return
         # Measured sensor points, encoder camera extrinsic. No scene query.
         c=self.camera_config
-        z=self.camera.data.output['distance_to_image_plane'][0].cpu().numpy().squeeze()
-        k=self.camera.data.intrinsic_matrices[0].cpu().numpy()
-        fk=self.camera_extrinsic(self.encoder_poses()[c['parent_link']])
+        if self.protocol.get('r2m_final_dr'):
+            # Use the identical delayed/noisy exposure as DINO/SAM and docking;
+            # reading native depth again would silently bypass visual DR.
+            z,k,fk=self.perception_rgbd
+            if self.perception_frame_metadata.get('stale',False):return
+        else:
+            z=self.camera.data.output['distance_to_image_plane'][0].cpu().numpy().squeeze()
+            k=self.camera.data.intrinsic_matrices[0].cpu().numpy()
+            fk=self.camera_extrinsic(self.encoder_poses()[c['parent_link']])
         yy,xx=np.indices(z.shape);valid=np.isfinite(z)&(z>.15)&(z<4.)&(yy%4==0)&(xx%4==0)
         yy=yy[valid];xx=xx[valid];d=z[valid]
         pc=np.c_[(xx-k[0,2])*d/k[0,0],(yy-k[1,2])*d/k[1,1],d]@fk[:3,:3].T+fk[:3,3]

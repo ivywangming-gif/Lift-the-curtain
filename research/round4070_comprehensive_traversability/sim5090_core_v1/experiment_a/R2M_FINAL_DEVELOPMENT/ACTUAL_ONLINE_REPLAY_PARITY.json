@@ -1,0 +1,42 @@
+{
+  "rows": [
+    {
+      "id": "expa_r5_validation_S1_R2_M_ef4b3401ab789e1118d1",
+      "samples": 94,
+      "raw200Hz_to_saved_online_inputs_bit_exact": true,
+      "saved_online_probability_vs_causal_offline_max_abs": 5.960464477539063e-08
+    },
+    {
+      "id": "expa_r5_validation_S3_R2_M_c851b334fdd3f493e78b",
+      "samples": 39,
+      "raw200Hz_to_saved_online_inputs_bit_exact": true,
+      "saved_online_probability_vs_causal_offline_max_abs": 5.587935447692871e-09
+    },
+    {
+      "id": "expa_r5_validation_S4_R2_M_68c0b0647fa97a0366c3",
+      "samples": 52,
+      "raw200Hz_to_saved_online_inputs_bit_exact": true,
+      "saved_online_probability_vs_causal_offline_max_abs": 5.960464477539063e-08
+    },
+    {
+      "id": "expa_r5_validation_S5_R2_M_78571d66d131b82b159d",
+      "samples": 50,
+      "raw200Hz_to_saved_online_inputs_bit_exact": true,
+      "saved_online_probability_vs_causal_offline_max_abs": 5.960464477539063e-08
+    },
+    {
+      "id": "expa_r5_validation_S6_R2_M_5a58944095804ee57821",
+      "samples": 51,
+      "raw200Hz_to_saved_online_inputs_bit_exact": true,
+      "saved_online_probability_vs_causal_offline_max_abs": 5.960464477539063e-08
+    },
+    {
+      "id": "expa_r5_validation_S2_R2_M_c486946eb66ee3af18c7",
+      "samples": 86,
+      "raw200Hz_to_saved_online_inputs_bit_exact": true,
+      "saved_online_probability_vs_causal_offline_max_abs": 1.1920928955078125e-07
+    }
+  ],
+  "passed": true,
+  "source": "Actual online runs, raw native 200Hz logs, saved adapter spec, original checkpoint and saved causal probabilities"
+}

@@ -38,6 +38,8 @@ def render(args, app):
             raise ValueError('ONLINE_TRACE_TIME_NOT_MONOTONIC')
     ordinary_commands=read(args.source/'ordinary_commands.json')['rows'] if ordinary is not None else []
     control_protocol=read(config['standing_protocol']) if ordinary is not None else {}
+    online_scope=control_protocol.get('core_online_controller',{}).get('status',(online_trace or {}).get('scope','DEVELOPMENT ONLINE'))
+    if online_scope=='R5_CALIBRATED_DEVELOPMENT_NOT_RISK_CERTIFIED':online_scope='CALIBRATED DEVELOPMENT / RISK NOT CERTIFIED'
     alignment_trace=None
     alignment_path=ROOT/'outputs/round4070_comprehensive_traversability/sim5090_core_v1/alignment_audit_traces'/(args.source.name+'.json')
     if getattr(args,'alignment_diagnostic',False):
@@ -347,7 +349,7 @@ def render(args, app):
                 committed = online_trace.get('committed_decision') or {}
                 control_timing = committed.get('control_timing') or {}
                 decision_time = committed.get('simulation_time_s')
-                stage_text = 'NO MODEL UPDATE YET'
+                stage_text = 'COLLECTING EVIDENCE / NO TERMINAL DECISION' if prediction_index >= 0 else 'NO MODEL UPDATE YET'
                 if decision_time is not None and t >= float(decision_time):
                     action = 'COMMITTED ' + str(committed.get('decision', ''))
                     stage_text = f"DECISION COMMITTED @ {float(decision_time):.3f}s"
@@ -381,7 +383,7 @@ def render(args, app):
                         tip_delta = f'FK tip delta world-X from first probe update L/R={delta_x[0]:+.1f}/{delta_x[1]:+.1f}cm'
                 text = [
                     f'RECORDED ONLINE CONTROL | {method} | sim t={t:.2f}s | {phase}',
-                    'DEVELOPMENT ONLINE / UNCALIBRATED | visual replay of saved real Kit/PhysX states',
+                    str(online_scope)+' | replay of saved real Kit/PhysX states',
                     'NO PHYSICS RE-RUN | online outputs are read from the saved causal trace only',
                     'EPISODE: ' + args.source.name,
                     f'probe elapsed={elapsed_probe:.2f}s | {probability_text} | action={action}',
@@ -390,7 +392,8 @@ def render(args, app):
                     ('checkpoint SHA256=' + checkpoint[:16]) if checkpoint else 'frozen rule baseline; no learned checkpoint',
                 ]
                 if control_protocol.get('experiment_a_controlled_alignment'):
-                    text.append('CONTROLLED_INITIAL_STANCE | A1: early BLOCKED / full-budget PASS only')
+                    mode='RGB-D APPROACHED AND DOCKED' if control_protocol.get('core_rgbd_approach') else 'CONTROLLED_INITIAL_STANCE'
+                    text.append(mode+' | A1: early BLOCKED / full-budget PASS only')
                 if prediction_index>=0 and 'standing_trace' in locals() and current_index>=0:
                     plane_x=float(read(args.source/'effective_scene.json')['asset']['scene_config']['geometry']['center_x_m'])
                     depths=100*(standing_trace['tip'][current_index,:,0]-plane_x)

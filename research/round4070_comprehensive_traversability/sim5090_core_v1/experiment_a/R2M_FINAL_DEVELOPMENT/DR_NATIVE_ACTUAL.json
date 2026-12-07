@@ -1,0 +1,33 @@
+{
+  "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S1_REFERENCE_5bd9d9222c557cb975e7",
+  "native_steps": 10644,
+  "valid_supervision": false,
+  "label": "UNKNOWN",
+  "technical_error": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT",
+  "physical_error": null,
+  "actual_camera_frames": 45,
+  "actual_delay_s": [
+    0.0,
+    0.2,
+    1.0
+  ],
+  "native_mass_readback": [
+    38.11510467529297
+  ],
+  "actual_mass_scale": 0.9999989909787204,
+  "native_control_delay_updates": 1,
+  "feedback_uses_corrupted_exposure": true,
+  "source_and_delivery_steps_preserved": true,
+  "final_legal_heading_error_deg": 4.8465718319378865,
+  "alignment_completed": false,
+  "physical_protection_triggered": false,
+  "new_model_online_pair_skipped_due_unknown_reference": true,
+  "resource_peak": {
+    "gpu_mib": 12374,
+    "rss_mib": 7819.81640625,
+    "available_ram_mib": 28246.13671875,
+    "disk_gib": 674.9622535705566
+  },
+  "other_independent_branches_continue": true,
+  "interpretation": "Native randomization ran; alignment task timed out before the probe. This is neither a valid P/B label nor a successful randomized closed loop. Do not retry the same unchanged task."
+}

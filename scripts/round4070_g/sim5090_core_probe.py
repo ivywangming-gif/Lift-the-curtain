@@ -159,6 +159,9 @@ class CoreProbeSkills(FeedbackPassageSkills):
             self.feedback_target=self.odom.pose[:2,3].copy()
         self.core_alignment_started=self.elapsed*self.dt
         self.core_alignment_quiet=0.
+        if self.protocol.get('core_alignment_readiness_revision')=='R2M_STANDING_SHOULDER_TARGET_V1':
+            torso=self.encoder_poses()['torso_link'][:3,:3]
+            self.core_standing_shoulder_yaw=float(np.arctan2(torso[1,0],torso[0,0]))
         if self.protocol.get('core_alignment_reset_command_state'):
             self.core_yaw_command=float(self.command[0,2])
             self.core_heading_filtered_rate=float(self.odom.last_yaw_rate)
@@ -189,11 +192,20 @@ class CoreProbeSkills(FeedbackPassageSkills):
         own_yaw=float(np.arctan2(self.odom.pose[1,0],self.odom.pose[0,0]))
         normal=np.asarray(self.core_navigation_map['normal']);target=float(np.arctan2(-normal[1],-normal[0]))
         error=wrap(target-own_yaw-shoulder_yaw)
+        actual_error=error
+        fixed_shoulder=self.protocol.get('core_alignment_readiness_revision')=='R2M_STANDING_SHOULDER_TARGET_V1'
+        if fixed_shoulder and self.phase=='core_precontact_align':
+            # A gait can yaw the torso several degrees without completing the
+            # requested body turn. Target the last stopped shoulder offset;
+            # after stopping the actual shoulders are still rechecked below.
+            error=wrap(target-own_yaw-self.core_standing_shoulder_yaw)
         # Approximate readiness targets are not motor safety limits. Avoid
         # restarting a learned gait for a 2.2-degree settled heading error.
         readiness=float(p.get('core_alignment_heading_readiness_rad',.035))
         rate=float(self.odom.last_yaw_rate)
-        if p.get('core_heading_legal_calibration'):
+        if fixed_shoulder and self.phase!='core_precontact_align':
+            desired=0.  # No integral accumulation while the gait is stopped.
+        elif p.get('core_heading_legal_calibration'):
             desired=self.calibrated_heading_command(error,rate)
         elif p.get('core_alignment_heading_controller')=='BOUNDED_PI_V3R2':
             candidate=float(np.clip(self.core_heading_integral+error*.02,-.5,.5))
@@ -231,6 +243,7 @@ class CoreProbeSkills(FeedbackPassageSkills):
                         return self.precontact_hand_trim()
                     self.core_docked=True;self.start_motion();return self.standing_commands()
                 self.core_alignment_quiet=0.;self.transition('core_precontact_align','RECHECK_HEADING_DRIFT_BEFORE_CONTACT');active=True
+                if fixed_shoulder:self.core_standing_shoulder_yaw=shoulder_yaw
         if t-self.core_alignment_started>25.:
             self.abort('CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT');active=False;desired=0.
         self.core_yaw_command+=float(np.clip(desired-self.core_yaw_command,-.025,.025))
@@ -240,6 +253,9 @@ class CoreProbeSkills(FeedbackPassageSkills):
         self.heights+=((.75 if bool(self.walk[0]) else self.args.height)-self.heights).clamp(-.0004,.0004)
         self.core_phase='PRECONTACT_ALIGNMENT'
         self.core_alignment_rows.append(dict(time_s=t,phase=self.phase,heading_error_rad=error,heading_integral_rad_s=self.core_heading_integral,own_yaw_rad=own_yaw,shoulder_body_yaw_rad=shoulder_yaw,plane_heading_odom_rad=target,yaw_rate_rad_s=rate,yaw_command_rad_s=self.core_yaw_command,walk_binary=int(self.walk[0])))
+        if fixed_shoulder:self.core_alignment_rows[-1].update(actual_shoulder_heading_error_rad=actual_error,
+            stopped_shoulder_reference_rad=self.core_standing_shoulder_yaw,
+            alignment_readiness_revision=p['core_alignment_readiness_revision'])
         # Replace the just-written standing command row with the actual command.
         self.command_rows[-1].update(body_command=self.command[0].cpu().tolist(),walk_binary=int(self.walk[0]),legal_heading_error_rad=error)
         return self.command

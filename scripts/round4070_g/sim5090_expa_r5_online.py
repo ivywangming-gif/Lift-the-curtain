@@ -11,6 +11,16 @@ class R5OnlineRuntime(CoreV4OnlineRuntime):
             early_block_phases=['ADVANCE','HOLD'],history_max_frames=127,input_channels=len(self.names))
         self.minimum_decision_s=float(self.spec.get('minimum_decision_s',.5))
         self.input_records=[]
+        if self.spec.get('sensor_stream'):
+            from pathlib import Path
+            from sim5090_core_v4_online import sha
+            if self.spec.get('input_adapter_sha256') and sha(Path(__file__).with_name('sim5090_r2m_sensor_stream.py')) != self.spec['input_adapter_sha256']:
+                raise ValueError('R2M_FROZEN_INPUT_ADAPTER_CHANGED')
+            from sim5090_r2m_sensor_stream import FeatureStream
+            self.encoder=FeatureStream(self.encoder,self.spec['sensor_stream'],
+                self.encoder.joint_names,self.encoder.kinematics,self.encoder.protocol)
+            self.control_contract['input_revision']=self.spec['sensor_stream']['revision']
+            self.control_contract['sensor_assumptions']=self.spec['sensor_stream']
 
     def observe(self,row):
         import time
@@ -39,6 +49,10 @@ class R5OnlineRuntime(CoreV4OnlineRuntime):
 
     def metadata(self):
         meta=super().metadata()
+        if self.spec.get('status')=='R5_CALIBRATED_DEVELOPMENT_NOT_RISK_CERTIFIED':
+            # The base runtime's legacy UNCALIBRATED literal is inappropriate
+            # for R5 jobs bound to a saved, actually searched policy.
+            meta['scope']=self.spec['status']
         if self.input_records:
             path=self.run_dir/'r5_actual_online_inputs.npz'
             with path.open('wb') as f:

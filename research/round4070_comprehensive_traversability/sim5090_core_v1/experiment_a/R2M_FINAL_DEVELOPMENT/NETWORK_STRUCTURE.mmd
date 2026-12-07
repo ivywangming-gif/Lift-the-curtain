@@ -1,0 +1,8 @@
+flowchart LR
+ L[左手+已知动作] --> G[共享GRU 64]
+ R[右手镜像+已知动作] --> G
+ B[Body+Action] --> H[GRU 64]
+ G --> F[拼接192→128 ReLU]
+ H --> F
+ F --> M[2头因果StageMemory]
+ M --> C[128→1 Sigmoid p_trav]

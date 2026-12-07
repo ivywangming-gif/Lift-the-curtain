@@ -126,6 +126,16 @@ def build(row,method='REFERENCE',frozen=None):
     # Foundation.reset authors x from cloth_stand_off_m, not root_state[0].
     # Keep the recorded root byte as provenance; perturb the real task input.
     init['r5_standoff_offset_m']=dock_offset
+    if row.get('r2m_final_dr'):
+        from scipy.spatial.transform import Rotation
+        dr=row['r2m_final_dr'];root=np.asarray(init['root_state'],dtype=float)
+        rotation=Rotation.from_euler('z',dr['initial_yaw_rad'])*Rotation.from_quat(root[[4,5,6,3]])
+        root[[4,5,6,3]]=rotation.as_quat();init['root_state']=root.tolist()
+        init['q']=(np.asarray(init['q'])+np.asarray(dr['initial_joint_offset_rad'])).tolist()
+        init['r2m_final_dr']=dr
+        p['r2m_final_dr']=dr
+        if row.get('alignment_readiness_revision'):
+            p['core_alignment_readiness_revision']=row['alignment_readiness_revision']
     initial=D/'initial'/f'{tag}.json';immutable(initial,init)
     if method!='REFERENCE':
         results=read(Path(frozen['training_dir'])/'results.json');fit=next(x for x in results['selected'] if x['method']==method and x['seed']==frozen['seed'])
@@ -140,6 +150,8 @@ def build(row,method='REFERENCE',frozen=None):
     pp=D/'protocols'/f'{task}.json';immutable(pp,p)
     j.update(id=task,scene_config=str(cp),standing_protocol=str(pp),initial_pose=str(initial),episode_s=160.,
         cloth_stand_off_m=float(j['cloth_stand_off_m']+(.65 if row['mode']=='rgbd' else 0.)+dock_offset),controlled_initialization=row['mode']=='controlled')
+    if row.get('r2m_final_dr'):
+        j['robot_mass_scale']=row['r2m_final_dr']['robot_mass_scale']
     i.update(id=task,run=str(BASE/'ordinary_skills_queue'/task),protocol=str(pp),scene_config=str(cp),physical_config_id=cfgid,
         protocol_revision=REV,acquisition_contract=REV,method=method,role='reference' if method=='REFERENCE' else 'online',
         initialization_adapter='R5_'+row['mode'],r5_design=row,r5_max_advance_s=5.5,file_identity=queue.digest(asset),**identities(scene))
@@ -152,7 +164,9 @@ def run_task(j,i):
     c=catalog()
     if i['id'] not in {x['id'] for x in c}:
         preflight(j);validate_partitions(c+[i],read)
-        reg=queue.register([j],f'R5 only TCN/R2-M gap task; owner {REQUEST}',repair_reason='R5 explicit full history, native appearance, one-way B and independent labels/return records; protections unchanged',rolling=True)
+        selected_only=bool(i.get('input_revision') or i.get('r5_design',{}).get('r2m_final_dr'))
+        owner=ROOT.parent.parent/'.codex/attachments/183b2aca-4d1c-4054-b2bd-a4a44104e3c4/Pasted text.txt' if selected_only else REQUEST
+        reg=queue.register([j],f'{"R2-M selected-only development" if selected_only else "R5 TCN/R2-M"} gap task; owner {owner}',repair_reason='R5 explicit full history, native appearance, one-way B and independent labels/return records; protections unchanged',rolling=True)
         c.append(i);write(D/'CATALOG.json',dict(jobs=c));immutable(D/'registrations'/f'{i["id"]}.json',dict(manifest=reg['manifest_path']))
     else:reg=read(D/'registrations'/f'{i["id"]}.json')
     state('RUNNING_ACTUAL_ISAAC',task=i['id'],method=i['method'],scene=i['scene_family'])
@@ -161,14 +175,14 @@ def run_task(j,i):
     if cp.get('boundary_stop_requested') or cp['status'] in ('GLOBAL_RESOURCE_STOP','ZERO_STEP_CIRCUIT_BREAKER','PREFLIGHT_STOP_NO_NATIVE_CHARGE'):
         raise RuntimeError(cp['status'])
 
-def audit(item):
+def audit(item, history_destination=None):
     from sim5090_core_v4_dataset import causal_history,scene_binding,raw_probe_return,wall_coverage,cloth_interaction
     from sim5090_core_dataset import _passage_proof
     from report_sim5090_experiment_a import rigid_return_audit
     run=Path(item['run']);raw=read(run/'ordinary_skill_result.json');out=dict(id=item['id'],label=-1,reason='NO_VALID_INDEPENDENT_REFERENCE',return_success=False)
     if raw.get('physical_error') or raw.get('technical_error'):
         out['reason']=raw.get('physical_error') or raw.get('technical_error');return out
-    h=causal_history(item,D/'histories');scene,binding=scene_binding(item,run)
+    h=causal_history(item,history_destination or D/'histories');scene,binding=scene_binding(item,run)
     ret=rigid_return_audit(run,h) if scene['geometry']['kind']=='rigid_board' else raw_probe_return(run,h,True)
     out.update(history=h,scene_binding=binding,return_audit=ret,return_success=ret['valid'])
     passage=_passage_proof(run)
@@ -224,8 +238,8 @@ def refresh():
     for i in catalog():
         raw=cp.get(i['id'],{})
         if raw and i['role']=='reference' and i['id'] not in proofs:
-            try:proofs[i['id']]=audit(i)
-            except Exception as exc:proofs[i['id']]=dict(id=i['id'],label=-1,reason='EVIDENCE_AUDIT_ERROR',error=str(exc))
+            from sim5090_r2m_evidence import cached_audit
+            proofs[i['id']]=cached_audit(i)
         rows.append(dict(id=i['id'],scene=i['scene_family'],method=i['method'],split=i['split'],physical_config_id=i['physical_config_id'],
             status=raw.get('status','NOT_RUN'),reason=raw.get('reason'),steps=raw.get('native_physics_steps',0),label=proofs.get(i.get('source_independent_reference',i['id']),{}).get('label',-1),run=i['run']))
     write(D/'REFERENCE_EVIDENCE.json',dict(references=list(proofs.values()),model_predictions_never_truth=True))

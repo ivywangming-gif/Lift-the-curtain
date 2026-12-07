@@ -4,6 +4,18 @@ from sim5090_core_probe import CoreProbeSkills
 from run_sim5090_v1 import read,write
 
 class R5Skills(CoreProbeSkills):
+    def constrain_upper_targets(self,target):
+        target=super().constrain_upper_targets(target)
+        dr=self.protocol.get('r2m_final_dr')
+        if not dr or not dr['control_delay_updates']:return target
+        # Bounded one-50Hz-update command transport delay; safety STOP/retract
+        # bypasses the buffer. The recorded q_cmd remains the actual target.
+        prior=getattr(self,'r2m_delayed_target',target).clone()
+        self.r2m_delayed_target=target.clone()
+        if self.phase in ('retract','final_settle','complete'):
+            return target
+        return prior
+
     def build_task(self,stage):
         super().build_task(stage)
         p=self.protocol;v=p['r5_domain_randomization']['visual']
@@ -78,6 +90,50 @@ class R5Skills(CoreProbeSkills):
     def transform_sensor_observation(self,rgb,depth,k,extrinsic):
         """Causal camera corruption, never sent to the traversability model."""
         v=self.protocol['r5_domain_randomization']['visual'];rng=self.r5_rng
+        dr=self.protocol.get('r2m_final_dr')
+        if dr:
+            # Retain real preceding rendered exposures; never synthesize a
+            # delayed frame by merely changing its timestamp. Its source FK,
+            # gravity and odometry are sampled at the same physical step.
+            from collections import deque
+            import time
+            from scipy.spatial.transform import Rotation
+            if not hasattr(self,'r2m_camera_frames'):
+                self.r2m_camera_frames=deque(maxlen=4)
+                self.r2m_camera_transport=[]
+            def pose_with_tilt():
+                g=self.robot.data.projected_gravity_b[0].cpu().numpy()
+                tilt=Rotation.from_euler('xyz',[np.arctan2(-g[1],-g[2]),np.arcsin(np.clip(g[0],-1,1)),0.]).as_matrix()
+                out=self.odom.pose.copy();out[:3,:3]=out[:3,:3]@tilt
+                return out
+            current_pose=pose_with_tilt()
+            sample=dict(rgb=rgb.copy(),depth=depth.copy(),k=k.copy(),fk=extrinsic.copy(),
+                joints=dict(zip(self.robot.joint_names,self.robot.data.joint_pos[0].cpu().numpy())),
+                pose=current_pose,step=int(self.elapsed),wall_stamp=time.monotonic())
+            self.r2m_camera_frames.append(sample)
+            delay=int(dr.get('camera_delay_frames',1))
+            if delay not in (0,1):raise ValueError('R2M_CAMERA_DELAY_MUST_BE_ZERO_OR_ONE_EXPOSURE')
+            source=self.r2m_camera_frames[max(0,len(self.r2m_camera_frames)-1-delay)]
+            rgb=source['rgb'].copy();depth=source['depth'].copy();k=source['k'].copy()
+            # Reject self pixels at exposure time, with matching old encoders.
+            # Current-pose self rejection remains an additional conservative
+            # filter in the generic perception path.
+            if hasattr(self,'self_mask'):
+                kept,_=self.self_mask(depth,k,source['fk'],np.isfinite(depth),source['joints'])
+                depth[~kept]=np.nan
+            compensation=np.linalg.inv(current_pose)@source['pose']
+            extrinsic=compensation@source['fk']
+            age=(int(self.elapsed)-source['step'])*self.dt
+            self.perception_frame_metadata=dict(revision='R2M_CAUSAL_RGBD_TRANSPORT_V1',
+                exposure_step=source['step'],delivery_step=int(self.elapsed),
+                exposure_simulation_time_s=source['step']*self.dt,simulation_age_s=age,
+                exposure_monotonic_s=source['wall_stamp'],wall_age_s=time.monotonic()-source['wall_stamp'],
+                requested_delay_frames=delay,warmup=len(self.r2m_camera_frames)<=delay,
+                stale=age>.200001,source_encoder_self_mask=True,
+                old_camera_to_current_robot=extrinsic.tolist(),
+                motion_compensation='Encoder FK, IMU gravity and foot odometry; no native pose',
+                timestamp_semantics='Freshness stamp equals processing wall-clock minus measured simulation exposure age; original clocks retained separately')
+            self.r2m_camera_transport.append(self.perception_frame_metadata.copy())
         rgb=np.clip(rgb.astype(float)*v['exposure']+rng.normal(0,v['rgb_noise_std'],rgb.shape),0,255).astype(np.uint8)
         depth=depth.copy();valid=np.isfinite(depth)
         depth[valid]+=rng.normal(0,v['depth_noise_std_m'],valid.sum())
@@ -85,6 +141,16 @@ class R5Skills(CoreProbeSkills):
         # Declared small calibration assumptions, applied to the perception
         # estimate, not actual native camera pose or simulator robot pose.
         k=k.copy();k[0,0]*=v['focal_scale'];k[1,1]*=v['focal_scale']
+        if dr:
+            from scipy.spatial.transform import Rotation
+            extrinsic=extrinsic.copy()
+            extrinsic[:3,3]+=np.asarray(dr['camera_translation_error_m'])
+            extrinsic[:3,:3]=extrinsic[:3,:3]@Rotation.from_rotvec(dr['camera_rotation_error_rad']).as_matrix()
+            # Correlated rectangular depth loss, in addition to existing
+            # per-pixel noise/dropout. This changes actual perception inputs.
+            if dr['depth_patch_missing']:
+                h,w=depth.shape;y=int(h*.40);x=int(w*.48)
+                depth[y:y+max(1,h//25),x:x+max(1,w//25)]=np.nan
         return rgb,depth,k,extrinsic
 
     def save_task(self):
@@ -95,3 +161,17 @@ class R5Skills(CoreProbeSkills):
             rgbd_approach_requested=self.protocol.get('core_rgbd_approach',False),
             actual_visual_frames=len(self.visual_records),actual_steps=raw['native_steps'],
             controller='independent reference' if self.core_online is None else self.core_online.method))
+        if self.protocol.get('r2m_final_dr'):
+            write(self.args.run_root/'r2m_final_dr_execution.json',dict(
+                applied=self.protocol['r2m_final_dr'],actual_steps=raw['native_steps'],
+                actual_mass_scale=self.args.robot_mass_scale,
+                camera_frames=len(self.visual_records),
+                observation_revision='R2M_PROPRIO_SENSOR_ASSUMPTIONS_V1',
+                control_delay_scope='actual PD targets, one 20ms update except safety retract/stop',
+                camera_delay_randomization_implemented=True,
+                camera_transport=getattr(self,'r2m_camera_transport',[]),
+                feedback_depth_uses_same_corrupted_exposure=True,
+                physics_task_clean=not bool(raw.get('physical_error') or raw.get('technical_error') or raw.get('failures')),
+                probe_completed=bool(self.core_probe_done),
+                task_phase=raw.get('phase'),
+                hardware_calibrated=False))

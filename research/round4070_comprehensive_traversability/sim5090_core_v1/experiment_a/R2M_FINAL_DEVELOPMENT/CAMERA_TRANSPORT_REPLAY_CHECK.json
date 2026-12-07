@@ -1,0 +1,438 @@
+{
+  "scope": "Replay actual saved native camera exposures through the real versioned transport; no native physics claimed by this check",
+  "records": [
+    {
+      "frame": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S4_R2_M_68c0b0647fa97a0366c3/rgbd_frames/00000000.npz",
+      "revision": "R2M_CAUSAL_RGBD_TRANSPORT_V1",
+      "exposure_step": 2000,
+      "delivery_step": 2000,
+      "exposure_simulation_time_s": 10.0,
+      "simulation_age_s": 0.0,
+      "exposure_monotonic_s": 2894946.567994991,
+      "wall_age_s": 0.0003280933015048504,
+      "requested_delay_frames": 1,
+      "warmup": true,
+      "stale": false,
+      "source_encoder_self_mask": true,
+      "old_camera_to_current_robot": [
+        [
+          -0.016242011858842175,
+          -0.3467404794231551,
+          0.9378204716149983,
+          0.07714083256298264
+        ],
+        [
+          -0.999858932944718,
+          0.009646602775970178,
+          -0.01374980965440735,
+          -0.0022741802841797594
+        ],
+        [
+          -0.0042791659732965715,
+          -0.9379115006141481,
+          -0.3468482460014607,
+          0.2735832102203925
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "motion_compensation": "Encoder FK, IMU gravity and foot odometry; no native pose",
+      "timestamp_semantics": "Freshness stamp equals processing wall-clock minus measured simulation exposure age; original clocks retained separately",
+      "previous_real_rgb_depth_exact": false
+    },
+    {
+      "frame": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S4_R2_M_68c0b0647fa97a0366c3/rgbd_frames/00000001.npz",
+      "revision": "R2M_CAUSAL_RGBD_TRANSPORT_V1",
+      "exposure_step": 2000,
+      "delivery_step": 2040,
+      "exposure_simulation_time_s": 10.0,
+      "simulation_age_s": 0.2,
+      "exposure_monotonic_s": 2894946.567994991,
+      "wall_age_s": 0.022034296300262213,
+      "requested_delay_frames": 1,
+      "warmup": false,
+      "stale": false,
+      "source_encoder_self_mask": true,
+      "old_camera_to_current_robot": [
+        [
+          -0.016242581799796946,
+          -0.34674328534095217,
+          0.9378194243069612,
+          0.07715480340624234
+        ],
+        [
+          -0.9998589651602351,
+          0.009637741036407308,
+          -0.013753680831657011,
+          -0.002252768619757092
+        ],
+        [
+          -0.0042694642732834485,
+          -0.9379105543806817,
+          -0.3468509242544135,
+          0.2735833960120497
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "motion_compensation": "Encoder FK, IMU gravity and foot odometry; no native pose",
+      "timestamp_semantics": "Freshness stamp equals processing wall-clock minus measured simulation exposure age; original clocks retained separately",
+      "previous_real_rgb_depth_exact": true
+    },
+    {
+      "frame": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S4_R2_M_68c0b0647fa97a0366c3/rgbd_frames/00000002.npz",
+      "revision": "R2M_CAUSAL_RGBD_TRANSPORT_V1",
+      "exposure_step": 2040,
+      "delivery_step": 2080,
+      "exposure_simulation_time_s": 10.200000000000001,
+      "simulation_age_s": 0.2,
+      "exposure_monotonic_s": 2894946.589921983,
+      "wall_age_s": 0.02150227501988411,
+      "requested_delay_frames": 1,
+      "warmup": false,
+      "stale": false,
+      "source_encoder_self_mask": true,
+      "old_camera_to_current_robot": [
+        [
+          -0.016287364291105652,
+          -0.3467683082076471,
+          0.9378093954462474,
+          0.07716549784978517
+        ],
+        [
+          -0.9998583038595763,
+          0.009638858693739205,
+          -0.01380089149779609,
+          -0.0022549569139155446
+        ],
+        [
+          -0.004253700447919317,
+          -0.9379012916218256,
+          -0.346876164079648,
+          0.2735812665393439
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "motion_compensation": "Encoder FK, IMU gravity and foot odometry; no native pose",
+      "timestamp_semantics": "Freshness stamp equals processing wall-clock minus measured simulation exposure age; original clocks retained separately",
+      "previous_real_rgb_depth_exact": true
+    },
+    {
+      "frame": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S4_R2_M_68c0b0647fa97a0366c3/rgbd_frames/00000003.npz",
+      "revision": "R2M_CAUSAL_RGBD_TRANSPORT_V1",
+      "exposure_step": 2080,
+      "delivery_step": 2120,
+      "exposure_simulation_time_s": 10.4,
+      "simulation_age_s": 0.2,
+      "exposure_monotonic_s": 2894946.611289963,
+      "wall_age_s": 0.021053571719676256,
+      "requested_delay_frames": 1,
+      "warmup": false,
+      "stale": false,
+      "source_encoder_self_mask": true,
+      "old_camera_to_current_robot": [
+        [
+          -0.016260736474702928,
+          -0.34674656141020377,
+          0.937817898421384,
+          0.07714493249081564
+        ],
+        [
+          -0.9998587274636074,
+          0.009631460661289542,
+          -0.013775343203945798,
+          -0.002269588816722277
+        ],
+        [
+          -0.004256003307885165,
+          -0.9379094077338865,
+          -0.3468541902876673,
+          0.27358273181032483
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "motion_compensation": "Encoder FK, IMU gravity and foot odometry; no native pose",
+      "timestamp_semantics": "Freshness stamp equals processing wall-clock minus measured simulation exposure age; original clocks retained separately",
+      "previous_real_rgb_depth_exact": true
+    },
+    {
+      "frame": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S4_R2_M_68c0b0647fa97a0366c3/rgbd_frames/00000004.npz",
+      "revision": "R2M_CAUSAL_RGBD_TRANSPORT_V1",
+      "exposure_step": 2120,
+      "delivery_step": 2160,
+      "exposure_simulation_time_s": 10.6,
+      "simulation_age_s": 0.2,
+      "exposure_monotonic_s": 2894946.632186116,
+      "wall_age_s": 0.022566657979041338,
+      "requested_delay_frames": 1,
+      "warmup": false,
+      "stale": false,
+      "source_encoder_self_mask": true,
+      "old_camera_to_current_robot": [
+        [
+          -0.0162396344858701,
+          -0.3467401146921085,
+          0.9378206476374196,
+          0.07713865368896243
+        ],
+        [
+          -0.9998589804201031,
+          0.009643830353964019,
+          -0.01374830205425097,
+          -0.002264098841609535
+        ],
+        [
+          -0.004277095397147203,
+          -0.9379116639638339,
+          -0.3468478298267935,
+          0.273583378908754
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "motion_compensation": "Encoder FK, IMU gravity and foot odometry; no native pose",
+      "timestamp_semantics": "Freshness stamp equals processing wall-clock minus measured simulation exposure age; original clocks retained separately",
+      "previous_real_rgb_depth_exact": true
+    },
+    {
+      "frame": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S4_R2_M_68c0b0647fa97a0366c3/rgbd_frames/00000005.npz",
+      "revision": "R2M_CAUSAL_RGBD_TRANSPORT_V1",
+      "exposure_step": 2160,
+      "delivery_step": 2200,
+      "exposure_simulation_time_s": 10.8,
+      "simulation_age_s": 0.2,
+      "exposure_monotonic_s": 2894946.654583572,
+      "wall_age_s": 0.022669583093374968,
+      "requested_delay_frames": 1,
+      "warmup": false,
+      "stale": false,
+      "source_encoder_self_mask": true,
+      "old_camera_to_current_robot": [
+        [
+          -0.016342221633901765,
+          -0.34675977026335064,
+          0.9378115980936562,
+          0.07713781288573289
+        ],
+        [
+          -0.9998572628812936,
+          0.009689799229719001,
+          -0.013840579988413492,
+          -0.002298844049378206
+        ],
+        [
+          -0.0042878497637356666,
+          -0.937903923393967,
+          -0.34686862761945986,
+          0.27358120652707896
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "motion_compensation": "Encoder FK, IMU gravity and foot odometry; no native pose",
+      "timestamp_semantics": "Freshness stamp equals processing wall-clock minus measured simulation exposure age; original clocks retained separately",
+      "previous_real_rgb_depth_exact": true
+    },
+    {
+      "frame": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S4_R2_M_68c0b0647fa97a0366c3/rgbd_frames/00000006.npz",
+      "revision": "R2M_CAUSAL_RGBD_TRANSPORT_V1",
+      "exposure_step": 2200,
+      "delivery_step": 2240,
+      "exposure_simulation_time_s": 11.0,
+      "simulation_age_s": 0.2,
+      "exposure_monotonic_s": 2894946.677104573,
+      "wall_age_s": 0.022445637732744217,
+      "requested_delay_frames": 1,
+      "warmup": false,
+      "stale": false,
+      "source_encoder_self_mask": true,
+      "old_camera_to_current_robot": [
+        [
+          -0.016186762137599463,
+          -0.34669357271982865,
+          0.9378387683212193,
+          0.07713952595652217
+        ],
+        [
+          -0.9998598844314306,
+          0.009614562106260058,
+          -0.013702981437275814,
+          -0.002265258092120628
+        ],
+        [
+          -0.004266173492280152,
+          -0.9379291694100709,
+          -0.3468006241826389,
+          0.27358734559053877
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "motion_compensation": "Encoder FK, IMU gravity and foot odometry; no native pose",
+      "timestamp_semantics": "Freshness stamp equals processing wall-clock minus measured simulation exposure age; original clocks retained separately",
+      "previous_real_rgb_depth_exact": true
+    },
+    {
+      "frame": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S4_R2_M_68c0b0647fa97a0366c3/rgbd_frames/00000007.npz",
+      "revision": "R2M_CAUSAL_RGBD_TRANSPORT_V1",
+      "exposure_step": 2240,
+      "delivery_step": 2280,
+      "exposure_simulation_time_s": 11.200000000000001,
+      "simulation_age_s": 0.2,
+      "exposure_monotonic_s": 2894946.699366872,
+      "wall_age_s": 0.022456017788499594,
+      "requested_delay_frames": 1,
+      "warmup": false,
+      "stale": false,
+      "source_encoder_self_mask": true,
+      "old_camera_to_current_robot": [
+        [
+          -0.016270415708399932,
+          -0.34675170586346193,
+          0.9378158284297914,
+          0.07714219946771125
+        ],
+        [
+          -0.9998585349482333,
+          0.009642612028498017,
+          -0.01378151386608404,
+          -0.0022463738445986157
+        ],
+        [
+          -0.004264230745287341,
+          -0.9379073912247669,
+          -0.34685954192166013,
+          0.27358252853937715
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "motion_compensation": "Encoder FK, IMU gravity and foot odometry; no native pose",
+      "timestamp_semantics": "Freshness stamp equals processing wall-clock minus measured simulation exposure age; original clocks retained separately",
+      "previous_real_rgb_depth_exact": true
+    },
+    {
+      "frame": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S4_R2_M_68c0b0647fa97a0366c3/rgbd_frames/00000008.npz",
+      "revision": "R2M_CAUSAL_RGBD_TRANSPORT_V1",
+      "exposure_step": 2280,
+      "delivery_step": 2320,
+      "exposure_simulation_time_s": 11.4,
+      "simulation_age_s": 0.2,
+      "exposure_monotonic_s": 2894946.721665601,
+      "wall_age_s": 0.022336721420288086,
+      "requested_delay_frames": 1,
+      "warmup": false,
+      "stale": false,
+      "source_encoder_self_mask": true,
+      "old_camera_to_current_robot": [
+        [
+          -0.016325126612054562,
+          -0.3467817327086506,
+          0.9378037748381518,
+          0.07714877755844227
+        ],
+        [
+          -0.9998575066741084,
+          0.009691943165582062,
+          -0.01382145379872317,
+          -0.0023063392765760803
+        ],
+        [
+          -0.004296113189325904,
+          -0.9378957810424682,
+          -0.34689054082549337,
+          0.273579438228885
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "motion_compensation": "Encoder FK, IMU gravity and foot odometry; no native pose",
+      "timestamp_semantics": "Freshness stamp equals processing wall-clock minus measured simulation exposure age; original clocks retained separately",
+      "previous_real_rgb_depth_exact": true
+    },
+    {
+      "frame": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S4_R2_M_68c0b0647fa97a0366c3/rgbd_frames/00000009.npz",
+      "revision": "R2M_CAUSAL_RGBD_TRANSPORT_V1",
+      "exposure_step": 2320,
+      "delivery_step": 2360,
+      "exposure_simulation_time_s": 11.6,
+      "simulation_age_s": 0.2,
+      "exposure_monotonic_s": 2894946.743858909,
+      "wall_age_s": 0.021786836441606283,
+      "requested_delay_frames": 1,
+      "warmup": false,
+      "stale": false,
+      "source_encoder_self_mask": true,
+      "old_camera_to_current_robot": [
+        [
+          -0.016211222869678875,
+          -0.3467489874831765,
+          0.9378178586124608,
+          0.077144306074372
+        ],
+        [
+          -0.9998593636621793,
+          0.00965113062909079,
+          -0.013715267939115877,
+          -0.0023061308688194777
+        ],
+        [
+          -0.0042952473888141504,
+          -0.9379083086085613,
+          -0.34685667860500646,
+          0.2735822868035351
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "motion_compensation": "Encoder FK, IMU gravity and foot odometry; no native pose",
+      "timestamp_semantics": "Freshness stamp equals processing wall-clock minus measured simulation exposure age; original clocks retained separately",
+      "previous_real_rgb_depth_exact": true
+    }
+  ],
+  "passed": true,
+  "no_future_frames": true,
+  "source_episode": "expa_r5_validation_S4_R2_M_68c0b0647fa97a0366c3"
+}

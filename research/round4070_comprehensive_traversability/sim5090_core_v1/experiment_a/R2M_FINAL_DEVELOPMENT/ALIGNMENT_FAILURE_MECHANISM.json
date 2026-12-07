@@ -1,0 +1,32 @@
+{
+  "source": "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S1_REFERENCE_5bd9d9222c557cb975e7/precontact_alignment.json",
+  "events": [
+    {
+      "time_s": 28.38,
+      "observed_shoulder_error_deg": 1.683219302515448,
+      "error_using_original_standing_shoulder_deg": 6.311055108931932,
+      "gait_shoulder_offset_deg": 4.627835806416484
+    },
+    {
+      "time_s": 36.46,
+      "observed_shoulder_error_deg": 2.0561143877753474,
+      "error_using_original_standing_shoulder_deg": 4.487525355865744,
+      "gait_shoulder_offset_deg": 2.4314109680903973
+    },
+    {
+      "time_s": 42.6,
+      "observed_shoulder_error_deg": 0.7838525890061856,
+      "error_using_original_standing_shoulder_deg": 3.467401340978578,
+      "gait_shoulder_offset_deg": 2.6835487519723924
+    },
+    {
+      "time_s": 50.68,
+      "observed_shoulder_error_deg": 2.62695500884963,
+      "error_using_original_standing_shoulder_deg": 5.223730964770422,
+      "gait_shoulder_offset_deg": 2.5967759559207924
+    }
+  ],
+  "root_cause": "During yaw gait the torso/shoulder oscillation falsely satisfies readiness while pelvis orientation remains 3.5\u20136.3 degrees from the stopped-shoulder target; standing-integrator update also continues while command output is disabled.",
+  "fix": "Versioned opt-in: use last standing encoder shoulder offset while turning; recheck real shoulder yaw after stopping; stop accumulating yaw integrator while stopped. Existing command caps, real physical guards and readiness tolerance unchanged.",
+  "native_revalidation_pending": true
+}

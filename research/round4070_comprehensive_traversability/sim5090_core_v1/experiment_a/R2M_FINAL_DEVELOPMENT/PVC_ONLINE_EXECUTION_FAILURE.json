@@ -1,0 +1,79 @@
+{
+  "source": "outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S7_R2_M_cf49c8dd1fff9f820192",
+  "classification_correct": true,
+  "independent_reference_label": "P",
+  "decision": {
+    "decision": "PASSABLE",
+    "reason": "FULL_BUDGET_BINARY_DECISION",
+    "simulation_time_s": 42.7,
+    "elapsed_probe_s": 5.234999999999999,
+    "evidence": {
+      "final_budget_probability": 0.9999921321868896,
+      "threshold": 0.5
+    },
+    "decision_source": "FULL_BUDGET_EVIDENCE_PASSABLE",
+    "control_timing": {
+      "decision": "PASSABLE",
+      "t_committed_decision": 42.7,
+      "t_stop_advance_command": 42.7,
+      "t_actual_advance_stopped": 42.725,
+      "t_retract_start": 42.705,
+      "t_retract_complete": 51.485,
+      "t_passage_or_bypass_complete": null,
+      "world_fk_at_stop_command": [
+        [
+          1.0970559693686206,
+          0.2315437562584921,
+          0.33343141070112836
+        ],
+        [
+          1.0857029113289465,
+          -0.19277285609158226,
+          0.3378234638909676
+        ]
+      ],
+      "max_forward_travel_after_stop_command_m": 0.0,
+      "actual_stop_velocity_threshold_mps": 0.005,
+      "actual_stop_consecutive_samples": 5
+    }
+  },
+  "native_steps": 17508,
+  "complete_task_success": false,
+  "technical_error": "FEEDBACK_LEG_TIME_BUDGET",
+  "physical_error": null,
+  "old_online_passage_budget_s": 35.0,
+  "last_feedback": {
+    "time_s": 87.52,
+    "phase": "aborted",
+    "target_odom_m": [
+      3.990426898074525,
+      0.2230271598615639
+    ],
+    "position_odom_m": [
+      3.92031667772652,
+      0.13229239016150868
+    ],
+    "error_odom_m": [
+      0.07011022034800529,
+      0.09073476970005523
+    ],
+    "yaw_error_rad": -0.4208226159183184,
+    "velocity_odom_mps": [
+      0.14288570292708952,
+      0.04737994712837222
+    ],
+    "yaw_rate_rad_s": -0.05648267420509129,
+    "braking_boundary_m": 0.06646476750183405,
+    "command": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "map_source_step": 2000
+  },
+  "last_goal_error_m": 0.11466578142483448,
+  "root_cause": "First valid reference selection retained the old 35s online route budget rather than the already implemented 50s PVC repair. The robot reached about 11.5cm from the odometry goal but did not satisfy arrival/stop before timeout.",
+  "repair": "Use the same existing 50s PVC leg budget on the selected R2-M job, under a new task identity. No change to material, path, motor limits, classification weights or thresholds.",
+  "original_failure_preserved": true,
+  "native_revalidation_pending": true
+}
