@@ -1,0 +1,29 @@
+{
+  "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S1_REFERENCE_97988c64be3c01a329b8",
+  "actual_native_steps": 17292,
+  "clean": true,
+  "probe_completed": true,
+  "full_return": true,
+  "full_passage": true,
+  "actual_camera_frames": 154,
+  "actual_camera_delay_s": [
+    0.0,
+    0.2,
+    1.0,
+    16.94,
+    25.08
+  ],
+  "actual_delayed_camera_frames": 153,
+  "stale_exposures_explicitly_rejected": 4,
+  "actual_mass_scale": 0.9999989909787204,
+  "native_total_mass_kg": [
+    38.11510467529297
+  ],
+  "actual_control_delay_updates": 1,
+  "source_encoder_self_mask": true,
+  "matching_corrupted_depth_used_by_feedback": true,
+  "alignment_completed": true,
+  "final_legal_heading_error_deg": 3.1775349688934944,
+  "alignment_readiness_revision": "R2M_STANDING_SHOULDER_TARGET_V1",
+  "limitations": "Single repaired development reference, not nine-scene robustness or final risk certification. Actual new model pair remains separate."
+}

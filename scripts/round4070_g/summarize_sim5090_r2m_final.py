@@ -6,17 +6,21 @@ from collections import Counter
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(ROOT),str(ROOT/'scripts/round4070_g')]
-from run_sim5090_expa_r5 import D,R,BASE,read,write,catalog,done,queue,sha
+from run_sim5090_expa_r5 import D,R,BASE,read,write,catalog,done,queue,sha,cohort
 
 
 def main():
     out=D/'r2m_final_v1';report=R/'R2M_FINAL_DEVELOPMENT';report.mkdir(parents=True,exist_ok=True)
-    c=read(read(out/'LATEST_COHORT.json')['path']);es=c['episodes']
+    c=cohort();es=c['episodes'];prepared=read(out/'LATEST_COHORT.json')['episodes']
+    unknown=sum(e.get('label',-1)<0 for e in read(D/'REFERENCE_EVIDENCE.json')['references'])
     from sim5090_expa_registry import validate_partitions
     partition_check=validate_partitions(catalog(),read)
     assert len(es)==len({e['episode_id'] for e in es})
     assert len(es)==len({e['history']['observations_sha256'] for e in es})
     training=read(out/'LATEST_MODEL.json');fits=read(Path(training['training_dir'])/'results.json')['selected']
+    trained=read(Path(training['training_dir'])/'frozen_training_manifest.json')['cohort']['episodes']
+    n_train=sum(e['split']=='train' for e in trained);n_val=sum(e['split']=='validation' for e in trained)
+    current_tv=sum(e['split'] in ('train','validation') for e in es)
     online=read(out/'ONLINE_ACTUAL_RESULTS.json');vid=read(out/'VIDEO_INDEX.json')
     qp=read(BASE/'ORDINARY_SKILLS_CHECKPOINT.json')
     service=subprocess.check_output(['systemctl','--user','show','sim5090-r2m-final.service','-p','ActiveState','-p','SubState','-p','MainPID'],text=True)
@@ -33,8 +37,12 @@ def main():
         physics_worker_pid=qp.get('worker_pid'),physics_task=qp.get('current_job'),queue_status=qp.get('status'),
         heartbeat=read(D/'HEARTBEAT.json'),execution_checkpoint=read(out/'CHECKPOINT.json'),
         supervision=len(es),splits=per_split,partition_check=partition_check,online=online,
+        prepared_revised_input_episodes=prepared,
         model=training,completed_fits=5,only_R2M_trained=True,video_index=vid,
         raw_trials_modified=False,test_confirmation_opened=False,final_algorithm_frozen=False)
+    growth=out/'rounds/001.json'
+    if growth.exists():current['registered_growth']=dict(path=str(growth),sha256=sha(growth),
+        configurations=len(read(growth)['configurations']),registration_is_not_completion=True)
     write(report/'ACTUAL_SNAPSHOT.json',current)
     text=f'''R2-M FINAL DEVELOPMENT 实际结果与续跑记录
 
@@ -44,7 +52,7 @@ def main():
 
 systemd原入口仅加入scripts目录，缺仓库根路径；另有5条审计需要pxr的Isaac原生动态库环境。新入口以实际FALCON解释器和queue.runtime_environment()重新exec，真实后台验证lift_curtain与pxr。新缓存键包含原始输入、审计源码及解释器/动态库路径，分别记录软件错误、文件不完整、物理无效及有效审核。旧错误缓存按原始字节SHA256备份，没有删除或将错误改写为B。
 
-38条重审结果：38条均具备完整原始记录和合法因果历史，恢复30P/8B，无物理重跑。逐条记录见[REAUDIT_38_ACTUAL.json](REAUDIT_38_ACTUAL.json)。当前总计{len(es)}条有效监督；另17条既有未知/无效参考仍保留在原证据库，不能计入P/B。
+38条重审结果：38条均具备完整原始记录和合法因果历史，恢复30P/8B，无物理重跑。逐条记录见[REAUDIT_38_ACTUAL.json](REAUDIT_38_ACTUAL.json)。当前总计{len(es)}条有效监督；另{unknown}条未知/无效参考仍保留在原证据库，不能计入P/B。新版派生输入已就绪{prepared}条，其余由滚动队列在下一轮自动导出；当前有效参考增量不伪装为已参与权重训练。
 
 |划分|有效|P|B|物理family|
 |---|---:|---:|---:|---:|
@@ -70,7 +78,7 @@ systemd原入口仅加入scripts目录，缺仓库根路径；另有5条审计�
 
 **实际训练与校准**
 
-仅{per_split['train']['episodes']}条Train参与梯度和归一化，{per_split['validation']['episodes']}条Validation用于BCE评价及早停。训练是既有架构/优化器：AdamW lr0.001、weight_decay0.01、clip5、最多60epoch、patience8，合法固定0.5s因果前缀及末有效帧BCE。每episode先平均，不把前缀当独立物理样本；当前P/B仍不平衡，需要继续扩充独立B家族。
+当前部署checkpoint仅{n_train}条Train参与梯度和归一化，{n_val}条Validation用于BCE评价及早停。新审核数据可以先增加而不立刻重训；后台恢复会复用已冻结权重及其校准，约24条Train/Validation实质增长后再训练五初始化。训练是既有架构/优化器：AdamW lr0.001、weight_decay0.01、clip5、最多60epoch、patience8，合法固定0.5s因果前缀及末有效帧BCE。每episode先平均，不把前缀当独立物理样本；当前P/B仍不平衡，需要继续扩充独立B家族。
 
 |seed|选定epoch|Validation BCE|实际优化步|checkpoint SHA前16位|
 |---|---:|---:|---:|---|
@@ -82,7 +90,7 @@ Calibration真实使用23条17P/6B，阈值搜索已运行。当前规则为ADVA
 
 **新R2-M真实在线结果**
 
-以下均为新checkpoint真实接入PhysX的独立运行，参考标签来自相应独立参考episode；都是Validation开发配置，不能作为最终未见确认。
+以下均为新checkpoint真实接入PhysX的独立运行，参考标签来自相应独立参考episode；包括Validation开发配置和新的Train随机化配对，均未打开最终Test/Confirmation。每条split保存在实际快照中，不能作为最终未见确认。
 
 |场景|正式判断|判断用时s|判断至测得停止ms|实际结果|物理步|
 |---|---|---:|---:|---|---:|
@@ -98,11 +106,17 @@ Calibration真实使用23条17P/6B，阈值搜索已运行。当前规则为ADVA
 
 既有原生物理随机化继续：宽度1.22–1.58m、普通面密度约220–290g/m²、重帘320–390g/m²、实际网格/厚度/弯拉刚度/阻尼/摩擦/褶皱/脚踝下摆；无墙与隐藏墙共享外层。PVC为原有条片代理，网状为参数化代理，滑轨保留真实自由度；不能将代理称为真实材料标定。
 
-本轮新增机器人初始yaw/关节、0.99–1.01真实质量惯量、0/20ms控制延迟及相机小标定误差/局部深度缺失，已登记在新任务而不是修改旧任务。原生质量读回接口沿用已有实现。上述新增组合尚需实际物理读回验收，不能只凭配置宣称完成。
+本轮新增机器人初始yaw/关节、0.99–1.01真实质量惯量、0/20ms控制延迟及相机小标定误差/局部深度缺失，已登记在新任务而不是修改旧任务。原生质量读回接口沿用已有实现。上述新增组合已在下述单一普通帘配置实际读回并运行；其余场景仍需物理验收，不能只凭配置宣称完成。
 
 视觉发现并修复深度旁路：导航原来重新读取未扰动原生深度；新版本与DINO/SAM/停靠使用同一已扰动曝光。新增0/1真实历史曝光的RGB-D延迟，保留原曝光时刻、匹配encoder自体排除，并使用合法IMU/足里程计将旧相机投影到当前机体；不延迟物理步、不使用真实根位姿补偿。10个已保存真实帧检查通过，见[CAMERA_TRANSPORT_REPLAY_CHECK.json](CAMERA_TRANSPORT_REPLAY_CHECK.json)。实际延迟、缺失及标定误差必须以新任务的r2m_final_dr_execution.json和RGB-D证据为准。
 
-新增组合已真正执行1次Native普通帘参考：10,644物理步、45个真实RGB-D帧，实际读回机器人质量、20ms PD目标延迟及旧曝光导航输入均有证据。实际帧龄包括0、0.2s及一次1.0s间隔，超过0.2s的旧曝光明确拒绝。但停靠后航向对齐反复起停，25s对齐预算结束时合法yaw误差约4.85°，触发CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT；没有进入有效探测，没有物理保护错误。这不是P/B监督或随机化闭环成功，未重复同一失败任务，且自动跳过依赖它的新在线配对，继续PVC独立分支。原始轨迹进一步定位到转身步态肩部摆动造成四次假就绪：即时肩部误差约0.78–2.63°，对应停稳肩部参考的身体方向实际仍差3.47–6.31°；已登记独立V2修订，转身使用最近停稳的肩部偏角、停稳后检查实际方向，并停止等待期积分累积，未放宽验收或运动上限。修订后的真实配对复验尚待结果。见ALIGNMENT_FAILURE_MECHANISM.json。详见[DR_NATIVE_ACTUAL.json](DR_NATIVE_ACTUAL.json)。因此随机化链路已真实执行，鲁棒随机化停靠仍未完成，需要先修复该具体对齐故障。
+新增组合已真正执行1次Native普通帘参考：10,644物理步、45个真实RGB-D帧，实际读回机器人质量、20ms PD目标延迟及旧曝光导航输入均有证据。实际帧龄包括0、0.2s及一次1.0s间隔，超过0.2s的旧曝光明确拒绝。但停靠后航向对齐反复起停，25s对齐预算结束时合法yaw误差约4.85°，触发CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT；没有进入有效探测，没有物理保护错误。这不是P/B监督或随机化闭环成功，未重复同一失败任务，且自动跳过依赖它的新在线配对，继续PVC独立分支。原始轨迹进一步定位到转身步态肩部摆动造成四次假就绪：即时肩部误差约0.78–2.63°，对应停稳肩部参考的身体方向实际仍差3.47–6.31°；已登记独立V2修订，转身使用最近停稳的肩部偏角、停稳后检查实际方向，并停止等待期积分累积，未放宽验收或运动上限。修订已通过下述V2真实参考复验。见ALIGNMENT_FAILURE_MECHANISM.json。详见[DR_NATIVE_ACTUAL.json](DR_NATIVE_ACTUAL.json)。该首轮故障已进入修复复验，不计入成功分母。
+
+后续V2真实复验已完成：17,292物理步、154个机载RGB-D帧，航向对齐成功，停稳实际合法yaw误差约3.18°，沿用既有就绪容差而未放宽；完整探测、收手、全身通过、脱离和帘后3m目标均通过，且无物理/技术错误。独立审核新增1条P参考，原失败仍保留。原生质量读回、控制延迟、曝光帧龄及保护状态见[DR_NATIVE_REPAIRED_ACTUAL.json](DR_NATIVE_REPAIRED_ACTUAL.json)。单配置通过仍不足以宣称九场景鲁棒DR完成。
+
+相同注册物理配置的新R2-M在线配对已完成16,220物理步，但出现真实误拒：合法有界探索结束1.815s时p_trav=0.2956，按冻结终局0.5阈值提交BUDGET_FALLBACK_BLOCKED，并在40ms后测得停止、完整撤回；无物理或技术保护错误。该次初始指端仍在名义布面前21.6/22.2cm，探索结束时仍在前14.2/17.2cm；独立参考相应为17.3/17.7cm及11.5/13.8cm。两次都被已有motor-response HOLD有限结束，未证明获得充分近场接触信息。因此，这是系统误拒与有效探测覆盖不足的开发失败，不能仅归因于网络。参考的后续完整通行只证明P真值，不证明探测阶段已有可区分信息。
+
+不能把安全回位算作正确分类或P任务成功，也不能用独立参考的通过视频替代本次失败。该配置尚未参与当前权重训练；保留该开发错误，继续扩大多配置数据，不针对该条调阈值。参考与在线受Native非确定性影响，实际初态及探测历史不逐位相同；报告已保存两次实际状态，不能把它们当成完全相同物理轨迹。详见[DR_ONLINE_FALSE_REJECT_ACTUAL.json](DR_ONLINE_FALSE_REJECT_ACTUAL.json)。
 
 尚未完成全部九场景的随机化RGB-D闭环、完整视觉外观/延迟覆盖、PVC条片独立属性与全部原生读回，因此D条件为部分完成。九场景都有当前有效参考/监督覆盖；新版R2-M的S7已经运行但未完成全任务，S8/S9仍待运行。不得将六场景开发成功替代九场景独立测试。
 
@@ -122,9 +136,11 @@ PVC新增真实运行17,508物理步：分类为P且与独立参考一致，探�
 
 当前进程：{json.dumps(actual_processes,ensure_ascii=False)}。真实物理worker={qp.get('worker_pid')}，task={qp.get('current_job')}，队列状态={qp.get('status')}。如后台处于渲染，不能把renderer计为物理worker；Heartbeat路径为{D/'HEARTBEAT.json'}。完整任务状态及余队列位于{out/'CHECKPOINT.json'}、{out/'QUEUE_STATE.json'}和版本化round注册文件。快照时间之后的运行以实时文件为准。
 
-已实现后续队列：优先新延迟RGB-D普通帘Native参考/在线配对；继续其余代表场景；按九场景Train/Validation/Calibration滚动扩充，每累计约24条新增Train/Validation再训练R2-M五初始化并重校准，不逐episode训练、不设固定32次调用限制。保留单Kit、资源/超时保护和按分支有限熔断。当前Train+Validation为81，距120尚差39，距400尚差319；未知/失败不填充计数。Test/Confirmation保持关闭，尚无最终模型冻结或Experiment B启动。
+已实现后续队列：优先新延迟RGB-D普通帘Native参考/在线配对；继续其余代表场景；按九场景Train/Validation/Calibration滚动扩充，每累计约24条新增Train/Validation再训练R2-M五初始化并重校准，不逐episode训练、不设固定32次调用限制。保留单Kit、资源/超时保护和按分支有限熔断。当前Train+Validation为{current_tv}，当前权重用其中{n_train+n_val}条，距120尚差{max(0,120-current_tv)}，距400尚差{max(0,400-current_tv)}；未知/失败不填充计数。Test/Confirmation保持关闭，尚无最终模型冻结或Experiment B启动。
 
-A导入审核与真实执行已恢复；B九场景新版在线待补；C完成81条开发数据的五初始化，规模化目标未达；D随机化部分完成且新链路待物理验收；E小样本独立校准已完成；F真实P和提前B闭环已取得；G未见测试确认未开展；H结构、输入、历史及停止接口已审计；I已有关键视频/曲线，其他场景待补。Experiment A不宣称RESEARCH_COMPLETE。当前不需要人工签名或JSON审批，剩余是明确技术与实验工作。
+下一增长轮已有63个未执行配置的不可变注册：{growth}，Train 27 / Validation 18 / Calibration 18，覆盖全部九类，未开启Test/Confirmation。注册数量不计作完成数量。当前包含受控和RGB-D两种初始化，匹配外层不代表机器人初态逐位相同，需分层统计；最终独立运行统一要求RGB-D接近。
+
+A导入审核与真实执行已恢复；B九场景新版在线待补；C完成81条开发数据的五初始化，规模化目标未达；D新随机化链路已有单配置物理验收，九类覆盖未完成；E小样本独立校准已完成；F真实P和提前B闭环已取得；G未见测试确认未开展；H结构、输入、历史及停止接口已审计；I已有关键视频/曲线，其他场景待补。Experiment A不宣称RESEARCH_COMPLETE。当前不需要人工签名或JSON审批，剩余是明确技术与实验工作。
 
 续跑命令（自动避免重复协调器，保留原账本）：
 

@@ -70,7 +70,6 @@ def input_cohort():
 
 
 def train(c):
-    from sim5090_expa_r5_scaling import train_selected
     tv=copy.deepcopy(c);tv['episodes']=[e for e in c['episodes'] if e['split'] in ('train','validation')]
     cp=OUT/'training_cohorts'/f'{queue.digest(tv)}.json';immutable(cp,tv)
     dest=OUT/'fits'/queue.digest(tv)[:20];dest.mkdir(parents=True,exist_ok=True)
@@ -198,6 +197,16 @@ def run(selection,dr_check_first=False):
         if (OUT/'FINAL_MODEL_AND_POLICY.json').exists():
             final_holdouts(read(OUT/'FINAL_MODEL_AND_POLICY.json'));return
         number=1;last_n=-1;deployment=None;last_fit=None
+        if (OUT/'LATEST_MODEL.json').exists() and (OUT/'LATEST_DEPLOYMENT.json').exists():
+            existing=read(OUT/'LATEST_MODEL.json');candidate=read(OUT/'LATEST_DEPLOYMENT.json')
+            if existing.get('input_revision')==INPUT_REVISION and candidate.get('cohort_sha256')==existing['cohort_sha256']:
+                results=read(Path(existing['training_dir'])/'results.json')
+                for fit in results['selected']:
+                    if sha(fit['checkpoint'])!=fit['checkpoint_sha256']:raise ValueError('R2M_RESUME_CHECKPOINT_IDENTITY_CHANGED')
+                last_fit=existing;last_n=existing['labeled_count'];deployment=candidate
+                write(OUT/'TRAINING_RESUME.json',dict(utc=queue.now(),previous_model=existing,
+                    policy=candidate,minimum_new_Train_Validation_before_refit=24,
+                    service_restart_does_not_trigger_small_growth_refit=True))
         while True:
             c,cp=input_cohort();tv=sum(e['split'] in ('train','validation') for e in c['episodes'])
             if tv>=last_n+24 or last_fit is None:

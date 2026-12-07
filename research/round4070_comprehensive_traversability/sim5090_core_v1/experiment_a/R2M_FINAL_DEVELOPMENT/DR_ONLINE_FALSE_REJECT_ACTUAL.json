@@ -1,0 +1,223 @@
+{
+  "utc": "2026-12-07T17:27:59.647812+00:00",
+  "status": "ACTUAL_FALSE_REJECT_WITH_SAFE_RETURN",
+  "independently_audited_reference_label": "P",
+  "classification_counted_in_overall_metrics": true,
+  "same_registered_physics_not_identical_native_trajectory": true,
+  "actual_reference_and_online": [
+    {
+      "id": "expa_r5_train_S1_REFERENCE_97988c64be3c01a329b8",
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S1_REFERENCE_97988c64be3c01a329b8",
+      "steps": 17292,
+      "errors": {
+        "physical_error": null,
+        "technical_error": null,
+        "failures": []
+      },
+      "probe_begin_s": 55.585,
+      "probe_end_s": 57.44,
+      "probe_duration_s": 1.8549999999999969,
+      "legal_probe_samples_200Hz": 372,
+      "initial_depth_LR_cm": [
+        -17.30392074584961,
+        -17.655445098876953
+      ],
+      "last_depth_LR_cm": [
+        -11.531609535217285,
+        -13.828450202941895
+      ],
+      "peak_reference_fraction": [
+        0.17517923695047646,
+        0.14991174007563632
+      ],
+      "bounded_motor_response_events": [
+        {
+          "step": 11380,
+          "time_s": 56.9,
+          "hand": 1,
+          "reason": "BOUNDED_MOTOR_RESPONSE_HOLD_NOT_REFERENCE_LABEL",
+          "error_increase_rad": 0.014370683580636978,
+          "load_ratio": 0.11127442121505737
+        }
+      ],
+      "core_result_sha256": "7803c66912c2d856e84e4854ec11b6451236d6866b3792b027cd5e9a2b9af21d"
+    },
+    {
+      "id": "expa_r5_train_S1_R2_M_0f20485b171c1bf2bcb7",
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S1_R2_M_0f20485b171c1bf2bcb7",
+      "steps": 16220,
+      "errors": {
+        "physical_error": null,
+        "technical_error": null,
+        "failures": []
+      },
+      "probe_begin_s": 73.905,
+      "probe_end_s": 75.74,
+      "probe_duration_s": 1.8349999999999937,
+      "legal_probe_samples_200Hz": 368,
+      "initial_depth_LR_cm": [
+        -21.580350875854492,
+        -22.232452392578125
+      ],
+      "last_depth_LR_cm": [
+        -14.183462142944336,
+        -17.230546951293945
+      ],
+      "peak_reference_fraction": [
+        0.1799476575820188,
+        0.14538606254472708
+      ],
+      "bounded_motor_response_events": [
+        {
+          "step": 15040,
+          "time_s": 75.2,
+          "hand": 1,
+          "reason": "BOUNDED_MOTOR_RESPONSE_HOLD_NOT_REFERENCE_LABEL",
+          "error_increase_rad": 0.013383433222770691,
+          "load_ratio": 0.12179604172706604
+        }
+      ],
+      "core_result_sha256": "2ed201d72fbbbf0a1bb70818565bcad4bccd35ad1c273b4d3133e536433ff21d"
+    }
+  ],
+  "actual_online_result": {
+    "id": "expa_r5_train_S1_R2_M_0f20485b171c1bf2bcb7",
+    "scene": "S1",
+    "split": "train",
+    "physical_family": "expa_r5_train_2100001_outer",
+    "reference_label": 1,
+    "decision": "BLOCKED",
+    "source": "BUDGET_FALLBACK_BLOCKED",
+    "classification_correct": false,
+    "task_success": false,
+    "return_valid": true,
+    "independent_passage_proof": null,
+    "return_audit": {
+      "valid": true,
+      "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+      "world_return_error_LR_m": [
+        0.000871847674716264,
+        0.000817516294773668
+      ],
+      "pelvis_xyz_range_m": [
+        0.018119052052497864,
+        0.0048386696726083755,
+        0.0009243488311767578
+      ],
+      "hand_height_range_LR_m": [
+        0.019680023193359375,
+        0.022954821586608887
+      ],
+      "hand_height_quality_pass": true,
+      "hand_height_is_quality_annotation_only": true,
+      "native_guard_clean_all_samples": true,
+      "baseline_window_s": [
+        72.9,
+        73.895
+      ],
+      "final_window_s": [
+        80.58500000000001,
+        81.08
+      ],
+      "final_palm_speed_max_mps": 0.024221055209636688,
+      "thresholds": {
+        "world_return_m": 0.06,
+        "pelvis_xy_range_m": 0.08,
+        "hand_height_range_m": 0.08
+      },
+      "sources": [
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S1_R2_M_0f20485b171c1bf2bcb7/legal_proprio_200hz/index.json",
+          "sha256": "c9e7e500bff1dac2cf45d195f7552b135eff2474fc845bda1cf59ee7f6ebec0c"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S1_R2_M_0f20485b171c1bf2bcb7/standing_trace.npz",
+          "sha256": "8ee205411e41e90322fdc6dab0713631665cf71457e08ba25e7c896e28673e28"
+        },
+        {
+          "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S1_R2_M_0f20485b171c1bf2bcb7/cloth_skill_result.json",
+          "sha256": "5b068f0f24484136fe8ef186288ec3a508116b0153171d66732144101e90312d"
+        }
+      ],
+      "all_legal_chunks_sha256_verified": 41
+    },
+    "elapsed_decision_s": 1.8149999999999977,
+    "control_timing": {
+      "decision": "BLOCKED",
+      "t_committed_decision": 75.72,
+      "t_stop_advance_command": 75.72,
+      "t_actual_advance_stopped": 75.76,
+      "t_retract_start": 75.72500000000001,
+      "t_retract_complete": 81.08500000000001,
+      "t_passage_or_bypass_complete": null,
+      "world_fk_at_stop_command": [
+        [
+          0.9972506116358153,
+          0.18770741313761208,
+          0.3354093700803253
+        ],
+        [
+          0.9755915412463043,
+          -0.1991877169501022,
+          0.3401537898539293
+        ]
+      ],
+      "max_forward_travel_after_stop_command_m": 0.00016797482818503202,
+      "actual_stop_velocity_threshold_mps": 0.005,
+      "actual_stop_consecutive_samples": 5
+    },
+    "actual_stop_latency_s": 0.04000000000000625,
+    "physical_error": null,
+    "technical_error": null,
+    "native_steps": 16220,
+    "checkpoint": {
+      "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/e051e058b222ce2e7d3e/training/R2-M_seed50900/model.pt",
+      "checkpoint_sha256": "cc198e4d37a8d318b43088ab33f255c23c6d05467362df9ab754650ea356949d",
+      "training_cohort_sha256": "8a7f19ca2f94308907692300af068d01b3da8b443a08a33f28930a8962dc7537",
+      "method": "R2-M",
+      "seed": 50900
+    },
+    "inference_ms_p95": 0.6875186,
+    "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S1_R2_M_0f20485b171c1bf2bcb7"
+  },
+  "committed_decision": {
+    "decision": "BLOCKED",
+    "reason": "FULL_BUDGET_BINARY_DECISION",
+    "simulation_time_s": 75.72,
+    "elapsed_probe_s": 1.8149999999999977,
+    "evidence": {
+      "final_budget_probability": 0.29563266038894653,
+      "threshold": 0.5
+    },
+    "decision_source": "BUDGET_FALLBACK_BLOCKED",
+    "control_timing": {
+      "decision": "BLOCKED",
+      "t_committed_decision": 75.72,
+      "t_stop_advance_command": 75.72,
+      "t_actual_advance_stopped": 75.76,
+      "t_retract_start": 75.72500000000001,
+      "t_retract_complete": 81.08500000000001,
+      "t_passage_or_bypass_complete": null,
+      "world_fk_at_stop_command": [
+        [
+          0.9972506116358153,
+          0.18770741313761208,
+          0.3354093700803253
+        ],
+        [
+          0.9755915412463043,
+          -0.1991877169501022,
+          0.3401537898539293
+        ]
+      ],
+      "max_forward_travel_after_stop_command_m": 0.00016797482818503202,
+      "actual_stop_velocity_threshold_mps": 0.005,
+      "actual_stop_consecutive_samples": 5
+    }
+  },
+  "model_has_not_trained_on_this_new_reference": true,
+  "thresholds_changed_after_failure": false,
+  "finding": "Reference motor-response HOLD also shortened its valid exploration (not an autonomous model decision). Online final p=0.29563266 caused budget fallback B at the frozen 0.5 threshold; full safe return does not correct the false rejection. One configuration cannot isolate material, docking, control-delay, or model causes. Preserve and expand independent development configurations before re-training/re-calibration.",
+  "future_data_used_for_earlier_decision": false,
+  "exploration_coverage_limitation": "Both actual probes ended before the fixed native fingertips reached the nominal cloth plane: reference final L/R=-11.53/-13.83cm, online=-14.18/-17.23cm. Native local cloth contact was not established by this audit. Independent later full passage proves label P, not informative probing. Count as actual system false rejection; do not attribute solely to neural generalization."
+}
