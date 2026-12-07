@@ -1,0 +1,1816 @@
+{
+  "report_time_hkt": "2026-12-07T23:01:28.316287+08:00",
+  "git_head": "e12561e8135d13c5cd477637461bf09bcd0ac2b9",
+  "service": "MainPID=0\nExecMainStatus=0\nActiveState=inactive\nSubState=dead\n",
+  "checkpoint": {
+    "utc": "2026-12-07T11:49:25.861633+00:00",
+    "status": "TECHNICALLY_BLOCKED",
+    "coordinator_pid": 1522307,
+    "research_complete": false,
+    "phase": "selected-model scaling",
+    "scenes": [
+      "S4",
+      "S5",
+      "S7"
+    ],
+    "blocker": "Required nine-scene calibration/confirmation coverage includes fused physical branches; no endless easy-scene collection"
+  },
+  "heartbeat": {
+    "utc": "2026-12-07T11:49:25.462515+00:00",
+    "coordinator_pid": 1522307,
+    "worker_pid": null,
+    "task": null,
+    "native_physics_steps": 0,
+    "queue_status": "FINITE_QUEUE_ENDED"
+  },
+  "task_totals": {
+    "runs": 230,
+    "native_steps": 2733928,
+    "statuses": {
+      "COMPLETED": 202,
+      "TASK_INCOMPLETE": 19,
+      "PHYSICAL_PROTECTION_STOP": 9
+    },
+    "methods": {
+      "REFERENCE": 121,
+      "Causal-TCN": 56,
+      "R2-M": 53
+    }
+  },
+  "registered_reference": {
+    "total": 121,
+    "P": 46,
+    "B": 20,
+    "unlabeled": 55
+  },
+  "new_round_raw": [
+    {
+      "id": "expa_r5_train_S1_REFERENCE_292ff53b4141282a6366",
+      "scene": "S1",
+      "split": "train",
+      "mode": "controlled",
+      "native_steps": 12040,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_train_S1_REFERENCE_292ff53b4141282a6366",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_f9e8ddb7c981bc226530",
+      "scene": "S2",
+      "split": "train",
+      "mode": "controlled",
+      "native_steps": 11348,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_train_S2_REFERENCE_f9e8ddb7c981bc226530",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_train_S9_REFERENCE_d081ebbfa89d67544164",
+      "scene": "S9",
+      "split": "train",
+      "mode": "controlled",
+      "native_steps": 11528,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_train_S9_REFERENCE_d081ebbfa89d67544164",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_8b4fc21032cb82c468b4",
+      "scene": "S2",
+      "split": "train",
+      "mode": "rgbd",
+      "native_steps": 14316,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_train_S2_REFERENCE_8b4fc21032cb82c468b4",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_train_S3_REFERENCE_d6968562281312ae2fd9",
+      "scene": "S3",
+      "split": "train",
+      "mode": "rgbd",
+      "native_steps": 9352,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_train_S3_REFERENCE_d6968562281312ae2fd9",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_a643a7cc5f4963b340fb",
+      "scene": "S6",
+      "split": "train",
+      "mode": "rgbd",
+      "native_steps": 9500,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_train_S6_REFERENCE_a643a7cc5f4963b340fb",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_train_S8_REFERENCE_d33ea76a0dfd1829aa72",
+      "scene": "S8",
+      "split": "train",
+      "mode": "rgbd",
+      "native_steps": 15092,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_train_S8_REFERENCE_d33ea76a0dfd1829aa72",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_train_S9_REFERENCE_ef0105a2077abccfb23c",
+      "scene": "S9",
+      "split": "train",
+      "mode": "rgbd",
+      "native_steps": 14884,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_train_S9_REFERENCE_ef0105a2077abccfb23c",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_b6f63491731e8b0b663d",
+      "scene": "S1",
+      "split": "train",
+      "mode": "controlled",
+      "native_steps": 11976,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_train_S1_REFERENCE_b6f63491731e8b0b663d",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_6e9a72b050eb491e275a",
+      "scene": "S2",
+      "split": "train",
+      "mode": "controlled",
+      "native_steps": 11504,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_train_S2_REFERENCE_6e9a72b050eb491e275a",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_train_S9_REFERENCE_f0197673597a6de69161",
+      "scene": "S9",
+      "split": "train",
+      "mode": "controlled",
+      "native_steps": 12276,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_train_S9_REFERENCE_f0197673597a6de69161",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_0b7d809369c81bd98447",
+      "scene": "S2",
+      "split": "train",
+      "mode": "rgbd",
+      "native_steps": 14988,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_train_S2_REFERENCE_0b7d809369c81bd98447",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_train_S3_REFERENCE_5326b2d8e46537b3df84",
+      "scene": "S3",
+      "split": "train",
+      "mode": "rgbd",
+      "native_steps": 9488,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_train_S3_REFERENCE_5326b2d8e46537b3df84",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_34c16ee55611a750b209",
+      "scene": "S6",
+      "split": "train",
+      "mode": "rgbd",
+      "native_steps": 9700,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_train_S6_REFERENCE_34c16ee55611a750b209",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_train_S8_REFERENCE_05bca73fbd054df83b5b",
+      "scene": "S8",
+      "split": "train",
+      "mode": "rgbd",
+      "native_steps": 15044,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_train_S8_REFERENCE_05bca73fbd054df83b5b",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_train_S9_REFERENCE_8415b877f6a33051c2b8",
+      "scene": "S9",
+      "split": "train",
+      "mode": "rgbd",
+      "native_steps": 14720,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_train_S9_REFERENCE_8415b877f6a33051c2b8",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_b05157fd8c6f5c048563",
+      "scene": "S1",
+      "split": "train",
+      "mode": "controlled",
+      "native_steps": 11772,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_train_S1_REFERENCE_b05157fd8c6f5c048563",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_1fdb9bfef186324989d4",
+      "scene": "S2",
+      "split": "train",
+      "mode": "controlled",
+      "native_steps": 11328,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_train_S2_REFERENCE_1fdb9bfef186324989d4",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_train_S9_REFERENCE_da41358d59ff00969d6b",
+      "scene": "S9",
+      "split": "train",
+      "mode": "controlled",
+      "native_steps": 11836,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_train_S9_REFERENCE_da41358d59ff00969d6b",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_validation_S1_REFERENCE_3be1ed0786186f1fcd59",
+      "scene": "S1",
+      "split": "validation",
+      "mode": "controlled",
+      "native_steps": 12180,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_validation_S1_REFERENCE_3be1ed0786186f1fcd59",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_validation_S2_REFERENCE_0cc9533a586a587b5bf8",
+      "scene": "S2",
+      "split": "validation",
+      "mode": "controlled",
+      "native_steps": 11768,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_validation_S2_REFERENCE_0cc9533a586a587b5bf8",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_validation_S9_REFERENCE_7cd6b0ddcbd4a982dddf",
+      "scene": "S9",
+      "split": "validation",
+      "mode": "controlled",
+      "native_steps": 11644,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_validation_S9_REFERENCE_7cd6b0ddcbd4a982dddf",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_validation_S2_REFERENCE_d29997b2de9292bbc5c2",
+      "scene": "S2",
+      "split": "validation",
+      "mode": "rgbd",
+      "native_steps": 14948,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_validation_S2_REFERENCE_d29997b2de9292bbc5c2",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_validation_S3_REFERENCE_072739ac86b6a0e3032b",
+      "scene": "S3",
+      "split": "validation",
+      "mode": "rgbd",
+      "native_steps": 9300,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_validation_S3_REFERENCE_072739ac86b6a0e3032b",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_validation_S6_REFERENCE_4df2d2f80d503ccdc5ed",
+      "scene": "S6",
+      "split": "validation",
+      "mode": "rgbd",
+      "native_steps": 9912,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_validation_S6_REFERENCE_4df2d2f80d503ccdc5ed",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_validation_S8_REFERENCE_a83d4ec49a2a4bcc819e",
+      "scene": "S8",
+      "split": "validation",
+      "mode": "rgbd",
+      "native_steps": 14820,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_validation_S8_REFERENCE_a83d4ec49a2a4bcc819e",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_validation_S9_REFERENCE_63987665cd5dcfe67d6f",
+      "scene": "S9",
+      "split": "validation",
+      "mode": "rgbd",
+      "native_steps": 14964,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_validation_S9_REFERENCE_63987665cd5dcfe67d6f",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_calibration_S1_REFERENCE_dac96a2b2e886ed14f5d",
+      "scene": "S1",
+      "split": "calibration",
+      "mode": "controlled",
+      "native_steps": 12024,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_calibration_S1_REFERENCE_dac96a2b2e886ed14f5d",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_calibration_S2_REFERENCE_d66b1a8a6b50f41c686c",
+      "scene": "S2",
+      "split": "calibration",
+      "mode": "controlled",
+      "native_steps": 11068,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_calibration_S2_REFERENCE_d66b1a8a6b50f41c686c",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_calibration_S9_REFERENCE_9ffef7ed1f643f1851ec",
+      "scene": "S9",
+      "split": "calibration",
+      "mode": "controlled",
+      "native_steps": 11680,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_calibration_S9_REFERENCE_9ffef7ed1f643f1851ec",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_calibration_S2_REFERENCE_6593d77c2ca31c9cceab",
+      "scene": "S2",
+      "split": "calibration",
+      "mode": "rgbd",
+      "native_steps": 14540,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_calibration_S2_REFERENCE_6593d77c2ca31c9cceab",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_calibration_S3_REFERENCE_9caa145639b902f07ecc",
+      "scene": "S3",
+      "split": "calibration",
+      "mode": "rgbd",
+      "native_steps": 9364,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_calibration_S3_REFERENCE_9caa145639b902f07ecc",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_calibration_S6_REFERENCE_fbc587e40238bd892525",
+      "scene": "S6",
+      "split": "calibration",
+      "mode": "rgbd",
+      "native_steps": 9716,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_calibration_S6_REFERENCE_fbc587e40238bd892525",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_calibration_S8_REFERENCE_293bec1872e4c5c77300",
+      "scene": "S8",
+      "split": "calibration",
+      "mode": "rgbd",
+      "native_steps": 14952,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_calibration_S8_REFERENCE_293bec1872e4c5c77300",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_calibration_S9_REFERENCE_7f6975e9484308bf0a56",
+      "scene": "S9",
+      "split": "calibration",
+      "mode": "rgbd",
+      "native_steps": 15240,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_calibration_S9_REFERENCE_7f6975e9484308bf0a56",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_calibration_S1_REFERENCE_5c48debdc1d280a61406",
+      "scene": "S1",
+      "split": "calibration",
+      "mode": "controlled",
+      "native_steps": 11636,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_calibration_S1_REFERENCE_5c48debdc1d280a61406",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_calibration_S2_REFERENCE_298f5ffc48a9d2ebb7be",
+      "scene": "S2",
+      "split": "calibration",
+      "mode": "controlled",
+      "native_steps": 11412,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_calibration_S2_REFERENCE_298f5ffc48a9d2ebb7be",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    },
+    {
+      "id": "expa_r5_calibration_S9_REFERENCE_f1c30884093912a2139b",
+      "scene": "S9",
+      "split": "calibration",
+      "mode": "controlled",
+      "native_steps": 11292,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "failures": [],
+      "evidence": {
+        "id": "expa_r5_calibration_S9_REFERENCE_f1c30884093912a2139b",
+        "label": -1,
+        "reason": "EVIDENCE_AUDIT_ERROR",
+        "error": "No module named 'lift_curtain'"
+      }
+    }
+  ],
+  "existing_valid_histories": {
+    "count": 66,
+    "configs": 66,
+    "registered_families": 54,
+    "train": 30,
+    "validation": 24,
+    "calibration": 12
+  },
+  "frozen_training_count": 54,
+  "new_round_training_count": 0,
+  "training_device": "cpu",
+  "fits": [
+    {
+      "seed": 50900,
+      "best_epoch": 4,
+      "best_validation_loss": 0.28057104732336785,
+      "actual_optimizer_updates": 360,
+      "checkpoint_parameters": 195457,
+      "checkpoint_sha256": "57861be2bc48778b1251ee4fd6c1ab6cae810fbf503499c677dcfbdc243ac12e",
+      "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/selected_scaling/round_001/training/R2-M_seed50900/model.pt",
+      "causal_checks": {
+        "stream_vs_offline_logit_max_abs": 9.5367431640625e-07,
+        "future_perturbation_prefix_error": 0.0,
+        "new_episode_reset_error": 7.450580596923828e-09,
+        "inference_ms_p50": 0.175055,
+        "inference_ms_p95": 0.188898
+      },
+      "checkpoint_hash_verified": true,
+      "prediction_hash_verified": true,
+      "validation_last_observation_p05": {
+        "n": 24,
+        "P": 18,
+        "B": 6,
+        "FP": 1,
+        "FN": 0,
+        "balanced_accuracy": 0.9166666666666666,
+        "not_sequential_calibrated": true,
+        "not_online_task_success": true
+      }
+    },
+    {
+      "seed": 50901,
+      "best_epoch": 3,
+      "best_validation_loss": 0.24504344491288066,
+      "actual_optimizer_updates": 330,
+      "checkpoint_parameters": 195457,
+      "checkpoint_sha256": "4fff869a74135f733d954e0fe26abd4c6f9ac3b3e40119ed468b52c762b18e9f",
+      "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/selected_scaling/round_001/training/R2-M_seed50901/model.pt",
+      "causal_checks": {
+        "stream_vs_offline_logit_max_abs": 1.430511474609375e-06,
+        "future_perturbation_prefix_error": 0.0,
+        "new_episode_reset_error": 7.450580596923828e-09,
+        "inference_ms_p50": 0.17727,
+        "inference_ms_p95": 0.19393509999999997
+      },
+      "checkpoint_hash_verified": true,
+      "prediction_hash_verified": true,
+      "validation_last_observation_p05": {
+        "n": 24,
+        "P": 18,
+        "B": 6,
+        "FP": 0,
+        "FN": 0,
+        "balanced_accuracy": 1.0,
+        "not_sequential_calibrated": true,
+        "not_online_task_success": true
+      }
+    },
+    {
+      "seed": 50902,
+      "best_epoch": 5,
+      "best_validation_loss": 0.31647855415940285,
+      "actual_optimizer_updates": 390,
+      "checkpoint_parameters": 195457,
+      "checkpoint_sha256": "0296c6d533151291e1fe42e0c8711193ca62c4b17effb328bced5365928d545d",
+      "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/selected_scaling/round_001/training/R2-M_seed50902/model.pt",
+      "causal_checks": {
+        "stream_vs_offline_logit_max_abs": 1.9073486328125e-06,
+        "future_perturbation_prefix_error": 0.0,
+        "new_episode_reset_error": 2.7939677238464355e-09,
+        "inference_ms_p50": 0.173673,
+        "inference_ms_p95": 0.1930104
+      },
+      "checkpoint_hash_verified": true,
+      "prediction_hash_verified": true,
+      "validation_last_observation_p05": {
+        "n": 24,
+        "P": 18,
+        "B": 6,
+        "FP": 1,
+        "FN": 0,
+        "balanced_accuracy": 0.9166666666666666,
+        "not_sequential_calibrated": true,
+        "not_online_task_success": true
+      }
+    },
+    {
+      "seed": 50903,
+      "best_epoch": 3,
+      "best_validation_loss": 0.29062513044724864,
+      "actual_optimizer_updates": 330,
+      "checkpoint_parameters": 195457,
+      "checkpoint_sha256": "3cce79a9b845a34b0b22c19eab2f2ca42b4b5ad2332d466099c39c955b1dcd76",
+      "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/selected_scaling/round_001/training/R2-M_seed50903/model.pt",
+      "causal_checks": {
+        "stream_vs_offline_logit_max_abs": 1.9073486328125e-06,
+        "future_perturbation_prefix_error": 0.0,
+        "new_episode_reset_error": 1.4901161193847656e-08,
+        "inference_ms_p50": 0.174654,
+        "inference_ms_p95": 0.18900139999999999
+      },
+      "checkpoint_hash_verified": true,
+      "prediction_hash_verified": true,
+      "validation_last_observation_p05": {
+        "n": 24,
+        "P": 18,
+        "B": 6,
+        "FP": 0,
+        "FN": 0,
+        "balanced_accuracy": 1.0,
+        "not_sequential_calibrated": true,
+        "not_online_task_success": true
+      }
+    },
+    {
+      "seed": 50904,
+      "best_epoch": 5,
+      "best_validation_loss": 0.3365300561611851,
+      "actual_optimizer_updates": 390,
+      "checkpoint_parameters": 195457,
+      "checkpoint_sha256": "773b2fec3dc415094569359baa28036fe33374c6c9b96448cdcb5598bf47acc5",
+      "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/selected_scaling/round_001/training/R2-M_seed50904/model.pt",
+      "causal_checks": {
+        "stream_vs_offline_logit_max_abs": 1.9073486328125e-06,
+        "future_perturbation_prefix_error": 0.0,
+        "new_episode_reset_error": 1.4901161193847656e-08,
+        "inference_ms_p50": 0.1774,
+        "inference_ms_p95": 0.192536
+      },
+      "checkpoint_hash_verified": true,
+      "prediction_hash_verified": true,
+      "validation_last_observation_p05": {
+        "n": 24,
+        "P": 18,
+        "B": 6,
+        "FP": 1,
+        "FN": 0,
+        "balanced_accuracy": 0.9166666666666666,
+        "not_sequential_calibrated": true,
+        "not_online_task_success": true
+      }
+    }
+  ],
+  "scene_summary": [
+    {
+      "scene": "S1",
+      "reference_runs": 19,
+      "P": 12,
+      "B": 0,
+      "unlabeled": 7,
+      "new_pending_audit": 6,
+      "R2M_runs": 11,
+      "TCN_runs": 12
+    },
+    {
+      "scene": "S2",
+      "reference_runs": 23,
+      "P": 13,
+      "B": 0,
+      "unlabeled": 10,
+      "new_pending_audit": 10,
+      "R2M_runs": 13,
+      "TCN_runs": 13
+    },
+    {
+      "scene": "S3",
+      "reference_runs": 11,
+      "P": 0,
+      "B": 7,
+      "unlabeled": 4,
+      "new_pending_audit": 4,
+      "R2M_runs": 5,
+      "TCN_runs": 5
+    },
+    {
+      "scene": "S4",
+      "reference_runs": 6,
+      "P": 0,
+      "B": 4,
+      "unlabeled": 2,
+      "new_pending_audit": 0,
+      "R2M_runs": 2,
+      "TCN_runs": 3
+    },
+    {
+      "scene": "S5",
+      "reference_runs": 6,
+      "P": 0,
+      "B": 4,
+      "unlabeled": 2,
+      "new_pending_audit": 0,
+      "R2M_runs": 0,
+      "TCN_runs": 1
+    },
+    {
+      "scene": "S6",
+      "reference_runs": 11,
+      "P": 0,
+      "B": 5,
+      "unlabeled": 6,
+      "new_pending_audit": 4,
+      "R2M_runs": 5,
+      "TCN_runs": 5
+    },
+    {
+      "scene": "S7",
+      "reference_runs": 10,
+      "P": 3,
+      "B": 0,
+      "unlabeled": 7,
+      "new_pending_audit": 0,
+      "R2M_runs": 0,
+      "TCN_runs": 0
+    },
+    {
+      "scene": "S8",
+      "reference_runs": 12,
+      "P": 6,
+      "B": 0,
+      "unlabeled": 6,
+      "new_pending_audit": 4,
+      "R2M_runs": 5,
+      "TCN_runs": 5
+    },
+    {
+      "scene": "S9",
+      "reference_runs": 23,
+      "P": 12,
+      "B": 0,
+      "unlabeled": 11,
+      "new_pending_audit": 10,
+      "R2M_runs": 12,
+      "TCN_runs": 12
+    }
+  ],
+  "paired_development_comparison": {
+    "train": {
+      "paired_configs": 23,
+      "TCN": {
+        "n": 23,
+        "P": 17,
+        "B": 6,
+        "P_task_success": 1.0,
+        "B_task_success": 0.6666666666666666,
+        "balanced_task_success": 0.8333333333333333,
+        "classification_accuracy": 0.9130434782608695,
+        "false_pass": 0.16666666666666666,
+        "false_reject": 0.0,
+        "active_correct_B": 0.6666666666666666,
+        "decision_coverage": 0.9565217391304348,
+        "task_failure_rate": 0.08695652173913043,
+        "B_decision_time_mean_s": 2.9000000000000004,
+        "B_decision_time_median_s": 2.6250000000000036,
+        "B_decision_time_p90_s": 3.79,
+        "failure_classes": {
+          "SUCCESS": 21,
+          "PHYSICS_INVALID": 1,
+          "RGBD_APPROACH_FAILURE": 1
+        }
+      },
+      "R2-M": {
+        "n": 23,
+        "P": 17,
+        "B": 6,
+        "P_task_success": 1.0,
+        "B_task_success": 0.8333333333333334,
+        "balanced_task_success": 0.9166666666666667,
+        "classification_accuracy": 1.0,
+        "false_pass": 0.0,
+        "false_reject": 0.0,
+        "active_correct_B": 1.0,
+        "decision_coverage": 1.0,
+        "task_failure_rate": 0.043478260869565216,
+        "B_decision_time_mean_s": 2.3833333333333306,
+        "B_decision_time_median_s": 2.424999999999997,
+        "B_decision_time_p90_s": 2.7499999999999964,
+        "failure_classes": {
+          "SUCCESS": 22,
+          "RETRACT_FAILURE": 1
+        }
+      },
+      "paired_outcomes": {
+        "both_success": 21,
+        "both_failure": 1,
+        "R2-M_only": 1
+      },
+      "task_success_delta_R2M_minus_TCN": 0.043478260869565216,
+      "scene_macro": {
+        "scenes_with_any_valid_pair": 7,
+        "macro_TCN": 0.8571428571428571,
+        "macro_R2-M": 0.9285714285714286,
+        "per_scene": {
+          "S1": {
+            "paired_configs": 5,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S2": {
+            "paired_configs": 5,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S3": {
+            "paired_configs": 2,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S4": {
+            "paired_configs": 2,
+            "TCN_task_success": 0.5,
+            "R2-M_task_success": 0.5,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S5": null,
+          "S6": {
+            "paired_configs": 2,
+            "TCN_task_success": 0.5,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S7": null,
+          "S8": {
+            "paired_configs": 2,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S9": {
+            "paired_configs": 5,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          }
+        },
+        "balanced_macro_available_scenes": 0
+      },
+      "family_bootstrap_95ci_R2M_minus_TCN": {
+        "families": 19,
+        "bootstrap_samples": 1978,
+        "ci95": [
+          0.0,
+          0.2142857142857143
+        ],
+        "unit": "physical_family"
+      }
+    },
+    "validation": {
+      "paired_configs": 20,
+      "TCN": {
+        "n": 20,
+        "P": 16,
+        "B": 4,
+        "P_task_success": 1.0,
+        "B_task_success": 1.0,
+        "balanced_task_success": 1.0,
+        "classification_accuracy": 1.0,
+        "false_pass": 0.0,
+        "false_reject": 0.0,
+        "active_correct_B": 0.75,
+        "decision_coverage": 1.0,
+        "task_failure_rate": 0.0,
+        "B_decision_time_mean_s": 2.4833333333333294,
+        "B_decision_time_median_s": 2.3999999999999986,
+        "B_decision_time_p90_s": 2.7599999999999953,
+        "failure_classes": {
+          "SUCCESS": 20
+        }
+      },
+      "R2-M": {
+        "n": 20,
+        "P": 16,
+        "B": 4,
+        "P_task_success": 1.0,
+        "B_task_success": 1.0,
+        "balanced_task_success": 1.0,
+        "classification_accuracy": 1.0,
+        "false_pass": 0.0,
+        "false_reject": 0.0,
+        "active_correct_B": 1.0,
+        "decision_coverage": 1.0,
+        "task_failure_rate": 0.0,
+        "B_decision_time_mean_s": 2.4999999999999982,
+        "B_decision_time_median_s": 2.299999999999997,
+        "B_decision_time_p90_s": 3.0499999999999994,
+        "failure_classes": {
+          "SUCCESS": 20
+        }
+      },
+      "paired_outcomes": {
+        "both_success": 20
+      },
+      "task_success_delta_R2M_minus_TCN": 0.0,
+      "scene_macro": {
+        "scenes_with_any_valid_pair": 6,
+        "macro_TCN": 1.0,
+        "macro_R2-M": 1.0,
+        "per_scene": {
+          "S1": {
+            "paired_configs": 4,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S2": {
+            "paired_configs": 5,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S3": {
+            "paired_configs": 2,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S4": null,
+          "S5": null,
+          "S6": {
+            "paired_configs": 2,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S7": null,
+          "S8": {
+            "paired_configs": 2,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S9": {
+            "paired_configs": 5,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          }
+        },
+        "balanced_macro_available_scenes": 0
+      },
+      "family_bootstrap_95ci_R2M_minus_TCN": {
+        "families": 19,
+        "bootstrap_samples": 1978,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unit": "physical_family"
+      }
+    },
+    "calibration": {
+      "paired_configs": 10,
+      "TCN": {
+        "n": 10,
+        "P": 8,
+        "B": 2,
+        "P_task_success": 1.0,
+        "B_task_success": 0.5,
+        "balanced_task_success": 0.75,
+        "classification_accuracy": 0.9,
+        "false_pass": 0.5,
+        "false_reject": 0.0,
+        "active_correct_B": 0.5,
+        "decision_coverage": 1.0,
+        "task_failure_rate": 0.1,
+        "B_decision_time_mean_s": 2.5999999999999943,
+        "B_decision_time_median_s": 2.5999999999999943,
+        "B_decision_time_p90_s": 2.5999999999999943,
+        "failure_classes": {
+          "SUCCESS": 9,
+          "PHYSICS_INVALID": 1
+        }
+      },
+      "R2-M": {
+        "n": 10,
+        "P": 8,
+        "B": 2,
+        "P_task_success": 0.875,
+        "B_task_success": 1.0,
+        "balanced_task_success": 0.9375,
+        "classification_accuracy": 0.9,
+        "false_pass": 0.0,
+        "false_reject": 0.0,
+        "active_correct_B": 1.0,
+        "decision_coverage": 0.9,
+        "task_failure_rate": 0.1,
+        "B_decision_time_mean_s": 2.1999999999999993,
+        "B_decision_time_median_s": 2.1999999999999993,
+        "B_decision_time_p90_s": 2.3599999999999985,
+        "failure_classes": {
+          "SUCCESS": 9,
+          "RGBD_APPROACH_FAILURE": 1
+        }
+      },
+      "paired_outcomes": {
+        "both_success": 8,
+        "TCN_only": 1,
+        "R2-M_only": 1
+      },
+      "task_success_delta_R2M_minus_TCN": 0.0,
+      "scene_macro": {
+        "scenes_with_any_valid_pair": 6,
+        "macro_TCN": 0.8333333333333334,
+        "macro_R2-M": 0.9444444444444443,
+        "per_scene": {
+          "S1": {
+            "paired_configs": 2,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S2": {
+            "paired_configs": 3,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 0.6666666666666666,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S3": {
+            "paired_configs": 1,
+            "TCN_task_success": 0.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S4": null,
+          "S5": null,
+          "S6": {
+            "paired_configs": 1,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S7": null,
+          "S8": {
+            "paired_configs": 1,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S9": {
+            "paired_configs": 2,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          }
+        },
+        "balanced_macro_available_scenes": 0
+      },
+      "family_bootstrap_95ci_R2M_minus_TCN": {
+        "families": 10,
+        "bootstrap_samples": 1788,
+        "ci95": [
+          -0.1428571428571428,
+          0.5
+        ],
+        "unit": "physical_family"
+      }
+    },
+    "test": {
+      "paired_configs": 0,
+      "TCN": {
+        "n": 0,
+        "P": 0,
+        "B": 0,
+        "P_task_success": null,
+        "B_task_success": null,
+        "balanced_task_success": null,
+        "classification_accuracy": null,
+        "false_pass": null,
+        "false_reject": null,
+        "active_correct_B": null,
+        "decision_coverage": null,
+        "task_failure_rate": null,
+        "B_decision_time_mean_s": null,
+        "B_decision_time_median_s": null,
+        "B_decision_time_p90_s": null,
+        "failure_classes": {}
+      },
+      "R2-M": {
+        "n": 0,
+        "P": 0,
+        "B": 0,
+        "P_task_success": null,
+        "B_task_success": null,
+        "balanced_task_success": null,
+        "classification_accuracy": null,
+        "false_pass": null,
+        "false_reject": null,
+        "active_correct_B": null,
+        "decision_coverage": null,
+        "task_failure_rate": null,
+        "B_decision_time_mean_s": null,
+        "B_decision_time_median_s": null,
+        "B_decision_time_p90_s": null,
+        "failure_classes": {}
+      },
+      "paired_outcomes": {},
+      "task_success_delta_R2M_minus_TCN": null,
+      "scene_macro": {
+        "scenes_with_any_valid_pair": 0,
+        "macro_TCN": null,
+        "macro_R2-M": null,
+        "per_scene": {
+          "S1": null,
+          "S2": null,
+          "S3": null,
+          "S4": null,
+          "S5": null,
+          "S6": null,
+          "S7": null,
+          "S8": null,
+          "S9": null
+        },
+        "balanced_macro_available_scenes": 0
+      },
+      "family_bootstrap_95ci_R2M_minus_TCN": {
+        "families": 0,
+        "ci95": null
+      }
+    },
+    "confirmation": {
+      "paired_configs": 0,
+      "TCN": {
+        "n": 0,
+        "P": 0,
+        "B": 0,
+        "P_task_success": null,
+        "B_task_success": null,
+        "balanced_task_success": null,
+        "classification_accuracy": null,
+        "false_pass": null,
+        "false_reject": null,
+        "active_correct_B": null,
+        "decision_coverage": null,
+        "task_failure_rate": null,
+        "B_decision_time_mean_s": null,
+        "B_decision_time_median_s": null,
+        "B_decision_time_p90_s": null,
+        "failure_classes": {}
+      },
+      "R2-M": {
+        "n": 0,
+        "P": 0,
+        "B": 0,
+        "P_task_success": null,
+        "B_task_success": null,
+        "balanced_task_success": null,
+        "classification_accuracy": null,
+        "false_pass": null,
+        "false_reject": null,
+        "active_correct_B": null,
+        "decision_coverage": null,
+        "task_failure_rate": null,
+        "B_decision_time_mean_s": null,
+        "B_decision_time_median_s": null,
+        "B_decision_time_p90_s": null,
+        "failure_classes": {}
+      },
+      "paired_outcomes": {},
+      "task_success_delta_R2M_minus_TCN": null,
+      "scene_macro": {
+        "scenes_with_any_valid_pair": 0,
+        "macro_TCN": null,
+        "macro_R2-M": null,
+        "per_scene": {
+          "S1": null,
+          "S2": null,
+          "S3": null,
+          "S4": null,
+          "S5": null,
+          "S6": null,
+          "S7": null,
+          "S8": null,
+          "S9": null
+        },
+        "balanced_macro_available_scenes": 0
+      },
+      "family_bootstrap_95ci_R2M_minus_TCN": {
+        "families": 0,
+        "ci95": null
+      }
+    },
+    "ALL": {
+      "paired_configs": 53,
+      "TCN": {
+        "n": 53,
+        "P": 41,
+        "B": 12,
+        "P_task_success": 1.0,
+        "B_task_success": 0.75,
+        "balanced_task_success": 0.875,
+        "classification_accuracy": 0.9433962264150944,
+        "false_pass": 0.16666666666666666,
+        "false_reject": 0.0,
+        "active_correct_B": 0.6666666666666666,
+        "decision_coverage": 0.9811320754716981,
+        "task_failure_rate": 0.05660377358490566,
+        "B_decision_time_mean_s": 2.706249999999998,
+        "B_decision_time_median_s": 2.4999999999999964,
+        "B_decision_time_p90_s": 3.3100000000000014,
+        "failure_classes": {
+          "SUCCESS": 50,
+          "PHYSICS_INVALID": 2,
+          "RGBD_APPROACH_FAILURE": 1
+        }
+      },
+      "R2-M": {
+        "n": 53,
+        "P": 41,
+        "B": 12,
+        "P_task_success": 0.975609756097561,
+        "B_task_success": 0.9166666666666666,
+        "balanced_task_success": 0.9461382113821137,
+        "classification_accuracy": 0.9811320754716981,
+        "false_pass": 0.0,
+        "false_reject": 0.0,
+        "active_correct_B": 1.0,
+        "decision_coverage": 0.9811320754716981,
+        "task_failure_rate": 0.03773584905660377,
+        "B_decision_time_mean_s": 2.3916666666666644,
+        "B_decision_time_median_s": 2.3499999999999943,
+        "B_decision_time_p90_s": 2.8299999999999947,
+        "failure_classes": {
+          "SUCCESS": 51,
+          "RGBD_APPROACH_FAILURE": 1,
+          "RETRACT_FAILURE": 1
+        }
+      },
+      "paired_outcomes": {
+        "both_success": 49,
+        "TCN_only": 1,
+        "R2-M_only": 2,
+        "both_failure": 1
+      },
+      "task_success_delta_R2M_minus_TCN": 0.018867924528301886,
+      "scene_macro": {
+        "scenes_with_any_valid_pair": 7,
+        "macro_TCN": 0.8714285714285713,
+        "macro_R2-M": 0.9175824175824177,
+        "per_scene": {
+          "S1": {
+            "paired_configs": 11,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S2": {
+            "paired_configs": 13,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 0.9230769230769231,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S3": {
+            "paired_configs": 5,
+            "TCN_task_success": 0.8,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S4": {
+            "paired_configs": 2,
+            "TCN_task_success": 0.5,
+            "R2-M_task_success": 0.5,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S5": null,
+          "S6": {
+            "paired_configs": 5,
+            "TCN_task_success": 0.8,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S7": null,
+          "S8": {
+            "paired_configs": 5,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          },
+          "S9": {
+            "paired_configs": 12,
+            "TCN_task_success": 1.0,
+            "R2-M_task_success": 1.0,
+            "TCN_balanced_task_success": null,
+            "R2-M_balanced_task_success": null
+          }
+        },
+        "balanced_macro_available_scenes": 0
+      },
+      "family_bootstrap_95ci_R2M_minus_TCN": {
+        "families": 48,
+        "bootstrap_samples": 2000,
+        "ci95": [
+          -0.023255813953488413,
+          0.1875
+        ],
+        "unit": "physical_family"
+      }
+    }
+  },
+  "diagnosis": {
+    "audit_errors": 38,
+    "error_messages": {
+      "No module named 'lift_curtain'": 38
+    },
+    "import_path_root_missing": true,
+    "proof_errors_cached_by_refresh": true,
+    "fresh_calibration_valid_histories": 0,
+    "threshold_search_reached": false,
+    "source_evidence": [
+      "scripts/round4070_g/run_sim5090_expa_r5_selected.py",
+      "scripts/round4070_g/run_sim5090_expa_r5.py"
+    ]
+  },
+  "video_metadata": [
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/videos/01_R5_full_budget_cloth_reference_recorded.mp4",
+      "ok": true,
+      "metadata": {
+        "programs": [],
+        "streams": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "avg_frame_rate": "10/1",
+            "nb_frames": "605"
+          }
+        ],
+        "format": {
+          "duration": "60.500000"
+        }
+      }
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/videos/S1_REFERENCE_25becfc3259861ee3b79.mp4",
+      "ok": true,
+      "metadata": {
+        "programs": [],
+        "streams": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "avg_frame_rate": "10/1",
+            "nb_frames": "752"
+          }
+        ],
+        "format": {
+          "duration": "75.200000"
+        }
+      }
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/videos/S2_REFERENCE_5fbd74a75c7d575048fd.mp4",
+      "ok": true,
+      "metadata": {
+        "programs": [],
+        "streams": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "avg_frame_rate": "10/1",
+            "nb_frames": "733"
+          }
+        ],
+        "format": {
+          "duration": "73.300000"
+        }
+      }
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/videos/S2_REFERENCE_c963b74f394e45f11e5e.mp4",
+      "ok": true,
+      "metadata": {
+        "programs": [],
+        "streams": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "avg_frame_rate": "10/1",
+            "nb_frames": "589"
+          }
+        ],
+        "format": {
+          "duration": "58.900000"
+        }
+      }
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/videos/S3_REFERENCE_05a023f97162e98d0e26.mp4",
+      "ok": true,
+      "metadata": {
+        "programs": [],
+        "streams": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "avg_frame_rate": "10/1",
+            "nb_frames": "465"
+          }
+        ],
+        "format": {
+          "duration": "46.500000"
+        }
+      }
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/videos/S3_REFERENCE_f86b5752d776dd500db8.mp4",
+      "ok": true,
+      "metadata": {
+        "programs": [],
+        "streams": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "avg_frame_rate": "10/1",
+            "nb_frames": "310"
+          }
+        ],
+        "format": {
+          "duration": "31.000000"
+        }
+      }
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/videos/S4_REFERENCE_0cac05f4889b3487c0bb.mp4",
+      "ok": true,
+      "metadata": {
+        "programs": [],
+        "streams": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "avg_frame_rate": "10/1",
+            "nb_frames": "474"
+          }
+        ],
+        "format": {
+          "duration": "47.400000"
+        }
+      }
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/videos/S4_REFERENCE_64ab11032ab45dcc1de3.mp4",
+      "ok": true,
+      "metadata": {
+        "programs": [],
+        "streams": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "avg_frame_rate": "10/1",
+            "nb_frames": "249"
+          }
+        ],
+        "format": {
+          "duration": "24.900000"
+        }
+      }
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/videos/S5_REFERENCE_84409b4825a8bbf2341d.mp4",
+      "ok": true,
+      "metadata": {
+        "programs": [],
+        "streams": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "avg_frame_rate": "10/1",
+            "nb_frames": "258"
+          }
+        ],
+        "format": {
+          "duration": "25.800000"
+        }
+      }
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/videos/S5_REFERENCE_e088bc67b978994302c2.mp4",
+      "ok": true,
+      "metadata": {
+        "programs": [],
+        "streams": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "avg_frame_rate": "10/1",
+            "nb_frames": "469"
+          }
+        ],
+        "format": {
+          "duration": "46.900000"
+        }
+      }
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/videos/S6_REFERENCE_3c6bd4b4dccd28cb7829.mp4",
+      "ok": true,
+      "metadata": {
+        "programs": [],
+        "streams": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "avg_frame_rate": "10/1",
+            "nb_frames": "475"
+          }
+        ],
+        "format": {
+          "duration": "47.500000"
+        }
+      }
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/videos/S6_REFERENCE_e59d8ce6772d6226f896.mp4",
+      "ok": true,
+      "metadata": {
+        "programs": [],
+        "streams": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "avg_frame_rate": "10/1",
+            "nb_frames": "254"
+          }
+        ],
+        "format": {
+          "duration": "25.400000"
+        }
+      }
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/videos/S7_REFERENCE_03c0d428f0735ddcdb0a.mp4",
+      "ok": true,
+      "metadata": {
+        "programs": [],
+        "streams": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "avg_frame_rate": "10/1",
+            "nb_frames": "734"
+          }
+        ],
+        "format": {
+          "duration": "73.400000"
+        }
+      }
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/videos/S8_REFERENCE_000c18c04cabaf896693.mp4",
+      "ok": true,
+      "metadata": {
+        "programs": [],
+        "streams": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "avg_frame_rate": "10/1",
+            "nb_frames": "623"
+          }
+        ],
+        "format": {
+          "duration": "62.300000"
+        }
+      }
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/videos/S9_REFERENCE_feb93d7707edbdc837c3.mp4",
+      "ok": true,
+      "metadata": {
+        "programs": [],
+        "streams": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "avg_frame_rate": "10/1",
+            "nb_frames": "611"
+          }
+        ],
+        "format": {
+          "duration": "61.100000"
+        }
+      }
+    }
+  ],
+  "no_new_physics_launched_for_report": true
+}
