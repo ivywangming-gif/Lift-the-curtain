@@ -1,60 +1,65 @@
 {
-  "utc": "2026-12-08T04:25:44.309711+00:00",
+  "utc": "2026-12-08T15:56:45.204179+00:00",
   "research_complete": false,
   "service": "MainPID=1935620\nActiveState=active\nSubState=running\n",
   "processes": [
     "1935620    3533 /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u /home/ivy/curtein/round4070-g-5090/scripts/round4070_g/run_sim5090_expa_r5_selected.py --selection /home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/ENGINEERING_PRIMARY_SELECTION.json --dr-check-first"
   ],
-  "physics_worker_pid": 2549345,
-  "physics_task": "expa_r5_calibration_S2_REFERENCE_7d4640da17a52dc4de3e",
+  "physics_worker_pid": 3145562,
+  "physics_task": "expa_r5_validation_S1_REFERENCE_f418a855822434d50dbb",
   "queue_status": "RUNNING",
   "heartbeat": {
-    "utc": "2026-12-08T04:25:44.205395+00:00",
+    "utc": "2026-12-08T15:56:38.102714+00:00",
     "coordinator_pid": 1935620,
-    "worker_pid": 2549345,
-    "task": "expa_r5_calibration_S2_REFERENCE_7d4640da17a52dc4de3e",
-    "native_physics_steps": 1600,
+    "worker_pid": 3145562,
+    "task": "expa_r5_validation_S1_REFERENCE_f418a855822434d50dbb",
+    "native_physics_steps": 11800,
     "queue_status": "RUNNING"
   },
   "execution_checkpoint": {
-    "utc": "2026-12-08T04:24:53.762304+00:00",
+    "utc": "2026-12-08T15:50:33.485573+00:00",
     "status": "RUNNING",
     "coordinator_pid": 1935620,
     "research_complete": false,
     "revision": "R2M_FINAL_DEVELOPMENT_V1",
     "phase": "actual Isaac physics",
-    "task": "expa_r5_calibration_S2_REFERENCE_7d4640da17a52dc4de3e",
-    "scene": "S2",
+    "task": "expa_r5_validation_S1_REFERENCE_f418a855822434d50dbb",
+    "scene": "S1",
     "method": "REFERENCE"
   },
-  "supervision": 159,
+  "supervision": 225,
   "splits": {
     "train": {
-      "episodes": 73,
-      "P": 53,
-      "B": 20,
-      "families": 61
+      "episodes": 107,
+      "P": 78,
+      "B": 29,
+      "families": 86
     },
     "validation": {
-      "episodes": 54,
-      "P": 39,
-      "B": 15,
-      "families": 44
+      "episodes": 70,
+      "P": 52,
+      "B": 18,
+      "families": 57
     },
     "calibration": {
-      "episodes": 32,
-      "P": 24,
-      "B": 8,
-      "families": 28
+      "episodes": 48,
+      "P": 36,
+      "B": 12,
+      "families": 40
     }
   },
   "partition_check": {
-    "physical_conditions": 213,
-    "outer_families": 158,
+    "physical_conditions": 312,
+    "outer_families": 220,
+    "metadata_names_are_not_independent_physics": true
+  },
+  "valid_cohort_physical_fingerprints": {
+    "physical_conditions": 225,
+    "outer_families": 183,
     "metadata_names_are_not_independent_physics": true
   },
   "online": {
-    "utc": "2026-12-08T04:24:53.566218+00:00",
+    "utc": "2026-12-08T15:48:43.153116+00:00",
     "rows": [
       {
         "id": "expa_r5_validation_S1_R2_M_ef4b3401ab789e1118d1",
@@ -2079,32 +2084,968 @@
         },
         "inference_ms_p95": 0.6339705,
         "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S1_R2_M_95a1df3bfa5bddbb13f1"
+      },
+      {
+        "id": "expa_r5_validation_S3_R2_M_753c6fb0be979ebe645f",
+        "scene": "S3",
+        "split": "validation",
+        "physical_family": "expa_r5_validation_001_outer_S3",
+        "reference_label": 0,
+        "decision": "BLOCKED",
+        "source": "EARLY_EVIDENCE_BLOCKED",
+        "classification_correct": true,
+        "task_success": true,
+        "return_valid": true,
+        "independent_passage_proof": null,
+        "return_audit": {
+          "valid": true,
+          "reason": "RAW_RIGID_RETURN_SAME_6CM_HAND_8CM_BODY_LIMITS",
+          "world_return_error_LR_m": [
+            0.00055799720576033,
+            0.0003274504852015525
+          ],
+          "pelvis_xyz_range_m": [
+            0.019895702600479126,
+            0.0043058693408966064,
+            0.003240525722503662
+          ],
+          "native_rigid_audit_clean": true,
+          "cloth_guard_applicable": false,
+          "sources": [
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S3_R2_M_753c6fb0be979ebe645f/legal_proprio_200hz/index.json",
+              "sha256": "2c64e1ec9b4bb5a78d90a069bb2e2f352ce1c8e202f6ae1d7dbd7e9861abf6e2"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S3_R2_M_753c6fb0be979ebe645f/native_contact_audit.json",
+              "sha256": "a973e5ba1e0ca5b797f6b1905ba31a92ce971d4d3f6e25f4074d9670861a5421"
+            }
+          ]
+        },
+        "elapsed_decision_s": 2.0999999999999943,
+        "control_timing": {
+          "decision": "BLOCKED",
+          "t_committed_decision": 39.745,
+          "t_stop_advance_command": 39.76,
+          "t_actual_advance_stopped": 39.97,
+          "t_retract_start": 39.765,
+          "t_retract_complete": 46.345,
+          "t_passage_or_bypass_complete": null,
+          "world_fk_at_stop_command": [
+            [
+              1.0281687338717114,
+              0.18490554033319215,
+              0.34801211799394943
+            ],
+            [
+              1.0338473073491583,
+              -0.20292784619992885,
+              0.3353601497787703
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.003763270455085814,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        },
+        "actual_stop_latency_s": 0.22500000000000142,
+        "physical_error": null,
+        "technical_error": null,
+        "native_steps": 9272,
+        "checkpoint": {
+          "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/6c77b249488db6f9c842/training/R2-M_seed50900/model.pt",
+          "checkpoint_sha256": "3d8b04bdc8acc48ca6e7c109ce61dc67cd72020852e81a38e5d4ff032a51ecc5",
+          "training_cohort_sha256": "cebaca2f1f9d824d4b506a12c7247e54f835175858ef0ddcfe241c9ae55d49f2",
+          "method": "R2-M",
+          "seed": 50900
+        },
+        "inference_ms_p95": 0.6507227999999999,
+        "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S3_R2_M_753c6fb0be979ebe645f"
+      },
+      {
+        "id": "expa_r5_validation_S4_R2_M_8bab07a42089d9ab3b42",
+        "scene": "S4",
+        "split": "validation",
+        "physical_family": "expa_r5_validation_001_outer",
+        "reference_label": 0,
+        "decision": "BLOCKED",
+        "source": "EARLY_EVIDENCE_BLOCKED",
+        "classification_correct": true,
+        "task_success": true,
+        "return_valid": true,
+        "independent_passage_proof": null,
+        "return_audit": {
+          "valid": true,
+          "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+          "world_return_error_LR_m": [
+            0.0011945748701691628,
+            0.001304322388023138
+          ],
+          "pelvis_xyz_range_m": [
+            0.02489107847213745,
+            0.006231239996850491,
+            0.004300534725189209
+          ],
+          "hand_height_range_LR_m": [
+            0.046274781227111816,
+            0.044950246810913086
+          ],
+          "hand_height_quality_pass": true,
+          "hand_height_is_quality_annotation_only": true,
+          "native_guard_clean_all_samples": true,
+          "baseline_window_s": [
+            36.36,
+            37.355000000000004
+          ],
+          "final_window_s": [
+            46.705,
+            47.2
+          ],
+          "final_palm_speed_max_mps": 0.024128297343850136,
+          "thresholds": {
+            "world_return_m": 0.06,
+            "pelvis_xy_range_m": 0.08,
+            "hand_height_range_m": 0.08
+          },
+          "sources": [
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S4_R2_M_8bab07a42089d9ab3b42/legal_proprio_200hz/index.json",
+              "sha256": "78751b9be56ac55d74ff4e06fba53402d352306536290e7102c33c1bc07fefc0"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S4_R2_M_8bab07a42089d9ab3b42/standing_trace.npz",
+              "sha256": "626e105b24921b82c5af3095184a2fb8ae4aae1265784d9e528a09755911e3d9"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S4_R2_M_8bab07a42089d9ab3b42/cloth_skill_result.json",
+              "sha256": "f9723aa57da524a3cab54983a3dbc5ee68c9ec294c7e326e587fe6633e3d16dc"
+            }
+          ],
+          "all_legal_chunks_sha256_verified": 24
+        },
+        "elapsed_decision_s": 2.6999999999999957,
+        "control_timing": {
+          "decision": "BLOCKED",
+          "t_committed_decision": 40.065,
+          "t_stop_advance_command": 40.08,
+          "t_actual_advance_stopped": 40.17,
+          "t_retract_start": 40.085,
+          "t_retract_complete": 47.205,
+          "t_passage_or_bypass_complete": null,
+          "world_fk_at_stop_command": [
+            [
+              1.0038067468292278,
+              0.1871201927444549,
+              0.34250359648679574
+            ],
+            [
+              1.0093673328324266,
+              -0.20612805659331,
+              0.3316823197091551
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.0006297639776121258,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        },
+        "actual_stop_latency_s": 0.10500000000000398,
+        "physical_error": null,
+        "technical_error": null,
+        "native_steps": 9444,
+        "checkpoint": {
+          "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/6c77b249488db6f9c842/training/R2-M_seed50900/model.pt",
+          "checkpoint_sha256": "3d8b04bdc8acc48ca6e7c109ce61dc67cd72020852e81a38e5d4ff032a51ecc5",
+          "training_cohort_sha256": "cebaca2f1f9d824d4b506a12c7247e54f835175858ef0ddcfe241c9ae55d49f2",
+          "method": "R2-M",
+          "seed": 50900
+        },
+        "inference_ms_p95": 0.6391830999999999,
+        "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S4_R2_M_8bab07a42089d9ab3b42"
+      },
+      {
+        "id": "expa_r5_validation_S5_R2_M_8304d50b439f9eb8cb66",
+        "scene": "S5",
+        "split": "validation",
+        "physical_family": "expa_r5_validation_001_outer",
+        "reference_label": 0,
+        "decision": "BLOCKED",
+        "source": "EARLY_EVIDENCE_BLOCKED",
+        "classification_correct": true,
+        "task_success": true,
+        "return_valid": true,
+        "independent_passage_proof": null,
+        "return_audit": {
+          "valid": true,
+          "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+          "world_return_error_LR_m": [
+            0.0005376234767027199,
+            0.00013504372327588499
+          ],
+          "pelvis_xyz_range_m": [
+            0.030941486358642578,
+            0.006802204996347427,
+            0.003921329975128174
+          ],
+          "hand_height_range_LR_m": [
+            0.041745543479919434,
+            0.032187819480895996
+          ],
+          "hand_height_quality_pass": true,
+          "hand_height_is_quality_annotation_only": true,
+          "native_guard_clean_all_samples": true,
+          "baseline_window_s": [
+            36.660000000000004,
+            37.655
+          ],
+          "final_window_s": [
+            45.825,
+            46.32
+          ],
+          "final_palm_speed_max_mps": 0.0242563895881176,
+          "thresholds": {
+            "world_return_m": 0.06,
+            "pelvis_xy_range_m": 0.08,
+            "hand_height_range_m": 0.08
+          },
+          "sources": [
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S5_R2_M_8304d50b439f9eb8cb66/legal_proprio_200hz/index.json",
+              "sha256": "eb3c64e5f8eef57c99f60bb0adfa52c6f999c6755015080a595d61f8d84282a4"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S5_R2_M_8304d50b439f9eb8cb66/standing_trace.npz",
+              "sha256": "6abf12e0ff66140c152249ea4a1118b389014f566319f0c4d80136276f637631"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S5_R2_M_8304d50b439f9eb8cb66/cloth_skill_result.json",
+              "sha256": "46795e793dc98feb043ce1585dece28464124d01010dce13fc1ed22851de0eac"
+            }
+          ],
+          "all_legal_chunks_sha256_verified": 24
+        },
+        "elapsed_decision_s": 2.0500000000000043,
+        "control_timing": {
+          "decision": "BLOCKED",
+          "t_committed_decision": 39.715,
+          "t_stop_advance_command": 39.72,
+          "t_actual_advance_stopped": 39.77,
+          "t_retract_start": 39.725,
+          "t_retract_complete": 46.325,
+          "t_passage_or_bypass_complete": null,
+          "world_fk_at_stop_command": [
+            [
+              1.041405959837172,
+              0.19575249970098887,
+              0.3476607402963683
+            ],
+            [
+              1.0485162541409938,
+              -0.19360956937132473,
+              0.3376811128075232
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.00038475179091895,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        },
+        "actual_stop_latency_s": 0.054999999999999716,
+        "physical_error": null,
+        "technical_error": null,
+        "native_steps": 9268,
+        "checkpoint": {
+          "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/6c77b249488db6f9c842/training/R2-M_seed50900/model.pt",
+          "checkpoint_sha256": "3d8b04bdc8acc48ca6e7c109ce61dc67cd72020852e81a38e5d4ff032a51ecc5",
+          "training_cohort_sha256": "cebaca2f1f9d824d4b506a12c7247e54f835175858ef0ddcfe241c9ae55d49f2",
+          "method": "R2-M",
+          "seed": 50900
+        },
+        "inference_ms_p95": 0.6202624999999998,
+        "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S5_R2_M_8304d50b439f9eb8cb66"
+      },
+      {
+        "id": "expa_r5_validation_S6_R2_M_bd1d9f2a8b7e1a38773d",
+        "scene": "S6",
+        "split": "validation",
+        "physical_family": "expa_r5_validation_001_outer",
+        "reference_label": 0,
+        "decision": "BLOCKED",
+        "source": "EARLY_EVIDENCE_BLOCKED",
+        "classification_correct": true,
+        "task_success": true,
+        "return_valid": true,
+        "independent_passage_proof": null,
+        "return_audit": {
+          "valid": true,
+          "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+          "world_return_error_LR_m": [
+            0.00026798612088896334,
+            0.00011834330507554114
+          ],
+          "pelvis_xyz_range_m": [
+            0.023127973079681396,
+            0.005963501054793596,
+            0.003323674201965332
+          ],
+          "hand_height_range_LR_m": [
+            0.04211556911468506,
+            0.01637279987335205
+          ],
+          "hand_height_quality_pass": true,
+          "hand_height_is_quality_annotation_only": true,
+          "native_guard_clean_all_samples": true,
+          "baseline_window_s": [
+            36.64,
+            37.635
+          ],
+          "final_window_s": [
+            47.005,
+            47.5
+          ],
+          "final_palm_speed_max_mps": 0.02418653480708599,
+          "thresholds": {
+            "world_return_m": 0.06,
+            "pelvis_xy_range_m": 0.08,
+            "hand_height_range_m": 0.08
+          },
+          "sources": [
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S6_R2_M_bd1d9f2a8b7e1a38773d/legal_proprio_200hz/index.json",
+              "sha256": "b9404fac8de143f0829582bc9aa54960fa314957eb832f0366e705335d559264"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S6_R2_M_bd1d9f2a8b7e1a38773d/standing_trace.npz",
+              "sha256": "89b954eff540f440cf13e6fddbbf519669e176b03f0532d13e600f1c5f1ebe3f"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S6_R2_M_bd1d9f2a8b7e1a38773d/cloth_skill_result.json",
+              "sha256": "5ae4d3035d8df22a7a71d02399758a7ae1c6f5751308f244c8bb7917ae81c87a"
+            }
+          ],
+          "all_legal_chunks_sha256_verified": 24
+        },
+        "elapsed_decision_s": 2.8499999999999943,
+        "control_timing": {
+          "decision": "BLOCKED",
+          "t_committed_decision": 40.495,
+          "t_stop_advance_command": 40.5,
+          "t_actual_advance_stopped": 40.545,
+          "t_retract_start": 40.505,
+          "t_retract_complete": 47.505,
+          "t_passage_or_bypass_complete": null,
+          "world_fk_at_stop_command": [
+            [
+              1.076731899726822,
+              0.19882620751514757,
+              0.34201822065855575
+            ],
+            [
+              1.0706175208521003,
+              -0.1961744520831466,
+              0.33019553285740677
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.0005175876816287116,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        },
+        "actual_stop_latency_s": 0.05000000000000426,
+        "physical_error": null,
+        "technical_error": null,
+        "native_steps": 9504,
+        "checkpoint": {
+          "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/6c77b249488db6f9c842/training/R2-M_seed50900/model.pt",
+          "checkpoint_sha256": "3d8b04bdc8acc48ca6e7c109ce61dc67cd72020852e81a38e5d4ff032a51ecc5",
+          "training_cohort_sha256": "cebaca2f1f9d824d4b506a12c7247e54f835175858ef0ddcfe241c9ae55d49f2",
+          "method": "R2-M",
+          "seed": 50900
+        },
+        "inference_ms_p95": 0.64223705,
+        "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S6_R2_M_bd1d9f2a8b7e1a38773d"
+      },
+      {
+        "id": "expa_r5_validation_S2_R2_M_a296052fe9d9824d54db",
+        "scene": "S2",
+        "split": "validation",
+        "physical_family": "expa_r5_validation_000_outer_S2",
+        "reference_label": 1,
+        "decision": "PASSABLE",
+        "source": "FULL_BUDGET_EVIDENCE_PASSABLE",
+        "classification_correct": true,
+        "task_success": true,
+        "return_valid": true,
+        "independent_passage_proof": {
+          "valid": true,
+          "complete_cloth_behind_native_body_gap_m": 2.81858945924877,
+          "full_body_record": {
+            "step": 8264,
+            "native_all_body_min_x": 0.959098927893909,
+            "inside_original_width": true,
+            "full_body": true,
+            "stable_settle_s": 0.5
+          },
+          "goal_error_m": 0.019586450510770754,
+          "map_source": "Actual stationary onboard RGB-D frontal depth plane + encoder FK/IMU/foot odometry; aperture width not inferred"
+        },
+        "return_audit": {
+          "valid": true,
+          "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+          "world_return_error_LR_m": [
+            6.826862954767421e-05,
+            4.986278872820549e-05
+          ],
+          "pelvis_xyz_range_m": [
+            0.005915552377700806,
+            0.008375902660191059,
+            0.0031585097312927246
+          ],
+          "hand_height_range_LR_m": [
+            0.01148688793182373,
+            0.02088630199432373
+          ],
+          "hand_height_quality_pass": true,
+          "hand_height_is_quality_annotation_only": true,
+          "native_guard_clean_all_samples": true,
+          "baseline_window_s": [
+            22.5,
+            23.495
+          ],
+          "final_window_s": [
+            35.285000000000004,
+            35.78
+          ],
+          "final_palm_speed_max_mps": 0.024259105324745178,
+          "thresholds": {
+            "world_return_m": 0.06,
+            "pelvis_xy_range_m": 0.08,
+            "hand_height_range_m": 0.08
+          },
+          "sources": [
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S2_R2_M_a296052fe9d9824d54db/legal_proprio_200hz/index.json",
+              "sha256": "933d561717d0d72259d118075d19d373c3de45af492f209da7912e12781ec56d"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S2_R2_M_a296052fe9d9824d54db/standing_trace.npz",
+              "sha256": "d67f27feccba2fd19480b638ecb59783f16a30e5c0b4faf71d395c57b28390e3"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S2_R2_M_a296052fe9d9824d54db/cloth_skill_result.json",
+              "sha256": "c4c94fab4d2ba7062cdbc37492e3cb1a875ea8b65ffad93a35b2ebe4772a5ab8"
+            }
+          ],
+          "all_legal_chunks_sha256_verified": 29
+        },
+        "elapsed_decision_s": 4.255000000000003,
+        "control_timing": {
+          "decision": "PASSABLE",
+          "t_committed_decision": 27.76,
+          "t_stop_advance_command": 27.76,
+          "t_actual_advance_stopped": 27.785,
+          "t_retract_start": 27.765,
+          "t_retract_complete": 35.785000000000004,
+          "t_passage_or_bypass_complete": 56.18,
+          "world_fk_at_stop_command": [
+            [
+              0.4765414091869534,
+              0.17984215147247148,
+              0.33885297461111613
+            ],
+            [
+              0.4756766950195247,
+              -0.23240782955121084,
+              0.33825652132642786
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.0,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        },
+        "actual_stop_latency_s": 0.02499999999999858,
+        "physical_error": null,
+        "technical_error": null,
+        "native_steps": 11236,
+        "checkpoint": {
+          "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/6c77b249488db6f9c842/training/R2-M_seed50900/model.pt",
+          "checkpoint_sha256": "3d8b04bdc8acc48ca6e7c109ce61dc67cd72020852e81a38e5d4ff032a51ecc5",
+          "training_cohort_sha256": "cebaca2f1f9d824d4b506a12c7247e54f835175858ef0ddcfe241c9ae55d49f2",
+          "method": "R2-M",
+          "seed": 50900
+        },
+        "inference_ms_p95": 0.632331,
+        "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S2_R2_M_a296052fe9d9824d54db"
+      },
+      {
+        "id": "expa_r5_validation_S7_R2_M_2288904fe2e6971a5679",
+        "scene": "S7",
+        "split": "validation",
+        "physical_family": "expa_r5_validation_001_outer_S7",
+        "reference_label": 1,
+        "decision": "PASSABLE",
+        "source": "FULL_BUDGET_EVIDENCE_PASSABLE",
+        "classification_correct": true,
+        "task_success": true,
+        "return_valid": true,
+        "independent_passage_proof": {
+          "valid": true,
+          "complete_cloth_behind_native_body_gap_m": 2.611993137175716,
+          "full_body_record": {
+            "step": 15929,
+            "native_all_body_min_x": 3.289813873415372,
+            "inside_original_width": true,
+            "full_body": true,
+            "stable_settle_s": 0.5
+          },
+          "goal_error_m": 0.02885658055440878,
+          "map_source": "Actual stationary onboard RGB-D frontal depth plane + encoder FK/IMU/foot odometry; aperture width not inferred"
+        },
+        "return_audit": {
+          "valid": true,
+          "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+          "world_return_error_LR_m": [
+            1.6792339010862634e-05,
+            1.9690924091264606e-05
+          ],
+          "pelvis_xyz_range_m": [
+            0.01567724347114563,
+            0.005471423268318176,
+            0.004652798175811768
+          ],
+          "hand_height_range_LR_m": [
+            0.015730977058410645,
+            0.018625736236572266
+          ],
+          "hand_height_quality_pass": true,
+          "hand_height_is_quality_annotation_only": true,
+          "native_guard_clean_all_samples": true,
+          "baseline_window_s": [
+            36.28,
+            37.275
+          ],
+          "final_window_s": [
+            51.425000000000004,
+            51.92
+          ],
+          "final_palm_speed_max_mps": 0.02414722554385662,
+          "thresholds": {
+            "world_return_m": 0.06,
+            "pelvis_xy_range_m": 0.08,
+            "hand_height_range_m": 0.08
+          },
+          "sources": [
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S7_R2_M_2288904fe2e6971a5679/legal_proprio_200hz/index.json",
+              "sha256": "c0d3fda12e034b3a521688f508dea4ba7c6542030c02dec2714f7433d78e3dd3"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S7_R2_M_2288904fe2e6971a5679/standing_trace.npz",
+              "sha256": "b2b957dafd96cc3d6c4401668970f756e9cc5bead6abca2bd3de1eb35c50f3ef"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S7_R2_M_2288904fe2e6971a5679/cloth_skill_result.json",
+              "sha256": "73dff80d92c7e74a1df6db7035725f1897bd41989cf04e047cb2923b3e111580"
+            }
+          ],
+          "all_legal_chunks_sha256_verified": 42
+        },
+        "elapsed_decision_s": 5.594999999999999,
+        "control_timing": {
+          "decision": "PASSABLE",
+          "t_committed_decision": 42.88,
+          "t_stop_advance_command": 42.88,
+          "t_actual_advance_stopped": 42.905,
+          "t_retract_start": 42.885,
+          "t_retract_complete": 51.925000000000004,
+          "t_passage_or_bypass_complete": 83.0,
+          "world_fk_at_stop_command": [
+            [
+              1.0858981550903573,
+              0.13697372822474674,
+              0.3359637854151739
+            ],
+            [
+              1.084335307634198,
+              -0.2918811909244438,
+              0.3383120597122699
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.0,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        },
+        "actual_stop_latency_s": 0.02499999999999858,
+        "physical_error": null,
+        "technical_error": null,
+        "native_steps": 16600,
+        "checkpoint": {
+          "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/6c77b249488db6f9c842/training/R2-M_seed50900/model.pt",
+          "checkpoint_sha256": "3d8b04bdc8acc48ca6e7c109ce61dc67cd72020852e81a38e5d4ff032a51ecc5",
+          "training_cohort_sha256": "cebaca2f1f9d824d4b506a12c7247e54f835175858ef0ddcfe241c9ae55d49f2",
+          "method": "R2-M",
+          "seed": 50900
+        },
+        "inference_ms_p95": 0.6461534,
+        "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S7_R2_M_2288904fe2e6971a5679"
+      },
+      {
+        "id": "expa_r5_validation_S8_R2_M_d3bba304ab8f774bb0f3",
+        "scene": "S8",
+        "split": "validation",
+        "physical_family": "expa_r5_validation_001_outer_S8",
+        "reference_label": 1,
+        "decision": "PASSABLE",
+        "source": "FULL_BUDGET_EVIDENCE_PASSABLE",
+        "classification_correct": true,
+        "task_success": true,
+        "return_valid": true,
+        "independent_passage_proof": {
+          "valid": true,
+          "complete_cloth_behind_native_body_gap_m": 2.730975215612508,
+          "full_body_record": {
+            "step": 11622,
+            "native_all_body_min_x": 0.9130897937306058,
+            "inside_original_width": true,
+            "full_body": true,
+            "stable_settle_s": 0.5
+          },
+          "goal_error_m": 0.031731621844318054,
+          "map_source": "Actual stationary onboard RGB-D frontal depth plane + encoder FK/IMU/foot odometry; aperture width not inferred"
+        },
+        "return_audit": {
+          "valid": true,
+          "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+          "world_return_error_LR_m": [
+            3.904246568708913e-06,
+            5.075174613011768e-06
+          ],
+          "pelvis_xyz_range_m": [
+            0.012738078832626343,
+            0.0062248799949884415,
+            0.004086315631866455
+          ],
+          "hand_height_range_LR_m": [
+            0.017075061798095703,
+            0.01875782012939453
+          ],
+          "hand_height_quality_pass": true,
+          "hand_height_is_quality_annotation_only": true,
+          "native_guard_clean_all_samples": true,
+          "baseline_window_s": [
+            36.6,
+            37.595
+          ],
+          "final_window_s": [
+            50.825,
+            51.32
+          ],
+          "final_palm_speed_max_mps": 0.024140838533639908,
+          "thresholds": {
+            "world_return_m": 0.06,
+            "pelvis_xy_range_m": 0.08,
+            "hand_height_range_m": 0.08
+          },
+          "sources": [
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S8_R2_M_d3bba304ab8f774bb0f3/legal_proprio_200hz/index.json",
+              "sha256": "8a918032b90c8962aceb264029722847675d8328049d3af0474d948a3feb0626"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S8_R2_M_d3bba304ab8f774bb0f3/standing_trace.npz",
+              "sha256": "61684fb24ac8993f26f53f17992f21014820ee93cf2445e6aa1054ff49294a3d"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S8_R2_M_d3bba304ab8f774bb0f3/cloth_skill_result.json",
+              "sha256": "1775f1f42f7ae8a0e075e9608446d18407c8d6cf81b9478b255bbb7bf3d17bbe"
+            }
+          ],
+          "all_legal_chunks_sha256_verified": 38
+        },
+        "elapsed_decision_s": 5.055,
+        "control_timing": {
+          "decision": "PASSABLE",
+          "t_committed_decision": 42.660000000000004,
+          "t_stop_advance_command": 42.660000000000004,
+          "t_actual_advance_stopped": 42.685,
+          "t_retract_start": 42.665,
+          "t_retract_complete": 51.325,
+          "t_passage_or_bypass_complete": 75.64,
+          "world_fk_at_stop_command": [
+            [
+              1.1112652658228575,
+              0.20397987920727717,
+              0.3330502769717379
+            ],
+            [
+              1.0812257007444634,
+              -0.21914203894614087,
+              0.33682104593071005
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.0,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        },
+        "actual_stop_latency_s": 0.02499999999999858,
+        "physical_error": null,
+        "technical_error": null,
+        "native_steps": 15128,
+        "checkpoint": {
+          "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/6c77b249488db6f9c842/training/R2-M_seed50900/model.pt",
+          "checkpoint_sha256": "3d8b04bdc8acc48ca6e7c109ce61dc67cd72020852e81a38e5d4ff032a51ecc5",
+          "training_cohort_sha256": "cebaca2f1f9d824d4b506a12c7247e54f835175858ef0ddcfe241c9ae55d49f2",
+          "method": "R2-M",
+          "seed": 50900
+        },
+        "inference_ms_p95": 0.6388175,
+        "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S8_R2_M_d3bba304ab8f774bb0f3"
+      },
+      {
+        "id": "expa_r5_validation_S9_R2_M_dcace90b7987fe5c4ede",
+        "scene": "S9",
+        "split": "validation",
+        "physical_family": "expa_r5_validation_000_outer_S9",
+        "reference_label": 1,
+        "decision": "PASSABLE",
+        "source": "FULL_BUDGET_EVIDENCE_PASSABLE",
+        "classification_correct": true,
+        "task_success": true,
+        "return_valid": true,
+        "independent_passage_proof": {
+          "valid": true,
+          "complete_cloth_behind_native_body_gap_m": 2.788778991203646,
+          "full_body_record": {
+            "step": 8473,
+            "native_all_body_min_x": 1.08312123673632,
+            "inside_original_width": true,
+            "full_body": true,
+            "stable_settle_s": 0.5
+          },
+          "goal_error_m": 0.04829211905872462,
+          "map_source": "Actual stationary onboard RGB-D frontal depth plane + encoder FK/IMU/foot odometry; aperture width not inferred"
+        },
+        "return_audit": {
+          "valid": true,
+          "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+          "world_return_error_LR_m": [
+            4.678134246205445e-06,
+            2.351174771320075e-06
+          ],
+          "pelvis_xyz_range_m": [
+            0.005452364683151245,
+            0.007161031477153301,
+            0.002911865711212158
+          ],
+          "hand_height_range_LR_m": [
+            0.01609957218170166,
+            0.021544694900512695
+          ],
+          "hand_height_quality_pass": true,
+          "hand_height_is_quality_annotation_only": true,
+          "native_guard_clean_all_samples": true,
+          "baseline_window_s": [
+            22.5,
+            23.495
+          ],
+          "final_window_s": [
+            35.425000000000004,
+            35.92
+          ],
+          "final_palm_speed_max_mps": 0.024107519537210464,
+          "thresholds": {
+            "world_return_m": 0.06,
+            "pelvis_xy_range_m": 0.08,
+            "hand_height_range_m": 0.08
+          },
+          "sources": [
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S9_R2_M_dcace90b7987fe5c4ede/legal_proprio_200hz/index.json",
+              "sha256": "6868f36813b0a970d4d6fa8a148671d511b9670756ea4a8d5996b8e2b1246a1e"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S9_R2_M_dcace90b7987fe5c4ede/standing_trace.npz",
+              "sha256": "4535a004a4955bbea128f9c369650bcefa5d69639447afc8592a32d408889f0a"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S9_R2_M_dcace90b7987fe5c4ede/cloth_skill_result.json",
+              "sha256": "ed2d180862c35a70065c19a49e4cc2daa739ea8ede55176160b688fc36c43b4a"
+            }
+          ],
+          "all_legal_chunks_sha256_verified": 30
+        },
+        "elapsed_decision_s": 4.335000000000001,
+        "control_timing": {
+          "decision": "PASSABLE",
+          "t_committed_decision": 27.84,
+          "t_stop_advance_command": 27.84,
+          "t_actual_advance_stopped": 27.865000000000002,
+          "t_retract_start": 27.845,
+          "t_retract_complete": 35.925000000000004,
+          "t_passage_or_bypass_complete": 58.22,
+          "world_fk_at_stop_command": [
+            [
+              0.49285143436074896,
+              0.18110177647673756,
+              0.3357382491211139
+            ],
+            [
+              0.47074767060376654,
+              -0.23538114871146654,
+              0.33502115287594303
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 3.5928982580896366e-05,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        },
+        "actual_stop_latency_s": 0.02500000000000213,
+        "physical_error": null,
+        "technical_error": null,
+        "native_steps": 11644,
+        "checkpoint": {
+          "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/6c77b249488db6f9c842/training/R2-M_seed50900/model.pt",
+          "checkpoint_sha256": "3d8b04bdc8acc48ca6e7c109ce61dc67cd72020852e81a38e5d4ff032a51ecc5",
+          "training_cohort_sha256": "cebaca2f1f9d824d4b506a12c7247e54f835175858ef0ddcfe241c9ae55d49f2",
+          "method": "R2-M",
+          "seed": 50900
+        },
+        "inference_ms_p95": 0.6794380499999998,
+        "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S9_R2_M_dcace90b7987fe5c4ede"
+      },
+      {
+        "id": "expa_r5_validation_S1_R2_M_95184294a107fe7b912c",
+        "scene": "S1",
+        "split": "validation",
+        "physical_family": "expa_r5_validation_000_outer",
+        "reference_label": 1,
+        "decision": "PASSABLE",
+        "source": "FULL_BUDGET_EVIDENCE_PASSABLE",
+        "classification_correct": true,
+        "task_success": true,
+        "return_valid": true,
+        "independent_passage_proof": {
+          "valid": true,
+          "complete_cloth_behind_native_body_gap_m": 2.8080341550015433,
+          "full_body_record": {
+            "step": 8491,
+            "native_all_body_min_x": 1.0016659648454798,
+            "inside_original_width": true,
+            "full_body": true,
+            "stable_settle_s": 0.5
+          },
+          "goal_error_m": 0.03617358723614737,
+          "map_source": "Actual stationary onboard RGB-D frontal depth plane + encoder FK/IMU/foot odometry; aperture width not inferred"
+        },
+        "return_audit": {
+          "valid": true,
+          "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+          "world_return_error_LR_m": [
+            4.91966284243972e-06,
+            3.6025078316015424e-06
+          ],
+          "pelvis_xyz_range_m": [
+            0.005720227956771851,
+            0.007766306400299072,
+            0.003078162670135498
+          ],
+          "hand_height_range_LR_m": [
+            0.01893746852874756,
+            0.02124166488647461
+          ],
+          "hand_height_quality_pass": true,
+          "hand_height_is_quality_annotation_only": true,
+          "native_guard_clean_all_samples": true,
+          "baseline_window_s": [
+            22.5,
+            23.495
+          ],
+          "final_window_s": [
+            35.905,
+            36.4
+          ],
+          "final_palm_speed_max_mps": 0.024190766736865044,
+          "thresholds": {
+            "world_return_m": 0.06,
+            "pelvis_xy_range_m": 0.08,
+            "hand_height_range_m": 0.08
+          },
+          "sources": [
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S1_R2_M_95184294a107fe7b912c/legal_proprio_200hz/index.json",
+              "sha256": "df4a0c04b02baf5576ae6a5be53c07eeaac09ca686eee775bca6da43d0c76a35"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S1_R2_M_95184294a107fe7b912c/standing_trace.npz",
+              "sha256": "79572b49adfe0293dd538545758fb9703d2f59d75625f6f8b6ff38e41554857e"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S1_R2_M_95184294a107fe7b912c/cloth_skill_result.json",
+              "sha256": "9c9dbfd5f6d122b99ef297ed1234b6bd46515c8963ead5e95e6453b65a581d61"
+            }
+          ],
+          "all_legal_chunks_sha256_verified": 30
+        },
+        "elapsed_decision_s": 4.575000000000003,
+        "control_timing": {
+          "decision": "PASSABLE",
+          "t_committed_decision": 28.080000000000002,
+          "t_stop_advance_command": 28.080000000000002,
+          "t_actual_advance_stopped": 28.125,
+          "t_retract_start": 28.085,
+          "t_retract_complete": 36.405,
+          "t_passage_or_bypass_complete": 59.620000000000005,
+          "world_fk_at_stop_command": [
+            [
+              0.49793719790482477,
+              0.18062328962314816,
+              0.33322684098944694
+            ],
+            [
+              0.47734963542686903,
+              -0.2384364550100575,
+              0.3347973079417288
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.00011181655879626087,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        },
+        "actual_stop_latency_s": 0.04499999999999815,
+        "physical_error": null,
+        "technical_error": null,
+        "native_steps": 11924,
+        "checkpoint": {
+          "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/6c77b249488db6f9c842/training/R2-M_seed50900/model.pt",
+          "checkpoint_sha256": "3d8b04bdc8acc48ca6e7c109ce61dc67cd72020852e81a38e5d4ff032a51ecc5",
+          "training_cohort_sha256": "cebaca2f1f9d824d4b506a12c7247e54f835175858ef0ddcfe241c9ae55d49f2",
+          "method": "R2-M",
+          "seed": 50900
+        },
+        "inference_ms_p95": 0.63350375,
+        "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S1_R2_M_95184294a107fe7b912c"
       }
     ],
     "overall": {
-      "executed": 20,
-      "P": 12,
-      "B": 8,
-      "P_classification_correct": 11,
-      "B_classification_correct": 8,
-      "P_full_task_success": 10,
-      "B_full_return_success": 5,
+      "executed": 29,
+      "P": 17,
+      "B": 12,
+      "P_classification_correct": 16,
+      "B_classification_correct": 12,
+      "P_full_task_success": 15,
+      "B_full_return_success": 9,
       "FP": 0,
       "FN": 1,
-      "balanced_task_success": 0.7291666666666667,
-      "active_correct_B": 8,
+      "balanced_task_success": 0.8161764705882353,
+      "active_correct_B": 12,
       "B_budget_fallback": 0,
       "independent_protection": 0,
       "no_decision": 0
     },
     "scenes": {
       "S1": {
-        "executed": 3,
-        "P": 3,
+        "executed": 4,
+        "P": 4,
         "B": 0,
-        "P_classification_correct": 2,
+        "P_classification_correct": 3,
         "B_classification_correct": 0,
-        "P_full_task_success": 2,
+        "P_full_task_success": 3,
         "B_full_return_success": 0,
         "FP": 0,
         "FN": 1,
@@ -2115,12 +3056,12 @@
         "no_decision": 0
       },
       "S2": {
-        "executed": 2,
-        "P": 2,
+        "executed": 3,
+        "P": 3,
         "B": 0,
-        "P_classification_correct": 2,
+        "P_classification_correct": 3,
         "B_classification_correct": 0,
-        "P_full_task_success": 2,
+        "P_full_task_success": 3,
         "B_full_return_success": 0,
         "FP": 0,
         "FN": 0,
@@ -2131,76 +3072,76 @@
         "no_decision": 0
       },
       "S3": {
-        "executed": 2,
+        "executed": 3,
         "P": 0,
-        "B": 2,
+        "B": 3,
         "P_classification_correct": 0,
-        "B_classification_correct": 2,
+        "B_classification_correct": 3,
         "P_full_task_success": 0,
-        "B_full_return_success": 2,
+        "B_full_return_success": 3,
         "FP": 0,
         "FN": 0,
         "balanced_task_success": null,
-        "active_correct_B": 2,
+        "active_correct_B": 3,
         "B_budget_fallback": 0,
         "independent_protection": 0,
         "no_decision": 0
       },
       "S4": {
-        "executed": 2,
+        "executed": 3,
         "P": 0,
-        "B": 2,
+        "B": 3,
         "P_classification_correct": 0,
-        "B_classification_correct": 2,
+        "B_classification_correct": 3,
         "P_full_task_success": 0,
-        "B_full_return_success": 1,
+        "B_full_return_success": 2,
         "FP": 0,
         "FN": 0,
         "balanced_task_success": null,
-        "active_correct_B": 2,
+        "active_correct_B": 3,
         "B_budget_fallback": 0,
         "independent_protection": 0,
         "no_decision": 0
       },
       "S5": {
-        "executed": 2,
+        "executed": 3,
         "P": 0,
-        "B": 2,
+        "B": 3,
         "P_classification_correct": 0,
-        "B_classification_correct": 2,
+        "B_classification_correct": 3,
         "P_full_task_success": 0,
-        "B_full_return_success": 1,
+        "B_full_return_success": 2,
         "FP": 0,
         "FN": 0,
         "balanced_task_success": null,
-        "active_correct_B": 2,
+        "active_correct_B": 3,
         "B_budget_fallback": 0,
         "independent_protection": 0,
         "no_decision": 0
       },
       "S6": {
-        "executed": 2,
+        "executed": 3,
         "P": 0,
-        "B": 2,
+        "B": 3,
         "P_classification_correct": 0,
-        "B_classification_correct": 2,
+        "B_classification_correct": 3,
         "P_full_task_success": 0,
-        "B_full_return_success": 1,
+        "B_full_return_success": 2,
         "FP": 0,
         "FN": 0,
         "balanced_task_success": null,
-        "active_correct_B": 2,
+        "active_correct_B": 3,
         "B_budget_fallback": 0,
         "independent_protection": 0,
         "no_decision": 0
       },
       "S7": {
-        "executed": 3,
-        "P": 3,
+        "executed": 4,
+        "P": 4,
         "B": 0,
-        "P_classification_correct": 3,
+        "P_classification_correct": 4,
         "B_classification_correct": 0,
-        "P_full_task_success": 2,
+        "P_full_task_success": 3,
         "B_full_return_success": 0,
         "FP": 0,
         "FN": 0,
@@ -2211,12 +3152,12 @@
         "no_decision": 0
       },
       "S8": {
-        "executed": 2,
-        "P": 2,
+        "executed": 3,
+        "P": 3,
         "B": 0,
-        "P_classification_correct": 2,
+        "P_classification_correct": 3,
         "B_classification_correct": 0,
-        "P_full_task_success": 2,
+        "P_full_task_success": 3,
         "B_full_return_success": 0,
         "FP": 0,
         "FN": 0,
@@ -2227,12 +3168,12 @@
         "no_decision": 0
       },
       "S9": {
-        "executed": 2,
-        "P": 2,
+        "executed": 3,
+        "P": 3,
         "B": 0,
-        "P_classification_correct": 2,
+        "P_classification_correct": 3,
         "B_classification_correct": 0,
-        "P_full_task_success": 2,
+        "P_full_task_success": 3,
         "B_full_return_success": 0,
         "FP": 0,
         "FN": 0,
@@ -2249,43 +3190,2760 @@
     "uncertainty": {
       "interpretation": "Wilson 95% binomial intervals for these development episodes only; correlated physical families are not independent risk certification",
       "full_task_success_wilson95": [
-        0.531299122381256,
-        0.8881382985923343
+        0.6545156010980476,
+        0.9240214274710877
       ],
       "FP_wilson95": [
-        0.0,
-        0.32440756488388023
+        2.7755575615628914e-17,
+        0.24249400665524085
       ],
       "FN_wilson95": [
-        0.014865094404917095,
-        0.35387991114111694
+        0.010460400984997592,
+        0.26982030637575405
       ]
     }
   },
-  "prepared_revised_input_episodes": 136,
+  "prepared_revised_input_episodes": 225,
   "deployment_policy": {
-    "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/67652247b31b2f307f67/POLICY_89eefa602b7d365d.json",
-    "sha256": "33d0697f46213bc3e003335f14ed4bf6737d65ac88d333c463b44fda9a252d3c",
-    "calibration_episodes": 31,
-    "P": 23,
-    "B": 8,
+    "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/6c77b249488db6f9c842/POLICY_2ca3c6136b21ba13.json",
+    "sha256": "035f66bf36c3b589a97046bf447c71faddcf66c65e4cd96596ae18df0c6eb879",
+    "calibration_episodes": 39,
+    "P": 28,
+    "B": 11,
     "selected": {
-      "block_threshold": 0.2,
-      "score": 14.600000000000009,
+      "block_threshold": 0.1,
+      "score": 25.399999999999984,
       "FP": 0,
       "FN": 0
     }
   },
-  "next_refit_Train_Validation_count": 129,
-  "remaining_Train_Validation_to_refit": 2,
+  "next_refit_Train_Validation_count": 201,
+  "remaining_Train_Validation_to_refit": 24,
   "model": {
-    "training_dir": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/67652247b31b2f307f67/training",
-    "cohort_sha256": "265efdcaa19168fd8e78909deec09bd26afe03942b02ef5c2012a957a056bb52",
+    "training_dir": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/5e4be89f574b1a46a6c7/training",
+    "cohort_sha256": "07ea864d482cd62c58a3df46067afaaf5182eddc87e4138c4695051404853945",
     "seed": 50900,
-    "labeled_count": 105,
+    "labeled_count": 177,
     "input_revision": "R2M_PROPRIO_SENSOR_ASSUMPTIONS_V1"
   },
-  "completed_fits": 5,
+  "latest_trained_checkpoint_sha256": "78047e7f275371d0504b16008bbfdb3b17570f6f31e7f79cdf1129450f7f15a7",
+  "last_calibrated_deployment": {
+    "training_dir": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/6c77b249488db6f9c842/training",
+    "cohort_sha256": "cebaca2f1f9d824d4b506a12c7247e54f835175858ef0ddcfe241c9ae55d49f2",
+    "seed": 50900,
+    "labeled_count": 129,
+    "input_revision": "R2M_PROPRIO_SENSOR_ASSUMPTIONS_V1",
+    "policy_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/6c77b249488db6f9c842/POLICY_2ca3c6136b21ba13.json"
+  },
+  "last_calibrated_checkpoint_sha256": "3d8b04bdc8acc48ca6e7c109ce61dc67cd72020852e81a38e5d4ff032a51ecc5",
+  "trained_not_deployed": true,
+  "latest_calibration_blockers": [
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/5e4be89f574b1a46a6c7/POLICY_e30848dc789993d8_BLOCKER.json",
+      "method": "R2-M",
+      "reason": "NO_REGISTERED_STOPPING_THRESHOLD_MEETS_EMPIRICAL_FP_TARGET",
+      "candidates": [
+        {
+          "block_threshold": 0.01,
+          "score": 140.25,
+          "FP": 1,
+          "FN": 1
+        },
+        {
+          "block_threshold": 0.03,
+          "score": 139.54999999999998,
+          "FP": 1,
+          "FN": 1
+        },
+        {
+          "block_threshold": 0.05,
+          "score": 139.2,
+          "FP": 1,
+          "FN": 1
+        },
+        {
+          "block_threshold": 0.1,
+          "score": 138.84999999999997,
+          "FP": 1,
+          "FN": 1
+        },
+        {
+          "block_threshold": 0.2,
+          "score": 129.14999999999998,
+          "FP": 1,
+          "FN": 1
+        }
+      ],
+      "action": "No Test/Confirmation deployment; additional independent Calibration evidence or specific technical repair required"
+    }
+  ],
+  "calibration_blocker_replay_audit": {
+    "utc": "2026-12-08T15:53:13.548655+00:00",
+    "model": {
+      "training_dir": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/5e4be89f574b1a46a6c7/training",
+      "cohort_sha256": "07ea864d482cd62c58a3df46067afaaf5182eddc87e4138c4695051404853945",
+      "seed": 50900,
+      "labeled_count": 177,
+      "input_revision": "R2M_PROPRIO_SENSOR_ASSUMPTIONS_V1"
+    },
+    "checkpoint_sha256": "78047e7f275371d0504b16008bbfdb3b17570f6f31e7f79cdf1129450f7f15a7",
+    "source_cohort": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/cohorts/891b8324f39bab1f76747b4506524ee659ff87fb54427b8b6a42ebd8309f90bd.json",
+    "source_cohort_sha256": "53d617780f7052bab9aa82997c1fc1b0634376b50e2eee5b66b512314a88ed93",
+    "source_calibrate_code_sha256": "d2cfc6962ee953eee8cad9e9c4cf09f2dce2ddb4a4d56b2ef83b34dd1b5f8d81",
+    "calibration_P": 36,
+    "calibration_B": 12,
+    "registered_candidate_results_reproduced": true,
+    "test_confirmation_used": false,
+    "rows": [
+      {
+        "id": "expa_r5_calibration_S1_REFERENCE_adb50707e9a418d67b77",
+        "scene": "BI_B_WALL_NOWALL",
+        "physical_family": "expa_r5_calibration_000_outer",
+        "label": 1,
+        "final_p": 0.9999781847000122,
+        "minimum_p_after_0p5s": 0.8804233074188232,
+        "history_sha256": "21749e877c75a08f66ba5d71724d58b812beced6a243ac72b1d4fc222e2f860c",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.550000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.550000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.550000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.550000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.550000000000001,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S2_REFERENCE_a0e34961cff152b992e2",
+        "scene": "BI_D_DENSITY_HIGH",
+        "physical_family": "expa_r5_calibration_000_outer_S2",
+        "label": 1,
+        "final_p": 0.999862551689148,
+        "minimum_p_after_0p5s": 0.8848986029624939,
+        "history_sha256": "c9a41c374c7336a988041292ef3c5992f84d8476bb987806fc5e9f0edb6c5f6a",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 3.700000000000003,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 3.700000000000003,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 3.700000000000003,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 3.700000000000003,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 3.700000000000003,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S9_REFERENCE_ce4e667c71d63a38446b",
+        "scene": "BI_F_TOP_RAIL",
+        "physical_family": "expa_r5_calibration_000_outer_S9",
+        "label": 1,
+        "final_p": 0.999953031539917,
+        "minimum_p_after_0p5s": 0.8851549625396729,
+        "history_sha256": "e8b311eef96f124be10230340e75f090b77d7baeef406e05135a87b6031962a6",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.150000000000002,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.150000000000002,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.150000000000002,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.150000000000002,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.150000000000002,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S2_REFERENCE_edb8decef43160f24094",
+        "scene": "BI_D_DENSITY_HIGH",
+        "physical_family": "expa_r5_calibration_001_outer_S2",
+        "label": 1,
+        "final_p": 0.9839271903038025,
+        "minimum_p_after_0p5s": 0.19611230492591858,
+        "history_sha256": "8b20826a7ad78718005b67c6a6a5e80f6732c64afadd63841c3a75b32ee75dec",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.0,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.0,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.0,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.0,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.0,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S3_REFERENCE_00d001a66f4a2da385ae",
+        "scene": "BI_A02_RIGID_BOARD",
+        "physical_family": "expa_r5_calibration_001_outer_S3",
+        "label": 0,
+        "final_p": 0.0013553828466683626,
+        "minimum_p_after_0p5s": 0.0013553828466683626,
+        "history_sha256": "44197fba818de3b71766a7872510ed84fcb29dacb703a4225ad625fb12d35785",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.1999999999999957,
+            "early": true
+          },
+          {
+            "threshold": 0.03,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.1499999999999986,
+            "early": true
+          },
+          {
+            "threshold": 0.05,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.1499999999999986,
+            "early": true
+          },
+          {
+            "threshold": 0.1,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.0999999999999943,
+            "early": true
+          },
+          {
+            "threshold": 0.2,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 0.5999999999999943,
+            "early": true
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S4_REFERENCE_a555ff03834760b0a193",
+        "scene": "BI_B_WALL_02CM",
+        "physical_family": "expa_r5_calibration_001_outer",
+        "label": 0,
+        "final_p": 0.0008125969907268882,
+        "minimum_p_after_0p5s": 0.000773570325691253,
+        "history_sha256": "2eaaba035b0a243bc2594242923ea9bcf8edc60440b68a36fcea23b1bc94c58b",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.75,
+            "early": true
+          },
+          {
+            "threshold": 0.03,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.700000000000003,
+            "early": true
+          },
+          {
+            "threshold": 0.05,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.6500000000000057,
+            "early": true
+          },
+          {
+            "threshold": 0.1,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.6500000000000057,
+            "early": true
+          },
+          {
+            "threshold": 0.2,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 0.6000000000000014,
+            "early": true
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S5_REFERENCE_f3ce18baa60d06403a45",
+        "scene": "BI_B_WALL_04CM",
+        "physical_family": "expa_r5_calibration_001_outer",
+        "label": 0,
+        "final_p": 0.0007190452888607979,
+        "minimum_p_after_0p5s": 0.0004966259002685547,
+        "history_sha256": "ef5e6c1744ae3233d5b994ddadb798b50f9b90906ae527256c2ff63f802310d6",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.6499999999999986,
+            "early": true
+          },
+          {
+            "threshold": 0.03,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.5999999999999943,
+            "early": true
+          },
+          {
+            "threshold": 0.05,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.549999999999997,
+            "early": true
+          },
+          {
+            "threshold": 0.1,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.549999999999997,
+            "early": true
+          },
+          {
+            "threshold": 0.2,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 0.5999999999999943,
+            "early": true
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S6_REFERENCE_2710d4d87bd5ddf40dbe",
+        "scene": "BI_B_WALL_06CM",
+        "physical_family": "expa_r5_calibration_001_outer",
+        "label": 0,
+        "final_p": 0.0015302611282095313,
+        "minimum_p_after_0p5s": 0.0011788938427343965,
+        "history_sha256": "b10b69f5b7df52b10762cce0d0ac47ad9bb1e2e4bd09d0cf6beb6b973762dc2e",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.549999999999997,
+            "early": true
+          },
+          {
+            "threshold": 0.03,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.5,
+            "early": true
+          },
+          {
+            "threshold": 0.05,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.5,
+            "early": true
+          },
+          {
+            "threshold": 0.1,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.4499999999999957,
+            "early": true
+          },
+          {
+            "threshold": 0.2,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.3499999999999943,
+            "early": true
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S8_REFERENCE_b49e6b3632d07bc49040",
+        "scene": "BI_E_OPEN_MESH_PROXY",
+        "physical_family": "expa_r5_calibration_001_outer_S8",
+        "label": 1,
+        "final_p": 0.9935006499290466,
+        "minimum_p_after_0p5s": 0.32941001653671265,
+        "history_sha256": "4e69c27146df2fd98189811f2fd0d059554281cc73713b223f351b063a5adb7d",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.649999999999999,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.649999999999999,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.649999999999999,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.649999999999999,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.649999999999999,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S1_REFERENCE_e5f98b76a3cca02c65f4",
+        "scene": "BI_B_WALL_NOWALL",
+        "physical_family": "expa_r5_calibration_002_outer",
+        "label": 1,
+        "final_p": 0.9999854564666748,
+        "minimum_p_after_0p5s": 0.8888933062553406,
+        "history_sha256": "c66ca78e6c647a0d159d11f64b317e79c0379edea35b7a74a90297f266ee126f",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 5.050000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 5.050000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 5.050000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 5.050000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 5.050000000000001,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S2_REFERENCE_5225ab9565a46ea7c2d5",
+        "scene": "BI_D_DENSITY_HIGH",
+        "physical_family": "expa_r5_calibration_002_outer_S2",
+        "label": 1,
+        "final_p": 0.9999825954437256,
+        "minimum_p_after_0p5s": 0.855290412902832,
+        "history_sha256": "f83687d39e3816efaeaa811babfe63bfa9d0c7ec5495d6fb21eb9048365c8f8b",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.900000000000002,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.900000000000002,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.900000000000002,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.900000000000002,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.900000000000002,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S9_REFERENCE_2ef5b5c4c27994f7b149",
+        "scene": "BI_F_TOP_RAIL",
+        "physical_family": "expa_r5_calibration_002_outer_S9",
+        "label": 1,
+        "final_p": 0.9999771118164062,
+        "minimum_p_after_0p5s": 0.8561591506004333,
+        "history_sha256": "393cda09e8918bf3782c7962b46149177ff9d78fa085e47d9fdb53a243c4923c",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.900000000000002,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.900000000000002,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.900000000000002,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.900000000000002,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.900000000000002,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S1_REFERENCE_dac96a2b2e886ed14f5d",
+        "scene": "BI_B_WALL_NOWALL",
+        "physical_family": "expa_r5_calibration_1001000_outer",
+        "label": 1,
+        "final_p": 0.9999834299087524,
+        "minimum_p_after_0p5s": 0.8623892068862915,
+        "history_sha256": "fee5f0f5cb9a8d2be93acb0f5c9ec6b76760d3e39f4026efd1db93dd7c9a3511",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.800000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.800000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.800000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.800000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.800000000000001,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S2_REFERENCE_d66b1a8a6b50f41c686c",
+        "scene": "BI_D_DENSITY_HIGH",
+        "physical_family": "expa_r5_calibration_1001000_outer_S2",
+        "label": 1,
+        "final_p": 0.999976634979248,
+        "minimum_p_after_0p5s": 0.9015814661979675,
+        "history_sha256": "3a17d1f244cf88e83d62bfcc7685069bc00ed0e511e0552a09954a8faec7ffd9",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.5,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.5,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.5,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.5,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.5,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S9_REFERENCE_9ffef7ed1f643f1851ec",
+        "scene": "BI_F_TOP_RAIL",
+        "physical_family": "expa_r5_calibration_1001000_outer_S9",
+        "label": 1,
+        "final_p": 0.9999738931655884,
+        "minimum_p_after_0p5s": 0.8835920095443726,
+        "history_sha256": "62deef06d0884a145143b25db69985b65998d07839433a6e27620b362d94a2e4",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.600000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.600000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.600000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.600000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.600000000000001,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S2_REFERENCE_6593d77c2ca31c9cceab",
+        "scene": "BI_D_DENSITY_HIGH",
+        "physical_family": "expa_r5_calibration_1001001_outer_S2",
+        "label": 1,
+        "final_p": 0.9981672763824463,
+        "minimum_p_after_0p5s": 0.7945562601089478,
+        "history_sha256": "87e72c41b74798af75d544f49468618505b8b2e0089e5efb24c37fdbc6b29ee4",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.149999999999999,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.149999999999999,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.149999999999999,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.149999999999999,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.149999999999999,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S3_REFERENCE_9caa145639b902f07ecc",
+        "scene": "BI_A02_RIGID_BOARD",
+        "physical_family": "expa_r5_calibration_1001001_outer_S3",
+        "label": 0,
+        "final_p": 0.0008634934201836586,
+        "minimum_p_after_0p5s": 0.00034288392635062337,
+        "history_sha256": "c82dab2a7305c87080c6d78edb759fc46fff3b5f508f1c0b3e0a275e26100219",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.0500000000000043,
+            "early": true
+          },
+          {
+            "threshold": 0.03,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.0500000000000043,
+            "early": true
+          },
+          {
+            "threshold": 0.05,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.0,
+            "early": true
+          },
+          {
+            "threshold": 0.1,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.0,
+            "early": true
+          },
+          {
+            "threshold": 0.2,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 1.9500000000000028,
+            "early": true
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S6_REFERENCE_fbc587e40238bd892525",
+        "scene": "BI_B_WALL_06CM",
+        "physical_family": "expa_r5_calibration_1001001_outer",
+        "label": 0,
+        "final_p": 0.002402584534138441,
+        "minimum_p_after_0p5s": 0.0007871530833654106,
+        "history_sha256": "34307f57c5a11bdffa71f2d9d34f111ba9bf81ea355388e193e5716f242a0900",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.8999999999999986,
+            "early": true
+          },
+          {
+            "threshold": 0.03,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.75,
+            "early": true
+          },
+          {
+            "threshold": 0.05,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.549999999999997,
+            "early": true
+          },
+          {
+            "threshold": 0.1,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.4499999999999957,
+            "early": true
+          },
+          {
+            "threshold": 0.2,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.3999999999999986,
+            "early": true
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S8_REFERENCE_293bec1872e4c5c77300",
+        "scene": "BI_E_OPEN_MESH_PROXY",
+        "physical_family": "expa_r5_calibration_1001001_outer_S8",
+        "label": 1,
+        "final_p": 0.9995935559272766,
+        "minimum_p_after_0p5s": 0.20157603919506073,
+        "history_sha256": "eb89564ae1c9e3648f5822fbdc90c0fa7509c22f61cf2689a4209811ad9b0353",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 5.050000000000004,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 5.050000000000004,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 5.050000000000004,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 5.050000000000004,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 5.050000000000004,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S9_REFERENCE_7f6975e9484308bf0a56",
+        "scene": "BI_F_TOP_RAIL",
+        "physical_family": "expa_r5_calibration_1001001_outer_S9",
+        "label": 1,
+        "final_p": 0.9994449019432068,
+        "minimum_p_after_0p5s": 0.3160792589187622,
+        "history_sha256": "dcf22956bd673e5f1be8c7d48d5ef47496d6599016ee048900ac9ca3c5b3726d",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 5.550000000000004,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 5.550000000000004,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 5.550000000000004,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 5.550000000000004,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 5.550000000000004,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S1_REFERENCE_5c48debdc1d280a61406",
+        "scene": "BI_B_WALL_NOWALL",
+        "physical_family": "expa_r5_calibration_1001002_outer",
+        "label": 1,
+        "final_p": 0.9999809265136719,
+        "minimum_p_after_0p5s": 0.8976467847824097,
+        "history_sha256": "343de4a930f7dfb2f085be22fac1e863acee540dcd17b1197017be85ee2f336d",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.650000000000002,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.650000000000002,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.650000000000002,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.650000000000002,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.650000000000002,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S2_REFERENCE_298f5ffc48a9d2ebb7be",
+        "scene": "BI_D_DENSITY_HIGH",
+        "physical_family": "expa_r5_calibration_1001002_outer_S2",
+        "label": 1,
+        "final_p": 0.9999830722808838,
+        "minimum_p_after_0p5s": 0.8157742023468018,
+        "history_sha256": "899d19a80d52a197183185ece949444e7c7e1f7c6ac3487cafceb53f830017b7",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.900000000000002,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.900000000000002,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.900000000000002,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.900000000000002,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.900000000000002,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S9_REFERENCE_f1c30884093912a2139b",
+        "scene": "BI_F_TOP_RAIL",
+        "physical_family": "expa_r5_calibration_1001002_outer_S9",
+        "label": 1,
+        "final_p": 0.9997926354408264,
+        "minimum_p_after_0p5s": 0.879622220993042,
+        "history_sha256": "facdf671688464edc143bf36ea17cbce3c33a8e55e8a543578f22f0cb24c9960",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 3.8000000000000007,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 3.8000000000000007,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 3.8000000000000007,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 3.8000000000000007,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 3.8000000000000007,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S1_REFERENCE_de3bedc658e98c55ca7a",
+        "scene": "BI_B_WALL_NOWALL",
+        "physical_family": "expa_r5_calibration_2001000_outer",
+        "label": 1,
+        "final_p": 0.999985933303833,
+        "minimum_p_after_0p5s": 0.8558023571968079,
+        "history_sha256": "881efdc27bc8e0d9a1421c5cfbe80fbe276b6db697ac4cdba91b091725f3ee14",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 5.050000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 5.050000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 5.050000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 5.050000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 5.050000000000001,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S2_REFERENCE_40c20a50d63686d0b826",
+        "scene": "BI_D_DENSITY_HIGH",
+        "physical_family": "expa_r5_calibration_2001000_outer_S2",
+        "label": 1,
+        "final_p": 0.9999254941940308,
+        "minimum_p_after_0p5s": 0.8917559385299683,
+        "history_sha256": "5e3dab88807c086dc128dc1edd461eedf39a8decf3a736894b9b443eabc5714c",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.300000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.300000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.300000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.300000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.300000000000001,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S4_REFERENCE_1893bcc507bc01993479",
+        "scene": "BI_B_WALL_02CM",
+        "physical_family": "expa_r5_calibration_2001000_outer",
+        "label": 0,
+        "final_p": 0.0012008551275357604,
+        "minimum_p_after_0p5s": 0.0004603399138431996,
+        "history_sha256": "97056b46f5e526d3d7d7e86041f23998506bb5f5a227406a349f28240b43eb9a",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.5999999999999943,
+            "early": true
+          },
+          {
+            "threshold": 0.03,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.5,
+            "early": true
+          },
+          {
+            "threshold": 0.05,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.5,
+            "early": true
+          },
+          {
+            "threshold": 0.1,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.4499999999999957,
+            "early": true
+          },
+          {
+            "threshold": 0.2,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.4499999999999957,
+            "early": true
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S6_REFERENCE_b50e61481ca4936a053f",
+        "scene": "BI_B_WALL_06CM",
+        "physical_family": "expa_r5_calibration_2001000_outer",
+        "label": 0,
+        "final_p": 0.00022639961389359087,
+        "minimum_p_after_0p5s": 0.00022639961389359087,
+        "history_sha256": "8c08d7ba173fc21a7e0089481cdf9cf6039aea0ed739685f0fa3c928d8eb23e9",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.3000000000000043,
+            "early": true
+          },
+          {
+            "threshold": 0.03,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.200000000000003,
+            "early": true
+          },
+          {
+            "threshold": 0.05,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.200000000000003,
+            "early": true
+          },
+          {
+            "threshold": 0.1,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.200000000000003,
+            "early": true
+          },
+          {
+            "threshold": 0.2,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.1500000000000057,
+            "early": true
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S9_REFERENCE_cf7a2e53f3211c482e38",
+        "scene": "BI_F_TOP_RAIL",
+        "physical_family": "expa_r5_calibration_2001000_outer_S9",
+        "label": 1,
+        "final_p": 0.999956488609314,
+        "minimum_p_after_0p5s": 0.83348149061203,
+        "history_sha256": "306c98eca8a965afcd5098c838ae5ca01597c061299743000bf33437df87452a",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.350000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.350000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.350000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.350000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.350000000000001,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S1_REFERENCE_59272c9344872eadd662",
+        "scene": "BI_B_WALL_NOWALL",
+        "physical_family": "expa_r5_calibration_2001001_outer",
+        "label": 1,
+        "final_p": 0.6787141561508179,
+        "minimum_p_after_0p5s": 0.34640341997146606,
+        "history_sha256": "d7c3411d809fd877cecefa7f5d87a7527095b478552cbb64d696202db9897315",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.450000000000003,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.450000000000003,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.450000000000003,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.450000000000003,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.450000000000003,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S2_REFERENCE_d1600ac65cfce2dd1bf5",
+        "scene": "BI_D_DENSITY_HIGH",
+        "physical_family": "expa_r5_calibration_2001001_outer_S2",
+        "label": 1,
+        "final_p": 0.9455563426017761,
+        "minimum_p_after_0p5s": 0.8671640157699585,
+        "history_sha256": "b5f6d22fb9e39c0b77a01c83cb88f2db5c1c6c62851c4cc9c8e8e284dbc4cbc1",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.450000000000003,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.450000000000003,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.450000000000003,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.450000000000003,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.450000000000003,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S8_REFERENCE_ed6709327a1d51e9cf66",
+        "scene": "BI_E_OPEN_MESH_PROXY",
+        "physical_family": "expa_r5_calibration_2001001_outer_S8",
+        "label": 1,
+        "final_p": 0.9499989748001099,
+        "minimum_p_after_0p5s": 0.5125460624694824,
+        "history_sha256": "de657b662c86db44d1b9bd7ca47fcf4cf7bb339f3d9fcfbb929650dc6d12ea6c",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.4000000000000057,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.4000000000000057,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.4000000000000057,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.4000000000000057,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.4000000000000057,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S1_REFERENCE_ed5e8ddf7844089d22db",
+        "scene": "BI_B_WALL_NOWALL",
+        "physical_family": "expa_r5_calibration_2002000_outer",
+        "label": 1,
+        "final_p": 0.9999775886535645,
+        "minimum_p_after_0p5s": 0.8933073282241821,
+        "history_sha256": "d5bbc7a8d6952b159a8372ea05794e9cddeceb9f62e29a73388c5e12343d18f1",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.850000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.850000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.850000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.850000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.850000000000001,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S2_REFERENCE_7d4640da17a52dc4de3e",
+        "scene": "BI_D_DENSITY_HIGH",
+        "physical_family": "expa_r5_calibration_2002000_outer_S2",
+        "label": 1,
+        "final_p": 0.9999741315841675,
+        "minimum_p_after_0p5s": 0.911368727684021,
+        "history_sha256": "eaedc270be074914875e0bc03882f7b761ef8ec1aab4060f387e93de1abdf373",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.5,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.5,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.5,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.5,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.5,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S4_REFERENCE_4fe9ce6da998e6540e45",
+        "scene": "BI_B_WALL_02CM",
+        "physical_family": "expa_r5_calibration_2002000_outer",
+        "label": 0,
+        "final_p": 0.0008884383132681251,
+        "minimum_p_after_0p5s": 0.0005494443466886878,
+        "history_sha256": "fd38b4326178e0954ec8cd23627a45671b62a76e6c77499b8c3634dd65dea124",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.3999999999999986,
+            "early": true
+          },
+          {
+            "threshold": 0.03,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.3499999999999943,
+            "early": true
+          },
+          {
+            "threshold": 0.05,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.3499999999999943,
+            "early": true
+          },
+          {
+            "threshold": 0.1,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.299999999999997,
+            "early": true
+          },
+          {
+            "threshold": 0.2,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.25,
+            "early": true
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S5_REFERENCE_378048aff0336a840dd4",
+        "scene": "BI_B_WALL_04CM",
+        "physical_family": "expa_r5_calibration_2002000_outer",
+        "label": 0,
+        "final_p": 0.0018095511477440596,
+        "minimum_p_after_0p5s": 0.0004177324881311506,
+        "history_sha256": "dbbcc3af0b455018e569ac109933a83be06a55399d252fa68d90ecffb341cdbb",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.5999999999999943,
+            "early": true
+          },
+          {
+            "threshold": 0.03,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.549999999999997,
+            "early": true
+          },
+          {
+            "threshold": 0.05,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.549999999999997,
+            "early": true
+          },
+          {
+            "threshold": 0.1,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.549999999999997,
+            "early": true
+          },
+          {
+            "threshold": 0.2,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 0.5999999999999943,
+            "early": true
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S6_REFERENCE_d5867d8b4aef0507517e",
+        "scene": "BI_B_WALL_06CM",
+        "physical_family": "expa_r5_calibration_2002000_outer",
+        "label": 0,
+        "final_p": 0.005639883689582348,
+        "minimum_p_after_0p5s": 0.0024432544596493244,
+        "history_sha256": "ffaf6c21e926acac30c325fff294a8de068dc7ed73136fe78493fc6ba8293992",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.6499999999999986,
+            "early": true
+          },
+          {
+            "threshold": 0.03,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.5999999999999943,
+            "early": true
+          },
+          {
+            "threshold": 0.05,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.5999999999999943,
+            "early": true
+          },
+          {
+            "threshold": 0.1,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.549999999999997,
+            "early": true
+          },
+          {
+            "threshold": 0.2,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 0.5999999999999943,
+            "early": true
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S9_REFERENCE_70a5884ff4ba084bdc55",
+        "scene": "BI_F_TOP_RAIL",
+        "physical_family": "expa_r5_calibration_2002000_outer_S9",
+        "label": 1,
+        "final_p": 0.9999746084213257,
+        "minimum_p_after_0p5s": 0.9053731560707092,
+        "history_sha256": "4f6c0800b87a3a455ffa181dd3a9daa5b3486e4628c36782dad1e68a41b55863",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.600000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.600000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.600000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.600000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.600000000000001,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S2_REFERENCE_189510d7b4030e4273b8",
+        "scene": "BI_D_DENSITY_HIGH",
+        "physical_family": "expa_r5_calibration_2002001_outer_S2",
+        "label": 1,
+        "final_p": 0.9187188744544983,
+        "minimum_p_after_0p5s": 0.6456579566001892,
+        "history_sha256": "971c06ae8f8478b34f396d52ce1e77bb179d2026b35beb1f49fd3585839bd3fb",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.450000000000003,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.450000000000003,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.450000000000003,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.450000000000003,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.450000000000003,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S7_REFERENCE_285e21e372b27b8951dc",
+        "scene": "BI_E_PVC_INDEPENDENT_PROXY",
+        "physical_family": "expa_r5_calibration_2002001_outer_S7",
+        "label": 1,
+        "final_p": 0.8916072845458984,
+        "minimum_p_after_0p5s": 0.7757436633110046,
+        "history_sha256": "d9e0f214b0b639a23cdb99163681b7f21e340176bb1ed001286e982b3bfa7839",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.5,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.5,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.5,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.5,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.5,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S1_REFERENCE_0317e57a25c05cacf702",
+        "scene": "BI_B_WALL_NOWALL",
+        "physical_family": "expa_r5_calibration_2003000_outer",
+        "label": 1,
+        "final_p": 0.9489840269088745,
+        "minimum_p_after_0p5s": 0.7599571943283081,
+        "history_sha256": "ab588dd2b33350e0b4481a618584fcedfea271c14ba194f3ffb8104356894603",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 3.900000000000002,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 3.900000000000002,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 3.900000000000002,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 3.900000000000002,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 3.900000000000002,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S2_REFERENCE_81dd15e25d524855ccef",
+        "scene": "BI_D_DENSITY_HIGH",
+        "physical_family": "expa_r5_calibration_2003000_outer_S2",
+        "label": 1,
+        "final_p": 0.8799656629562378,
+        "minimum_p_after_0p5s": 0.8799656629562378,
+        "history_sha256": "49bff85dec503406050e883947149fe44afca32f73180db062758928bf8dd8cc",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.1000000000000014,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.1000000000000014,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.1000000000000014,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.1000000000000014,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.1000000000000014,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S6_REFERENCE_926e6113a2c4f1eb0025",
+        "scene": "BI_B_WALL_06CM",
+        "physical_family": "expa_r5_calibration_2003000_outer",
+        "label": 0,
+        "final_p": 0.5677094459533691,
+        "minimum_p_after_0p5s": 0.5677094459533691,
+        "history_sha256": "eecae70261355178fc1eacb44a3559661ee78aad589d96e3191af61798764d8c",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": true,
+            "FN": false,
+            "elapsed_s": 2.6000000000000014,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": true,
+            "FN": false,
+            "elapsed_s": 2.6000000000000014,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": true,
+            "FN": false,
+            "elapsed_s": 2.6000000000000014,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": true,
+            "FN": false,
+            "elapsed_s": 2.6000000000000014,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": true,
+            "FN": false,
+            "elapsed_s": 2.6000000000000014,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S9_REFERENCE_34774c7083ed14175b9a",
+        "scene": "BI_F_TOP_RAIL",
+        "physical_family": "expa_r5_calibration_2003000_outer_S9",
+        "label": 1,
+        "final_p": 0.7603633999824524,
+        "minimum_p_after_0p5s": 0.7163631319999695,
+        "history_sha256": "c0547125b81ae1f4f040d0580b06c2e2ddac2f86a798a42d48ac7db70269e3f4",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.100000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.100000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.100000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.100000000000001,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 4.100000000000001,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S1_REFERENCE_a894b3b532bdd5a2d97d",
+        "scene": "BI_B_WALL_NOWALL",
+        "physical_family": "expa_r5_calibration_2003001_outer",
+        "label": 1,
+        "final_p": 0.9165281057357788,
+        "minimum_p_after_0p5s": 0.6844316124916077,
+        "history_sha256": "c8666cf0fea1cf3a9444b3b10151cebde35dc0b29d74d57d6301503fada78e9c",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.450000000000003,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.450000000000003,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.450000000000003,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.450000000000003,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.450000000000003,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S2_REFERENCE_56488a10c4311e9a184f",
+        "scene": "BI_D_DENSITY_HIGH",
+        "physical_family": "expa_r5_calibration_2003001_outer_S2",
+        "label": 1,
+        "final_p": 0.9094969034194946,
+        "minimum_p_after_0p5s": 0.39952030777931213,
+        "history_sha256": "284273038404b4d6b2148e2e8d7ba956dcbe68c76f5651f0e09a1d264bb28a20",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 1.7999999999999972,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 1.7999999999999972,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 1.7999999999999972,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 1.7999999999999972,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 1.7999999999999972,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S2_REFERENCE_ad6a1f9d75fe202dbee6",
+        "scene": "BI_D_DENSITY_HIGH",
+        "physical_family": "expa_r5_calibration_2004000_outer_S2",
+        "label": 1,
+        "final_p": 0.2490253448486328,
+        "minimum_p_after_0p5s": 0.2490253448486328,
+        "history_sha256": "123e8ded5c190cdcb7fa601d064dd9bf574681b69676886a2aab7dd7c1b68d30",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": true,
+            "elapsed_s": 2.200000000000003,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": true,
+            "elapsed_s": 2.200000000000003,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": true,
+            "elapsed_s": 2.200000000000003,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": true,
+            "elapsed_s": 2.200000000000003,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "BLOCKED",
+            "FP": false,
+            "FN": true,
+            "elapsed_s": 2.200000000000003,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S9_REFERENCE_94d6b109e9ede827c34c",
+        "scene": "BI_F_TOP_RAIL",
+        "physical_family": "expa_r5_calibration_2004000_outer_S9",
+        "label": 1,
+        "final_p": 0.8891598582267761,
+        "minimum_p_after_0p5s": 0.6764693856239319,
+        "history_sha256": "afc1aa006c07fea104a0f0dfaa8776382f736958955c09a4610a2f54cd799070",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 3.900000000000002,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 3.900000000000002,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 3.900000000000002,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 3.900000000000002,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 3.900000000000002,
+            "early": false
+          }
+        ]
+      },
+      {
+        "id": "expa_r5_calibration_S1_REFERENCE_2497114074cf26104603",
+        "scene": "BI_B_WALL_NOWALL",
+        "physical_family": "expa_r5_calibration_2004001_outer",
+        "label": 1,
+        "final_p": 0.689939022064209,
+        "minimum_p_after_0p5s": 0.27852335572242737,
+        "history_sha256": "bcdc88601f568a8e0586c66cf953b757099b2dd92e2fb0b35d47650d0e863a3f",
+        "decisions": [
+          {
+            "threshold": 0.01,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.450000000000003,
+            "early": false
+          },
+          {
+            "threshold": 0.03,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.450000000000003,
+            "early": false
+          },
+          {
+            "threshold": 0.05,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.450000000000003,
+            "early": false
+          },
+          {
+            "threshold": 0.1,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.450000000000003,
+            "early": false
+          },
+          {
+            "threshold": 0.2,
+            "decision": "PASSABLE",
+            "FP": false,
+            "FN": false,
+            "elapsed_s": 2.450000000000003,
+            "early": false
+          }
+        ]
+      }
+    ]
+  },
+  "queue_state": {
+    "utc": "2026-12-08T15:50:25.161718+00:00",
+    "round": 5,
+    "registration": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/rounds/005.json",
+    "training_checkpoint": {
+      "training_dir": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/5e4be89f574b1a46a6c7/training",
+      "cohort_sha256": "07ea864d482cd62c58a3df46067afaaf5182eddc87e4138c4695051404853945",
+      "seed": 50900,
+      "labeled_count": 177,
+      "input_revision": "R2M_PROPRIO_SENSOR_ASSUMPTIONS_V1"
+    },
+    "deployment": null,
+    "status": "RUNNING",
+    "configuration_ids": [
+      "46c0b85d3cf816d2a642f55f11024f26d8e1e532c869a94315d533acddf8e184",
+      "7f880b872e3cd76c093219a63a45b5156cc88f1db4083dc049a6eb66e71d5c4c",
+      "59f67d824fbb45cf6d9f12b5276ebf08b12d260574a260ca4fd2bc146e40eae1",
+      "356effaccf29ec775c4c49e72490b450df3ed1bc6fc055381908efe2956478c4",
+      "2e411f032f7f22281a296840e13e5619f5ecfb1f3cd4a7d0c3b806211f549ae3",
+      "b011704cb85998551364dbaf5d8c6cfdb8cffb08201bc6d3b5a3ba9c530695ca",
+      "f97578a64f2cd664037d56cc213c64307d20ac0614690e336af6cd8c6c4c35c5",
+      "b730760df1f29ba86d73bb0d039bd04a8b26b80312a8120ebd6bd3a9542d4250",
+      "4bc13f0c4db2e736cb1268f5fbe1564979dd444018b9bc00d8e49858bd1b0cbc",
+      "6d6d62d60b22a8198680ee2d5dc4277da31082500ae954ce9d5f056e39489a0d",
+      "6d6f387db5c1a4f2d3c565ddb7132652e8b2181066bd0688f4face93f2d90bf7",
+      "38d0f384bb5623337b99b1eaf98ae503d0a2fdda4e9d7d0ac74829a9d4536bc6",
+      "a7e94f363728533f0f812372aa1f88e1d1677d2a80b46b9a3d422d5725986b22",
+      "8e9ab57fdcef4f41fa6ff57bf85c5d53af7a232de7c4420e92f698e80d27c4dc",
+      "3ce105958ffc815cd5a4b9caba4ad63603ee7c75b731555a2720f9c0c3f4cf44",
+      "c7d7927705b11056628169d6e5e23ae16d5aa4768b4d5166549ef332655272c7",
+      "29efa8b59319e4b194e2a16da0d2472c35baf9610d686b9fd8752b24d953dc8d",
+      "9acd2b87058e15fd12232441c76f247b9d11d1e6d9f70a962d1a15e6a95c6ed1",
+      "0bc55be8b5ca7f0f469f378d5572cea13781a84f8be31c5098212ee3c71a9612",
+      "4a1a7b157825651eaebcfb87f295c2299b8ecf65cff5d984e91caa073cad88f4",
+      "d0c93f356b1b7c88201109ba7bbaffb5cff2c8de08c078960e5e609d59bd5e58",
+      "b33af4d281b9bf919fd832209263c7be16612919a5c8e9408929802cefddc0ba",
+      "3068ee0eb2680af420bc893f5959f525b24843a0253a4316f5adbb4a1b88ad92",
+      "a85c40bab1867d09baf46ad35e3de0522048fd9410c4e12843f0fbe1fabbd16f",
+      "aad2862698d3c1f5e6c9875d27831940de55e396cecf98b2cdb3ca9ea6d123e6",
+      "2a506801fb3f0d0cdd5ab68a3744481aa9499353b009eb4e29c66140a18c08d2",
+      "1ef112532018ea96500094d8e6233051ea69ba2e08cf0ce6f9a5fc7d3697f968",
+      "ec14f7b6d862d2b300f38313845839ca8125293b7fa812e3fa8f504834b9c024",
+      "c8faf830bd66c382c84872cb2965ae42eff5b0602d89ca8f502bf50bd61158ab",
+      "27dcdd4d85ae24f1ff6a0520f10f9488badbccb327bb081b02d6e1c42264d08a",
+      "092b92b4d494f7206fa3d4a55af7eafd7209323dca084ccbbe56707efb6dc4b0",
+      "a64b692cdf406a4c0ed3e124ac3543ef5a2618254ad0fa2b870b8e26f59ae7f4",
+      "2eac93520c1a53397e7c9e8d095efdc24b4d9e798cff59fb190f71a5bf56724c",
+      "5cf6c25336335dd2f46b4a597a1eff9d6450824eb17d0fd857c3acd63e8ecf5c",
+      "09231716f8083cd1fa5119bc62db54a950d7de865cf62e97cba96714d50e25cf",
+      "0babfabb7d973f6a1327a7ffbbdb708017efc55e9b114ae47ddeee3ac380fbb1",
+      "1c41ddad9cd1834a8a1a4bdc50d428b69da682bf10b3a0dbbb2371a740c633c3",
+      "2771cfc48d92ace0a722262b9bff56bb2ed017fe5a1c228bb037da217ff6c5fa",
+      "84b9f0c17f2c894bd9381dba6f7c4c68218e4447bb85de2413fe59b57a6e9462",
+      "5c0bdb91c0b0ecc12346e522216191733d36d90febc97e7c35a9709da0dcb72f",
+      "24c34bb3bdf7a4fbd095c0518be2f2c757dd5e1a10cbe4232af6c7879db6fd4a",
+      "2f25050dc6ab99ce9e981a06007e24f602ba1475ba5b2d222870f48c83175d4f",
+      "f454f1d3fcbf902a86ba3eecb9d886a2bb566f3bb9421ce14c9a39cc9be86b32",
+      "c1bdfffb3652a803c1abe43b636c5da6005c7e32d8aa03d37d9b44c8744005fc",
+      "7709efe6d5386678c2a3d2f97c192e51fee50a27d539abf0649e558c9fe775be",
+      "b5c1cc4c4f309e7815dce834f0204d6bd4981eb59d0d50b5cb3fd895351ad496",
+      "17b98c59b358e1606c41fed55e58240b92e51a992fcd9545c5cde3ddeb28bb4b",
+      "7f77fee003b4af4b42660186c040b9ba1d437a007b2abbdbab27f1b5c5ed1ab7",
+      "f8c3c0902c0f15ef30e1a77dace60fb0ab0a594d192cca68365f3fdf2621c0b8",
+      "1b75e31cb36bbb559daf00236fa7f49f078680a001fc1fe58cfc25540cbbd39d",
+      "c397c28b881345ab433733e892266534ecd5f31ff5f4441ae1df17b57f90f15e",
+      "814583364dc215f4f79d1becf0874d626c230502a7d390aaac4cb3222b6fa240",
+      "f265c07a40166a653a979af63f39379dc639fa27d6cc9544572fd7a15bf94d5c",
+      "34bac754ddf15c5326939717185dec4899565e584a1c6ba9e38444afeb3bece7",
+      "667655d9893e9d46fce59e7494008325b57e7847c60b1e6554d9c027ce45b07b",
+      "699979935b801dfedf6dd351362d2a3c48d3423a7a14cfe194fe1744dc8c8f44",
+      "5a43f99429fe0ed110963ad052ebfb36a7b9fc6a3e3c3cc3ae66aa364657ad8b",
+      "2fe1be1334f09f4b730dcab1c1f8e3d90371f5a8017d88daa767fa09e626cfda",
+      "6671386f984543e59cbb5998319f0761437c791eeeb02569e2a64e40cce6e6f0",
+      "56dd3c061882e95355bb24bc9e625af2b31f613d2479984a917d9f93fd1dbad7",
+      "bff376eb05f95b60081cc913e2168db491dd2fee1c4cdc7ff42759609815adf7",
+      "77890212de35a5423859447b81de1d4851e422336debdfc2477c46accd712ef7",
+      "29ceff714350615e796a605db8e97bc8ca33080416b32c6d93f49b7d5bccaac2"
+    ],
+    "unexecuted_and_locally_fused_preserved": true
+  },
+  "registered_branch_fuses": [
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/branches/S2_rgbd_REFERENCE.json",
+      "status": "LOCAL_BRANCH_FUSED",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT",
+      "method": "REFERENCE",
+      "scene": "S2",
+      "other_branches_continue": true
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/branches/S3_controlled_REFERENCE.json",
+      "status": "LOCAL_BRANCH_FUSED",
+      "reason": "ACCEPTANCE_NOT_MET: full_return",
+      "method": "REFERENCE",
+      "scene": "S3",
+      "other_branches_continue": true
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/branches/S3_rgbd_REFERENCE.json",
+      "status": "LOCAL_BRANCH_FUSED",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT",
+      "method": "REFERENCE",
+      "scene": "S3",
+      "other_branches_continue": true
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/branches/S5_rgbd_REFERENCE.json",
+      "status": "LOCAL_BRANCH_FUSED",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT",
+      "method": "REFERENCE",
+      "scene": "S5",
+      "other_branches_continue": true
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/branches/S6_rgbd_REFERENCE.json",
+      "status": "LOCAL_BRANCH_FUSED",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT",
+      "method": "REFERENCE",
+      "scene": "S6",
+      "other_branches_continue": true
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/branches/S7_controlled_REFERENCE.json",
+      "status": "LOCAL_BRANCH_FUSED",
+      "reason": "CORE_ALIGNMENT_NO_VISIBLE_PLANE",
+      "method": "REFERENCE",
+      "scene": "S7",
+      "other_branches_continue": true
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/branches/S8_controlled_REFERENCE.json",
+      "status": "LOCAL_BRANCH_FUSED",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT",
+      "method": "REFERENCE",
+      "scene": "S8",
+      "other_branches_continue": true
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/branches/S8_rgbd_REFERENCE.json",
+      "status": "LOCAL_BRANCH_FUSED",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET",
+      "method": "REFERENCE",
+      "scene": "S8",
+      "other_branches_continue": true
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/branches/S9_rgbd_REFERENCE.json",
+      "status": "LOCAL_BRANCH_FUSED",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET",
+      "method": "REFERENCE",
+      "scene": "S9",
+      "other_branches_continue": true
+    }
+  ],
+  "completed_fits": 25,
+  "completed_training_cohorts": 5,
+  "completed_fit_cohorts": [
+    {
+      "directory": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/e051e058b222ce2e7d3e/training",
+      "train": 49,
+      "validation": 32,
+      "completed_fits": 5,
+      "updates": 2695,
+      "selected_seed50900_sha256": "cc198e4d37a8d318b43088ab33f255c23c6d05467362df9ab754650ea356949d"
+    },
+    {
+      "directory": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/67652247b31b2f307f67/training",
+      "train": 65,
+      "validation": 40,
+      "completed_fits": 5,
+      "updates": 5005,
+      "selected_seed50900_sha256": "42e68ba1df48e07f183cb99ac79a32f79045a236475b0295283318f536b25f2b"
+    },
+    {
+      "directory": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/6c77b249488db6f9c842/training",
+      "train": 75,
+      "validation": 54,
+      "completed_fits": 5,
+      "updates": 5325,
+      "selected_seed50900_sha256": "3d8b04bdc8acc48ca6e7c109ce61dc67cd72020852e81a38e5d4ff032a51ecc5"
+    },
+    {
+      "directory": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/972d19ca37934c7a4474/training",
+      "train": 94,
+      "validation": 59,
+      "completed_fits": 5,
+      "updates": 8084,
+      "selected_seed50900_sha256": "2b25de31b8a8a32f70fd695a11b2d7adb7dc72cad7a3ff48a231a3ad12600498"
+    },
+    {
+      "directory": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/5e4be89f574b1a46a6c7/training",
+      "train": 107,
+      "validation": 70,
+      "completed_fits": 5,
+      "updates": 8346,
+      "selected_seed50900_sha256": "78047e7f275371d0504b16008bbfdb3b17570f6f31e7f79cdf1129450f7f15a7"
+    }
+  ],
+  "total_optimizer_updates": 29455,
   "only_R2M_trained": true,
   "video_index": {
     "videos": [
@@ -2354,6 +6012,39 @@
         "sha256": "50b93d349e534ceb5734e941cefb0a2fec798cf6c5e626b44f3c9118d7c4b80d",
         "actual_R2M_online_physics": true,
         "presentation": "Replay of actual robot AND dynamic cloth, saved causal model predictions only; 10Hz source; no interpolation"
+      },
+      {
+        "scene": "S7",
+        "id": "expa_r5_validation_S7_R2_M_cf49c8dd1fff9f820192",
+        "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/videos/S7_R2M_actual_cf49c8dd1fff9f820192_captions3.mp4",
+        "proof": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/videos/S7_R2M_actual_cf49c8dd1fff9f820192_captions3.json",
+        "frames": 875,
+        "duration_s": 87.5,
+        "sha256": "32f204be44159b2569f0104ef95b9b52ea1d755c268c1abd7a7fc11169ad664f",
+        "actual_R2M_online_physics": true,
+        "presentation": "Replay of actual robot AND dynamic cloth, saved causal model predictions only; 10Hz source; no interpolation"
+      },
+      {
+        "scene": "S8",
+        "id": "expa_r5_validation_S8_R2_M_bda4fb46030f0187b418",
+        "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/videos/S8_R2M_actual_bda4fb46030f0187b418_captions3.mp4",
+        "proof": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/videos/S8_R2M_actual_bda4fb46030f0187b418_captions3.json",
+        "frames": 756,
+        "duration_s": 75.6,
+        "sha256": "e342f546f838449b095abb4c3ed9b5d28e9d6e041461fdc62c8df402f8929791",
+        "actual_R2M_online_physics": true,
+        "presentation": "Replay of actual robot AND dynamic cloth, saved causal model predictions only; 10Hz source; no interpolation"
+      },
+      {
+        "scene": "S9",
+        "id": "expa_r5_validation_S9_R2_M_e75f16ee40c197529120",
+        "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/videos/S9_R2M_actual_e75f16ee40c197529120_captions3.mp4",
+        "proof": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/videos/S9_R2M_actual_e75f16ee40c197529120_captions3.json",
+        "frames": 594,
+        "duration_s": 59.4,
+        "sha256": "c0ade1f676b35a2c276b11ca4e188713b81492ca73cf86b9fcd3de2327444e70",
+        "actual_R2M_online_physics": true,
+        "presentation": "Replay of actual robot AND dynamic cloth, saved causal model predictions only; 10Hz source; no interpolation"
       }
     ],
     "reference_videos_never_R2M_evidence": true
@@ -2361,10 +6052,36 @@
   "raw_trials_modified": false,
   "test_confirmation_opened": false,
   "final_algorithm_frozen": false,
-  "registered_growth": {
-    "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/rounds/001.json",
-    "sha256": "a8ab78209ac56945ca8f5f6988b13d11e13c752a91a34b55e822b5f47b999c0c",
-    "configurations": 63,
-    "registration_is_not_completion": true
-  }
+  "registered_growth": [
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/rounds/001.json",
+      "sha256": "a8ab78209ac56945ca8f5f6988b13d11e13c752a91a34b55e822b5f47b999c0c",
+      "configurations": 63,
+      "registration_is_not_completion": true
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/rounds/002.json",
+      "sha256": "9ea73da7ea5c24535ec90a5e45c980f613eb8a53350d5e7a87272bae10ee003f",
+      "configurations": 63,
+      "registration_is_not_completion": true
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/rounds/003.json",
+      "sha256": "cddf4abf5f765d2f43ea430380f4dad1532bdad5cdec0bd0dbbfc3e89937ccfc",
+      "configurations": 63,
+      "registration_is_not_completion": true
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/rounds/004.json",
+      "sha256": "fc50874c30b7cb2b0c094c0c928dc42db93ad0cc7dc65b31aac79d5d12d622e2",
+      "configurations": 63,
+      "registration_is_not_completion": true
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/rounds/005.json",
+      "sha256": "add0b24f5cd8848470a80214c4e5c7ba14b4ef9d44f74279ebd0ac62c479d7ad",
+      "configurations": 63,
+      "registration_is_not_completion": true
+    }
+  ]
 }
