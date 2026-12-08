@@ -1,0 +1,52 @@
+{
+  "utc": "2026-12-08T18:14:41.847384+00:00",
+  "service": {
+    "MainPID": "3295892",
+    "ActiveState": "active",
+    "SubState": "running"
+  },
+  "source_sha256": {
+    "run_sim5090_r2m_quality_pipeline.py": "72623628aa373e0f2dcdd8ae7e268104be4e6ce20e31de2fd55d0e70b5138031",
+    "run_sim5090_r2m_quality_repair.py": "4a15241029d83580da68346b19f57d1fa4ac175f98194571af25dd913e91715a",
+    "sim5090_core_probe.py": "bff5d79721203209c60bd68a20ae362e27e8c337da2e5ca810b6999a86eedbd5",
+    "sim5090_expa_r5_worker.py": "d1867fe3abc37ea34373b8d03442ab8f54e915b74bc78500d0f2f9fe9260e93a",
+    "sim5090_falcon_skills.py": "3b71f23381aed4bd3267139846046e2859fb6c105080298628ba8b57bdbb1a1b",
+    "video_sim5090_r2m_quality.py": "fae51297a645a5f26ab373754fffba154bcd1d5461a2d6e24d73fa37c42e5786",
+    "train_sim5090_r2m_quality.py": "708ee8d145e245f10f093b6080df3333fd712415105dae92add3af175aa801d0",
+    "render_sim5090_falcon_skills.py": "1ca042f966076ff01deea27060f42c44a87eddf96ed9c2a825a3b39dd287c5c5"
+  },
+  "entry_sha_matches_activation_environment": true,
+  "graceful_boundary_no_active_worker_interrupted": true,
+  "worker": {
+    "status": "RUNNING",
+    "current_job": "r2m_quality_v2_train_S4_reference_4c4668173a02153265f3",
+    "worker_pid": 3296294,
+    "native_physics_steps": 2000,
+    "heartbeat_utc": "2026-12-08T18:14:39.361255+00:00",
+    "resources": {
+      "gpu_mib": 11288,
+      "rss_mib": 8655.92578125,
+      "available_ram_mib": 24084.90234375,
+      "disk_gib": 620.1571235656738
+    }
+  },
+  "stance_free_validation": {
+    "id": "r2m_quality_v2_train_S1_free_363869b63bac54472a19",
+    "passed": true,
+    "original_physical_guards_retained": true,
+    "result": {
+      "motion_quality": true,
+      "full_return": true,
+      "reach": true,
+      "ordinary_probe": false,
+      "approach_stop": false,
+      "virtual_approach": false,
+      "docking": false,
+      "side": false,
+      "passage": false
+    },
+    "hold_events": []
+  },
+  "final_new_protocol_training_and_calibration_not_completed": true,
+  "independent_test_confirmation_not_opened": true
+}

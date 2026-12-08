@@ -1,0 +1,176 @@
+{
+  "rows": [
+    {
+      "id": "r2m_quality_v2_train_S4_reference_a7839b04d9f392b44911",
+      "scene": "S4",
+      "historical_return_valid": false,
+      "world_palm_delta_LR_cm": [
+        [
+          -1.1661827564239502,
+          -5.326409816741943,
+          0.5543112754821777
+        ],
+        [
+          -12.151307106018066,
+          -3.7912697792053223,
+          0.27037858963012695
+        ]
+      ],
+      "pelvis_delta_xyz_cm": [
+        -5.564850807189941,
+        1.7588247060775757,
+        0.3298938274383545
+      ],
+      "body_relative_palm_delta_LR_cm": [
+        [
+          0.023766026891430814,
+          0.03603499477398686,
+          -0.060439592523309216
+        ],
+        [
+          0.1097076291144139,
+          0.09928281819193696,
+          0.05265333606815914
+        ]
+      ],
+      "body_relative_return_error_LR_cm": [
+        0.07427172562253505,
+        0.15705163378056758
+      ],
+      "reference_delta_LR_cm": [
+        [
+          2.9802322387695312e-06,
+          -4.76837158203125e-05,
+          -7.450580596923828e-05
+        ],
+        [
+          -5.9604644775390625e-05,
+          -3.2782554626464844e-05,
+          2.9802322387695312e-06
+        ]
+      ],
+      "existing_pelvis_range_cm": [
+        11.418958008289337,
+        3.810235857963562,
+        1.7405927181243896
+      ],
+      "limits_and_old_result_unchanged": true,
+      "note": "Body-relative orientation uses native root only for offline decomposition; not a new acceptance rule"
+    },
+    {
+      "id": "r2m_quality_v2_train_S5_reference_29695deefd86f6a3ab38",
+      "scene": "S5",
+      "historical_return_valid": false,
+      "world_palm_delta_LR_cm": [
+        [
+          -2.2442281246185303,
+          -3.7601187229156494,
+          0.13949871063232422
+        ],
+        [
+          -9.70100212097168,
+          -3.026793956756592,
+          0.034940242767333984
+        ]
+      ],
+      "pelvis_delta_xyz_cm": [
+        -5.464407920837402,
+        0.8093264102935791,
+        0.05310773849487305
+      ],
+      "body_relative_palm_delta_LR_cm": [
+        [
+          0.05406388840733245,
+          -0.03718843917896175,
+          -0.0361189142130125
+        ],
+        [
+          0.0013366178238827242,
+          0.01344026983981228,
+          0.0005732536438929348
+        ]
+      ],
+      "body_relative_return_error_LR_cm": [
+        0.07490300395988662,
+        0.013518728502130855
+      ],
+      "reference_delta_LR_cm": [
+        [
+          4.32133674621582e-05,
+          -5.364418029785156e-05,
+          -9.5367431640625e-05
+        ],
+        [
+          -2.9802322387695312e-06,
+          0.0,
+          9.238719940185547e-05
+        ]
+      ],
+      "existing_pelvis_range_cm": [
+        10.386529564857483,
+        1.9623998552560806,
+        1.3831675052642822
+      ],
+      "limits_and_old_result_unchanged": true,
+      "note": "Body-relative orientation uses native root only for offline decomposition; not a new acceptance rule"
+    },
+    {
+      "id": "r2m_quality_v2_train_S6_reference_f12419b39ae59b4eb7f8",
+      "scene": "S6",
+      "historical_return_valid": true,
+      "world_palm_delta_LR_cm": [
+        [
+          -0.0038683414459228516,
+          0.09616464376449585,
+          -0.018608570098876953
+        ],
+        [
+          0.06665587425231934,
+          0.09657144546508789,
+          0.00057220458984375
+        ]
+      ],
+      "pelvis_delta_xyz_cm": [
+        0.03865063190460205,
+        0.046738237142562866,
+        -0.013703107833862305
+      ],
+      "body_relative_palm_delta_LR_cm": [
+        [
+          -0.007422141048035735,
+          0.005546906105424743,
+          -0.001874588895289797
+        ],
+        [
+          0.008072880671594618,
+          0.006416015065943692,
+          -0.0006354823166410117
+        ]
+      ],
+      "body_relative_return_error_LR_cm": [
+        0.009453593422909572,
+        0.010331528901328489
+      ],
+      "reference_delta_LR_cm": [
+        [
+          1.4901161193847656e-06,
+          8.940696716308594e-06,
+          -7.450580596923828e-05
+        ],
+        [
+          3.725290298461914e-05,
+          -5.364418029785156e-05,
+          5.9604644775390625e-06
+        ]
+      ],
+      "existing_pelvis_range_cm": [
+        5.162160098552704,
+        1.2454185634851456,
+        0.4500150680541992
+      ],
+      "limits_and_old_result_unchanged": true,
+      "note": "Body-relative orientation uses native root only for offline decomposition; not a new acceptance rule"
+    }
+  ],
+  "independent_reference_tasks_not_model_decisions": true
+}

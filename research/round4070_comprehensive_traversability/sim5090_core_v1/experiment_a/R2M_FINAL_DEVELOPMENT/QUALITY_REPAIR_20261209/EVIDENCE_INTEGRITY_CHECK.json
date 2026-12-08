@@ -1,0 +1,234 @@
+{
+  "utc": "2026-12-08T18:06:38.620861+00:00",
+  "frozen_cohort_sha_valid": true,
+  "episodes": 225,
+  "observation_files_verified": 225,
+  "observation_hash_failures": [],
+  "duplicate_episode_ids": [],
+  "physical_family_split_collisions": {},
+  "completed_diagnostic_models": [
+    {
+      "training_dir": "quality_sensitivity_old_protocol_training",
+      "seed": 50900,
+      "checkpoint_hash_valid": true,
+      "checkpoint_parameters": 195457,
+      "causal_checks": {
+        "stream_vs_offline_logit_max_abs": 1.9073486328125e-06,
+        "future_perturbation_prefix_error": 0.0,
+        "new_episode_reset_error": 0.0,
+        "inference_ms_p50": 0.17682,
+        "inference_ms_p95": 0.19198009999999996
+      },
+      "frozen_source_paths_matching_manifest": {
+        "train_sim5090_r2m_quality.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_sensitivity_old_protocol_training/executed_training_source.py",
+        "sim5090_expa_r5_models.py": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_expa_r5_models.py",
+        "sim5090_expa_v2_models.py": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_expa_v2_models.py",
+        "sim5090_core_models.py": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_core_models.py",
+        "sim5090_predictive_memory.py": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_predictive_memory.py",
+        "sim5090_predictive_memory_v5.py": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_predictive_memory_v5.py"
+      },
+      "all_recorded_sources_verified": true
+    },
+    {
+      "training_dir": "quality_sensitivity_old_protocol_training",
+      "seed": 50901,
+      "checkpoint_hash_valid": true,
+      "checkpoint_parameters": 195457,
+      "causal_checks": {
+        "stream_vs_offline_logit_max_abs": 2.1457672119140625e-06,
+        "future_perturbation_prefix_error": 0.0,
+        "new_episode_reset_error": 0.0,
+        "inference_ms_p50": 0.175808,
+        "inference_ms_p95": 0.20626709999999993
+      },
+      "frozen_source_paths_matching_manifest": {
+        "train_sim5090_r2m_quality.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_sensitivity_old_protocol_training/executed_training_source.py",
+        "sim5090_expa_r5_models.py": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_expa_r5_models.py",
+        "sim5090_expa_v2_models.py": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_expa_v2_models.py",
+        "sim5090_core_models.py": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_core_models.py",
+        "sim5090_predictive_memory.py": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_predictive_memory.py",
+        "sim5090_predictive_memory_v5.py": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_predictive_memory_v5.py"
+      },
+      "all_recorded_sources_verified": true
+    },
+    {
+      "training_dir": "quality_sensitivity_old_protocol_training",
+      "seed": 50902,
+      "checkpoint_hash_valid": true,
+      "checkpoint_parameters": 195457,
+      "causal_checks": {
+        "stream_vs_offline_logit_max_abs": 2.86102294921875e-06,
+        "future_perturbation_prefix_error": 0.0,
+        "new_episode_reset_error": 0.0,
+        "inference_ms_p50": 0.181018,
+        "inference_ms_p95": 0.2294684
+      },
+      "frozen_source_paths_matching_manifest": {
+        "train_sim5090_r2m_quality.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_sensitivity_old_protocol_training/executed_training_source.py",
+        "sim5090_expa_r5_models.py": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_expa_r5_models.py",
+        "sim5090_expa_v2_models.py": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_expa_v2_models.py",
+        "sim5090_core_models.py": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_core_models.py",
+        "sim5090_predictive_memory.py": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_predictive_memory.py",
+        "sim5090_predictive_memory_v5.py": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_predictive_memory_v5.py"
+      },
+      "all_recorded_sources_verified": true
+    },
+    {
+      "training_dir": "quality_sensitivity_old_protocol_training",
+      "seed": 50903,
+      "checkpoint_hash_valid": true,
+      "checkpoint_parameters": 195457,
+      "causal_checks": {
+        "stream_vs_offline_logit_max_abs": 1.9073486328125e-06,
+        "future_perturbation_prefix_error": 0.0,
+        "new_episode_reset_error": 0.0,
+        "inference_ms_p50": 0.17706,
+        "inference_ms_p95": 0.1945577
+      },
+      "frozen_source_paths_matching_manifest": {
+        "train_sim5090_r2m_quality.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_sensitivity_old_protocol_training/executed_training_source.py",
+        "sim5090_expa_r5_models.py": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_expa_r5_models.py",
+        "sim5090_expa_v2_models.py": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_expa_v2_models.py",
+        "sim5090_core_models.py": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_core_models.py",
+        "sim5090_predictive_memory.py": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_predictive_memory.py",
+        "sim5090_predictive_memory_v5.py": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_predictive_memory_v5.py"
+      },
+      "all_recorded_sources_verified": true
+    },
+    {
+      "training_dir": "quality_sensitivity_old_protocol_training",
+      "seed": 50904,
+      "checkpoint_hash_valid": true,
+      "checkpoint_parameters": 195457,
+      "causal_checks": {
+        "stream_vs_offline_logit_max_abs": 2.86102294921875e-06,
+        "future_perturbation_prefix_error": 0.0,
+        "new_episode_reset_error": 9.5367431640625e-07,
+        "inference_ms_p50": 0.175457,
+        "inference_ms_p95": 0.19478339999999997
+      },
+      "frozen_source_paths_matching_manifest": {
+        "train_sim5090_r2m_quality.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_sensitivity_old_protocol_training/executed_training_source.py",
+        "sim5090_expa_r5_models.py": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_expa_r5_models.py",
+        "sim5090_expa_v2_models.py": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_expa_v2_models.py",
+        "sim5090_core_models.py": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_core_models.py",
+        "sim5090_predictive_memory.py": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_predictive_memory.py",
+        "sim5090_predictive_memory_v5.py": "/home/ivy/curtein/round4070-g-5090/scripts/round4070_g/sim5090_predictive_memory_v5.py"
+      },
+      "all_recorded_sources_verified": true
+    },
+    {
+      "training_dir": "quality_review_old_protocol_prefix_training",
+      "seed": 50900,
+      "checkpoint_hash_valid": true,
+      "checkpoint_parameters": 195457,
+      "causal_checks": {
+        "stream_vs_offline_logit_max_abs": 5.7220458984375e-06,
+        "future_perturbation_prefix_error": 0.0,
+        "new_episode_reset_error": 1.1920928955078125e-07,
+        "inference_ms_p50": 0.1753505,
+        "inference_ms_p95": 0.22137724999999997
+      },
+      "frozen_source_paths_matching_manifest": {
+        "train_sim5090_r2m_quality.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/train_sim5090_r2m_quality.py",
+        "sim5090_expa_r5_models.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/sim5090_expa_r5_models.py",
+        "sim5090_expa_v2_models.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/sim5090_expa_v2_models.py",
+        "sim5090_core_models.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/sim5090_core_models.py",
+        "sim5090_predictive_memory.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/sim5090_predictive_memory.py",
+        "sim5090_predictive_memory_v5.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/sim5090_predictive_memory_v5.py"
+      },
+      "all_recorded_sources_verified": true
+    },
+    {
+      "training_dir": "quality_review_old_protocol_prefix_training",
+      "seed": 50901,
+      "checkpoint_hash_valid": true,
+      "checkpoint_parameters": 195457,
+      "causal_checks": {
+        "stream_vs_offline_logit_max_abs": 3.814697265625e-06,
+        "future_perturbation_prefix_error": 0.0,
+        "new_episode_reset_error": 1.1920928955078125e-07,
+        "inference_ms_p50": 0.179758,
+        "inference_ms_p95": 0.2226411499999999
+      },
+      "frozen_source_paths_matching_manifest": {
+        "train_sim5090_r2m_quality.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/train_sim5090_r2m_quality.py",
+        "sim5090_expa_r5_models.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/sim5090_expa_r5_models.py",
+        "sim5090_expa_v2_models.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/sim5090_expa_v2_models.py",
+        "sim5090_core_models.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/sim5090_core_models.py",
+        "sim5090_predictive_memory.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/sim5090_predictive_memory.py",
+        "sim5090_predictive_memory_v5.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/sim5090_predictive_memory_v5.py"
+      },
+      "all_recorded_sources_verified": true
+    },
+    {
+      "training_dir": "quality_review_old_protocol_prefix_training",
+      "seed": 50902,
+      "checkpoint_hash_valid": true,
+      "checkpoint_parameters": 195457,
+      "causal_checks": {
+        "stream_vs_offline_logit_max_abs": 3.814697265625e-06,
+        "future_perturbation_prefix_error": 0.0,
+        "new_episode_reset_error": 5.960464477539063e-08,
+        "inference_ms_p50": 0.174323,
+        "inference_ms_p95": 0.18950665
+      },
+      "frozen_source_paths_matching_manifest": {
+        "train_sim5090_r2m_quality.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/train_sim5090_r2m_quality.py",
+        "sim5090_expa_r5_models.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/sim5090_expa_r5_models.py",
+        "sim5090_expa_v2_models.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/sim5090_expa_v2_models.py",
+        "sim5090_core_models.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/sim5090_core_models.py",
+        "sim5090_predictive_memory.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/sim5090_predictive_memory.py",
+        "sim5090_predictive_memory_v5.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/sim5090_predictive_memory_v5.py"
+      },
+      "all_recorded_sources_verified": true
+    },
+    {
+      "training_dir": "quality_review_old_protocol_prefix_training",
+      "seed": 50903,
+      "checkpoint_hash_valid": true,
+      "checkpoint_parameters": 195457,
+      "causal_checks": {
+        "stream_vs_offline_logit_max_abs": 3.814697265625e-06,
+        "future_perturbation_prefix_error": 0.0,
+        "new_episode_reset_error": 2.384185791015625e-07,
+        "inference_ms_p50": 0.17756450000000001,
+        "inference_ms_p95": 0.20079395
+      },
+      "frozen_source_paths_matching_manifest": {
+        "train_sim5090_r2m_quality.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/train_sim5090_r2m_quality.py",
+        "sim5090_expa_r5_models.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/sim5090_expa_r5_models.py",
+        "sim5090_expa_v2_models.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/sim5090_expa_v2_models.py",
+        "sim5090_core_models.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/sim5090_core_models.py",
+        "sim5090_predictive_memory.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/sim5090_predictive_memory.py",
+        "sim5090_predictive_memory_v5.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/sim5090_predictive_memory_v5.py"
+      },
+      "all_recorded_sources_verified": true
+    },
+    {
+      "training_dir": "quality_review_old_protocol_prefix_training",
+      "seed": 50904,
+      "checkpoint_hash_valid": true,
+      "checkpoint_parameters": 195457,
+      "causal_checks": {
+        "stream_vs_offline_logit_max_abs": 3.814697265625e-06,
+        "future_perturbation_prefix_error": 0.0,
+        "new_episode_reset_error": 2.384185791015625e-07,
+        "inference_ms_p50": 0.184017,
+        "inference_ms_p95": 0.19611464999999997
+      },
+      "frozen_source_paths_matching_manifest": {
+        "train_sim5090_r2m_quality.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/train_sim5090_r2m_quality.py",
+        "sim5090_expa_r5_models.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/sim5090_expa_r5_models.py",
+        "sim5090_expa_v2_models.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/sim5090_expa_v2_models.py",
+        "sim5090_core_models.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/sim5090_core_models.py",
+        "sim5090_predictive_memory.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/sim5090_predictive_memory.py",
+        "sim5090_predictive_memory_v5.py": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/executed_sources/sim5090_predictive_memory_v5.py"
+      },
+      "all_recorded_sources_verified": true
+    }
+  ],
+  "all_model_hashes_and_sources_valid": true,
+  "independent_test_opened": false,
+  "does_not_claim_full_raw_chunk_rehash_in_this_additional_check": true
+}

@@ -1,0 +1,1012 @@
+{
+  "latest_complete_profile": {
+    "id": "r2m_quality_v2_train_S1_reference_b9619d27632772a6a19e",
+    "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S1_reference_b9619d27632772a6a19e",
+    "startup": {
+      "app_launcher_wall_s": 4.526353595312685,
+      "scope": "AppLauncher construction only; task USD build and physical initialization are separate",
+      "physics_dt_s": 0.005
+    },
+    "profile": {
+      "schema": "R2M_HOST_WALL_PROFILING_V1",
+      "physics_dt_s": 0.005,
+      "sim_step_host_wall_s": 191.89201960572973,
+      "sim_step_calls": 16252,
+      "rgbd_capture_processing_wall_s": 81.7522159088403,
+      "rgbd_frames": 171,
+      "phase_step_host_wall_s": {
+        "settle": 33.25822829967365,
+        "normal_pass_tap": 4.674601464532316,
+        "normal_pass_advance": 68.50750836450607,
+        "normal_brake": 11.844737920444459,
+        "core_dock_settle": 14.253647735808045,
+        "core_alignment_settle": 14.21811828110367,
+        "core_precontact_hand_trim": 8.3127794098109,
+        "extend": 13.514234816189855,
+        "hold": 0.8012308184988797,
+        "retract": 12.874506875872612,
+        "final_settle": 9.537708678282797,
+        "core_map_prepare": 0.04714279528707266,
+        "complete": 0.04757414571940899
+      },
+      "phase_steps": {
+        "settle": 2800,
+        "normal_pass_tap": 400,
+        "normal_pass_advance": 5924,
+        "normal_brake": 1000,
+        "core_dock_settle": 1200,
+        "core_alignment_settle": 1200,
+        "core_precontact_hand_trim": 700,
+        "extend": 1100,
+        "hold": 64,
+        "retract": 1056,
+        "final_settle": 800,
+        "core_map_prepare": 4,
+        "complete": 4
+      },
+      "synchronization": "No extra CUDA synchronization or altered physical step; host API wall time, not GPU kernel-only time",
+      "scene_build_parent_wall_s": 0.08041187701746821,
+      "phase_loop_timing_scope": "Wall spans between real command updates, including intervening physics, logging and RGB-D. These overlap component timings; never sum them as disjoint A/B/C/D costs.",
+      "phase_loop_wall_s": {
+        "settle": 77.65367929683998,
+        "normal_pass_tap": 9.913508130703121,
+        "normal_pass_advance": 217.01240736013278,
+        "normal_brake": 23.962158636189997,
+        "core_dock_settle": 28.6767819756642,
+        "core_alignment_settle": 28.76408669911325,
+        "core_precontact_hand_trim": 17.196265679318458,
+        "extend": 28.589454059954733,
+        "hold": 1.6484036296606064,
+        "retract": 27.23295523924753,
+        "final_settle": 20.02719635795802,
+        "core_map_prepare": 0.09643639205023646,
+        "complete": 0.09386394079774618
+      },
+      "vision_timing_records": [
+        {
+          "capture_latency_s": 0.2164558689109981,
+          "inference_latency_s": 2.1194732831791043,
+          "total_latency_s": 2.3447500099428
+        },
+        {
+          "capture_latency_s": 0.18945979326963425,
+          "inference_latency_s": 0.24557358911260962,
+          "total_latency_s": 0.44329187413677573
+        },
+        {
+          "capture_latency_s": 0.19177845166996121,
+          "inference_latency_s": 0.24285490810871124,
+          "total_latency_s": 0.4434196618385613
+        },
+        {
+          "capture_latency_s": 0.1886134329251945,
+          "inference_latency_s": 0.24154376611113548,
+          "total_latency_s": 0.4381375787779689
+        },
+        {
+          "capture_latency_s": 0.185752484947443,
+          "inference_latency_s": 0.24230872001498938,
+          "total_latency_s": 0.43617792101576924
+        },
+        {
+          "capture_latency_s": 0.1905643311329186,
+          "inference_latency_s": 0.24201717972755432,
+          "total_latency_s": 0.4407683089375496
+        },
+        {
+          "capture_latency_s": 0.18541477899998426,
+          "inference_latency_s": 0.24166751373559237,
+          "total_latency_s": 0.4355743629857898
+        },
+        {
+          "capture_latency_s": 0.19082402531057596,
+          "inference_latency_s": 0.2407070705667138,
+          "total_latency_s": 0.4400474922731519
+        },
+        {
+          "capture_latency_s": 0.1926482659764588,
+          "inference_latency_s": 0.2412154427729547,
+          "total_latency_s": 0.44225928792729974
+        },
+        {
+          "capture_latency_s": 0.19736783811822534,
+          "inference_latency_s": 0.2431220281869173,
+          "total_latency_s": 0.44883634336292744
+        },
+        {
+          "capture_latency_s": 0.19698990788310766,
+          "inference_latency_s": 0.24194905627518892,
+          "total_latency_s": 0.44724843092262745
+        },
+        {
+          "capture_latency_s": 0.1906674369238317,
+          "inference_latency_s": 0.24911616882309318,
+          "total_latency_s": 0.44985399581491947
+        },
+        {
+          "capture_latency_s": 0.19021807191893458,
+          "inference_latency_s": 0.2433345429599285,
+          "total_latency_s": 0.44186557782813907
+        },
+        {
+          "capture_latency_s": 0.18781244894489646,
+          "inference_latency_s": 0.2415837156586349,
+          "total_latency_s": 0.43792221788316965
+        },
+        {
+          "capture_latency_s": 0.18995168106630445,
+          "inference_latency_s": 0.24257714813575149,
+          "total_latency_s": 0.4407619731500745
+        },
+        {
+          "capture_latency_s": 0.18828434217721224,
+          "inference_latency_s": 0.24196383589878678,
+          "total_latency_s": 0.4387463191524148
+        },
+        {
+          "capture_latency_s": 0.18770606629550457,
+          "inference_latency_s": 0.24271066579967737,
+          "total_latency_s": 0.43860014295205474
+        },
+        {
+          "capture_latency_s": 0.1859074211679399,
+          "inference_latency_s": 0.2411522907204926,
+          "total_latency_s": 0.4359858459793031
+        },
+        {
+          "capture_latency_s": 0.1889411103911698,
+          "inference_latency_s": 0.24096222268417478,
+          "total_latency_s": 0.43811502726748586
+        },
+        {
+          "capture_latency_s": 0.19073478411883116,
+          "inference_latency_s": 0.24331034580245614,
+          "total_latency_s": 0.44327191822230816
+        },
+        {
+          "capture_latency_s": 0.18658320512622595,
+          "inference_latency_s": 0.24467995390295982,
+          "total_latency_s": 0.4397556991316378
+        },
+        {
+          "capture_latency_s": 0.18839798588305712,
+          "inference_latency_s": 0.2443049349822104,
+          "total_latency_s": 0.43681341083720326
+        },
+        {
+          "capture_latency_s": 0.1832579029724002,
+          "inference_latency_s": 0.24176423763856292,
+          "total_latency_s": 0.43338951701298356
+        },
+        {
+          "capture_latency_s": 0.18192488234490156,
+          "inference_latency_s": 0.24063721299171448,
+          "total_latency_s": 0.4314800431020558
+        },
+        {
+          "capture_latency_s": 0.18349643889814615,
+          "inference_latency_s": 0.23979325825348496,
+          "total_latency_s": 0.43214603001251817
+        },
+        {
+          "capture_latency_s": 0.1834423653781414,
+          "inference_latency_s": 0.2400172669440508,
+          "total_latency_s": 0.4329031463712454
+        },
+        {
+          "capture_latency_s": 0.18383938912302256,
+          "inference_latency_s": 0.24140063114464283,
+          "total_latency_s": 0.4332870552316308
+        },
+        {
+          "capture_latency_s": 0.18481165310367942,
+          "inference_latency_s": 0.24134937301278114,
+          "total_latency_s": 0.4344834671355784
+        },
+        {
+          "capture_latency_s": 0.18906812509521842,
+          "inference_latency_s": 0.24717821506783366,
+          "total_latency_s": 0.4446814632974565
+        },
+        {
+          "capture_latency_s": 0.18269550101831555,
+          "inference_latency_s": 0.24624637700617313,
+          "total_latency_s": 0.4373731128871441
+        },
+        {
+          "capture_latency_s": 0.18728453805670142,
+          "inference_latency_s": 0.24461307004094124,
+          "total_latency_s": 0.4413175377994776
+        },
+        {
+          "capture_latency_s": 0.18361952202394605,
+          "inference_latency_s": 0.24745118292048573,
+          "total_latency_s": 0.4397129463031888
+        },
+        {
+          "capture_latency_s": 0.18288223817944527,
+          "inference_latency_s": 0.24377996614202857,
+          "total_latency_s": 0.4355253493413329
+        },
+        {
+          "capture_latency_s": 0.18681756919249892,
+          "inference_latency_s": 0.24330198671668768,
+          "total_latency_s": 0.44005807815119624
+        },
+        {
+          "capture_latency_s": 0.18540514912456274,
+          "inference_latency_s": 0.24476194474846125,
+          "total_latency_s": 0.439963448792696
+        },
+        {
+          "capture_latency_s": 0.1782107218168676,
+          "inference_latency_s": 0.2461999119259417,
+          "total_latency_s": 0.43509770976379514
+        },
+        {
+          "capture_latency_s": 0.18702726904302835,
+          "inference_latency_s": 0.24612648133188486,
+          "total_latency_s": 0.4435893539339304
+        },
+        {
+          "capture_latency_s": 0.183541770093143,
+          "inference_latency_s": 0.25075154611840844,
+          "total_latency_s": 0.44395188335329294
+        },
+        {
+          "capture_latency_s": 0.18038781313225627,
+          "inference_latency_s": 0.24783214880153537,
+          "total_latency_s": 0.4381405501626432
+        },
+        {
+          "capture_latency_s": 0.18620560504496098,
+          "inference_latency_s": 0.25058873696252704,
+          "total_latency_s": 0.4460646300576627
+        },
+        {
+          "capture_latency_s": 0.18269197270274162,
+          "inference_latency_s": 0.25103152729570866,
+          "total_latency_s": 0.44340296601876616
+        },
+        {
+          "capture_latency_s": 0.17980599030852318,
+          "inference_latency_s": 0.24868049612268806,
+          "total_latency_s": 0.43790100421756506
+        },
+        {
+          "capture_latency_s": 0.18610251834616065,
+          "inference_latency_s": 0.24981598369777203,
+          "total_latency_s": 0.4470917503349483
+        },
+        {
+          "capture_latency_s": 0.18032516120001674,
+          "inference_latency_s": 0.25183894811198115,
+          "total_latency_s": 0.4419670160859823
+        },
+        {
+          "capture_latency_s": 0.18335149716585875,
+          "inference_latency_s": 0.254975579213351,
+          "total_latency_s": 0.44821719732135534
+        },
+        {
+          "capture_latency_s": 0.18591177696362138,
+          "inference_latency_s": 0.2562477341853082,
+          "total_latency_s": 0.4530939902178943
+        },
+        {
+          "capture_latency_s": 0.18063507927581668,
+          "inference_latency_s": 0.25782015174627304,
+          "total_latency_s": 0.45034407125785947
+        },
+        {
+          "capture_latency_s": 0.18943632720038295,
+          "inference_latency_s": 0.2635419717989862,
+          "total_latency_s": 0.46406723838299513
+        },
+        {
+          "capture_latency_s": 0.181828033644706,
+          "inference_latency_s": 0.2634300421923399,
+          "total_latency_s": 0.4566615237854421
+        },
+        {
+          "capture_latency_s": 0.18301617307588458,
+          "inference_latency_s": 0.2644835361279547,
+          "total_latency_s": 0.4581511770375073
+        },
+        {
+          "capture_latency_s": 0.18455233331769705,
+          "inference_latency_s": 0.2676360076293349,
+          "total_latency_s": 0.4646037179045379
+        },
+        {
+          "capture_latency_s": 0.180928363930434,
+          "inference_latency_s": 0.2702334178611636,
+          "total_latency_s": 0.46283751213923097
+        },
+        {
+          "capture_latency_s": 0.17981750005856156,
+          "inference_latency_s": 0.27534562489017844,
+          "total_latency_s": 0.4666658998467028
+        },
+        {
+          "capture_latency_s": 0.1870951196178794,
+          "inference_latency_s": 0.27779337437823415,
+          "total_latency_s": 0.4775556926615536
+        },
+        {
+          "capture_latency_s": 0.1817750702612102,
+          "inference_latency_s": 0.30086013674736023,
+          "total_latency_s": 0.4946407750248909
+        },
+        {
+          "capture_latency_s": 0.17934891814365983,
+          "inference_latency_s": 0.3007484870031476,
+          "total_latency_s": 0.49080328503623605
+        },
+        {
+          "capture_latency_s": 0.18561924900859594,
+          "inference_latency_s": 0.30458822613582015,
+          "total_latency_s": 0.500816373154521
+        },
+        {
+          "capture_latency_s": 0.1832704315893352,
+          "inference_latency_s": 0.308234975207597,
+          "total_latency_s": 0.502677361946553
+        },
+        {
+          "capture_latency_s": 0.18074449291452765,
+          "inference_latency_s": 0.30674052983522415,
+          "total_latency_s": 0.49844487896189094
+        },
+        {
+          "capture_latency_s": 0.18503356585279107,
+          "inference_latency_s": 0.3072450952604413,
+          "total_latency_s": 0.5032065771520138
+        },
+        {
+          "capture_latency_s": 0.18267558375373483,
+          "inference_latency_s": 0.31925654225051403,
+          "total_latency_s": 0.5127444658428431
+        },
+        {
+          "capture_latency_s": 0.18030217103660107,
+          "inference_latency_s": 0.31349797919392586,
+          "total_latency_s": 0.5066390302963555
+        },
+        {
+          "capture_latency_s": 0.1835696091875434,
+          "inference_latency_s": 0.31251113675534725,
+          "total_latency_s": 0.5078906458802521
+        },
+        {
+          "capture_latency_s": 0.19064151076599956,
+          "inference_latency_s": 0.31490314519032836,
+          "total_latency_s": 0.5098366639576852
+        },
+        {
+          "capture_latency_s": 0.18770176637917757,
+          "inference_latency_s": 0.24913243995979428,
+          "total_latency_s": 0.4414670020341873
+        },
+        {
+          "capture_latency_s": 0.1876131989993155,
+          "inference_latency_s": 0.23826004285365343,
+          "total_latency_s": 0.43173134606331587
+        },
+        {
+          "capture_latency_s": 0.1837555756792426,
+          "inference_latency_s": 0.31299949903041124,
+          "total_latency_s": 0.5081488788127899
+        },
+        {
+          "capture_latency_s": 0.18936824798583984,
+          "inference_latency_s": 0.3100731819868088,
+          "total_latency_s": 0.5106627801433206
+        },
+        {
+          "capture_latency_s": 0.18321674410253763,
+          "inference_latency_s": 0.3139667510986328,
+          "total_latency_s": 0.5088632139377296
+        },
+        {
+          "capture_latency_s": 0.18218168197199702,
+          "inference_latency_s": 0.31385753536596894,
+          "total_latency_s": 0.5075169573538005
+        },
+        {
+          "capture_latency_s": 0.1866733729839325,
+          "inference_latency_s": 0.3199514509178698,
+          "total_latency_s": 0.5178317571990192
+        },
+        {
+          "capture_latency_s": 0.18474766239523888,
+          "inference_latency_s": 0.31335853692144156,
+          "total_latency_s": 0.5221291123889387
+        },
+        {
+          "capture_latency_s": 0.18835604703053832,
+          "inference_latency_s": 0.3311607949435711,
+          "total_latency_s": 0.5431308676488698
+        },
+        {
+          "capture_latency_s": 0.19435494393110275,
+          "inference_latency_s": 0.3333778609521687,
+          "total_latency_s": 0.551624370738864
+        },
+        {
+          "capture_latency_s": 0.18716060416772962,
+          "inference_latency_s": 0.3317506080493331,
+          "total_latency_s": 0.5433039180934429
+        },
+        {
+          "capture_latency_s": 0.18866046471521258,
+          "inference_latency_s": 0.34835423808544874,
+          "total_latency_s": 0.5608099289238453
+        },
+        {
+          "capture_latency_s": 0.19168486492708325,
+          "inference_latency_s": 0.3411533357575536,
+          "total_latency_s": 0.5444624056108296
+        },
+        {
+          "capture_latency_s": 0.19757220288738608,
+          "inference_latency_s": 0.34221457270905375,
+          "total_latency_s": 0.5515172109007835
+        },
+        {
+          "capture_latency_s": 0.19001065427437425,
+          "inference_latency_s": 0.35615085205063224,
+          "total_latency_s": 0.5571082113310695
+        },
+        {
+          "capture_latency_s": 0.1985949189402163,
+          "inference_latency_s": 0.3424953678622842,
+          "total_latency_s": 0.5521704908460379
+        },
+        {
+          "capture_latency_s": 0.19089481001719832,
+          "inference_latency_s": 0.3344308761879802,
+          "total_latency_s": 0.5366635741665959
+        },
+        {
+          "capture_latency_s": 0.18416511081159115,
+          "inference_latency_s": 0.3628899329341948,
+          "total_latency_s": 0.5581580116413534
+        },
+        {
+          "capture_latency_s": 0.20297523867338896,
+          "inference_latency_s": 0.35428726207464933,
+          "total_latency_s": 0.5675953938625753
+        },
+        {
+          "capture_latency_s": 0.20517880003899336,
+          "inference_latency_s": 0.34438004437834024,
+          "total_latency_s": 0.5598645070567727
+        },
+        {
+          "capture_latency_s": 0.1916716331616044,
+          "inference_latency_s": 0.3558883205987513,
+          "total_latency_s": 0.5590553567744792
+        },
+        {
+          "capture_latency_s": 0.18694591289386153,
+          "inference_latency_s": 0.34497684007510543,
+          "total_latency_s": 0.5434040599502623
+        },
+        {
+          "capture_latency_s": 0.20112399477511644,
+          "inference_latency_s": 0.33849415415897965,
+          "total_latency_s": 0.5509996777400374
+        },
+        {
+          "capture_latency_s": 0.18967551831156015,
+          "inference_latency_s": 0.35022180061787367,
+          "total_latency_s": 0.5503536839969456
+        },
+        {
+          "capture_latency_s": 0.20007151924073696,
+          "inference_latency_s": 0.3335449215956032,
+          "total_latency_s": 0.5444318889640272
+        },
+        {
+          "capture_latency_s": 0.1921092001721263,
+          "inference_latency_s": 0.3614497701637447,
+          "total_latency_s": 0.5680705681443214
+        },
+        {
+          "capture_latency_s": 0.18918078811839223,
+          "inference_latency_s": 0.3531895410269499,
+          "total_latency_s": 0.5571923688985407
+        },
+        {
+          "capture_latency_s": 0.19409911800175905,
+          "inference_latency_s": 0.3355081183835864,
+          "total_latency_s": 0.5415732013061643
+        },
+        {
+          "capture_latency_s": 0.2176496726460755,
+          "inference_latency_s": 0.3512131320312619,
+          "total_latency_s": 0.5803084936924279
+        },
+        {
+          "capture_latency_s": 0.1914611510001123,
+          "inference_latency_s": 0.3478324320167303,
+          "total_latency_s": 0.5505058341659606
+        },
+        {
+          "capture_latency_s": 0.18625712301582098,
+          "inference_latency_s": 0.3435158468782902,
+          "total_latency_s": 0.5410530488006771
+        },
+        {
+          "capture_latency_s": 0.19503863668069243,
+          "inference_latency_s": 0.3470548912882805,
+          "total_latency_s": 0.5527559090405703
+        },
+        {
+          "capture_latency_s": 0.19449754105880857,
+          "inference_latency_s": 0.34740859270095825,
+          "total_latency_s": 0.5531491739675403
+        },
+        {
+          "capture_latency_s": 0.19841447426006198,
+          "inference_latency_s": 0.3358572036959231,
+          "total_latency_s": 0.5450870362110436
+        },
+        {
+          "capture_latency_s": 0.20045646093785763,
+          "inference_latency_s": 0.3452957281842828,
+          "total_latency_s": 0.5564217837527394
+        },
+        {
+          "capture_latency_s": 0.20162407075986266,
+          "inference_latency_s": 0.34824103815481067,
+          "total_latency_s": 0.5600694110617042
+        },
+        {
+          "capture_latency_s": 0.1924256938509643,
+          "inference_latency_s": 0.36501193093135953,
+          "total_latency_s": 0.5681593068875372
+        },
+        {
+          "capture_latency_s": 0.20047981292009354,
+          "inference_latency_s": 0.346150407101959,
+          "total_latency_s": 0.5571329211816192
+        },
+        {
+          "capture_latency_s": 0.18552133720368147,
+          "inference_latency_s": 0.3666718499734998,
+          "total_latency_s": 0.5626878333278
+        },
+        {
+          "capture_latency_s": 0.1855912869796157,
+          "inference_latency_s": 0.35998653434216976,
+          "total_latency_s": 0.5565276402048767
+        },
+        {
+          "capture_latency_s": 0.18624452222138643,
+          "inference_latency_s": 0.3257395038381219,
+          "total_latency_s": 0.5221146489493549
+        },
+        {
+          "capture_latency_s": 0.183034623041749,
+          "inference_latency_s": 0.33517864905297756,
+          "total_latency_s": 0.5294556999579072
+        },
+        {
+          "capture_latency_s": 0.18178664334118366,
+          "inference_latency_s": 0.3508955747820437,
+          "total_latency_s": 0.54512835200876
+        },
+        {
+          "capture_latency_s": 0.17806227784603834,
+          "inference_latency_s": 0.3291588113643229,
+          "total_latency_s": 0.5176008697599173
+        },
+        {
+          "capture_latency_s": 0.1786087118089199,
+          "inference_latency_s": 0.3269231282174587,
+          "total_latency_s": 0.5155770629644394
+        },
+        {
+          "capture_latency_s": 0.17486562300473452,
+          "inference_latency_s": 0.34160723676905036,
+          "total_latency_s": 0.5267701759003103
+        },
+        {
+          "capture_latency_s": 0.1920965788885951,
+          "inference_latency_s": 0.35956680634990335,
+          "total_latency_s": 0.5619485378265381
+        },
+        {
+          "capture_latency_s": 0.16686986200511456,
+          "inference_latency_s": 0.32852069893851876,
+          "total_latency_s": 0.5050947139970958
+        },
+        {
+          "capture_latency_s": 0.17693068273365498,
+          "inference_latency_s": 0.32392427138984203,
+          "total_latency_s": 0.5111515880562365
+        },
+        {
+          "capture_latency_s": 0.1906123929657042,
+          "inference_latency_s": 0.31312791677191854,
+          "total_latency_s": 0.5118561158888042
+        },
+        {
+          "capture_latency_s": 0.1460203710012138,
+          "inference_latency_s": 0.2599485353566706,
+          "total_latency_s": 0.41200755815953016
+        },
+        {
+          "capture_latency_s": 0.15289113204926252,
+          "inference_latency_s": 0.2504581823013723,
+          "total_latency_s": 0.4095728821121156
+        },
+        {
+          "capture_latency_s": 0.1554193622432649,
+          "inference_latency_s": 0.30235743056982756,
+          "total_latency_s": 0.4647618788294494
+        },
+        {
+          "capture_latency_s": 0.1407389580272138,
+          "inference_latency_s": 0.272055400069803,
+          "total_latency_s": 0.4179317792877555
+        },
+        {
+          "capture_latency_s": 0.16649453388527036,
+          "inference_latency_s": 0.2608848172239959,
+          "total_latency_s": 0.43266309704631567
+        },
+        {
+          "capture_latency_s": 0.16554215690121055,
+          "inference_latency_s": 0.24302227701991796,
+          "total_latency_s": 0.41334018809720874
+        },
+        {
+          "capture_latency_s": 0.1533489478752017,
+          "inference_latency_s": 0.27614158811047673,
+          "total_latency_s": 0.43830645363777876
+        },
+        {
+          "capture_latency_s": 0.1402083821594715,
+          "inference_latency_s": 0.22784265596419573,
+          "total_latency_s": 0.37196194101125
+        },
+        {
+          "capture_latency_s": 0.1396492118947208,
+          "inference_latency_s": 0.22148426622152328,
+          "total_latency_s": 0.3648645128123462
+        },
+        {
+          "capture_latency_s": 0.14149160590022802,
+          "inference_latency_s": 0.2750369240529835,
+          "total_latency_s": 0.42508236691355705
+        },
+        {
+          "capture_latency_s": 0.1373546402901411,
+          "inference_latency_s": 0.22259757202118635,
+          "total_latency_s": 0.36390604404732585
+        },
+        {
+          "capture_latency_s": 0.1452173301950097,
+          "inference_latency_s": 0.22270085383206606,
+          "total_latency_s": 0.37233697809278965
+        },
+        {
+          "capture_latency_s": 0.14053828828036785,
+          "inference_latency_s": 0.22005395079031587,
+          "total_latency_s": 0.36448938539251685
+        },
+        {
+          "capture_latency_s": 0.14242107700556517,
+          "inference_latency_s": 0.27639234298840165,
+          "total_latency_s": 0.4276538537815213
+        },
+        {
+          "capture_latency_s": 0.1446243468672037,
+          "inference_latency_s": 0.22228689724579453,
+          "total_latency_s": 0.3710488509386778
+        },
+        {
+          "capture_latency_s": 0.1423565149307251,
+          "inference_latency_s": 0.22123677702620625,
+          "total_latency_s": 0.367573213763535
+        },
+        {
+          "capture_latency_s": 0.1416504611261189,
+          "inference_latency_s": 0.22469796473160386,
+          "total_latency_s": 0.37021076725795865
+        },
+        {
+          "capture_latency_s": 0.14353254903107882,
+          "inference_latency_s": 0.2773803719319403,
+          "total_latency_s": 0.4296518247574568
+        },
+        {
+          "capture_latency_s": 0.13952778093516827,
+          "inference_latency_s": 0.22239817306399345,
+          "total_latency_s": 0.3657573270611465
+        },
+        {
+          "capture_latency_s": 0.13970625400543213,
+          "inference_latency_s": 0.2202138169668615,
+          "total_latency_s": 0.3637526058591902
+        },
+        {
+          "capture_latency_s": 0.1444576932117343,
+          "inference_latency_s": 0.27386110089719296,
+          "total_latency_s": 0.4268692438490689
+        },
+        {
+          "capture_latency_s": 0.14052099082618952,
+          "inference_latency_s": 0.2258437811397016,
+          "total_latency_s": 0.37027014419436455
+        },
+        {
+          "capture_latency_s": 0.1452902927994728,
+          "inference_latency_s": 0.2258964884094894,
+          "total_latency_s": 0.3750782972201705
+        },
+        {
+          "capture_latency_s": 0.14130040165036917,
+          "inference_latency_s": 0.2715953220613301,
+          "total_latency_s": 0.4214862287044525
+        },
+        {
+          "capture_latency_s": 0.13699188409373164,
+          "inference_latency_s": 0.2768816817551851,
+          "total_latency_s": 0.42271933890879154
+        },
+        {
+          "capture_latency_s": 0.14520132401958108,
+          "inference_latency_s": 0.27312771370634437,
+          "total_latency_s": 0.4269998627714813
+        },
+        {
+          "capture_latency_s": 0.13995572039857507,
+          "inference_latency_s": 0.27475618477910757,
+          "total_latency_s": 0.4235691004432738
+        },
+        {
+          "capture_latency_s": 0.13814946310594678,
+          "inference_latency_s": 0.2751596509478986,
+          "total_latency_s": 0.42205047234892845
+        },
+        {
+          "capture_latency_s": 0.1449309871532023,
+          "inference_latency_s": 0.22389398096129298,
+          "total_latency_s": 0.37272826628759503
+        },
+        {
+          "capture_latency_s": 0.14156970381736755,
+          "inference_latency_s": 0.22396385204046965,
+          "total_latency_s": 0.36945232190191746
+        },
+        {
+          "capture_latency_s": 0.13758034585043788,
+          "inference_latency_s": 0.27810168405994773,
+          "total_latency_s": 0.42464024387300014
+        },
+        {
+          "capture_latency_s": 0.143370829988271,
+          "inference_latency_s": 0.22407164191827178,
+          "total_latency_s": 0.37138004368171096
+        },
+        {
+          "capture_latency_s": 0.1404873337596655,
+          "inference_latency_s": 0.22061121510341763,
+          "total_latency_s": 0.365177215076983
+        },
+        {
+          "capture_latency_s": 0.1394249419681728,
+          "inference_latency_s": 0.2210733601823449,
+          "total_latency_s": 0.3646502858027816
+        },
+        {
+          "capture_latency_s": 0.14737686002627015,
+          "inference_latency_s": 0.22169410157948732,
+          "total_latency_s": 0.3729754616506398
+        },
+        {
+          "capture_latency_s": 0.1406554887071252,
+          "inference_latency_s": 0.22136944299563766,
+          "total_latency_s": 0.366143062710762
+        },
+        {
+          "capture_latency_s": 0.13869332987815142,
+          "inference_latency_s": 0.22283654380589724,
+          "total_latency_s": 0.3657940677367151
+        },
+        {
+          "capture_latency_s": 0.14614268532022834,
+          "inference_latency_s": 0.27611083583906293,
+          "total_latency_s": 0.4313601143658161
+        },
+        {
+          "capture_latency_s": 0.1410297187976539,
+          "inference_latency_s": 0.22369771683588624,
+          "total_latency_s": 0.368557445704937
+        },
+        {
+          "capture_latency_s": 0.13541114516556263,
+          "inference_latency_s": 0.22384250815957785,
+          "total_latency_s": 0.36325381230562925
+        },
+        {
+          "capture_latency_s": 0.15126348286867142,
+          "inference_latency_s": 0.27375488821417093,
+          "total_latency_s": 0.4337856867350638
+        },
+        {
+          "capture_latency_s": 0.14222794398665428,
+          "inference_latency_s": 0.2786758029833436,
+          "total_latency_s": 0.42948598600924015
+        },
+        {
+          "capture_latency_s": 0.1351767648011446,
+          "inference_latency_s": 0.22341692820191383,
+          "total_latency_s": 0.36263914685696363
+        },
+        {
+          "capture_latency_s": 0.14770339895039797,
+          "inference_latency_s": 0.27887342078611255,
+          "total_latency_s": 0.43519894359633327
+        },
+        {
+          "capture_latency_s": 0.14258728688582778,
+          "inference_latency_s": 0.2204160811379552,
+          "total_latency_s": 0.367126758210361
+        },
+        {
+          "capture_latency_s": 0.13795440085232258,
+          "inference_latency_s": 0.22190649528056383,
+          "total_latency_s": 0.3637847318314016
+        },
+        {
+          "capture_latency_s": 0.14663354121148586,
+          "inference_latency_s": 0.27977295592427254,
+          "total_latency_s": 0.4349912600591779
+        },
+        {
+          "capture_latency_s": 0.14178831782191992,
+          "inference_latency_s": 0.2239036071114242,
+          "total_latency_s": 0.3708501751534641
+        },
+        {
+          "capture_latency_s": 0.1399504621513188,
+          "inference_latency_s": 0.22831627866253257,
+          "total_latency_s": 0.37242911383509636
+        },
+        {
+          "capture_latency_s": 0.14700910402461886,
+          "inference_latency_s": 0.2817333182319999,
+          "total_latency_s": 0.4375696713104844
+        },
+        {
+          "capture_latency_s": 0.1404285873286426,
+          "inference_latency_s": 0.22097486490383744,
+          "total_latency_s": 0.36592313600704074
+        },
+        {
+          "capture_latency_s": 0.14018259616568685,
+          "inference_latency_s": 0.22240914404392242,
+          "total_latency_s": 0.36692799907177687
+        },
+        {
+          "capture_latency_s": 0.1482522739097476,
+          "inference_latency_s": 0.2772804577834904,
+          "total_latency_s": 0.43645147094503045
+        },
+        {
+          "capture_latency_s": 0.14272965118288994,
+          "inference_latency_s": 0.22243865672498941,
+          "total_latency_s": 0.3690379629842937
+        },
+        {
+          "capture_latency_s": 0.14109743991866708,
+          "inference_latency_s": 0.22175949392840266,
+          "total_latency_s": 0.3667083038017154
+        },
+        {
+          "capture_latency_s": 0.14570548804476857,
+          "inference_latency_s": 0.27549968799576163,
+          "total_latency_s": 0.43008003290742636
+        },
+        {
+          "capture_latency_s": 0.141465128865093,
+          "inference_latency_s": 0.2257988452911377,
+          "total_latency_s": 0.37116090999916196
+        }
+      ]
+    },
+    "profile_sha256": "4c264f928364c73eca5e51d5faa98ab183e1b62ee824d83510ebfc53c523262f",
+    "worker_wall_s": 483.8636948359199
+  },
+  "reference_audit_s": [
+    0.3254784597083926,
+    2.467205580789596,
+    0.331689870916307,
+    0.27747377613559365,
+    0.009989249054342508,
+    2.636454883031547,
+    9.025663567241281,
+    0.3292959160171449,
+    0.32756251795217395,
+    0.3643643199466169,
+    2.4864073963835835,
+    0.40424590185284615
+  ],
+  "F_single_initialization_fit_s": [
+    19.330548712052405,
+    21.954224694054574,
+    14.546870867256075,
+    28.53177186474204,
+    25.587171946186572
+  ],
+  "G_five_initializations_total_s": 110.1095986389555,
+  "H_validation_s_by_initialization": [
+    3.2017651754431427,
+    3.778440774884075,
+    2.529365262016654,
+    4.790775765199214,
+    4.359815375413746
+  ],
+  "H_fresh_independent_calibration_s": null,
+  "E_new_protocol_feature_export": "Recorded by COHORT_STATUS.json after same-contract collection; not yet available if that file is absent",
+  "I_native_replay_render_wall": [
+    {
+      "scene": "S1",
+      "video": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/videos/S1_LATEST_CALIBRATED_129_95184294a107fe7b912c.mp4",
+      "wall_s": 64.77548004966229,
+      "source": "expa_r5_validation_S1_R2_M_95184294a107fe7b912c"
+    },
+    {
+      "scene": "S2",
+      "video": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/videos/S2_LATEST_CALIBRATED_129_a296052fe9d9824d54db.mp4",
+      "wall_s": 59.77183085307479,
+      "source": "expa_r5_validation_S2_R2_M_a296052fe9d9824d54db"
+    },
+    {
+      "scene": "S4",
+      "video": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/videos/S4_LATEST_CALIBRATED_129_8bab07a42089d9ab3b42.mp4",
+      "wall_s": 50.35808157036081,
+      "source": "expa_r5_validation_S4_R2_M_8bab07a42089d9ab3b42"
+    },
+    {
+      "scene": "S5",
+      "video": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/videos/S5_LATEST_CALIBRATED_129_8304d50b439f9eb8cb66.mp4",
+      "wall_s": 47.51432602899149,
+      "source": "expa_r5_validation_S5_R2_M_8304d50b439f9eb8cb66"
+    },
+    {
+      "scene": "S6",
+      "video": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/videos/S6_LATEST_CALIBRATED_129_bd1d9f2a8b7e1a38773d.mp4",
+      "wall_s": 48.4933375348337,
+      "source": "expa_r5_validation_S6_R2_M_bd1d9f2a8b7e1a38773d"
+    },
+    {
+      "scene": "S7",
+      "video": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/videos/S7_LATEST_CALIBRATED_129_2288904fe2e6971a5679.mp4",
+      "wall_s": 106.36343909427524,
+      "source": "expa_r5_validation_S7_R2_M_2288904fe2e6971a5679"
+    },
+    {
+      "scene": "S6",
+      "video": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/videos/S6_LATEST_CALIBRATED_129_bd1d9f2a8b7e1a38773d_OVERHEAD_V2.mp4",
+      "wall_s": 48.168100592214614,
+      "source": "expa_r5_validation_S6_R2_M_bd1d9f2a8b7e1a38773d"
+    }
+  ],
+  "I_scientific_replay_render_s": [
+    14.740649661049247,
+    14.644221568945795
+  ],
+  "overlapping_components_not_a_disjoint_sum": true,
+  "D_is_sim_step_host_API_including_requested_render_not_pure_GPU_kernel": true,
+  "missing_measurements": [
+    "GPU-kernel-only PhysX duration",
+    "entire USD/robot construction separated from all other initialization",
+    "fresh independent Calibration wall time until actually executed"
+  ]
+}

@@ -1,0 +1,498 @@
+{
+  "cases": [
+    {
+      "audit": {
+        "episode_id": "expa_r5_calibration_S6_REFERENCE_926e6113a2c4f1eb0025",
+        "split": "calibration",
+        "scene": "S6",
+        "physical_family": "expa_r5_calibration_2003000_outer",
+        "label": 0,
+        "reference_truth_reliable": true,
+        "reference_reason": "R5_INDEPENDENT_NATIVE_BARRIER_AND_VALID_PHYSICAL_HISTORY_RETURN_SEPARATE",
+        "history_source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/histories/expa_r5_calibration_S6_REFERENCE_926e6113a2c4f1eb0025_729350722ba17850.npz",
+        "history_sha256": "eecae70261355178fc1eacb44a3559661ee78aad589d96e3191af61798764d8c",
+        "start_s": 37.565,
+        "end_s": 40.165,
+        "duration_s": 2.6000000000000014,
+        "initial_depth_LR_cm": [
+          -10.298198699951172,
+          -10.858428955078125
+        ],
+        "max_depth_LR_cm": [
+          1.146852970123291,
+          -0.3467261791229248
+        ],
+        "actual_forward_progress_LR_cm": [
+          11.445051193237305,
+          10.511702537536621
+        ],
+        "reference_progress_LR_cm": [
+          8.88520336151123,
+          7.210453033447266
+        ],
+        "pelvis_xyz_range_cm": [
+          2.5184690952301025,
+          0.2529074549674988,
+          0.18256902694702148
+        ],
+        "pelvis_height_start_end_m": [
+          0.7449542880058289,
+          0.7461078763008118
+        ],
+        "maximum_tilt_rad": 0.045991409569978714,
+        "tracking_rms_LR_rad": [
+          0.028635691851377487,
+          0.031687863171100616
+        ],
+        "exported_effort_proxy_rms_LR": [
+          1.4700616598129272,
+          1.6434170007705688
+        ],
+        "motor_events": [
+          {
+            "step": 7932,
+            "time_s": 39.660000000000004,
+            "hand": 1,
+            "reason": "BOUNDED_MOTOR_RESPONSE_HOLD_NOT_REFERENCE_LABEL",
+            "error_increase_rad": 0.014253558591008186,
+            "load_ratio": 0.13765168190002441
+          }
+        ],
+        "probe_complete": true,
+        "protocol": "EXPA_R4_EARLY_REFERENCE_HOLD_V1",
+        "alignment_revision": "R2M_STANDING_SHOULDER_TARGET_V1",
+        "initialization_mode": "rgbd",
+        "truth_not_model_input": true,
+        "end_exploration_events": [
+          {
+            "time_s": 39.88,
+            "previous": "extend",
+            "phase": "hold",
+            "reason": "CORE_V4_FIRST_RESPONSE_BOUNDED_INFORMATION_END"
+          },
+          {
+            "time_s": 40.2,
+            "previous": "hold",
+            "phase": "retract",
+            "reason": "CORE_CONTINUOUS_SUPPORTED_RETURN"
+          }
+        ],
+        "near_hand_aabb_gap_LR_m": [
+          0.009996253517376548,
+          0.016867435343122253
+        ],
+        "cloth_deformation_m": 0.035305093973875046,
+        "quiet_motion_m": 0.0008161923033185303,
+        "first_credible_interaction_s": 39.4,
+        "credible_interaction": true,
+        "face_proximity_proxy": {
+          "artifact": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/face_audits/expa_r5_calibration_S6_REFERENCE_926e6113a2c4f1eb0025_06820cb1f80fb1ec.json",
+          "valid_proximity_proxy": true,
+          "first_near_proxy_s": 39.4,
+          "direct_contact_certified": false,
+          "tolerance_m": 0.005
+        },
+        "evidence_type": "quiet cloth deformation + near-hand proxy; not native contact certificate",
+        "strict_interaction_gate_passed": true,
+        "insufficient_reason": null,
+        "actual_execution_complete": true,
+        "audit_wall_s": 0.02584817400202155,
+        "clearly_remote_without_deformation": false,
+        "evidence_tier": "INTERACTION_PROXY_OBSERVED_SUFFICIENCY_UNCERTIFIED",
+        "automatic_label_change": false
+      },
+      "wall": {
+        "usd_sha256": "e39662e3820ca365f4a21633d84a871e760aca0d5d161d01e54134aef65a21a7",
+        "meters_per_unit": 1.0,
+        "collider_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+        "front_x_m": 0.7800000123679638,
+        "center_x_m": 0.800000011920929,
+        "thickness_x_m": 0.03999999910593033,
+        "world_min_m": [
+          0.7800000123679638,
+          -0.7652775402677605,
+          2.2351741790771484e-08
+        ],
+        "world_max_m": [
+          0.8200000114738941,
+          0.7652775402677605,
+          1.9999999776482582
+        ],
+        "world_matrix_row_convention": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            38.263877868652344,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            50.0,
+            0.0
+          ],
+          [
+            0.800000011920929,
+            0.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "linear_offdiagonal_max": 0.0,
+        "type": "Cube",
+        "cube_size": 0.04,
+        "collision_enabled": true,
+        "authored_contact_offset": 0.004999999888241291,
+        "authored_rest_offset": 0.0,
+        "same_render_collision_prim": true,
+        "parent_paths": [
+          "/World/Bimanual/RigidBarrier/geometry",
+          "/World/Bimanual/RigidBarrier"
+        ],
+        "caveat": "Axis-normal separation exact for this unrotated authored cube; hand envelopes are not cooked-hull contact certificates"
+      },
+      "geometry_200hz": {
+        "native_hand_vertex_min_wall_gap_LR_m": [
+          0.04785310126413178,
+          0.06308779728226455
+        ],
+        "local_cloth_min_wall_gap_m": 0.02645544335246086,
+        "cloth_global_min_wall_gap_m": 0.01999996230006218,
+        "native_geometry_frames": 521,
+        "exact_contact_certificate": false,
+        "hand_library_sha256": "8baeec922acf936d16ece36d3a931788c976aa39a294b96d4cbe0518ce75bcd9"
+      },
+      "prediction": {
+        "time": [
+          37.565,
+          37.615,
+          37.665,
+          37.715,
+          37.765,
+          37.815,
+          37.865,
+          37.915,
+          37.965,
+          38.015,
+          38.065,
+          38.115,
+          38.165,
+          38.215,
+          38.265,
+          38.315,
+          38.365,
+          38.415,
+          38.465,
+          38.515,
+          38.565,
+          38.615,
+          38.665,
+          38.715,
+          38.765,
+          38.815,
+          38.865,
+          38.915,
+          38.965,
+          39.015,
+          39.065,
+          39.115,
+          39.165,
+          39.215,
+          39.265,
+          39.315,
+          39.365,
+          39.415,
+          39.465,
+          39.515,
+          39.565,
+          39.615,
+          39.665,
+          39.715,
+          39.765,
+          39.815,
+          39.865,
+          39.915,
+          39.965,
+          40.015,
+          40.065,
+          40.115,
+          40.165
+        ],
+        "p_trav": [
+          0.4474754333496094,
+          0.4191862642765045,
+          0.3434016704559326,
+          0.2890438139438629,
+          0.2807543873786926,
+          0.3121163845062256,
+          0.33291739225387573,
+          0.4105660617351532,
+          0.6733617782592773,
+          0.884099543094635,
+          0.9210070967674255,
+          0.948458731174469,
+          0.9397904276847839,
+          0.9090896248817444,
+          0.8781836032867432,
+          0.823797881603241,
+          0.7667997479438782,
+          0.6689401268959045,
+          0.69940185546875,
+          0.7797279357910156,
+          0.8247629404067993,
+          0.9088185429573059,
+          0.9339109063148499,
+          0.9556421637535095,
+          0.969340443611145,
+          0.9818651080131531,
+          0.9829110503196716,
+          0.9866531491279602,
+          0.9807960987091064,
+          0.95076584815979,
+          0.9158117175102234,
+          0.8742951154708862,
+          0.8703272342681885,
+          0.9006490111351013,
+          0.9230828881263733,
+          0.935332715511322,
+          0.9311267137527466,
+          0.9400970339775085,
+          0.9514742493629456,
+          0.9824610352516174,
+          0.9906189441680908,
+          0.9965308308601379,
+          0.9980096220970154,
+          0.9967342615127563,
+          0.9939888715744019,
+          0.9810603857040405,
+          0.9441916346549988,
+          0.9043521881103516,
+          0.8706851005554199,
+          0.810133159160614,
+          0.7692033052444458,
+          0.6240211725234985,
+          0.5677094459533691
+        ],
+        "checkpoint_sha256": "78047e7f275371d0504b16008bbfdb3b17570f6f31e7f79cdf1129450f7f15a7",
+        "offline_replay": true
+      },
+      "interpretation": "Shortened history and unproven wall constraint; model false-pass retained"
+    },
+    {
+      "audit": {
+        "episode_id": "expa_r5_calibration_S2_REFERENCE_ad6a1f9d75fe202dbee6",
+        "split": "calibration",
+        "scene": "S2",
+        "physical_family": "expa_r5_calibration_2004000_outer_S2",
+        "label": 1,
+        "reference_truth_reliable": true,
+        "reference_reason": "INDEPENDENT_FULL_BODY_3M_RELEASE",
+        "history_source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/histories/expa_r5_calibration_S2_REFERENCE_ad6a1f9d75fe202dbee6_4380ce0f288f6464.npz",
+        "history_sha256": "123e8ded5c190cdcb7fa601d064dd9bf574681b69676886a2aab7dd7c1b68d30",
+        "start_s": 23.505,
+        "end_s": 25.705000000000002,
+        "duration_s": 2.200000000000003,
+        "initial_depth_LR_cm": [
+          -4.526388645172119,
+          -4.52447509765625
+        ],
+        "max_depth_LR_cm": [
+          7.480889320373535,
+          7.173675537109375
+        ],
+        "actual_forward_progress_LR_cm": [
+          12.007278442382812,
+          11.698150634765625
+        ],
+        "reference_progress_LR_cm": [
+          4.858209133148193,
+          4.597073554992676
+        ],
+        "pelvis_xyz_range_cm": [
+          7.023134708404541,
+          0.9290862679481506,
+          0.6205141544342041
+        ],
+        "pelvis_height_start_end_m": [
+          0.7452374696731567,
+          0.7408306002616882
+        ],
+        "maximum_tilt_rad": 0.073491171002388,
+        "tracking_rms_LR_rad": [
+          0.026177773252129555,
+          0.02858673594892025
+        ],
+        "exported_effort_proxy_rms_LR": [
+          1.343881368637085,
+          1.5424928665161133
+        ],
+        "motor_events": [
+          {
+            "step": 5036,
+            "time_s": 25.18,
+            "hand": 1,
+            "reason": "BOUNDED_MOTOR_RESPONSE_HOLD_NOT_REFERENCE_LABEL",
+            "error_increase_rad": 0.012841720134019852,
+            "load_ratio": 0.10683631896972656
+          }
+        ],
+        "probe_complete": true,
+        "protocol": "EXPA_R4_EARLY_REFERENCE_HOLD_V1",
+        "alignment_revision": "R2M_STANDING_SHOULDER_TARGET_V1",
+        "initialization_mode": "controlled",
+        "truth_not_model_input": true,
+        "end_exploration_events": [
+          {
+            "time_s": 25.400000000000002,
+            "previous": "extend",
+            "phase": "hold",
+            "reason": "CORE_V4_FIRST_RESPONSE_BOUNDED_INFORMATION_END"
+          },
+          {
+            "time_s": 25.72,
+            "previous": "hold",
+            "phase": "retract",
+            "reason": "CORE_CONTINUOUS_SUPPORTED_RETURN"
+          }
+        ],
+        "near_hand_aabb_gap_LR_m": [
+          0.008713086714442826,
+          0.012962927932881006
+        ],
+        "cloth_deformation_m": 0.09961451590061188,
+        "quiet_motion_m": 0.0006249941070564091,
+        "first_credible_interaction_s": 24.400000000000002,
+        "credible_interaction": true,
+        "face_proximity_proxy": {
+          "artifact": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/face_audits/expa_r5_calibration_S2_REFERENCE_ad6a1f9d75fe202dbee6_542ba5a6351ee91f.json",
+          "valid_proximity_proxy": true,
+          "first_near_proxy_s": 24.400000000000002,
+          "direct_contact_certified": false,
+          "tolerance_m": 0.005
+        },
+        "evidence_type": "quiet cloth deformation + near-hand proxy; not native contact certificate",
+        "strict_interaction_gate_passed": true,
+        "insufficient_reason": null,
+        "actual_execution_complete": true,
+        "audit_wall_s": 0.9469558810815215,
+        "clearly_remote_without_deformation": false,
+        "evidence_tier": "INTERACTION_PROXY_OBSERVED_SUFFICIENCY_UNCERTIFIED",
+        "automatic_label_change": false
+      },
+      "wall": {
+        "usd_sha256": "1af13da7c39a34e447038d235893618a66dae8edf4925eb51f2c016314bddef6",
+        "meters_per_unit": 1.0,
+        "collider_path": null
+      },
+      "geometry_200hz": {},
+      "prediction": {
+        "time": [
+          23.505,
+          23.555,
+          23.605,
+          23.655,
+          23.705000000000002,
+          23.755,
+          23.805,
+          23.855,
+          23.905,
+          23.955000000000002,
+          24.005,
+          24.055,
+          24.105,
+          24.155,
+          24.205000000000002,
+          24.255,
+          24.305,
+          24.355,
+          24.405,
+          24.455000000000002,
+          24.505,
+          24.555,
+          24.605,
+          24.655,
+          24.705000000000002,
+          24.755,
+          24.805,
+          24.855,
+          24.905,
+          24.955000000000002,
+          25.005,
+          25.055,
+          25.105,
+          25.155,
+          25.205000000000002,
+          25.255,
+          25.305,
+          25.355,
+          25.405,
+          25.455000000000002,
+          25.505,
+          25.555,
+          25.605,
+          25.655,
+          25.705000000000002
+        ],
+        "p_trav": [
+          0.763761043548584,
+          0.8112494945526123,
+          0.7836554646492004,
+          0.8062346577644348,
+          0.8330469727516174,
+          0.8599295616149902,
+          0.8824387788772583,
+          0.9311568737030029,
+          0.9606004953384399,
+          0.9713982939720154,
+          0.9789093732833862,
+          0.9819137454032898,
+          0.9857091903686523,
+          0.9844862818717957,
+          0.9717804193496704,
+          0.9480749368667603,
+          0.9275963306427002,
+          0.9137144088745117,
+          0.9319285154342651,
+          0.9502188563346863,
+          0.9710404872894287,
+          0.9795081615447998,
+          0.9850404262542725,
+          0.9856979846954346,
+          0.9862280488014221,
+          0.9887139201164246,
+          0.9950451850891113,
+          0.9968996047973633,
+          0.9977578520774841,
+          0.9970343112945557,
+          0.9969068169593811,
+          0.9971680045127869,
+          0.9962294697761536,
+          0.9929686188697815,
+          0.9914271831512451,
+          0.990915834903717,
+          0.9864785075187683,
+          0.9689110517501831,
+          0.9447510242462158,
+          0.9428389668464661,
+          0.9310844540596008,
+          0.8885301947593689,
+          0.6525713801383972,
+          0.2781010568141937,
+          0.2490253448486328
+        ],
+        "checkpoint_sha256": "78047e7f275371d0504b16008bbfdb3b17570f6f31e7f79cdf1129450f7f15a7",
+        "offline_replay": true
+      },
+      "interpretation": "Substantial cloth response observed; false-reject cannot be dismissed as no-contact; early motor HOLD and body compensation truncate evidence"
+    }
+  ],
+  "wall_s": 1.2312280391342938,
+  "old_calibration_used_for_diagnosis_not_training": true,
+  "source_sha256": "142b6a23f69256423336d56d8f81eb803901c15e70badd424c7eca2996f6bffc"
+}

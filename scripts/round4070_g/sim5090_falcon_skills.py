@@ -997,7 +997,11 @@ def main():
         if not args.disable_periodic_stack_dump:
             faulthandler.dump_traceback_later(90, repeat=True)
         from isaaclab.app import AppLauncher
+        app_started_wall=time.monotonic()
         app = AppLauncher(headless=True, device='cuda:0', multi_gpu=False,enable_cameras=(args.task=='ordinary_skills' and args.ordinary_test in ('dock','side','workflow')) or args.task in ('rgbd_cloth','rgbd_validate') or (args.task=='standing_probe' and args.standing_test in ('dock','contact'))).app
+        if args.standing_protocol and read(args.standing_protocol).get('core_protocol_data_version','').startswith('R2M_EFFECTIVE_PROBE_V2'):
+            write(args.run_root/'quality_kit_startup_timing.json',dict(app_launcher_wall_s=time.monotonic()-app_started_wall,
+                scope='AppLauncher construction only; task USD build and physical initialization are separate',physics_dt_s=args.physics_dt))
         try:
             execute(args)
         except BaseException as exc:

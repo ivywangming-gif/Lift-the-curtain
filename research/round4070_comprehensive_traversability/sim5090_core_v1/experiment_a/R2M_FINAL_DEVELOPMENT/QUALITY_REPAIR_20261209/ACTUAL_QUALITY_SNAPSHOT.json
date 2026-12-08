@@ -1,0 +1,3010 @@
+{
+  "asof_hkt": "2026-12-09T02:14:41+08:00",
+  "reference_cohort_counts": {
+    "train:1": 78,
+    "train:0": 29,
+    "validation:1": 52,
+    "validation:0": 18,
+    "calibration:1": 36,
+    "calibration:0": 12
+  },
+  "reference_episode_count": 225,
+  "additional_old_protocol_references": [
+    {
+      "id": "expa_r5_validation_S1_REFERENCE_f418a855822434d50dbb",
+      "label": 1,
+      "split": "validation",
+      "scene": "S1"
+    },
+    {
+      "id": "expa_r5_validation_S4_REFERENCE_038413b6060457e5ea4d",
+      "label": 0,
+      "split": "validation",
+      "scene": "S4"
+    },
+    {
+      "id": "expa_r5_validation_S7_REFERENCE_2c2d3f1cf6b1201454e5",
+      "label": 1,
+      "split": "validation",
+      "scene": "S7"
+    },
+    {
+      "id": "expa_r5_calibration_S1_REFERENCE_715be4c89925330ab6c4",
+      "label": 1,
+      "split": "calibration",
+      "scene": "S1"
+    },
+    {
+      "id": "expa_r5_calibration_S2_REFERENCE_1b9a9103d17a946ad910",
+      "label": 1,
+      "split": "calibration",
+      "scene": "S2"
+    },
+    {
+      "id": "expa_r5_calibration_S4_REFERENCE_a9d624206eac6d10b2ff",
+      "label": 0,
+      "split": "calibration",
+      "scene": "S4"
+    },
+    {
+      "id": "expa_r5_calibration_S9_REFERENCE_f5d1c957fe5704f2b495",
+      "label": 1,
+      "split": "calibration",
+      "scene": "S9"
+    }
+  ],
+  "quality_summary": {
+    "episodes": 225,
+    "credible_interaction": 194,
+    "insufficient": 31,
+    "audit_errors": 0,
+    "hold_before_credible_interaction": 31,
+    "scenes": {
+      "S1": {
+        "n": 48,
+        "credible": 38
+      },
+      "S2": {
+        "n": 53,
+        "credible": 42
+      },
+      "S3": {
+        "n": 12,
+        "credible": 12
+      },
+      "S4": {
+        "n": 18,
+        "credible": 18
+      },
+      "S5": {
+        "n": 10,
+        "credible": 10
+      },
+      "S6": {
+        "n": 19,
+        "credible": 19
+      },
+      "S7": {
+        "n": 10,
+        "credible": 3
+      },
+      "S8": {
+        "n": 14,
+        "credible": 11
+      },
+      "S9": {
+        "n": 41,
+        "credible": 41
+      }
+    },
+    "wall_s": 145.42024215869606,
+    "evidence_tiers": {
+      "INTERACTION_PROXY_OBSERVED_SUFFICIENCY_UNCERTIFIED": 194,
+      "COLLISION_OFFSET_AND_INFORMATION_SUFFICIENCY_UNRESOLVED": 6,
+      "REMOTE_WITHOUT_DEFORMATION_REVIEW_TERMINAL_SUPERVISION": 25
+    },
+    "clearly_remote_by_split_label": {
+      "train:1": 14,
+      "validation:1": 5,
+      "calibration:1": 6
+    },
+    "not_proven_is_not_no_contact": true
+  },
+  "new_physics": [
+    {
+      "id": "r2m_quality_v2_train_S1_free_f73931782d974589d7e6",
+      "scene": "S1",
+      "role": "diagnostic_no_contact",
+      "contract": "R2M_EFFECTIVE_PROBE_V2",
+      "status": "COMPLETED",
+      "native_steps": 7784,
+      "worker_wall_s": 185.8808155232109,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "acceptance": {
+        "motion_quality": true,
+        "full_return": true,
+        "reach": true,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "return_audit": {
+        "valid": true,
+        "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+        "world_return_error_LR_m": [
+          7.371015726675978e-06,
+          6.946323082956951e-06
+        ],
+        "pelvis_xyz_range_m": [
+          0.014198511838912964,
+          0.008780212141573429,
+          0.004471242427825928
+        ],
+        "hand_height_range_LR_m": [
+          0.020296812057495117,
+          0.020664572715759277
+        ],
+        "hand_height_quality_pass": true,
+        "hand_height_is_quality_annotation_only": true,
+        "native_guard_clean_all_samples": true,
+        "baseline_window_s": [
+          22.5,
+          23.495
+        ],
+        "final_window_s": [
+          38.405,
+          38.9
+        ],
+        "final_palm_speed_max_mps": 0.02423710934817791,
+        "thresholds": {
+          "world_return_m": 0.06,
+          "pelvis_xy_range_m": 0.08,
+          "hand_height_range_m": 0.08
+        },
+        "sources": [
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S1_free_f73931782d974589d7e6/legal_proprio_200hz/index.json",
+            "sha256": "597bf20fb222c6afa486394096aa77d224efaa75b9e72f364a985622ec851748"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S1_free_f73931782d974589d7e6/standing_trace.npz",
+            "sha256": "acda819b4053dce2768b9e16bc556c4f9b8e748afd563749692b322bd6a32dfb"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S1_free_f73931782d974589d7e6/cloth_skill_result.json",
+            "sha256": "5be2963f29d93d67f04bc481756544d459c80634184255b3b2659d51d8eefe2f"
+          }
+        ],
+        "all_legal_chunks_sha256_verified": 20
+      },
+      "depth_LR_cm": [
+        -26.487895965576172,
+        -30.398582458496094
+      ],
+      "motor_hold_events": [],
+      "reference_progress": [
+        0.8526023061169804,
+        0.8526023061169804
+      ],
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S1_free_f73931782d974589d7e6",
+      "source_result_sha256": "1f740edd6377469232ec3087bc4d255a37b3bb68289be6e980633af202e98857"
+    },
+    {
+      "id": "r2m_quality_v2_train_S1_reference_909b4c992554d15d7c44",
+      "scene": "S1",
+      "role": "reference",
+      "contract": "R2M_EFFECTIVE_PROBE_V2",
+      "status": "COMPLETED",
+      "native_steps": 12324,
+      "worker_wall_s": 350.1635144292377,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "acceptance": {
+        "motion_quality": true,
+        "full_return": true,
+        "reach": true,
+        "ordinary_probe": true,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": true,
+        "passage": true
+      },
+      "return_audit": {
+        "valid": true,
+        "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+        "world_return_error_LR_m": [
+          5.143038379173959e-06,
+          3.20319509228284e-06
+        ],
+        "pelvis_xyz_range_m": [
+          0.009498775005340576,
+          0.009635863825678825,
+          0.00457388162612915
+        ],
+        "hand_height_range_LR_m": [
+          0.018880844116210938,
+          0.020430445671081543
+        ],
+        "hand_height_quality_pass": true,
+        "hand_height_is_quality_annotation_only": true,
+        "native_guard_clean_all_samples": true,
+        "baseline_window_s": [
+          22.5,
+          23.495
+        ],
+        "final_window_s": [
+          38.345,
+          38.84
+        ],
+        "final_palm_speed_max_mps": 0.024119732901453972,
+        "thresholds": {
+          "world_return_m": 0.06,
+          "pelvis_xy_range_m": 0.08,
+          "hand_height_range_m": 0.08
+        },
+        "sources": [
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S1_reference_909b4c992554d15d7c44/legal_proprio_200hz/index.json",
+            "sha256": "aeba8c7a1419a799cdec7e8a9a94024b652427766f4e5577470fc4d01ba7b3f0"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S1_reference_909b4c992554d15d7c44/standing_trace.npz",
+            "sha256": "1fd16d871f97b345f0edca3f44cf1388a6823f699f408b72c811a508c7e3f9da"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S1_reference_909b4c992554d15d7c44/cloth_skill_result.json",
+            "sha256": "5cfc1c2bad452ef4dc9587c7cd51d2b7e3aad5a54917d44ca42affff97476c0e"
+          }
+        ],
+        "all_legal_chunks_sha256_verified": 31
+      },
+      "depth_LR_cm": [
+        18.083751678466797,
+        14.276909828186035
+      ],
+      "motor_hold_events": [],
+      "reference_progress": [
+        0.8442385207299226,
+        0.8442385207299226
+      ],
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S1_reference_909b4c992554d15d7c44",
+      "source_result_sha256": "27bd58364ccc6a9054d959c87d5983f6b40ed085aa7ed3f3cb9489ddbbd8e59f"
+    },
+    {
+      "id": "r2m_quality_v2_train_S2_reference_c467a9cdf52d3f9ada3b",
+      "scene": "S2",
+      "role": "reference",
+      "contract": "R2M_EFFECTIVE_PROBE_V2",
+      "status": "COMPLETED",
+      "native_steps": 12352,
+      "worker_wall_s": 356.2374354689382,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "acceptance": {
+        "motion_quality": true,
+        "full_return": true,
+        "reach": true,
+        "ordinary_probe": true,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": true,
+        "passage": true
+      },
+      "return_audit": {
+        "valid": true,
+        "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+        "world_return_error_LR_m": [
+          0.00016462214989587665,
+          0.00018203607760369778
+        ],
+        "pelvis_xyz_range_m": [
+          0.015527933835983276,
+          0.00981053989380598,
+          0.004566609859466553
+        ],
+        "hand_height_range_LR_m": [
+          0.017657756805419922,
+          0.02059650421142578
+        ],
+        "hand_height_quality_pass": true,
+        "hand_height_is_quality_annotation_only": true,
+        "native_guard_clean_all_samples": true,
+        "baseline_window_s": [
+          22.5,
+          23.495
+        ],
+        "final_window_s": [
+          38.345,
+          38.84
+        ],
+        "final_palm_speed_max_mps": 0.02440694347023964,
+        "thresholds": {
+          "world_return_m": 0.06,
+          "pelvis_xy_range_m": 0.08,
+          "hand_height_range_m": 0.08
+        },
+        "sources": [
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S2_reference_c467a9cdf52d3f9ada3b/legal_proprio_200hz/index.json",
+            "sha256": "a2da87b0f1a0d87ad8ab316093dc20c184c9336d113e90f9f473df699b9d20c5"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S2_reference_c467a9cdf52d3f9ada3b/standing_trace.npz",
+            "sha256": "4e4b5ce5e123549f637b0dc5e242d6da1cf79f289f32ed9f66b0da77875a233e"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S2_reference_c467a9cdf52d3f9ada3b/cloth_skill_result.json",
+            "sha256": "9483fa32ee252e2d53d26287d8764681de704cf04fec5a1423054232f0049e50"
+          }
+        ],
+        "all_legal_chunks_sha256_verified": 31
+      },
+      "depth_LR_cm": [
+        17.62932586669922,
+        13.583135604858398
+      ],
+      "motor_hold_events": [],
+      "reference_progress": [
+        0.8446860656468169,
+        0.8446860656468169
+      ],
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S2_reference_c467a9cdf52d3f9ada3b",
+      "source_result_sha256": "56a2f311da2fb752d540c789db453194eb2d9b82b45eaa5f6a5d890be9c3ca5f"
+    },
+    {
+      "id": "r2m_quality_v2_train_S4_reference_a7839b04d9f392b44911",
+      "scene": "S4",
+      "role": "reference",
+      "contract": "R2M_EFFECTIVE_PROBE_V2",
+      "status": "TASK_INCOMPLETE",
+      "native_steps": 10376,
+      "worker_wall_s": 255.5489867250435,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "return_audit": {
+        "valid": false,
+        "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+        "world_return_error_LR_m": [
+          0.07108614593744278,
+          0.1283235102891922
+        ],
+        "pelvis_xyz_range_m": [
+          0.11418958008289337,
+          0.03810235857963562,
+          0.017405927181243896
+        ],
+        "hand_height_range_LR_m": [
+          0.05656278133392334,
+          0.061597585678100586
+        ],
+        "hand_height_quality_pass": true,
+        "hand_height_is_quality_annotation_only": true,
+        "native_guard_clean_all_samples": true,
+        "baseline_window_s": [
+          36.38,
+          37.375
+        ],
+        "final_window_s": [
+          51.365,
+          51.86
+        ],
+        "final_palm_speed_max_mps": 0.024206016212701797,
+        "thresholds": {
+          "world_return_m": 0.06,
+          "pelvis_xy_range_m": 0.08,
+          "hand_height_range_m": 0.08
+        },
+        "sources": [
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S4_reference_a7839b04d9f392b44911/legal_proprio_200hz/index.json",
+            "sha256": "99918ebc8e4871a6df36de4182f96f9b5e25469276f7ec4b37b5072f4e4b3c8d"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S4_reference_a7839b04d9f392b44911/standing_trace.npz",
+            "sha256": "fbb5edd36a50b68ea19c327f9fe1d7652f2c2b163e76e29f60a4c63cea8851c9"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S4_reference_a7839b04d9f392b44911/cloth_skill_result.json",
+            "sha256": "b8e4626bf79bddffdc50d14dce565d30f2a811c83b2b39472c257ae9b4178e36"
+          }
+        ],
+        "all_legal_chunks_sha256_verified": 26
+      },
+      "depth_LR_cm": [
+        0.17272233963012695,
+        -2.058976888656616
+      ],
+      "motor_hold_events": [],
+      "reference_progress": [
+        0.6975351906187973,
+        0.6975351906187973
+      ],
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S4_reference_a7839b04d9f392b44911",
+      "source_result_sha256": "971052a4ace1527631bca2a18796cb82ea77ad6f451eee116d753725fa9ca46d"
+    },
+    {
+      "id": "r2m_quality_v2_train_S5_reference_29695deefd86f6a3ab38",
+      "scene": "S5",
+      "role": "reference",
+      "contract": "R2M_EFFECTIVE_PROBE_V2",
+      "status": "TASK_INCOMPLETE",
+      "native_steps": 10764,
+      "worker_wall_s": 272.43413524795324,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "return_audit": {
+        "valid": false,
+        "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+        "world_return_error_LR_m": [
+          0.055201586335897446,
+          0.10147654265165329
+        ],
+        "pelvis_xyz_range_m": [
+          0.10386529564857483,
+          0.019623998552560806,
+          0.013831675052642822
+        ],
+        "hand_height_range_LR_m": [
+          0.06402409076690674,
+          0.06086540222167969
+        ],
+        "hand_height_quality_pass": true,
+        "hand_height_is_quality_annotation_only": true,
+        "native_guard_clean_all_samples": true,
+        "baseline_window_s": [
+          36.7,
+          37.695
+        ],
+        "final_window_s": [
+          53.305,
+          53.800000000000004
+        ],
+        "final_palm_speed_max_mps": 0.024208495393395424,
+        "thresholds": {
+          "world_return_m": 0.06,
+          "pelvis_xy_range_m": 0.08,
+          "hand_height_range_m": 0.08
+        },
+        "sources": [
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S5_reference_29695deefd86f6a3ab38/legal_proprio_200hz/index.json",
+            "sha256": "5a8b299d01c5393f4e4d2c58f12e20b3ed294ec63ce012e90c9890bd75d2cc20"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S5_reference_29695deefd86f6a3ab38/standing_trace.npz",
+            "sha256": "19451eb6e9bd79f6a49ae6636a742ae7b13e10bfd1d95fadef342ac0a11bf4ac"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S5_reference_29695deefd86f6a3ab38/cloth_skill_result.json",
+            "sha256": "d34af62f82900da05335ff32641bec6c668e18f5db0d9f438211721825381873"
+          }
+        ],
+        "all_legal_chunks_sha256_verified": 27
+      },
+      "depth_LR_cm": [
+        2.077007293701172,
+        -0.08679628372192383
+      ],
+      "motor_hold_events": [],
+      "reference_progress": [
+        0.8361978589704332,
+        0.8361978589704332
+      ],
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S5_reference_29695deefd86f6a3ab38",
+      "source_result_sha256": "b1a12a68ac7bbd79d0f35c574748e2d9315708f611be3042af69dcfa47143e6f"
+    },
+    {
+      "id": "r2m_quality_v2_train_S6_reference_f12419b39ae59b4eb7f8",
+      "scene": "S6",
+      "role": "reference",
+      "contract": "R2M_EFFECTIVE_PROBE_V2",
+      "status": "COMPLETED",
+      "native_steps": 10688,
+      "worker_wall_s": 287.1422567348927,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "acceptance": {
+        "motion_quality": true,
+        "full_return": true,
+        "reach": true,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "return_audit": {
+        "valid": true,
+        "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+        "world_return_error_LR_m": [
+          0.0010622079716995358,
+          0.0012281835079193115
+        ],
+        "pelvis_xyz_range_m": [
+          0.05162160098552704,
+          0.012454185634851456,
+          0.004500150680541992
+        ],
+        "hand_height_range_LR_m": [
+          0.045537710189819336,
+          0.04488265514373779
+        ],
+        "hand_height_quality_pass": true,
+        "hand_height_is_quality_annotation_only": true,
+        "native_guard_clean_all_samples": true,
+        "baseline_window_s": [
+          36.74,
+          37.735
+        ],
+        "final_window_s": [
+          52.925000000000004,
+          53.42
+        ],
+        "final_palm_speed_max_mps": 0.024477453902363777,
+        "thresholds": {
+          "world_return_m": 0.06,
+          "pelvis_xy_range_m": 0.08,
+          "hand_height_range_m": 0.08
+        },
+        "sources": [
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S6_reference_f12419b39ae59b4eb7f8/legal_proprio_200hz/index.json",
+            "sha256": "86a63d962f45aec4bc8d18ce47b8ffcfaa4f06f60c245745056ef0da6de9a01e"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S6_reference_f12419b39ae59b4eb7f8/standing_trace.npz",
+            "sha256": "305b2a15442327df4c9f4df1fc47d7f2a6a1583b105cc0796fd113f6aa5bcde6"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S6_reference_f12419b39ae59b4eb7f8/cloth_skill_result.json",
+            "sha256": "01eefcf0491446de46d2504f0f6faa00989c99febefc66564a47729c53645478"
+          }
+        ],
+        "all_legal_chunks_sha256_verified": 27
+      },
+      "depth_LR_cm": [
+        3.5567760467529297,
+        1.903092861175537
+      ],
+      "motor_hold_events": [],
+      "reference_progress": [
+        0.8474400788336324,
+        0.8474400788336324
+      ],
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S6_reference_f12419b39ae59b4eb7f8",
+      "source_result_sha256": "a1cfbe6a613f2eefc6b3bd67e2648a616b547f1a98786813d09edb9eeff4ec13"
+    },
+    {
+      "id": "r2m_quality_v2_train_S3_reference_da37f0f5ddd97322dc22",
+      "scene": "S3",
+      "role": "reference",
+      "contract": "R2M_EFFECTIVE_PROBE_V2",
+      "status": "TASK_INCOMPLETE",
+      "native_steps": 11148,
+      "worker_wall_s": 191.10183322010562,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "return_audit": {
+        "valid": false,
+        "reason": "RAW_RIGID_RETURN_SAME_6CM_HAND_8CM_BODY_LIMITS",
+        "world_return_error_LR_m": [
+          0.15724173188209534,
+          0.1553712785243988
+        ],
+        "pelvis_xyz_range_m": [
+          0.06833916902542114,
+          0.09624650329351425,
+          0.033032238483428955
+        ],
+        "native_rigid_audit_clean": true,
+        "cloth_guard_applicable": false,
+        "sources": [
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S3_reference_da37f0f5ddd97322dc22/legal_proprio_200hz/index.json",
+            "sha256": "e8f4044b50accf06f7f1bd95bcf2e1a35f7f7ad8fefb78f51f6e1af7dbdbda25"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S3_reference_da37f0f5ddd97322dc22/native_contact_audit.json",
+            "sha256": "48ef463c9e63f3a9399adf14d4f4bce33b1a820b9bd6baa51473e4a404ae5fa7"
+          }
+        ]
+      },
+      "depth_LR_cm": [
+        0.0003457069396972656,
+        0.00209808349609375
+      ],
+      "motor_hold_events": [
+        {
+          "step": 8076,
+          "time_s": 40.38,
+          "hand": 0,
+          "reason": "BOUNDED_MOTOR_RESPONSE_HOLD_NOT_REFERENCE_LABEL",
+          "error_increase_rad": 0.08642245829105377,
+          "load_ratio": 0.2443239539861679,
+          "response_revision": "R2M_FREE_RESPONSE_ENVELOPE_V2",
+          "free_response_residual_rad": 0.06264134829105378
+        },
+        {
+          "step": 8596,
+          "time_s": 42.980000000000004,
+          "hand": 1,
+          "reason": "BOUNDED_MOTOR_RESPONSE_HOLD_NOT_REFERENCE_LABEL",
+          "error_increase_rad": 0.059515804052352905,
+          "load_ratio": 0.11619646847248077,
+          "response_revision": "R2M_FREE_RESPONSE_ENVELOPE_V2",
+          "free_response_residual_rad": 0.035734694052352904
+        }
+      ],
+      "reference_progress": [
+        0.38951534982207314,
+        0.6227466660429365
+      ],
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S3_reference_da37f0f5ddd97322dc22",
+      "source_result_sha256": "ec62a729c252ef24df0a105203a0d2030f72351c883c33fd596fd29de91124e0"
+    },
+    {
+      "id": "r2m_quality_v2_train_S7_reference_a6f7148930202ad62323",
+      "scene": "S7",
+      "role": "reference",
+      "contract": "R2M_EFFECTIVE_PROBE_V2",
+      "status": "TASK_INCOMPLETE",
+      "native_steps": 4608,
+      "worker_wall_s": 156.4680573870428,
+      "phase": "aborted",
+      "physical_error": null,
+      "technical_error": "CORE_FAR_RGBD_MAP_UNAVAILABLE",
+      "acceptance": {
+        "motion_quality": false,
+        "full_return": false,
+        "reach": false,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "return_audit": {
+        "valid": false,
+        "reason": "NO_ADVANCE"
+      },
+      "depth_LR_cm": null,
+      "motor_hold_events": [],
+      "reference_progress": [
+        0.0,
+        0.0
+      ],
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S7_reference_a6f7148930202ad62323",
+      "source_result_sha256": "41d983ed69403ab16d190a3bab94c3593d626e8c64e0e2bbe73ab28b16faea1d"
+    },
+    {
+      "id": "r2m_quality_v2_train_S8_reference_e49a08f4333b40c01a82",
+      "scene": "S8",
+      "role": "reference",
+      "contract": "R2M_EFFECTIVE_PROBE_V2",
+      "status": "COMPLETED",
+      "native_steps": 15616,
+      "worker_wall_s": 459.05867172498256,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "acceptance": {
+        "motion_quality": true,
+        "full_return": true,
+        "reach": true,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": true,
+        "passage": true
+      },
+      "return_audit": {
+        "valid": true,
+        "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+        "world_return_error_LR_m": [
+          4.7919318603817374e-05,
+          3.763717177207582e-05
+        ],
+        "pelvis_xyz_range_m": [
+          0.014173686504364014,
+          0.007823439314961433,
+          0.004770040512084961
+        ],
+        "hand_height_range_LR_m": [
+          0.01683831214904785,
+          0.01880812644958496
+        ],
+        "hand_height_quality_pass": true,
+        "hand_height_is_quality_annotation_only": true,
+        "native_guard_clean_all_samples": true,
+        "baseline_window_s": [
+          36.5,
+          37.495
+        ],
+        "final_window_s": [
+          52.185,
+          52.68
+        ],
+        "final_palm_speed_max_mps": 0.02409999445080757,
+        "thresholds": {
+          "world_return_m": 0.06,
+          "pelvis_xy_range_m": 0.08,
+          "hand_height_range_m": 0.08
+        },
+        "sources": [
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S8_reference_e49a08f4333b40c01a82/legal_proprio_200hz/index.json",
+            "sha256": "5ed581b18dc1365a698776891d48b37c6fc361a6b64f5b3657268279b1619333"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S8_reference_e49a08f4333b40c01a82/standing_trace.npz",
+            "sha256": "8a7c2e5c96ff644bea17d67219fde4e1d84c74dd6492405b26acdb117038dac6"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S8_reference_e49a08f4333b40c01a82/cloth_skill_result.json",
+            "sha256": "c841ff443de288674b8918e857b5aa97c7af827e44074c7f688c96abad4e3ae2"
+          }
+        ],
+        "all_legal_chunks_sha256_verified": 40
+      },
+      "depth_LR_cm": [
+        10.172653198242188,
+        6.2355756759643555
+      ],
+      "motor_hold_events": [],
+      "reference_progress": [
+        0.8390801258965738,
+        0.8390801258965738
+      ],
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S8_reference_e49a08f4333b40c01a82",
+      "source_result_sha256": "240414e55abc1f2ea1c58f7afed52e0590b3b824c05374f93bcdd588f1c64e1f"
+    },
+    {
+      "id": "r2m_quality_v2_train_S9_reference_7c32414e574c76e4849e",
+      "scene": "S9",
+      "role": "reference",
+      "contract": "R2M_EFFECTIVE_PROBE_V2",
+      "status": "COMPLETED",
+      "native_steps": 15348,
+      "worker_wall_s": 474.3268907009624,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "acceptance": {
+        "motion_quality": true,
+        "full_return": true,
+        "reach": true,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": true,
+        "passage": true
+      },
+      "return_audit": {
+        "valid": true,
+        "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+        "world_return_error_LR_m": [
+          4.6672994358232245e-06,
+          6.67613585392246e-06
+        ],
+        "pelvis_xyz_range_m": [
+          0.01482999324798584,
+          0.009194524958729744,
+          0.005180239677429199
+        ],
+        "hand_height_range_LR_m": [
+          0.014946222305297852,
+          0.017598748207092285
+        ],
+        "hand_height_quality_pass": true,
+        "hand_height_is_quality_annotation_only": true,
+        "native_guard_clean_all_samples": true,
+        "baseline_window_s": [
+          36.480000000000004,
+          37.475
+        ],
+        "final_window_s": [
+          52.205,
+          52.7
+        ],
+        "final_palm_speed_max_mps": 0.02419348619878292,
+        "thresholds": {
+          "world_return_m": 0.06,
+          "pelvis_xy_range_m": 0.08,
+          "hand_height_range_m": 0.08
+        },
+        "sources": [
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S9_reference_7c32414e574c76e4849e/legal_proprio_200hz/index.json",
+            "sha256": "e9312fc5f39c4141861421b6334ce9bf4cdf4bc6187fe11a2d8db30a49618d1a"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S9_reference_7c32414e574c76e4849e/standing_trace.npz",
+            "sha256": "01d0b9abdc87c35b0e412d16b707bfc29afcf72de072f10412b90963b9f747e5"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S9_reference_7c32414e574c76e4849e/cloth_skill_result.json",
+            "sha256": "853508615bf5ac13c41f449ada7ad69ef850a399eb02ff4fffcc77b33e2d40b3"
+          }
+        ],
+        "all_legal_chunks_sha256_verified": 39
+      },
+      "depth_LR_cm": [
+        11.926239967346191,
+        8.042448997497559
+      ],
+      "motor_hold_events": [],
+      "reference_progress": [
+        0.8430091665563559,
+        0.8430091665563559
+      ],
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S9_reference_7c32414e574c76e4849e",
+      "source_result_sha256": "5e60d6bc8bed4b4697348aada58505143c44375c745b5612616531114df4bbad"
+    },
+    {
+      "id": "r2m_quality_v2_train_S1_reference_b176fdd3307abe0d67c1",
+      "scene": "S1",
+      "role": "reference",
+      "contract": "R2M_EFFECTIVE_PROBE_V2_RGBD_DOCK_02CM_FAR55CM",
+      "status": "COMPLETED",
+      "native_steps": 15924,
+      "worker_wall_s": 476.6394427958876,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "acceptance": {
+        "motion_quality": true,
+        "full_return": true,
+        "reach": true,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": true,
+        "passage": true
+      },
+      "return_audit": {
+        "valid": true,
+        "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+        "world_return_error_LR_m": [
+          0.00013135009794496,
+          9.842327563092113e-05
+        ],
+        "pelvis_xyz_range_m": [
+          0.012678593397140503,
+          0.00866759940981865,
+          0.00483626127243042
+        ],
+        "hand_height_range_LR_m": [
+          0.01719343662261963,
+          0.019201993942260742
+        ],
+        "hand_height_quality_pass": true,
+        "hand_height_is_quality_annotation_only": true,
+        "native_guard_clean_all_samples": true,
+        "baseline_window_s": [
+          40.0,
+          40.995
+        ],
+        "final_window_s": [
+          55.745000000000005,
+          56.24
+        ],
+        "final_palm_speed_max_mps": 0.02412226051092148,
+        "thresholds": {
+          "world_return_m": 0.06,
+          "pelvis_xy_range_m": 0.08,
+          "hand_height_range_m": 0.08
+        },
+        "sources": [
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S1_reference_b176fdd3307abe0d67c1/legal_proprio_200hz/index.json",
+            "sha256": "09d5b7258a1ce17e357d4878f3c64dfb5486228a6c6acf3801841809160cd276"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S1_reference_b176fdd3307abe0d67c1/standing_trace.npz",
+            "sha256": "edbb043930b466cf19dbe475d7f8857fbaa3ac501f14b81b40654e66b0bbe964"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S1_reference_b176fdd3307abe0d67c1/cloth_skill_result.json",
+            "sha256": "fb973608dcd7ae8d4c29a04020808587aec70d4cad1f7b7bdf2ec00435a89b3b"
+          }
+        ],
+        "all_legal_chunks_sha256_verified": 40
+      },
+      "depth_LR_cm": [
+        11.940372467041016,
+        8.324420928955078
+      ],
+      "motor_hold_events": [],
+      "reference_progress": [
+        0.843862211422848,
+        0.843862211422848
+      ],
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S1_reference_b176fdd3307abe0d67c1",
+      "source_result_sha256": "e9a9ba09464fb7afd3ba9464d9c8a947c5ba1159dc8df6b0b35517fb97cf62a8"
+    },
+    {
+      "id": "r2m_quality_v2_train_S6_reference_937c70ff2a11b5f93477",
+      "scene": "S6",
+      "role": "reference",
+      "contract": "R2M_EFFECTIVE_PROBE_V2_RGBD_DOCK_02CM_FAR55CM",
+      "status": "COMPLETED",
+      "native_steps": 11328,
+      "worker_wall_s": 290.80162471393123,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "acceptance": {
+        "motion_quality": true,
+        "full_return": true,
+        "reach": true,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "return_audit": {
+        "valid": true,
+        "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+        "world_return_error_LR_m": [
+          0.0034808218479156494,
+          0.0036757327616214752
+        ],
+        "pelvis_xyz_range_m": [
+          0.047771066427230835,
+          0.012989979237318039,
+          0.004236757755279541
+        ],
+        "hand_height_range_LR_m": [
+          0.041944265365600586,
+          0.047029733657836914
+        ],
+        "hand_height_quality_pass": true,
+        "hand_height_is_quality_annotation_only": true,
+        "native_guard_clean_all_samples": true,
+        "baseline_window_s": [
+          40.1,
+          41.095
+        ],
+        "final_window_s": [
+          56.125,
+          56.620000000000005
+        ],
+        "final_palm_speed_max_mps": 0.02419218420982361,
+        "thresholds": {
+          "world_return_m": 0.06,
+          "pelvis_xy_range_m": 0.08,
+          "hand_height_range_m": 0.08
+        },
+        "sources": [
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S6_reference_937c70ff2a11b5f93477/legal_proprio_200hz/index.json",
+            "sha256": "803308b2dc607ae730a0f0887ae958a6bdedee72147d39e50991d28fd09711c6"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S6_reference_937c70ff2a11b5f93477/standing_trace.npz",
+            "sha256": "d552e39e325bc602025a1dfb98077c61e1f44c611c0fef78d1dce3f326f99a71"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S6_reference_937c70ff2a11b5f93477/cloth_skill_result.json",
+            "sha256": "832a331e59b1fe1f9fc7a44cc0534e036bdefeb60bace0db1b6fffab0e71ef0f"
+          }
+        ],
+        "all_legal_chunks_sha256_verified": 29
+      },
+      "depth_LR_cm": [
+        4.061102867126465,
+        2.0222842693328857
+      ],
+      "motor_hold_events": [],
+      "reference_progress": [
+        0.8312760775904018,
+        0.8312760775904018
+      ],
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S6_reference_937c70ff2a11b5f93477",
+      "source_result_sha256": "93244b07bdb116ebc91c31c085c74318738f3a874d311ed11f4b1a00fe8d1056"
+    },
+    {
+      "id": "r2m_quality_v2_train_S1_free_363869b63bac54472a19",
+      "scene": "S1",
+      "role": "diagnostic_no_contact",
+      "contract": "R2M_EFFECTIVE_PROBE_V2_STANCE_V1",
+      "status": "COMPLETED",
+      "native_steps": 7784,
+      "worker_wall_s": 197.7867604312487,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "acceptance": {
+        "motion_quality": true,
+        "full_return": true,
+        "reach": true,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "return_audit": {
+        "valid": true,
+        "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+        "world_return_error_LR_m": [
+          1.6213394701480865e-05,
+          1.1482840818644036e-05
+        ],
+        "pelvis_xyz_range_m": [
+          0.01416594535112381,
+          0.008786492049694061,
+          0.004469752311706543
+        ],
+        "hand_height_range_LR_m": [
+          0.020317435264587402,
+          0.020700454711914062
+        ],
+        "hand_height_quality_pass": true,
+        "hand_height_is_quality_annotation_only": true,
+        "native_guard_clean_all_samples": true,
+        "baseline_window_s": [
+          22.5,
+          23.495
+        ],
+        "final_window_s": [
+          38.405,
+          38.9
+        ],
+        "final_palm_speed_max_mps": 0.024141771718859673,
+        "thresholds": {
+          "world_return_m": 0.06,
+          "pelvis_xy_range_m": 0.08,
+          "hand_height_range_m": 0.08
+        },
+        "sources": [
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S1_free_363869b63bac54472a19/legal_proprio_200hz/index.json",
+            "sha256": "72b832919ff3013a987a5b40543a549a255021484dbee10010181fb7bbb4c45d"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S1_free_363869b63bac54472a19/standing_trace.npz",
+            "sha256": "ba558c982cd5704cdb3e8f58a061873e84d3c3176bd39f4189df5ee4f4938e94"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S1_free_363869b63bac54472a19/cloth_skill_result.json",
+            "sha256": "5be2963f29d93d67f04bc481756544d459c80634184255b3b2659d51d8eefe2f"
+          }
+        ],
+        "all_legal_chunks_sha256_verified": 20
+      },
+      "depth_LR_cm": [
+        -26.48851776123047,
+        -30.39875030517578
+      ],
+      "motor_hold_events": [],
+      "reference_progress": [
+        0.8525590564488916,
+        0.8525590564488916
+      ],
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S1_free_363869b63bac54472a19",
+      "source_result_sha256": "69644029203222b72cacf023bd7ab85fe8c5c8d4db7a7b19a4deb78e60985b02"
+    },
+    {
+      "id": "r2m_quality_v2_train_S1_reference_b9619d27632772a6a19e",
+      "scene": "S1",
+      "role": "reference",
+      "contract": "R2M_EFFECTIVE_PROBE_V2_RGBD_DOCK_02CM_STANCE_V1_FAR55CM",
+      "status": "COMPLETED",
+      "native_steps": 16252,
+      "worker_wall_s": 483.8636948359199,
+      "phase": "complete",
+      "physical_error": null,
+      "technical_error": null,
+      "acceptance": {
+        "motion_quality": true,
+        "full_return": true,
+        "reach": true,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": true,
+        "passage": true
+      },
+      "return_audit": {
+        "valid": true,
+        "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+        "world_return_error_LR_m": [
+          0.0005294546135701239,
+          0.00033155662822537124
+        ],
+        "pelvis_xyz_range_m": [
+          0.017382919788360596,
+          0.004211390390992165,
+          0.005138218402862549
+        ],
+        "hand_height_range_LR_m": [
+          0.018000006675720215,
+          0.01791214942932129
+        ],
+        "hand_height_quality_pass": true,
+        "hand_height_is_quality_annotation_only": true,
+        "native_guard_clean_all_samples": true,
+        "baseline_window_s": [
+          40.38,
+          41.375
+        ],
+        "final_window_s": [
+          55.985,
+          56.480000000000004
+        ],
+        "final_palm_speed_max_mps": 0.02448703534901142,
+        "thresholds": {
+          "world_return_m": 0.06,
+          "pelvis_xy_range_m": 0.08,
+          "hand_height_range_m": 0.08
+        },
+        "sources": [
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S1_reference_b9619d27632772a6a19e/legal_proprio_200hz/index.json",
+            "sha256": "a9a259da1f6e56ea8aee817a5a0d0098e8f17a701b2829c179b1eff650664746"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S1_reference_b9619d27632772a6a19e/standing_trace.npz",
+            "sha256": "9318972c42ad8792343ef9d7ebcf6d8eb09c09ee84c6d36d4f764f58af108c70"
+          },
+          {
+            "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S1_reference_b9619d27632772a6a19e/cloth_skill_result.json",
+            "sha256": "c228fb226b613ac75d7db20f22fb69317dee13816b73a4662c09248740df6853"
+          }
+        ],
+        "all_legal_chunks_sha256_verified": 41
+      },
+      "depth_LR_cm": [
+        8.298057556152344,
+        4.524022102355957
+      ],
+      "motor_hold_events": [],
+      "reference_progress": [
+        0.8329958608124594,
+        0.8329958608124594
+      ],
+      "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_quality_v2_train_S1_reference_b9619d27632772a6a19e",
+      "source_result_sha256": "13621a475741393b8c6043c3fb252245d605c4e31dcbeb3cca40e07f9e863d08"
+    }
+  ],
+  "new_reference_quality_axes": [
+    {
+      "id": "r2m_quality_v2_train_S1_reference_909b4c992554d15d7c44",
+      "contract": "R2M_EFFECTIVE_PROBE_V2",
+      "reference_label": 1,
+      "reference_truth_proven": true,
+      "credible_interaction": true,
+      "information_sufficient_for_traversability": null,
+      "sufficiency_note": "Credible interaction is not a certificate that hidden-wall constraints were observed. Requires matched physical response analysis and independent prediction evaluation.",
+      "execution_success": true,
+      "reference_reason": "INDEPENDENT_FULL_BODY_3M_RELEASE"
+    },
+    {
+      "id": "r2m_quality_v2_train_S2_reference_c467a9cdf52d3f9ada3b",
+      "contract": "R2M_EFFECTIVE_PROBE_V2",
+      "reference_label": 1,
+      "reference_truth_proven": true,
+      "credible_interaction": true,
+      "information_sufficient_for_traversability": null,
+      "sufficiency_note": "Credible interaction is not a certificate that hidden-wall constraints were observed. Requires matched physical response analysis and independent prediction evaluation.",
+      "execution_success": true,
+      "reference_reason": "INDEPENDENT_FULL_BODY_3M_RELEASE"
+    },
+    {
+      "id": "r2m_quality_v2_train_S4_reference_a7839b04d9f392b44911",
+      "contract": "R2M_EFFECTIVE_PROBE_V2",
+      "reference_label": 0,
+      "reference_truth_proven": true,
+      "credible_interaction": true,
+      "information_sufficient_for_traversability": null,
+      "sufficiency_note": "Credible interaction is not a certificate that hidden-wall constraints were observed. Requires matched physical response analysis and independent prediction evaluation.",
+      "execution_success": false,
+      "reference_reason": "R5_INDEPENDENT_NATIVE_BARRIER_AND_VALID_PHYSICAL_HISTORY_RETURN_SEPARATE"
+    },
+    {
+      "id": "r2m_quality_v2_train_S5_reference_29695deefd86f6a3ab38",
+      "contract": "R2M_EFFECTIVE_PROBE_V2",
+      "reference_label": 0,
+      "reference_truth_proven": true,
+      "credible_interaction": true,
+      "information_sufficient_for_traversability": null,
+      "sufficiency_note": "Credible interaction is not a certificate that hidden-wall constraints were observed. Requires matched physical response analysis and independent prediction evaluation.",
+      "execution_success": false,
+      "reference_reason": "R5_INDEPENDENT_NATIVE_BARRIER_AND_VALID_PHYSICAL_HISTORY_RETURN_SEPARATE"
+    },
+    {
+      "id": "r2m_quality_v2_train_S6_reference_f12419b39ae59b4eb7f8",
+      "contract": "R2M_EFFECTIVE_PROBE_V2",
+      "reference_label": 0,
+      "reference_truth_proven": true,
+      "credible_interaction": true,
+      "information_sufficient_for_traversability": null,
+      "sufficiency_note": "Credible interaction is not a certificate that hidden-wall constraints were observed. Requires matched physical response analysis and independent prediction evaluation.",
+      "execution_success": true,
+      "reference_reason": "R5_INDEPENDENT_NATIVE_BARRIER_AND_VALID_PHYSICAL_HISTORY_RETURN_SEPARATE"
+    },
+    {
+      "id": "r2m_quality_v2_train_S3_reference_da37f0f5ddd97322dc22",
+      "contract": "R2M_EFFECTIVE_PROBE_V2",
+      "reference_label": 0,
+      "reference_truth_proven": true,
+      "credible_interaction": true,
+      "information_sufficient_for_traversability": null,
+      "sufficiency_note": "Credible interaction is not a certificate that hidden-wall constraints were observed. Requires matched physical response analysis and independent prediction evaluation.",
+      "execution_success": false,
+      "reference_reason": "R5_INDEPENDENT_NATIVE_BARRIER_AND_VALID_PHYSICAL_HISTORY_RETURN_SEPARATE"
+    },
+    {
+      "id": "r2m_quality_v2_train_S7_reference_a6f7148930202ad62323",
+      "contract": "R2M_EFFECTIVE_PROBE_V2",
+      "reference_label": -1,
+      "reference_truth_proven": false,
+      "credible_interaction": false,
+      "information_sufficient_for_traversability": null,
+      "sufficiency_note": "Credible interaction is not a certificate that hidden-wall constraints were observed. Requires matched physical response analysis and independent prediction evaluation.",
+      "execution_success": false,
+      "reference_reason": "CORE_FAR_RGBD_MAP_UNAVAILABLE"
+    },
+    {
+      "id": "r2m_quality_v2_train_S8_reference_e49a08f4333b40c01a82",
+      "contract": "R2M_EFFECTIVE_PROBE_V2",
+      "reference_label": 1,
+      "reference_truth_proven": true,
+      "credible_interaction": true,
+      "information_sufficient_for_traversability": null,
+      "sufficiency_note": "Credible interaction is not a certificate that hidden-wall constraints were observed. Requires matched physical response analysis and independent prediction evaluation.",
+      "execution_success": true,
+      "reference_reason": "INDEPENDENT_FULL_BODY_3M_RELEASE"
+    },
+    {
+      "id": "r2m_quality_v2_train_S9_reference_7c32414e574c76e4849e",
+      "contract": "R2M_EFFECTIVE_PROBE_V2",
+      "reference_label": 1,
+      "reference_truth_proven": true,
+      "credible_interaction": true,
+      "information_sufficient_for_traversability": null,
+      "sufficiency_note": "Credible interaction is not a certificate that hidden-wall constraints were observed. Requires matched physical response analysis and independent prediction evaluation.",
+      "execution_success": true,
+      "reference_reason": "INDEPENDENT_FULL_BODY_3M_RELEASE"
+    },
+    {
+      "id": "r2m_quality_v2_train_S1_reference_b176fdd3307abe0d67c1",
+      "contract": "R2M_EFFECTIVE_PROBE_V2_RGBD_DOCK_02CM_FAR55CM",
+      "reference_label": 1,
+      "reference_truth_proven": true,
+      "credible_interaction": true,
+      "information_sufficient_for_traversability": null,
+      "sufficiency_note": "Credible interaction is not a certificate that hidden-wall constraints were observed. Requires matched physical response analysis and independent prediction evaluation.",
+      "execution_success": true,
+      "reference_reason": "INDEPENDENT_FULL_BODY_3M_RELEASE"
+    },
+    {
+      "id": "r2m_quality_v2_train_S6_reference_937c70ff2a11b5f93477",
+      "contract": "R2M_EFFECTIVE_PROBE_V2_RGBD_DOCK_02CM_FAR55CM",
+      "reference_label": 0,
+      "reference_truth_proven": true,
+      "credible_interaction": true,
+      "information_sufficient_for_traversability": null,
+      "sufficiency_note": "Credible interaction is not a certificate that hidden-wall constraints were observed. Requires matched physical response analysis and independent prediction evaluation.",
+      "execution_success": true,
+      "reference_reason": "R5_INDEPENDENT_NATIVE_BARRIER_AND_VALID_PHYSICAL_HISTORY_RETURN_SEPARATE"
+    },
+    {
+      "id": "r2m_quality_v2_train_S1_reference_b9619d27632772a6a19e",
+      "contract": "R2M_EFFECTIVE_PROBE_V2_RGBD_DOCK_02CM_STANCE_V1_FAR55CM",
+      "reference_label": 1,
+      "reference_truth_proven": true,
+      "credible_interaction": true,
+      "information_sufficient_for_traversability": null,
+      "sufficiency_note": "Credible interaction is not a certificate that hidden-wall constraints were observed. Requires matched physical response analysis and independent prediction evaluation.",
+      "execution_success": true,
+      "reference_reason": "INDEPENDENT_FULL_BODY_3M_RELEASE"
+    }
+  ],
+  "training": {
+    "status": "COMPLETED_DEVELOPMENT_NOT_CALIBRATED",
+    "selected": [
+      {
+        "method": "R2-M",
+        "seed": 50900,
+        "checkpoint": "outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/R2-M_seed50900/model.pt",
+        "checkpoint_sha256": "c5d43e1dd06f2dd703c0369de1ee92d15406e07957a180caeabb104267beb99a",
+        "curve": [
+          {
+            "epoch": 1,
+            "train_loss": 0.28605149159365506,
+            "validation_loss": 0.11430816339927452,
+            "false_pass": 0.1111111111111111,
+            "false_reject": 0.09302325581395349,
+            "balanced_error": 0.1020671834625323,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.1176341917103988,
+            "validation_loss": 0.0006272156525856273,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.09274825256662425,
+            "validation_loss": 0.0004261324511818485,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.05359212818316402,
+            "validation_loss": 0.06154951225113799,
+            "false_pass": 0.1111111111111111,
+            "false_reject": 0.0,
+            "balanced_error": 0.05555555555555555,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.036103728934513614,
+            "validation_loss": 0.0007939015726546256,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.018426642666869497,
+            "validation_loss": 0.00010133507165174631,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.019584518887332432,
+            "validation_loss": 1.6448122533119995e-05,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.003554294314591155,
+            "validation_loss": 3.6041179816036684e-06,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.011223958185921354,
+            "validation_loss": 2.9697721237936284e-05,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.044474164781757045,
+            "validation_loss": 0.0008557665872447857,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 11,
+            "train_loss": 0.05982191061142263,
+            "validation_loss": 0.060183413672662285,
+            "false_pass": 0.1111111111111111,
+            "false_reject": 0.0,
+            "balanced_error": 0.05555555555555555,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 12,
+            "train_loss": 0.011995655655249113,
+            "validation_loss": 0.007139568988047362,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 13,
+            "train_loss": 0.007017574471059196,
+            "validation_loss": 0.0002629931608107636,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 14,
+            "train_loss": 0.00039214419384824765,
+            "validation_loss": 6.913949443941e-05,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 15,
+            "train_loss": 0.0389571584915394,
+            "validation_loss": 0.21928854323368713,
+            "false_pass": 0.16666666666666666,
+            "false_reject": 0.0,
+            "balanced_error": 0.08333333333333333,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 16,
+            "train_loss": 0.016316123938072528,
+            "validation_loss": 9.347737177438508e-06,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          }
+        ],
+        "best_epoch": 8,
+        "best_validation_loss": 3.6041179816036684e-06,
+        "selection_score": [
+          0.0,
+          0.0,
+          3.6041179816036684e-06
+        ],
+        "actual_optimizer_updates": 1488,
+        "checkpoint_parameters": 195457,
+        "causal_checks": {
+          "stream_vs_offline_logit_max_abs": 5.7220458984375e-06,
+          "future_perturbation_prefix_error": 0.0,
+          "new_episode_reset_error": 1.1920928955078125e-07,
+          "inference_ms_p50": 0.1753505,
+          "inference_ms_p95": 0.22137724999999997
+        },
+        "predictions": "outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/R2-M_seed50900/causal_predictions.json",
+        "actual_fit_wall_s": 19.330548712052405,
+        "optimizer_wall_s": 15.155316706746817,
+        "validation_wall_s": 3.2017651754431427,
+        "mean_optimizer_step_wall_s": 0.010185024668512645,
+        "device": "cpu"
+      },
+      {
+        "method": "R2-M",
+        "seed": 50901,
+        "checkpoint": "outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/R2-M_seed50901/model.pt",
+        "checkpoint_sha256": "ca45b599191057f43d2e941496d8ee480f35bb7dfb2f80cfb76c684a7db1a8a1",
+        "curve": [
+          {
+            "epoch": 1,
+            "train_loss": 0.3067496253955347,
+            "validation_loss": 0.02858235109417111,
+            "false_pass": 0.0,
+            "false_reject": 0.023255813953488372,
+            "balanced_error": 0.011627906976744186,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.15257119858462692,
+            "validation_loss": 0.0006609240552309336,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.11531256348681254,
+            "validation_loss": 0.003005981027641968,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.027993789946993187,
+            "validation_loss": 0.00014059502964240347,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.025774175199391906,
+            "validation_loss": 0.00015996258491249077,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.01871942102577296,
+            "validation_loss": 9.618801277239586e-05,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.02328333311915507,
+            "validation_loss": 0.00048220451233760286,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.021190953518351763,
+            "validation_loss": 0.0004061529894203974,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.011335085276140912,
+            "validation_loss": 3.375699978662097e-05,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.0060103856336624,
+            "validation_loss": 3.6003434379258443e-06,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 11,
+            "train_loss": 0.0010024239863643367,
+            "validation_loss": 1.42989409712763e-06,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 12,
+            "train_loss": 0.013504672947080857,
+            "validation_loss": 1.305197394534449e-05,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 13,
+            "train_loss": 0.016544872116795957,
+            "validation_loss": 1.1826998484600316e-05,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 14,
+            "train_loss": 0.04442368407910169,
+            "validation_loss": 0.00015347988162265112,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 15,
+            "train_loss": 0.009466463642713516,
+            "validation_loss": 7.520823293107116e-06,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 16,
+            "train_loss": 0.058644751493961464,
+            "validation_loss": 0.004140323936087684,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 17,
+            "train_loss": 0.013442397710874075,
+            "validation_loss": 0.0014332793882514004,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 18,
+            "train_loss": 0.0042626994814300104,
+            "validation_loss": 0.000129896675434892,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 19,
+            "train_loss": 0.0014615474265423658,
+            "validation_loss": 2.5509883473081638e-05,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          }
+        ],
+        "best_epoch": 11,
+        "best_validation_loss": 1.42989409712763e-06,
+        "selection_score": [
+          0.0,
+          0.0,
+          1.42989409712763e-06
+        ],
+        "actual_optimizer_updates": 1767,
+        "checkpoint_parameters": 195457,
+        "causal_checks": {
+          "stream_vs_offline_logit_max_abs": 3.814697265625e-06,
+          "future_perturbation_prefix_error": 0.0,
+          "new_episode_reset_error": 1.1920928955078125e-07,
+          "inference_ms_p50": 0.179758,
+          "inference_ms_p95": 0.2226411499999999
+        },
+        "predictions": "outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/R2-M_seed50901/causal_predictions.json",
+        "actual_fit_wall_s": 21.954224694054574,
+        "optimizer_wall_s": 17.694447914138436,
+        "validation_wall_s": 3.778440774884075,
+        "mean_optimizer_step_wall_s": 0.010013835831430921,
+        "device": "cpu"
+      },
+      {
+        "method": "R2-M",
+        "seed": 50902,
+        "checkpoint": "outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/R2-M_seed50902/model.pt",
+        "checkpoint_sha256": "f6e4564ba6f50b80b6f8f72513919bfbb4d664c7f725802f95ca81005966a52c",
+        "curve": [
+          {
+            "epoch": 1,
+            "train_loss": 0.3275172147671104,
+            "validation_loss": 0.011151489373675803,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.17780544591150046,
+            "validation_loss": 0.03753211921341927,
+            "false_pass": 0.0,
+            "false_reject": 0.023255813953488372,
+            "balanced_error": 0.011627906976744186,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.06288304077165238,
+            "validation_loss": 0.0661599487022807,
+            "false_pass": 0.0,
+            "false_reject": 0.046511627906976744,
+            "balanced_error": 0.023255813953488372,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.03910080393127069,
+            "validation_loss": 0.0003945492849738532,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.042467820215063914,
+            "validation_loss": 3.686822823123947e-05,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.029835315400087062,
+            "validation_loss": 0.01304587328932192,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.02634327503528568,
+            "validation_loss": 0.00011883719817734366,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.014183842372373013,
+            "validation_loss": 9.221844446482141e-05,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.01140902013402239,
+            "validation_loss": 8.262639364125654e-05,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.019722447898610995,
+            "validation_loss": 6.158473808107744e-05,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 11,
+            "train_loss": 0.05361707045361274,
+            "validation_loss": 0.00010973205313256656,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 12,
+            "train_loss": 0.02176902760302938,
+            "validation_loss": 0.00016581786710673867,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 13,
+            "train_loss": 0.028642945686258397,
+            "validation_loss": 0.11530067082534344,
+            "false_pass": 0.0,
+            "false_reject": 0.046511627906976744,
+            "balanced_error": 0.023255813953488372,
+            "n_B": 18,
+            "n_P": 43
+          }
+        ],
+        "best_epoch": 5,
+        "best_validation_loss": 3.686822823123947e-05,
+        "selection_score": [
+          0.0,
+          0.0,
+          3.686822823123947e-05
+        ],
+        "actual_optimizer_updates": 1209,
+        "checkpoint_parameters": 195457,
+        "causal_checks": {
+          "stream_vs_offline_logit_max_abs": 3.814697265625e-06,
+          "future_perturbation_prefix_error": 0.0,
+          "new_episode_reset_error": 5.960464477539063e-08,
+          "inference_ms_p50": 0.174323,
+          "inference_ms_p95": 0.18950665
+        },
+        "predictions": "outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/R2-M_seed50902/causal_predictions.json",
+        "actual_fit_wall_s": 14.546870867256075,
+        "optimizer_wall_s": 11.59847503527999,
+        "validation_wall_s": 2.529365262016654,
+        "mean_optimizer_step_wall_s": 0.009593445025045484,
+        "device": "cpu"
+      },
+      {
+        "method": "R2-M",
+        "seed": 50903,
+        "checkpoint": "outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/R2-M_seed50903/model.pt",
+        "checkpoint_sha256": "5343e1491ecbf1091a07c6467efe31f90820844492350a9296dc9baaa0ede505",
+        "curve": [
+          {
+            "epoch": 1,
+            "train_loss": 0.3207933452262863,
+            "validation_loss": 0.11012940083387772,
+            "false_pass": 0.0,
+            "false_reject": 0.09302325581395349,
+            "balanced_error": 0.046511627906976744,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.10144179451307664,
+            "validation_loss": 0.2012599267301144,
+            "false_pass": 0.0,
+            "false_reject": 0.09302325581395349,
+            "balanced_error": 0.046511627906976744,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.09075502129291724,
+            "validation_loss": 0.0018511572751344456,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.07495045956414786,
+            "validation_loss": 0.014415349374444974,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.04763313478098515,
+            "validation_loss": 0.0008463436132167951,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.01865415716732968,
+            "validation_loss": 0.0013780360484183082,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.019118310403156247,
+            "validation_loss": 0.0005319409245881614,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.0183201982231675,
+            "validation_loss": 9.138935073381176e-05,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.014854471193331088,
+            "validation_loss": 2.7007647274415873e-05,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.016008002881136827,
+            "validation_loss": 5.603234396686868e-05,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 11,
+            "train_loss": 0.002492654752735685,
+            "validation_loss": 6.9821088625443015e-06,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 12,
+            "train_loss": 0.021010594391148496,
+            "validation_loss": 0.00018674978126653364,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 13,
+            "train_loss": 0.009020568873874023,
+            "validation_loss": 2.8162021382139293e-06,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 14,
+            "train_loss": 0.005316422415014355,
+            "validation_loss": 3.5488493382151576e-06,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 15,
+            "train_loss": 0.006864182809248257,
+            "validation_loss": 1.4571295904579409e-05,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 16,
+            "train_loss": 0.0867511383262911,
+            "validation_loss": 7.859132432073364e-07,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 17,
+            "train_loss": 0.021370416396189716,
+            "validation_loss": 3.2372576943988034e-06,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 18,
+            "train_loss": 0.0034545812609824934,
+            "validation_loss": 2.8618605219555475e-06,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 19,
+            "train_loss": 0.13263807566551838,
+            "validation_loss": 0.098216136056507,
+            "false_pass": 0.05555555555555555,
+            "false_reject": 0.0,
+            "balanced_error": 0.027777777777777776,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 20,
+            "train_loss": 0.008271485179350778,
+            "validation_loss": 0.12626117825216737,
+            "false_pass": 0.05555555555555555,
+            "false_reject": 0.0,
+            "balanced_error": 0.027777777777777776,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 21,
+            "train_loss": 0.004256421406409929,
+            "validation_loss": 0.04802344275310293,
+            "false_pass": 0.05555555555555555,
+            "false_reject": 0.0,
+            "balanced_error": 0.027777777777777776,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 22,
+            "train_loss": 0.0015089275252390202,
+            "validation_loss": 0.07631467601517149,
+            "false_pass": 0.05555555555555555,
+            "false_reject": 0.0,
+            "balanced_error": 0.027777777777777776,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 23,
+            "train_loss": 0.0003560338169010544,
+            "validation_loss": 0.07607034777787804,
+            "false_pass": 0.05555555555555555,
+            "false_reject": 0.0,
+            "balanced_error": 0.027777777777777776,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 24,
+            "train_loss": 6.428583107303534e-05,
+            "validation_loss": 0.07145958260101225,
+            "false_pass": 0.05555555555555555,
+            "false_reject": 0.0,
+            "balanced_error": 0.027777777777777776,
+            "n_B": 18,
+            "n_P": 43
+          }
+        ],
+        "best_epoch": 16,
+        "best_validation_loss": 7.859132432073364e-07,
+        "selection_score": [
+          0.0,
+          0.0,
+          7.859132432073364e-07
+        ],
+        "actual_optimizer_updates": 2232,
+        "checkpoint_parameters": 195457,
+        "causal_checks": {
+          "stream_vs_offline_logit_max_abs": 3.814697265625e-06,
+          "future_perturbation_prefix_error": 0.0,
+          "new_episode_reset_error": 2.384185791015625e-07,
+          "inference_ms_p50": 0.17756450000000001,
+          "inference_ms_p95": 0.20079395
+        },
+        "predictions": "outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/R2-M_seed50903/causal_predictions.json",
+        "actual_fit_wall_s": 28.53177186474204,
+        "optimizer_wall_s": 23.19906509295106,
+        "validation_wall_s": 4.790775765199214,
+        "mean_optimizer_step_wall_s": 0.010393846367809614,
+        "device": "cpu"
+      },
+      {
+        "method": "R2-M",
+        "seed": 50904,
+        "checkpoint": "outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/R2-M_seed50904/model.pt",
+        "checkpoint_sha256": "e03c715296e9fa0ebd4f2559760061df0ca7602e6fe62af70bffa2945308d78c",
+        "curve": [
+          {
+            "epoch": 1,
+            "train_loss": 0.3304694515516198,
+            "validation_loss": 0.42526292098212803,
+            "false_pass": 0.1111111111111111,
+            "false_reject": 0.11627906976744186,
+            "balanced_error": 0.11369509043927647,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.10519673671927876,
+            "validation_loss": 0.0007453982900235043,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.13250789579893593,
+            "validation_loss": 0.023049137683633265,
+            "false_pass": 0.0,
+            "false_reject": 0.023255813953488372,
+            "balanced_error": 0.011627906976744186,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.06182394041331062,
+            "validation_loss": 0.00038281933913033,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.022446698822405124,
+            "validation_loss": 0.00017336675153848348,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.03952031869229056,
+            "validation_loss": 0.0006877762404081721,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.02174648084167327,
+            "validation_loss": 6.359119972408462e-05,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.026331794448817673,
+            "validation_loss": 4.062909938209331e-05,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.020569727701931183,
+            "validation_loss": 3.512347171533057e-05,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.004335461007393256,
+            "validation_loss": 2.645864097758855e-06,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 11,
+            "train_loss": 0.025631207775197968,
+            "validation_loss": 7.898528465728169e-05,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 12,
+            "train_loss": 0.013576866997383146,
+            "validation_loss": 3.52071576004962e-06,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 13,
+            "train_loss": 0.004323926344928131,
+            "validation_loss": 2.7552823470909855e-06,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 14,
+            "train_loss": 0.004685345699767741,
+            "validation_loss": 9.726390525387987e-07,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 15,
+            "train_loss": 0.005759379324000966,
+            "validation_loss": 2.9995995672305224e-06,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 16,
+            "train_loss": 0.0026781525058952533,
+            "validation_loss": 7.053969374311432e-06,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 17,
+            "train_loss": 0.0035915624401441693,
+            "validation_loss": 1.3280070921048222e-05,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 18,
+            "train_loss": 0.0010610963467579974,
+            "validation_loss": 2.7467166890460568e-06,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 19,
+            "train_loss": 0.010579472546831573,
+            "validation_loss": 4.144874249314555e-06,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 20,
+            "train_loss": 0.005136752975511505,
+            "validation_loss": 1.7320693260365558e-06,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 21,
+            "train_loss": 0.002083180109815603,
+            "validation_loss": 1.3597489969343666e-06,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          },
+          {
+            "epoch": 22,
+            "train_loss": 0.0006637475349500017,
+            "validation_loss": 9.826131169809807e-07,
+            "false_pass": 0.0,
+            "false_reject": 0.0,
+            "balanced_error": 0.0,
+            "n_B": 18,
+            "n_P": 43
+          }
+        ],
+        "best_epoch": 14,
+        "best_validation_loss": 9.726390525387987e-07,
+        "selection_score": [
+          0.0,
+          0.0,
+          9.726390525387987e-07
+        ],
+        "actual_optimizer_updates": 2046,
+        "checkpoint_parameters": 195457,
+        "causal_checks": {
+          "stream_vs_offline_logit_max_abs": 3.814697265625e-06,
+          "future_perturbation_prefix_error": 0.0,
+          "new_episode_reset_error": 2.384185791015625e-07,
+          "inference_ms_p50": 0.184017,
+          "inference_ms_p95": 0.19611464999999997
+        },
+        "predictions": "outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/R2-M_seed50904/causal_predictions.json",
+        "actual_fit_wall_s": 25.587171946186572,
+        "optimizer_wall_s": 20.69917718367651,
+        "validation_wall_s": 4.359815375413746,
+        "mean_optimizer_step_wall_s": 0.010116899894270044,
+        "device": "cpu"
+      }
+    ],
+    "chosen": {
+      "method": "R2-M",
+      "seed": 50903,
+      "checkpoint": "outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/R2-M_seed50903/model.pt",
+      "checkpoint_sha256": "5343e1491ecbf1091a07c6467efe31f90820844492350a9296dc9baaa0ede505",
+      "curve": [
+        {
+          "epoch": 1,
+          "train_loss": 0.3207933452262863,
+          "validation_loss": 0.11012940083387772,
+          "false_pass": 0.0,
+          "false_reject": 0.09302325581395349,
+          "balanced_error": 0.046511627906976744,
+          "n_B": 18,
+          "n_P": 43
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.10144179451307664,
+          "validation_loss": 0.2012599267301144,
+          "false_pass": 0.0,
+          "false_reject": 0.09302325581395349,
+          "balanced_error": 0.046511627906976744,
+          "n_B": 18,
+          "n_P": 43
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.09075502129291724,
+          "validation_loss": 0.0018511572751344456,
+          "false_pass": 0.0,
+          "false_reject": 0.0,
+          "balanced_error": 0.0,
+          "n_B": 18,
+          "n_P": 43
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.07495045956414786,
+          "validation_loss": 0.014415349374444974,
+          "false_pass": 0.0,
+          "false_reject": 0.0,
+          "balanced_error": 0.0,
+          "n_B": 18,
+          "n_P": 43
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.04763313478098515,
+          "validation_loss": 0.0008463436132167951,
+          "false_pass": 0.0,
+          "false_reject": 0.0,
+          "balanced_error": 0.0,
+          "n_B": 18,
+          "n_P": 43
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.01865415716732968,
+          "validation_loss": 0.0013780360484183082,
+          "false_pass": 0.0,
+          "false_reject": 0.0,
+          "balanced_error": 0.0,
+          "n_B": 18,
+          "n_P": 43
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.019118310403156247,
+          "validation_loss": 0.0005319409245881614,
+          "false_pass": 0.0,
+          "false_reject": 0.0,
+          "balanced_error": 0.0,
+          "n_B": 18,
+          "n_P": 43
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.0183201982231675,
+          "validation_loss": 9.138935073381176e-05,
+          "false_pass": 0.0,
+          "false_reject": 0.0,
+          "balanced_error": 0.0,
+          "n_B": 18,
+          "n_P": 43
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.014854471193331088,
+          "validation_loss": 2.7007647274415873e-05,
+          "false_pass": 0.0,
+          "false_reject": 0.0,
+          "balanced_error": 0.0,
+          "n_B": 18,
+          "n_P": 43
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.016008002881136827,
+          "validation_loss": 5.603234396686868e-05,
+          "false_pass": 0.0,
+          "false_reject": 0.0,
+          "balanced_error": 0.0,
+          "n_B": 18,
+          "n_P": 43
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.002492654752735685,
+          "validation_loss": 6.9821088625443015e-06,
+          "false_pass": 0.0,
+          "false_reject": 0.0,
+          "balanced_error": 0.0,
+          "n_B": 18,
+          "n_P": 43
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.021010594391148496,
+          "validation_loss": 0.00018674978126653364,
+          "false_pass": 0.0,
+          "false_reject": 0.0,
+          "balanced_error": 0.0,
+          "n_B": 18,
+          "n_P": 43
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.009020568873874023,
+          "validation_loss": 2.8162021382139293e-06,
+          "false_pass": 0.0,
+          "false_reject": 0.0,
+          "balanced_error": 0.0,
+          "n_B": 18,
+          "n_P": 43
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.005316422415014355,
+          "validation_loss": 3.5488493382151576e-06,
+          "false_pass": 0.0,
+          "false_reject": 0.0,
+          "balanced_error": 0.0,
+          "n_B": 18,
+          "n_P": 43
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.006864182809248257,
+          "validation_loss": 1.4571295904579409e-05,
+          "false_pass": 0.0,
+          "false_reject": 0.0,
+          "balanced_error": 0.0,
+          "n_B": 18,
+          "n_P": 43
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.0867511383262911,
+          "validation_loss": 7.859132432073364e-07,
+          "false_pass": 0.0,
+          "false_reject": 0.0,
+          "balanced_error": 0.0,
+          "n_B": 18,
+          "n_P": 43
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.021370416396189716,
+          "validation_loss": 3.2372576943988034e-06,
+          "false_pass": 0.0,
+          "false_reject": 0.0,
+          "balanced_error": 0.0,
+          "n_B": 18,
+          "n_P": 43
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.0034545812609824934,
+          "validation_loss": 2.8618605219555475e-06,
+          "false_pass": 0.0,
+          "false_reject": 0.0,
+          "balanced_error": 0.0,
+          "n_B": 18,
+          "n_P": 43
+        },
+        {
+          "epoch": 19,
+          "train_loss": 0.13263807566551838,
+          "validation_loss": 0.098216136056507,
+          "false_pass": 0.05555555555555555,
+          "false_reject": 0.0,
+          "balanced_error": 0.027777777777777776,
+          "n_B": 18,
+          "n_P": 43
+        },
+        {
+          "epoch": 20,
+          "train_loss": 0.008271485179350778,
+          "validation_loss": 0.12626117825216737,
+          "false_pass": 0.05555555555555555,
+          "false_reject": 0.0,
+          "balanced_error": 0.027777777777777776,
+          "n_B": 18,
+          "n_P": 43
+        },
+        {
+          "epoch": 21,
+          "train_loss": 0.004256421406409929,
+          "validation_loss": 0.04802344275310293,
+          "false_pass": 0.05555555555555555,
+          "false_reject": 0.0,
+          "balanced_error": 0.027777777777777776,
+          "n_B": 18,
+          "n_P": 43
+        },
+        {
+          "epoch": 22,
+          "train_loss": 0.0015089275252390202,
+          "validation_loss": 0.07631467601517149,
+          "false_pass": 0.05555555555555555,
+          "false_reject": 0.0,
+          "balanced_error": 0.027777777777777776,
+          "n_B": 18,
+          "n_P": 43
+        },
+        {
+          "epoch": 23,
+          "train_loss": 0.0003560338169010544,
+          "validation_loss": 0.07607034777787804,
+          "false_pass": 0.05555555555555555,
+          "false_reject": 0.0,
+          "balanced_error": 0.027777777777777776,
+          "n_B": 18,
+          "n_P": 43
+        },
+        {
+          "epoch": 24,
+          "train_loss": 6.428583107303534e-05,
+          "validation_loss": 0.07145958260101225,
+          "false_pass": 0.05555555555555555,
+          "false_reject": 0.0,
+          "balanced_error": 0.027777777777777776,
+          "n_B": 18,
+          "n_P": 43
+        }
+      ],
+      "best_epoch": 16,
+      "best_validation_loss": 7.859132432073364e-07,
+      "selection_score": [
+        0.0,
+        0.0,
+        7.859132432073364e-07
+      ],
+      "actual_optimizer_updates": 2232,
+      "checkpoint_parameters": 195457,
+      "causal_checks": {
+        "stream_vs_offline_logit_max_abs": 3.814697265625e-06,
+        "future_perturbation_prefix_error": 0.0,
+        "new_episode_reset_error": 2.384185791015625e-07,
+        "inference_ms_p50": 0.17756450000000001,
+        "inference_ms_p95": 0.20079395
+      },
+      "predictions": "outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/quality_review_old_protocol_prefix_training/R2-M_seed50903/causal_predictions.json",
+      "actual_fit_wall_s": 28.53177186474204,
+      "optimizer_wall_s": 23.19906509295106,
+      "validation_wall_s": 4.790775765199214,
+      "mean_optimizer_step_wall_s": 0.010393846367809614,
+      "device": "cpu"
+    },
+    "selection_uses_validation_only": true,
+    "wall_s": 110.1095986389555,
+    "sum_fit_wall_s": 109.95058808429167,
+    "new_protocol_deployment_permitted": false,
+    "calibration_test_confirmation_opened": false
+  },
+  "old_full_denominator_shadow": {
+    "validation": {
+      "n": 70,
+      "FP": 0,
+      "FN": 5
+    },
+    "calibration": {
+      "n": 48,
+      "FP": 1,
+      "FN": 6
+    }
+  },
+  "latest_calibrated_online": {
+    "n": 9,
+    "success": 9
+  },
+  "current_worker": {
+    "status": "RUNNING",
+    "current_job": "r2m_quality_v2_train_S4_reference_4c4668173a02153265f3",
+    "worker_pid": 3296294,
+    "native_physics_steps": 2000,
+    "heartbeat_utc": "2026-12-08T18:14:39.361255+00:00",
+    "resources": {
+      "gpu_mib": 11288,
+      "rss_mib": 8655.92578125,
+      "available_ram_mib": 24084.90234375,
+      "disk_gib": 620.1571235656738
+    }
+  },
+  "pipeline": {
+    "utc": "2026-12-08T18:13:34.243402+00:00",
+    "status": "RUNNING",
+    "phase": "actual matched RGBD docking closure validation",
+    "coordinator_pid": 3295892,
+    "research_complete": false,
+    "scene": "S4",
+    "forward_correction_m": 0.02
+  },
+  "new_protocol_live": {
+    "COHORT_STATUS.json": null,
+    "CALIBRATION_COHORT_STATUS.json": null,
+    "LATEST_QUALITY_MODEL.json": null,
+    "LATEST_QUALITY_DEPLOYMENT.json": null,
+    "DOCK_STANCE_CLOSURE_PROGRESS_V3.json": null,
+    "DOCK_STANCE_CLOSURE_VALIDATION_V3.json": null,
+    "STANCE_FREE_VALIDATION.json": {
+      "id": "r2m_quality_v2_train_S1_free_363869b63bac54472a19",
+      "passed": true,
+      "original_physical_guards_retained": true,
+      "result": {
+        "motion_quality": true,
+        "full_return": true,
+        "reach": true,
+        "ordinary_probe": false,
+        "approach_stop": false,
+        "virtual_approach": false,
+        "docking": false,
+        "side": false,
+        "passage": false
+      },
+      "hold_events": []
+    },
+    "PVC_VISIBILITY_START_RESULT.json": null
+  },
+  "native_videos": [
+    {
+      "scene": "S1",
+      "id": "expa_r5_validation_S1_R2_M_95184294a107fe7b912c",
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/videos/S1_LATEST_CALIBRATED_129_95184294a107fe7b912c.mp4",
+      "source_checkpoint_sha256": "3d8b04bdc8acc48ca6e7c109ce61dc67cd72020852e81a38e5d4ff032a51ecc5",
+      "frames": 596,
+      "duration_s": 59.6,
+      "decode_qa": {
+        "status": "VERIFIED",
+        "frames": 596,
+        "fps": 10.0,
+        "duration_s": 59.6,
+        "decoded_shape": [
+          1080,
+          1920,
+          3
+        ],
+        "minimum_mean_pixel": 99.31762699331276,
+        "mp4_sha256": "1da9eef15f325e61bc1003ec6f4c7580f3810096f948d8d70a9c7a6d1b2d5d80"
+      },
+      "actual_online_run": true,
+      "presentation": "Saved native robot AND deforming cloth, saved causal online predictions; 10Hz; no interpolation"
+    },
+    {
+      "scene": "S2",
+      "id": "expa_r5_validation_S2_R2_M_a296052fe9d9824d54db",
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/videos/S2_LATEST_CALIBRATED_129_a296052fe9d9824d54db.mp4",
+      "source_checkpoint_sha256": "3d8b04bdc8acc48ca6e7c109ce61dc67cd72020852e81a38e5d4ff032a51ecc5",
+      "frames": 561,
+      "duration_s": 56.1,
+      "decode_qa": {
+        "status": "VERIFIED",
+        "frames": 561,
+        "fps": 10.0,
+        "duration_s": 56.1,
+        "decoded_shape": [
+          1080,
+          1920,
+          3
+        ],
+        "minimum_mean_pixel": 99.9137951710391,
+        "mp4_sha256": "604074a0a7123c5b1597dd3461a5fb275c93d21dcabba4953074f34115a40100"
+      },
+      "actual_online_run": true,
+      "presentation": "Saved native robot AND deforming cloth, saved causal online predictions; 10Hz; no interpolation"
+    },
+    {
+      "scene": "S4",
+      "id": "expa_r5_validation_S4_R2_M_8bab07a42089d9ab3b42",
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/videos/S4_LATEST_CALIBRATED_129_8bab07a42089d9ab3b42.mp4",
+      "source_checkpoint_sha256": "3d8b04bdc8acc48ca6e7c109ce61dc67cd72020852e81a38e5d4ff032a51ecc5",
+      "frames": 472,
+      "duration_s": 47.2,
+      "decode_qa": {
+        "status": "VERIFIED",
+        "frames": 472,
+        "fps": 10.0,
+        "duration_s": 47.2,
+        "decoded_shape": [
+          1080,
+          1920,
+          3
+        ],
+        "minimum_mean_pixel": 192.6513638117284,
+        "mp4_sha256": "ceefafe7dd8c7512e2adcc238f0474bd0053dcfc118dfdc2b85248608c7cd1f7"
+      },
+      "actual_online_run": true,
+      "presentation": "Saved native robot AND deforming cloth, saved causal online predictions; 10Hz; no interpolation"
+    },
+    {
+      "scene": "S5",
+      "id": "expa_r5_validation_S5_R2_M_8304d50b439f9eb8cb66",
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/videos/S5_LATEST_CALIBRATED_129_8304d50b439f9eb8cb66.mp4",
+      "source_checkpoint_sha256": "3d8b04bdc8acc48ca6e7c109ce61dc67cd72020852e81a38e5d4ff032a51ecc5",
+      "frames": 463,
+      "duration_s": 46.3,
+      "decode_qa": {
+        "status": "VERIFIED",
+        "frames": 463,
+        "fps": 10.0,
+        "duration_s": 46.3,
+        "decoded_shape": [
+          1080,
+          1920,
+          3
+        ],
+        "minimum_mean_pixel": 192.23803787294239,
+        "mp4_sha256": "ad0ebbab49769cb7e40bcab19322b40dd151b5378b7f1ba30145dca21f3d2a63"
+      },
+      "actual_online_run": true,
+      "presentation": "Saved native robot AND deforming cloth, saved causal online predictions; 10Hz; no interpolation"
+    },
+    {
+      "scene": "S6",
+      "id": "expa_r5_validation_S6_R2_M_bd1d9f2a8b7e1a38773d",
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/videos/S6_LATEST_CALIBRATED_129_bd1d9f2a8b7e1a38773d.mp4",
+      "source_checkpoint_sha256": "3d8b04bdc8acc48ca6e7c109ce61dc67cd72020852e81a38e5d4ff032a51ecc5",
+      "frames": 475,
+      "duration_s": 47.5,
+      "decode_qa": {
+        "status": "VERIFIED",
+        "frames": 475,
+        "fps": 10.0,
+        "duration_s": 47.5,
+        "decoded_shape": [
+          1080,
+          1920,
+          3
+        ],
+        "minimum_mean_pixel": 191.81503809799383,
+        "mp4_sha256": "5fdf82bdd61f69c28d827ffca7948801f3e44b4f58be30d23536f11f1aa5a751"
+      },
+      "actual_online_run": true,
+      "presentation": "Saved native robot AND deforming cloth, saved causal online predictions; 10Hz; no interpolation"
+    },
+    {
+      "scene": "S7",
+      "id": "expa_r5_validation_S7_R2_M_2288904fe2e6971a5679",
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/videos/S7_LATEST_CALIBRATED_129_2288904fe2e6971a5679.mp4",
+      "source_checkpoint_sha256": "3d8b04bdc8acc48ca6e7c109ce61dc67cd72020852e81a38e5d4ff032a51ecc5",
+      "frames": 830,
+      "duration_s": 83.0,
+      "decode_qa": {
+        "status": "VERIFIED",
+        "frames": 830,
+        "fps": 10.0,
+        "duration_s": 83.0,
+        "decoded_shape": [
+          1080,
+          1920,
+          3
+        ],
+        "minimum_mean_pixel": 189.8472784850823,
+        "mp4_sha256": "29b59b01c6e26cbfe37554a9302c5a4d2418f87aedaa4c15f9c00069e08f9e1f"
+      },
+      "actual_online_run": true,
+      "presentation": "Saved native robot AND deforming cloth, saved causal online predictions; 10Hz; no interpolation"
+    },
+    {
+      "scene": "S6",
+      "id": "expa_r5_validation_S6_R2_M_bd1d9f2a8b7e1a38773d",
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/videos/S6_LATEST_CALIBRATED_129_bd1d9f2a8b7e1a38773d_OVERHEAD_V2.mp4",
+      "source_checkpoint_sha256": "3d8b04bdc8acc48ca6e7c109ce61dc67cd72020852e81a38e5d4ff032a51ecc5",
+      "frames": 475,
+      "duration_s": 47.5,
+      "decode_qa": {
+        "status": "VERIFIED",
+        "frames": 475,
+        "fps": 10.0,
+        "duration_s": 47.5,
+        "decoded_shape": [
+          1080,
+          1920,
+          3
+        ],
+        "minimum_mean_pixel": 193.67793370627572,
+        "mp4_sha256": "1ba20a22df43e7e819e3a51eb6a84ed24098d86447872de9504b74966652b243"
+      },
+      "actual_online_run": true,
+      "presentation": "Saved native robot AND deforming cloth, saved causal online predictions; 10Hz; no interpolation",
+      "visual_revision": "Overhead both hands replaces curtain-occluded opposite-side auxiliary camera; no physics change"
+    }
+  ],
+  "diagnostic_videos": [
+    {
+      "status": "VERIFIED",
+      "frames": 84,
+      "fps": 10.0,
+      "duration_s": 8.4,
+      "decoded_shape": [
+        1080,
+        1920,
+        3
+      ],
+      "minimum_mean_pixel": 249.65578768004116,
+      "mp4_sha256": "b195207035ad74054f252dbba3b3aaedc4045fc2e222c25ee5a9c5d15af05792",
+      "source_episode": "expa_r5_calibration_S6_REFERENCE_926e6113a2c4f1eb0025",
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/videos/OFFLINE_REPLAY_expa_r5_calibration_S6_REFERENCE_926e6113a2c4f1eb0025.mp4",
+      "robot_trace_sha256": "81b49724a971cfc487e2fe6bc5efa3004ff67d8b5085830de4762a6d9f928f60",
+      "prediction_source_sha256": "a5cc69259dbe870341d3566c50bbd4f3f23bf89df0ccabb731448fa773dc8f6d",
+      "offline_replay": true,
+      "physics_reexecuted": false,
+      "source_hz": 200,
+      "output_hz": 10,
+      "interpolated_frames": false,
+      "render_wall_s": 14.740649661049247,
+      "style": "scientific measured-geometry diagnostic; not a photoreal camera video"
+    },
+    {
+      "status": "VERIFIED",
+      "frames": 84,
+      "fps": 10.0,
+      "duration_s": 8.4,
+      "decoded_shape": [
+        1080,
+        1920,
+        3
+      ],
+      "minimum_mean_pixel": 249.81370740097736,
+      "mp4_sha256": "615a92ea4ae35684dcc01553e995f16b61761ffcaec32a23213c8664a82bfafa",
+      "source_episode": "expa_r5_calibration_S2_REFERENCE_ad6a1f9d75fe202dbee6",
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/quality_repair_v2/videos/OFFLINE_REPLAY_expa_r5_calibration_S2_REFERENCE_ad6a1f9d75fe202dbee6.mp4",
+      "robot_trace_sha256": "0782cea52a7004cf66c2288766d33dfe33bc5f14d12cdf2e8a1346a71da5a247",
+      "prediction_source_sha256": "8669f004b0f2a73d0cf9c6144f8b08669a253288bdffecc4f77f9dfbcf3dbc5a",
+      "offline_replay": true,
+      "physics_reexecuted": false,
+      "source_hz": 200,
+      "output_hz": 10,
+      "interpolated_frames": false,
+      "render_wall_s": 14.644221568945795,
+      "style": "scientific measured-geometry diagnostic; not a photoreal camera video"
+    }
+  ],
+  "research_complete": false,
+  "test_confirmation_opened": false
+}

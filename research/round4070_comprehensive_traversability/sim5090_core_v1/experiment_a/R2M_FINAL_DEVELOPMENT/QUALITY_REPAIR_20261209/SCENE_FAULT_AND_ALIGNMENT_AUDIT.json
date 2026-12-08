@@ -1,0 +1,1250 @@
+{
+  "actual_DR_runs": {
+    "S1": 40,
+    "S2": 34,
+    "S4": 35,
+    "S5": 18,
+    "S6": 25,
+    "S7": 21,
+    "S9": 23,
+    "S3": 7,
+    "S8": 8
+  },
+  "failures": [
+    {
+      "scene": "S1",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT",
+      "n": 3
+    },
+    {
+      "scene": "S7",
+      "reason": "CORE_ALIGNMENT_NO_VISIBLE_PLANE",
+      "n": 3
+    },
+    {
+      "scene": "S4",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT",
+      "n": 2
+    },
+    {
+      "scene": "S7",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET",
+      "n": 2
+    },
+    {
+      "scene": "S8",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET",
+      "n": 3
+    },
+    {
+      "scene": "S9",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET",
+      "n": 2
+    },
+    {
+      "scene": "S7",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT",
+      "n": 1
+    },
+    {
+      "scene": "S5",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET",
+      "n": 2
+    },
+    {
+      "scene": "S5",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT",
+      "n": 3
+    },
+    {
+      "scene": "S6",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET",
+      "n": 2
+    },
+    {
+      "scene": "S9",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT",
+      "n": 1
+    },
+    {
+      "scene": "S5",
+      "reason": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+      "n": 1
+    },
+    {
+      "scene": "S3",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT",
+      "n": 2
+    },
+    {
+      "scene": "S7",
+      "reason": "FEEDBACK_LEG_TIME_BUDGET",
+      "n": 2
+    },
+    {
+      "scene": "S6",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT",
+      "n": 3
+    },
+    {
+      "scene": "S4",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET",
+      "n": 1
+    },
+    {
+      "scene": "S1",
+      "reason": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN",
+      "n": 1
+    },
+    {
+      "scene": "S2",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT",
+      "n": 2
+    },
+    {
+      "scene": "S7",
+      "reason": "CORE_FAR_RGBD_MAP_UNAVAILABLE",
+      "n": 2
+    }
+  ],
+  "alignment": [
+    {
+      "scene": "S1",
+      "mode": "rgbd",
+      "revision": "MISSING",
+      "n": 1
+    },
+    {
+      "scene": "S1",
+      "mode": "rgbd",
+      "revision": "R2M_STANDING_SHOULDER_TARGET_V1",
+      "n": 17
+    },
+    {
+      "scene": "S1",
+      "mode": "controlled",
+      "revision": "R2M_STANDING_SHOULDER_TARGET_V1",
+      "n": 22
+    },
+    {
+      "scene": "S2",
+      "mode": "controlled",
+      "revision": "R2M_STANDING_SHOULDER_TARGET_V1",
+      "n": 21
+    },
+    {
+      "scene": "S4",
+      "mode": "rgbd",
+      "revision": "R2M_STANDING_SHOULDER_TARGET_V1",
+      "n": 35
+    },
+    {
+      "scene": "S5",
+      "mode": "rgbd",
+      "revision": "R2M_STANDING_SHOULDER_TARGET_V1",
+      "n": 18
+    },
+    {
+      "scene": "S6",
+      "mode": "rgbd",
+      "revision": "R2M_STANDING_SHOULDER_TARGET_V1",
+      "n": 25
+    },
+    {
+      "scene": "S7",
+      "mode": "controlled",
+      "revision": "R2M_STANDING_SHOULDER_TARGET_V1",
+      "n": 6
+    },
+    {
+      "scene": "S9",
+      "mode": "controlled",
+      "revision": "R2M_STANDING_SHOULDER_TARGET_V1",
+      "n": 20
+    },
+    {
+      "scene": "S2",
+      "mode": "rgbd",
+      "revision": "R2M_STANDING_SHOULDER_TARGET_V1",
+      "n": 13
+    },
+    {
+      "scene": "S3",
+      "mode": "rgbd",
+      "revision": "R2M_STANDING_SHOULDER_TARGET_V1",
+      "n": 7
+    },
+    {
+      "scene": "S7",
+      "mode": "rgbd",
+      "revision": "R2M_STANDING_SHOULDER_TARGET_V1",
+      "n": 15
+    },
+    {
+      "scene": "S8",
+      "mode": "rgbd",
+      "revision": "R2M_STANDING_SHOULDER_TARGET_V1",
+      "n": 8
+    },
+    {
+      "scene": "S9",
+      "mode": "rgbd",
+      "revision": "R2M_STANDING_SHOULDER_TARGET_V1",
+      "n": 3
+    }
+  ],
+  "DR_unknown_or_pending": [
+    {
+      "id": "expa_r5_train_S1_REFERENCE_5bd9d9222c557cb975e7",
+      "scene": "S1",
+      "split": "train",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_25ba4c68931ed2679754",
+      "scene": "S4",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S5_REFERENCE_6912eed9d328c42541e1",
+      "scene": "S5",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_64dfb1927231622bac7c",
+      "scene": "S6",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_efdfff2e9e8c54534e44",
+      "scene": "S7",
+      "split": "train",
+      "reason": "CORE_ALIGNMENT_NO_VISIBLE_PLANE"
+    },
+    {
+      "id": "expa_r5_train_S3_REFERENCE_0614d4cac35b748f25b9",
+      "scene": "S3",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_979de5fe1b72f3733c45",
+      "scene": "S4",
+      "split": "train",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_train_S5_REFERENCE_3030deaa60a8e51928fd",
+      "scene": "S5",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_75a1fca9c8edc8c0621d",
+      "scene": "S6",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_5b3dd54a556929a45779",
+      "scene": "S7",
+      "split": "train",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET"
+    },
+    {
+      "id": "expa_r5_train_S8_REFERENCE_4136af6e0ce2d6c19cca",
+      "scene": "S8",
+      "split": "train",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET"
+    },
+    {
+      "id": "expa_r5_train_S9_REFERENCE_170900bc6b8e6e9729b6",
+      "scene": "S9",
+      "split": "train",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET"
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_e1ed370762262f734177",
+      "scene": "S4",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S5_REFERENCE_59e18c53687325d705f8",
+      "scene": "S5",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_6ff0099ec8cf7541097d",
+      "scene": "S6",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_3a78e680338a8afa648f",
+      "scene": "S7",
+      "split": "train",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_validation_S4_REFERENCE_9b01a4bff01278b9817b",
+      "scene": "S4",
+      "split": "validation",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_validation_S5_REFERENCE_676db633523a113470ff",
+      "scene": "S5",
+      "split": "validation",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET"
+    },
+    {
+      "id": "expa_r5_validation_S6_REFERENCE_24094d083215cc6d8b31",
+      "scene": "S6",
+      "split": "validation",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_validation_S3_REFERENCE_741ba0f68432a1f44f4c",
+      "scene": "S3",
+      "split": "validation",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_validation_S4_REFERENCE_6a510e0c2646d6ca836d",
+      "scene": "S4",
+      "split": "validation",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_validation_S5_REFERENCE_4042cbb622d45eae20a9",
+      "scene": "S5",
+      "split": "validation",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_validation_S6_REFERENCE_65f59822e5e8eddf4633",
+      "scene": "S6",
+      "split": "validation",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET"
+    },
+    {
+      "id": "expa_r5_validation_S9_REFERENCE_6bc76a73cb3928ed78f0",
+      "scene": "S9",
+      "split": "validation",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_calibration_S5_REFERENCE_054e07eec92de715ae97",
+      "scene": "S5",
+      "split": "calibration",
+      "reason": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN"
+    },
+    {
+      "id": "expa_r5_calibration_S7_REFERENCE_953bfb91b18cde4ba5ee",
+      "scene": "S7",
+      "split": "calibration",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_calibration_S3_REFERENCE_e1e2abca8b7ab5f18493",
+      "scene": "S3",
+      "split": "calibration",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_calibration_S4_REFERENCE_8b100a5da0bbc3ecdee6",
+      "scene": "S4",
+      "split": "calibration",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_calibration_S5_REFERENCE_95461d6940c6b5185785",
+      "scene": "S5",
+      "split": "calibration",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_calibration_S6_REFERENCE_831b472cec9cfdf21458",
+      "scene": "S6",
+      "split": "calibration",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_calibration_S7_REFERENCE_8617a05387f6e9046fd6",
+      "scene": "S7",
+      "split": "calibration",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_calibration_S9_REFERENCE_23ff7a6760718790b9b7",
+      "scene": "S9",
+      "split": "calibration",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET"
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_9a799025316df6cf63be",
+      "scene": "S7",
+      "split": "train",
+      "reason": "CORE_ALIGNMENT_NO_VISIBLE_PLANE"
+    },
+    {
+      "id": "expa_r5_train_S3_REFERENCE_d7b6584f4f825ac7ec1c",
+      "scene": "S3",
+      "split": "train",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_d36954505b018ab70365",
+      "scene": "S4",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S5_REFERENCE_8f799f2c3013e2cb8a21",
+      "scene": "S5",
+      "split": "train",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET"
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_75542287e7d83303df69",
+      "scene": "S6",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_89fd353d1f8ddc9e2953",
+      "scene": "S7",
+      "split": "train",
+      "reason": "FEEDBACK_LEG_TIME_BUDGET"
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_e39e0d1c067cceb5577f",
+      "scene": "S7",
+      "split": "train",
+      "reason": "CORE_ALIGNMENT_NO_VISIBLE_PLANE"
+    },
+    {
+      "id": "expa_r5_calibration_S1_REFERENCE_d6052336c2b26ea56dfe",
+      "scene": "S1",
+      "split": "calibration",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_calibration_S3_REFERENCE_cd916667629177bda73e",
+      "scene": "S3",
+      "split": "calibration",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_calibration_S4_REFERENCE_462e6280af1f56f6c829",
+      "scene": "S4",
+      "split": "calibration",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_calibration_S5_REFERENCE_0e42c725acf0688ede20",
+      "scene": "S5",
+      "split": "calibration",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_calibration_S6_REFERENCE_05dc4139d4cc41a43cbf",
+      "scene": "S6",
+      "split": "calibration",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_calibration_S8_REFERENCE_111be560bef62ba11d39",
+      "scene": "S8",
+      "split": "calibration",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET"
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_65cd4c11a0481bea8894",
+      "scene": "S4",
+      "split": "train",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_train_S5_REFERENCE_0a3ab94a28286f995d34",
+      "scene": "S5",
+      "split": "train",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_c5f8a0d5800ccc483f41",
+      "scene": "S6",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S8_REFERENCE_de2becb9b46bfa417aab",
+      "scene": "S8",
+      "split": "train",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET"
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_efe7293a2e485f2d076b",
+      "scene": "S4",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S5_REFERENCE_8ffd8cdd92423cc0e317",
+      "scene": "S5",
+      "split": "train",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_validation_S4_REFERENCE_6051e0a890ecc1b7ae87",
+      "scene": "S4",
+      "split": "validation",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_validation_S6_REFERENCE_4b6f7efa14e361f03e3a",
+      "scene": "S6",
+      "split": "validation",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET"
+    },
+    {
+      "id": "expa_r5_validation_S4_REFERENCE_bfa2f74fd2a3d0684cc6",
+      "scene": "S4",
+      "split": "validation",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_validation_S6_REFERENCE_df821ecd41a02386c5cc",
+      "scene": "S6",
+      "split": "validation",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_validation_S7_REFERENCE_3ad927b287c324f43477",
+      "scene": "S7",
+      "split": "validation",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET"
+    },
+    {
+      "id": "expa_r5_calibration_S4_REFERENCE_6108d8b365ce14493740",
+      "scene": "S4",
+      "split": "calibration",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_calibration_S4_REFERENCE_c49e5db0785bc2a49380",
+      "scene": "S4",
+      "split": "calibration",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET"
+    },
+    {
+      "id": "expa_r5_calibration_S6_REFERENCE_ca7bfd7e02194f098e9e",
+      "scene": "S6",
+      "split": "calibration",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_calibration_S7_REFERENCE_b1f974b39516951eb1af",
+      "scene": "S7",
+      "split": "calibration",
+      "reason": "FEEDBACK_LEG_TIME_BUDGET"
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_06add05edcc25e27cb74",
+      "scene": "S1",
+      "split": "train",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_ee870adbdf19eefb8924",
+      "scene": "S4",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_e71e25590874991bb38b",
+      "scene": "S6",
+      "split": "train",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_f1846c8d7fedbc7db541",
+      "scene": "S6",
+      "split": "train",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_validation_S7_REFERENCE_7a183b34d644eec98c19",
+      "scene": "S7",
+      "split": "validation",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_calibration_S1_REFERENCE_c66720cc3ea20e95db25",
+      "scene": "S1",
+      "split": "calibration",
+      "reason": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN"
+    },
+    {
+      "id": "expa_r5_calibration_S4_REFERENCE_f6f453f5eecceba093a1",
+      "scene": "S4",
+      "split": "calibration",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_calibration_S2_REFERENCE_8482f7391d8421f7e7d3",
+      "scene": "S2",
+      "split": "calibration",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_calibration_S4_REFERENCE_75c016177843cd993f9a",
+      "scene": "S4",
+      "split": "calibration",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_calibration_S7_REFERENCE_a00c89e53ee928ec20c4",
+      "scene": "S7",
+      "split": "calibration",
+      "reason": "CORE_FAR_RGBD_MAP_UNAVAILABLE"
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_2651a8145dc204e103f5",
+      "scene": "S2",
+      "split": "train",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_3b23c334f044aa574dd9",
+      "scene": "S4",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_calibration_S1_REFERENCE_b963e391e9c8bbce0753",
+      "scene": "S1",
+      "split": "calibration",
+      "reason": "NOT_YET_REAUDITED"
+    },
+    {
+      "id": "r2m_quality_v2_train_S1_free_f73931782d974589d7e6",
+      "scene": "S1",
+      "split": "train",
+      "reason": "NOT_YET_REAUDITED"
+    },
+    {
+      "id": "r2m_quality_v2_train_S1_reference_909b4c992554d15d7c44",
+      "scene": "S1",
+      "split": "train",
+      "reason": "NOT_YET_REAUDITED"
+    },
+    {
+      "id": "r2m_quality_v2_train_S2_reference_c467a9cdf52d3f9ada3b",
+      "scene": "S2",
+      "split": "train",
+      "reason": "NOT_YET_REAUDITED"
+    },
+    {
+      "id": "r2m_quality_v2_train_S4_reference_a7839b04d9f392b44911",
+      "scene": "S4",
+      "split": "train",
+      "reason": "NOT_YET_REAUDITED"
+    },
+    {
+      "id": "r2m_quality_v2_train_S5_reference_29695deefd86f6a3ab38",
+      "scene": "S5",
+      "split": "train",
+      "reason": "NOT_YET_REAUDITED"
+    },
+    {
+      "id": "r2m_quality_v2_train_S6_reference_f12419b39ae59b4eb7f8",
+      "scene": "S6",
+      "split": "train",
+      "reason": "NOT_YET_REAUDITED"
+    },
+    {
+      "id": "r2m_quality_v2_train_S3_reference_da37f0f5ddd97322dc22",
+      "scene": "S3",
+      "split": "train",
+      "reason": "NOT_YET_REAUDITED"
+    },
+    {
+      "id": "r2m_quality_v2_train_S7_reference_a6f7148930202ad62323",
+      "scene": "S7",
+      "split": "train",
+      "reason": "NOT_YET_REAUDITED"
+    },
+    {
+      "id": "r2m_quality_v2_train_S8_reference_e49a08f4333b40c01a82",
+      "scene": "S8",
+      "split": "train",
+      "reason": "NOT_YET_REAUDITED"
+    }
+  ],
+  "DR_unknown_or_pending_by_scene": {
+    "S1": 7,
+    "S4": 19,
+    "S5": 12,
+    "S6": 15,
+    "S7": 13,
+    "S3": 6,
+    "S8": 4,
+    "S9": 3,
+    "S2": 3
+  },
+  "original_unknown_references": [
+    {
+      "id": "expa_r5_train_S4_REFERENCE_64ab11032ab45dcc1de3",
+      "scene": "S4",
+      "split": "train",
+      "reason": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN"
+    },
+    {
+      "id": "expa_r5_train_S5_REFERENCE_84409b4825a8bbf2341d",
+      "scene": "S5",
+      "split": "train",
+      "reason": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN"
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_e59d8ce6772d6226f896",
+      "scene": "S6",
+      "split": "train",
+      "reason": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN"
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_03c0d428f0735ddcdb0a",
+      "scene": "S7",
+      "split": "train",
+      "reason": "FEEDBACK_LEG_TIME_BUDGET"
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_df08c607b6b473768d8e",
+      "scene": "S7",
+      "split": "train",
+      "reason": "FEEDBACK_LEG_TIME_BUDGET"
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_dbdad3f8d4bd7998e138",
+      "scene": "S4",
+      "split": "train",
+      "reason": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN"
+    },
+    {
+      "id": "expa_r5_train_S5_REFERENCE_85b446de05f031b189c4",
+      "scene": "S5",
+      "split": "train",
+      "reason": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN"
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_59390e7afd89d2cb9efc",
+      "scene": "S6",
+      "split": "train",
+      "reason": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN"
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_d27162078641f5378fc3",
+      "scene": "S7",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S8_REFERENCE_1745b68e5297a89d40e3",
+      "scene": "S8",
+      "split": "train",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_027e9ee59a50c329f3da",
+      "scene": "S7",
+      "split": "train",
+      "reason": "CORE_FAR_RGBD_MAP_UNAVAILABLE"
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_861b72d5bf4a0b627515",
+      "scene": "S7",
+      "split": "train",
+      "reason": "CORE_ALIGNMENT_NO_VISIBLE_PLANE"
+    },
+    {
+      "id": "expa_r5_train_S8_REFERENCE_d206833add5958bbc798",
+      "scene": "S8",
+      "split": "train",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_validation_S7_REFERENCE_718deda3d18bd95ec201",
+      "scene": "S7",
+      "split": "validation",
+      "reason": "CORE_ALIGNMENT_NO_VISIBLE_PLANE"
+    },
+    {
+      "id": "expa_r5_calibration_S1_REFERENCE_d115610feb1d31714a08",
+      "scene": "S1",
+      "split": "calibration",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_calibration_S7_REFERENCE_c678cc8c91bdaecbe8e6",
+      "scene": "S7",
+      "split": "calibration",
+      "reason": "FEEDBACK_LEG_TIME_BUDGET"
+    },
+    {
+      "id": "expa_r5_calibration_S9_REFERENCE_bc40e0fbafb2c974ae09",
+      "scene": "S9",
+      "split": "calibration",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_5bd9d9222c557cb975e7",
+      "scene": "S1",
+      "split": "train",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_25ba4c68931ed2679754",
+      "scene": "S4",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S5_REFERENCE_6912eed9d328c42541e1",
+      "scene": "S5",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_64dfb1927231622bac7c",
+      "scene": "S6",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_efdfff2e9e8c54534e44",
+      "scene": "S7",
+      "split": "train",
+      "reason": "CORE_ALIGNMENT_NO_VISIBLE_PLANE"
+    },
+    {
+      "id": "expa_r5_train_S3_REFERENCE_0614d4cac35b748f25b9",
+      "scene": "S3",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_979de5fe1b72f3733c45",
+      "scene": "S4",
+      "split": "train",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_train_S5_REFERENCE_3030deaa60a8e51928fd",
+      "scene": "S5",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_75a1fca9c8edc8c0621d",
+      "scene": "S6",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_5b3dd54a556929a45779",
+      "scene": "S7",
+      "split": "train",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET"
+    },
+    {
+      "id": "expa_r5_train_S8_REFERENCE_4136af6e0ce2d6c19cca",
+      "scene": "S8",
+      "split": "train",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET"
+    },
+    {
+      "id": "expa_r5_train_S9_REFERENCE_170900bc6b8e6e9729b6",
+      "scene": "S9",
+      "split": "train",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET"
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_e1ed370762262f734177",
+      "scene": "S4",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S5_REFERENCE_59e18c53687325d705f8",
+      "scene": "S5",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_6ff0099ec8cf7541097d",
+      "scene": "S6",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_3a78e680338a8afa648f",
+      "scene": "S7",
+      "split": "train",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_validation_S4_REFERENCE_9b01a4bff01278b9817b",
+      "scene": "S4",
+      "split": "validation",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_validation_S5_REFERENCE_676db633523a113470ff",
+      "scene": "S5",
+      "split": "validation",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET"
+    },
+    {
+      "id": "expa_r5_validation_S6_REFERENCE_24094d083215cc6d8b31",
+      "scene": "S6",
+      "split": "validation",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_validation_S3_REFERENCE_741ba0f68432a1f44f4c",
+      "scene": "S3",
+      "split": "validation",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_validation_S4_REFERENCE_6a510e0c2646d6ca836d",
+      "scene": "S4",
+      "split": "validation",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_validation_S5_REFERENCE_4042cbb622d45eae20a9",
+      "scene": "S5",
+      "split": "validation",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_validation_S6_REFERENCE_65f59822e5e8eddf4633",
+      "scene": "S6",
+      "split": "validation",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET"
+    },
+    {
+      "id": "expa_r5_validation_S9_REFERENCE_6bc76a73cb3928ed78f0",
+      "scene": "S9",
+      "split": "validation",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_calibration_S5_REFERENCE_054e07eec92de715ae97",
+      "scene": "S5",
+      "split": "calibration",
+      "reason": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN"
+    },
+    {
+      "id": "expa_r5_calibration_S7_REFERENCE_953bfb91b18cde4ba5ee",
+      "scene": "S7",
+      "split": "calibration",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_calibration_S3_REFERENCE_e1e2abca8b7ab5f18493",
+      "scene": "S3",
+      "split": "calibration",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_calibration_S4_REFERENCE_8b100a5da0bbc3ecdee6",
+      "scene": "S4",
+      "split": "calibration",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_calibration_S5_REFERENCE_95461d6940c6b5185785",
+      "scene": "S5",
+      "split": "calibration",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_calibration_S6_REFERENCE_831b472cec9cfdf21458",
+      "scene": "S6",
+      "split": "calibration",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_calibration_S7_REFERENCE_8617a05387f6e9046fd6",
+      "scene": "S7",
+      "split": "calibration",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_calibration_S9_REFERENCE_23ff7a6760718790b9b7",
+      "scene": "S9",
+      "split": "calibration",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET"
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_9a799025316df6cf63be",
+      "scene": "S7",
+      "split": "train",
+      "reason": "CORE_ALIGNMENT_NO_VISIBLE_PLANE"
+    },
+    {
+      "id": "expa_r5_train_S3_REFERENCE_d7b6584f4f825ac7ec1c",
+      "scene": "S3",
+      "split": "train",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_d36954505b018ab70365",
+      "scene": "S4",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S5_REFERENCE_8f799f2c3013e2cb8a21",
+      "scene": "S5",
+      "split": "train",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET"
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_75542287e7d83303df69",
+      "scene": "S6",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_89fd353d1f8ddc9e2953",
+      "scene": "S7",
+      "split": "train",
+      "reason": "FEEDBACK_LEG_TIME_BUDGET"
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_e39e0d1c067cceb5577f",
+      "scene": "S7",
+      "split": "train",
+      "reason": "CORE_ALIGNMENT_NO_VISIBLE_PLANE"
+    },
+    {
+      "id": "expa_r5_calibration_S1_REFERENCE_d6052336c2b26ea56dfe",
+      "scene": "S1",
+      "split": "calibration",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_calibration_S3_REFERENCE_cd916667629177bda73e",
+      "scene": "S3",
+      "split": "calibration",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_calibration_S4_REFERENCE_462e6280af1f56f6c829",
+      "scene": "S4",
+      "split": "calibration",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_calibration_S5_REFERENCE_0e42c725acf0688ede20",
+      "scene": "S5",
+      "split": "calibration",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_calibration_S6_REFERENCE_05dc4139d4cc41a43cbf",
+      "scene": "S6",
+      "split": "calibration",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_calibration_S8_REFERENCE_111be560bef62ba11d39",
+      "scene": "S8",
+      "split": "calibration",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET"
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_65cd4c11a0481bea8894",
+      "scene": "S4",
+      "split": "train",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_train_S5_REFERENCE_0a3ab94a28286f995d34",
+      "scene": "S5",
+      "split": "train",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_c5f8a0d5800ccc483f41",
+      "scene": "S6",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S8_REFERENCE_de2becb9b46bfa417aab",
+      "scene": "S8",
+      "split": "train",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET"
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_efe7293a2e485f2d076b",
+      "scene": "S4",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S5_REFERENCE_8ffd8cdd92423cc0e317",
+      "scene": "S5",
+      "split": "train",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_validation_S4_REFERENCE_6051e0a890ecc1b7ae87",
+      "scene": "S4",
+      "split": "validation",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_validation_S6_REFERENCE_4b6f7efa14e361f03e3a",
+      "scene": "S6",
+      "split": "validation",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET"
+    },
+    {
+      "id": "expa_r5_validation_S4_REFERENCE_bfa2f74fd2a3d0684cc6",
+      "scene": "S4",
+      "split": "validation",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_validation_S6_REFERENCE_df821ecd41a02386c5cc",
+      "scene": "S6",
+      "split": "validation",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_validation_S7_REFERENCE_3ad927b287c324f43477",
+      "scene": "S7",
+      "split": "validation",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET"
+    },
+    {
+      "id": "expa_r5_calibration_S4_REFERENCE_6108d8b365ce14493740",
+      "scene": "S4",
+      "split": "calibration",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_calibration_S4_REFERENCE_c49e5db0785bc2a49380",
+      "scene": "S4",
+      "split": "calibration",
+      "reason": "CORE_ALIGNMENT_POSITION_RECOVERY_BUDGET"
+    },
+    {
+      "id": "expa_r5_calibration_S6_REFERENCE_ca7bfd7e02194f098e9e",
+      "scene": "S6",
+      "split": "calibration",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_calibration_S7_REFERENCE_b1f974b39516951eb1af",
+      "scene": "S7",
+      "split": "calibration",
+      "reason": "FEEDBACK_LEG_TIME_BUDGET"
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_06add05edcc25e27cb74",
+      "scene": "S1",
+      "split": "train",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_ee870adbdf19eefb8924",
+      "scene": "S4",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_e71e25590874991bb38b",
+      "scene": "S6",
+      "split": "train",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_f1846c8d7fedbc7db541",
+      "scene": "S6",
+      "split": "train",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_validation_S7_REFERENCE_7a183b34d644eec98c19",
+      "scene": "S7",
+      "split": "validation",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_calibration_S1_REFERENCE_c66720cc3ea20e95db25",
+      "scene": "S1",
+      "split": "calibration",
+      "reason": "OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN"
+    },
+    {
+      "id": "expa_r5_calibration_S4_REFERENCE_f6f453f5eecceba093a1",
+      "scene": "S4",
+      "split": "calibration",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_calibration_S2_REFERENCE_8482f7391d8421f7e7d3",
+      "scene": "S2",
+      "split": "calibration",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_calibration_S4_REFERENCE_75c016177843cd993f9a",
+      "scene": "S4",
+      "split": "calibration",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    },
+    {
+      "id": "expa_r5_calibration_S7_REFERENCE_a00c89e53ee928ec20c4",
+      "scene": "S7",
+      "split": "calibration",
+      "reason": "CORE_FAR_RGBD_MAP_UNAVAILABLE"
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_2651a8145dc204e103f5",
+      "scene": "S2",
+      "split": "train",
+      "reason": "CORE_PRECONTACT_ALIGNMENT_TASK_TIMEOUT"
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_3b23c334f044aa574dd9",
+      "scene": "S4",
+      "split": "train",
+      "reason": "NO_VALID_INDEPENDENT_REFERENCE"
+    }
+  ],
+  "original_unknown_by_scene": {
+    "S4": 20,
+    "S5": 13,
+    "S6": 16,
+    "S7": 19,
+    "S8": 5,
+    "S1": 5,
+    "S9": 4,
+    "S3": 5,
+    "S2": 2
+  },
+  "original_unknown_count": 89,
+  "pending_audit_is_not_unknown_ground_truth": true
+}

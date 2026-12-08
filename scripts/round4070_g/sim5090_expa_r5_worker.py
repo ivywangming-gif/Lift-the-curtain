@@ -4,6 +4,31 @@ from sim5090_core_probe import CoreProbeSkills
 from run_sim5090_v1 import read,write
 
 class R5Skills(CoreProbeSkills):
+    def commands(self):
+        import time
+        now=time.perf_counter()
+        if hasattr(self,'quality_profile'):
+            prior=getattr(self,'quality_previous_command_wall',None)
+            if prior is not None:
+                phase=self.quality_previous_command_phase
+                spans=self.quality_profile.setdefault('phase_loop_wall_s',{})
+                spans[phase]=spans.get(phase,0.)+now-prior
+            self.quality_previous_command_wall=now
+        result=super().commands()
+        if hasattr(self,'quality_profile'):
+            self.quality_previous_command_phase=str(getattr(self,'phase','initialization'))
+            self.quality_profile['phase_loop_timing_scope']='Wall spans between real command updates, including intervening physics, logging and RGB-D. These overlap component timings; never sum them as disjoint A/B/C/D costs.'
+        return result
+
+    def capture(self):
+        import time
+        start=time.perf_counter()
+        result=super().capture()
+        if hasattr(self,'quality_profile'):
+            self.quality_profile['rgbd_capture_processing_wall_s']+=time.perf_counter()-start
+            self.quality_profile['rgbd_frames']+=1
+        return result
+
     def constrain_upper_targets(self,target):
         target=super().constrain_upper_targets(target)
         dr=self.protocol.get('r2m_final_dr')
@@ -17,7 +42,23 @@ class R5Skills(CoreProbeSkills):
         return prior
 
     def build_task(self,stage):
+        import time
+        build_start=time.perf_counter()
+        if read(self.args.standing_protocol).get('core_protocol_data_version','').startswith('R2M_EFFECTIVE_PROBE_V2'):
+            self.quality_profile=dict(schema='R2M_HOST_WALL_PROFILING_V1',physics_dt_s=self.dt,
+                sim_step_host_wall_s=0.,sim_step_calls=0,rgbd_capture_processing_wall_s=0.,rgbd_frames=0,
+                phase_step_host_wall_s={},phase_steps={},synchronization='No extra CUDA synchronization or altered physical step; host API wall time, not GPU kernel-only time')
+            original_step=self.sim.step
+            def profiled_step(*args,**kwargs):
+                begin=time.perf_counter();result=original_step(*args,**kwargs);wall=time.perf_counter()-begin
+                p=self.quality_profile;phase=str(getattr(self,'phase','initialization'))
+                p['sim_step_host_wall_s']+=wall;p['sim_step_calls']+=1
+                p['phase_step_host_wall_s'][phase]=p['phase_step_host_wall_s'].get(phase,0.)+wall
+                p['phase_steps'][phase]=p['phase_steps'].get(phase,0)+1
+                return result
+            self.sim.step=profiled_step
         super().build_task(stage)
+        if hasattr(self,'quality_profile'):self.quality_profile['scene_build_parent_wall_s']=time.perf_counter()-build_start
         p=self.protocol;v=p['r5_domain_randomization']['visual']
         self.r5_rng=np.random.default_rng(v['seed'])
         from pxr import UsdShade,UsdGeom,Sdf,Gf,UsdLux
@@ -155,6 +196,9 @@ class R5Skills(CoreProbeSkills):
 
     def save_task(self):
         super().save_task()
+        if hasattr(self,'quality_profile'):
+            self.quality_profile['vision_timing_records']=[{k:r.get(k) for k in ('capture_latency_s','inference_latency_s','total_latency_s')} for r in self.visual_records]
+            write(self.args.run_root/'quality_wall_profile.json',self.quality_profile)
         raw=read(self.args.run_root/'ordinary_skill_result.json')
         write(self.args.run_root/'r5_execution_scope.json',dict(revision='EXPA_R5_FINAL_V1',
             original_falcon=True,no_new_PPO=True,domain_randomization=self.protocol['r5_domain_randomization'],

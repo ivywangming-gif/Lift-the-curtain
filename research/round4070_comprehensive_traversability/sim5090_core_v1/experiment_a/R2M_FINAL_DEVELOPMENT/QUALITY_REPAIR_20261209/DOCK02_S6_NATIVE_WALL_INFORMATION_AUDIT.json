@@ -1,0 +1,25 @@
+{
+  "id": "r2m_quality_v2_train_S6_reference_937c70ff2a11b5f93477",
+  "contract": "R2M_EFFECTIVE_PROBE_V2_RGBD_DOCK_02CM_FAR55CM",
+  "window_s": [
+    41.105000000000004,
+    46.92
+  ],
+  "initial_depth_LR_cm": [
+    -11.64533519744873,
+    -11.823410034179688
+  ],
+  "source_geometry_index_sha256": "50e71de33a69115e48003b14aa744477f0c03765fa22f6f44399a37233abdc93",
+  "native_hand_library_sha256": "8baeec922acf936d16ece36d3a931788c976aa39a294b96d4cbe0518ce75bcd9",
+  "native_hand_vertex_min_wall_gap_LR_cm": [
+    1.8348554132497252,
+    3.8678769996115636
+  ],
+  "near_hand_cloth_min_wall_gap_cm": 0.1324038952589035,
+  "global_cloth_min_wall_gap_cm": 0.1324038952589035,
+  "frames": 1164,
+  "reference_label": 0,
+  "credible_interaction": true,
+  "wall_contact_or_information_sufficiency_certified": false,
+  "notes": "Native vertex and cloth positions measured offline. Positive gap is not a solver contact certificate; cooked contact/rest offsets not measured here. Labels and deployment inputs unchanged."
+}

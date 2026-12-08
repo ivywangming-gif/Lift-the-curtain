@@ -1,0 +1,2347 @@
+{
+  "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/REFERENCE_EVIDENCE.json",
+  "source_sha256": "23d2b575117c342ef47c75e847a1212781bc6c3fc6123c96f168548c40f49fcc",
+  "scope": "All historical independent-reference audit records, including unknown failures. Excludes online/model trials and unreviewed new-protocol diagnostics. Summary worker wall excludes separately measured AppLauncher; no pure-kernel claim.",
+  "all": {
+    "measured_attempts": 321,
+    "valid_independent_labels": 232,
+    "unknown_attempts": 89,
+    "total_worker_wall_s": 110161.39387717843,
+    "worker_wall_s_per_valid_including_unknown_attempts": 474.8335942981829,
+    "mean_successful_reference_worker_wall_s": 351.39081037274747,
+    "median_attempt_worker_wall_s": 337.2981035648845
+  },
+  "scenes": {
+    "S1": {
+      "measured_attempts": 55,
+      "valid_independent_labels": 50,
+      "unknown_attempts": 5,
+      "total_worker_wall_s": 20797.205711136106,
+      "worker_wall_s_per_valid_including_unknown_attempts": 415.94411422272213,
+      "mean_successful_reference_worker_wall_s": 389.6979606760107,
+      "median_attempt_worker_wall_s": 347.9272920987569
+    },
+    "S2": {
+      "measured_attempts": 56,
+      "valid_independent_labels": 54,
+      "unknown_attempts": 2,
+      "total_worker_wall_s": 20712.160428615287,
+      "worker_wall_s_per_valid_including_unknown_attempts": 383.55852645583866,
+      "mean_successful_reference_worker_wall_s": 369.95319442422544,
+      "median_attempt_worker_wall_s": 342.21066165389493
+    },
+    "S3": {
+      "measured_attempts": 17,
+      "valid_independent_labels": 12,
+      "unknown_attempts": 5,
+      "total_worker_wall_s": 2916.550418168772,
+      "worker_wall_s_per_valid_including_unknown_attempts": 243.045868180731,
+      "mean_successful_reference_worker_wall_s": 149.41026935074478,
+      "median_attempt_worker_wall_s": 156.0269467011094
+    },
+    "S4": {
+      "measured_attempts": 40,
+      "valid_independent_labels": 20,
+      "unknown_attempts": 20,
+      "total_worker_wall_s": 11118.17656326294,
+      "worker_wall_s_per_valid_including_unknown_attempts": 555.908828163147,
+      "mean_successful_reference_worker_wall_s": 238.37702125296929,
+      "median_attempt_worker_wall_s": 252.397613260895
+    },
+    "S5": {
+      "measured_attempts": 23,
+      "valid_independent_labels": 10,
+      "unknown_attempts": 13,
+      "total_worker_wall_s": 6321.147797411308,
+      "worker_wall_s_per_valid_including_unknown_attempts": 632.1147797411307,
+      "mean_successful_reference_worker_wall_s": 234.56185030150226,
+      "median_attempt_worker_wall_s": 246.70691323513165
+    },
+    "S6": {
+      "measured_attempts": 35,
+      "valid_independent_labels": 19,
+      "unknown_attempts": 16,
+      "total_worker_wall_s": 9946.104148055892,
+      "worker_wall_s_per_valid_including_unknown_attempts": 523.4791656871522,
+      "mean_successful_reference_worker_wall_s": 244.53604125873628,
+      "median_attempt_worker_wall_s": 252.32953604264185
+    },
+    "S7": {
+      "measured_attempts": 30,
+      "valid_independent_labels": 11,
+      "unknown_attempts": 19,
+      "total_worker_wall_s": 13418.91667173151,
+      "worker_wall_s_per_valid_including_unknown_attempts": 1219.9015156119553,
+      "mean_successful_reference_worker_wall_s": 619.4586773755622,
+      "median_attempt_worker_wall_s": 484.7399048851803
+    },
+    "S8": {
+      "measured_attempts": 19,
+      "valid_independent_labels": 14,
+      "unknown_attempts": 5,
+      "total_worker_wall_s": 7731.276141130365,
+      "worker_wall_s_per_valid_including_unknown_attempts": 552.2340100807404,
+      "mean_successful_reference_worker_wall_s": 430.41659208673184,
+      "median_attempt_worker_wall_s": 408.1239833557047
+    },
+    "S9": {
+      "measured_attempts": 46,
+      "valid_independent_labels": 42,
+      "unknown_attempts": 4,
+      "total_worker_wall_s": 17199.85599766625,
+      "worker_wall_s_per_valid_including_unknown_attempts": 409.5203808968155,
+      "mean_successful_reference_worker_wall_s": 373.05125688628425,
+      "median_attempt_worker_wall_s": 366.8303421405144
+    }
+  },
+  "missing_timing_ids": [],
+  "rows": [
+    {
+      "id": "expa_r5_train_S1_REFERENCE_1e377e49659ef4406bea",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 332.5881901769899,
+      "native_steps": 12116
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_c963b74f394e45f11e5e",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 322.6306782090105,
+      "native_steps": 11780
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_25becfc3259861ee3b79",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 396.1530903270468,
+      "native_steps": 15056
+    },
+    {
+      "id": "expa_r5_train_S3_REFERENCE_f86b5752d776dd500db8",
+      "scene": "S3",
+      "label": 0,
+      "worker_wall_s": 105.91963896900415,
+      "native_steps": 6200
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_64ab11032ab45dcc1de3",
+      "scene": "S4",
+      "label": -1,
+      "worker_wall_s": 135.1093671908602,
+      "native_steps": 4996
+    },
+    {
+      "id": "expa_r5_train_S5_REFERENCE_84409b4825a8bbf2341d",
+      "scene": "S5",
+      "label": -1,
+      "worker_wall_s": 134.4825955783017,
+      "native_steps": 5171
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_e59d8ce6772d6226f896",
+      "scene": "S6",
+      "label": -1,
+      "worker_wall_s": 125.0623785960488,
+      "native_steps": 5096
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_03c0d428f0735ddcdb0a",
+      "scene": "S7",
+      "label": -1,
+      "worker_wall_s": 515.6239972868934,
+      "native_steps": 14692
+    },
+    {
+      "id": "expa_r5_train_S8_REFERENCE_000c18c04cabaf896693",
+      "scene": "S8",
+      "label": 1,
+      "worker_wall_s": 337.2981035648845,
+      "native_steps": 12476
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_96283c4b7d0d46cf7d27",
+      "scene": "S7",
+      "label": 1,
+      "worker_wall_s": 492.9212886742316,
+      "native_steps": 14592
+    },
+    {
+      "id": "expa_r5_train_S9_REFERENCE_feb93d7707edbdc837c3",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 347.66542653925717,
+      "native_steps": 12236
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_5fbd74a75c7d575048fd",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 378.02923093922436,
+      "native_steps": 14676
+    },
+    {
+      "id": "expa_r5_train_S3_REFERENCE_05a023f97162e98d0e26",
+      "scene": "S3",
+      "label": 0,
+      "worker_wall_s": 152.97180481394753,
+      "native_steps": 9308
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_0cac05f4889b3487c0bb",
+      "scene": "S4",
+      "label": 0,
+      "worker_wall_s": 220.1193256098777,
+      "native_steps": 9480
+    },
+    {
+      "id": "expa_r5_train_S5_REFERENCE_e088bc67b978994302c2",
+      "scene": "S5",
+      "label": 0,
+      "worker_wall_s": 237.73035480407998,
+      "native_steps": 9388
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_3c6bd4b4dccd28cb7829",
+      "scene": "S6",
+      "label": 0,
+      "worker_wall_s": 220.30838795006275,
+      "native_steps": 9516
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_df08c607b6b473768d8e",
+      "scene": "S7",
+      "label": -1,
+      "worker_wall_s": 572.0463853171095,
+      "native_steps": 17508
+    },
+    {
+      "id": "expa_r5_train_S8_REFERENCE_932c8996831f47a32381",
+      "scene": "S8",
+      "label": 1,
+      "worker_wall_s": 392.4310663398355,
+      "native_steps": 14936
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_2506377dd4e90a46796f",
+      "scene": "S7",
+      "label": 1,
+      "worker_wall_s": 583.0281477938406,
+      "native_steps": 17672
+    },
+    {
+      "id": "expa_r5_train_S9_REFERENCE_792de738bbb36d86a9f0",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 430.53780254907906,
+      "native_steps": 14980
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_f58649989d7948d3787f",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 314.3363349060528,
+      "native_steps": 11764
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_0d2efcdc6011cbdd5d9b",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 290.63441580487415,
+      "native_steps": 10944
+    },
+    {
+      "id": "expa_r5_train_S3_REFERENCE_c03c7b36d2554e330b82",
+      "scene": "S3",
+      "label": 0,
+      "worker_wall_s": 109.40684872306883,
+      "native_steps": 6524
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_dbdad3f8d4bd7998e138",
+      "scene": "S4",
+      "label": -1,
+      "worker_wall_s": 113.87145781796426,
+      "native_steps": 4382
+    },
+    {
+      "id": "expa_r5_train_S5_REFERENCE_85b446de05f031b189c4",
+      "scene": "S5",
+      "label": -1,
+      "worker_wall_s": 124.27289845701307,
+      "native_steps": 5084
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_59390e7afd89d2cb9efc",
+      "scene": "S6",
+      "label": -1,
+      "worker_wall_s": 131.19923488702625,
+      "native_steps": 5351
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_d27162078641f5378fc3",
+      "scene": "S7",
+      "label": -1,
+      "worker_wall_s": 333.5851176693104,
+      "native_steps": 12347
+    },
+    {
+      "id": "expa_r5_train_S8_REFERENCE_1745b68e5297a89d40e3",
+      "scene": "S8",
+      "label": -1,
+      "worker_wall_s": 190.6528451279737,
+      "native_steps": 7808
+    },
+    {
+      "id": "expa_r5_train_S9_REFERENCE_933bad221500955f12f8",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 339.0124703180045,
+      "native_steps": 11448
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_1039f2e902ac09fa026f",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 388.3579864236526,
+      "native_steps": 15140
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_c5e0aaab07cce0b521b6",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 363.34476169291884,
+      "native_steps": 14256
+    },
+    {
+      "id": "expa_r5_train_S3_REFERENCE_ad1c43d92e67e363ed2b",
+      "scene": "S3",
+      "label": 0,
+      "worker_wall_s": 154.41582686593756,
+      "native_steps": 9232
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_883a5dbd34c0a843dc36",
+      "scene": "S4",
+      "label": 0,
+      "worker_wall_s": 220.37865210091695,
+      "native_steps": 9476
+    },
+    {
+      "id": "expa_r5_train_S5_REFERENCE_07eebd5414c6aa725ec0",
+      "scene": "S5",
+      "label": 0,
+      "worker_wall_s": 220.0552529199049,
+      "native_steps": 9452
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_490c40877eef1b395b3d",
+      "scene": "S6",
+      "label": 0,
+      "worker_wall_s": 239.28031045990065,
+      "native_steps": 9604
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_027e9ee59a50c329f3da",
+      "scene": "S7",
+      "label": -1,
+      "worker_wall_s": 131.38580586016178,
+      "native_steps": 4608
+    },
+    {
+      "id": "expa_r5_train_S8_REFERENCE_84e6b5128062d5f8b3f7",
+      "scene": "S8",
+      "label": 1,
+      "worker_wall_s": 404.09666240308434,
+      "native_steps": 15056
+    },
+    {
+      "id": "expa_r5_train_S9_REFERENCE_d5a21e71afccbbe49e31",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 409.09158587735146,
+      "native_steps": 14944
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_284c333e066c1d385920",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 331.256902043242,
+      "native_steps": 11708
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_bc643e071dfb24cbfcd0",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 299.0701995678246,
+      "native_steps": 10664
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_861b72d5bf4a0b627515",
+      "scene": "S7",
+      "label": -1,
+      "worker_wall_s": 85.6233435459435,
+      "native_steps": 2804
+    },
+    {
+      "id": "expa_r5_train_S8_REFERENCE_d206833add5958bbc798",
+      "scene": "S8",
+      "label": -1,
+      "worker_wall_s": 188.48107938095927,
+      "native_steps": 7808
+    },
+    {
+      "id": "expa_r5_train_S9_REFERENCE_88aaba677af74e9667e3",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 346.019573434256,
+      "native_steps": 11680
+    },
+    {
+      "id": "expa_r5_validation_S1_REFERENCE_23830ccff5f17cb06c7b",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 336.3132753469981,
+      "native_steps": 11940
+    },
+    {
+      "id": "expa_r5_validation_S2_REFERENCE_5184c131472c0b60b4ec",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 314.9567140410654,
+      "native_steps": 11108
+    },
+    {
+      "id": "expa_r5_validation_S7_REFERENCE_718deda3d18bd95ec201",
+      "scene": "S7",
+      "label": -1,
+      "worker_wall_s": 83.25358917796984,
+      "native_steps": 2804
+    },
+    {
+      "id": "expa_r5_validation_S9_REFERENCE_f7149525ec87f8f9c72e",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 357.8904139250517,
+      "native_steps": 11688
+    },
+    {
+      "id": "expa_r5_validation_S1_REFERENCE_20cb277a6a0ec4ed063e",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 496.72032032115385,
+      "native_steps": 18340
+    },
+    {
+      "id": "expa_r5_validation_S2_REFERENCE_760b86b7c12711871013",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 391.5214512683451,
+      "native_steps": 15168
+    },
+    {
+      "id": "expa_r5_validation_S3_REFERENCE_7ab5c8fd95f1c5110ea0",
+      "scene": "S3",
+      "label": 0,
+      "worker_wall_s": 154.06197745911777,
+      "native_steps": 9272
+    },
+    {
+      "id": "expa_r5_validation_S4_REFERENCE_e05c9dc3e537b0266bbc",
+      "scene": "S4",
+      "label": 0,
+      "worker_wall_s": 221.98875712091103,
+      "native_steps": 9556
+    },
+    {
+      "id": "expa_r5_validation_S5_REFERENCE_8074c4d90d497985f3d0",
+      "scene": "S5",
+      "label": 0,
+      "worker_wall_s": 222.68746989313513,
+      "native_steps": 9548
+    },
+    {
+      "id": "expa_r5_validation_S6_REFERENCE_595b464fbc841034695a",
+      "scene": "S6",
+      "label": 0,
+      "worker_wall_s": 252.32953604264185,
+      "native_steps": 9944
+    },
+    {
+      "id": "expa_r5_validation_S7_REFERENCE_653366aa00e05a4978e4",
+      "scene": "S7",
+      "label": 1,
+      "worker_wall_s": 539.7339304746129,
+      "native_steps": 17772
+    },
+    {
+      "id": "expa_r5_validation_S8_REFERENCE_69bb82fa6c3c5132dc9a",
+      "scene": "S8",
+      "label": 1,
+      "worker_wall_s": 411.6828839681111,
+      "native_steps": 15140
+    },
+    {
+      "id": "expa_r5_validation_S9_REFERENCE_8015cadf56a3c6b11af8",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 439.7801720863208,
+      "native_steps": 15172
+    },
+    {
+      "id": "expa_r5_calibration_S1_REFERENCE_adb50707e9a418d67b77",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 343.7564022997394,
+      "native_steps": 11844
+    },
+    {
+      "id": "expa_r5_calibration_S2_REFERENCE_a0e34961cff152b992e2",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 295.21809643507004,
+      "native_steps": 11104
+    },
+    {
+      "id": "expa_r5_calibration_S9_REFERENCE_ce4e667c71d63a38446b",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 334.49257282121107,
+      "native_steps": 11336
+    },
+    {
+      "id": "expa_r5_calibration_S1_REFERENCE_d115610feb1d31714a08",
+      "scene": "S1",
+      "label": -1,
+      "worker_wall_s": 254.9427014500834,
+      "native_steps": 10692
+    },
+    {
+      "id": "expa_r5_calibration_S2_REFERENCE_edb8decef43160f24094",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 367.9700000132434,
+      "native_steps": 14388
+    },
+    {
+      "id": "expa_r5_calibration_S3_REFERENCE_00d001a66f4a2da385ae",
+      "scene": "S3",
+      "label": 0,
+      "worker_wall_s": 154.83397515211254,
+      "native_steps": 9332
+    },
+    {
+      "id": "expa_r5_calibration_S4_REFERENCE_a555ff03834760b0a193",
+      "scene": "S4",
+      "label": 0,
+      "worker_wall_s": 220.99952979572117,
+      "native_steps": 9496
+    },
+    {
+      "id": "expa_r5_calibration_S5_REFERENCE_f3ce18baa60d06403a45",
+      "scene": "S5",
+      "label": 0,
+      "worker_wall_s": 228.63781932089478,
+      "native_steps": 9576
+    },
+    {
+      "id": "expa_r5_calibration_S6_REFERENCE_2710d4d87bd5ddf40dbe",
+      "scene": "S6",
+      "label": 0,
+      "worker_wall_s": 243.01548156654462,
+      "native_steps": 9544
+    },
+    {
+      "id": "expa_r5_calibration_S7_REFERENCE_c678cc8c91bdaecbe8e6",
+      "scene": "S7",
+      "label": -1,
+      "worker_wall_s": 582.2026488143019,
+      "native_steps": 17524
+    },
+    {
+      "id": "expa_r5_calibration_S8_REFERENCE_b49e6b3632d07bc49040",
+      "scene": "S8",
+      "label": 1,
+      "worker_wall_s": 387.4386239699088,
+      "native_steps": 14924
+    },
+    {
+      "id": "expa_r5_calibration_S9_REFERENCE_bc40e0fbafb2c974ae09",
+      "scene": "S9",
+      "label": -1,
+      "worker_wall_s": 284.7766892835498,
+      "native_steps": 10700
+    },
+    {
+      "id": "expa_r5_calibration_S1_REFERENCE_e5f98b76a3cca02c65f4",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 328.01809843210503,
+      "native_steps": 12252
+    },
+    {
+      "id": "expa_r5_calibration_S2_REFERENCE_5225ab9565a46ea7c2d5",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 304.95027778390795,
+      "native_steps": 11516
+    },
+    {
+      "id": "expa_r5_calibration_S9_REFERENCE_2ef5b5c4c27994f7b149",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 366.6079917093739,
+      "native_steps": 12268
+    },
+    {
+      "id": "expa_r5_validation_S1_REFERENCE_92b236c9f8c1f101e5ee",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 326.941920384299,
+      "native_steps": 11988
+    },
+    {
+      "id": "expa_r5_validation_S1_REFERENCE_1efc45975a224ca3ebfd",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 422.9125077081844,
+      "native_steps": 15112
+    },
+    {
+      "id": "expa_r5_validation_S1_REFERENCE_8fd470934ab4e17c2356",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 309.09159699780867,
+      "native_steps": 11560
+    },
+    {
+      "id": "expa_r5_validation_S2_REFERENCE_a7e0e6ad53c24784f976",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 281.689738152083,
+      "native_steps": 10680
+    },
+    {
+      "id": "expa_r5_validation_S2_REFERENCE_f80c20ba4b237ffc1d02",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 387.81449882267043,
+      "native_steps": 15164
+    },
+    {
+      "id": "expa_r5_validation_S2_REFERENCE_2f4654e688aba0623d12",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 305.9328285991214,
+      "native_steps": 11540
+    },
+    {
+      "id": "expa_r5_validation_S3_REFERENCE_3a9e695ec11a35a7b043",
+      "scene": "S3",
+      "label": 0,
+      "worker_wall_s": 156.0269467011094,
+      "native_steps": 9312
+    },
+    {
+      "id": "expa_r5_validation_S6_REFERENCE_3fcb4e86a9ab831bc1fe",
+      "scene": "S6",
+      "label": 0,
+      "worker_wall_s": 224.215716782026,
+      "native_steps": 9592
+    },
+    {
+      "id": "expa_r5_validation_S8_REFERENCE_c0b2123f0829bfdec400",
+      "scene": "S8",
+      "label": 1,
+      "worker_wall_s": 378.026704731863,
+      "native_steps": 14664
+    },
+    {
+      "id": "expa_r5_validation_S9_REFERENCE_6b54e8ef733c362bf922",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 345.7433066377416,
+      "native_steps": 11712
+    },
+    {
+      "id": "expa_r5_validation_S9_REFERENCE_f6d95dc628d7df1dcfc4",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 461.41839181398973,
+      "native_steps": 15048
+    },
+    {
+      "id": "expa_r5_validation_S9_REFERENCE_201885cf865a60a8cd22",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 371.564770525787,
+      "native_steps": 12008
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_292ff53b4141282a6366",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 359.53789781872183,
+      "native_steps": 12040
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_f9e8ddb7c981bc226530",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 330.9094169526361,
+      "native_steps": 11348
+    },
+    {
+      "id": "expa_r5_train_S9_REFERENCE_d081ebbfa89d67544164",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 349.0324848629534,
+      "native_steps": 11528
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_8b4fc21032cb82c468b4",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 401.3760734028183,
+      "native_steps": 14316
+    },
+    {
+      "id": "expa_r5_train_S3_REFERENCE_d6968562281312ae2fd9",
+      "scene": "S3",
+      "label": 0,
+      "worker_wall_s": 157.8780846502632,
+      "native_steps": 9352
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_a643a7cc5f4963b340fb",
+      "scene": "S6",
+      "label": 0,
+      "worker_wall_s": 226.06575573794544,
+      "native_steps": 9500
+    },
+    {
+      "id": "expa_r5_train_S8_REFERENCE_d33ea76a0dfd1829aa72",
+      "scene": "S8",
+      "label": 1,
+      "worker_wall_s": 408.1239833557047,
+      "native_steps": 15092
+    },
+    {
+      "id": "expa_r5_train_S9_REFERENCE_ef0105a2077abccfb23c",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 433.11911161011085,
+      "native_steps": 14884
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_b6f63491731e8b0b663d",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 319.4632328390144,
+      "native_steps": 11976
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_6e9a72b050eb491e275a",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 322.5576770850457,
+      "native_steps": 11504
+    },
+    {
+      "id": "expa_r5_train_S9_REFERENCE_f0197673597a6de69161",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 369.7916342676617,
+      "native_steps": 12276
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_0b7d809369c81bd98447",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 413.2908133948222,
+      "native_steps": 14988
+    },
+    {
+      "id": "expa_r5_train_S3_REFERENCE_5326b2d8e46537b3df84",
+      "scene": "S3",
+      "label": 0,
+      "worker_wall_s": 158.3384435288608,
+      "native_steps": 9488
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_34c16ee55611a750b209",
+      "scene": "S6",
+      "label": 0,
+      "worker_wall_s": 226.34859192511067,
+      "native_steps": 9700
+    },
+    {
+      "id": "expa_r5_train_S8_REFERENCE_05bca73fbd054df83b5b",
+      "scene": "S8",
+      "label": 1,
+      "worker_wall_s": 439.72798101976514,
+      "native_steps": 15044
+    },
+    {
+      "id": "expa_r5_train_S9_REFERENCE_8415b877f6a33051c2b8",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 425.4863410750404,
+      "native_steps": 14720
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_b05157fd8c6f5c048563",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 314.6899603046477,
+      "native_steps": 11772
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_1fdb9bfef186324989d4",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 323.6354348352179,
+      "native_steps": 11328
+    },
+    {
+      "id": "expa_r5_train_S9_REFERENCE_da41358d59ff00969d6b",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 348.18538126768544,
+      "native_steps": 11836
+    },
+    {
+      "id": "expa_r5_validation_S1_REFERENCE_3be1ed0786186f1fcd59",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 325.59168242895976,
+      "native_steps": 12180
+    },
+    {
+      "id": "expa_r5_validation_S2_REFERENCE_0cc9533a586a587b5bf8",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 333.2474493486807,
+      "native_steps": 11768
+    },
+    {
+      "id": "expa_r5_validation_S9_REFERENCE_7cd6b0ddcbd4a982dddf",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 353.6950953071937,
+      "native_steps": 11644
+    },
+    {
+      "id": "expa_r5_validation_S2_REFERENCE_d29997b2de9292bbc5c2",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 411.1759840399027,
+      "native_steps": 14948
+    },
+    {
+      "id": "expa_r5_validation_S3_REFERENCE_072739ac86b6a0e3032b",
+      "scene": "S3",
+      "label": 0,
+      "worker_wall_s": 155.60813588136807,
+      "native_steps": 9300
+    },
+    {
+      "id": "expa_r5_validation_S6_REFERENCE_4df2d2f80d503ccdc5ed",
+      "scene": "S6",
+      "label": 0,
+      "worker_wall_s": 235.8063754932955,
+      "native_steps": 9912
+    },
+    {
+      "id": "expa_r5_validation_S8_REFERENCE_a83d4ec49a2a4bcc819e",
+      "scene": "S8",
+      "label": 1,
+      "worker_wall_s": 385.27171275997534,
+      "native_steps": 14820
+    },
+    {
+      "id": "expa_r5_validation_S9_REFERENCE_63987665cd5dcfe67d6f",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 431.5585751081817,
+      "native_steps": 14964
+    },
+    {
+      "id": "expa_r5_calibration_S1_REFERENCE_dac96a2b2e886ed14f5d",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 349.41653389902785,
+      "native_steps": 12024
+    },
+    {
+      "id": "expa_r5_calibration_S2_REFERENCE_d66b1a8a6b50f41c686c",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 290.0292926840484,
+      "native_steps": 11068
+    },
+    {
+      "id": "expa_r5_calibration_S9_REFERENCE_9ffef7ed1f643f1851ec",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 345.70855188695714,
+      "native_steps": 11680
+    },
+    {
+      "id": "expa_r5_calibration_S2_REFERENCE_6593d77c2ca31c9cceab",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 374.88208089908585,
+      "native_steps": 14540
+    },
+    {
+      "id": "expa_r5_calibration_S3_REFERENCE_9caa145639b902f07ecc",
+      "scene": "S3",
+      "label": 0,
+      "worker_wall_s": 154.87334010517225,
+      "native_steps": 9364
+    },
+    {
+      "id": "expa_r5_calibration_S6_REFERENCE_fbc587e40238bd892525",
+      "scene": "S6",
+      "label": 0,
+      "worker_wall_s": 241.70440353779122,
+      "native_steps": 9716
+    },
+    {
+      "id": "expa_r5_calibration_S8_REFERENCE_293bec1872e4c5c77300",
+      "scene": "S8",
+      "label": 1,
+      "worker_wall_s": 387.1806333810091,
+      "native_steps": 14952
+    },
+    {
+      "id": "expa_r5_calibration_S9_REFERENCE_7f6975e9484308bf0a56",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 418.12949475925416,
+      "native_steps": 15240
+    },
+    {
+      "id": "expa_r5_calibration_S1_REFERENCE_5c48debdc1d280a61406",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 310.2019142890349,
+      "native_steps": 11636
+    },
+    {
+      "id": "expa_r5_calibration_S2_REFERENCE_298f5ffc48a9d2ebb7be",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 301.7518324512057,
+      "native_steps": 11412
+    },
+    {
+      "id": "expa_r5_calibration_S9_REFERENCE_f1c30884093912a2139b",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 337.0164691801183,
+      "native_steps": 11292
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_5bd9d9222c557cb975e7",
+      "scene": "S1",
+      "label": -1,
+      "worker_wall_s": 252.2915958063677,
+      "native_steps": 10644
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_97988c64be3c01a329b8",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 457.61747426958755,
+      "native_steps": 17292
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_081ea17a575529992acc",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 327.28482586191967,
+      "native_steps": 11484
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_057f6ae57ad679b1a80e",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 380.4758492456749,
+      "native_steps": 14780
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_25ba4c68931ed2679754",
+      "scene": "S4",
+      "label": -1,
+      "worker_wall_s": 296.8668837877922,
+      "native_steps": 12552
+    },
+    {
+      "id": "expa_r5_train_S5_REFERENCE_6912eed9d328c42541e1",
+      "scene": "S5",
+      "label": -1,
+      "worker_wall_s": 473.70166810275987,
+      "native_steps": 19180
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_64dfb1927231622bac7c",
+      "scene": "S6",
+      "label": -1,
+      "worker_wall_s": 361.7077393848449,
+      "native_steps": 15584
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_efdfff2e9e8c54534e44",
+      "scene": "S7",
+      "label": -1,
+      "worker_wall_s": 88.09677461581305,
+      "native_steps": 2804
+    },
+    {
+      "id": "expa_r5_train_S9_REFERENCE_b9e908d542de765c2f67",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 335.56814945908263,
+      "native_steps": 10852
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_b88f174a1be506d59e71",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 542.5312400860712,
+      "native_steps": 21304
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_1448b8263ee14f99c5ae",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 559.2564507531933,
+      "native_steps": 20504
+    },
+    {
+      "id": "expa_r5_train_S3_REFERENCE_0614d4cac35b748f25b9",
+      "scene": "S3",
+      "label": -1,
+      "worker_wall_s": 235.29070667084306,
+      "native_steps": 14104
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_979de5fe1b72f3733c45",
+      "scene": "S4",
+      "label": -1,
+      "worker_wall_s": 406.24670319771394,
+      "native_steps": 17720
+    },
+    {
+      "id": "expa_r5_train_S5_REFERENCE_3030deaa60a8e51928fd",
+      "scene": "S5",
+      "label": -1,
+      "worker_wall_s": 430.0306747020222,
+      "native_steps": 19168
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_75a1fca9c8edc8c0621d",
+      "scene": "S6",
+      "label": -1,
+      "worker_wall_s": 327.54894004389644,
+      "native_steps": 14004
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_5b3dd54a556929a45779",
+      "scene": "S7",
+      "label": -1,
+      "worker_wall_s": 476.55852109612897,
+      "native_steps": 18700
+    },
+    {
+      "id": "expa_r5_train_S8_REFERENCE_4136af6e0ce2d6c19cca",
+      "scene": "S8",
+      "label": -1,
+      "worker_wall_s": 427.32565943617374,
+      "native_steps": 18648
+    },
+    {
+      "id": "expa_r5_train_S9_REFERENCE_170900bc6b8e6e9729b6",
+      "scene": "S9",
+      "label": -1,
+      "worker_wall_s": 455.30052200704813,
+      "native_steps": 18352
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_ed6346229a1b0e08861d",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 306.3137379530817,
+      "native_steps": 10732
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_9a1219a952681f622f3b",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 304.6800842080265,
+      "native_steps": 10716
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_e1ed370762262f734177",
+      "scene": "S4",
+      "label": -1,
+      "worker_wall_s": 403.17391893686727,
+      "native_steps": 17416
+    },
+    {
+      "id": "expa_r5_train_S5_REFERENCE_59e18c53687325d705f8",
+      "scene": "S5",
+      "label": -1,
+      "worker_wall_s": 297.89965969417244,
+      "native_steps": 12704
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_6ff0099ec8cf7541097d",
+      "scene": "S6",
+      "label": -1,
+      "worker_wall_s": 296.3580695926212,
+      "native_steps": 12580
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_3a78e680338a8afa648f",
+      "scene": "S7",
+      "label": -1,
+      "worker_wall_s": 219.7495307936333,
+      "native_steps": 7808
+    },
+    {
+      "id": "expa_r5_train_S9_REFERENCE_ab98a0b7aff6344b7e95",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 357.8377654100768,
+      "native_steps": 11208
+    },
+    {
+      "id": "expa_r5_validation_S1_REFERENCE_49eee5ac97e7dbd94293",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 307.80961931310594,
+      "native_steps": 10744
+    },
+    {
+      "id": "expa_r5_validation_S2_REFERENCE_f07a48ff1c3bbfb70709",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 306.1762816947885,
+      "native_steps": 10304
+    },
+    {
+      "id": "expa_r5_validation_S4_REFERENCE_9b01a4bff01278b9817b",
+      "scene": "S4",
+      "label": -1,
+      "worker_wall_s": 216.54093352286145,
+      "native_steps": 8868
+    },
+    {
+      "id": "expa_r5_validation_S5_REFERENCE_676db633523a113470ff",
+      "scene": "S5",
+      "label": -1,
+      "worker_wall_s": 328.1266946801916,
+      "native_steps": 14124
+    },
+    {
+      "id": "expa_r5_validation_S6_REFERENCE_24094d083215cc6d8b31",
+      "scene": "S6",
+      "label": -1,
+      "worker_wall_s": 397.5687932539731,
+      "native_steps": 15716
+    },
+    {
+      "id": "expa_r5_validation_S7_REFERENCE_29d28e04247d5bacd2a1",
+      "scene": "S7",
+      "label": 1,
+      "worker_wall_s": 408.5520567158237,
+      "native_steps": 12392
+    },
+    {
+      "id": "expa_r5_validation_S9_REFERENCE_64b1024a040d1c918770",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 358.6093414290808,
+      "native_steps": 11476
+    },
+    {
+      "id": "expa_r5_validation_S1_REFERENCE_37995a284eb829d79407",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 623.7444426673464,
+      "native_steps": 23032
+    },
+    {
+      "id": "expa_r5_validation_S2_REFERENCE_e2b2145e13fd20c2dfde",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 626.3017060728744,
+      "native_steps": 22776
+    },
+    {
+      "id": "expa_r5_validation_S3_REFERENCE_741ba0f68432a1f44f4c",
+      "scene": "S3",
+      "label": -1,
+      "worker_wall_s": 232.47341640805826,
+      "native_steps": 13992
+    },
+    {
+      "id": "expa_r5_validation_S4_REFERENCE_6a510e0c2646d6ca836d",
+      "scene": "S4",
+      "label": -1,
+      "worker_wall_s": 323.84301149006933,
+      "native_steps": 12736
+    },
+    {
+      "id": "expa_r5_validation_S5_REFERENCE_4042cbb622d45eae20a9",
+      "scene": "S5",
+      "label": -1,
+      "worker_wall_s": 356.33314213808626,
+      "native_steps": 14212
+    },
+    {
+      "id": "expa_r5_validation_S6_REFERENCE_65f59822e5e8eddf4633",
+      "scene": "S6",
+      "label": -1,
+      "worker_wall_s": 384.189780597575,
+      "native_steps": 15468
+    },
+    {
+      "id": "expa_r5_validation_S7_REFERENCE_eab4d700abdd9c799d57",
+      "scene": "S7",
+      "label": 1,
+      "worker_wall_s": 786.4906224641018,
+      "native_steps": 25168
+    },
+    {
+      "id": "expa_r5_validation_S8_REFERENCE_d1cd00db3418870abba4",
+      "scene": "S8",
+      "label": 1,
+      "worker_wall_s": 533.537621056661,
+      "native_steps": 19072
+    },
+    {
+      "id": "expa_r5_validation_S9_REFERENCE_6bc76a73cb3928ed78f0",
+      "scene": "S9",
+      "label": -1,
+      "worker_wall_s": 385.7086875499226,
+      "native_steps": 15708
+    },
+    {
+      "id": "expa_r5_calibration_S1_REFERENCE_de3bedc658e98c55ca7a",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 347.9272920987569,
+      "native_steps": 12128
+    },
+    {
+      "id": "expa_r5_calibration_S2_REFERENCE_40c20a50d63686d0b826",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 348.1689784829505,
+      "native_steps": 11476
+    },
+    {
+      "id": "expa_r5_calibration_S4_REFERENCE_1893bcc507bc01993479",
+      "scene": "S4",
+      "label": 0,
+      "worker_wall_s": 233.57073924830183,
+      "native_steps": 9504
+    },
+    {
+      "id": "expa_r5_calibration_S5_REFERENCE_054e07eec92de715ae97",
+      "scene": "S5",
+      "label": -1,
+      "worker_wall_s": 210.24010113673285,
+      "native_steps": 8566
+    },
+    {
+      "id": "expa_r5_calibration_S6_REFERENCE_b50e61481ca4936a053f",
+      "scene": "S6",
+      "label": 0,
+      "worker_wall_s": 253.8525900109671,
+      "native_steps": 9644
+    },
+    {
+      "id": "expa_r5_calibration_S7_REFERENCE_953bfb91b18cde4ba5ee",
+      "scene": "S7",
+      "label": -1,
+      "worker_wall_s": 440.5521592888981,
+      "native_steps": 14679
+    },
+    {
+      "id": "expa_r5_calibration_S9_REFERENCE_cf7a2e53f3211c482e38",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 369.88439327897504,
+      "native_steps": 11768
+    },
+    {
+      "id": "expa_r5_calibration_S1_REFERENCE_59272c9344872eadd662",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 533.9574574897997,
+      "native_steps": 20844
+    },
+    {
+      "id": "expa_r5_calibration_S2_REFERENCE_d1600ac65cfce2dd1bf5",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 427.33986497996375,
+      "native_steps": 16860
+    },
+    {
+      "id": "expa_r5_calibration_S3_REFERENCE_e1e2abca8b7ab5f18493",
+      "scene": "S3",
+      "label": -1,
+      "worker_wall_s": 241.0764740309678,
+      "native_steps": 14256
+    },
+    {
+      "id": "expa_r5_calibration_S4_REFERENCE_8b100a5da0bbc3ecdee6",
+      "scene": "S4",
+      "label": -1,
+      "worker_wall_s": 418.956621772144,
+      "native_steps": 16528
+    },
+    {
+      "id": "expa_r5_calibration_S5_REFERENCE_95461d6940c6b5185785",
+      "scene": "S5",
+      "label": -1,
+      "worker_wall_s": 403.88654429698363,
+      "native_steps": 17448
+    },
+    {
+      "id": "expa_r5_calibration_S6_REFERENCE_831b472cec9cfdf21458",
+      "scene": "S6",
+      "label": -1,
+      "worker_wall_s": 362.1478587137535,
+      "native_steps": 14216
+    },
+    {
+      "id": "expa_r5_calibration_S7_REFERENCE_8617a05387f6e9046fd6",
+      "scene": "S7",
+      "label": -1,
+      "worker_wall_s": 393.64197660563514,
+      "native_steps": 13586
+    },
+    {
+      "id": "expa_r5_calibration_S8_REFERENCE_ed6709327a1d51e9cf66",
+      "scene": "S8",
+      "label": 1,
+      "worker_wall_s": 543.9507018798031,
+      "native_steps": 21248
+    },
+    {
+      "id": "expa_r5_calibration_S9_REFERENCE_23ff7a6760718790b9b7",
+      "scene": "S9",
+      "label": -1,
+      "worker_wall_s": 405.9173096017912,
+      "native_steps": 15480
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_21f09de0dc864f6692f1",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 348.860837969929,
+      "native_steps": 12116
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_797d9f05ba19641ae35b",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 343.52844054298475,
+      "native_steps": 12016
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_2d7cf30e6459f5dc4a33",
+      "scene": "S4",
+      "label": 0,
+      "worker_wall_s": 252.9459857349284,
+      "native_steps": 9636
+    },
+    {
+      "id": "expa_r5_train_S5_REFERENCE_7057648692f88f7a072f",
+      "scene": "S5",
+      "label": 0,
+      "worker_wall_s": 223.6452771620825,
+      "native_steps": 9444
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_cff1d06b478787e3cd8b",
+      "scene": "S6",
+      "label": 0,
+      "worker_wall_s": 228.07809076085687,
+      "native_steps": 9472
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_9a799025316df6cf63be",
+      "scene": "S7",
+      "label": -1,
+      "worker_wall_s": 85.59067746112123,
+      "native_steps": 2804
+    },
+    {
+      "id": "expa_r5_train_S9_REFERENCE_4a701b4a9fc0f7528476",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 369.7377104801126,
+      "native_steps": 11840
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_6c051a1aa5e4c0a9912f",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 454.57716184621677,
+      "native_steps": 17372
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_c331e84f6aef1b740d6b",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 512.3980773999356,
+      "native_steps": 19912
+    },
+    {
+      "id": "expa_r5_train_S3_REFERENCE_d7b6584f4f825ac7ec1c",
+      "scene": "S3",
+      "label": -1,
+      "worker_wall_s": 234.30327969510108,
+      "native_steps": 14224
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_d36954505b018ab70365",
+      "scene": "S4",
+      "label": -1,
+      "worker_wall_s": 409.1595153938979,
+      "native_steps": 16148
+    },
+    {
+      "id": "expa_r5_train_S5_REFERENCE_8f799f2c3013e2cb8a21",
+      "scene": "S5",
+      "label": -1,
+      "worker_wall_s": 328.8287822701968,
+      "native_steps": 14160
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_75542287e7d83303df69",
+      "scene": "S6",
+      "label": -1,
+      "worker_wall_s": 498.45382295688614,
+      "native_steps": 20632
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_89fd353d1f8ddc9e2953",
+      "scene": "S7",
+      "label": -1,
+      "worker_wall_s": 813.055652609095,
+      "native_steps": 24184
+    },
+    {
+      "id": "expa_r5_train_S8_REFERENCE_60311adab90d3319205d",
+      "scene": "S8",
+      "label": 1,
+      "worker_wall_s": 536.9045395096764,
+      "native_steps": 20976
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_d3f12141133dd749a073",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 366.1967397001572,
+      "native_steps": 11964
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_26a1ee1880631e3e3612",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 346.3798377257772,
+      "native_steps": 11816
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_0bb1d8f5629bcd74d69f",
+      "scene": "S4",
+      "label": 0,
+      "worker_wall_s": 245.60449292417616,
+      "native_steps": 9520
+    },
+    {
+      "id": "expa_r5_train_S5_REFERENCE_f7d8e283571aeb56f440",
+      "scene": "S5",
+      "label": 0,
+      "worker_wall_s": 230.96049469988793,
+      "native_steps": 9576
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_e6c1c3a878fe38e4b118",
+      "scene": "S6",
+      "label": 0,
+      "worker_wall_s": 253.42316149082035,
+      "native_steps": 9568
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_e39e0d1c067cceb5577f",
+      "scene": "S7",
+      "label": -1,
+      "worker_wall_s": 98.18955749506131,
+      "native_steps": 2804
+    },
+    {
+      "id": "expa_r5_train_S9_REFERENCE_89cd74b3eed5f8fb0a94",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 383.51351548498496,
+      "native_steps": 11596
+    },
+    {
+      "id": "expa_r5_validation_S1_REFERENCE_bc76602844b7fc7ea349",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 382.60726349335164,
+      "native_steps": 12064
+    },
+    {
+      "id": "expa_r5_validation_S2_REFERENCE_34ad271099077964bb88",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 340.8515151180327,
+      "native_steps": 11308
+    },
+    {
+      "id": "expa_r5_validation_S4_REFERENCE_feb1b36a39ae5316169a",
+      "scene": "S4",
+      "label": 0,
+      "worker_wall_s": 267.393535643816,
+      "native_steps": 9404
+    },
+    {
+      "id": "expa_r5_validation_S5_REFERENCE_842c0d8be162e0c976c5",
+      "scene": "S5",
+      "label": 0,
+      "worker_wall_s": 242.3593351887539,
+      "native_steps": 9472
+    },
+    {
+      "id": "expa_r5_validation_S6_REFERENCE_384fb1d0984c617e0f23",
+      "scene": "S6",
+      "label": 0,
+      "worker_wall_s": 248.00097173498943,
+      "native_steps": 9628
+    },
+    {
+      "id": "expa_r5_validation_S9_REFERENCE_899f47e8c3459d050d69",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 381.15954475384206,
+      "native_steps": 11976
+    },
+    {
+      "id": "expa_r5_validation_S1_REFERENCE_0d458006db72e4e754ec",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 466.3285025260411,
+      "native_steps": 15032
+    },
+    {
+      "id": "expa_r5_validation_S2_REFERENCE_7fcaf69bcca55cbf6590",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 429.4456737949513,
+      "native_steps": 14828
+    },
+    {
+      "id": "expa_r5_validation_S3_REFERENCE_196744e66936abdcbbff",
+      "scene": "S3",
+      "label": 0,
+      "worker_wall_s": 178.5882093589753,
+      "native_steps": 9776
+    },
+    {
+      "id": "expa_r5_validation_S4_REFERENCE_ea1eb0bfeca12a05ac62",
+      "scene": "S4",
+      "label": 0,
+      "worker_wall_s": 243.73952230298892,
+      "native_steps": 9456
+    },
+    {
+      "id": "expa_r5_validation_S5_REFERENCE_fe706f72ba9f58ac21f8",
+      "scene": "S5",
+      "label": 0,
+      "worker_wall_s": 246.70691323513165,
+      "native_steps": 9488
+    },
+    {
+      "id": "expa_r5_validation_S6_REFERENCE_3c1badbe5e20de0617c1",
+      "scene": "S6",
+      "label": 0,
+      "worker_wall_s": 245.25579415028915,
+      "native_steps": 9548
+    },
+    {
+      "id": "expa_r5_validation_S7_REFERENCE_76609b2ae7ae420e1c76",
+      "scene": "S7",
+      "label": 1,
+      "worker_wall_s": 646.6579627604224,
+      "native_steps": 18088
+    },
+    {
+      "id": "expa_r5_validation_S8_REFERENCE_74afe5e4d2e36bac586a",
+      "scene": "S8",
+      "label": 1,
+      "worker_wall_s": 480.1610712739639,
+      "native_steps": 15264
+    },
+    {
+      "id": "expa_r5_calibration_S1_REFERENCE_ed5e8ddf7844089d22db",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 371.3558536940254,
+      "native_steps": 11972
+    },
+    {
+      "id": "expa_r5_calibration_S2_REFERENCE_7d4640da17a52dc4de3e",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 346.83958657830954,
+      "native_steps": 11720
+    },
+    {
+      "id": "expa_r5_calibration_S4_REFERENCE_4fe9ce6da998e6540e45",
+      "scene": "S4",
+      "label": 0,
+      "worker_wall_s": 247.74020108766854,
+      "native_steps": 9456
+    },
+    {
+      "id": "expa_r5_calibration_S5_REFERENCE_378048aff0336a840dd4",
+      "scene": "S5",
+      "label": 0,
+      "worker_wall_s": 231.72454344900325,
+      "native_steps": 9652
+    },
+    {
+      "id": "expa_r5_calibration_S6_REFERENCE_d5867d8b4aef0507517e",
+      "scene": "S6",
+      "label": 0,
+      "worker_wall_s": 231.87575428793207,
+      "native_steps": 9612
+    },
+    {
+      "id": "expa_r5_calibration_S9_REFERENCE_70a5884ff4ba084bdc55",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 367.0405659377575,
+      "native_steps": 11908
+    },
+    {
+      "id": "expa_r5_calibration_S1_REFERENCE_d6052336c2b26ea56dfe",
+      "scene": "S1",
+      "label": -1,
+      "worker_wall_s": 328.7535579716787,
+      "native_steps": 14276
+    },
+    {
+      "id": "expa_r5_calibration_S2_REFERENCE_189510d7b4030e4273b8",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 554.2742770388722,
+      "native_steps": 20368
+    },
+    {
+      "id": "expa_r5_calibration_S3_REFERENCE_cd916667629177bda73e",
+      "scene": "S3",
+      "label": -1,
+      "worker_wall_s": 180.4833091548644,
+      "native_steps": 10636
+    },
+    {
+      "id": "expa_r5_calibration_S4_REFERENCE_462e6280af1f56f6c829",
+      "scene": "S4",
+      "label": -1,
+      "worker_wall_s": 324.043785110116,
+      "native_steps": 12752
+    },
+    {
+      "id": "expa_r5_calibration_S5_REFERENCE_0e42c725acf0688ede20",
+      "scene": "S5",
+      "label": -1,
+      "worker_wall_s": 364.9025461417623,
+      "native_steps": 15720
+    },
+    {
+      "id": "expa_r5_calibration_S6_REFERENCE_05dc4139d4cc41a43cbf",
+      "scene": "S6",
+      "label": -1,
+      "worker_wall_s": 445.16448443662375,
+      "native_steps": 17740
+    },
+    {
+      "id": "expa_r5_calibration_S7_REFERENCE_285e21e372b27b8951dc",
+      "scene": "S7",
+      "label": 1,
+      "worker_wall_s": 594.8132554818876,
+      "native_steps": 18556
+    },
+    {
+      "id": "expa_r5_calibration_S8_REFERENCE_111be560bef62ba11d39",
+      "scene": "S8",
+      "label": -1,
+      "worker_wall_s": 471.3205844149925,
+      "native_steps": 19584
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_f28f376246afc2ad8444",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 368.11301540909335,
+      "native_steps": 11924
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_772cd85bfb7116bcd2d0",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 313.67972228396684,
+      "native_steps": 11324
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_6fc9b3e2f15fae10b204",
+      "scene": "S4",
+      "label": 0,
+      "worker_wall_s": 248.03248449601233,
+      "native_steps": 9432
+    },
+    {
+      "id": "expa_r5_train_S5_REFERENCE_67ba3e53eb1b28bcd26e",
+      "scene": "S5",
+      "label": 0,
+      "worker_wall_s": 261.1110423421487,
+      "native_steps": 9904
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_7e57ea43ad5ce91a5b51",
+      "scene": "S6",
+      "label": 0,
+      "worker_wall_s": 254.4849320212379,
+      "native_steps": 9692
+    },
+    {
+      "id": "expa_r5_train_S9_REFERENCE_a1f7e176237b5bb02bca",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 362.2092033219524,
+      "native_steps": 11700
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_3d8683776c037841e6bc",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 494.91153130028397,
+      "native_steps": 17460
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_cafd00baacc8e45c18fa",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 541.4097631378099,
+      "native_steps": 21396
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_65cd4c11a0481bea8894",
+      "scene": "S4",
+      "label": -1,
+      "worker_wall_s": 263.78274080809206,
+      "native_steps": 10600
+    },
+    {
+      "id": "expa_r5_train_S5_REFERENCE_0a3ab94a28286f995d34",
+      "scene": "S5",
+      "label": -1,
+      "worker_wall_s": 272.6220547729172,
+      "native_steps": 10636
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_c5f8a0d5800ccc483f41",
+      "scene": "S6",
+      "label": -1,
+      "worker_wall_s": 353.57020444702357,
+      "native_steps": 15484
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_d84a2662f4bebf169178",
+      "scene": "S7",
+      "label": 1,
+      "worker_wall_s": 694.3242518380284,
+      "native_steps": 22308
+    },
+    {
+      "id": "expa_r5_train_S8_REFERENCE_de2becb9b46bfa417aab",
+      "scene": "S8",
+      "label": -1,
+      "worker_wall_s": 427.66368355602026,
+      "native_steps": 18548
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_b8693a288dc68fd85b9b",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 330.3604527609423,
+      "native_steps": 10852
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_0af7746ab475b7fd94b6",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 309.5186921339482,
+      "native_steps": 10852
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_efe7293a2e485f2d076b",
+      "scene": "S4",
+      "label": -1,
+      "worker_wall_s": 326.99595620064065,
+      "native_steps": 14260
+    },
+    {
+      "id": "expa_r5_train_S5_REFERENCE_8ffd8cdd92423cc0e317",
+      "scene": "S5",
+      "label": -1,
+      "worker_wall_s": 250.20193242514506,
+      "native_steps": 10600
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_2dab09b2107d4c1cfa46",
+      "scene": "S6",
+      "label": 0,
+      "worker_wall_s": 329.1271641617641,
+      "native_steps": 12968
+    },
+    {
+      "id": "expa_r5_train_S9_REFERENCE_d0262896661e802584de",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 340.11788077186793,
+      "native_steps": 10732
+    },
+    {
+      "id": "expa_r5_validation_S1_REFERENCE_bda7a62e6e00c34aee03",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 311.5421586399898,
+      "native_steps": 10924
+    },
+    {
+      "id": "expa_r5_validation_S2_REFERENCE_bc8fbe197d8471fe3069",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 306.34228727268055,
+      "native_steps": 10736
+    },
+    {
+      "id": "expa_r5_validation_S4_REFERENCE_6051e0a890ecc1b7ae87",
+      "scene": "S4",
+      "label": -1,
+      "worker_wall_s": 318.87698710523546,
+      "native_steps": 12500
+    },
+    {
+      "id": "expa_r5_validation_S6_REFERENCE_4b6f7efa14e361f03e3a",
+      "scene": "S6",
+      "label": -1,
+      "worker_wall_s": 384.3494224138558,
+      "native_steps": 15748
+    },
+    {
+      "id": "expa_r5_validation_S9_REFERENCE_d4de49c977ed440a7386",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 334.20755683025345,
+      "native_steps": 10772
+    },
+    {
+      "id": "expa_r5_validation_S1_REFERENCE_b087d09057ef1ecab6dc",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 462.9101890241727,
+      "native_steps": 17504
+    },
+    {
+      "id": "expa_r5_validation_S2_REFERENCE_02d9c8951d59d6a68132",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 516.4327093982138,
+      "native_steps": 20280
+    },
+    {
+      "id": "expa_r5_validation_S4_REFERENCE_bfa2f74fd2a3d0684cc6",
+      "scene": "S4",
+      "label": -1,
+      "worker_wall_s": 324.99120361264795,
+      "native_steps": 12720
+    },
+    {
+      "id": "expa_r5_validation_S6_REFERENCE_df821ecd41a02386c5cc",
+      "scene": "S6",
+      "label": -1,
+      "worker_wall_s": 366.09056119900197,
+      "native_steps": 15768
+    },
+    {
+      "id": "expa_r5_validation_S7_REFERENCE_3ad927b287c324f43477",
+      "scene": "S7",
+      "label": -1,
+      "worker_wall_s": 437.2453442029655,
+      "native_steps": 17128
+    },
+    {
+      "id": "expa_r5_calibration_S1_REFERENCE_0317e57a25c05cacf702",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 350.77778873592615,
+      "native_steps": 11448
+    },
+    {
+      "id": "expa_r5_calibration_S2_REFERENCE_81dd15e25d524855ccef",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 290.3335218061693,
+      "native_steps": 10284
+    },
+    {
+      "id": "expa_r5_calibration_S4_REFERENCE_6108d8b365ce14493740",
+      "scene": "S4",
+      "label": -1,
+      "worker_wall_s": 320.4482348538004,
+      "native_steps": 12528
+    },
+    {
+      "id": "expa_r5_calibration_S6_REFERENCE_926e6113a2c4f1eb0025",
+      "scene": "S6",
+      "label": 0,
+      "worker_wall_s": 240.87509521236643,
+      "native_steps": 9188
+    },
+    {
+      "id": "expa_r5_calibration_S9_REFERENCE_34774c7083ed14175b9a",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 349.24520354392007,
+      "native_steps": 11396
+    },
+    {
+      "id": "expa_r5_calibration_S1_REFERENCE_a894b3b532bdd5a2d97d",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 606.3031382658519,
+      "native_steps": 24180
+    },
+    {
+      "id": "expa_r5_calibration_S2_REFERENCE_56488a10c4311e9a184f",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 580.9900135262869,
+      "native_steps": 23348
+    },
+    {
+      "id": "expa_r5_calibration_S4_REFERENCE_c49e5db0785bc2a49380",
+      "scene": "S4",
+      "label": -1,
+      "worker_wall_s": 433.6095115360804,
+      "native_steps": 17076
+    },
+    {
+      "id": "expa_r5_calibration_S6_REFERENCE_ca7bfd7e02194f098e9e",
+      "scene": "S6",
+      "label": -1,
+      "worker_wall_s": 354.18029988510534,
+      "native_steps": 15404
+    },
+    {
+      "id": "expa_r5_calibration_S7_REFERENCE_b1f974b39516951eb1af",
+      "scene": "S7",
+      "label": -1,
+      "worker_wall_s": 796.0250144163147,
+      "native_steps": 23024
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_41da09767f4f295794b0",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 345.0328210070729,
+      "native_steps": 12136
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_453f8b659a7bb48835d6",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 321.4829502576031,
+      "native_steps": 11452
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_d9bec3aded9ccebd2039",
+      "scene": "S4",
+      "label": 0,
+      "worker_wall_s": 247.57879576599225,
+      "native_steps": 9452
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_52c6fba80aa7fb4a7536",
+      "scene": "S6",
+      "label": 0,
+      "worker_wall_s": 252.13667058944702,
+      "native_steps": 9604
+    },
+    {
+      "id": "expa_r5_train_S9_REFERENCE_b802b1792c4e9d687f1d",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 366.6201183432713,
+      "native_steps": 11840
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_06add05edcc25e27cb74",
+      "scene": "S1",
+      "label": -1,
+      "worker_wall_s": 247.9119097031653,
+      "native_steps": 10616
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_cb18658426ac12b06405",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 447.46115508303046,
+      "native_steps": 17180
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_ee870adbdf19eefb8924",
+      "scene": "S4",
+      "label": -1,
+      "worker_wall_s": 328.04834424098954,
+      "native_steps": 14204
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_e71e25590874991bb38b",
+      "scene": "S6",
+      "label": -1,
+      "worker_wall_s": 264.3645363887772,
+      "native_steps": 10628
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_14be5728294423415030",
+      "scene": "S7",
+      "label": 1,
+      "worker_wall_s": 672.0366213461384,
+      "native_steps": 21344
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_d83dc9125881acaac1c8",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 336.1374148367904,
+      "native_steps": 12040
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_ef88107837125d0c93f7",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 316.0483103017323,
+      "native_steps": 11380
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_fa79bad90b47c8e3ce66",
+      "scene": "S4",
+      "label": 0,
+      "worker_wall_s": 235.54412710107863,
+      "native_steps": 9728
+    },
+    {
+      "id": "expa_r5_train_S6_REFERENCE_f1846c8d7fedbc7db541",
+      "scene": "S6",
+      "label": -1,
+      "worker_wall_s": 247.96323734289035,
+      "native_steps": 10628
+    },
+    {
+      "id": "expa_r5_train_S9_REFERENCE_481bcb1a9b90bed89738",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 364.2559358831495,
+      "native_steps": 11820
+    },
+    {
+      "id": "expa_r5_validation_S1_REFERENCE_62debf530e7156b39808",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 363.4759586970322,
+      "native_steps": 12088
+    },
+    {
+      "id": "expa_r5_validation_S2_REFERENCE_4788d177f6da38fa42b6",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 347.95230014482513,
+      "native_steps": 11520
+    },
+    {
+      "id": "expa_r5_validation_S4_REFERENCE_d79550e5af69190e0aad",
+      "scene": "S4",
+      "label": 0,
+      "worker_wall_s": 223.8339839298278,
+      "native_steps": 9496
+    },
+    {
+      "id": "expa_r5_validation_S9_REFERENCE_ef150bdbbe324e5125b9",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 373.84483852097765,
+      "native_steps": 12004
+    },
+    {
+      "id": "expa_r5_validation_S1_REFERENCE_0541eb08718d734b8516",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 404.11685189278796,
+      "native_steps": 14972
+    },
+    {
+      "id": "expa_r5_validation_S2_REFERENCE_f256704c4c12d83c83f8",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 380.4126748247072,
+      "native_steps": 14264
+    },
+    {
+      "id": "expa_r5_validation_S4_REFERENCE_6011468f8fb783415ee5",
+      "scene": "S4",
+      "label": 0,
+      "worker_wall_s": 251.84924078686163,
+      "native_steps": 9608
+    },
+    {
+      "id": "expa_r5_validation_S7_REFERENCE_7a183b34d644eec98c19",
+      "scene": "S7",
+      "label": -1,
+      "worker_wall_s": 310.08120769588277,
+      "native_steps": 11886
+    },
+    {
+      "id": "expa_r5_calibration_S1_REFERENCE_c66720cc3ea20e95db25",
+      "scene": "S1",
+      "label": -1,
+      "worker_wall_s": 228.40791240427643,
+      "native_steps": 8364
+    },
+    {
+      "id": "expa_r5_calibration_S2_REFERENCE_ad6a1f9d75fe202dbee6",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 322.8416958041489,
+      "native_steps": 10596
+    },
+    {
+      "id": "expa_r5_calibration_S4_REFERENCE_f6f453f5eecceba093a1",
+      "scene": "S4",
+      "label": -1,
+      "worker_wall_s": 307.94585745595396,
+      "native_steps": 12560
+    },
+    {
+      "id": "expa_r5_calibration_S9_REFERENCE_94d6b109e9ede827c34c",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 350.227671852801,
+      "native_steps": 11308
+    },
+    {
+      "id": "expa_r5_calibration_S1_REFERENCE_2497114074cf26104603",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 489.6738189519383,
+      "native_steps": 18984
+    },
+    {
+      "id": "expa_r5_calibration_S2_REFERENCE_8482f7391d8421f7e7d3",
+      "scene": "S2",
+      "label": -1,
+      "worker_wall_s": 407.4366861060262,
+      "native_steps": 17740
+    },
+    {
+      "id": "expa_r5_calibration_S4_REFERENCE_75c016177843cd993f9a",
+      "scene": "S4",
+      "label": -1,
+      "worker_wall_s": 315.0809014351107,
+      "native_steps": 12752
+    },
+    {
+      "id": "expa_r5_calibration_S7_REFERENCE_a00c89e53ee928ec20c4",
+      "scene": "S7",
+      "label": -1,
+      "worker_wall_s": 142.36391664808616,
+      "native_steps": 4608
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_cb454a3704e365550288",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 339.6039011469111,
+      "native_steps": 11976
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_f044e7f0a8027e682c5e",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 353.4689136822708,
+      "native_steps": 11856
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_1472fdc6f02c071c6f88",
+      "scene": "S4",
+      "label": 0,
+      "worker_wall_s": 234.86982995131984,
+      "native_steps": 9624
+    },
+    {
+      "id": "expa_r5_train_S9_REFERENCE_1940d99992abb0529bfb",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 398.53276884695515,
+      "native_steps": 12328
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_842deb0498e6b15d5a60",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 641.1038904981688,
+      "native_steps": 23840
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_2651a8145dc204e103f5",
+      "scene": "S2",
+      "label": -1,
+      "worker_wall_s": 327.2512436010875,
+      "native_steps": 14220
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_3b23c334f044aa574dd9",
+      "scene": "S4",
+      "label": -1,
+      "worker_wall_s": 363.04420273471624,
+      "native_steps": 15752
+    },
+    {
+      "id": "expa_r5_train_S7_REFERENCE_461dd6f113ab4032c6f3",
+      "scene": "S7",
+      "label": 1,
+      "worker_wall_s": 797.0322731989436,
+      "native_steps": 25888
+    },
+    {
+      "id": "expa_r5_train_S1_REFERENCE_0087de56538abea8f461",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 340.55866202898324,
+      "native_steps": 12076
+    },
+    {
+      "id": "expa_r5_train_S2_REFERENCE_4c5d17d9e4eb7c5642d9",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 340.8928827648051,
+      "native_steps": 11376
+    },
+    {
+      "id": "expa_r5_train_S4_REFERENCE_b7d9d88ee3c3a51722db",
+      "scene": "S4",
+      "label": 0,
+      "worker_wall_s": 227.26576658990234,
+      "native_steps": 9744
+    },
+    {
+      "id": "expa_r5_train_S9_REFERENCE_cb13f2bcc3bee9e5e505",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 380.0749702062458,
+      "native_steps": 11956
+    },
+    {
+      "id": "expa_r5_validation_S1_REFERENCE_5ffebba34666b5251749",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 361.14723073132336,
+      "native_steps": 12092
+    },
+    {
+      "id": "expa_r5_validation_S2_REFERENCE_0a0d453ad23017dbe4bc",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 325.4109940631315,
+      "native_steps": 11584
+    },
+    {
+      "id": "expa_r5_validation_S4_REFERENCE_b3a5f3e472def5e7d179",
+      "scene": "S4",
+      "label": 0,
+      "worker_wall_s": 231.25290508614853,
+      "native_steps": 9544
+    },
+    {
+      "id": "expa_r5_validation_S9_REFERENCE_3e42697e577561bbaea5",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 381.15436342172325,
+      "native_steps": 11948
+    },
+    {
+      "id": "expa_r5_validation_S1_REFERENCE_f418a855822434d50dbb",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 462.3858899474144,
+      "native_steps": 14952
+    },
+    {
+      "id": "expa_r5_validation_S4_REFERENCE_038413b6060457e5ea4d",
+      "scene": "S4",
+      "label": 0,
+      "worker_wall_s": 234.23465884197503,
+      "native_steps": 9592
+    },
+    {
+      "id": "expa_r5_validation_S7_REFERENCE_2c2d3f1cf6b1201454e5",
+      "scene": "S7",
+      "label": 1,
+      "worker_wall_s": 598.4550403831527,
+      "native_steps": 17856
+    },
+    {
+      "id": "expa_r5_calibration_S1_REFERENCE_715be4c89925330ab6c4",
+      "scene": "S1",
+      "label": 1,
+      "worker_wall_s": 334.2830240097828,
+      "native_steps": 11868
+    },
+    {
+      "id": "expa_r5_calibration_S2_REFERENCE_1b9a9103d17a946ad910",
+      "scene": "S2",
+      "label": 1,
+      "worker_wall_s": 330.05834236368537,
+      "native_steps": 10884
+    },
+    {
+      "id": "expa_r5_calibration_S4_REFERENCE_a9d624206eac6d10b2ff",
+      "scene": "S4",
+      "label": 0,
+      "worker_wall_s": 258.5978909409605,
+      "native_steps": 9532
+    },
+    {
+      "id": "expa_r5_calibration_S9_REFERENCE_f5d1c957fe5704f2b495",
+      "scene": "S9",
+      "label": 1,
+      "worker_wall_s": 382.76367388432845,
+      "native_steps": 11872
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "original177": [
+    {
+      "seed": 50900,
+      "best_epoch": 4,
+      "best_validation_loss": 0.22620722795171397,
+      "last_validation_loss": 0.28278683178276487,
+      "epochs_run": 12
+    },
+    {
+      "seed": 50901,
+      "best_epoch": 5,
+      "best_validation_loss": 0.2283375919463911,
+      "last_validation_loss": 0.23059191038009885,
+      "epochs_run": 13
+    },
+    {
+      "seed": 50902,
+      "best_epoch": 4,
+      "best_validation_loss": 0.20995709787322475,
+      "last_validation_loss": 0.24568743333594675,
+      "epochs_run": 12
+    },
+    {
+      "seed": 50903,
+      "best_epoch": 13,
+      "best_validation_loss": 0.1956179599926275,
+      "last_validation_loss": 0.3622686239385465,
+      "epochs_run": 21
+    },
+    {
+      "seed": 50904,
+      "best_epoch": 12,
+      "best_validation_loss": 0.19540875352062617,
+      "last_validation_loss": 0.3044945467818715,
+      "epochs_run": 20
+    }
+  ],
+  "reviewed154": [
+    {
+      "seed": 50900,
+      "best_epoch": 8,
+      "best_validation_loss": 3.6041179816036684e-06,
+      "actual_fit_wall_s": 19.330548712052405,
+      "optimizer_wall_s": 15.155316706746817,
+      "validation_wall_s": 3.2017651754431427,
+      "mean_optimizer_step_wall_s": 0.010185024668512645,
+      "causal_checks": {
+        "stream_vs_offline_logit_max_abs": 5.7220458984375e-06,
+        "future_perturbation_prefix_error": 0.0,
+        "new_episode_reset_error": 1.1920928955078125e-07,
+        "inference_ms_p50": 0.1753505,
+        "inference_ms_p95": 0.22137724999999997
+      }
+    },
+    {
+      "seed": 50901,
+      "best_epoch": 11,
+      "best_validation_loss": 1.42989409712763e-06,
+      "actual_fit_wall_s": 21.954224694054574,
+      "optimizer_wall_s": 17.694447914138436,
+      "validation_wall_s": 3.778440774884075,
+      "mean_optimizer_step_wall_s": 0.010013835831430921,
+      "causal_checks": {
+        "stream_vs_offline_logit_max_abs": 3.814697265625e-06,
+        "future_perturbation_prefix_error": 0.0,
+        "new_episode_reset_error": 1.1920928955078125e-07,
+        "inference_ms_p50": 0.179758,
+        "inference_ms_p95": 0.2226411499999999
+      }
+    },
+    {
+      "seed": 50902,
+      "best_epoch": 5,
+      "best_validation_loss": 3.686822823123947e-05,
+      "actual_fit_wall_s": 14.546870867256075,
+      "optimizer_wall_s": 11.59847503527999,
+      "validation_wall_s": 2.529365262016654,
+      "mean_optimizer_step_wall_s": 0.009593445025045484,
+      "causal_checks": {
+        "stream_vs_offline_logit_max_abs": 3.814697265625e-06,
+        "future_perturbation_prefix_error": 0.0,
+        "new_episode_reset_error": 5.960464477539063e-08,
+        "inference_ms_p50": 0.174323,
+        "inference_ms_p95": 0.18950665
+      }
+    },
+    {
+      "seed": 50903,
+      "best_epoch": 16,
+      "best_validation_loss": 7.859132432073364e-07,
+      "actual_fit_wall_s": 28.53177186474204,
+      "optimizer_wall_s": 23.19906509295106,
+      "validation_wall_s": 4.790775765199214,
+      "mean_optimizer_step_wall_s": 0.010393846367809614,
+      "causal_checks": {
+        "stream_vs_offline_logit_max_abs": 3.814697265625e-06,
+        "future_perturbation_prefix_error": 0.0,
+        "new_episode_reset_error": 2.384185791015625e-07,
+        "inference_ms_p50": 0.17756450000000001,
+        "inference_ms_p95": 0.20079395
+      }
+    },
+    {
+      "seed": 50904,
+      "best_epoch": 14,
+      "best_validation_loss": 9.726390525387987e-07,
+      "actual_fit_wall_s": 25.587171946186572,
+      "optimizer_wall_s": 20.69917718367651,
+      "validation_wall_s": 4.359815375413746,
+      "mean_optimizer_step_wall_s": 0.010116899894270044,
+      "causal_checks": {
+        "stream_vs_offline_logit_max_abs": 3.814697265625e-06,
+        "future_perturbation_prefix_error": 0.0,
+        "new_episode_reset_error": 2.384185791015625e-07,
+        "inference_ms_p50": 0.184017,
+        "inference_ms_p95": 0.19611464999999997
+      }
+    }
+  ],
+  "early_stopping_limits_further_overfitting": true,
+  "coverage_and_protocol_error_not_ruled_out": true
+}

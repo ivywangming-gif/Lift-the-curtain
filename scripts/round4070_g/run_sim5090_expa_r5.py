@@ -249,6 +249,9 @@ def refresh():
 def cohort():
     _,proofs=refresh();es=[]
     for i in catalog():
+        # Opt-in repaired exploration has a different stopping contract and a
+        # dedicated quality-reviewed collector. Never relabel it as old R5.
+        if i.get('repair_revision')=='R2M_EFFECTIVE_PROBE_V2':continue
         e=proofs.get(i['id'],{})
         if e.get('label',-1)<0 or 'history' not in e:continue
         es.append(dict(episode_id=i['id'],split=i['split'],physical_config_id=i['physical_config_id'],physical_family=i['physical_family'],

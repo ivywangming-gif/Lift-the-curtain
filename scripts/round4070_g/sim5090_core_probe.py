@@ -24,8 +24,21 @@ def validate_core(a):
     if p.get('single_hand_nudge_v40') or p.get('diagonal_task_residual_v48') or a.checkpoint:raise ValueError('CORE_NO_NUDGE_OR_PPO')
     if 'core_v4_first_response_hold_grace_s'in p and not 0<float(p['core_v4_first_response_hold_grace_s'])<=1.:
         raise ValueError('CORE_V4_RESPONSE_INFORMATION_GRACE_MUST_BE_BOUNDED_1S')
-    if p.get('expa_reference_response_revision') not in (None,'EXPA_R4_EARLY_REFERENCE_HOLD_V1'):
+    if p.get('expa_reference_response_revision') not in (None,'EXPA_R4_EARLY_REFERENCE_HOLD_V1','R2M_FREE_RESPONSE_ENVELOPE_V2'):
         raise ValueError('UNKNOWN_EXPA_REFERENCE_RESPONSE_REVISION')
+    if p.get('expa_reference_response_revision')=='R2M_FREE_RESPONSE_ENVELOPE_V2':
+        envelope=np.asarray(p.get('free_response_envelope_rad',[]),dtype=float)
+        margin=float(p.get('free_response_margin_rad',0.))
+        if envelope.shape!=(2,) or not np.isfinite(envelope).all() or np.any(envelope<0) or np.any(envelope>=.08) or not 0<margin<=.03:
+            raise ValueError('INVALID_MEASURED_FREE_RESPONSE_ENVELOPE')
+        if p.get('core_v4_first_response_hold_grace_s') is not None:
+            raise ValueError('REPAIRED_PROTOCOL_CANNOT_RETAIN_OLD_GLOBAL_FIRST_HOLD_TRUNCATION')
+    if p.get('standing_retreat_response_revision') is not None:
+        if (p['standing_retreat_response_revision']!='R2M_LEGAL_STANCE_RESPONSE_V1'
+                or p.get('expa_reference_response_revision')!='R2M_FREE_RESPONSE_ENVELOPE_V2'
+                or p.get('standing_retreat_reference_limit_m')!=.04
+                or p.get('standing_retreat_persistence_s')!=.15):
+            raise ValueError('INVALID_LEGAL_STANCE_REFERENCE_RESPONSE')
     if p.get('expa_rail_mobility_diagnostic') not in (None,'EXPA_R4_RAIL_FORCE_V1'):
         raise ValueError('UNKNOWN_EXPA_RAIL_DIAGNOSTIC')
     if not .2<=p['hold_s']<=.5 or not 1.2<=g['width_m']<=1.6:raise ValueError('CORE_HOLD_OR_WIDTH_RANGE')
@@ -147,6 +160,9 @@ class CoreProbeSkills(FeedbackPassageSkills):
         self.core_docking=False
         self.freeze_navigation_map()
         self.motion_origin=self.elapsed*self.dt;self.core_progress[:]=0.;self.core_stall[:]=0.;self.core_frozen[:]=False
+        self.core_stance_origin=self.odom.pose[:2,3].copy();self.core_retreat_quiet=0.
+        normal=(-self.odom.pose[:2,0] if self.core_navigation_map is None else np.asarray(self.core_navigation_map['normal'])[:2])
+        self.core_stance_backward=normal/max(np.linalg.norm(normal),1e-9)
         self.transition('extend','CORE_BOUNDED_STANDING_ADVANCE');self.core_phase='ADVANCE'
 
     def begin_precontact_alignment(self):
@@ -362,6 +378,19 @@ class CoreProbeSkills(FeedbackPassageSkills):
         self.governor_scale=float(np.clip(min((.13-speed)/.07,(.32-norm)/.14),0.,1.))
         if self.phase=='extend':
             self.core_phase='ADVANCE'
+            if p.get('standing_retreat_response_revision')=='R2M_LEGAL_STANCE_RESPONSE_V1':
+                # Legal odometry detects body retreat that can hide a stalled
+                # world hand behind continued arm-relative progress. Half the
+                # existing 8cm return-quality envelope leaves stopping margin.
+                # This only freezes references; it is neither a hard physical
+                # stop nor evidence that the obstacle is BLOCKED.
+                retreat=float((self.odom.pose[:2,3]-self.core_stance_origin)@self.core_stance_backward)
+                self.core_retreat_quiet=self.core_retreat_quiet+.02 if retreat>p['standing_retreat_reference_limit_m'] else 0.
+                if self.core_retreat_quiet>=p['standing_retreat_persistence_s']:
+                    for h in range(2):
+                        if not self.core_frozen[h]:
+                            self.core_frozen[h]=True
+                            self.core_block_events.append(dict(step=self.elapsed,time_s=t,hand=h,reason='LEGAL_STANCE_RETREAT_REFERENCE_HOLD_NOT_REFERENCE_LABEL',legal_retreat_m=retreat,response_revision=p['standing_retreat_response_revision']))
             for h in range(2):
                 ahead=min(1.,self.core_progress[h]+.02/duration)
                 now_tip=self._fk(self.path_reference(self.core_progress[h]))[h,0]
@@ -375,9 +404,22 @@ class CoreProbeSkills(FeedbackPassageSkills):
                 # or generates a traversability label, and applies to P/B alike.
                 early_reference=p.get('expa_reference_response_revision')=='EXPA_R4_EARLY_REFERENCE_HOLD_V1'
                 if early_reference:response=response or err[h]-self.core_baseline[h]>.03
+                repaired_response=p.get('expa_reference_response_revision')=='R2M_FREE_RESPONSE_ENVELOPE_V2'
+                persistence=.04 if early_reference else .15
+                if repaired_response:
+                    # The old .012rad lag trigger lies inside the independently
+                    # observed empty-scene tracking envelope (~.024rad rise).
+                    # This is a soft reference governor, NOT a motor protection.
+                    # Keep the pre-existing .08rad/.70 strong-response bounds.
+                    envelope=float(p['free_response_envelope_rad'][h])
+                    residual=float(err[h]-self.core_baseline[h]-envelope)
+                    lag=(ref_velocity>.012 and actual_velocity<.25*ref_velocity
+                         and residual>float(p.get('free_response_margin_rad',.012)))
+                    response=lag or err[h]-self.core_baseline[h]>.08 or load[h]>.70
+                    persistence=.04 if load[h]>.70 else .15
                 self.core_stall[h]=self.core_stall[h]+.02 if response else 0.
-                if self.core_stall[h]>=(.04 if early_reference else .15) and not self.core_frozen[h]:
-                    self.core_frozen[h]=True;self.core_block_events.append(dict(step=self.elapsed,time_s=t,hand=h,reason='BOUNDED_MOTOR_RESPONSE_HOLD_NOT_REFERENCE_LABEL',error_increase_rad=float(err[h]-self.core_baseline[h]),load_ratio=float(load[h])))
+                if self.core_stall[h]>=persistence and not self.core_frozen[h]:
+                    self.core_frozen[h]=True;self.core_block_events.append(dict(step=self.elapsed,time_s=t,hand=h,reason='BOUNDED_MOTOR_RESPONSE_HOLD_NOT_REFERENCE_LABEL',error_increase_rad=float(err[h]-self.core_baseline[h]),load_ratio=float(load[h]),response_revision=p.get('expa_reference_response_revision'),free_response_residual_rad=float(residual) if repaired_response else None))
                 if not self.core_frozen[h]:self.core_progress[h]=min(1.,self.core_progress[h]+.02*self.governor_scale/duration)
                 desired[h*7:h*7+7]=self.path_reference(self.core_progress[h])[h*7:h*7+7]
             self.core_peak_progress=np.maximum(self.core_peak_progress,self.core_progress)

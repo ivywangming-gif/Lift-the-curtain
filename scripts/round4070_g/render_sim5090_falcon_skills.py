@@ -148,6 +148,11 @@ def render(args, app):
             goals = dict(main=(smooth+[-.35, -3.1, 1.05], smooth+[.08, 0., -.02]),
                          front=(root+[1.2, -2.8, .9], root+[.1, 0., -.05]),
                          hands=(root+[.20, -.95, .65], root+[.40, 0., .30]))
+            if online_trace is not None:
+                # The old opposite-side oblique camera was hidden behind an
+                # opaque curtain. A diagnostic overhead view reveals both
+                # hands; recorded states and the deployment camera stay fixed.
+                goals['front']=(root+[.20,-.12,2.45],root+[.28,0.,.12])
             if control_protocol.get('diagonal_contact_sweep_v47'):
                 # Real saved cloth and robot from above: exposes the inward
                 # reach, palm turn and lateral sweep without a cloth-front
@@ -308,7 +313,7 @@ def render(args, app):
                             text.append(f'POST-RUN node-speed ALERT: {alert["node_speed_mps"]:.3f}m/s > legacy5; t={alert["time_s"]:.3f}s')
                             text.append(f'Edge stretch={alert["neighbor_stretch"]:.3f}/3; attachment={1000*max(alert["attachment_drift_m"]):.3f}mm/20')
                         if alignment_trace is None:
-                            cv2.putText(canvas,'OBLIQUE FULL BODY',(1420,45),cv2.FONT_HERSHEY_SIMPLEX,.52,(255,255,255),2)
+                            cv2.putText(canvas,'OVERHEAD BOTH HANDS' if online_trace is not None else 'OBLIQUE FULL BODY',(1420,45),cv2.FONT_HERSHEY_SIMPLEX,.52,(255,255,255),2)
                             cv2.putText(canvas,'HAND / CLOTH INTERACTION',(1420,335),cv2.FONT_HERSHEY_SIMPLEX,.52,(255,255,255),2)
                 else:text.append('POST-RUN OUTCOME: '+str(standing_result.get('physical_error') or standing_result.get('technical_incomplete_reason') or ('motion program complete; verify actual retreat' if standing_result['program_complete'] else 'incomplete')))
             if alignment_trace is not None:
