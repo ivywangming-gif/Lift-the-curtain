@@ -23,6 +23,13 @@ def main():
     current_tv=sum(e['split'] in ('train','validation') for e in es)
     cal=[e for e in es if e['split']=='calibration']
     cal_p=sum(e['label']==1 for e in cal);cal_b=sum(e['label']==0 for e in cal)
+    deployment=read(out/'LATEST_DEPLOYMENT.json');policy=read(deployment['policy_path'])
+    calibration_ids=set(policy['calibration_ids'])
+    policy_cal=[e for e in cal if e['episode_id'] in calibration_ids]
+    if len(policy_cal)!=len(calibration_ids):raise ValueError('CALIBRATION_POLICY_SOURCE_EPISODES_MISSING')
+    policy_cal_p=sum(e['label']==1 for e in policy_cal);policy_cal_b=sum(e['label']==0 for e in policy_cal)
+    policy_results=policy['selected']['R2-M']
+    next_refit_count=n_train+n_val+24
     latest_checkpoint=next(x['checkpoint_sha256'] for x in fits if x['seed']==training['seed'])
     from zoneinfo import ZoneInfo
     from datetime import datetime
@@ -82,6 +89,10 @@ def main():
         heartbeat=read(D/'HEARTBEAT.json'),execution_checkpoint=read(out/'CHECKPOINT.json'),
         supervision=len(es),splits=per_split,partition_check=partition_check,online=online,
         prepared_revised_input_episodes=prepared,
+        deployment_policy=dict(path=deployment['policy_path'],sha256=sha(deployment['policy_path']),
+            calibration_episodes=len(policy_cal),P=policy_cal_p,B=policy_cal_b,selected=policy_results),
+        next_refit_Train_Validation_count=next_refit_count,
+        remaining_Train_Validation_to_refit=max(0,next_refit_count-current_tv),
         model=training,completed_fits=5,only_R2M_trained=True,video_index=vid,
         raw_trials_modified=False,test_confirmation_opened=False,final_algorithm_frozen=False)
     growth=out/'rounds/001.json'
@@ -130,7 +141,7 @@ systemd原入口仅加入scripts目录，缺仓库根路径；另有5条审计�
 
 共{sum(f['actual_optimizer_updates'] for f in fits)}次真实优化更新。最新训练曲线见[R2M_TRAINING_CURVES_20261208.png](R2M_TRAINING_CURVES_20261208.png)；旧图保留。当前部署seed50900，checkpoint SHA256={latest_checkpoint}。训练目录：{training['training_dir']}。训练cohort文件SHA256：{training['cohort_sha256']}。
 
-Calibration真实使用{len(cal)}条（{cal_p}P/{cal_b}B），最新权重已重新运行阈值搜索。当前规则为ADVANCE/HOLD下p_trav≤0.20连续3次20Hz满足，最早0.5s；只提前B，无提前P；完整有效探索后的终局PASS阈值0.5。观察到FP0/{cal_b}B、FN0/{cal_p}P，但样本少且阈值在该集合选择，不提供5%风险保证。每次权重更新后重新校准。终局提交不被后续概率覆盖，立即取消推进并连续撤回；几何B真值与回位是否成功分开记录。
+当前Calibration库有{len(cal)}条（{cal_p}P/{cal_b}B），其中绑定当前部署权重的已搜索规则实际只使用{len(policy_cal)}条（{policy_cal_p}P/{policy_cal_b}B）。新增Calibration记录不能自动算作已参与校准。当前规则为ADVANCE/HOLD下p_trav≤{policy_results['block_threshold']:.2f}连续3次20Hz满足，最早0.5s；只提前B，无提前P；完整有效探索后的终局PASS阈值0.5。该规则在其选用集合观察到FP{policy_results['FP']}/{policy_cal_b}B、FN{policy_results['FN']}/{policy_cal_p}P，但样本少且阈值在该集合选择，不提供5%风险保证。每次权重更新后重新校准。终局提交不被后续概率覆盖，立即取消推进并连续撤回；几何B真值与回位是否成功分开记录。
 
 **新R2-M真实在线结果**
 
@@ -180,11 +191,11 @@ PVC首次新增在线运行17,508步时，分类为P但默认35s路段超时，�
 
 当前进程：{json.dumps(actual_processes,ensure_ascii=False)}。真实物理worker={qp.get('worker_pid')}，task={qp.get('current_job')}，队列状态={qp.get('status')}。如后台处于渲染，不能把renderer计为物理worker；Heartbeat路径为{D/'HEARTBEAT.json'}。完整任务状态及余队列位于{out/'CHECKPOINT.json'}、{out/'QUEUE_STATE.json'}和版本化round注册文件。快照时间之后的运行以实时文件为准。
 
-已实现后续队列：优先新延迟RGB-D普通帘Native参考/在线配对；继续其余代表场景；按九场景Train/Validation/Calibration滚动扩充，每累计约24条新增Train/Validation再训练R2-M五初始化并重校准，不逐episode训练、不设固定32次调用限制。保留单Kit、资源/超时保护和按分支有限熔断。当前Train+Validation为{current_tv}，当前权重用其中{n_train+n_val}条，距120尚差{max(0,120-current_tv)}，距400尚差{max(0,400-current_tv)}；未知/失败不填充计数。Test/Confirmation保持关闭，尚无最终模型冻结或Experiment B启动。
+已实现后续队列按九场景Train/Validation/Calibration滚动扩充，每累计约24条新增Train/Validation再训练R2-M五初始化并重校准，不逐episode训练、不设固定32次调用限制。保留单Kit、资源/超时保护和按分支有限熔断。当前Train+Validation为{current_tv}，当前权重用其中{n_train+n_val}条，距120尚差{max(0,120-current_tv)}，距400尚差{max(0,400-current_tv)}。下一次五初始化训练条件为Train+Validation达到{next_refit_count}条，还差{max(0,next_refit_count-current_tv)}条；当前Calibration批次执行不增加这个计数，不能声称它已触发新训练。未知/失败不填充计数。Test/Confirmation保持关闭，尚无最终模型冻结或Experiment B启动。
 
 不可变注册批次001、002各有63个配置，跨Train、Validation、Calibration且覆盖九场景；注册不等同物理运行。当前批次002仍在执行，当前任务及物理步心跳见[ACTUAL_SNAPSHOT.json](ACTUAL_SNAPSHOT.json)。其中包含受控和RGB-D初始化，匹配外层不代表机器人初态逐位相同，需分层统计；最终独立运行统一要求RGB-D接近。
 
-A导入审核、缓存修订及真实队列已恢复；B九场景都有开发在线记录，但独立家族和回位可靠性仍不足；C已完成两批五初始化R2-M训练，当前监督{len(es)}条、最新训练cohort{n_train+n_val}条，规模化目标未达；D九场景各有延迟RGB-D DR探测记录，完整视觉/物理随机化矩阵未完成；E Calibration为{len(cal)}条（{cal_p}P/{cal_b}B），阈值在其上选择但风险未认证；F已有真实P、早期B、误拒和执行回位失败证据；G未见Test/Confirmation未开展；H结构、输入、历史及停止接口已审计；I已有6段真实R2-M在线视频和机制曲线（视频绑定旧checkpoint，不冒充最新权重）。Experiment A不宣称RESEARCH_COMPLETE。当前不需要人工签名或JSON审批，剩余为真实数据、物理覆盖、执行可靠性及独立测试工作。
+A导入审核、缓存修订及真实队列已恢复；B九场景都有开发在线记录，但独立家族和回位可靠性仍不足；C已完成两批五初始化R2-M训练，当前监督{len(es)}条、最新训练cohort{n_train+n_val}条，规模化目标未达；D九场景各有延迟RGB-D DR探测记录，完整视觉/物理随机化矩阵未完成；E当前Calibration库有{len(cal)}条，但部署规则实际使用{len(policy_cal)}条，风险未认证；F已有真实P、早期B、误拒和执行回位失败证据；G未见Test/Confirmation未开展；H结构、输入、历史及停止接口已审计；I已有6段真实R2-M在线视频和机制曲线（视频绑定旧checkpoint，不冒充最新权重）。Experiment A不宣称RESEARCH_COMPLETE。当前不需要人工签名或JSON审批，剩余为真实数据、物理覆盖、执行可靠性及独立测试工作。
 
 续跑命令（自动避免重复协调器，保留原账本）：
 

@@ -1,32 +1,32 @@
 R2-M FINAL DEVELOPMENT 实际结果与续跑记录
 
-记录时间：2026-12-08 10:59:09 HKT（UTC 2026-12-08T02:59:09.246824+00:00）。Experiment A尚未完成；本次已恢复真实执行、完成重审和新版训练，并取得新的在线P通过及主动B完整回位证据。原FALCON、56场景、旧模型、失败缓存和原始200Hz记录均保留；没有PPO或新方法训练。
+记录时间：2026-12-08 12:25:44 HKT（UTC 2026-12-08T04:25:44.309711+00:00）。Experiment A尚未完成；本次已恢复真实执行、完成重审和新版训练，并取得新的在线P通过及主动B完整回位证据。原FALCON、56场景、旧模型、失败缓存和原始200Hz记录均保留；没有PPO或新方法训练。
 
 **导入、缓存及局部熔断**
 
 systemd原入口仅加入scripts目录，缺仓库根路径；另有5条审计需要pxr的Isaac原生动态库环境。新入口以实际FALCON解释器和queue.runtime_environment()重新exec，真实后台验证lift_curtain与pxr。新缓存键包含原始输入、审计源码及解释器/动态库路径，分别记录软件错误、文件不完整、物理无效及有效审核。旧错误缓存按原始字节SHA256备份，没有删除或将错误改写为B。
 
-38条重审结果：38条均具备完整原始记录和合法因果历史，恢复30P/8B，无物理重跑。逐条记录见[REAUDIT_38_ACTUAL.json](REAUDIT_38_ACTUAL.json)。当前总计144条经过参考真值及合法因果历史审核的开发监督（108P/36B）；另56条未知/无效参考仍保留在原证据库，不能计入P/B。新版派生输入已就绪136条，当前模型权重使用的独立Train/Validation cohort为105条；两者不同，未将尚未训练的新标签计入模型成绩。
+38条重审结果：38条均具备完整原始记录和合法因果历史，恢复30P/8B，无物理重跑。逐条记录见[REAUDIT_38_ACTUAL.json](REAUDIT_38_ACTUAL.json)。当前总计159条经过参考真值及合法因果历史审核的开发监督（116P/43B）；另56条未知/无效参考仍保留在原证据库，不能计入P/B。新版派生输入已就绪136条，当前模型权重使用的独立Train/Validation cohort为105条；两者不同，未将尚未训练的新标签计入模型成绩。
 
 |划分|有效|P|B|物理family|
 |---|---:|---:|---:|---:|
 |train|73|53|20|61|
-|validation|40|32|8|36|
-|calibration|31|23|8|27|
+|validation|54|39|15|44|
+|calibration|32|24|8|28|
 
-共124个已登记物理family，family定义按既有协议。实际物理及匹配外层指纹审计未发现跨split；episode ID与新版观测文件SHA256无重复。匹配无墙/有墙外层不能跨split。新Test/Confirmation尚未开启。当前cohort仍标记development_only、formal_eligible=false；不能把开发监督数量直接当成已完成正式独立验证。
+共133个已登记物理family，family定义按既有协议。实际物理及匹配外层指纹审计未发现跨split；episode ID与新版观测文件SHA256无重复。匹配无墙/有墙外层不能跨split。新Test/Confirmation尚未开启。当前cohort仍标记development_only、formal_eligible=false；不能把开发监督数量直接当成已完成正式独立验证。
 
 |场景ID|Train|Validation|Calibration|
 |---|---:|---:|---:|
-|BI_A02_RIGID_BOARD|6|3|2|
-|BI_B_WALL_02CM|4|1|2|
-|BI_B_WALL_04CM|4|1|1|
-|BI_B_WALL_06CM|6|3|3|
-|BI_B_WALL_NOWALL|15|8|6|
-|BI_D_DENSITY_HIGH|16|9|8|
-|BI_E_OPEN_MESH_PROXY|6|4|3|
-|BI_E_PVC_INDEPENDENT_PROXY|2|3|0|
-|BI_F_TOP_RAIL|14|8|6|
+|BI_A02_RIGID_BOARD|6|4|2|
+|BI_B_WALL_02CM|4|3|2|
+|BI_B_WALL_04CM|4|3|1|
+|BI_B_WALL_06CM|6|5|3|
+|BI_B_WALL_NOWALL|15|10|7|
+|BI_D_DENSITY_HIGH|16|11|8|
+|BI_E_OPEN_MESH_PROXY|6|5|3|
+|BI_E_PVC_INDEPENDENT_PROXY|2|4|0|
+|BI_F_TOP_RAIL|14|9|6|
 
 局部熔断改为scene+初始化模式+方法+执行修订分别累计连续重复故障；TCN旧故障不再熔断REFERENCE或R2-M。S4/S5受控起点的OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN仍隔离，未取消保护；它不是已经解释清楚的精确穿透。本轮RGB-D分支已取得实际成功回位。S7历史仍有无可见平面、侧墙裕量和路段超时，保留原始证据，已有50s修订后在线通过，但新的PVC随机化参考仍会发生航向/侧墙/路段局部故障，尚未证明鲁棒修复。
 
@@ -42,7 +42,7 @@ systemd原入口仅加入scripts目录，缺仓库根路径；另有5条审计�
 
 **实际训练与校准**
 
-当前部署checkpoint仅65条Train参与梯度和归一化，40条Validation用于BCE评价及早停。当前已审核Train+Validation为113条；距初期120目标还差7，距400目标还差287。新审核数据可以先增加而不立刻重训；后台恢复会复用已冻结权重及其校准，约24条Train/Validation实质增长后再训练五初始化。训练是既有架构/优化器：AdamW lr0.001、weight_decay0.01、clip5、最多60epoch、patience8，合法固定0.5s因果前缀及末有效帧BCE。每episode先平均，不把前缀当独立物理样本；当前P/B仍不平衡，需要继续扩充独立B家族。
+当前部署checkpoint仅65条Train参与梯度和归一化，40条Validation用于BCE评价及早停。当前已审核Train+Validation为127条；距初期120目标还差0，距400目标还差273。新审核数据可以先增加而不立刻重训；后台恢复会复用已冻结权重及其校准，约24条Train/Validation实质增长后再训练五初始化。训练是既有架构/优化器：AdamW lr0.001、weight_decay0.01、clip5、最多60epoch、patience8，合法固定0.5s因果前缀及末有效帧BCE。每episode先平均，不把前缀当独立物理样本；当前P/B仍不平衡，需要继续扩充独立B家族。
 
 |seed|选定epoch|Validation BCE|实际优化步|checkpoint SHA前16位|
 |---|---:|---:|---:|---|
@@ -54,7 +54,7 @@ systemd原入口仅加入scripts目录，缺仓库根路径；另有5条审计�
 
 共5005次真实优化更新。最新训练曲线见[R2M_TRAINING_CURVES_20261208.png](R2M_TRAINING_CURVES_20261208.png)；旧图保留。当前部署seed50900，checkpoint SHA256=42e68ba1df48e07f183cb99ac79a32f79045a236475b0295283318f536b25f2b。训练目录：/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/67652247b31b2f307f67/training。训练cohort文件SHA256：265efdcaa19168fd8e78909deec09bd26afe03942b02ef5c2012a957a056bb52。
 
-Calibration真实使用31条（23P/8B），最新权重已重新运行阈值搜索。当前规则为ADVANCE/HOLD下p_trav≤0.20连续3次20Hz满足，最早0.5s；只提前B，无提前P；完整有效探索后的终局PASS阈值0.5。观察到FP0/8B、FN0/23P，但样本少且阈值在该集合选择，不提供5%风险保证。每次权重更新后重新校准。终局提交不被后续概率覆盖，立即取消推进并连续撤回；几何B真值与回位是否成功分开记录。
+当前Calibration库有32条（24P/8B），其中绑定当前部署权重的已搜索规则实际只使用31条（23P/8B）。新增Calibration记录不能自动算作已参与校准。当前规则为ADVANCE/HOLD下p_trav≤0.20连续3次20Hz满足，最早0.5s；只提前B，无提前P；完整有效探索后的终局PASS阈值0.5。该规则在其选用集合观察到FP0/8B、FN0/23P，但样本少且阈值在该集合选择，不提供5%风险保证。每次权重更新后重新校准。终局提交不被后续概率覆盖，立即取消推进并连续撤回；几何B真值与回位是否成功分开记录。
 
 **新R2-M真实在线结果**
 
@@ -140,15 +140,15 @@ Calibration真实使用31条（23P/8B），最新权重已重新运行阈值搜�
 
 |场景|有实际步进的DR任务|完整干净探测且使用同一延迟/扰动深度|
 |---|---:|---:|
-|S1|13|8|
-|S2|10|6|
-|S3|4|1|
-|S4|10|6|
-|S5|10|3|
-|S6|10|5|
-|S7|10|1|
-|S8|4|2|
-|S9|9|4|
+|S1|16|8|
+|S2|12|6|
+|S3|5|1|
+|S4|12|6|
+|S5|12|3|
+|S6|12|5|
+|S7|11|1|
+|S8|5|2|
+|S9|10|4|
 
 因此，九场景已各有至少一次实际DR/延迟RGB-D探测，但完整视觉外观、全部随机化因子及独立分布范围仍未覆盖；PVC条片属性和全原生读回也未完成。S8/S9已有在线P运行，仍须拓展其独立物理配置；不能把每类一条开发记录当作九类稳健性确认。
 
@@ -173,13 +173,13 @@ ActiveState=active
 SubState=running
 ```
 
-当前进程：["1935620    3533 /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u /home/ivy/curtein/round4070-g-5090/scripts/round4070_g/run_sim5090_expa_r5_selected.py --selection /home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/ENGINEERING_PRIMARY_SELECTION.json --dr-check-first"]。真实物理worker=2466373，task=expa_r5_validation_S1_REFERENCE_bc76602844b7fc7ea349，队列状态=RUNNING。如后台处于渲染，不能把renderer计为物理worker；Heartbeat路径为/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/HEARTBEAT.json。完整任务状态及余队列位于/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/CHECKPOINT.json、/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/QUEUE_STATE.json和版本化round注册文件。快照时间之后的运行以实时文件为准。
+当前进程：["1935620    3533 /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u /home/ivy/curtein/round4070-g-5090/scripts/round4070_g/run_sim5090_expa_r5_selected.py --selection /home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/ENGINEERING_PRIMARY_SELECTION.json --dr-check-first"]。真实物理worker=2549345，task=expa_r5_calibration_S2_REFERENCE_7d4640da17a52dc4de3e，队列状态=RUNNING。如后台处于渲染，不能把renderer计为物理worker；Heartbeat路径为/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/HEARTBEAT.json。完整任务状态及余队列位于/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/CHECKPOINT.json、/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/QUEUE_STATE.json和版本化round注册文件。快照时间之后的运行以实时文件为准。
 
-已实现后续队列：优先新延迟RGB-D普通帘Native参考/在线配对；继续其余代表场景；按九场景Train/Validation/Calibration滚动扩充，每累计约24条新增Train/Validation再训练R2-M五初始化并重校准，不逐episode训练、不设固定32次调用限制。保留单Kit、资源/超时保护和按分支有限熔断。当前Train+Validation为113，当前权重用其中105条，距120尚差7，距400尚差287；未知/失败不填充计数。Test/Confirmation保持关闭，尚无最终模型冻结或Experiment B启动。
+已实现后续队列按九场景Train/Validation/Calibration滚动扩充，每累计约24条新增Train/Validation再训练R2-M五初始化并重校准，不逐episode训练、不设固定32次调用限制。保留单Kit、资源/超时保护和按分支有限熔断。当前Train+Validation为127，当前权重用其中105条，距120尚差0，距400尚差273。下一次五初始化训练条件为Train+Validation达到129条，还差2条；当前Calibration批次执行不增加这个计数，不能声称它已触发新训练。未知/失败不填充计数。Test/Confirmation保持关闭，尚无最终模型冻结或Experiment B启动。
 
 不可变注册批次001、002各有63个配置，跨Train、Validation、Calibration且覆盖九场景；注册不等同物理运行。当前批次002仍在执行，当前任务及物理步心跳见[ACTUAL_SNAPSHOT.json](ACTUAL_SNAPSHOT.json)。其中包含受控和RGB-D初始化，匹配外层不代表机器人初态逐位相同，需分层统计；最终独立运行统一要求RGB-D接近。
 
-A导入审核、缓存修订及真实队列已恢复；B九场景都有开发在线记录，但独立家族和回位可靠性仍不足；C已完成两批五初始化R2-M训练，当前监督144条、最新训练cohort105条，规模化目标未达；D九场景各有延迟RGB-D DR探测记录，完整视觉/物理随机化矩阵未完成；E Calibration为31条（23P/8B），阈值在其上选择但风险未认证；F已有真实P、早期B、误拒和执行回位失败证据；G未见Test/Confirmation未开展；H结构、输入、历史及停止接口已审计；I已有6段真实R2-M在线视频和机制曲线（视频绑定旧checkpoint，不冒充最新权重）。Experiment A不宣称RESEARCH_COMPLETE。当前不需要人工签名或JSON审批，剩余为真实数据、物理覆盖、执行可靠性及独立测试工作。
+A导入审核、缓存修订及真实队列已恢复；B九场景都有开发在线记录，但独立家族和回位可靠性仍不足；C已完成两批五初始化R2-M训练，当前监督159条、最新训练cohort105条，规模化目标未达；D九场景各有延迟RGB-D DR探测记录，完整视觉/物理随机化矩阵未完成；E当前Calibration库有32条，但部署规则实际使用31条，风险未认证；F已有真实P、早期B、误拒和执行回位失败证据；G未见Test/Confirmation未开展；H结构、输入、历史及停止接口已审计；I已有6段真实R2-M在线视频和机制曲线（视频绑定旧checkpoint，不冒充最新权重）。Experiment A不宣称RESEARCH_COMPLETE。当前不需要人工签名或JSON审批，剩余为真实数据、物理覆盖、执行可靠性及独立测试工作。
 
 续跑命令（自动避免重复协调器，保留原账本）：
 

@@ -1,33 +1,33 @@
 {
-  "utc": "2026-12-08T02:59:09.246824+00:00",
+  "utc": "2026-12-08T04:25:44.309711+00:00",
   "research_complete": false,
   "service": "MainPID=1935620\nActiveState=active\nSubState=running\n",
   "processes": [
     "1935620    3533 /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u /home/ivy/curtein/round4070-g-5090/scripts/round4070_g/run_sim5090_expa_r5_selected.py --selection /home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/ENGINEERING_PRIMARY_SELECTION.json --dr-check-first"
   ],
-  "physics_worker_pid": 2466373,
-  "physics_task": "expa_r5_validation_S1_REFERENCE_bc76602844b7fc7ea349",
+  "physics_worker_pid": 2549345,
+  "physics_task": "expa_r5_calibration_S2_REFERENCE_7d4640da17a52dc4de3e",
   "queue_status": "RUNNING",
   "heartbeat": {
-    "utc": "2026-12-08T02:59:05.678748+00:00",
+    "utc": "2026-12-08T04:25:44.205395+00:00",
     "coordinator_pid": 1935620,
-    "worker_pid": 2466373,
-    "task": "expa_r5_validation_S1_REFERENCE_bc76602844b7fc7ea349",
-    "native_physics_steps": 9200,
+    "worker_pid": 2549345,
+    "task": "expa_r5_calibration_S2_REFERENCE_7d4640da17a52dc4de3e",
+    "native_physics_steps": 1600,
     "queue_status": "RUNNING"
   },
   "execution_checkpoint": {
-    "utc": "2026-12-08T02:54:00.550271+00:00",
+    "utc": "2026-12-08T04:24:53.762304+00:00",
     "status": "RUNNING",
     "coordinator_pid": 1935620,
     "research_complete": false,
     "revision": "R2M_FINAL_DEVELOPMENT_V1",
     "phase": "actual Isaac physics",
-    "task": "expa_r5_validation_S1_REFERENCE_bc76602844b7fc7ea349",
-    "scene": "S1",
+    "task": "expa_r5_calibration_S2_REFERENCE_7d4640da17a52dc4de3e",
+    "scene": "S2",
     "method": "REFERENCE"
   },
-  "supervision": 144,
+  "supervision": 159,
   "splits": {
     "train": {
       "episodes": 73,
@@ -36,25 +36,25 @@
       "families": 61
     },
     "validation": {
-      "episodes": 40,
-      "P": 32,
-      "B": 8,
-      "families": 36
+      "episodes": 54,
+      "P": 39,
+      "B": 15,
+      "families": 44
     },
     "calibration": {
-      "episodes": 31,
-      "P": 23,
+      "episodes": 32,
+      "P": 24,
       "B": 8,
-      "families": 27
+      "families": 28
     }
   },
   "partition_check": {
-    "physical_conditions": 198,
-    "outer_families": 149,
+    "physical_conditions": 213,
+    "outer_families": 158,
     "metadata_names_are_not_independent_physics": true
   },
   "online": {
-    "utc": "2026-12-08T02:54:00.307262+00:00",
+    "utc": "2026-12-08T04:24:53.566218+00:00",
     "rows": [
       {
         "id": "expa_r5_validation_S1_R2_M_ef4b3401ab789e1118d1",
@@ -2263,6 +2263,21 @@
     }
   },
   "prepared_revised_input_episodes": 136,
+  "deployment_policy": {
+    "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/67652247b31b2f307f67/POLICY_89eefa602b7d365d.json",
+    "sha256": "33d0697f46213bc3e003335f14ed4bf6737d65ac88d333c463b44fda9a252d3c",
+    "calibration_episodes": 31,
+    "P": 23,
+    "B": 8,
+    "selected": {
+      "block_threshold": 0.2,
+      "score": 14.600000000000009,
+      "FP": 0,
+      "FN": 0
+    }
+  },
+  "next_refit_Train_Validation_count": 129,
+  "remaining_Train_Validation_to_refit": 2,
   "model": {
     "training_dir": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/67652247b31b2f307f67/training",
     "cohort_sha256": "265efdcaa19168fd8e78909deec09bd26afe03942b02ef5c2012a957a056bb52",
