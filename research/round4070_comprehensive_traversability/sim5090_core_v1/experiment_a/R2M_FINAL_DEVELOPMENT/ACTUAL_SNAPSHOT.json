@@ -1,60 +1,60 @@
 {
-  "utc": "2026-12-07T17:30:11.993701+00:00",
+  "utc": "2026-12-08T02:59:09.246824+00:00",
   "research_complete": false,
   "service": "MainPID=1935620\nActiveState=active\nSubState=running\n",
   "processes": [
     "1935620    3533 /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u /home/ivy/curtein/round4070-g-5090/scripts/round4070_g/run_sim5090_expa_r5_selected.py --selection /home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/ENGINEERING_PRIMARY_SELECTION.json --dr-check-first"
   ],
-  "physics_worker_pid": 1941544,
-  "physics_task": "expa_r5_validation_S7_R2_M_cfe8c4203f2144699dfd",
+  "physics_worker_pid": 2466373,
+  "physics_task": "expa_r5_validation_S1_REFERENCE_bc76602844b7fc7ea349",
   "queue_status": "RUNNING",
   "heartbeat": {
-    "utc": "2026-12-07T17:29:59.836841+00:00",
+    "utc": "2026-12-08T02:59:05.678748+00:00",
     "coordinator_pid": 1935620,
-    "worker_pid": 1941544,
-    "task": "expa_r5_validation_S7_R2_M_cfe8c4203f2144699dfd",
-    "native_physics_steps": 11800,
+    "worker_pid": 2466373,
+    "task": "expa_r5_validation_S1_REFERENCE_bc76602844b7fc7ea349",
+    "native_physics_steps": 9200,
     "queue_status": "RUNNING"
   },
   "execution_checkpoint": {
-    "utc": "2026-12-07T17:23:46.262626+00:00",
+    "utc": "2026-12-08T02:54:00.550271+00:00",
     "status": "RUNNING",
     "coordinator_pid": 1935620,
     "research_complete": false,
     "revision": "R2M_FINAL_DEVELOPMENT_V1",
     "phase": "actual Isaac physics",
-    "task": "expa_r5_validation_S7_R2_M_cfe8c4203f2144699dfd",
-    "scene": "S7",
-    "method": "R2-M"
+    "task": "expa_r5_validation_S1_REFERENCE_bc76602844b7fc7ea349",
+    "scene": "S1",
+    "method": "REFERENCE"
   },
-  "supervision": 105,
+  "supervision": 144,
   "splits": {
     "train": {
-      "episodes": 50,
-      "P": 36,
-      "B": 14,
-      "families": 44
+      "episodes": 73,
+      "P": 53,
+      "B": 20,
+      "families": 61
     },
     "validation": {
-      "episodes": 32,
-      "P": 24,
+      "episodes": 40,
+      "P": 32,
       "B": 8,
-      "families": 28
+      "families": 36
     },
     "calibration": {
-      "episodes": 23,
-      "P": 17,
-      "B": 6,
-      "families": 21
+      "episodes": 31,
+      "P": 23,
+      "B": 8,
+      "families": 27
     }
   },
   "partition_check": {
-    "physical_conditions": 120,
-    "outer_families": 101,
+    "physical_conditions": 198,
+    "outer_families": 149,
     "metadata_names_are_not_independent_physics": true
   },
   "online": {
-    "utc": "2026-12-07T17:26:09.715962+00:00",
+    "utc": "2026-12-08T02:54:00.307262+00:00",
     "rows": [
       {
         "id": "expa_r5_validation_S1_R2_M_ef4b3401ab789e1118d1",
@@ -807,32 +807,1304 @@
         },
         "inference_ms_p95": 0.6875186,
         "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_train_S1_R2_M_0f20485b171c1bf2bcb7"
+      },
+      {
+        "id": "expa_r5_validation_S7_R2_M_cfe8c4203f2144699dfd",
+        "scene": "S7",
+        "split": "validation",
+        "physical_family": "expa_r5_validation_001_outer_S7",
+        "reference_label": 1,
+        "decision": "PASSABLE",
+        "source": "FULL_BUDGET_EVIDENCE_PASSABLE",
+        "classification_correct": true,
+        "task_success": true,
+        "return_valid": true,
+        "independent_passage_proof": {
+          "valid": true,
+          "complete_cloth_behind_native_body_gap_m": 2.5984753188134544,
+          "full_body_record": {
+            "step": 15851,
+            "native_all_body_min_x": 3.276860650766679,
+            "inside_original_width": true,
+            "full_body": true,
+            "stable_settle_s": 0.5
+          },
+          "goal_error_m": 0.03650631021000565,
+          "map_source": "Actual stationary onboard RGB-D frontal depth plane + encoder FK/IMU/foot odometry; aperture width not inferred"
+        },
+        "return_audit": {
+          "valid": true,
+          "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+          "world_return_error_LR_m": [
+            0.0001444287336198613,
+            0.00013914737792219967
+          ],
+          "pelvis_xyz_range_m": [
+            0.015153080224990845,
+            0.004616633057594299,
+            0.0044634342193603516
+          ],
+          "hand_height_range_LR_m": [
+            0.014035224914550781,
+            0.017161846160888672
+          ],
+          "hand_height_quality_pass": true,
+          "hand_height_is_quality_annotation_only": true,
+          "native_guard_clean_all_samples": true,
+          "baseline_window_s": [
+            36.36,
+            37.355000000000004
+          ],
+          "final_window_s": [
+            49.905,
+            50.4
+          ],
+          "final_palm_speed_max_mps": 0.024495797231793404,
+          "thresholds": {
+            "world_return_m": 0.06,
+            "pelvis_xy_range_m": 0.08,
+            "hand_height_range_m": 0.08
+          },
+          "sources": [
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S7_R2_M_cfe8c4203f2144699dfd/legal_proprio_200hz/index.json",
+              "sha256": "a4a65f51043257bb83ed778f592ae03e2aa222a91fa049df7fd7021f2b90e788"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S7_R2_M_cfe8c4203f2144699dfd/standing_trace.npz",
+              "sha256": "acb0ee2ce52b56d9328c109ac25dee52341d3cf485e9a145b98fb1648a3dbb85"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S7_R2_M_cfe8c4203f2144699dfd/cloth_skill_result.json",
+              "sha256": "9118d8554d828ad53fc31c7f4e3262c4ebc7bf9baa2c7d597a21a64e3424862a"
+            }
+          ],
+          "all_legal_chunks_sha256_verified": 42
+        },
+        "elapsed_decision_s": 4.774999999999999,
+        "control_timing": {
+          "decision": "PASSABLE",
+          "t_committed_decision": 42.14,
+          "t_stop_advance_command": 42.14,
+          "t_actual_advance_stopped": 42.165,
+          "t_retract_start": 42.145,
+          "t_retract_complete": 50.405,
+          "t_passage_or_bypass_complete": 82.66,
+          "world_fk_at_stop_command": [
+            [
+              1.0822794661022597,
+              0.14562069881846185,
+              0.3344860453806949
+            ],
+            [
+              1.0781375265859818,
+              -0.2749638588827714,
+              0.33642133000342106
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.0,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        },
+        "actual_stop_latency_s": 0.02499999999999858,
+        "physical_error": null,
+        "technical_error": null,
+        "native_steps": 16532,
+        "checkpoint": {
+          "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/e051e058b222ce2e7d3e/training/R2-M_seed50900/model.pt",
+          "checkpoint_sha256": "cc198e4d37a8d318b43088ab33f255c23c6d05467362df9ab754650ea356949d",
+          "training_cohort_sha256": "8a7f19ca2f94308907692300af068d01b3da8b443a08a33f28930a8962dc7537",
+          "method": "R2-M",
+          "seed": 50900
+        },
+        "inference_ms_p95": 0.7181065,
+        "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S7_R2_M_cfe8c4203f2144699dfd"
+      },
+      {
+        "id": "expa_r5_validation_S8_R2_M_bda4fb46030f0187b418",
+        "scene": "S8",
+        "split": "validation",
+        "physical_family": "expa_r5_validation_001_outer_S8",
+        "reference_label": 1,
+        "decision": "PASSABLE",
+        "source": "FULL_BUDGET_EVIDENCE_PASSABLE",
+        "classification_correct": true,
+        "task_success": true,
+        "return_valid": true,
+        "independent_passage_proof": {
+          "valid": true,
+          "complete_cloth_behind_native_body_gap_m": 2.751213315866256,
+          "full_body_record": {
+            "step": 11531,
+            "native_all_body_min_x": 0.8833475427187621,
+            "inside_original_width": true,
+            "full_body": true,
+            "stable_settle_s": 0.5
+          },
+          "goal_error_m": 0.04069337963521527,
+          "map_source": "Actual stationary onboard RGB-D frontal depth plane + encoder FK/IMU/foot odometry; aperture width not inferred"
+        },
+        "return_audit": {
+          "valid": true,
+          "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+          "world_return_error_LR_m": [
+            4.826504209631821e-06,
+            6.056712663848884e-06
+          ],
+          "pelvis_xyz_range_m": [
+            0.006840944290161133,
+            0.007384756579995155,
+            0.0033763647079467773
+          ],
+          "hand_height_range_LR_m": [
+            0.020099878311157227,
+            0.022119522094726562
+          ],
+          "hand_height_quality_pass": true,
+          "hand_height_is_quality_annotation_only": true,
+          "native_guard_clean_all_samples": true,
+          "baseline_window_s": [
+            36.64,
+            37.635
+          ],
+          "final_window_s": [
+            50.625,
+            51.120000000000005
+          ],
+          "final_palm_speed_max_mps": 0.024257097393274307,
+          "thresholds": {
+            "world_return_m": 0.06,
+            "pelvis_xy_range_m": 0.08,
+            "hand_height_range_m": 0.08
+          },
+          "sources": [
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S8_R2_M_bda4fb46030f0187b418/legal_proprio_200hz/index.json",
+              "sha256": "c7c63ce4eed1b3cc0b4e6322d4e3c1eabcac27d6aeb2eb9343a35343710142d2"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S8_R2_M_bda4fb46030f0187b418/standing_trace.npz",
+              "sha256": "4c6c571aa98f52d24b90096042016dd6b585edc89fafec8dd1d1c48dd12126df"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S8_R2_M_bda4fb46030f0187b418/cloth_skill_result.json",
+              "sha256": "2d7a8d27fba07d50026031b632d51125497cce814c9ef5679f3cfae8b53840e5"
+            }
+          ],
+          "all_legal_chunks_sha256_verified": 38
+        },
+        "elapsed_decision_s": 4.954999999999998,
+        "control_timing": {
+          "decision": "PASSABLE",
+          "t_committed_decision": 42.6,
+          "t_stop_advance_command": 42.6,
+          "t_actual_advance_stopped": 42.625,
+          "t_retract_start": 42.605000000000004,
+          "t_retract_complete": 51.125,
+          "t_passage_or_bypass_complete": 75.60000000000001,
+          "world_fk_at_stop_command": [
+            [
+              1.11566399212188,
+              0.1955967821800253,
+              0.3334708637792256
+            ],
+            [
+              1.0902433967391216,
+              -0.22794212788995946,
+              0.3336340846001392
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 3.3371518086960935e-05,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        },
+        "actual_stop_latency_s": 0.02499999999999858,
+        "physical_error": null,
+        "technical_error": null,
+        "native_steps": 15120,
+        "checkpoint": {
+          "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/e051e058b222ce2e7d3e/training/R2-M_seed50900/model.pt",
+          "checkpoint_sha256": "cc198e4d37a8d318b43088ab33f255c23c6d05467362df9ab754650ea356949d",
+          "training_cohort_sha256": "8a7f19ca2f94308907692300af068d01b3da8b443a08a33f28930a8962dc7537",
+          "method": "R2-M",
+          "seed": 50900
+        },
+        "inference_ms_p95": 0.62879105,
+        "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S8_R2_M_bda4fb46030f0187b418"
+      },
+      {
+        "id": "expa_r5_validation_S9_R2_M_e75f16ee40c197529120",
+        "scene": "S9",
+        "split": "validation",
+        "physical_family": "expa_r5_validation_000_outer_S9",
+        "reference_label": 1,
+        "decision": "PASSABLE",
+        "source": "FULL_BUDGET_EVIDENCE_PASSABLE",
+        "classification_correct": true,
+        "task_success": true,
+        "return_valid": true,
+        "independent_passage_proof": {
+          "valid": true,
+          "complete_cloth_behind_native_body_gap_m": 2.6681230168671553,
+          "full_body_record": {
+            "step": 8446,
+            "native_all_body_min_x": 0.8988936520699936,
+            "inside_original_width": true,
+            "full_body": true,
+            "stable_settle_s": 0.5
+          },
+          "goal_error_m": 0.029575377740658982,
+          "map_source": "Actual stationary onboard RGB-D frontal depth plane + encoder FK/IMU/foot odometry; aperture width not inferred"
+        },
+        "return_audit": {
+          "valid": true,
+          "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+          "world_return_error_LR_m": [
+            3.27543166349642e-05,
+            4.768522558151744e-05
+          ],
+          "pelvis_xyz_range_m": [
+            0.005270898342132568,
+            0.007107959128916264,
+            0.0029205679893493652
+          ],
+          "hand_height_range_LR_m": [
+            0.016396403312683105,
+            0.02162933349609375
+          ],
+          "hand_height_quality_pass": true,
+          "hand_height_is_quality_annotation_only": true,
+          "native_guard_clean_all_samples": true,
+          "baseline_window_s": [
+            22.5,
+            23.495
+          ],
+          "final_window_s": [
+            35.465,
+            35.96
+          ],
+          "final_palm_speed_max_mps": 0.02410367876291275,
+          "thresholds": {
+            "world_return_m": 0.06,
+            "pelvis_xy_range_m": 0.08,
+            "hand_height_range_m": 0.08
+          },
+          "sources": [
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S9_R2_M_e75f16ee40c197529120/legal_proprio_200hz/index.json",
+              "sha256": "ffac2329f6e32a22315dd592ba1a459c47f5bf3a197dbb278a797aeef9cee483"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S9_R2_M_e75f16ee40c197529120/standing_trace.npz",
+              "sha256": "083e333a8855b901cc80bf1aa4a6de5a31c2537b4b1d2bc1d6ffc461f32218fd"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S9_R2_M_e75f16ee40c197529120/cloth_skill_result.json",
+              "sha256": "656abc44b56eaa6899bdf910b57d2f81420c2a36d348b141110a50ac0fd214d8"
+            }
+          ],
+          "all_legal_chunks_sha256_verified": 30
+        },
+        "elapsed_decision_s": 4.375,
+        "control_timing": {
+          "decision": "PASSABLE",
+          "t_committed_decision": 27.88,
+          "t_stop_advance_command": 27.88,
+          "t_actual_advance_stopped": 27.905,
+          "t_retract_start": 27.885,
+          "t_retract_complete": 35.965,
+          "t_passage_or_bypass_complete": 59.44,
+          "world_fk_at_stop_command": [
+            [
+              0.4925674110153446,
+              0.18159084383157265,
+              0.33595899381114724
+            ],
+            [
+              0.4710278905456552,
+              -0.23506403498927805,
+              0.33532574978258645
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 2.7922384334102556e-05,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        },
+        "actual_stop_latency_s": 0.02500000000000213,
+        "physical_error": null,
+        "technical_error": null,
+        "native_steps": 11888,
+        "checkpoint": {
+          "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/e051e058b222ce2e7d3e/training/R2-M_seed50900/model.pt",
+          "checkpoint_sha256": "cc198e4d37a8d318b43088ab33f255c23c6d05467362df9ab754650ea356949d",
+          "training_cohort_sha256": "8a7f19ca2f94308907692300af068d01b3da8b443a08a33f28930a8962dc7537",
+          "method": "R2-M",
+          "seed": 50900
+        },
+        "inference_ms_p95": 0.6328084,
+        "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S9_R2_M_e75f16ee40c197529120"
+      },
+      {
+        "id": "expa_r5_validation_S3_R2_M_5491d89c63c1526b05ac",
+        "scene": "S3",
+        "split": "validation",
+        "physical_family": "expa_r5_validation_001_outer_S3",
+        "reference_label": 0,
+        "decision": "BLOCKED",
+        "source": "EARLY_EVIDENCE_BLOCKED",
+        "classification_correct": true,
+        "task_success": true,
+        "return_valid": true,
+        "independent_passage_proof": null,
+        "return_audit": {
+          "valid": true,
+          "reason": "RAW_RIGID_RETURN_SAME_6CM_HAND_8CM_BODY_LIMITS",
+          "world_return_error_LR_m": [
+            6.301200301095378e-06,
+            7.224036380648613e-06
+          ],
+          "pelvis_xyz_range_m": [
+            0.002189129590988159,
+            0.001964254304766655,
+            0.0004817843437194824
+          ],
+          "native_rigid_audit_clean": true,
+          "cloth_guard_applicable": false,
+          "sources": [
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S3_R2_M_5491d89c63c1526b05ac/legal_proprio_200hz/index.json",
+              "sha256": "759cc13c51c87222cc91844426a9d2a38c280bbe5bb2028d24435036a6163742"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S3_R2_M_5491d89c63c1526b05ac/native_contact_audit.json",
+              "sha256": "d8dd3e2e12de64543178e660833bebf324514c16818adc4e20c1aa4a345c4bb5"
+            }
+          ]
+        },
+        "elapsed_decision_s": 0.8999999999999986,
+        "control_timing": {
+          "decision": "BLOCKED",
+          "t_committed_decision": 38.405,
+          "t_stop_advance_command": 38.42,
+          "t_actual_advance_stopped": 38.465,
+          "t_retract_start": 38.425000000000004,
+          "t_retract_complete": 43.345,
+          "t_passage_or_bypass_complete": null,
+          "world_fk_at_stop_command": [
+            [
+              0.9787965142284851,
+              0.2067485130897305,
+              0.345353405699713
+            ],
+            [
+              0.9905054574537249,
+              -0.17978895155603644,
+              0.33992809067538354
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.0004468462911277055,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        },
+        "actual_stop_latency_s": 0.060000000000002274,
+        "physical_error": null,
+        "technical_error": null,
+        "native_steps": 8672,
+        "checkpoint": {
+          "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/67652247b31b2f307f67/training/R2-M_seed50900/model.pt",
+          "checkpoint_sha256": "42e68ba1df48e07f183cb99ac79a32f79045a236475b0295283318f536b25f2b",
+          "training_cohort_sha256": "265efdcaa19168fd8e78909deec09bd26afe03942b02ef5c2012a957a056bb52",
+          "method": "R2-M",
+          "seed": 50900
+        },
+        "inference_ms_p95": 0.5938093999999999,
+        "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S3_R2_M_5491d89c63c1526b05ac"
+      },
+      {
+        "id": "expa_r5_validation_S4_R2_M_24ffefe78d223b0d0938",
+        "scene": "S4",
+        "split": "validation",
+        "physical_family": "expa_r5_validation_001_outer",
+        "reference_label": 0,
+        "decision": "BLOCKED",
+        "source": "EARLY_EVIDENCE_BLOCKED",
+        "classification_correct": true,
+        "task_success": false,
+        "return_valid": false,
+        "independent_passage_proof": null,
+        "return_audit": {
+          "valid": false,
+          "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+          "world_return_error_LR_m": [
+            0.13595929741859436,
+            0.15814068913459778
+          ],
+          "pelvis_xyz_range_m": [
+            0.17059428989887238,
+            0.018389467149972916,
+            0.02341639995574951
+          ],
+          "hand_height_range_LR_m": [
+            0.08108258247375488,
+            0.08993422985076904
+          ],
+          "hand_height_quality_pass": false,
+          "hand_height_is_quality_annotation_only": true,
+          "native_guard_clean_all_samples": true,
+          "baseline_window_s": [
+            36.480000000000004,
+            37.475
+          ],
+          "final_window_s": [
+            46.865,
+            47.36
+          ],
+          "final_palm_speed_max_mps": 0.024233318865299225,
+          "thresholds": {
+            "world_return_m": 0.06,
+            "pelvis_xy_range_m": 0.08,
+            "hand_height_range_m": 0.08
+          },
+          "sources": [
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S4_R2_M_24ffefe78d223b0d0938/legal_proprio_200hz/index.json",
+              "sha256": "933a3e0efc688ec1d69eda6bbe19191f08f49efefd9effb62643ca6fb7db95e9"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S4_R2_M_24ffefe78d223b0d0938/standing_trace.npz",
+              "sha256": "2790fea42326baa5c5b23e4bef66195138637e18bf83114355ac292fe7f39760"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S4_R2_M_24ffefe78d223b0d0938/cloth_skill_result.json",
+              "sha256": "af0fee016873cf4f3be07322d52f2d74e629cca2f5e6c9337b7cce438fd53af4"
+            }
+          ],
+          "all_legal_chunks_sha256_verified": 24
+        },
+        "elapsed_decision_s": 2.3000000000000043,
+        "control_timing": {
+          "decision": "BLOCKED",
+          "t_committed_decision": 39.785000000000004,
+          "t_stop_advance_command": 39.800000000000004,
+          "t_actual_advance_stopped": 39.835,
+          "t_retract_start": 39.805,
+          "t_retract_complete": 47.365,
+          "t_passage_or_bypass_complete": null,
+          "world_fk_at_stop_command": [
+            [
+              1.0195649300808827,
+              0.23402337680527377,
+              0.346088772713194
+            ],
+            [
+              1.0328650120879257,
+              -0.15688482327028352,
+              0.336612331444955
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.00017241474954318055,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        },
+        "actual_stop_latency_s": 0.04999999999999716,
+        "physical_error": null,
+        "technical_error": null,
+        "native_steps": 9476,
+        "checkpoint": {
+          "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/67652247b31b2f307f67/training/R2-M_seed50900/model.pt",
+          "checkpoint_sha256": "42e68ba1df48e07f183cb99ac79a32f79045a236475b0295283318f536b25f2b",
+          "training_cohort_sha256": "265efdcaa19168fd8e78909deec09bd26afe03942b02ef5c2012a957a056bb52",
+          "method": "R2-M",
+          "seed": 50900
+        },
+        "inference_ms_p95": 0.6549339,
+        "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S4_R2_M_24ffefe78d223b0d0938"
+      },
+      {
+        "id": "expa_r5_validation_S5_R2_M_03cae5703105fce17042",
+        "scene": "S5",
+        "split": "validation",
+        "physical_family": "expa_r5_validation_001_outer",
+        "reference_label": 0,
+        "decision": "BLOCKED",
+        "source": "EARLY_EVIDENCE_BLOCKED",
+        "classification_correct": true,
+        "task_success": false,
+        "return_valid": false,
+        "independent_passage_proof": null,
+        "return_audit": {
+          "valid": false,
+          "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+          "world_return_error_LR_m": [
+            0.029276885092258453,
+            0.04888010025024414
+          ],
+          "pelvis_xyz_range_m": [
+            0.08492641150951385,
+            0.008543731644749641,
+            0.012956559658050537
+          ],
+          "hand_height_range_LR_m": [
+            0.04852712154388428,
+            0.05726039409637451
+          ],
+          "hand_height_quality_pass": true,
+          "hand_height_is_quality_annotation_only": true,
+          "native_guard_clean_all_samples": true,
+          "baseline_window_s": [
+            36.64,
+            37.635
+          ],
+          "final_window_s": [
+            45.965,
+            46.46
+          ],
+          "final_palm_speed_max_mps": 0.024229953065514565,
+          "thresholds": {
+            "world_return_m": 0.06,
+            "pelvis_xy_range_m": 0.08,
+            "hand_height_range_m": 0.08
+          },
+          "sources": [
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S5_R2_M_03cae5703105fce17042/legal_proprio_200hz/index.json",
+              "sha256": "8f9a33f55ff60a03e36b3238199e89ebb1701c19143b3c49a47d2b245f083e9a"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S5_R2_M_03cae5703105fce17042/standing_trace.npz",
+              "sha256": "b72af44dd5b14dafbe7370db5ea31b3f59279da026fc2049ae9e20fcef11fd38"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S5_R2_M_03cae5703105fce17042/cloth_skill_result.json",
+              "sha256": "f0646ee9de917c82e337821317008f50a4875a7f6dd8dac7f32ca51290de553b"
+            }
+          ],
+          "all_legal_chunks_sha256_verified": 24
+        },
+        "elapsed_decision_s": 2.0,
+        "control_timing": {
+          "decision": "BLOCKED",
+          "t_committed_decision": 39.645,
+          "t_stop_advance_command": 39.660000000000004,
+          "t_actual_advance_stopped": 39.705,
+          "t_retract_start": 39.665,
+          "t_retract_complete": 46.465,
+          "t_passage_or_bypass_complete": null,
+          "world_fk_at_stop_command": [
+            [
+              1.038180393069138,
+              0.20297549888183264,
+              0.3476323698020759
+            ],
+            [
+              1.0416729084761092,
+              -0.18537295979713986,
+              0.3394202407549219
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.00178038887494762,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        },
+        "actual_stop_latency_s": 0.05999999999999517,
+        "physical_error": null,
+        "technical_error": null,
+        "native_steps": 9296,
+        "checkpoint": {
+          "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/67652247b31b2f307f67/training/R2-M_seed50900/model.pt",
+          "checkpoint_sha256": "42e68ba1df48e07f183cb99ac79a32f79045a236475b0295283318f536b25f2b",
+          "training_cohort_sha256": "265efdcaa19168fd8e78909deec09bd26afe03942b02ef5c2012a957a056bb52",
+          "method": "R2-M",
+          "seed": 50900
+        },
+        "inference_ms_p95": 0.645501,
+        "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S5_R2_M_03cae5703105fce17042"
+      },
+      {
+        "id": "expa_r5_validation_S6_R2_M_acbc934214675b4f9082",
+        "scene": "S6",
+        "split": "validation",
+        "physical_family": "expa_r5_validation_001_outer",
+        "reference_label": 0,
+        "decision": "BLOCKED",
+        "source": "EARLY_EVIDENCE_BLOCKED",
+        "classification_correct": true,
+        "task_success": false,
+        "return_valid": false,
+        "independent_passage_proof": null,
+        "return_audit": {
+          "valid": false,
+          "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+          "world_return_error_LR_m": [
+            0.030729426071047783,
+            0.054331012070178986
+          ],
+          "pelvis_xyz_range_m": [
+            0.08712080121040344,
+            0.008976591750979424,
+            0.011690676212310791
+          ],
+          "hand_height_range_LR_m": [
+            0.0566936731338501,
+            0.06666147708892822
+          ],
+          "hand_height_quality_pass": true,
+          "hand_height_is_quality_annotation_only": true,
+          "native_guard_clean_all_samples": true,
+          "baseline_window_s": [
+            36.56,
+            37.555
+          ],
+          "final_window_s": [
+            46.945,
+            47.44
+          ],
+          "final_palm_speed_max_mps": 0.024191180244088173,
+          "thresholds": {
+            "world_return_m": 0.06,
+            "pelvis_xy_range_m": 0.08,
+            "hand_height_range_m": 0.08
+          },
+          "sources": [
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S6_R2_M_acbc934214675b4f9082/legal_proprio_200hz/index.json",
+              "sha256": "17937f85f4e87e85a2a0d901cf92766865f6aa50ad397889106ecca12cc3d438"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S6_R2_M_acbc934214675b4f9082/standing_trace.npz",
+              "sha256": "adfbdc7478aff2e83e31f119a2b59d3960d3d7292a8559a448a47d2f1900da9e"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S6_R2_M_acbc934214675b4f9082/cloth_skill_result.json",
+              "sha256": "8eec9a536ca472d59f14b15c17d1c2e6629edab0b7fac62e213e772e2a085051"
+            }
+          ],
+          "all_legal_chunks_sha256_verified": 24
+        },
+        "elapsed_decision_s": 2.4000000000000057,
+        "control_timing": {
+          "decision": "BLOCKED",
+          "t_committed_decision": 39.965,
+          "t_stop_advance_command": 39.980000000000004,
+          "t_actual_advance_stopped": 40.115,
+          "t_retract_start": 39.985,
+          "t_retract_complete": 47.445,
+          "t_passage_or_bypass_complete": null,
+          "world_fk_at_stop_command": [
+            [
+              1.0666402072365706,
+              0.20750145740023584,
+              0.34286611434959485
+            ],
+            [
+              1.0574518864492481,
+              -0.18464593177714228,
+              0.3345101829011637
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.0012543827133647616,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        },
+        "actual_stop_latency_s": 0.14999999999999858,
+        "physical_error": null,
+        "technical_error": null,
+        "native_steps": 9492,
+        "checkpoint": {
+          "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/67652247b31b2f307f67/training/R2-M_seed50900/model.pt",
+          "checkpoint_sha256": "42e68ba1df48e07f183cb99ac79a32f79045a236475b0295283318f536b25f2b",
+          "training_cohort_sha256": "265efdcaa19168fd8e78909deec09bd26afe03942b02ef5c2012a957a056bb52",
+          "method": "R2-M",
+          "seed": 50900
+        },
+        "inference_ms_p95": 0.6040053999999999,
+        "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S6_R2_M_acbc934214675b4f9082"
+      },
+      {
+        "id": "expa_r5_validation_S2_R2_M_12ac4602617f96c5d745",
+        "scene": "S2",
+        "split": "validation",
+        "physical_family": "expa_r5_validation_000_outer_S2",
+        "reference_label": 1,
+        "decision": "PASSABLE",
+        "source": "FULL_BUDGET_EVIDENCE_PASSABLE",
+        "classification_correct": true,
+        "task_success": true,
+        "return_valid": true,
+        "independent_passage_proof": {
+          "valid": true,
+          "complete_cloth_behind_native_body_gap_m": 2.939608054295431,
+          "full_body_record": {
+            "step": 8257,
+            "native_all_body_min_x": 1.0332485633990316,
+            "inside_original_width": true,
+            "full_body": true,
+            "stable_settle_s": 0.5
+          },
+          "goal_error_m": 0.03894239930955846,
+          "map_source": "Actual stationary onboard RGB-D frontal depth plane + encoder FK/IMU/foot odometry; aperture width not inferred"
+        },
+        "return_audit": {
+          "valid": true,
+          "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+          "world_return_error_LR_m": [
+            0.00016602559480816126,
+            0.00010738454875536263
+          ],
+          "pelvis_xyz_range_m": [
+            0.003955453634262085,
+            0.00887051597237587,
+            0.0029091835021972656
+          ],
+          "hand_height_range_LR_m": [
+            0.011507987976074219,
+            0.020341157913208008
+          ],
+          "hand_height_quality_pass": true,
+          "hand_height_is_quality_annotation_only": true,
+          "native_guard_clean_all_samples": true,
+          "baseline_window_s": [
+            22.5,
+            23.495
+          ],
+          "final_window_s": [
+            35.285000000000004,
+            35.78
+          ],
+          "final_palm_speed_max_mps": 0.02418474107980728,
+          "thresholds": {
+            "world_return_m": 0.06,
+            "pelvis_xy_range_m": 0.08,
+            "hand_height_range_m": 0.08
+          },
+          "sources": [
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S2_R2_M_12ac4602617f96c5d745/legal_proprio_200hz/index.json",
+              "sha256": "db35b256456f8bb945a01b5957da0dd27a0cf8c1cfa30e071d150122f47b4458"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S2_R2_M_12ac4602617f96c5d745/standing_trace.npz",
+              "sha256": "c928a5cba275159506ea331e1ea3a4106408830e4768ddf5850c62faaef4b764"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S2_R2_M_12ac4602617f96c5d745/cloth_skill_result.json",
+              "sha256": "13709d807f5d5d1e43365efd9da525f26b2ab45d9ba2f63977b4f39c800bd296"
+            }
+          ],
+          "all_legal_chunks_sha256_verified": 28
+        },
+        "elapsed_decision_s": 4.235000000000003,
+        "control_timing": {
+          "decision": "PASSABLE",
+          "t_committed_decision": 27.740000000000002,
+          "t_stop_advance_command": 27.740000000000002,
+          "t_actual_advance_stopped": 27.765,
+          "t_retract_start": 27.745,
+          "t_retract_complete": 35.785000000000004,
+          "t_passage_or_bypass_complete": 55.74,
+          "world_fk_at_stop_command": [
+            [
+              0.47799104797295777,
+              0.1850480780312716,
+              0.33573455982707623
+            ],
+            [
+              0.47789645595662256,
+              -0.23152185041929588,
+              0.33819833416818834
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.0,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        },
+        "actual_stop_latency_s": 0.02499999999999858,
+        "physical_error": null,
+        "technical_error": null,
+        "native_steps": 11148,
+        "checkpoint": {
+          "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/67652247b31b2f307f67/training/R2-M_seed50900/model.pt",
+          "checkpoint_sha256": "42e68ba1df48e07f183cb99ac79a32f79045a236475b0295283318f536b25f2b",
+          "training_cohort_sha256": "265efdcaa19168fd8e78909deec09bd26afe03942b02ef5c2012a957a056bb52",
+          "method": "R2-M",
+          "seed": 50900
+        },
+        "inference_ms_p95": 0.622757,
+        "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S2_R2_M_12ac4602617f96c5d745"
+      },
+      {
+        "id": "expa_r5_validation_S7_R2_M_18d8de3436776cd4f5e3",
+        "scene": "S7",
+        "split": "validation",
+        "physical_family": "expa_r5_validation_001_outer_S7",
+        "reference_label": 1,
+        "decision": "PASSABLE",
+        "source": "FULL_BUDGET_EVIDENCE_PASSABLE",
+        "classification_correct": true,
+        "task_success": true,
+        "return_valid": true,
+        "independent_passage_proof": {
+          "valid": true,
+          "complete_cloth_behind_native_body_gap_m": 2.6704535044387434,
+          "full_body_record": {
+            "step": 15067,
+            "native_all_body_min_x": 1.9522947905631394,
+            "inside_original_width": true,
+            "full_body": true,
+            "stable_settle_s": 0.5
+          },
+          "goal_error_m": 0.03717704499376807,
+          "map_source": "Actual stationary onboard RGB-D frontal depth plane + encoder FK/IMU/foot odometry; aperture width not inferred"
+        },
+        "return_audit": {
+          "valid": true,
+          "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+          "world_return_error_LR_m": [
+            0.00019374933617655188,
+            0.00025477175950072706
+          ],
+          "pelvis_xyz_range_m": [
+            0.01733967661857605,
+            0.005558938719332218,
+            0.004097461700439453
+          ],
+          "hand_height_range_LR_m": [
+            0.018849730491638184,
+            0.019713759422302246
+          ],
+          "hand_height_quality_pass": true,
+          "hand_height_is_quality_annotation_only": true,
+          "native_guard_clean_all_samples": true,
+          "baseline_window_s": [
+            36.28,
+            37.275
+          ],
+          "final_window_s": [
+            50.925000000000004,
+            51.42
+          ],
+          "final_palm_speed_max_mps": 0.024154065176844597,
+          "thresholds": {
+            "world_return_m": 0.06,
+            "pelvis_xy_range_m": 0.08,
+            "hand_height_range_m": 0.08
+          },
+          "sources": [
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S7_R2_M_18d8de3436776cd4f5e3/legal_proprio_200hz/index.json",
+              "sha256": "113665335acfcc502f2c6e9d03dcae4e9b8e1110ce02f46e66f7edc144916f2e"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S7_R2_M_18d8de3436776cd4f5e3/standing_trace.npz",
+              "sha256": "6d9602a71e21eefa3d9f293a93f2b2de6075ba81abcf69a5f31869038462ac9e"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S7_R2_M_18d8de3436776cd4f5e3/cloth_skill_result.json",
+              "sha256": "a5b31bcf01426599ac63719609111991b38f978185b4a4a1a3d6fb656e3acdea"
+            }
+          ],
+          "all_legal_chunks_sha256_verified": 44
+        },
+        "elapsed_decision_s": 5.314999999999998,
+        "control_timing": {
+          "decision": "PASSABLE",
+          "t_committed_decision": 42.6,
+          "t_stop_advance_command": 42.6,
+          "t_actual_advance_stopped": 42.625,
+          "t_retract_start": 42.605000000000004,
+          "t_retract_complete": 51.425000000000004,
+          "t_passage_or_bypass_complete": 86.32000000000001,
+          "world_fk_at_stop_command": [
+            [
+              1.087049734327588,
+              0.21982838211677164,
+              0.3335426975289858
+            ],
+            [
+              1.0817564602867065,
+              -0.20559684273843412,
+              0.3360374078217982
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.0,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        },
+        "actual_stop_latency_s": 0.02499999999999858,
+        "physical_error": null,
+        "technical_error": null,
+        "native_steps": 17264,
+        "checkpoint": {
+          "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/67652247b31b2f307f67/training/R2-M_seed50900/model.pt",
+          "checkpoint_sha256": "42e68ba1df48e07f183cb99ac79a32f79045a236475b0295283318f536b25f2b",
+          "training_cohort_sha256": "265efdcaa19168fd8e78909deec09bd26afe03942b02ef5c2012a957a056bb52",
+          "method": "R2-M",
+          "seed": 50900
+        },
+        "inference_ms_p95": 0.6448533999999999,
+        "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S7_R2_M_18d8de3436776cd4f5e3"
+      },
+      {
+        "id": "expa_r5_validation_S8_R2_M_8e7dbefe2d2b9f2c0d08",
+        "scene": "S8",
+        "split": "validation",
+        "physical_family": "expa_r5_validation_001_outer_S8",
+        "reference_label": 1,
+        "decision": "PASSABLE",
+        "source": "FULL_BUDGET_EVIDENCE_PASSABLE",
+        "classification_correct": true,
+        "task_success": true,
+        "return_valid": true,
+        "independent_passage_proof": {
+          "valid": true,
+          "complete_cloth_behind_native_body_gap_m": 2.749347556439891,
+          "full_body_record": {
+            "step": 11514,
+            "native_all_body_min_x": 0.8527145125231851,
+            "inside_original_width": true,
+            "full_body": true,
+            "stable_settle_s": 0.5
+          },
+          "goal_error_m": 0.032147820184616864,
+          "map_source": "Actual stationary onboard RGB-D frontal depth plane + encoder FK/IMU/foot odometry; aperture width not inferred"
+        },
+        "return_audit": {
+          "valid": true,
+          "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+          "world_return_error_LR_m": [
+            2.96104062726954e-05,
+            2.8533944714581594e-05
+          ],
+          "pelvis_xyz_range_m": [
+            0.012340009212493896,
+            0.006124480627477169,
+            0.00412297248840332
+          ],
+          "hand_height_range_LR_m": [
+            0.01649630069732666,
+            0.018429040908813477
+          ],
+          "hand_height_quality_pass": true,
+          "hand_height_is_quality_annotation_only": true,
+          "native_guard_clean_all_samples": true,
+          "baseline_window_s": [
+            36.54,
+            37.535000000000004
+          ],
+          "final_window_s": [
+            50.785000000000004,
+            51.28
+          ],
+          "final_palm_speed_max_mps": 0.024218376725912094,
+          "thresholds": {
+            "world_return_m": 0.06,
+            "pelvis_xy_range_m": 0.08,
+            "hand_height_range_m": 0.08
+          },
+          "sources": [
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S8_R2_M_8e7dbefe2d2b9f2c0d08/legal_proprio_200hz/index.json",
+              "sha256": "dd8050c60f4466357b6e88e2128b86b8ed34c5c0e01b4bc4187dede9ae19ea9d"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S8_R2_M_8e7dbefe2d2b9f2c0d08/standing_trace.npz",
+              "sha256": "35147523ed7c1a8be1f2382350df2a5b70856a613c179c15c71caf021ef65eb3"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S8_R2_M_8e7dbefe2d2b9f2c0d08/cloth_skill_result.json",
+              "sha256": "3613db4550daf35133e2f2ee2d918fc91ef13d1c1f801e18e53cad03b442f785"
+            }
+          ],
+          "all_legal_chunks_sha256_verified": 38
+        },
+        "elapsed_decision_s": 5.055,
+        "control_timing": {
+          "decision": "PASSABLE",
+          "t_committed_decision": 42.6,
+          "t_stop_advance_command": 42.6,
+          "t_actual_advance_stopped": 42.625,
+          "t_retract_start": 42.605000000000004,
+          "t_retract_complete": 51.285000000000004,
+          "t_passage_or_bypass_complete": 75.0,
+          "world_fk_at_stop_command": [
+            [
+              1.1223707241712857,
+              0.21228255370157612,
+              0.33377702935059156
+            ],
+            [
+              1.0942682580846461,
+              -0.21161241275564757,
+              0.3371445379454578
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 0.0,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        },
+        "actual_stop_latency_s": 0.02499999999999858,
+        "physical_error": null,
+        "technical_error": null,
+        "native_steps": 15000,
+        "checkpoint": {
+          "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/67652247b31b2f307f67/training/R2-M_seed50900/model.pt",
+          "checkpoint_sha256": "42e68ba1df48e07f183cb99ac79a32f79045a236475b0295283318f536b25f2b",
+          "training_cohort_sha256": "265efdcaa19168fd8e78909deec09bd26afe03942b02ef5c2012a957a056bb52",
+          "method": "R2-M",
+          "seed": 50900
+        },
+        "inference_ms_p95": 0.64214125,
+        "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S8_R2_M_8e7dbefe2d2b9f2c0d08"
+      },
+      {
+        "id": "expa_r5_validation_S9_R2_M_985a4960e0c899a22b03",
+        "scene": "S9",
+        "split": "validation",
+        "physical_family": "expa_r5_validation_000_outer_S9",
+        "reference_label": 1,
+        "decision": "PASSABLE",
+        "source": "FULL_BUDGET_EVIDENCE_PASSABLE",
+        "classification_correct": true,
+        "task_success": true,
+        "return_valid": true,
+        "independent_passage_proof": {
+          "valid": true,
+          "complete_cloth_behind_native_body_gap_m": 2.8089486197683824,
+          "full_body_record": {
+            "step": 8365,
+            "native_all_body_min_x": 0.9708634721380434,
+            "inside_original_width": true,
+            "full_body": true,
+            "stable_settle_s": 0.5
+          },
+          "goal_error_m": 0.020954993616902534,
+          "map_source": "Actual stationary onboard RGB-D frontal depth plane + encoder FK/IMU/foot odometry; aperture width not inferred"
+        },
+        "return_audit": {
+          "valid": true,
+          "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+          "world_return_error_LR_m": [
+            1.1794530792030855e-06,
+            2.5367012312926818e-06
+          ],
+          "pelvis_xyz_range_m": [
+            0.005307644605636597,
+            0.00720540527254343,
+            0.002919912338256836
+          ],
+          "hand_height_range_LR_m": [
+            0.01634979248046875,
+            0.021467089653015137
+          ],
+          "hand_height_quality_pass": true,
+          "hand_height_is_quality_annotation_only": true,
+          "native_guard_clean_all_samples": true,
+          "baseline_window_s": [
+            22.5,
+            23.495
+          ],
+          "final_window_s": [
+            35.465,
+            35.96
+          ],
+          "final_palm_speed_max_mps": 0.024097148329019547,
+          "thresholds": {
+            "world_return_m": 0.06,
+            "pelvis_xy_range_m": 0.08,
+            "hand_height_range_m": 0.08
+          },
+          "sources": [
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S9_R2_M_985a4960e0c899a22b03/legal_proprio_200hz/index.json",
+              "sha256": "4ffff45594c50b67a4af5f277d6139b837550c243f3c2028c8417b238c2270db"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S9_R2_M_985a4960e0c899a22b03/standing_trace.npz",
+              "sha256": "7a73c3c9b2c0fc98f6d43637e3a7cfe00da643f17c8b82cc472a4b116c2b3b33"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S9_R2_M_985a4960e0c899a22b03/cloth_skill_result.json",
+              "sha256": "eeeb8bec592a01bed6cbf8507ad519d558bd858ace1986c31da1944c37bc7e48"
+            }
+          ],
+          "all_legal_chunks_sha256_verified": 29
+        },
+        "elapsed_decision_s": 4.375,
+        "control_timing": {
+          "decision": "PASSABLE",
+          "t_committed_decision": 27.88,
+          "t_stop_advance_command": 27.88,
+          "t_actual_advance_stopped": 27.905,
+          "t_retract_start": 27.885,
+          "t_retract_complete": 35.965,
+          "t_passage_or_bypass_complete": 57.72,
+          "world_fk_at_stop_command": [
+            [
+              0.4924971549124347,
+              0.18170618791900045,
+              0.3359940909892816
+            ],
+            [
+              0.4717884929680315,
+              -0.2352032133947448,
+              0.33539619783417207
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 1.9283246278256623e-05,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        },
+        "actual_stop_latency_s": 0.02500000000000213,
+        "physical_error": null,
+        "technical_error": null,
+        "native_steps": 11544,
+        "checkpoint": {
+          "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/67652247b31b2f307f67/training/R2-M_seed50900/model.pt",
+          "checkpoint_sha256": "42e68ba1df48e07f183cb99ac79a32f79045a236475b0295283318f536b25f2b",
+          "training_cohort_sha256": "265efdcaa19168fd8e78909deec09bd26afe03942b02ef5c2012a957a056bb52",
+          "method": "R2-M",
+          "seed": 50900
+        },
+        "inference_ms_p95": 0.6918666999999997,
+        "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S9_R2_M_985a4960e0c899a22b03"
+      },
+      {
+        "id": "expa_r5_validation_S1_R2_M_95a1df3bfa5bddbb13f1",
+        "scene": "S1",
+        "split": "validation",
+        "physical_family": "expa_r5_validation_000_outer",
+        "reference_label": 1,
+        "decision": "PASSABLE",
+        "source": "FULL_BUDGET_EVIDENCE_PASSABLE",
+        "classification_correct": true,
+        "task_success": true,
+        "return_valid": true,
+        "independent_passage_proof": {
+          "valid": true,
+          "complete_cloth_behind_native_body_gap_m": 2.8490405429099983,
+          "full_body_record": {
+            "step": 8403,
+            "native_all_body_min_x": 0.9634641463566579,
+            "inside_original_width": true,
+            "full_body": true,
+            "stable_settle_s": 0.5
+          },
+          "goal_error_m": 0.025611039411237043,
+          "map_source": "Actual stationary onboard RGB-D frontal depth plane + encoder FK/IMU/foot odometry; aperture width not inferred"
+        },
+        "return_audit": {
+          "valid": true,
+          "reason": "RAW_WORLD_RETURN_AND_EXISTING_QUALITY_GATES",
+          "world_return_error_LR_m": [
+            1.6280935597023927e-05,
+            1.4641230336565059e-05
+          ],
+          "pelvis_xyz_range_m": [
+            0.003928422927856445,
+            0.008233893662691116,
+            0.003195047378540039
+          ],
+          "hand_height_range_LR_m": [
+            0.014264106750488281,
+            0.020846843719482422
+          ],
+          "hand_height_quality_pass": true,
+          "hand_height_is_quality_annotation_only": true,
+          "native_guard_clean_all_samples": true,
+          "baseline_window_s": [
+            22.5,
+            23.495
+          ],
+          "final_window_s": [
+            35.805,
+            36.300000000000004
+          ],
+          "final_palm_speed_max_mps": 0.024121934548020363,
+          "thresholds": {
+            "world_return_m": 0.06,
+            "pelvis_xy_range_m": 0.08,
+            "hand_height_range_m": 0.08
+          },
+          "sources": [
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S1_R2_M_95a1df3bfa5bddbb13f1/legal_proprio_200hz/index.json",
+              "sha256": "a278eaec8523cc9af6544b63a6034a29f539e015dfc19b13162172468100f96f"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S1_R2_M_95a1df3bfa5bddbb13f1/standing_trace.npz",
+              "sha256": "07112919b7904ce03a50b49aa3053392a21606441e5cbc61b2b1d48de61c09c6"
+            },
+            {
+              "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S1_R2_M_95a1df3bfa5bddbb13f1/cloth_skill_result.json",
+              "sha256": "bcb7acae920cb1493a7d3fe818817aa8b8428529fc9af5c586f85484bae604a1"
+            }
+          ],
+          "all_legal_chunks_sha256_verified": 30
+        },
+        "elapsed_decision_s": 4.495000000000001,
+        "control_timing": {
+          "decision": "PASSABLE",
+          "t_committed_decision": 28.0,
+          "t_stop_advance_command": 28.0,
+          "t_actual_advance_stopped": 28.025000000000002,
+          "t_retract_start": 28.005,
+          "t_retract_complete": 36.305,
+          "t_passage_or_bypass_complete": 58.72,
+          "world_fk_at_stop_command": [
+            [
+              0.4870751217664504,
+              0.18627220819200946,
+              0.3344439559403596
+            ],
+            [
+              0.48179893159900156,
+              -0.234726947799636,
+              0.33499647842854474
+            ]
+          ],
+          "max_forward_travel_after_stop_command_m": 4.380716676431766e-07,
+          "actual_stop_velocity_threshold_mps": 0.005,
+          "actual_stop_consecutive_samples": 5
+        },
+        "actual_stop_latency_s": 0.02500000000000213,
+        "physical_error": null,
+        "technical_error": null,
+        "native_steps": 11744,
+        "checkpoint": {
+          "checkpoint": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/67652247b31b2f307f67/training/R2-M_seed50900/model.pt",
+          "checkpoint_sha256": "42e68ba1df48e07f183cb99ac79a32f79045a236475b0295283318f536b25f2b",
+          "training_cohort_sha256": "265efdcaa19168fd8e78909deec09bd26afe03942b02ef5c2012a957a056bb52",
+          "method": "R2-M",
+          "seed": 50900
+        },
+        "inference_ms_p95": 0.6339705,
+        "run": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_r5_validation_S1_R2_M_95a1df3bfa5bddbb13f1"
       }
     ],
     "overall": {
-      "executed": 8,
-      "P": 4,
-      "B": 4,
-      "P_classification_correct": 3,
-      "B_classification_correct": 4,
-      "P_full_task_success": 2,
-      "B_full_return_success": 4,
+      "executed": 20,
+      "P": 12,
+      "B": 8,
+      "P_classification_correct": 11,
+      "B_classification_correct": 8,
+      "P_full_task_success": 10,
+      "B_full_return_success": 5,
       "FP": 0,
       "FN": 1,
-      "balanced_task_success": 0.75,
-      "active_correct_B": 4,
+      "balanced_task_success": 0.7291666666666667,
+      "active_correct_B": 8,
       "B_budget_fallback": 0,
       "independent_protection": 0,
       "no_decision": 0
     },
     "scenes": {
       "S1": {
-        "executed": 2,
-        "P": 2,
+        "executed": 3,
+        "P": 3,
         "B": 0,
-        "P_classification_correct": 1,
+        "P_classification_correct": 2,
         "B_classification_correct": 0,
-        "P_full_task_success": 1,
+        "P_full_task_success": 2,
         "B_full_return_success": 0,
         "FP": 0,
         "FN": 1,
@@ -843,12 +2115,12 @@
         "no_decision": 0
       },
       "S2": {
-        "executed": 1,
-        "P": 1,
+        "executed": 2,
+        "P": 2,
         "B": 0,
-        "P_classification_correct": 1,
+        "P_classification_correct": 2,
         "B_classification_correct": 0,
-        "P_full_task_success": 1,
+        "P_full_task_success": 2,
         "B_full_return_success": 0,
         "FP": 0,
         "FN": 0,
@@ -859,76 +2131,76 @@
         "no_decision": 0
       },
       "S3": {
-        "executed": 1,
+        "executed": 2,
         "P": 0,
-        "B": 1,
+        "B": 2,
         "P_classification_correct": 0,
-        "B_classification_correct": 1,
+        "B_classification_correct": 2,
         "P_full_task_success": 0,
-        "B_full_return_success": 1,
+        "B_full_return_success": 2,
         "FP": 0,
         "FN": 0,
         "balanced_task_success": null,
-        "active_correct_B": 1,
+        "active_correct_B": 2,
         "B_budget_fallback": 0,
         "independent_protection": 0,
         "no_decision": 0
       },
       "S4": {
-        "executed": 1,
+        "executed": 2,
         "P": 0,
-        "B": 1,
+        "B": 2,
         "P_classification_correct": 0,
-        "B_classification_correct": 1,
+        "B_classification_correct": 2,
         "P_full_task_success": 0,
         "B_full_return_success": 1,
         "FP": 0,
         "FN": 0,
         "balanced_task_success": null,
-        "active_correct_B": 1,
+        "active_correct_B": 2,
         "B_budget_fallback": 0,
         "independent_protection": 0,
         "no_decision": 0
       },
       "S5": {
-        "executed": 1,
+        "executed": 2,
         "P": 0,
-        "B": 1,
+        "B": 2,
         "P_classification_correct": 0,
-        "B_classification_correct": 1,
+        "B_classification_correct": 2,
         "P_full_task_success": 0,
         "B_full_return_success": 1,
         "FP": 0,
         "FN": 0,
         "balanced_task_success": null,
-        "active_correct_B": 1,
+        "active_correct_B": 2,
         "B_budget_fallback": 0,
         "independent_protection": 0,
         "no_decision": 0
       },
       "S6": {
-        "executed": 1,
+        "executed": 2,
         "P": 0,
-        "B": 1,
+        "B": 2,
         "P_classification_correct": 0,
-        "B_classification_correct": 1,
+        "B_classification_correct": 2,
         "P_full_task_success": 0,
         "B_full_return_success": 1,
         "FP": 0,
         "FN": 0,
         "balanced_task_success": null,
-        "active_correct_B": 1,
+        "active_correct_B": 2,
         "B_budget_fallback": 0,
         "independent_protection": 0,
         "no_decision": 0
       },
       "S7": {
-        "executed": 1,
-        "P": 1,
+        "executed": 3,
+        "P": 3,
         "B": 0,
-        "P_classification_correct": 1,
+        "P_classification_correct": 3,
         "B_classification_correct": 0,
-        "P_full_task_success": 0,
+        "P_full_task_success": 2,
         "B_full_return_success": 0,
         "FP": 0,
         "FN": 0,
@@ -939,12 +2211,12 @@
         "no_decision": 0
       },
       "S8": {
-        "executed": 0,
-        "P": 0,
+        "executed": 2,
+        "P": 2,
         "B": 0,
-        "P_classification_correct": 0,
+        "P_classification_correct": 2,
         "B_classification_correct": 0,
-        "P_full_task_success": 0,
+        "P_full_task_success": 2,
         "B_full_return_success": 0,
         "FP": 0,
         "FN": 0,
@@ -955,12 +2227,12 @@
         "no_decision": 0
       },
       "S9": {
-        "executed": 0,
-        "P": 0,
+        "executed": 2,
+        "P": 2,
         "B": 0,
-        "P_classification_correct": 0,
+        "P_classification_correct": 2,
         "B_classification_correct": 0,
-        "P_full_task_success": 0,
+        "P_full_task_success": 2,
         "B_full_return_success": 0,
         "FP": 0,
         "FN": 0,
@@ -977,25 +2249,25 @@
     "uncertainty": {
       "interpretation": "Wilson 95% binomial intervals for these development episodes only; correlated physical families are not independent risk certification",
       "full_task_success_wilson95": [
-        0.40927543031016883,
-        0.9285207872478909
+        0.531299122381256,
+        0.8881382985923343
       ],
       "FP_wilson95": [
         0.0,
-        0.4898908364545973
+        0.32440756488388023
       ],
       "FN_wilson95": [
-        0.04558726080970055,
-        0.6993581574175981
+        0.014865094404917095,
+        0.35387991114111694
       ]
     }
   },
-  "prepared_revised_input_episodes": 105,
+  "prepared_revised_input_episodes": 136,
   "model": {
-    "training_dir": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/e051e058b222ce2e7d3e/training",
-    "cohort_sha256": "8a7f19ca2f94308907692300af068d01b3da8b443a08a33f28930a8962dc7537",
+    "training_dir": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/fits/67652247b31b2f307f67/training",
+    "cohort_sha256": "265efdcaa19168fd8e78909deec09bd26afe03942b02ef5c2012a957a056bb52",
     "seed": 50900,
-    "labeled_count": 81,
+    "labeled_count": 105,
     "input_revision": "R2M_PROPRIO_SENSOR_ASSUMPTIONS_V1"
   },
   "completed_fits": 5,
@@ -1010,6 +2282,17 @@
         "frames": 596,
         "duration_s": 59.6,
         "sha256": "452aab47880f7838d4cafb3a6752d540b8320a140cdb4f7a0707ebd0081e0904",
+        "actual_R2M_online_physics": true,
+        "presentation": "Replay of actual robot AND dynamic cloth, saved causal model predictions only; 10Hz source; no interpolation"
+      },
+      {
+        "scene": "S2",
+        "id": "expa_r5_validation_S2_R2_M_c486946eb66ee3af18c7",
+        "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/videos/S2_R2M_actual_c486946eb66ee3af18c7_captions3.mp4",
+        "proof": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/videos/S2_R2M_actual_c486946eb66ee3af18c7_captions3.json",
+        "frames": 542,
+        "duration_s": 54.2,
+        "sha256": "9a4edb0ac1968bd64cbf2b2b36b7a3d721cf7e1515ecf86088ac4cb986346700",
         "actual_R2M_online_physics": true,
         "presentation": "Replay of actual robot AND dynamic cloth, saved causal model predictions only; 10Hz source; no interpolation"
       },
@@ -1032,6 +2315,28 @@
         "frames": 471,
         "duration_s": 47.1,
         "sha256": "a6d7a6ee62726f802a8eae9b9e0d8b1d07dfa3a6c7733ae909b94e46d8e70016",
+        "actual_R2M_online_physics": true,
+        "presentation": "Replay of actual robot AND dynamic cloth, saved causal model predictions only; 10Hz source; no interpolation"
+      },
+      {
+        "scene": "S5",
+        "id": "expa_r5_validation_S5_R2_M_78571d66d131b82b159d",
+        "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/videos/S5_R2M_actual_78571d66d131b82b159d_captions3.mp4",
+        "proof": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/videos/S5_R2M_actual_78571d66d131b82b159d_captions3.json",
+        "frames": 471,
+        "duration_s": 47.1,
+        "sha256": "7702bb81ab4ed8fd8f0c42f584ec0b4d6d92ee599857bc698ca7af6c59d6abe3",
+        "actual_R2M_online_physics": true,
+        "presentation": "Replay of actual robot AND dynamic cloth, saved causal model predictions only; 10Hz source; no interpolation"
+      },
+      {
+        "scene": "S6",
+        "id": "expa_r5_validation_S6_R2_M_5a58944095804ee57821",
+        "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/videos/S6_R2M_actual_5a58944095804ee57821_captions3.mp4",
+        "proof": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/videos/S6_R2M_actual_5a58944095804ee57821_captions3.json",
+        "frames": 470,
+        "duration_s": 47.0,
+        "sha256": "50b93d349e534ceb5734e941cefb0a2fec798cf6c5e626b44f3c9118d7c4b80d",
         "actual_R2M_online_physics": true,
         "presentation": "Replay of actual robot AND dynamic cloth, saved causal model predictions only; 10Hz source; no interpolation"
       }

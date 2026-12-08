@@ -6,7 +6,7 @@ from collections import Counter
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(ROOT),str(ROOT/'scripts/round4070_g')]
-from run_sim5090_expa_r5 import D,R,BASE,read,write,catalog,done,queue,sha,cohort
+from run_sim5090_expa_r5 import D,R,BASE,SCENES,read,write,catalog,done,queue,sha,cohort
 
 
 def main():
@@ -21,6 +21,12 @@ def main():
     trained=read(Path(training['training_dir'])/'frozen_training_manifest.json')['cohort']['episodes']
     n_train=sum(e['split']=='train' for e in trained);n_val=sum(e['split']=='validation' for e in trained)
     current_tv=sum(e['split'] in ('train','validation') for e in es)
+    cal=[e for e in es if e['split']=='calibration']
+    cal_p=sum(e['label']==1 for e in cal);cal_b=sum(e['label']==0 for e in cal)
+    latest_checkpoint=next(x['checkpoint_sha256'] for x in fits if x['seed']==training['seed'])
+    from zoneinfo import ZoneInfo
+    from datetime import datetime
+    local_time=datetime.now(ZoneInfo('Asia/Hong_Kong')).strftime('%Y-%m-%d %H:%M:%S HKT')
     online=read(out/'ONLINE_ACTUAL_RESULTS.json');vid=read(out/'VIDEO_INDEX.json')
     qp=read(BASE/'ORDINARY_SKILLS_CHECKPOINT.json')
     service=subprocess.check_output(['systemctl','--user','show','sim5090-r2m-final.service','-p','ActiveState','-p','SubState','-p','MainPID'],text=True)
@@ -32,6 +38,44 @@ def main():
     epoch_rows='\n'.join(f'|{f["seed"]}|{f["best_epoch"]}|{f["best_validation_loss"]:.4f}|{f["actual_optimizer_updates"]}|{f["checkpoint_sha256"][:16]}|' for f in fits)
     online_rows='\n'.join(f'|{r["scene"]}|{r["decision"]}|{r["elapsed_decision_s"]:.3f}|{1000*r["actual_stop_latency_s"]:.0f}|{"通过+脱离+3m目标" if r["reference_label"]==1 and r["task_success"] else "完整撤回" if r["task_success"] else "失败，查原始记录"}|{r["native_steps"]}|' for r in online['rows'])
     scene_rows='\n'.join(f'|{s}|{v.get("train",0)}|{v.get("validation",0)}|{v.get("calibration",0)}|' for s,v in scene_counts.items())
+    online_scene_rows='\n'.join(
+        f'|{s}|{v["executed"]}|{v["P_classification_correct"]}/{v["P"]}|{v["P_full_task_success"]}/{v["P"]}|'
+        f'{v["B_classification_correct"]}/{v["B"]}|{v["B_full_return_success"]}/{v["B"]}|{v["FP"]}|{v["FN"]}|'
+        for s,v in online['scenes'].items())
+    by_checkpoint={}
+    for row in online['rows']:
+        sha0=row['checkpoint']['checkpoint_sha256'];by_checkpoint.setdefault(sha0,[]).append(row)
+    checkpoint_rows=[]
+    for checkpoint,rr in by_checkpoint.items():
+        pp=[x for x in rr if x['reference_label']==1];bb=[x for x in rr if x['reference_label']==0]
+        checkpoint_rows.append(f'|{checkpoint[:16]}|{len(rr)}|{sum(x["classification_correct"] for x in pp)}/{len(pp)}|'
+            f'{sum(x["task_success"] for x in pp)}/{len(pp)}|{sum(x["classification_correct"] for x in bb)}/{len(bb)}|'
+            f'{sum(x["task_success"] for x in bb)}/{len(bb)}|{sum(x["task_success"] for x in rr)}/{len(rr)}|')
+    checkpoint_rows='\n'.join(checkpoint_rows)
+    failure_rows=[]
+    for row in online['rows']:
+        if row['task_success']:continue
+        ret=row.get('return_audit') or {};reason=row.get('technical_error') or ret.get('reason') or 'classification_or_passage_failure'
+        if not row['classification_correct']:reason='CLASSIFICATION_FALSE_REJECT; '+reason
+        if ret.get('world_return_error_LR_m'):
+            lr='/'.join(f'{100*x:.1f}' for x in ret['world_return_error_LR_m'])
+            pelvis=ret.get('pelvis_xyz_range_m') or [0,0,0]
+            reason+=f'; hand return L/R {lr} cm, pelvis XY {100*pelvis[0]:.1f}/{100*pelvis[1]:.1f} cm'
+        failure_rows.append(f'|{row["scene"]}|{row["id"]}|{row["decision"]}|{reason}|')
+    failure_rows='\n'.join(failure_rows) or '|—|—|—|当前在线面板没有任务失败|'
+    dr_counts={s:Counter() for s,_,_ in SCENES}
+    for item in catalog():
+        p=Path(item['run'])/'r2m_final_dr_execution.json'
+        if not p.exists():continue
+        d=read(p)
+        if d.get('actual_steps',0)<=0:continue
+        s=dr_counts[item['scene_family']];s['attempted']+=1
+        frames=d.get('camera_transport',[])
+        delayed=any(f.get('simulation_age_s',0)>0 and not f.get('stale',True) for f in frames)
+        clean=bool(d.get('feedback_depth_uses_same_corrupted_exposure') and d.get('camera_delay_randomization_implemented')
+            and d.get('physics_task_clean') and d.get('probe_completed') and delayed)
+        s['verified_clean_delayed_probe']+=int(clean)
+    dr_rows='\n'.join(f'|{s}|{v["attempted"]}|{v["verified_clean_delayed_probe"]}|' for s,v in dr_counts.items())
     video_links='\n'.join(f'- [{v["scene"]} 新R2-M实际闭环]({v["path"]})：{v["duration_s"]:.1f}s，{v["frames"]}帧，SHA256 {v["sha256"]}。' for v in vid['videos'])
     current=dict(utc=queue.now(),research_complete=False,service=service,processes=actual_processes,
         physics_worker_pid=qp.get('worker_pid'),physics_task=qp.get('current_job'),queue_status=qp.get('status'),
@@ -46,25 +90,25 @@ def main():
     write(report/'ACTUAL_SNAPSHOT.json',current)
     text=f'''R2-M FINAL DEVELOPMENT 实际结果与续跑记录
 
-记录时间：{current['utc']}。Experiment A尚未完成；本次已恢复真实执行、完成重审和新版训练，并取得新的在线P通过及主动B完整回位证据。原FALCON、56场景、旧模型、失败缓存和原始200Hz记录均保留；没有PPO或新方法训练。
+记录时间：{local_time}（UTC {current['utc']}）。Experiment A尚未完成；本次已恢复真实执行、完成重审和新版训练，并取得新的在线P通过及主动B完整回位证据。原FALCON、56场景、旧模型、失败缓存和原始200Hz记录均保留；没有PPO或新方法训练。
 
 **导入、缓存及局部熔断**
 
 systemd原入口仅加入scripts目录，缺仓库根路径；另有5条审计需要pxr的Isaac原生动态库环境。新入口以实际FALCON解释器和queue.runtime_environment()重新exec，真实后台验证lift_curtain与pxr。新缓存键包含原始输入、审计源码及解释器/动态库路径，分别记录软件错误、文件不完整、物理无效及有效审核。旧错误缓存按原始字节SHA256备份，没有删除或将错误改写为B。
 
-38条重审结果：38条均具备完整原始记录和合法因果历史，恢复30P/8B，无物理重跑。逐条记录见[REAUDIT_38_ACTUAL.json](REAUDIT_38_ACTUAL.json)。当前总计{len(es)}条有效监督；另{unknown}条未知/无效参考仍保留在原证据库，不能计入P/B。新版派生输入已就绪{prepared}条，其余由滚动队列在下一轮自动导出；当前有效参考增量不伪装为已参与权重训练。
+38条重审结果：38条均具备完整原始记录和合法因果历史，恢复30P/8B，无物理重跑。逐条记录见[REAUDIT_38_ACTUAL.json](REAUDIT_38_ACTUAL.json)。当前总计{len(es)}条经过参考真值及合法因果历史审核的开发监督（{sum(e['label']==1 for e in es)}P/{sum(e['label']==0 for e in es)}B）；另{unknown}条未知/无效参考仍保留在原证据库，不能计入P/B。新版派生输入已就绪{prepared}条，当前模型权重使用的独立Train/Validation cohort为{n_train+n_val}条；两者不同，未将尚未训练的新标签计入模型成绩。
 
 |划分|有效|P|B|物理family|
 |---|---:|---:|---:|---:|
 '''+ '\n'.join(f'|{s}|{v["episodes"]}|{v["P"]}|{v["B"]}|{v["families"]}|' for s,v in per_split.items())+f'''
 
-共{sum(v['families'] for v in per_split.values())}个已登记物理family，family定义按既有协议。实际物理及匹配外层指纹审计未发现跨split；episode ID与新版观测文件SHA256无重复。匹配无墙/有墙外层不能跨split。新Test/Confirmation尚未开启。
+共{sum(v['families'] for v in per_split.values())}个已登记物理family，family定义按既有协议。实际物理及匹配外层指纹审计未发现跨split；episode ID与新版观测文件SHA256无重复。匹配无墙/有墙外层不能跨split。新Test/Confirmation尚未开启。当前cohort仍标记development_only、formal_eligible=false；不能把开发监督数量直接当成已完成正式独立验证。
 
 |场景ID|Train|Validation|Calibration|
 |---|---:|---:|---:|
 {scene_rows}
 
-局部熔断改为scene+初始化模式+方法+执行修订分别累计连续重复故障；TCN旧故障不再熔断REFERENCE或R2-M。S4/S5受控起点的OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN仍隔离，未取消保护；它不是已经解释清楚的精确穿透。本轮RGB-D分支已取得实际成功回位。S7历史仍有无可见平面、侧墙裕量和路段超时，保留原始证据，继续使用已有50s路段修订，未宣布PVC已修复。
+局部熔断改为scene+初始化模式+方法+执行修订分别累计连续重复故障；TCN旧故障不再熔断REFERENCE或R2-M。S4/S5受控起点的OUTER_ENVELOPE_INTERIOR_OVERLAP_UNKNOWN仍隔离，未取消保护；它不是已经解释清楚的精确穿透。本轮RGB-D分支已取得实际成功回位。S7历史仍有无可见平面、侧墙裕量和路段超时，保留原始证据，已有50s修订后在线通过，但新的PVC随机化参考仍会发生航向/侧墙/路段局部故障，尚未证明鲁棒修复。
 
 **输入及实际网络**
 
@@ -74,31 +118,31 @@ systemd原入口仅加入scripts目录，缺仓库根路径；另有5条审计�
 
 已真实施加：固定编码器偏置±0.001rad、AR噪声0.0003rad；速度AR0.004rad/s；代理增益0.98–1.02、偏置±0.05Nm、AR0.03Nm；IMU偏置/AR0.001rad/s；重力AR0.0003；相关时间常数0.1s；本体延迟0–10ms，50ms过期拒绝。全部是仿真假设，不是硬件标定。原始记录不改写，派生输入单独保存并与模型绑定。230/241通道实际改变；相同真实历史经在线适配器复算与导出逐位一致。
 
-五初始化均通过Train-only归一化重算、流式/离线一致、未来扰动、episode重置及有效前缀padding检查。最大流式logit误差2.87e-6量级，未来前缀误差0；六条真正在线运行逐一复算200Hz→241通道，与保存的在线输入逐位相同；同一checkpoint离线因果概率与实际在线概率最大误差1.20e-7，详见ACTUAL_ONLINE_REPLAY_PARITY.json。实际Kit内模型p95约0.66–0.73ms，此值不包含全部特征生成和物理控制耗时。异常、缺失、过期和时间跳步按技术错误停止，不能产生未经验证的PASS。
+首批五初始化已完成Train-only归一化重算、流式/离线一致、未来扰动、episode重置及有效前缀padding独立审计。该审计最大流式logit误差约2.87e-6，未来前缀误差0；首批六条真正在线运行逐一复算200Hz→241通道，与保存的在线输入逐位相同；同一checkpoint离线因果概率与实际在线概率最大误差1.20e-7，详见ACTUAL_ONLINE_REPLAY_PARITY.json。实际Kit内模型p95约0.66–0.73ms，此值不包含全部特征生成和物理控制耗时。异常、缺失、过期和时间跳步按技术错误停止，不能产生未经验证的PASS。
 
 **实际训练与校准**
 
-当前部署checkpoint仅{n_train}条Train参与梯度和归一化，{n_val}条Validation用于BCE评价及早停。新审核数据可以先增加而不立刻重训；后台恢复会复用已冻结权重及其校准，约24条Train/Validation实质增长后再训练五初始化。训练是既有架构/优化器：AdamW lr0.001、weight_decay0.01、clip5、最多60epoch、patience8，合法固定0.5s因果前缀及末有效帧BCE。每episode先平均，不把前缀当独立物理样本；当前P/B仍不平衡，需要继续扩充独立B家族。
+当前部署checkpoint仅{n_train}条Train参与梯度和归一化，{n_val}条Validation用于BCE评价及早停。当前已审核Train+Validation为{current_tv}条；距初期120目标还差{max(0,120-current_tv)}，距400目标还差{max(0,400-current_tv)}。新审核数据可以先增加而不立刻重训；后台恢复会复用已冻结权重及其校准，约24条Train/Validation实质增长后再训练五初始化。训练是既有架构/优化器：AdamW lr0.001、weight_decay0.01、clip5、最多60epoch、patience8，合法固定0.5s因果前缀及末有效帧BCE。每episode先平均，不把前缀当独立物理样本；当前P/B仍不平衡，需要继续扩充独立B家族。
 
 |seed|选定epoch|Validation BCE|实际优化步|checkpoint SHA前16位|
 |---|---:|---:|---:|---|
 {epoch_rows}
 
-共{sum(f['actual_optimizer_updates'] for f in fits)}次真实优化更新。学习曲线见[ACTUAL_TRAINING_CURVES.png](ACTUAL_TRAINING_CURVES.png)。当前固定部署seed50900，未根据在线测试更换seed。训练目录：{training['training_dir']}。训练cohort文件SHA256：{training['cohort_sha256']}。
+共{sum(f['actual_optimizer_updates'] for f in fits)}次真实优化更新。最新训练曲线见[R2M_TRAINING_CURVES_20261208.png](R2M_TRAINING_CURVES_20261208.png)；旧图保留。当前部署seed50900，checkpoint SHA256={latest_checkpoint}。训练目录：{training['training_dir']}。训练cohort文件SHA256：{training['cohort_sha256']}。
 
-Calibration真实使用23条17P/6B，阈值搜索已运行。当前规则为ADVANCE/HOLD下p_trav≤0.20连续3次20Hz满足，最早0.5s；只提前B，无提前P；完整有效探索后的终局PASS阈值0.5。观察到FP0/6B、FN0/17P，但样本少且阈值在该集合选择，不提供5%风险保证。每次权重更新后重新校准。终局提交不被后续概率覆盖，立即取消推进并连续撤回；几何B真值与回位是否成功分开记录。
+Calibration真实使用{len(cal)}条（{cal_p}P/{cal_b}B），最新权重已重新运行阈值搜索。当前规则为ADVANCE/HOLD下p_trav≤0.20连续3次20Hz满足，最早0.5s；只提前B，无提前P；完整有效探索后的终局PASS阈值0.5。观察到FP0/{cal_b}B、FN0/{cal_p}P，但样本少且阈值在该集合选择，不提供5%风险保证。每次权重更新后重新校准。终局提交不被后续概率覆盖，立即取消推进并连续撤回；几何B真值与回位是否成功分开记录。
 
 **新R2-M真实在线结果**
 
-以下均为新checkpoint真实接入PhysX的独立运行，参考标签来自相应独立参考episode；包括Validation开发配置和新的Train随机化配对，均未打开最终Test/Confirmation。每条split保存在实际快照中，不能作为最终未见确认。
+以下为两个R2-M checkpoint的真实PhysX开发运行，参考标签来自对应独立参考记录；19条Validation及1条Train随机化配对。最终Test/Confirmation未开启，合并分数不等于一个冻结checkpoint的未见评估。
 
 |场景|正式判断|判断用时s|判断至测得停止ms|实际结果|物理步|
 |---|---|---:|---:|---|---:|
 {online_rows}
 
-当前完整任务成功{sum(r['task_success'] for r in online['rows'])}/{len(online['rows'])}；P通过{online['overall']['P_full_task_success']}/{online['overall']['P']}，B回位{online['overall']['B_full_return_success']}/{online['overall']['B']}；FP{online['overall']['FP']}，FN{online['overall']['FN']}，主动B{online['overall']['active_correct_B']}，budget fallback {online['overall']['B_budget_fallback']}，独立物理保护{online['overall']['independent_protection']}。分母小且配置相关，不能据此宣布泛化或风险达标。逐项证据、Wilson95%区间和完整控制时刻见[实际快照](ACTUAL_SNAPSHOT.json)及{out/'ONLINE_ACTUAL_RESULTS.json'}。
+当前混合两个版本checkpoint的开发面板为{sum(r['task_success'] for r in online['rows'])}/{len(online['rows'])}完整任务成功，分类正确{sum(r['classification_correct'] for r in online['rows'])}/{len(online['rows'])}；P通过{online['overall']['P_full_task_success']}/{online['overall']['P']}，B回位{online['overall']['B_full_return_success']}/{online['overall']['B']}；FP{online['overall']['FP']}/{online['overall']['B']}，FN{online['overall']['FN']}/{online['overall']['P']}，主动B{online['overall']['active_correct_B']}，B条件budget fallback {online['overall']['B_budget_fallback']}，全体fallback {sum(r['source']=='BUDGET_FALLBACK_BLOCKED' for r in online['rows'])}，独立物理保护{online['overall']['independent_protection']}。总体结果只能作开发记录，不能当成一个冻结checkpoint或独立泛化估计。按checkpoint拆分如下：\n\n|Checkpoint SHA前16位|运行|P分类正确|P完整通过|B分类正确|B完整回位|完整任务|\n|---|---:|---:|---:|---:|---:|---:|\n{checkpoint_rows}\n\n按场景结果（每格为正确数/该类运行数）：\n\n|场景|运行|P分类|P完整通过|B分类|B完整回位|FP|FN|\n|---|---:|---:|---:|---:|---:|---:|---:|\n{online_scene_rows}\n\n未完成任务逐条为：\n\n|场景|任务|决定|执行结果|\n|---|---|---|---|\n{failure_rows}\n\n混合开发面板的完整任务成功率Wilson 95%区间为{100*online['uncertainty']['full_task_success_wilson95'][0]:.1f}%–{100*online['uncertainty']['full_task_success_wilson95'][1]:.1f}%；FP 0/{online['overall']['B']}的区间上界为{100*online['uncertainty']['FP_wilson95'][1]:.1f}%。这些是相关episode的描述，不是独立风险保证。逐项证据、Wilson95%区间和完整控制时刻见[实际快照](ACTUAL_SNAPSHOT.json)及{out/'ONLINE_ACTUAL_RESULTS.json'}。
 
-本次普通帘和重帘均有全身直接通过、完整脱离及帘后3m目标证据。裸墙和2/4/6cm墙均有主动B与完整回位。首批六条成功运行合计60,232个200Hz真实物理步；显存峰值约12,490MiB、RSS峰值7,960MiB，保护限制保持。S5停止延迟150ms明显高于其他B，已保留瞬态及回位记录，仍需新配置复验，不能凭一次成功宣布鲁棒。
+本轮在线面板累计{sum(r['native_steps'] for r in online['rows']):,}个200Hz物理步。普通帘、重帘、PVC、网状代理及滑轨均有完整通过任务；刚板及2/4/6cm墙均出现正确主动B判断，但最新checkpoint的2/4/6cm墙三次回位均不满足原回位验收（见失败表），不能将分类正确算作全任务成功。保护阈值未放宽；在线记录中独立物理保护触发为{online['overall']['independent_protection']}。
 
 真实前伸深度、速度、动作参考、tracking、PD命令代理、IMU和在线概率曲线保存在{out/'figures'}，*_mechanism_v2.png明确标出决策及决策后区间，不用未来响应解释先前决定。
 
@@ -106,7 +150,7 @@ Calibration真实使用23条17P/6B，阈值搜索已运行。当前规则为ADVA
 
 既有原生物理随机化继续：宽度1.22–1.58m、普通面密度约220–290g/m²、重帘320–390g/m²、实际网格/厚度/弯拉刚度/阻尼/摩擦/褶皱/脚踝下摆；无墙与隐藏墙共享外层。PVC为原有条片代理，网状为参数化代理，滑轨保留真实自由度；不能将代理称为真实材料标定。
 
-本轮新增机器人初始yaw/关节、0.99–1.01真实质量惯量、0/20ms控制延迟及相机小标定误差/局部深度缺失，已登记在新任务而不是修改旧任务。原生质量读回接口沿用已有实现。上述新增组合已在下述单一普通帘配置实际读回并运行；其余场景仍需物理验收，不能只凭配置宣称完成。
+本轮新增机器人初始yaw/关节、0.99–1.01真实质量惯量、0/20ms控制延迟及相机小标定误差/局部深度缺失，已登记在新任务而不是修改旧任务。原生质量读回接口沿用已有实现。这些组合已有九类分支的实际步进和部分原生读回，下表分别列出带延迟RGB-D的干净探测记录；仍不能宣称全部随机因子及分布范围已完整验证。
 
 视觉发现并修复深度旁路：导航原来重新读取未扰动原生深度；新版本与DINO/SAM/停靠使用同一已扰动曝光。新增0/1真实历史曝光的RGB-D延迟，保留原曝光时刻、匹配encoder自体排除，并使用合法IMU/足里程计将旧相机投影到当前机体；不延迟物理步、不使用真实根位姿补偿。10个已保存真实帧检查通过，见[CAMERA_TRANSPORT_REPLAY_CHECK.json](CAMERA_TRANSPORT_REPLAY_CHECK.json)。实际延迟、缺失及标定误差必须以新任务的r2m_final_dr_execution.json和RGB-D证据为准。
 
@@ -114,17 +158,17 @@ Calibration真实使用23条17P/6B，阈值搜索已运行。当前规则为ADVA
 
 后续V2真实复验已完成：17,292物理步、154个机载RGB-D帧，航向对齐成功，停稳实际合法yaw误差约3.18°，沿用既有就绪容差而未放宽；完整探测、收手、全身通过、脱离和帘后3m目标均通过，且无物理/技术错误。独立审核新增1条P参考，原失败仍保留。原生质量读回、控制延迟、曝光帧龄及保护状态见[DR_NATIVE_REPAIRED_ACTUAL.json](DR_NATIVE_REPAIRED_ACTUAL.json)。单配置通过仍不足以宣称九场景鲁棒DR完成。
 
-相同注册物理配置的新R2-M在线配对已完成16,220物理步，但出现真实误拒：合法有界探索结束1.815s时p_trav=0.2956，按冻结终局0.5阈值提交BUDGET_FALLBACK_BLOCKED，并在40ms后测得停止、完整撤回；无物理或技术保护错误。该次初始指端仍在名义布面前21.6/22.2cm，探索结束时仍在前14.2/17.2cm；独立参考相应为17.3/17.7cm及11.5/13.8cm。两次都被已有motor-response HOLD有限结束，未证明获得充分近场接触信息。因此，这是系统误拒与有效探测覆盖不足的开发失败，不能仅归因于网络。参考的后续完整通行只证明P真值，不证明探测阶段已有可区分信息。
+较早checkpoint的随机化普通帘运行完成16,220物理步并出现误拒：合法有界探索结束1.815s时p_trav=0.2956，按冻结终局0.5阈值提交BUDGET_FALLBACK_BLOCKED，并在40ms后测得停止、完整撤回；无物理或技术保护错误。该次初始指端仍在名义布面前21.6/22.2cm，探索结束时仍在前14.2/17.2cm；独立参考相应为17.3/17.7cm及11.5/13.8cm。两次都被已有motor-response HOLD有限结束，未证明获得充分近场接触信息。因此，这是系统误拒与有效探测覆盖不足的开发失败，不能仅归因于网络。该参考后来进入R2-M Train cohort，故此误拒只作为训练前的开发诊断，不作为当前checkpoint未见评估。参考的后续完整通行只证明P真值，不证明探测阶段已有可区分信息。
 
-不能把安全回位算作正确分类或P任务成功，也不能用独立参考的通过视频替代本次失败。该配置尚未参与当前权重训练；保留该开发错误，继续扩大多配置数据，不针对该条调阈值。参考与在线受Native非确定性影响，实际初态及探测历史不逐位相同；报告已保存两次实际状态，不能把它们当成完全相同物理轨迹。详见[DR_ONLINE_FALSE_REJECT_ACTUAL.json](DR_ONLINE_FALSE_REJECT_ACTUAL.json)。
+不能把安全回位算作正确分类或P任务成功，也不能用独立参考的通过视频替代本次失败。该条在线失败使用旧checkpoint；参考episode后来已进入最新Train cohort，因此不能作为当前checkpoint未见评估。保留该开发错误，不针对单条改阈值。参考与在线受Native非确定性影响，实际初态及探测历史不逐位相同；报告已保存两次实际状态，不能把它们当成完全相同物理轨迹。详见[DR_ONLINE_FALSE_REJECT_ACTUAL.json](DR_ONLINE_FALSE_REJECT_ACTUAL.json)。
 
-尚未完成全部九场景的随机化RGB-D闭环、完整视觉外观/延迟覆盖、PVC条片独立属性与全部原生读回，因此D条件为部分完成。九场景都有当前有效参考/监督覆盖；新版R2-M的S7已经运行但未完成全任务，S8/S9仍待运行。不得将六场景开发成功替代九场景独立测试。
+九个场景分支的Domain Randomization记录和带延迟RGB-D的干净探测次数如下。计数只表示至少完成一次该组合下的物理探测，不代表每种随机因子、每个场景家族或视觉外观组合均已验证：\n\n|场景|有实际步进的DR任务|完整干净探测且使用同一延迟/扰动深度|\n|---|---:|---:|\n{dr_rows}\n\n因此，九场景已各有至少一次实际DR/延迟RGB-D探测，但完整视觉外观、全部随机化因子及独立分布范围仍未覆盖；PVC条片属性和全原生读回也未完成。S8/S9已有在线P运行，仍须拓展其独立物理配置；不能把每类一条开发记录当作九类稳健性确认。
 
-PVC新增真实运行17,508物理步：分类为P且与独立参考一致，探测后完整收手，后续3m目标的反馈路段超时。终止时合法里程计目标误差约11.47cm（前向7.01cm、横向9.07cm），没有物理保护错误。旧参考选择分支保留了35s默认路段，没有继承已有50s PVC路段修订；已修复新R2-M任务的修订传递，保留旧失败，不把分类正确冒充通过。新50s任务仍需实际验收。详见PVC_ONLINE_EXECUTION_FAILURE.json。
+PVC首次新增在线运行17,508步时，分类为P但默认35s路段超时，合法里程计目标误差约11.47cm（前向7.01cm、横向9.07cm），无物理保护错误。修正既有50s路段预算传递后，第二条PVC开发运行完成16,532步，分类正确并通过路段、脱离和3m目标；第三条完整通过为17,264步。旧失败完整保留。网状代理和滑轨各有两条完整在线P通过。它们都是开发配置结果，不是独立confirmation。
 
 **视频**
 
-以下1920×1080、多视角视频仅回放本轮真正在线R2-M运行保存的机器人和动态布料，并读取当时保存概率；10Hz源采样保持真实速度、不补帧。RGB-D小窗显示其实际曝光时间，近场/受控场景可能只有较早的最后有效帧。旧视频及旧字幕版本保留。字幕校准状态以绑定协议和真实POLICY为准，原runtime的旧UN-CALIBRATED字面状态已版本化修正，不改原始trace。
+以下六段1920×1080、多视角视频均来自较早checkpoint cc198e4d37a8d318的真实在线运行；回放当时保存的机器人和动态布料，并读取当时保存概率；10Hz源采样保持真实速度、不补帧。RGB-D小窗显示其实际曝光时间，近场/受控场景可能只有较早的最后有效帧。旧视频及旧字幕版本保留。字幕校准状态以绑定协议和真实POLICY为准，原runtime的旧UN-CALIBRATED字面状态已版本化修正，不改原始trace。
 
 {video_links}
 
@@ -138,9 +182,9 @@ PVC新增真实运行17,508物理步：分类为P且与独立参考一致，探�
 
 已实现后续队列：优先新延迟RGB-D普通帘Native参考/在线配对；继续其余代表场景；按九场景Train/Validation/Calibration滚动扩充，每累计约24条新增Train/Validation再训练R2-M五初始化并重校准，不逐episode训练、不设固定32次调用限制。保留单Kit、资源/超时保护和按分支有限熔断。当前Train+Validation为{current_tv}，当前权重用其中{n_train+n_val}条，距120尚差{max(0,120-current_tv)}，距400尚差{max(0,400-current_tv)}；未知/失败不填充计数。Test/Confirmation保持关闭，尚无最终模型冻结或Experiment B启动。
 
-下一增长轮已有63个未执行配置的不可变注册：{growth}，Train 27 / Validation 18 / Calibration 18，覆盖全部九类，未开启Test/Confirmation。注册数量不计作完成数量。当前包含受控和RGB-D两种初始化，匹配外层不代表机器人初态逐位相同，需分层统计；最终独立运行统一要求RGB-D接近。
+不可变注册批次001、002各有63个配置，跨Train、Validation、Calibration且覆盖九场景；注册不等同物理运行。当前批次002仍在执行，当前任务及物理步心跳见[ACTUAL_SNAPSHOT.json](ACTUAL_SNAPSHOT.json)。其中包含受控和RGB-D初始化，匹配外层不代表机器人初态逐位相同，需分层统计；最终独立运行统一要求RGB-D接近。
 
-A导入审核与真实执行已恢复；B九场景新版在线待补；C完成81条开发数据的五初始化，规模化目标未达；D新随机化链路已有单配置物理验收，九类覆盖未完成；E小样本独立校准已完成；F真实P和提前B闭环已取得；G未见测试确认未开展；H结构、输入、历史及停止接口已审计；I已有关键视频/曲线，其他场景待补。Experiment A不宣称RESEARCH_COMPLETE。当前不需要人工签名或JSON审批，剩余是明确技术与实验工作。
+A导入审核、缓存修订及真实队列已恢复；B九场景都有开发在线记录，但独立家族和回位可靠性仍不足；C已完成两批五初始化R2-M训练，当前监督{len(es)}条、最新训练cohort{n_train+n_val}条，规模化目标未达；D九场景各有延迟RGB-D DR探测记录，完整视觉/物理随机化矩阵未完成；E Calibration为{len(cal)}条（{cal_p}P/{cal_b}B），阈值在其上选择但风险未认证；F已有真实P、早期B、误拒和执行回位失败证据；G未见Test/Confirmation未开展；H结构、输入、历史及停止接口已审计；I已有6段真实R2-M在线视频和机制曲线（视频绑定旧checkpoint，不冒充最新权重）。Experiment A不宣称RESEARCH_COMPLETE。当前不需要人工签名或JSON审批，剩余为真实数据、物理覆盖、执行可靠性及独立测试工作。
 
 续跑命令（自动避免重复协调器，保留原账本）：
 
