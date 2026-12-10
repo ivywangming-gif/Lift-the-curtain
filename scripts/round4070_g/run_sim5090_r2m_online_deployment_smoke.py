@@ -20,8 +20,8 @@ from run_sim5090_expa_r5 import D, V, BASE, catalog, done, immutable, queue, rea
 from run_sim5090_r2m_deployment_consistent import OUT as PHYSICS_OUT, REV as PHYSICS_REV, prepare  # noqa: E402
 from sim5090_r2m_final import sensor_spec  # noqa: E402
 
-REV = "R2M_DEPLOYMENT_CONSISTENT_ONLINE_SMOKE_V1"
-OUT = D / "r2m_final_v1" / "R2M_ONLINE_DEPLOYMENT_PATCH1_20261210"
+REV = "R2M_DEPLOYMENT_CONSISTENT_ONLINE_SMOKE_V4"
+OUT = D / "r2m_final_v1" / "R2M_ONLINE_DEPLOYMENT_PATCH2_V4_20261210"
 LATEST = D / "r2m_final_v1" / "LATEST_DEPLOYMENT.json"
 
 
@@ -78,6 +78,8 @@ def prepare_online(row):
     protocol = copy.deepcopy(base_protocol)
     protocol.update(
         core_protocol_data_version=REV,
+        r2m_execution_mode="A1-Passage",
+        goal_behind_visible_plane_m=3.0,
         deployment_consistent_online_v1=True,
         privileged_geometry_diagnostic_only=True,
         r2m_online_binding_revision=REV,
@@ -88,6 +90,10 @@ def prepare_online(row):
     )
     name = f"r2m_deploy_online_smoke_{row['scene']}_{queue.digest([row, REV])[:20]}"
     path = OUT / "protocols" / f"{name}.json"
+    # The visible-plane goal is carried by the immutable standing protocol and
+    # consumed by the navigation controller. Keep the queue job schema closed;
+    # do not add an unsupported worker option just to duplicate that value.
+    protocol["pass_forward_distance_m"] = float(job["cloth_stand_off_m"])+3.0
     immutable(path, protocol)
     job.update(id=name, standing_protocol=str(path))
     item.update(
@@ -144,7 +150,7 @@ def main():
         checkpoint("REGISTERING_R2M_ONLINE_SMOKE")
         source = read(PHYSICS_OUT / "PROGRESS.json")["completed"]
         selected = []
-        for scene in ("S1", "S6"):
+        for scene in ("S1", "S2", "S6"):
             entry = next(entry for entry in source if entry["item"]["scene_family"] == scene)
             selected.append(copy.deepcopy(entry["item"]["r5_design"]))
         immutable(OUT / "REGISTRATION.json", dict(

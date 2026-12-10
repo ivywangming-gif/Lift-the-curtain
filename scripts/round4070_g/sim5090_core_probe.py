@@ -17,6 +17,9 @@ def validate_core(a):
     try:validate_ordinary_arguments(a)
     finally:a.scene_config=original
     p=read(a.standing_protocol);asset=read(original);s=asset['scene_config'];g=s['geometry']
+    execution_mode=p.get('r2m_execution_mode')
+    if execution_mode not in (None,'A1-Probe','A1-Passage','A2-Autonomous'):
+        raise ValueError('UNKNOWN_R2M_EXECUTION_MODE')
     if p.get('core_protocol')!='CORE_V1' or not s.get('core_protocol_asset'):raise ValueError('CORE_PROTOCOL_ASSET_REQUIRED')
     if 'core_speed_diagnostic_tail_s'in p:
         if p.get('core_gate_revision')!='CORE_EVIDENCE_GATES_V2'or not 0<float(p['core_speed_diagnostic_tail_s'])<=2.:
@@ -125,8 +128,14 @@ class CoreProbeSkills(FeedbackPassageSkills):
         # A docked camera cannot see both aperture edges. For the explicitly
         # controlled center route, use its real local depth plane for heading
         # and the 3m target; do not invent clipped edges or lateral candidates.
-        if (self.visual_map is None and self.protocol.get('experiment_a_fast_mode')
-                and self.protocol.get('experiment_a_controlled_alignment')
+        controlled_visible_map = (
+            self.protocol.get('r2m_execution_mode') == 'A1-Passage'
+            and self.protocol.get('deployment_consistent_online_v1')
+            and self.args.ordinary_test == 'workflow'
+        )
+        legacy_visible_map = (self.protocol.get('experiment_a_fast_mode')
+                and self.protocol.get('experiment_a_controlled_alignment'))
+        if (self.visual_map is None and (controlled_visible_map or legacy_visible_map)
                 and self.phase=='settle' and self.protocol['passage_side']=='center'
                 and getattr(self,'frontal_observation',None) is not None
                 and np.linalg.norm(self.filtered_velocity)<.03):
@@ -336,7 +345,16 @@ class CoreProbeSkills(FeedbackPassageSkills):
                     if decision=='PASSABLE':self.set_feedback_target('pass')
                     elif decision=='BLOCKED':self.set_feedback_target('side')
                     else:self.abort('ONLINE_NO_VALID_DECISION_NO_NAVIGATION_LABEL')
+                elif p.get('r2m_execution_mode') == 'A1-Probe':
+                    self.motion_complete=True
+                    self.transition('complete','A1_PROBE_COMPLETE_VISIBLE_MAP_NOT_REQUIRED_FOR_NAVIGATION')
                 else:self.set_feedback_target('pass'if p['passage_side']=='center'else'side')
+            elif p.get('r2m_execution_mode') == 'A1-Probe':
+                # A1-Probe deliberately ends after physical probing and return.
+                # It does not claim passage and therefore has no navigation-map
+                # requirement. A1-Passage and A2 remain map-gated below.
+                self.motion_complete=True
+                self.transition('complete','A1_PROBE_COMPLETE_NO_PASSAGE_MAP_CLAIM')
             elif t-self.phase_entered>5:self.abort('CORE_NO_REAL_VISIBLE_PASSAGE_MAP')
             else:return self.stationary_command(self.initial_reference.cpu().numpy())
         if self.phase in ('normal_side_tap','normal_side_move','normal_pass_tap','normal_pass_advance','normal_brake'):
@@ -368,7 +386,7 @@ class CoreProbeSkills(FeedbackPassageSkills):
             self.core_online_stop_event=self.core_online.mark_control_command(t)
             self.core_cutoff_step=self.elapsed
             decision=self.core_online.committed['decision']
-            self.transition('retract','ONLINE_'+decision+'_COMMITTED_STOP_ADVANCE_NOW')
+            self.transition('retract','ONLINE_'+decision+'_STOP_ADVANCE_UNLOAD_AND_CONTINUOUS_RETRACT')
         err=(self.target[0,15:]-q[15:]).reshape(2,7).square().mean(-1).sqrt().cpu().numpy()
         load=(self.robot.data.applied_torque[0,self.to_official].abs()/self.elim)[15:].reshape(2,7).max(-1).values.cpu().numpy()
         if self.core_baseline is None:
@@ -442,7 +460,16 @@ class CoreProbeSkills(FeedbackPassageSkills):
                     self.core_online_stop_event=self.core_online.mark_control_command(t)
                 self.core_cutoff_step=self.elapsed;self.transition('retract','CORE_CONTINUOUS_SUPPORTED_RETURN')
         elif self.phase=='retract':
-            self.core_phase='RETRACT';self.core_progress=np.maximum(0.,self.core_progress-.02*self.governor_scale/duration)
+            self.core_phase='RETRACT'
+            # ADVANCE governor is based on legal FK/odometry velocity and may
+            # correctly pause forward reference accumulation. Reusing it for
+            # the reverse path could pin RETRACT at zero progress. The same
+            # bounded path parameter and stationary_command joint slew remain
+            # active, so reverse motion stays continuous and motor limits stay
+            # native.
+            retract_scale=1.0 if p.get('deployment_consistent_online_v1') else self.governor_scale
+            self.core_progress=np.maximum(0.,self.core_progress-.02*retract_scale/duration)
+            self.core_retract_scale=float(retract_scale)
             for h in range(2):desired[h*7:h*7+7]=self.path_reference(self.core_progress[h])[h*7:h*7+7]
             if np.max(self.core_progress)<=1e-6:self.transition('final_settle','CORE_REFERENCE_FULL_RETURN')
             elif t-self.phase_entered>45:self.abort('CORE_RETRACT_REFERENCE_TIMEOUT')
@@ -454,6 +481,14 @@ class CoreProbeSkills(FeedbackPassageSkills):
                     if self.core_online.committed is None:self.core_online.finish_budget(t)
                     if self.core_online.committed['decision'] not in ('PASSABLE','BLOCKED'):
                         self.abort('ONLINE_NO_VALID_DECISION_NO_NAVIGATION_LABEL')
+                    elif (self.core_online.committed['decision']=='BLOCKED'
+                          and p.get('r2m_execution_mode') in ('A1-Probe','A1-Passage','A2-Autonomous')):
+                        self.core_online_retract_complete_pending=True
+                        self.transition('complete','BLOCKED_RETRACTED_STAND_SETTLED_NO_BYPASS')
+                    elif (self.core_online.committed['decision']=='PASSABLE'
+                          and p.get('r2m_execution_mode')=='A1-Probe'):
+                        self.core_online_retract_complete_pending=True
+                        self.transition('complete','PASSABLE_PROBE_ONLY_NO_PASSAGE_CLAIM')
                     else:
                         self.core_online_retract_complete_pending=True
                         if p.get('experiment_a_fast_mode') and self.core_online.committed['decision']=='BLOCKED':

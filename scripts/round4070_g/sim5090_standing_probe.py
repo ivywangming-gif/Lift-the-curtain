@@ -154,11 +154,69 @@ class StandingProbeSkills(FoundationContactSkills):
             from sim5090_rgbd_self_mask import EncoderSelfMask
             self.self_mask=EncoderSelfMask(self.bank,ROOT/'outputs/round4070_comprehensive_traversability/sim5090_v2/native_calibration01/native_collision_library_5090.json')
         self.ready=True
+        self._write_cloth_initialization_audit(stage)
         write(self.args.run_root/'standing_contract.json',dict(protocol_sha256=sha(self.args.standing_protocol),test=self.args.standing_test,
             height=f'Original absolute command; initial {self.args.height if self.protocol.get("consistent_initial_height",False) else .75:.3f}m, target {self.args.height:.3f}m. No root-z override after recorded reset.',
             base='Standing probe has zero locomotion command and stand mode. Balance remains learned.',
             actual_independent_finger_dofs=False,tip_reference='Fixed native convex vertex, selected once from initial legal FK reference',
             hidden_geometry='Audit/unchanged safety only',no_traversability_model=True,no_PPO=True))
+
+    def _write_cloth_initialization_audit(self, stage):
+        if self.cloth is None:
+            return
+        audit = dict(schema='SIM5090_CLOTH_INITIALIZATION_AUDIT_V1',
+            source_scene=str(self.args.scene_config), physics_dt_s=float(self.dt),
+            solver_position_iterations=int(self.args.solver_position_iterations),
+            solver_velocity_iterations=int(self.args.solver_velocity_iterations),
+            scene_physics=self.asset.get('scene_config', {}).get('physics'),
+            wall=getattr(self.bundle, 'wall', None), constraints=getattr(self.bundle, 'constraints', None),
+            collision_offset_readback=[], capture_error=None,
+            scope='Read-only initialization and numerical validity evidence')
+        for prim in stage.Traverse():
+            if '/Bimanual/' not in str(prim.GetPath()):
+                continue
+            for attr in prim.GetAttributes():
+                if 'contactOffset' in attr.GetName() or 'restOffset' in attr.GetName():
+                    try:
+                        audit['collision_offset_readback'].append(dict(
+                            prim=str(prim.GetPath()), attribute=attr.GetName(), value=attr.Get()))
+                    except Exception:
+                        pass
+        try:
+            from physics_scene_builder import array
+            nodes = array(self.cloth.get_nodal_positions()[0])[0].copy()
+            velocities = array(self.cloth.get_nodal_velocities())[0].copy()
+            edges = np.asarray(self.bundle.edges, dtype=np.int64)
+            rest = np.asarray(self.rest)
+            edge_lengths = np.linalg.norm(rest[edges[:, 0]] - rest[edges[:, 1]], axis=1) if len(edges) else np.empty(0)
+            drift = np.asarray(self.bundle.constraint_drifts(nodes, rest), dtype=float)
+            ratios = (np.linalg.norm(nodes[edges[:, 0]] - nodes[edges[:, 1]], axis=1)
+                      / np.maximum(edge_lengths, 1.e-9)) if len(edges) else np.ones(1)
+            wall = getattr(self.bundle, 'wall', None)
+            if wall is None:
+                wall = getattr(self.bundle, 'evaluation_metadata', {}).get('wall')
+            wall_front = None
+            minimum_wall_gap = None
+            if wall:
+                center = wall.get('center_xyz', wall.get('center_xyz_m'))
+                size = wall.get('size_xyz', wall.get('size_xyz_m'))
+                if center is not None and size is not None:
+                    wall_front = float(center[0] - size[0] / 2)
+                    minimum_wall_gap = float(np.min(nodes[:, 0] - wall_front))
+            audit.update(node_count=int(len(nodes)), edge_count=int(len(edges)),
+                median_rest_edge_spacing_m=float(np.median(edge_lengths)) if len(edge_lengths) else None,
+                minimum_rest_edge_spacing_m=float(np.min(edge_lengths)) if len(edge_lengths) else None,
+                initial_max_node_speed_mps=float(np.linalg.norm(velocities, axis=1).max()),
+                initial_attachment_drift_m=drift.tolist(),
+                initial_max_neighbor_stretch=float(np.max(ratios)),
+                wall_front_x_m=wall_front, initial_minimum_cloth_to_wall_gap_m=minimum_wall_gap,
+                initial_geometry_finite=bool(np.isfinite(nodes).all() and np.isfinite(velocities).all()))
+            self.cloth_initial_window.append((0, nodes.copy(), velocities.copy()))
+            np.savez_compressed(self.args.run_root/'cloth_initial_state.npz',
+                positions=nodes, velocities=velocities, rest=rest, edges=edges)
+        except Exception as exc:
+            audit['capture_error'] = f'{type(exc).__name__}: {exc}'
+        write(self.args.run_root/'S4_CLOTH_INITIALIZATION_AUDIT.json', _finite_json(audit))
     def commands(self):
         if not self.ready:return super().commands()
         t=self.elapsed*self.dt
@@ -393,12 +451,20 @@ class StandingProbeSkills(FoundationContactSkills):
             world=d.body_link_pos_w[0,body]+offset
             if ((world[:,0]-self.plane).abs()<.15).any():
                 velocity=d.body_link_lin_vel_w[0,body]+self.torch.cross(d.body_link_ang_vel_w[0,body].expand_as(offset),offset,dim=-1)
-                from sim5090_ordinary_speed_policy import hand_speed_violation
-                if hand_speed_violation(self,world.cpu().numpy(),velocity.cpu().numpy()):
-                    self.physical_error='HAND_SURFACE_NEARFIELD_SPEED_LIMIT'
-                    self.failure_sample=dict(completed_physics_step=self.elapsed+1,reason=self.physical_error,hand=int(h),surface_velocity_mps=velocity.cpu().tolist())
+                world_np=world.cpu().numpy();velocity_np=velocity.cpu().numpy()
+                if not np.isfinite(world_np).all() or not np.isfinite(velocity_np).all():
+                    self.physical_error='NONFINITE_HAND_SURFACE_STATE'
+                    self.failure_sample=dict(completed_physics_step=self.elapsed+1,reason=self.physical_error,hand=int(h))
                     self.capture_surface_failure(self.physical_error,hand=h,surface_velocity=velocity)
                     return self.physical_error
+                from sim5090_ordinary_speed_policy import hand_speed_violation
+                if hand_speed_violation(self,world_np,velocity_np):
+                    self._record_hand_speed_gate(world_np, velocity_np, f'STANDING_PROBE_HAND_SURFACE_{h}')
+                    if not self.protocol.get('deployment_consistent_online_v1'):
+                        self.physical_error='HAND_SURFACE_NEARFIELD_SPEED_LIMIT'
+                        self.failure_sample=dict(completed_physics_step=self.elapsed+1,reason=self.physical_error,hand=int(h),surface_velocity_mps=velocity.cpu().tolist())
+                        self.capture_surface_failure(self.physical_error,hand=h,surface_velocity=velocity)
+                        return self.physical_error
         return None
     def capture_surface_failure(self,reason,hand=None,surface_velocity=None):
         from isaaclab.utils.math import quat_apply
@@ -475,6 +541,7 @@ class StandingProbeSkills(FoundationContactSkills):
         if self.cloth is not None:
             from sim5090_falcon_cloth_skills import ClothSkills
             ClothSkills.save_task(self)
+            self.persist_contact_diagnostics()
             # FoundationContact is reached through this class's explicit save
             # path. Preserve its read-only geometry diagnostics without making
             # them part of the ordinary physical-error result.
@@ -498,4 +565,6 @@ class StandingProbeSkills(FoundationContactSkills):
             board_contact_records=self.board_contacts,
             blocked_each=self.blocked_each.tolist(),budget_stop_each=self.budget_stop_each.tolist(),
             dock_events=self.dock_events,dock_decisions=self.dock_decisions,
+            hand_speed_diagnostic_events=self.hand_speed_diagnostic_events,
+            legacy_hand_speed_gate_control_effect='DIAGNOSTIC_ONLY' if self.protocol.get('deployment_consistent_online_v1') else 'LEGACY_HARD_STOP',
             root_z_modified_after_reset=False,no_PPO=True,no_traversability_model=True)))

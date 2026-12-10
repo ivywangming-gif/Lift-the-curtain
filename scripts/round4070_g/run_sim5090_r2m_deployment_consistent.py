@@ -23,9 +23,9 @@ from run_sim5090_expa_r5 import (  # noqa: E402
 )
 from sim5090_r2m_final import register_dr  # noqa: E402
 
-REV = "R2M_DEPLOYMENT_CONSISTENT_V1_PATCH1"
-OUT = D / "r2m_final_v1" / "R2M_DEPLOYMENT_CONSISTENT_PATCH1_20261210"
-REQUEST = Path("/home/ivy/.codex/attachments/f23f4ec0-b950-41cf-a550-397f0ef9cf55/Pasted text.txt")
+REV = "R2M_DEPLOYMENT_CONSISTENT_V1_PATCH2"
+OUT = D / "r2m_final_v1" / "R2M_DEPLOYMENT_CONSISTENT_PATCH2_20261210"
+REQUEST = Path("/home/ivy/.codex/attachments/50faf02f-b196-455a-896e-7e6769e8d800/Pasted text.txt")
 
 
 def checkpoint(status, **kwargs):
@@ -63,6 +63,7 @@ def prepare(row):
         protocol.pop(key, None)
     protocol.update(
         core_protocol_data_version=REV,
+        r2m_execution_mode="A1-Probe",
         deployment_consistent_online_v1=True,
         privileged_geometry_diagnostic_only=True,
         privileged_geometry_may_be_used_for=(
@@ -79,6 +80,8 @@ def prepare(row):
             "RGB-D/proprioception/action history only for online control; "
             "native geometry guard is append-only diagnostic"),
         r2m_response_envelope_revision="R2M_FREE_RESPONSE_ENVELOPE_V2",
+        hand_surface_speed_gate_revision="DIAGNOSTIC_ONLY_DEPLOYMENT_CONSISTENT_V1",
+        hand_surface_legacy_thresholds=dict(world_x_mps=.20, surface_norm_mps=.50),
         old_protocols_not_pooled=True,
     )
     name = f"r2m_deploy_consistent_{row['split']}_{row['scene']}_{queue.digest([row, REV])[:20]}"
@@ -164,6 +167,7 @@ def main():
             schema="SIM5090_R2M_DEPLOYMENT_CONSISTENT_REGISTRATION_V1",
             revision=REV,
             tasks=[dict(scene=r["scene"], split=r["split"], mode="controlled") for r in rows],
+            execution_mode="A1-Probe",
             online_privileged_geometry_disabled=True,
             native_physx_collision_retained=True,
             old_rgbd_queue_not_resumed=True,

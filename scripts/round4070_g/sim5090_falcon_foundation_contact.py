@@ -179,6 +179,10 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
         self.cloth_positions, self.cloth_steps = [], []
         self.physical_error = self.failure_sample = None
         self.privileged_geometry_events = []
+        self.hand_speed_diagnostic_events = []
+        self.cloth_speed_diagnostic_events = []
+        self.cloth_guard_component_rows = []
+        self.cloth_initial_window = []
         self.pass_records = []  # Cloth save only; no passage computation is run.
         self.board_contacts = []
         self.audit_nodes = None
@@ -414,6 +418,53 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
             self.physical_error = failure['status']
         return event
 
+    def _record_hand_speed_gate(self, points, velocities, source):
+        points = np.asarray(points, dtype=float)
+        velocities = np.asarray(velocities, dtype=float)
+        distance = np.abs(points[..., 0] - self.plane)
+        if distance.ndim > 1:
+            distance = distance.min(axis=-1)
+        event = dict(
+            completed_physics_step=self.elapsed + 1,
+            time_s=(self.elapsed + 1) * self.dt,
+            phase=getattr(self, 'phase', None), source=source,
+            nearfield_reference_plane_x_m=float(self.plane),
+            nearfield_distance_each_m=distance.tolist(),
+            max_abs_world_x_speed_mps=float(np.max(np.abs(velocities[..., 0]))),
+            max_surface_speed_mps=float(np.max(np.linalg.norm(velocities, axis=-1))),
+            legacy_thresholds=dict(world_x_mps=.20, surface_norm_mps=.50),
+            policy=self.protocol.get('hand_speed_policy', 'absolute_world_v1'),
+            deployment_diagnostic_only=bool(self.protocol.get('deployment_consistent_online_v1')),
+        )
+        self.hand_speed_diagnostic_events.append(event)
+        return event
+
+    def persist_contact_diagnostics(self):
+        if self.cloth_guard_component_rows:
+            write(self.args.run_root/'cloth_guard_components.json', _finite_json(dict(
+                schema='SIM5090_CLOTH_GUARD_COMPONENTS_V1',
+                thresholds=dict(node_speed_mps=5., neighbor_stretch=3., attachment_drift_m=.02),
+                control_effect='HARD_STOP_NONFINITE_ATTACHMENT_OR_STRETCH; NODE_SPEED_DIAGNOSTIC_ONLY_DEPLOYMENT_CONSISTENT',
+                node_speed_diagnostic_events=self.cloth_speed_diagnostic_events,
+                rows=self.cloth_guard_component_rows,
+                raw_mesh_window_path='cloth_initial_window.npz')))
+        if self.cloth_initial_window:
+            np.savez_compressed(self.args.run_root/'cloth_initial_window.npz',
+                step=np.asarray([x[0] for x in self.cloth_initial_window], dtype=np.int64),
+                positions=np.stack([x[1] for x in self.cloth_initial_window]),
+                velocities=np.stack([x[2] for x in self.cloth_initial_window]),
+                rest=np.asarray(self.rest), edges=np.asarray(self.bundle.edges))
+        if self.hand_speed_diagnostic_events:
+            write(self.args.run_root/'hand_speed_diagnostic_events.json', _finite_json(dict(
+                schema='SIM5090_HAND_SPEED_GATE_DIAGNOSTIC_V1',
+                control_effect='DIAGNOSTIC_ONLY' if self.protocol.get('deployment_consistent_online_v1') else 'LEGACY_HARD_STOP',
+                events=self.hand_speed_diagnostic_events)))
+        if self.cloth_speed_diagnostic_events:
+            write(self.args.run_root/'cloth_speed_diagnostic_events.json', _finite_json(dict(
+                schema='SIM5090_CLOTH_NODE_SPEED_DIAGNOSTIC_V1',
+                threshold_mps=5., control_effect='DIAGNOSTIC_ONLY',
+                events=self.cloth_speed_diagnostic_events)))
+
     def task_safety(self):
         """ClothSkills' native guards, excluding its passage geometry/reward."""
         if not self.contact_ready:
@@ -429,10 +480,36 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
             else:
                 drift = self.bundle.constraint_drifts(nodes, self.rest)
                 stretch = self.bundle.max_neighbor_stretch(nodes, self.rest)
+                node_speed = float(np.linalg.norm(velocity, axis=1).max())
+                edges = self.bundle.edges
+                edge_ratio = (np.linalg.norm(nodes[edges[:, 0]] - nodes[edges[:, 1]], axis=1)
+                              / np.maximum(np.linalg.norm(self.rest[edges[:, 0]] - self.rest[edges[:, 1]], axis=1), 1.e-9)) if len(edges) else np.ones(1)
+                self.cloth_guard_component_rows.append(dict(
+                    step=self.elapsed + 1, time_s=(self.elapsed + 1) * self.dt,
+                    phase=getattr(self, 'phase', None), max_node_speed_mps=node_speed,
+                    attachment_drift_m=np.asarray(drift, dtype=float).tolist(),
+                    max_neighbor_stretch=float(stretch), max_edge_ratio=float(np.max(edge_ratio)),
+                    speed_over_5mps=bool(node_speed > 5.),
+                    attachment_over_20mm=bool(max(drift) > .02),
+                    stretch_over_3=bool(stretch > 3.)))
+                if len(self.cloth_initial_window) < 41:
+                    self.cloth_initial_window.append((self.elapsed + 1, nodes.copy(), velocity.copy()))
                 if self.protocol.get('single_hand_nudge_v40') if hasattr(self,'protocol') else False:
                     from sim5090_cloth_step_diagnostics import record_cloth_guard
                     record_cloth_guard(self,nodes,velocity,drift,stretch)
-                if getattr(self,'protocol',{}).get('core_gate_revision')=='CORE_EVIDENCE_GATES_V2':
+                if getattr(self,'protocol',{}).get('deployment_consistent_online_v1'):
+                    if node_speed > 5.:
+                        self.cloth_speed_diagnostic_events.append(dict(
+                            completed_physics_step=self.elapsed + 1,
+                            time_s=(self.elapsed + 1) * self.dt,
+                            phase=getattr(self, 'phase', None),
+                            max_node_speed_mps=node_speed,
+                            attachment_drift_m=np.asarray(drift, dtype=float).tolist(),
+                            max_neighbor_stretch=float(stretch),
+                            control_effect='DIAGNOSTIC_ONLY'))
+                    if max(drift)>.02:self.physical_error='CLOTH_ATTACHMENT_DRIFT'
+                    elif stretch>3:self.physical_error='CLOTH_NEIGHBOR_STRETCH'
+                elif getattr(self,'protocol',{}).get('core_gate_revision')=='CORE_EVIDENCE_GATES_V2':
                     # Do not confuse a project node-speed alert with native
                     # solver validity. Structural/attachment/penetration and
                     # all robot guards remain hard stops; old protocols retain
@@ -452,9 +529,14 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
         hands = self.robot.data.body_link_pos_w[0, self.hands].cpu().numpy()
         speed = self.robot.data.body_link_lin_vel_w[0, self.hands].cpu().numpy()
         if np.any(np.abs(hands[:, 0] - self.plane) < .15):
-            from sim5090_ordinary_speed_policy import hand_speed_violation
-            if hand_speed_violation(self,hands,speed):
-                self.physical_error = 'HAND_NEARFIELD_SPEED_LIMIT'
+            if not np.isfinite(hands).all() or not np.isfinite(speed).all():
+                self.physical_error = 'NONFINITE_HAND_SURFACE_STATE'
+            else:
+                from sim5090_ordinary_speed_policy import hand_speed_violation
+                if hand_speed_violation(self,hands,speed):
+                    self._record_hand_speed_gate(hands, speed, 'FOUNDATION_CONTACT_HAND_LINK')
+                    if not self.protocol.get('deployment_consistent_online_v1'):
+                        self.physical_error = 'HAND_NEARFIELD_SPEED_LIMIT'
         if self.physical_error and self.failure_sample is None:
             self.failure_sample = dict(completed_physics_step=self.elapsed + 1, reason=self.physical_error,
                 plane_x_m=self.plane, hand_world_m=hands.tolist(), hand_velocity_mps=speed.tolist(),
@@ -540,6 +622,7 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
         FoundationSkills.flush_raw(self)
         if self.cloth is not None:
             ClothSkills.save_task(self)  # Retain actual cloth states, guard and failure sample.
+        self.persist_contact_diagnostics()
         if self.contact_rows:
             np.savez_compressed(self.args.run_root/'foundation_contact_trace.npz',
                 **{key: np.asarray([r[key] for r in self.contact_rows]) for key in self.contact_rows[0]})

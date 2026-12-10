@@ -127,7 +127,9 @@ class OrdinarySkills(StandingProbeSkills):
             geometric_truth='Initialization, unchanged safety and retrospective outcome audit only',
             controlled_initialization=self.args.ordinary_test in ('reach','pass'),
             hand_speed_policy=self.protocol.get('hand_speed_policy','absolute_world_v1'),
-            stationary_hand_speed_caps='absolute world X .20m/s, total .50m/s unchanged',
+            stationary_hand_speed_caps=('legacy world-X .20m/s and surface norm .50m/s are read-only diagnostics'
+                if self.protocol.get('deployment_consistent_online_v1') else
+                'absolute world X .20m/s, total .50m/s legacy hard stop'),
             native_joint_torque_contact_fall_guards_retained=True,
             no_traversability_model=True,no_supervised_labels=True,no_PPO=True))
 
@@ -401,7 +403,7 @@ class OrdinarySkills(StandingProbeSkills):
         write(self.args.run_root/'ordinary_commands.json',_finite_json(dict(rows=self.command_rows,events=self.dock_events)))
         if self.protocol.get('bounded_fresh_goal_recapture',False):
             write(self.args.run_root/'goal_freshness_events.json',_finite_json(dict(events=self.goal_freshness_events,wall_age_limit_s=.30,max_extra_capture_per_control_call=1,old_sensor_data_retimestamped=False)))
-        rows=self.standing_rows;result=dict(schema='SIM5090_ORDINARY_SKILL_RESULT_V1',test=self.args.ordinary_test,native_steps=self.elapsed,phase=self.phase,physical_error=self.physical_error,failures=self.failures,technical_error=self.test_error,no_PPO=True,no_traversability_model=True,full_body_passage_records=self.pass_records,pass_audit=self.pass_audit,acceptance={})
+        rows=self.standing_rows;result=dict(schema='SIM5090_ORDINARY_SKILL_RESULT_V1',test=self.args.ordinary_test,native_steps=self.elapsed,phase=self.phase,physical_error=self.physical_error,failures=self.failures,technical_error=self.test_error,no_PPO=True,no_traversability_model=True,full_body_passage_records=self.pass_records,pass_audit=self.pass_audit,acceptance={},hand_speed_diagnostic_events=self.hand_speed_diagnostic_events,legacy_hand_speed_gate_control_effect='DIAGNOSTIC_ONLY' if self.protocol.get('deployment_consistent_online_v1') else 'LEGACY_HARD_STOP')
         if rows:
             t=np.array([r['time_s'] for r in rows]);tip=np.array([r['tip'] for r in rows]);root=np.array([r['root'] for r in rows]);phase=np.array([r['phase'] for r in rows]);palm=np.array([r['palm'] for r in rows])
             initial=(t>=max(0,(self.motion_origin or 14)-1))&(t<(self.motion_origin or 14));final=phase=='final_settle';active=np.isin(phase,['extend','hold','retract','final_settle'])
