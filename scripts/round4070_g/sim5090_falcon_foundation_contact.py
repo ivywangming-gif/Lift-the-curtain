@@ -178,6 +178,7 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
         self.cloth = self.guard = None
         self.cloth_positions, self.cloth_steps = [], []
         self.physical_error = self.failure_sample = None
+        self.privileged_geometry_events = []
         self.pass_records = []  # Cloth save only; no passage computation is run.
         self.board_contacts = []
         self.audit_nodes = None
@@ -403,6 +404,16 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
         self.last_upper_reward = self.torch.zeros(1, device=self.device)
         return self.last_upper_reward  # No opening/through/progress reward, eval only.
 
+    def _record_privileged_geometry_failure(self, failure):
+        """Record geometry-only evidence without changing deployment control."""
+        event = dict(completed_physics_step=self.elapsed + 1,
+                     status=failure['status'], details=failure,
+                     control_effect='DIAGNOSTIC_ONLY' if self.protocol.get('deployment_consistent_online_v1') else 'LEGACY_HARD_STOP')
+        self.privileged_geometry_events.append(event)
+        if not self.protocol.get('deployment_consistent_online_v1'):
+            self.physical_error = failure['status']
+        return event
+
     def task_safety(self):
         """ClothSkills' native guards, excluding its passage geometry/reward."""
         if not self.contact_ready:
@@ -434,7 +445,7 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
                     self.robot.data.body_link_pos_w[0].cpu().numpy(),
                     self.robot.data.body_link_quat_w[0].cpu().numpy())
                 if failure:
-                    self.physical_error = failure['status']
+                    self._record_privileged_geometry_failure(failure)
             if (self.elapsed + 1) % self.record_stride == 0:
                 self.cloth_positions.append(nodes)
                 self.cloth_steps.append(self.elapsed + 1)
@@ -540,6 +551,9 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
             physical_error=self.physical_error, failure_sample=self.failure_sample,
             native_failures=self.failures, board_contact_records=self.board_contacts,
             guard=self.guard.report() if self.guard else None,
+            privileged_geometry_diagnostic_events=self.privileged_geometry_events,
+            privileged_geometry_control_disabled=bool(self.protocol.get('deployment_consistent_online_v1')),
+            deployment_consistency_revision=self.protocol.get('core_protocol_data_version'),
             minimum_native_ground_support_m=self.minimum_native_ground_support,
             native_contact_violations=self.contact_violations,
             independent_repeat_jobs_required=True, stage1_passed=False,

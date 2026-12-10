@@ -489,7 +489,8 @@ class CoreProbeSkills(FeedbackPassageSkills):
             stretch=float(np.max(np.linalg.norm(nodes[edge[:,0]]-nodes[edge[:,1]],axis=1)/np.maximum(np.linalg.norm(self.rest[edge[:,0]]-self.rest[edge[:,1]],axis=1),1e-9)))
             drift=self.bundle.constraint_drifts(nodes,self.rest)
             record_cloth_guard(self,nodes,velocity,drift,stretch)
-            if self.protocol.get('core_gate_revision')=='CORE_EVIDENCE_GATES_V2':
+            if (self.protocol.get('core_gate_revision')=='CORE_EVIDENCE_GATES_V2'
+                    and not self.protocol.get('deployment_consistent_online_v1')):
                 peak=float(np.linalg.norm(velocity,axis=1).max())
                 if peak>5 and not hasattr(self,'core_speed_alert_step'):
                     self.core_speed_alert_step=self.elapsed+1

@@ -475,6 +475,20 @@ class StandingProbeSkills(FoundationContactSkills):
         if self.cloth is not None:
             from sim5090_falcon_cloth_skills import ClothSkills
             ClothSkills.save_task(self)
+            # FoundationContact is reached through this class's explicit save
+            # path. Preserve its read-only geometry diagnostics without making
+            # them part of the ordinary physical-error result.
+            if getattr(self, 'privileged_geometry_events', None) is not None:
+                cloth_result = read(self.args.run_root/'cloth_skill_result.json')
+                cloth_result.update(
+                    privileged_geometry_diagnostic_events=self.privileged_geometry_events,
+                    privileged_geometry_control_disabled=bool(
+                        self.protocol.get('deployment_consistent_online_v1')),
+                    deployment_consistency_revision=self.protocol.get(
+                        'core_protocol_data_version'),
+                )
+                write(self.args.run_root/'cloth_skill_result.json',
+                      _finite_json(cloth_result))
         if self.standing_rows:
             np.savez_compressed(self.args.run_root/'standing_trace.npz',**{k:np.asarray([r[k] for r in self.standing_rows]) for k in self.standing_rows[0]})
         write(self.args.run_root/'standing_result.json',_finite_json(dict(test=self.args.standing_test,
