@@ -548,6 +548,25 @@ class StandingProbeSkills(FoundationContactSkills):
             hand_link_velocity=d.body_link_lin_vel_w[0,self.hands].cpu().numpy(),
             hand_link_angular_velocity=d.body_link_ang_vel_w[0,self.hands].cpu().numpy(),
             tilt=float(d.projected_gravity_b[0,:2].norm())))
+        if self.protocol.get('infrastructure_closure_diagnostics'):
+            if not hasattr(self,'closure_masses'):
+                self.closure_masses=self.robot.root_physx_view.get_masses()[0].to(self.device)
+            m=self.closure_masses
+            contacts=self.closure_foot_contact_ticks.pop(self.elapsed,{})
+            self.standing_rows[-1].update(
+                com_pos=((d.body_com_pos_w[0]*m[:,None]).sum(0)/m.sum()).cpu().numpy(),
+                com_vel=((d.body_com_vel_w[0,:,:3]*m[:,None]).sum(0)/m.sum()).cpu().numpy(),
+                foot_velocity=d.body_link_lin_vel_w[0,self.foot_indices].cpu().numpy(),
+                foot_ground_points=np.asarray([contacts.get(s,{}).get('points',0) for s in ('left','right')]),
+                foot_ground_impulse=np.asarray([contacts.get(s,{}).get('impulse',[0.,0.,0.]) for s in ('left','right')]),
+                foot_ground_separation=np.asarray([contacts.get(s,{}).get('minimum_separation_m',0.) for s in ('left','right')]))
+            if self.closure_foot_sensor is not None:
+                self.closure_foot_sensor.update(self.dt, force_recompute=True)
+                sensor=self.closure_foot_sensor.data
+                self.standing_rows[-1].update(
+                    foot_net_force_w=sensor.net_forces_w[0].cpu().numpy().copy(),
+                    foot_current_air_time=sensor.current_air_time[0].cpu().numpy().copy(),
+                    foot_current_contact_time=sensor.current_contact_time[0].cpu().numpy().copy())
     def step(self,action,training=False):
         self.current_policy_action=action.detach().clone()
         result=FoundationSkills.step(self,action,training=False);reward,done,bad,reasons=result

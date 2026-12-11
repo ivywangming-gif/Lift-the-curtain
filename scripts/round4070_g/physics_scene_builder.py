@@ -259,7 +259,7 @@ def create_scene(stage,spec,prim_root='/World/GScene'):
         use_legacy=t['kind'] in legacy_map and t['suspension']=='STATIC'
         topology,bottom=legacy_map[t['kind']] if use_legacy else ('A0_TOP_EDGE_ONLY','none')
         spacing=min(g['width_m']/(g['columns']-1),g['height_m']/(g['rows']-1));small=spacing<=.04
-        cfg=_legacy.CurtainConfig(width_m=g['width_m'],height_m=g['height_m'],columns=g['columns'],rows=g['rows'],support_z_m=g['bottom_z_m']+g['height_m'],density_kg_m3=p['density_kg_m3'],surface_thickness_m=p['thickness_m'],stretch_stiffness=p['stretch_stiffness'],shear_stiffness=p['shear_stiffness'],bend_stiffness=p['bend_stiffness'],damping=p['damping'],translation_m=(g['center_x_m'],g['center_y_m'],0.),yaw_rad=math.pi/2,structural_topology=topology,bottom_anchor_mode=bottom,attachment_overlap_offset_m=.005 if small else .01,bottom_anchor_size_m=.006 if small else .02)
+        cfg=_legacy.CurtainConfig(width_m=g['width_m'],height_m=g['height_m'],columns=g['columns'],rows=g['rows'],support_z_m=g['bottom_z_m']+g['height_m'],density_kg_m3=p['density_kg_m3'],surface_thickness_m=p['thickness_m'],stretch_stiffness=p['stretch_stiffness'],shear_stiffness=p['shear_stiffness'],bend_stiffness=p['bend_stiffness'],damping=p['damping'],translation_m=(g['center_x_m'],g['center_y_m'],0.),yaw_rad=math.pi/2,structural_topology=topology,bottom_anchor_mode=bottom,attachment_overlap_offset_m=float(p.get('attachment_overlap_offset_m',.005 if small else .01)),bottom_anchor_size_m=.006 if small else .02)
         mesh_path=f'{prim_root}/{sheet["name"]}/Sheet'
         info=_legacy.create_surface_sheet(stage,mesh_path,cfg,create_attachment=use_legacy)
         explicit_rest=p.get('surface_rest_offset_m')
@@ -273,6 +273,18 @@ def create_scene(stage,spec,prim_root='/World/GScene'):
             api=PhysxSchema.PhysxCollisionAPI.Apply(stage.GetPrimAtPath(mesh_path))
             api.CreateRestOffsetAttr(float(explicit_rest))
             api.CreateContactOffsetAttr(float(explicit_contact))
+        if 'physx_solver_position_iterations' in p:
+            from pxr import Sdf
+            iterations=int(p['physx_solver_position_iterations'])
+            if not 1<=iterations<=255:
+                raise ValueError('INVALID_PHYSX_DEFORMABLE_SOLVER_ITERATIONS')
+            body=stage.GetPrimAtPath(mesh_path)
+            # This beta schema is registered in PhysxSchemaAddition without a
+            # generated Python class in Isaac 5.1 (official demo uses ApplyAPI).
+            if not body.ApplyAPI('PhysxSurfaceDeformableBodyAPI'):
+                raise RuntimeError('SURFACE_DEFORMABLE_PHYSX_API_UNAVAILABLE')
+            body.CreateAttribute('physxDeformableBody:solverPositionIterationCount',
+                                 Sdf.ValueTypeNames.UInt).Set(iterations)
         points=np.asarray(info.rest_points);requested=fixed_indices(g,t);attachment_paths=list(info.attachment_paths);support_paths=[]
         def attachment_indices(path):
             ids=[]

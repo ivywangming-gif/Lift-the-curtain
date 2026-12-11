@@ -48,7 +48,9 @@ def validate_core(a):
     if g['kind']=='surface':
         areal=s['physics']['density_kg_m3']*s['physics']['thickness_m']
         engineering_proxy=bool(
-            execution_mode=='A1-Probe' and p.get('engineering_material_smoke') is True
+            (execution_mode=='A1-Probe' or
+             (execution_mode=='A1-Passage' and p.get('infrastructure_closure_diagnostics') is True))
+            and p.get('engineering_material_smoke') is True
             and p.get('formal_eligible') is False and asset.get('r5_material_proxy') is True
             and asset.get('core_material',{}).get('source_base_then_bounded_R5_physical_DR'))
         proxy=bool((p.get('experiment_a_fast_mode') and asset['scene_id'] in ('BI_E_PVC_INDEPENDENT_PROXY','BI_E_OPEN_MESH_PROXY') and (asset.get('core_material',{}).get('source_physics_preserved') or (p.get('expa_r5_revision')=='EXPA_R5_FINAL_V1' and asset.get('core_material',{}).get('source_base_then_bounded_R5_physical_DR'))))
@@ -462,7 +464,10 @@ class CoreProbeSkills(FeedbackPassageSkills):
                                  and t-self.core_block_events[0]['time_s']>=float(grace))
             if np.all(self.core_frozen|(self.core_progress>=1.)) or response_budget_end or t-self.motion_origin>=p.get('advance_budget_s',35.):
                 self.core_cutoff_step=self.elapsed
-                self.transition('hold','CORE_V4_FIRST_RESPONSE_BOUNDED_INFORMATION_END'if response_budget_end else'CORE_ADVANCE_BUDGET_OR_BOUNDED_PER_ARM_HOLD')
+                if p.get('closure_stop_revision')=='IMMEDIATE_RELEASE_NO_FIXED_HOLD_V1':
+                    self.transition('retract','LEGAL_RESPONSE_STOP_NO_ADDITIONAL_FIXED_LOAD_HOLD')
+                else:
+                    self.transition('hold','CORE_V4_FIRST_RESPONSE_BOUNDED_INFORMATION_END'if response_budget_end else'CORE_ADVANCE_BUDGET_OR_BOUNDED_PER_ARM_HOLD')
         elif self.phase=='hold':
             self.core_phase='HOLD'
             for h in range(2):desired[h*7:h*7+7]=self.path_reference(self.core_progress[h])[h*7:h*7+7]
@@ -479,15 +484,30 @@ class CoreProbeSkills(FeedbackPassageSkills):
             # bounded path parameter and stationary_command joint slew remain
             # active, so reverse motion stays continuous and motor limits stay
             # native.
-            retract_scale=1.0 if p.get('deployment_consistent_online_v1') else self.governor_scale
-            self.core_progress=np.maximum(0.,self.core_progress-.02*retract_scale/duration)
-            self.core_retract_scale=float(retract_scale)
-            for h in range(2):desired[h*7:h*7+7]=self.path_reference(self.core_progress[h])[h*7:h*7+7]
-            if np.max(self.core_progress)<=1e-6:self.transition('final_settle','CORE_REFERENCE_FULL_RETURN')
+            if p.get('closure_return_revision')=='MEASURED_ANCHOR_RETURN_V1':
+                desired,returned=self.closure_return_reference(q)
+            else:
+                retract_scale=1.0 if p.get('deployment_consistent_online_v1') else self.governor_scale
+                self.core_progress=np.maximum(0.,self.core_progress-.02*retract_scale/duration)
+                self.core_retract_scale=float(retract_scale)
+                for h in range(2):desired[h*7:h*7+7]=self.path_reference(self.core_progress[h])[h*7:h*7+7]
+                returned=np.max(self.core_progress)<=1e-6
+            if returned:self.transition('final_settle','CORE_REFERENCE_FULL_RETURN')
             elif t-self.phase_entered>45:self.abort('CORE_RETRACT_REFERENCE_TIMEOUT')
         elif self.phase=='final_settle':
             self.core_phase='RETRACT';desired=self.initial_reference.cpu().numpy()
-            if t-self.phase_entered>=p['final_settle_s']:
+            settled=t-self.phase_entered>=p['final_settle_s']
+            if p.get('closure_settle_revision')=='LEGAL_PROPRIO_STABILITY_V1':
+                gyro=float(self.robot.data.root_ang_vel_b[0].norm())
+                joint_speed=float(self.robot.data.joint_vel[0,self.to_official][15:].abs().max())
+                own_speed=float(np.linalg.norm(self.filtered_velocity))
+                hand_speed=float(np.linalg.norm(self.legal_tip_velocity,axis=1).max())
+                quiet=gyro<=.15 and joint_speed<=.30 and own_speed<=.05 and hand_speed<=.10
+                self.closure_stable_s=getattr(self,'closure_stable_s',0.)+.02 if quiet else 0.
+                settled=self.closure_stable_s>=1.
+                if not settled and t-self.phase_entered>=float(p.get('closure_stability_timeout_s',8.)):
+                    self.abort('LEGAL_PROPRIO_POST_RETRACT_STABILITY_TIMEOUT')
+            if settled:
                 self.motion_complete=True;self.core_probe_done=True
                 if self.core_online is not None:
                     if self.core_online.committed is None:self.core_online.finish_budget(t)
@@ -509,6 +529,45 @@ class CoreProbeSkills(FeedbackPassageSkills):
                 elif p['core_role']=='reference_pass':self.transition('core_map_prepare','CORE_REFERENCE_AFTER_FULL_PROBE_AND_RETURN')
                 else:self.transition('complete','CORE_STANDING_PROBE_RETURN_COMPLETE')
         return self.stationary_command(desired)
+
+    def closure_return_reference(self,q):
+        """Unload the measured PD error continuously, then return the arms.
+
+        Encoder state, quiet gravity bias and the executed policy residual are
+        available on the robot. No collision geometry enters this reference.
+        Both reference and motor targets keep their existing slew limits.
+        """
+        t=self.elapsed*self.dt
+        current=self.upper[0].cpu().numpy().copy()
+        if not hasattr(self,'closure_unload_anchor'):
+            residual=(.25*self.current_policy_action[0,15:]).clamp(
+                -self.args.upper_residual_bound,self.args.upper_residual_bound)
+            self.closure_unload_anchor=(q[15:]+self.core_quiet_bias-residual).detach().cpu().numpy()
+            self.closure_return_events=[dict(time_s=t,event='STOP_ADVANCE_MEASURED_UNLOAD',
+                actual_q=q[15:].detach().cpu().tolist(),upper_before=current.tolist(),
+                anchor=self.closure_unload_anchor.tolist(),
+                quiet_pd_bias=self.core_quiet_bias.detach().cpu().tolist(),
+                policy_residual=residual.detach().cpu().tolist())]
+        if not hasattr(self,'closure_return_start'):
+            if np.max(np.abs(current-self.closure_unload_anchor))>1.e-5:
+                return self.closure_unload_anchor,False
+            self.closure_return_start=current
+            self.closure_return_origin=t
+            goal=self.initial_reference.cpu().numpy()
+            # Quintic interpolation has maximum derivative 1.875. Preserve
+            # the existing joint reference rate and nominal Cartesian rate.
+            joint_time=1.875*np.max(np.abs(goal-current))/self.args.upper_target_rate
+            points=np.asarray([self._fk(current+(goal-current)*a) for a in np.linspace(0.,1.,33)])
+            arc=np.linalg.norm(np.diff(points,axis=0),axis=2).sum(0).max()
+            self.closure_return_duration=max(.02,joint_time,1.875*arc/.05)
+            self.closure_return_events.append(dict(time_s=t,event='UNLOADED_CONTINUOUS_RETURN',
+                duration_s=float(self.closure_return_duration),arm_arc_m=float(arc)))
+        x=float(np.clip((t-self.closure_return_origin)/self.closure_return_duration,0.,1.))
+        alpha=x*x*x*(10.+x*(-15.+6.*x))
+        goal=self.initial_reference.cpu().numpy()
+        desired=self.closure_return_start+(goal-self.closure_return_start)*alpha
+        self.core_progress[:]=1.-alpha
+        return desired,x>=1.
 
     def stationary_command(self,desired):
         self.upper+=(self.torch.as_tensor(np.asarray(desired),device=self.device)[None]-self.upper).clamp(-self.args.upper_target_rate*.02,self.args.upper_target_rate*.02)
@@ -593,6 +652,11 @@ class CoreProbeSkills(FeedbackPassageSkills):
 
     def save_task(self):
         super().save_task();self.flush_core();
+        if hasattr(self,'closure_return_events'):
+            write(self.args.run_root/'closure_return_events.json',dict(
+                revision=self.protocol['closure_return_revision'],
+                events=self.closure_return_events,geometry_feedback=False,
+                motor_limits_and_policy_unchanged=True))
         if self.protocol.get('expa_rail_mobility_diagnostic'):
             from sim5090_expa_rail_diagnostic import save
             save(self)

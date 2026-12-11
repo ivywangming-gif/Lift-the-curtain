@@ -1,0 +1,26 @@
+{
+  "generated_utc": "2026-12-11T09:33:29.855927+00:00",
+  "native_attempts": 28,
+  "actual_physics_runs": 27,
+  "explicit_physics_steps": 130164,
+  "preflight_dispositions": 1,
+  "native_zero_step_failures": 1,
+  "formal_labels_generated": 0,
+  "training_updates": 0,
+  "calibration_runs": 0,
+  "central_native_used": 1536,
+  "central_allocation": 1537,
+  "standalone_runs_accounted_separately": true,
+  "state": {
+    "status": "FINITE_QUEUE_ENDED",
+    "worker_pid": null,
+    "current_job": null,
+    "remaining_jobs": [],
+    "resources": {
+      "gpu_mib": 12438,
+      "rss_mib": 8031.40625,
+      "available_ram_mib": 24463.9296875,
+      "disk_gib": 610.0855102539062
+    }
+  }
+}

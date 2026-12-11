@@ -1,0 +1,4 @@
+attempt,classification,physics_steps,root_cause,disposition
+S8 initial passage registration,PREFLIGHT_ONLY,0,source hash changed after an intentional scene builder revision; no Native process started,Preserved as PREFLIGHT_FAILED; re-registered under a new immutable source revision and completed one later full-body passage
+MINIMAL_FINE49_PHYSX16,ZERO_STEP_STARTUP_FAILURE,0,installed Isaac 5.1 SDK has no generated Python PhysxSurfaceDeformableBodyAPI class,Corrected builder to use the SDK-supported prim.ApplyAPI string schema path; fixed rerun authored and read back PhysxSurfaceDeformableBodyAPI with position iterations 16
+immediate_release_12s first registration,PRE_NATIVE_IMMUTABLE_CONFLICT,0,closure runner source was omitted from the source revision digest,Updated digest to include the current runner source; fresh immutable task completed as S3_68ddf559459397c1

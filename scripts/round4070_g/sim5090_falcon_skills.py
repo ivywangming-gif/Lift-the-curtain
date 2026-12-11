@@ -86,9 +86,16 @@ class NativeSkills:
                 stiffness=float(JOINT_KP[i]), damping=float(JOINT_KD[i]))
                 for i, name in enumerate(OFFICIAL_POLICY_JOINT_ORDER)}))
         self.build_task(stage)
+        self.closure_foot_sensor = None
+        if getattr(self, 'protocol', {}).get('infrastructure_closure_foot_tensor'):
+            from isaaclab.sensors import ContactSensor, ContactSensorCfg
+            self.closure_foot_sensor = ContactSensor(ContactSensorCfg(
+                prim_path='/World/envs/env_.*/Robot/.*ankle_roll_link',
+                update_period=0., history_length=1, track_air_time=True))
         self.contact_count = 0
         self.minimum_contact_separation = 0.
         self.contact_violations = {}
+        self.closure_foot_contact_ticks = {}
         for prim in Usd.PrimRange(stage.GetPrimAtPath('/World/envs'), Usd.TraverseInstanceProxies()):
             if not prim.IsInstanceProxy() and (prim.HasAPI(UsdPhysics.RigidBodyAPI) or prim.HasAPI(UsdPhysics.ArticulationRootAPI)):
                 PhysxSchema.PhysxContactReportAPI.Apply(prim).CreateThresholdAttr(0.)
@@ -100,6 +107,15 @@ class NativeSkills:
                     self.contact_count += 1
                     separation=float(data[j].separation)
                     self.minimum_contact_separation=min(self.minimum_contact_separation,separation)
+                    if getattr(self,'protocol',{}).get('infrastructure_closure_diagnostics'):
+                        for side in ('left','right'):
+                            if any(side+'_ankle_roll_link' in actor for actor in actors) and any('/Ground' in actor for actor in actors):
+                                tick=self.closure_foot_contact_ticks.setdefault(getattr(self,'elapsed',0)+1,{})
+                                entry=tick.setdefault(side,dict(points=0,impulse=[0.,0.,0.],minimum_separation_m=0.))
+                                entry['points']+=1
+                                entry['minimum_separation_m']=min(entry['minimum_separation_m'],separation)
+                                if hasattr(data[j],'impulse'):
+                                    entry['impulse']=(np.asarray(entry['impulse'])+np.asarray(data[j].impulse)).tolist()
                     if separation < -.005:
                         for actor in actors:
                             match=re.search(r'/env_(\d+)/',actor)

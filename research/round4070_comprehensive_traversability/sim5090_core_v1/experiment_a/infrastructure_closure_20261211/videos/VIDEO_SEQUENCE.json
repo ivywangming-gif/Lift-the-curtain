@@ -1,0 +1,36 @@
+{
+  "schema": "EXPA_INFRASTRUCTURE_CLOSURE_NATIVE_REPLAY_SEQUENCE_V1",
+  "separate_native_episodes": true,
+  "segments": [
+    {
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_infrastructure_closure_v1_S6_fine_873df3e7af10d234",
+      "start_s": 14.0,
+      "end_s": 19.82,
+      "label": "S6 6cm wall; 49x65 mesh; PhysX API position iterations 16; probe, stop, retract"
+    },
+    {
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_infrastructure_closure_v1_S3_68ddf559459397c1",
+      "start_s": 14.0,
+      "end_s": 24.56,
+      "label": "S3 exposed rigid wall; immediate release; 12s maximum settle observation; stable completion"
+    },
+    {
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_infrastructure_closure_v1_S4_e421e220cc0131fd",
+      "start_s": 14.0,
+      "end_s": 19.0,
+      "label": "S4 hidden wall 2cm; immediate release; base-mesh comparison episode"
+    },
+    {
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_infrastructure_closure_v1_S4_fine_2c27e2b286314de9",
+      "start_s": 14.0,
+      "end_s": 20.5,
+      "label": "S4 hidden wall 2cm; refined mesh; PhysX API position iterations 16; immediate release"
+    },
+    {
+      "source": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/expa_infrastructure_closure_v1_S7_passage_18167227953aba26",
+      "start_s": 14.0,
+      "end_s": 58.7,
+      "label": "S7 PVC material proxy; actual full-body passage; single episode"
+    }
+  ]
+}

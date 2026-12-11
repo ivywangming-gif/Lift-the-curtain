@@ -26,6 +26,9 @@ PRE.add_argument("--probe-front-gap-m", type=float, default=.018)
 PRE.add_argument("--probe-speed-mps", type=float, default=.12)
 PRE.add_argument("--surface-rest-offset-m", type=float)
 PRE.add_argument("--surface-contact-offset-m", type=float)
+PRE.add_argument("--mesh-columns", type=int)
+PRE.add_argument("--mesh-rows", type=int)
+PRE.add_argument("--physx-solver-iterations", type=int)
 ARGS, _ = PRE.parse_known_args()
 
 from lift_curtain.experiments.stage_log import StageLogger  # noqa: E402
@@ -120,6 +123,16 @@ def main():
             raise ValueError("EXPLICIT_OFFSET_DIAGNOSTIC_RANGE")
         no_wall = normalized_scene(ARGS.no_wall_run, -1.5)
         wall6 = normalized_scene(ARGS.wall_run, 1.5, ARGS.wall_gap_m)
+        if (ARGS.mesh_columns is None) != (ARGS.mesh_rows is None):
+            raise ValueError('MESH_OVERRIDE_REQUIRES_ROWS_AND_COLUMNS')
+        if ARGS.mesh_columns is not None and not (3<=ARGS.mesh_columns<=97 and 3<=ARGS.mesh_rows<=129):
+            raise ValueError('MESH_OVERRIDE_OUTSIDE_DIAGNOSTIC_RANGE')
+        for spec in (no_wall,wall6):
+            if ARGS.mesh_columns is not None:
+                spec['geometry'].update(columns=ARGS.mesh_columns,rows=ARGS.mesh_rows)
+                spec['physics']['attachment_overlap_offset_m']=.01
+            if ARGS.physx_solver_iterations is not None:
+                spec['physics']['physx_solver_position_iterations']=ARGS.physx_solver_iterations
         for section in ("geometry", "physics", "topology", "sheets"):
             left = dict(no_wall.get(section, {}))
             right = dict(wall6.get(section, {}))
@@ -146,6 +159,9 @@ def main():
             probe_initial_front_gap_m=ARGS.probe_front_gap_m,
             explicit_surface_rest_offset_m=ARGS.surface_rest_offset_m,
             explicit_surface_contact_offset_m=ARGS.surface_contact_offset_m,
+            mesh_columns=no_wall['geometry']['columns'],mesh_rows=no_wall['geometry']['rows'],
+            physx_solver_iterations_requested=ARGS.physx_solver_iterations,
+            diagnostic_hypothesis='Hold material, dimensions, wall gap and probe impulse fixed; compare mesh/time-step response without robot or policy',
             physics_revision="ENGINEERING_OFFSET_SENSITIVITY_ONLY_NOT_SHARED_MODEL_CHANGE",
             no_artificial_contact_force=True, native_collision_enabled=True,
             native_queue_used_before=checkpoint.get("native_invocations_used"),
