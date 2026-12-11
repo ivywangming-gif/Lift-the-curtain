@@ -1,0 +1,3610 @@
+[
+  {
+    "episode": "r2m_expa_physical_modeling_infra_patch3_train_S5_GAP_037MM_7e4f5f36374d",
+    "audit": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_train_S5_GAP_037MM_7e4f5f36374d/S4_CLOTH_INITIALIZATION_AUDIT.json",
+    "audit_sha256": "44d51773497281baa1157463384a59723468bbad57f396b603fe5aed4cd99255",
+    "initialization": {
+      "schema": "SIM5090_CLOTH_INITIALIZATION_AUDIT_V2",
+      "source_scene": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/PHYSICAL_MODELING_INFRA_PATCH3_20261211/scene_configs/S5_GAP_037MM_c407c0e796d560a2.json",
+      "physics_dt_s": 0.005,
+      "solver_position_iterations": 32,
+      "solver_velocity_iterations": 8,
+      "scene_physics": {
+        "density_kg_m3": 109.53174433068601,
+        "thickness_m": 0.0020541990029913624,
+        "stretch_stiffness": 523.5257091640838,
+        "shear_stiffness": 250.0,
+        "bend_stiffness": 0.020292909020519865,
+        "damping": 0.05580362671571333,
+        "static_friction": 0.4484193241167502,
+        "dynamic_friction": 0.35873545929340017,
+        "hem_mass_kg": 0.0
+      },
+      "wall": null,
+      "constraints": [
+        {
+          "attachment_path": "/World/Bimanual/sheet_00/Sheet_Attachment",
+          "support_path": "/World/Bimanual/sheet_00/Sheet_Support",
+          "global_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "local_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "world_positions": [
+            [
+              0.72,
+              -0.6936328544162245,
+              2.02
+            ],
+            [
+              0.72,
+              -0.6358301165482058,
+              2.02
+            ],
+            [
+              0.72,
+              -0.578027378680187,
+              2.02
+            ],
+            [
+              0.72,
+              -0.5202246408121683,
+              2.02
+            ],
+            [
+              0.72,
+              -0.4624219029441497,
+              2.02
+            ],
+            [
+              0.72,
+              -0.4046191650761309,
+              2.02
+            ],
+            [
+              0.72,
+              -0.34681642720811223,
+              2.02
+            ],
+            [
+              0.72,
+              -0.2890136893400935,
+              2.02
+            ],
+            [
+              0.72,
+              -0.23121095147207485,
+              2.02
+            ],
+            [
+              0.72,
+              -0.17340821360405612,
+              2.02
+            ],
+            [
+              0.72,
+              -0.11560547573603738,
+              2.02
+            ],
+            [
+              0.72,
+              -0.05780273786801873,
+              2.02
+            ],
+            [
+              0.72,
+              0.0,
+              2.02
+            ],
+            [
+              0.72,
+              0.05780273786801866,
+              2.02
+            ],
+            [
+              0.72,
+              0.11560547573603747,
+              2.02
+            ],
+            [
+              0.72,
+              0.17340821360405612,
+              2.02
+            ],
+            [
+              0.72,
+              0.23121095147207477,
+              2.02
+            ],
+            [
+              0.72,
+              0.2890136893400936,
+              2.02
+            ],
+            [
+              0.72,
+              0.34681642720811223,
+              2.02
+            ],
+            [
+              0.72,
+              0.4046191650761309,
+              2.02
+            ],
+            [
+              0.72,
+              0.4624219029441497,
+              2.02
+            ],
+            [
+              0.72,
+              0.5202246408121683,
+              2.02
+            ],
+            [
+              0.72,
+              0.578027378680187,
+              2.02
+            ],
+            [
+              0.72,
+              0.6358301165482058,
+              2.02
+            ],
+            [
+              0.72,
+              0.6936328544162245,
+              2.02
+            ]
+          ],
+          "region": "top",
+          "mechanism": "WORLD_FIXED"
+        }
+      ],
+      "collision_offset_readback": [
+        {
+          "prim": "/World/Bimanual/RigidBarrier/geometry/mesh",
+          "attribute": "physxCollision:contactOffset",
+          "value": 0.004999999888241291
+        },
+        {
+          "prim": "/World/Bimanual/RigidBarrier/geometry/mesh",
+          "attribute": "physxCollision:restOffset",
+          "value": 0.0
+        }
+      ],
+      "capture_error": null,
+      "scope": "Read-only initialization and numerical validity evidence",
+      "node_count": 825,
+      "edge_count": 2360,
+      "median_rest_edge_spacing_m": 0.06237068027257919,
+      "minimum_rest_edge_spacing_m": 0.05407162755727768,
+      "initial_max_node_speed_mps": 3.817396879196167,
+      "initial_attachment_drift_m": [
+        0.0,
+        0.0
+      ],
+      "initial_max_neighbor_stretch": 1.0,
+      "cloth_initial_x_min_m": 0.7166395783424377,
+      "cloth_initial_x_max_m": 0.7233722805976868,
+      "wall_gap_contract": {
+        "direction": "+X",
+        "nominal_initial_cloth_plane_x_m": 0.72,
+        "requested_wall_gap_m": 0.037,
+        "builder_built_wall_gap_m": 0.03700000000000003,
+        "readback_wall_front_x_m": 0.7570000104606152,
+        "readback_wall_gap_m": 0.037000010460615185,
+        "initial_directional_surface_clearance_m": 0.03362772986292839,
+        "geometric_overrun_m": 0.0
+      },
+      "wall_geometry_readback": {
+        "prim_path": "/World/Bimanual/RigidBarrier",
+        "found": true,
+        "prim_type": "Xform",
+        "collision_enabled": null,
+        "stage_meters_per_unit": 1.0,
+        "world_bounds_stage_units": {
+          "min": [
+            0.7570000104606152,
+            -0.6936328732900421,
+            2.2351741790771484e-08
+          ],
+          "max": [
+            0.7970000095665455,
+            0.6936328732900421,
+            1.9999999776482582
+          ]
+        },
+        "world_bounds_m": {
+          "min": [
+            0.7570000104606152,
+            -0.6936328732900421,
+            2.2351741790771484e-08
+          ],
+          "max": [
+            0.7970000095665455,
+            0.6936328732900421,
+            1.9999999776482582
+          ]
+        },
+        "contact_rest_offset_attributes": [],
+        "effective_automatic_offsets_exposed": false
+      },
+      "wall_front_x_m": 0.7570000104606152,
+      "initial_minimum_cloth_to_wall_gap_m": 0.03362772986292839,
+      "legacy_wrong_direction_nodes_min_x_minus_wall_front_m": -0.040360450744628906,
+      "initial_geometry_finite": true
+    },
+    "material_readback": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_train_S5_GAP_037MM_7e4f5f36374d/core_native_material_readback.json",
+    "solver_readback": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_train_S5_GAP_037MM_7e4f5f36374d/solver_parameter_readback.json"
+  },
+  {
+    "episode": "r2m_expa_physical_modeling_infra_patch3_train_S7_31d53b7145363fd9bfa5_p000db6b4f120",
+    "audit": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_train_S7_31d53b7145363fd9bfa5_p000db6b4f120/S4_CLOTH_INITIALIZATION_AUDIT.json",
+    "audit_sha256": "14e1c3df83c12bcb785559f23415849b3d80e914731fc2fce29c084e6e7b5f6d",
+    "initialization": {
+      "schema": "SIM5090_CLOTH_INITIALIZATION_AUDIT_V2",
+      "source_scene": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/configs/S7_d36694280a963632.json",
+      "physics_dt_s": 0.005,
+      "solver_position_iterations": 32,
+      "solver_velocity_iterations": 8,
+      "scene_physics": {
+        "density_kg_m3": 219.06348866137202,
+        "thickness_m": 0.0020541990029913624,
+        "stretch_stiffness": 523.5257091640838,
+        "shear_stiffness": 250.0,
+        "bend_stiffness": 0.020292909020519865,
+        "damping": 0.05580362671571333,
+        "static_friction": 0.4484193241167502,
+        "dynamic_friction": 0.35873545929340017,
+        "hem_mass_kg": 0.0
+      },
+      "wall": null,
+      "constraints": [
+        {
+          "attachment_path": "/World/Bimanual/sheet_00/Sheet_Attachment",
+          "support_path": "/World/Bimanual/sheet_00/Sheet_Support",
+          "global_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "local_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "world_positions": [
+            [
+              0.72,
+              -0.6936328544162245,
+              2.02
+            ],
+            [
+              0.72,
+              -0.6580619388051361,
+              2.02
+            ],
+            [
+              0.72,
+              -0.6224910231940477,
+              2.02
+            ],
+            [
+              0.72,
+              -0.5869201075829592,
+              2.02
+            ],
+            [
+              0.72,
+              -0.5513491919718708,
+              2.02
+            ],
+            [
+              0.72,
+              -0.5157782763607823,
+              2.02
+            ],
+            [
+              0.72,
+              -0.4802073607496939,
+              2.02
+            ]
+          ],
+          "region": "top",
+          "mechanism": "WORLD_FIXED"
+        },
+        {
+          "attachment_path": "/World/Bimanual/sheet_01/Sheet_Attachment",
+          "support_path": "/World/Bimanual/sheet_01/Sheet_Support",
+          "global_vertex_indices": [
+            231,
+            232,
+            233,
+            234,
+            235,
+            236,
+            237
+          ],
+          "local_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "world_positions": [
+            [
+              0.72,
+              -0.45886481138304086,
+              2.02
+            ],
+            [
+              0.72,
+              -0.4232938957719524,
+              2.02
+            ],
+            [
+              0.72,
+              -0.387722980160864,
+              2.02
+            ],
+            [
+              0.72,
+              -0.35215206454977555,
+              2.02
+            ],
+            [
+              0.72,
+              -0.3165811489386871,
+              2.02
+            ],
+            [
+              0.72,
+              -0.28101023332759867,
+              2.02
+            ],
+            [
+              0.72,
+              -0.24543931771651023,
+              2.02
+            ]
+          ],
+          "region": "top",
+          "mechanism": "WORLD_FIXED"
+        },
+        {
+          "attachment_path": "/World/Bimanual/sheet_02/Sheet_Attachment",
+          "support_path": "/World/Bimanual/sheet_02/Sheet_Support",
+          "global_vertex_indices": [
+            462,
+            463,
+            464,
+            465,
+            466,
+            467,
+            468
+          ],
+          "local_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "world_positions": [
+            [
+              0.72,
+              -0.22409676834985714,
+              2.02
+            ],
+            [
+              0.72,
+              -0.1885258527387687,
+              2.02
+            ],
+            [
+              0.72,
+              -0.15295493712768027,
+              2.02
+            ],
+            [
+              0.72,
+              -0.11738402151659183,
+              2.02
+            ],
+            [
+              0.72,
+              -0.08181310590550339,
+              2.02
+            ],
+            [
+              0.72,
+              -0.04624219029441494,
+              2.02
+            ],
+            [
+              0.72,
+              -0.010671274683326515,
+              2.02
+            ]
+          ],
+          "region": "top",
+          "mechanism": "WORLD_FIXED"
+        },
+        {
+          "attachment_path": "/World/Bimanual/sheet_03/Sheet_Attachment",
+          "support_path": "/World/Bimanual/sheet_03/Sheet_Support",
+          "global_vertex_indices": [
+            693,
+            694,
+            695,
+            696,
+            697,
+            698,
+            699
+          ],
+          "local_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "world_positions": [
+            [
+              0.72,
+              0.010671274683326515,
+              2.02
+            ],
+            [
+              0.72,
+              0.04624219029441494,
+              2.02
+            ],
+            [
+              0.72,
+              0.08181310590550339,
+              2.02
+            ],
+            [
+              0.72,
+              0.11738402151659183,
+              2.02
+            ],
+            [
+              0.72,
+              0.15295493712768027,
+              2.02
+            ],
+            [
+              0.72,
+              0.1885258527387687,
+              2.02
+            ],
+            [
+              0.72,
+              0.22409676834985714,
+              2.02
+            ]
+          ],
+          "region": "top",
+          "mechanism": "WORLD_FIXED"
+        },
+        {
+          "attachment_path": "/World/Bimanual/sheet_04/Sheet_Attachment",
+          "support_path": "/World/Bimanual/sheet_04/Sheet_Support",
+          "global_vertex_indices": [
+            924,
+            925,
+            926,
+            927,
+            928,
+            929,
+            930
+          ],
+          "local_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "world_positions": [
+            [
+              0.72,
+              0.24543931771651023,
+              2.02
+            ],
+            [
+              0.72,
+              0.28101023332759867,
+              2.02
+            ],
+            [
+              0.72,
+              0.3165811489386871,
+              2.02
+            ],
+            [
+              0.72,
+              0.35215206454977555,
+              2.02
+            ],
+            [
+              0.72,
+              0.387722980160864,
+              2.02
+            ],
+            [
+              0.72,
+              0.4232938957719524,
+              2.02
+            ],
+            [
+              0.72,
+              0.45886481138304086,
+              2.02
+            ]
+          ],
+          "region": "top",
+          "mechanism": "WORLD_FIXED"
+        },
+        {
+          "attachment_path": "/World/Bimanual/sheet_05/Sheet_Attachment",
+          "support_path": "/World/Bimanual/sheet_05/Sheet_Support",
+          "global_vertex_indices": [
+            1155,
+            1156,
+            1157,
+            1158,
+            1159,
+            1160,
+            1161
+          ],
+          "local_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "world_positions": [
+            [
+              0.72,
+              0.4802073607496939,
+              2.02
+            ],
+            [
+              0.72,
+              0.5157782763607823,
+              2.02
+            ],
+            [
+              0.72,
+              0.5513491919718707,
+              2.02
+            ],
+            [
+              0.72,
+              0.5869201075829592,
+              2.02
+            ],
+            [
+              0.72,
+              0.6224910231940476,
+              2.02
+            ],
+            [
+              0.72,
+              0.6580619388051361,
+              2.02
+            ],
+            [
+              0.72,
+              0.6936328544162245,
+              2.02
+            ]
+          ],
+          "region": "top",
+          "mechanism": "WORLD_FIXED"
+        }
+      ],
+      "collision_offset_readback": [],
+      "capture_error": null,
+      "scope": "Read-only initialization and numerical validity evidence",
+      "node_count": 1386,
+      "edge_count": 3684,
+      "median_rest_edge_spacing_m": 0.06229627877473831,
+      "minimum_rest_edge_spacing_m": 0.030624249950051308,
+      "initial_max_node_speed_mps": 15.389275550842285,
+      "initial_attachment_drift_m": [
+        0.0,
+        0.0
+      ],
+      "initial_max_neighbor_stretch": 1.0,
+      "cloth_initial_x_min_m": 0.6439939737319946,
+      "cloth_initial_x_max_m": 0.7972986102104187,
+      "wall_gap_contract": {
+        "direction": "+X",
+        "nominal_initial_cloth_plane_x_m": 0.72,
+        "requested_wall_gap_m": null,
+        "builder_built_wall_gap_m": null,
+        "readback_wall_front_x_m": null,
+        "readback_wall_gap_m": null,
+        "initial_directional_surface_clearance_m": null,
+        "geometric_overrun_m": null
+      },
+      "wall_geometry_readback": null,
+      "wall_front_x_m": null,
+      "initial_minimum_cloth_to_wall_gap_m": null,
+      "legacy_wrong_direction_nodes_min_x_minus_wall_front_m": null,
+      "initial_geometry_finite": true
+    },
+    "material_readback": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_train_S7_31d53b7145363fd9bfa5_p000db6b4f120/core_native_material_readback.json",
+    "solver_readback": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_train_S7_31d53b7145363fd9bfa5_p000db6b4f120/solver_parameter_readback.json"
+  },
+  {
+    "episode": "r2m_expa_physical_modeling_infra_patch3_train_S8_368e98d56fccd531032e_p000db6b4f120",
+    "audit": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_train_S8_368e98d56fccd531032e_p000db6b4f120/S4_CLOTH_INITIALIZATION_AUDIT.json",
+    "audit_sha256": "72224d80b8e8af3ad1fd3f040ee35a7258405d262399400c4039974c9f9a0343",
+    "initialization": {
+      "schema": "SIM5090_CLOTH_INITIALIZATION_AUDIT_V2",
+      "source_scene": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/configs/S8_b1e0d48f3cae682b.json",
+      "physics_dt_s": 0.005,
+      "solver_position_iterations": 32,
+      "solver_velocity_iterations": 8,
+      "scene_physics": {
+        "density_kg_m3": 109.53174433068601,
+        "thickness_m": 0.0020541990029913624,
+        "stretch_stiffness": 523.5257091640838,
+        "shear_stiffness": 250.0,
+        "bend_stiffness": 0.020292909020519865,
+        "damping": 0.05580362671571333,
+        "static_friction": 0.4484193241167502,
+        "dynamic_friction": 0.35873545929340017,
+        "hem_mass_kg": 0.0
+      },
+      "wall": null,
+      "constraints": [
+        {
+          "attachment_path": "/World/Bimanual/sheet_00/Sheet_Attachment",
+          "support_path": "/World/Bimanual/sheet_00/Sheet_Support",
+          "global_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "local_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "world_positions": [
+            [
+              0.72,
+              -0.6936328544162245,
+              2.02
+            ],
+            [
+              0.72,
+              -0.6358301165482058,
+              2.02
+            ],
+            [
+              0.72,
+              -0.578027378680187,
+              2.02
+            ],
+            [
+              0.72,
+              -0.5202246408121683,
+              2.02
+            ],
+            [
+              0.72,
+              -0.4624219029441497,
+              2.02
+            ],
+            [
+              0.72,
+              -0.4046191650761309,
+              2.02
+            ],
+            [
+              0.72,
+              -0.34681642720811223,
+              2.02
+            ],
+            [
+              0.72,
+              -0.2890136893400935,
+              2.02
+            ],
+            [
+              0.72,
+              -0.23121095147207485,
+              2.02
+            ],
+            [
+              0.72,
+              -0.17340821360405612,
+              2.02
+            ],
+            [
+              0.72,
+              -0.11560547573603738,
+              2.02
+            ],
+            [
+              0.72,
+              -0.05780273786801873,
+              2.02
+            ],
+            [
+              0.72,
+              0.0,
+              2.02
+            ],
+            [
+              0.72,
+              0.05780273786801866,
+              2.02
+            ],
+            [
+              0.72,
+              0.11560547573603747,
+              2.02
+            ],
+            [
+              0.72,
+              0.17340821360405612,
+              2.02
+            ],
+            [
+              0.72,
+              0.23121095147207477,
+              2.02
+            ],
+            [
+              0.72,
+              0.2890136893400936,
+              2.02
+            ],
+            [
+              0.72,
+              0.34681642720811223,
+              2.02
+            ],
+            [
+              0.72,
+              0.4046191650761309,
+              2.02
+            ],
+            [
+              0.72,
+              0.4624219029441497,
+              2.02
+            ],
+            [
+              0.72,
+              0.5202246408121683,
+              2.02
+            ],
+            [
+              0.72,
+              0.578027378680187,
+              2.02
+            ],
+            [
+              0.72,
+              0.6358301165482058,
+              2.02
+            ],
+            [
+              0.72,
+              0.6936328544162245,
+              2.02
+            ]
+          ],
+          "region": "top",
+          "mechanism": "WORLD_FIXED"
+        }
+      ],
+      "collision_offset_readback": [],
+      "capture_error": null,
+      "scope": "Read-only initialization and numerical validity evidence",
+      "node_count": 825,
+      "edge_count": 2195,
+      "median_rest_edge_spacing_m": 0.06201479956507683,
+      "minimum_rest_edge_spacing_m": 0.051781319081783295,
+      "initial_max_node_speed_mps": 4.141604900360107,
+      "initial_attachment_drift_m": [
+        0.0,
+        0.0
+      ],
+      "initial_max_neighbor_stretch": 1.0,
+      "cloth_initial_x_min_m": 0.7171270847320557,
+      "cloth_initial_x_max_m": 0.7230151295661926,
+      "wall_gap_contract": {
+        "direction": "+X",
+        "nominal_initial_cloth_plane_x_m": 0.72,
+        "requested_wall_gap_m": null,
+        "builder_built_wall_gap_m": null,
+        "readback_wall_front_x_m": null,
+        "readback_wall_gap_m": null,
+        "initial_directional_surface_clearance_m": null,
+        "geometric_overrun_m": null
+      },
+      "wall_geometry_readback": null,
+      "wall_front_x_m": null,
+      "initial_minimum_cloth_to_wall_gap_m": null,
+      "legacy_wrong_direction_nodes_min_x_minus_wall_front_m": null,
+      "initial_geometry_finite": true
+    },
+    "material_readback": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_train_S8_368e98d56fccd531032e_p000db6b4f120/core_native_material_readback.json",
+    "solver_readback": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_train_S8_368e98d56fccd531032e_p000db6b4f120/solver_parameter_readback.json"
+  },
+  {
+    "episode": "r2m_expa_physical_modeling_infra_patch3_train_S9_6eb40d1465c16049fe1f_p2cb2369a8fe7",
+    "audit": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_train_S9_6eb40d1465c16049fe1f_p2cb2369a8fe7/S4_CLOTH_INITIALIZATION_AUDIT.json",
+    "audit_sha256": "97e4f7fd34f41f805780a29519a5d5a19c529f3e6a217bd01cbd4f438e05304b",
+    "initialization": {
+      "schema": "SIM5090_CLOTH_INITIALIZATION_AUDIT_V2",
+      "source_scene": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/configs/S9_3cd3ae64f21a8d47.json",
+      "physics_dt_s": 0.005,
+      "solver_position_iterations": 32,
+      "solver_velocity_iterations": 8,
+      "scene_physics": {
+        "density_kg_m3": 111.93148214791829,
+        "thickness_m": 0.0020541990029913624,
+        "stretch_stiffness": 523.5257091640838,
+        "shear_stiffness": 250.0,
+        "bend_stiffness": 0.020292909020519865,
+        "damping": 0.05580362671571333,
+        "static_friction": 0.4484193241167502,
+        "dynamic_friction": 0.35873545929340017,
+        "hem_mass_kg": 0.0
+      },
+      "wall": null,
+      "constraints": [
+        {
+          "attachment_path": "/World/Bimanual/sheet_00/Sheet_TopRail_Attachment",
+          "support_path": "/World/Bimanual/sheet_00/Sheet_TopRail",
+          "global_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "local_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "world_positions": [
+            [
+              0.72,
+              -0.6936328544162245,
+              2.02
+            ],
+            [
+              0.72,
+              -0.6358301165482058,
+              2.02
+            ],
+            [
+              0.72,
+              -0.578027378680187,
+              2.02
+            ],
+            [
+              0.72,
+              -0.5202246408121683,
+              2.02
+            ],
+            [
+              0.72,
+              -0.4624219029441497,
+              2.02
+            ],
+            [
+              0.72,
+              -0.4046191650761309,
+              2.02
+            ],
+            [
+              0.72,
+              -0.34681642720811223,
+              2.02
+            ],
+            [
+              0.72,
+              -0.2890136893400935,
+              2.02
+            ],
+            [
+              0.72,
+              -0.23121095147207485,
+              2.02
+            ],
+            [
+              0.72,
+              -0.17340821360405612,
+              2.02
+            ],
+            [
+              0.72,
+              -0.11560547573603738,
+              2.02
+            ],
+            [
+              0.72,
+              -0.05780273786801873,
+              2.02
+            ],
+            [
+              0.72,
+              0.0,
+              2.02
+            ],
+            [
+              0.72,
+              0.05780273786801866,
+              2.02
+            ],
+            [
+              0.72,
+              0.11560547573603747,
+              2.02
+            ],
+            [
+              0.72,
+              0.17340821360405612,
+              2.02
+            ],
+            [
+              0.72,
+              0.23121095147207477,
+              2.02
+            ],
+            [
+              0.72,
+              0.2890136893400936,
+              2.02
+            ],
+            [
+              0.72,
+              0.34681642720811223,
+              2.02
+            ],
+            [
+              0.72,
+              0.4046191650761309,
+              2.02
+            ],
+            [
+              0.72,
+              0.4624219029441497,
+              2.02
+            ],
+            [
+              0.72,
+              0.5202246408121683,
+              2.02
+            ],
+            [
+              0.72,
+              0.578027378680187,
+              2.02
+            ],
+            [
+              0.72,
+              0.6358301165482058,
+              2.02
+            ],
+            [
+              0.72,
+              0.6936328544162245,
+              2.02
+            ]
+          ],
+          "region": "top",
+          "mechanism": "PRISMATIC_RAIL",
+          "declared_mass_kg": 0.2
+        }
+      ],
+      "collision_offset_readback": [],
+      "capture_error": null,
+      "scope": "Read-only initialization and numerical validity evidence",
+      "node_count": 825,
+      "edge_count": 2360,
+      "median_rest_edge_spacing_m": 0.062345050275325775,
+      "minimum_rest_edge_spacing_m": 0.05401992052793503,
+      "initial_max_node_speed_mps": 3.814558744430542,
+      "initial_attachment_drift_m": [
+        0.0,
+        0.0
+      ],
+      "initial_max_neighbor_stretch": 1.0,
+      "cloth_initial_x_min_m": 0.7166715860366821,
+      "cloth_initial_x_max_m": 0.7233510613441467,
+      "wall_gap_contract": {
+        "direction": "+X",
+        "nominal_initial_cloth_plane_x_m": 0.72,
+        "requested_wall_gap_m": null,
+        "builder_built_wall_gap_m": null,
+        "readback_wall_front_x_m": null,
+        "readback_wall_gap_m": null,
+        "initial_directional_surface_clearance_m": null,
+        "geometric_overrun_m": null
+      },
+      "wall_geometry_readback": null,
+      "wall_front_x_m": null,
+      "initial_minimum_cloth_to_wall_gap_m": null,
+      "legacy_wrong_direction_nodes_min_x_minus_wall_front_m": null,
+      "initial_geometry_finite": true
+    },
+    "material_readback": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_train_S9_6eb40d1465c16049fe1f_p2cb2369a8fe7/core_native_material_readback.json",
+    "solver_readback": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_train_S9_6eb40d1465c16049fe1f_p2cb2369a8fe7/solver_parameter_readback.json"
+  },
+  {
+    "episode": "r2m_expa_physical_modeling_infra_patch3_S1_offsets_afc9e20ae0fb2dda",
+    "audit": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_S1_offsets_afc9e20ae0fb2dda/S4_CLOTH_INITIALIZATION_AUDIT.json",
+    "audit_sha256": "356cf4fe010dc9d7fdb4568c2fa6e52626916d13ec443cd7204e442800d957df",
+    "initialization": {
+      "schema": "SIM5090_CLOTH_INITIALIZATION_AUDIT_V2",
+      "source_scene": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/PHYSICAL_MODELING_INFRA_PATCH3_20261211/scene_configs/S1_EXPLICIT_SURFACE_OFFSETS_95b2b14d8b418386.json",
+      "physics_dt_s": 0.005,
+      "solver_position_iterations": 32,
+      "solver_velocity_iterations": 8,
+      "scene_physics": {
+        "density_kg_m3": 109.53174433068601,
+        "thickness_m": 0.0020541990029913624,
+        "stretch_stiffness": 523.5257091640838,
+        "shear_stiffness": 250.0,
+        "bend_stiffness": 0.020292909020519865,
+        "damping": 0.05580362671571333,
+        "static_friction": 0.4484193241167502,
+        "dynamic_friction": 0.35873545929340017,
+        "hem_mass_kg": 0.0,
+        "surface_rest_offset_m": 0.0010270995014956812,
+        "surface_contact_offset_m": 0.006027099501495681
+      },
+      "wall": null,
+      "constraints": [
+        {
+          "attachment_path": "/World/Bimanual/sheet_00/Sheet_Attachment",
+          "support_path": "/World/Bimanual/sheet_00/Sheet_Support",
+          "global_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "local_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "world_positions": [
+            [
+              0.72,
+              -0.6936328544162245,
+              2.02
+            ],
+            [
+              0.72,
+              -0.6358301165482058,
+              2.02
+            ],
+            [
+              0.72,
+              -0.578027378680187,
+              2.02
+            ],
+            [
+              0.72,
+              -0.5202246408121683,
+              2.02
+            ],
+            [
+              0.72,
+              -0.4624219029441497,
+              2.02
+            ],
+            [
+              0.72,
+              -0.4046191650761309,
+              2.02
+            ],
+            [
+              0.72,
+              -0.34681642720811223,
+              2.02
+            ],
+            [
+              0.72,
+              -0.2890136893400935,
+              2.02
+            ],
+            [
+              0.72,
+              -0.23121095147207485,
+              2.02
+            ],
+            [
+              0.72,
+              -0.17340821360405612,
+              2.02
+            ],
+            [
+              0.72,
+              -0.11560547573603738,
+              2.02
+            ],
+            [
+              0.72,
+              -0.05780273786801873,
+              2.02
+            ],
+            [
+              0.72,
+              0.0,
+              2.02
+            ],
+            [
+              0.72,
+              0.05780273786801866,
+              2.02
+            ],
+            [
+              0.72,
+              0.11560547573603747,
+              2.02
+            ],
+            [
+              0.72,
+              0.17340821360405612,
+              2.02
+            ],
+            [
+              0.72,
+              0.23121095147207477,
+              2.02
+            ],
+            [
+              0.72,
+              0.2890136893400936,
+              2.02
+            ],
+            [
+              0.72,
+              0.34681642720811223,
+              2.02
+            ],
+            [
+              0.72,
+              0.4046191650761309,
+              2.02
+            ],
+            [
+              0.72,
+              0.4624219029441497,
+              2.02
+            ],
+            [
+              0.72,
+              0.5202246408121683,
+              2.02
+            ],
+            [
+              0.72,
+              0.578027378680187,
+              2.02
+            ],
+            [
+              0.72,
+              0.6358301165482058,
+              2.02
+            ],
+            [
+              0.72,
+              0.6936328544162245,
+              2.02
+            ]
+          ],
+          "region": "top",
+          "mechanism": "WORLD_FIXED"
+        }
+      ],
+      "collision_offset_readback": [
+        {
+          "prim": "/World/Bimanual/sheet_00/Sheet",
+          "attribute": "physxCollision:contactOffset",
+          "value": 0.006027099676430225
+        },
+        {
+          "prim": "/World/Bimanual/sheet_00/Sheet",
+          "attribute": "physxCollision:restOffset",
+          "value": 0.0010270995553582907
+        }
+      ],
+      "capture_error": null,
+      "scope": "Read-only initialization and numerical validity evidence",
+      "node_count": 825,
+      "edge_count": 2360,
+      "median_rest_edge_spacing_m": 0.062214791774749756,
+      "minimum_rest_edge_spacing_m": 0.057468753308057785,
+      "initial_max_node_speed_mps": 0.35077592730522156,
+      "initial_attachment_drift_m": [
+        0.0,
+        0.0
+      ],
+      "initial_max_neighbor_stretch": 1.0,
+      "cloth_initial_x_min_m": 0.7179557681083679,
+      "cloth_initial_x_max_m": 0.7220451831817627,
+      "wall_gap_contract": {
+        "direction": "+X",
+        "nominal_initial_cloth_plane_x_m": 0.72,
+        "requested_wall_gap_m": null,
+        "builder_built_wall_gap_m": null,
+        "readback_wall_front_x_m": null,
+        "readback_wall_gap_m": null,
+        "initial_directional_surface_clearance_m": null,
+        "geometric_overrun_m": null
+      },
+      "wall_geometry_readback": null,
+      "wall_front_x_m": null,
+      "initial_minimum_cloth_to_wall_gap_m": null,
+      "legacy_wrong_direction_nodes_min_x_minus_wall_front_m": null,
+      "initial_geometry_finite": true
+    },
+    "material_readback": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_S1_offsets_afc9e20ae0fb2dda/core_native_material_readback.json",
+    "solver_readback": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_S1_offsets_afc9e20ae0fb2dda/solver_parameter_readback.json"
+  },
+  {
+    "episode": "r2m_expa_physical_modeling_infra_patch3_S6_offsets_3d88ca490addadc5",
+    "audit": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_S6_offsets_3d88ca490addadc5/S4_CLOTH_INITIALIZATION_AUDIT.json",
+    "audit_sha256": "5202b9126e2508c537a8e1d6dd9be327f957b95cfb83af915440fbf53660ea37",
+    "initialization": {
+      "schema": "SIM5090_CLOTH_INITIALIZATION_AUDIT_V2",
+      "source_scene": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/PHYSICAL_MODELING_INFRA_PATCH3_20261211/scene_configs/S6_EXPLICIT_SURFACE_OFFSETS_6e5c659f5a420445.json",
+      "physics_dt_s": 0.005,
+      "solver_position_iterations": 32,
+      "solver_velocity_iterations": 8,
+      "scene_physics": {
+        "density_kg_m3": 109.53174433068601,
+        "thickness_m": 0.0020541990029913624,
+        "stretch_stiffness": 523.5257091640838,
+        "shear_stiffness": 250.0,
+        "bend_stiffness": 0.020292909020519865,
+        "damping": 0.05580362671571333,
+        "static_friction": 0.4484193241167502,
+        "dynamic_friction": 0.35873545929340017,
+        "hem_mass_kg": 0.0,
+        "surface_rest_offset_m": 0.0010270995014956812,
+        "surface_contact_offset_m": 0.006027099501495681
+      },
+      "wall": {
+        "center_xyz": [
+          0.8,
+          0.0,
+          1.0
+        ],
+        "size_xyz": [
+          0.04,
+          1.387265708832449,
+          2.0
+        ],
+        "fixed": true,
+        "initial_gap_m": 0.06,
+        "wall_gap_m": 0.06,
+        "requested_wall_gap_m": 0.06,
+        "built_wall_gap_m": 0.06000000000000005,
+        "collider_front_x_m": 0.78,
+        "candidate_plane_x": 0.72,
+        "prim_path": "/World/Bimanual/RigidBarrier"
+      },
+      "constraints": [
+        {
+          "attachment_path": "/World/Bimanual/sheet_00/Sheet_Attachment",
+          "support_path": "/World/Bimanual/sheet_00/Sheet_Support",
+          "global_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "local_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "world_positions": [
+            [
+              0.72,
+              -0.6936328544162245,
+              2.02
+            ],
+            [
+              0.72,
+              -0.6358301165482058,
+              2.02
+            ],
+            [
+              0.72,
+              -0.578027378680187,
+              2.02
+            ],
+            [
+              0.72,
+              -0.5202246408121683,
+              2.02
+            ],
+            [
+              0.72,
+              -0.4624219029441497,
+              2.02
+            ],
+            [
+              0.72,
+              -0.4046191650761309,
+              2.02
+            ],
+            [
+              0.72,
+              -0.34681642720811223,
+              2.02
+            ],
+            [
+              0.72,
+              -0.2890136893400935,
+              2.02
+            ],
+            [
+              0.72,
+              -0.23121095147207485,
+              2.02
+            ],
+            [
+              0.72,
+              -0.17340821360405612,
+              2.02
+            ],
+            [
+              0.72,
+              -0.11560547573603738,
+              2.02
+            ],
+            [
+              0.72,
+              -0.05780273786801873,
+              2.02
+            ],
+            [
+              0.72,
+              0.0,
+              2.02
+            ],
+            [
+              0.72,
+              0.05780273786801866,
+              2.02
+            ],
+            [
+              0.72,
+              0.11560547573603747,
+              2.02
+            ],
+            [
+              0.72,
+              0.17340821360405612,
+              2.02
+            ],
+            [
+              0.72,
+              0.23121095147207477,
+              2.02
+            ],
+            [
+              0.72,
+              0.2890136893400936,
+              2.02
+            ],
+            [
+              0.72,
+              0.34681642720811223,
+              2.02
+            ],
+            [
+              0.72,
+              0.4046191650761309,
+              2.02
+            ],
+            [
+              0.72,
+              0.4624219029441497,
+              2.02
+            ],
+            [
+              0.72,
+              0.5202246408121683,
+              2.02
+            ],
+            [
+              0.72,
+              0.578027378680187,
+              2.02
+            ],
+            [
+              0.72,
+              0.6358301165482058,
+              2.02
+            ],
+            [
+              0.72,
+              0.6936328544162245,
+              2.02
+            ]
+          ],
+          "region": "top",
+          "mechanism": "WORLD_FIXED"
+        }
+      ],
+      "collision_offset_readback": [
+        {
+          "prim": "/World/Bimanual/sheet_00/Sheet",
+          "attribute": "physxCollision:contactOffset",
+          "value": 0.006027099676430225
+        },
+        {
+          "prim": "/World/Bimanual/sheet_00/Sheet",
+          "attribute": "physxCollision:restOffset",
+          "value": 0.0010270995553582907
+        },
+        {
+          "prim": "/World/Bimanual/RigidBarrier/geometry/mesh",
+          "attribute": "physxCollision:contactOffset",
+          "value": 0.004999999888241291
+        },
+        {
+          "prim": "/World/Bimanual/RigidBarrier/geometry/mesh",
+          "attribute": "physxCollision:restOffset",
+          "value": 0.0
+        }
+      ],
+      "capture_error": null,
+      "scope": "Read-only initialization and numerical validity evidence",
+      "node_count": 825,
+      "edge_count": 2360,
+      "median_rest_edge_spacing_m": 0.062214791774749756,
+      "minimum_rest_edge_spacing_m": 0.057468753308057785,
+      "initial_max_node_speed_mps": 0.35077592730522156,
+      "initial_attachment_drift_m": [
+        0.0,
+        0.0
+      ],
+      "initial_max_neighbor_stretch": 1.0,
+      "cloth_initial_x_min_m": 0.7179557681083679,
+      "cloth_initial_x_max_m": 0.7220451831817627,
+      "wall_gap_contract": {
+        "direction": "+X",
+        "nominal_initial_cloth_plane_x_m": 0.72,
+        "requested_wall_gap_m": 0.06,
+        "builder_built_wall_gap_m": 0.06000000000000005,
+        "readback_wall_front_x_m": 0.7800000123679638,
+        "readback_wall_gap_m": 0.06000001236796382,
+        "initial_directional_surface_clearance_m": 0.057954829186201096,
+        "geometric_overrun_m": 0.0
+      },
+      "wall_geometry_readback": {
+        "prim_path": "/World/Bimanual/RigidBarrier",
+        "found": true,
+        "prim_type": "Xform",
+        "collision_enabled": true,
+        "collision_prims": [
+          {
+            "prim_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+            "collision_enabled": true,
+            "collision_enabled_authored": false
+          }
+        ],
+        "stage_meters_per_unit": 1.0,
+        "world_bounds_stage_units": {
+          "min": [
+            0.7800000123679638,
+            -0.6936328732900421,
+            2.2351741790771484e-08
+          ],
+          "max": [
+            0.8200000114738941,
+            0.6936328732900421,
+            1.9999999776482582
+          ]
+        },
+        "world_bounds_m": {
+          "min": [
+            0.7800000123679638,
+            -0.6936328732900421,
+            2.2351741790771484e-08
+          ],
+          "max": [
+            0.8200000114738941,
+            0.6936328732900421,
+            1.9999999776482582
+          ]
+        },
+        "contact_rest_offset_attributes": [
+          {
+            "prim_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+            "name": "physxCollision:contactOffset",
+            "value": 0.004999999888241291,
+            "authored": true
+          },
+          {
+            "prim_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+            "name": "physxCollision:restOffset",
+            "value": 0.0,
+            "authored": true
+          }
+        ],
+        "effective_automatic_offsets_exposed": false
+      },
+      "wall_front_x_m": 0.7800000123679638,
+      "initial_minimum_cloth_to_wall_gap_m": 0.057954829186201096,
+      "legacy_wrong_direction_nodes_min_x_minus_wall_front_m": -0.06204426288604736,
+      "initial_geometry_finite": true
+    },
+    "material_readback": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_S6_offsets_3d88ca490addadc5/core_native_material_readback.json",
+    "solver_readback": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_S6_offsets_3d88ca490addadc5/solver_parameter_readback.json"
+  },
+  {
+    "episode": "r2m_expa_physical_modeling_infra_patch3_S1_offsets_40f2e0f6f6b2e453",
+    "audit": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_S1_offsets_40f2e0f6f6b2e453/S4_CLOTH_INITIALIZATION_AUDIT.json",
+    "audit_sha256": "356cf4fe010dc9d7fdb4568c2fa6e52626916d13ec443cd7204e442800d957df",
+    "initialization": {
+      "schema": "SIM5090_CLOTH_INITIALIZATION_AUDIT_V2",
+      "source_scene": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/PHYSICAL_MODELING_INFRA_PATCH3_20261211/scene_configs/S1_EXPLICIT_SURFACE_OFFSETS_95b2b14d8b418386.json",
+      "physics_dt_s": 0.005,
+      "solver_position_iterations": 32,
+      "solver_velocity_iterations": 8,
+      "scene_physics": {
+        "density_kg_m3": 109.53174433068601,
+        "thickness_m": 0.0020541990029913624,
+        "stretch_stiffness": 523.5257091640838,
+        "shear_stiffness": 250.0,
+        "bend_stiffness": 0.020292909020519865,
+        "damping": 0.05580362671571333,
+        "static_friction": 0.4484193241167502,
+        "dynamic_friction": 0.35873545929340017,
+        "hem_mass_kg": 0.0,
+        "surface_rest_offset_m": 0.0010270995014956812,
+        "surface_contact_offset_m": 0.006027099501495681
+      },
+      "wall": null,
+      "constraints": [
+        {
+          "attachment_path": "/World/Bimanual/sheet_00/Sheet_Attachment",
+          "support_path": "/World/Bimanual/sheet_00/Sheet_Support",
+          "global_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "local_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "world_positions": [
+            [
+              0.72,
+              -0.6936328544162245,
+              2.02
+            ],
+            [
+              0.72,
+              -0.6358301165482058,
+              2.02
+            ],
+            [
+              0.72,
+              -0.578027378680187,
+              2.02
+            ],
+            [
+              0.72,
+              -0.5202246408121683,
+              2.02
+            ],
+            [
+              0.72,
+              -0.4624219029441497,
+              2.02
+            ],
+            [
+              0.72,
+              -0.4046191650761309,
+              2.02
+            ],
+            [
+              0.72,
+              -0.34681642720811223,
+              2.02
+            ],
+            [
+              0.72,
+              -0.2890136893400935,
+              2.02
+            ],
+            [
+              0.72,
+              -0.23121095147207485,
+              2.02
+            ],
+            [
+              0.72,
+              -0.17340821360405612,
+              2.02
+            ],
+            [
+              0.72,
+              -0.11560547573603738,
+              2.02
+            ],
+            [
+              0.72,
+              -0.05780273786801873,
+              2.02
+            ],
+            [
+              0.72,
+              0.0,
+              2.02
+            ],
+            [
+              0.72,
+              0.05780273786801866,
+              2.02
+            ],
+            [
+              0.72,
+              0.11560547573603747,
+              2.02
+            ],
+            [
+              0.72,
+              0.17340821360405612,
+              2.02
+            ],
+            [
+              0.72,
+              0.23121095147207477,
+              2.02
+            ],
+            [
+              0.72,
+              0.2890136893400936,
+              2.02
+            ],
+            [
+              0.72,
+              0.34681642720811223,
+              2.02
+            ],
+            [
+              0.72,
+              0.4046191650761309,
+              2.02
+            ],
+            [
+              0.72,
+              0.4624219029441497,
+              2.02
+            ],
+            [
+              0.72,
+              0.5202246408121683,
+              2.02
+            ],
+            [
+              0.72,
+              0.578027378680187,
+              2.02
+            ],
+            [
+              0.72,
+              0.6358301165482058,
+              2.02
+            ],
+            [
+              0.72,
+              0.6936328544162245,
+              2.02
+            ]
+          ],
+          "region": "top",
+          "mechanism": "WORLD_FIXED"
+        }
+      ],
+      "collision_offset_readback": [
+        {
+          "prim": "/World/Bimanual/sheet_00/Sheet",
+          "attribute": "physxCollision:contactOffset",
+          "value": 0.006027099676430225
+        },
+        {
+          "prim": "/World/Bimanual/sheet_00/Sheet",
+          "attribute": "physxCollision:restOffset",
+          "value": 0.0010270995553582907
+        }
+      ],
+      "capture_error": null,
+      "scope": "Read-only initialization and numerical validity evidence",
+      "node_count": 825,
+      "edge_count": 2360,
+      "median_rest_edge_spacing_m": 0.062214791774749756,
+      "minimum_rest_edge_spacing_m": 0.057468753308057785,
+      "initial_max_node_speed_mps": 0.35077592730522156,
+      "initial_attachment_drift_m": [
+        0.0,
+        0.0
+      ],
+      "initial_max_neighbor_stretch": 1.0,
+      "cloth_initial_x_min_m": 0.7179557681083679,
+      "cloth_initial_x_max_m": 0.7220451831817627,
+      "wall_gap_contract": {
+        "direction": "+X",
+        "nominal_initial_cloth_plane_x_m": 0.72,
+        "requested_wall_gap_m": null,
+        "builder_built_wall_gap_m": null,
+        "readback_wall_front_x_m": null,
+        "readback_wall_gap_m": null,
+        "initial_directional_surface_clearance_m": null,
+        "geometric_overrun_m": null
+      },
+      "wall_geometry_readback": null,
+      "wall_front_x_m": null,
+      "initial_minimum_cloth_to_wall_gap_m": null,
+      "legacy_wrong_direction_nodes_min_x_minus_wall_front_m": null,
+      "initial_geometry_finite": true
+    },
+    "material_readback": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_S1_offsets_40f2e0f6f6b2e453/core_native_material_readback.json",
+    "solver_readback": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_S1_offsets_40f2e0f6f6b2e453/solver_parameter_readback.json"
+  },
+  {
+    "episode": "r2m_expa_physical_modeling_infra_patch3_S4_offsets_37b863596956a5a0",
+    "audit": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_S4_offsets_37b863596956a5a0/S4_CLOTH_INITIALIZATION_AUDIT.json",
+    "audit_sha256": "7935ea36ca3b042f47f6fa975b47a2eb7fd3064f4ec4809488df836a9a7d9858",
+    "initialization": {
+      "schema": "SIM5090_CLOTH_INITIALIZATION_AUDIT_V2",
+      "source_scene": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/PHYSICAL_MODELING_INFRA_PATCH3_20261211/scene_configs/S4_EXPLICIT_SURFACE_OFFSETS_105cb656c5d931a5.json",
+      "physics_dt_s": 0.005,
+      "solver_position_iterations": 32,
+      "solver_velocity_iterations": 8,
+      "scene_physics": {
+        "density_kg_m3": 109.53174433068601,
+        "thickness_m": 0.0020541990029913624,
+        "stretch_stiffness": 523.5257091640838,
+        "shear_stiffness": 250.0,
+        "bend_stiffness": 0.020292909020519865,
+        "damping": 0.05580362671571333,
+        "static_friction": 0.4484193241167502,
+        "dynamic_friction": 0.35873545929340017,
+        "hem_mass_kg": 0.0,
+        "surface_rest_offset_m": 0.0010270995014956812,
+        "surface_contact_offset_m": 0.006027099501495681
+      },
+      "wall": {
+        "center_xyz": [
+          0.76,
+          0.0,
+          1.0
+        ],
+        "size_xyz": [
+          0.04,
+          1.387265708832449,
+          2.0
+        ],
+        "fixed": true,
+        "initial_gap_m": 0.02,
+        "wall_gap_m": 0.02,
+        "requested_wall_gap_m": 0.02,
+        "built_wall_gap_m": 0.020000000000000018,
+        "collider_front_x_m": 0.74,
+        "candidate_plane_x": 0.72,
+        "prim_path": "/World/Bimanual/RigidBarrier"
+      },
+      "constraints": [
+        {
+          "attachment_path": "/World/Bimanual/sheet_00/Sheet_Attachment",
+          "support_path": "/World/Bimanual/sheet_00/Sheet_Support",
+          "global_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "local_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "world_positions": [
+            [
+              0.72,
+              -0.6936328544162245,
+              2.02
+            ],
+            [
+              0.72,
+              -0.6358301165482058,
+              2.02
+            ],
+            [
+              0.72,
+              -0.578027378680187,
+              2.02
+            ],
+            [
+              0.72,
+              -0.5202246408121683,
+              2.02
+            ],
+            [
+              0.72,
+              -0.4624219029441497,
+              2.02
+            ],
+            [
+              0.72,
+              -0.4046191650761309,
+              2.02
+            ],
+            [
+              0.72,
+              -0.34681642720811223,
+              2.02
+            ],
+            [
+              0.72,
+              -0.2890136893400935,
+              2.02
+            ],
+            [
+              0.72,
+              -0.23121095147207485,
+              2.02
+            ],
+            [
+              0.72,
+              -0.17340821360405612,
+              2.02
+            ],
+            [
+              0.72,
+              -0.11560547573603738,
+              2.02
+            ],
+            [
+              0.72,
+              -0.05780273786801873,
+              2.02
+            ],
+            [
+              0.72,
+              0.0,
+              2.02
+            ],
+            [
+              0.72,
+              0.05780273786801866,
+              2.02
+            ],
+            [
+              0.72,
+              0.11560547573603747,
+              2.02
+            ],
+            [
+              0.72,
+              0.17340821360405612,
+              2.02
+            ],
+            [
+              0.72,
+              0.23121095147207477,
+              2.02
+            ],
+            [
+              0.72,
+              0.2890136893400936,
+              2.02
+            ],
+            [
+              0.72,
+              0.34681642720811223,
+              2.02
+            ],
+            [
+              0.72,
+              0.4046191650761309,
+              2.02
+            ],
+            [
+              0.72,
+              0.4624219029441497,
+              2.02
+            ],
+            [
+              0.72,
+              0.5202246408121683,
+              2.02
+            ],
+            [
+              0.72,
+              0.578027378680187,
+              2.02
+            ],
+            [
+              0.72,
+              0.6358301165482058,
+              2.02
+            ],
+            [
+              0.72,
+              0.6936328544162245,
+              2.02
+            ]
+          ],
+          "region": "top",
+          "mechanism": "WORLD_FIXED"
+        }
+      ],
+      "collision_offset_readback": [
+        {
+          "prim": "/World/Bimanual/sheet_00/Sheet",
+          "attribute": "physxCollision:contactOffset",
+          "value": 0.006027099676430225
+        },
+        {
+          "prim": "/World/Bimanual/sheet_00/Sheet",
+          "attribute": "physxCollision:restOffset",
+          "value": 0.0010270995553582907
+        },
+        {
+          "prim": "/World/Bimanual/RigidBarrier/geometry/mesh",
+          "attribute": "physxCollision:contactOffset",
+          "value": 0.004999999888241291
+        },
+        {
+          "prim": "/World/Bimanual/RigidBarrier/geometry/mesh",
+          "attribute": "physxCollision:restOffset",
+          "value": 0.0
+        }
+      ],
+      "capture_error": null,
+      "scope": "Read-only initialization and numerical validity evidence",
+      "node_count": 825,
+      "edge_count": 2360,
+      "median_rest_edge_spacing_m": 0.062214791774749756,
+      "minimum_rest_edge_spacing_m": 0.057468753308057785,
+      "initial_max_node_speed_mps": 0.35077592730522156,
+      "initial_attachment_drift_m": [
+        0.0,
+        0.0
+      ],
+      "initial_max_neighbor_stretch": 1.0,
+      "cloth_initial_x_min_m": 0.7179557681083679,
+      "cloth_initial_x_max_m": 0.7220451831817627,
+      "wall_gap_contract": {
+        "direction": "+X",
+        "nominal_initial_cloth_plane_x_m": 0.72,
+        "requested_wall_gap_m": 0.02,
+        "builder_built_wall_gap_m": 0.020000000000000018,
+        "readback_wall_front_x_m": 0.7399999909102917,
+        "readback_wall_gap_m": 0.0199999909102917,
+        "initial_directional_surface_clearance_m": 0.017954807728528976,
+        "geometric_overrun_m": 0.0
+      },
+      "wall_geometry_readback": {
+        "prim_path": "/World/Bimanual/RigidBarrier",
+        "found": true,
+        "prim_type": "Xform",
+        "collision_enabled": true,
+        "collision_prims": [
+          {
+            "prim_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+            "collision_enabled": true,
+            "collision_enabled_authored": false
+          }
+        ],
+        "stage_meters_per_unit": 1.0,
+        "world_bounds_stage_units": {
+          "min": [
+            0.7399999909102917,
+            -0.6936328732900421,
+            2.2351741790771484e-08
+          ],
+          "max": [
+            0.779999990016222,
+            0.6936328732900421,
+            1.9999999776482582
+          ]
+        },
+        "world_bounds_m": {
+          "min": [
+            0.7399999909102917,
+            -0.6936328732900421,
+            2.2351741790771484e-08
+          ],
+          "max": [
+            0.779999990016222,
+            0.6936328732900421,
+            1.9999999776482582
+          ]
+        },
+        "contact_rest_offset_attributes": [
+          {
+            "prim_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+            "name": "physxCollision:contactOffset",
+            "value": 0.004999999888241291,
+            "authored": true
+          },
+          {
+            "prim_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+            "name": "physxCollision:restOffset",
+            "value": 0.0,
+            "authored": true
+          }
+        ],
+        "effective_automatic_offsets_exposed": false
+      },
+      "wall_front_x_m": 0.7399999909102917,
+      "initial_minimum_cloth_to_wall_gap_m": 0.017954807728528976,
+      "legacy_wrong_direction_nodes_min_x_minus_wall_front_m": -0.022044241428375244,
+      "initial_geometry_finite": true
+    },
+    "material_readback": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_S4_offsets_37b863596956a5a0/core_native_material_readback.json",
+    "solver_readback": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_S4_offsets_37b863596956a5a0/solver_parameter_readback.json"
+  },
+  {
+    "episode": "r2m_expa_physical_modeling_infra_patch3_S5_offsets_6e594437cb3f0e18",
+    "audit": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_S5_offsets_6e594437cb3f0e18/S4_CLOTH_INITIALIZATION_AUDIT.json",
+    "audit_sha256": "aa07fa2ed1bb0fd55103e7a9c2b4c3be3c62582848bd2ecb06ec472c2bb0d23a",
+    "initialization": {
+      "schema": "SIM5090_CLOTH_INITIALIZATION_AUDIT_V2",
+      "source_scene": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/PHYSICAL_MODELING_INFRA_PATCH3_20261211/scene_configs/S5_EXPLICIT_SURFACE_OFFSETS_84e8878053058d71.json",
+      "physics_dt_s": 0.005,
+      "solver_position_iterations": 32,
+      "solver_velocity_iterations": 8,
+      "scene_physics": {
+        "density_kg_m3": 109.53174433068601,
+        "thickness_m": 0.0020541990029913624,
+        "stretch_stiffness": 523.5257091640838,
+        "shear_stiffness": 250.0,
+        "bend_stiffness": 0.020292909020519865,
+        "damping": 0.05580362671571333,
+        "static_friction": 0.4484193241167502,
+        "dynamic_friction": 0.35873545929340017,
+        "hem_mass_kg": 0.0,
+        "surface_rest_offset_m": 0.0010270995014956812,
+        "surface_contact_offset_m": 0.006027099501495681
+      },
+      "wall": {
+        "center_xyz": [
+          0.78,
+          0.0,
+          1.0
+        ],
+        "size_xyz": [
+          0.04,
+          1.387265708832449,
+          2.0
+        ],
+        "fixed": true,
+        "initial_gap_m": 0.04,
+        "wall_gap_m": 0.04,
+        "requested_wall_gap_m": 0.04,
+        "built_wall_gap_m": 0.040000000000000036,
+        "collider_front_x_m": 0.76,
+        "candidate_plane_x": 0.72,
+        "prim_path": "/World/Bimanual/RigidBarrier"
+      },
+      "constraints": [
+        {
+          "attachment_path": "/World/Bimanual/sheet_00/Sheet_Attachment",
+          "support_path": "/World/Bimanual/sheet_00/Sheet_Support",
+          "global_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "local_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "world_positions": [
+            [
+              0.72,
+              -0.6936328544162245,
+              2.02
+            ],
+            [
+              0.72,
+              -0.6358301165482058,
+              2.02
+            ],
+            [
+              0.72,
+              -0.578027378680187,
+              2.02
+            ],
+            [
+              0.72,
+              -0.5202246408121683,
+              2.02
+            ],
+            [
+              0.72,
+              -0.4624219029441497,
+              2.02
+            ],
+            [
+              0.72,
+              -0.4046191650761309,
+              2.02
+            ],
+            [
+              0.72,
+              -0.34681642720811223,
+              2.02
+            ],
+            [
+              0.72,
+              -0.2890136893400935,
+              2.02
+            ],
+            [
+              0.72,
+              -0.23121095147207485,
+              2.02
+            ],
+            [
+              0.72,
+              -0.17340821360405612,
+              2.02
+            ],
+            [
+              0.72,
+              -0.11560547573603738,
+              2.02
+            ],
+            [
+              0.72,
+              -0.05780273786801873,
+              2.02
+            ],
+            [
+              0.72,
+              0.0,
+              2.02
+            ],
+            [
+              0.72,
+              0.05780273786801866,
+              2.02
+            ],
+            [
+              0.72,
+              0.11560547573603747,
+              2.02
+            ],
+            [
+              0.72,
+              0.17340821360405612,
+              2.02
+            ],
+            [
+              0.72,
+              0.23121095147207477,
+              2.02
+            ],
+            [
+              0.72,
+              0.2890136893400936,
+              2.02
+            ],
+            [
+              0.72,
+              0.34681642720811223,
+              2.02
+            ],
+            [
+              0.72,
+              0.4046191650761309,
+              2.02
+            ],
+            [
+              0.72,
+              0.4624219029441497,
+              2.02
+            ],
+            [
+              0.72,
+              0.5202246408121683,
+              2.02
+            ],
+            [
+              0.72,
+              0.578027378680187,
+              2.02
+            ],
+            [
+              0.72,
+              0.6358301165482058,
+              2.02
+            ],
+            [
+              0.72,
+              0.6936328544162245,
+              2.02
+            ]
+          ],
+          "region": "top",
+          "mechanism": "WORLD_FIXED"
+        }
+      ],
+      "collision_offset_readback": [
+        {
+          "prim": "/World/Bimanual/sheet_00/Sheet",
+          "attribute": "physxCollision:contactOffset",
+          "value": 0.006027099676430225
+        },
+        {
+          "prim": "/World/Bimanual/sheet_00/Sheet",
+          "attribute": "physxCollision:restOffset",
+          "value": 0.0010270995553582907
+        },
+        {
+          "prim": "/World/Bimanual/RigidBarrier/geometry/mesh",
+          "attribute": "physxCollision:contactOffset",
+          "value": 0.004999999888241291
+        },
+        {
+          "prim": "/World/Bimanual/RigidBarrier/geometry/mesh",
+          "attribute": "physxCollision:restOffset",
+          "value": 0.0
+        }
+      ],
+      "capture_error": null,
+      "scope": "Read-only initialization and numerical validity evidence",
+      "node_count": 825,
+      "edge_count": 2360,
+      "median_rest_edge_spacing_m": 0.062214791774749756,
+      "minimum_rest_edge_spacing_m": 0.057468753308057785,
+      "initial_max_node_speed_mps": 0.35077592730522156,
+      "initial_attachment_drift_m": [
+        0.0,
+        0.0
+      ],
+      "initial_max_neighbor_stretch": 1.0,
+      "cloth_initial_x_min_m": 0.7179557681083679,
+      "cloth_initial_x_max_m": 0.7220451831817627,
+      "wall_gap_contract": {
+        "direction": "+X",
+        "nominal_initial_cloth_plane_x_m": 0.72,
+        "requested_wall_gap_m": 0.04,
+        "builder_built_wall_gap_m": 0.040000000000000036,
+        "readback_wall_front_x_m": 0.7599999718368053,
+        "readback_wall_gap_m": 0.03999997183680537,
+        "initial_directional_surface_clearance_m": 0.03795478865504265,
+        "geometric_overrun_m": 0.0
+      },
+      "wall_geometry_readback": {
+        "prim_path": "/World/Bimanual/RigidBarrier",
+        "found": true,
+        "prim_type": "Xform",
+        "collision_enabled": true,
+        "collision_prims": [
+          {
+            "prim_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+            "collision_enabled": true,
+            "collision_enabled_authored": false
+          }
+        ],
+        "stage_meters_per_unit": 1.0,
+        "world_bounds_stage_units": {
+          "min": [
+            0.7599999718368053,
+            -0.6936328732900421,
+            2.2351741790771484e-08
+          ],
+          "max": [
+            0.7999999709427357,
+            0.6936328732900421,
+            1.9999999776482582
+          ]
+        },
+        "world_bounds_m": {
+          "min": [
+            0.7599999718368053,
+            -0.6936328732900421,
+            2.2351741790771484e-08
+          ],
+          "max": [
+            0.7999999709427357,
+            0.6936328732900421,
+            1.9999999776482582
+          ]
+        },
+        "contact_rest_offset_attributes": [
+          {
+            "prim_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+            "name": "physxCollision:contactOffset",
+            "value": 0.004999999888241291,
+            "authored": true
+          },
+          {
+            "prim_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+            "name": "physxCollision:restOffset",
+            "value": 0.0,
+            "authored": true
+          }
+        ],
+        "effective_automatic_offsets_exposed": false
+      },
+      "wall_front_x_m": 0.7599999718368053,
+      "initial_minimum_cloth_to_wall_gap_m": 0.03795478865504265,
+      "legacy_wrong_direction_nodes_min_x_minus_wall_front_m": -0.042044222354888916,
+      "initial_geometry_finite": true
+    },
+    "material_readback": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_S5_offsets_6e594437cb3f0e18/core_native_material_readback.json",
+    "solver_readback": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_S5_offsets_6e594437cb3f0e18/solver_parameter_readback.json"
+  },
+  {
+    "episode": "r2m_expa_physical_modeling_infra_patch3_S6_offsets_5d918d1be68ebd9b",
+    "audit": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_S6_offsets_5d918d1be68ebd9b/S4_CLOTH_INITIALIZATION_AUDIT.json",
+    "audit_sha256": "5202b9126e2508c537a8e1d6dd9be327f957b95cfb83af915440fbf53660ea37",
+    "initialization": {
+      "schema": "SIM5090_CLOTH_INITIALIZATION_AUDIT_V2",
+      "source_scene": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/PHYSICAL_MODELING_INFRA_PATCH3_20261211/scene_configs/S6_EXPLICIT_SURFACE_OFFSETS_6e5c659f5a420445.json",
+      "physics_dt_s": 0.005,
+      "solver_position_iterations": 32,
+      "solver_velocity_iterations": 8,
+      "scene_physics": {
+        "density_kg_m3": 109.53174433068601,
+        "thickness_m": 0.0020541990029913624,
+        "stretch_stiffness": 523.5257091640838,
+        "shear_stiffness": 250.0,
+        "bend_stiffness": 0.020292909020519865,
+        "damping": 0.05580362671571333,
+        "static_friction": 0.4484193241167502,
+        "dynamic_friction": 0.35873545929340017,
+        "hem_mass_kg": 0.0,
+        "surface_rest_offset_m": 0.0010270995014956812,
+        "surface_contact_offset_m": 0.006027099501495681
+      },
+      "wall": {
+        "center_xyz": [
+          0.8,
+          0.0,
+          1.0
+        ],
+        "size_xyz": [
+          0.04,
+          1.387265708832449,
+          2.0
+        ],
+        "fixed": true,
+        "initial_gap_m": 0.06,
+        "wall_gap_m": 0.06,
+        "requested_wall_gap_m": 0.06,
+        "built_wall_gap_m": 0.06000000000000005,
+        "collider_front_x_m": 0.78,
+        "candidate_plane_x": 0.72,
+        "prim_path": "/World/Bimanual/RigidBarrier"
+      },
+      "constraints": [
+        {
+          "attachment_path": "/World/Bimanual/sheet_00/Sheet_Attachment",
+          "support_path": "/World/Bimanual/sheet_00/Sheet_Support",
+          "global_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "local_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "world_positions": [
+            [
+              0.72,
+              -0.6936328544162245,
+              2.02
+            ],
+            [
+              0.72,
+              -0.6358301165482058,
+              2.02
+            ],
+            [
+              0.72,
+              -0.578027378680187,
+              2.02
+            ],
+            [
+              0.72,
+              -0.5202246408121683,
+              2.02
+            ],
+            [
+              0.72,
+              -0.4624219029441497,
+              2.02
+            ],
+            [
+              0.72,
+              -0.4046191650761309,
+              2.02
+            ],
+            [
+              0.72,
+              -0.34681642720811223,
+              2.02
+            ],
+            [
+              0.72,
+              -0.2890136893400935,
+              2.02
+            ],
+            [
+              0.72,
+              -0.23121095147207485,
+              2.02
+            ],
+            [
+              0.72,
+              -0.17340821360405612,
+              2.02
+            ],
+            [
+              0.72,
+              -0.11560547573603738,
+              2.02
+            ],
+            [
+              0.72,
+              -0.05780273786801873,
+              2.02
+            ],
+            [
+              0.72,
+              0.0,
+              2.02
+            ],
+            [
+              0.72,
+              0.05780273786801866,
+              2.02
+            ],
+            [
+              0.72,
+              0.11560547573603747,
+              2.02
+            ],
+            [
+              0.72,
+              0.17340821360405612,
+              2.02
+            ],
+            [
+              0.72,
+              0.23121095147207477,
+              2.02
+            ],
+            [
+              0.72,
+              0.2890136893400936,
+              2.02
+            ],
+            [
+              0.72,
+              0.34681642720811223,
+              2.02
+            ],
+            [
+              0.72,
+              0.4046191650761309,
+              2.02
+            ],
+            [
+              0.72,
+              0.4624219029441497,
+              2.02
+            ],
+            [
+              0.72,
+              0.5202246408121683,
+              2.02
+            ],
+            [
+              0.72,
+              0.578027378680187,
+              2.02
+            ],
+            [
+              0.72,
+              0.6358301165482058,
+              2.02
+            ],
+            [
+              0.72,
+              0.6936328544162245,
+              2.02
+            ]
+          ],
+          "region": "top",
+          "mechanism": "WORLD_FIXED"
+        }
+      ],
+      "collision_offset_readback": [
+        {
+          "prim": "/World/Bimanual/sheet_00/Sheet",
+          "attribute": "physxCollision:contactOffset",
+          "value": 0.006027099676430225
+        },
+        {
+          "prim": "/World/Bimanual/sheet_00/Sheet",
+          "attribute": "physxCollision:restOffset",
+          "value": 0.0010270995553582907
+        },
+        {
+          "prim": "/World/Bimanual/RigidBarrier/geometry/mesh",
+          "attribute": "physxCollision:contactOffset",
+          "value": 0.004999999888241291
+        },
+        {
+          "prim": "/World/Bimanual/RigidBarrier/geometry/mesh",
+          "attribute": "physxCollision:restOffset",
+          "value": 0.0
+        }
+      ],
+      "capture_error": null,
+      "scope": "Read-only initialization and numerical validity evidence",
+      "node_count": 825,
+      "edge_count": 2360,
+      "median_rest_edge_spacing_m": 0.062214791774749756,
+      "minimum_rest_edge_spacing_m": 0.057468753308057785,
+      "initial_max_node_speed_mps": 0.35077592730522156,
+      "initial_attachment_drift_m": [
+        0.0,
+        0.0
+      ],
+      "initial_max_neighbor_stretch": 1.0,
+      "cloth_initial_x_min_m": 0.7179557681083679,
+      "cloth_initial_x_max_m": 0.7220451831817627,
+      "wall_gap_contract": {
+        "direction": "+X",
+        "nominal_initial_cloth_plane_x_m": 0.72,
+        "requested_wall_gap_m": 0.06,
+        "builder_built_wall_gap_m": 0.06000000000000005,
+        "readback_wall_front_x_m": 0.7800000123679638,
+        "readback_wall_gap_m": 0.06000001236796382,
+        "initial_directional_surface_clearance_m": 0.057954829186201096,
+        "geometric_overrun_m": 0.0
+      },
+      "wall_geometry_readback": {
+        "prim_path": "/World/Bimanual/RigidBarrier",
+        "found": true,
+        "prim_type": "Xform",
+        "collision_enabled": true,
+        "collision_prims": [
+          {
+            "prim_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+            "collision_enabled": true,
+            "collision_enabled_authored": false
+          }
+        ],
+        "stage_meters_per_unit": 1.0,
+        "world_bounds_stage_units": {
+          "min": [
+            0.7800000123679638,
+            -0.6936328732900421,
+            2.2351741790771484e-08
+          ],
+          "max": [
+            0.8200000114738941,
+            0.6936328732900421,
+            1.9999999776482582
+          ]
+        },
+        "world_bounds_m": {
+          "min": [
+            0.7800000123679638,
+            -0.6936328732900421,
+            2.2351741790771484e-08
+          ],
+          "max": [
+            0.8200000114738941,
+            0.6936328732900421,
+            1.9999999776482582
+          ]
+        },
+        "contact_rest_offset_attributes": [
+          {
+            "prim_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+            "name": "physxCollision:contactOffset",
+            "value": 0.004999999888241291,
+            "authored": true
+          },
+          {
+            "prim_path": "/World/Bimanual/RigidBarrier/geometry/mesh",
+            "name": "physxCollision:restOffset",
+            "value": 0.0,
+            "authored": true
+          }
+        ],
+        "effective_automatic_offsets_exposed": false
+      },
+      "wall_front_x_m": 0.7800000123679638,
+      "initial_minimum_cloth_to_wall_gap_m": 0.057954829186201096,
+      "legacy_wrong_direction_nodes_min_x_minus_wall_front_m": -0.06204426288604736,
+      "initial_geometry_finite": true
+    },
+    "material_readback": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_S6_offsets_5d918d1be68ebd9b/core_native_material_readback.json",
+    "solver_readback": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_S6_offsets_5d918d1be68ebd9b/solver_parameter_readback.json"
+  },
+  {
+    "episode": "r2m_expa_physical_modeling_infra_patch3_train_S1_ccf83553c612682ccbdd_pbaa6d484ab4f",
+    "audit": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_train_S1_ccf83553c612682ccbdd_pbaa6d484ab4f/S4_CLOTH_INITIALIZATION_AUDIT.json",
+    "audit_sha256": "bc1343931f838d5ad8ce93ac70e82a6961e25339abe0518030cb7303387de73b",
+    "initialization": {
+      "schema": "SIM5090_CLOTH_INITIALIZATION_AUDIT_V2",
+      "source_scene": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/configs/S1_87ae32ca44cbcd43.json",
+      "physics_dt_s": 0.005,
+      "solver_position_iterations": 32,
+      "solver_velocity_iterations": 8,
+      "scene_physics": {
+        "density_kg_m3": 109.53174433068601,
+        "thickness_m": 0.0020541990029913624,
+        "stretch_stiffness": 523.5257091640838,
+        "shear_stiffness": 250.0,
+        "bend_stiffness": 0.020292909020519865,
+        "damping": 0.05580362671571333,
+        "static_friction": 0.4484193241167502,
+        "dynamic_friction": 0.35873545929340017,
+        "hem_mass_kg": 0.0
+      },
+      "wall": null,
+      "constraints": [
+        {
+          "attachment_path": "/World/Bimanual/sheet_00/Sheet_Attachment",
+          "support_path": "/World/Bimanual/sheet_00/Sheet_Support",
+          "global_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "local_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "world_positions": [
+            [
+              0.72,
+              -0.6936328544162245,
+              2.02
+            ],
+            [
+              0.72,
+              -0.6358301165482058,
+              2.02
+            ],
+            [
+              0.72,
+              -0.578027378680187,
+              2.02
+            ],
+            [
+              0.72,
+              -0.5202246408121683,
+              2.02
+            ],
+            [
+              0.72,
+              -0.4624219029441497,
+              2.02
+            ],
+            [
+              0.72,
+              -0.4046191650761309,
+              2.02
+            ],
+            [
+              0.72,
+              -0.34681642720811223,
+              2.02
+            ],
+            [
+              0.72,
+              -0.2890136893400935,
+              2.02
+            ],
+            [
+              0.72,
+              -0.23121095147207485,
+              2.02
+            ],
+            [
+              0.72,
+              -0.17340821360405612,
+              2.02
+            ],
+            [
+              0.72,
+              -0.11560547573603738,
+              2.02
+            ],
+            [
+              0.72,
+              -0.05780273786801873,
+              2.02
+            ],
+            [
+              0.72,
+              0.0,
+              2.02
+            ],
+            [
+              0.72,
+              0.05780273786801866,
+              2.02
+            ],
+            [
+              0.72,
+              0.11560547573603747,
+              2.02
+            ],
+            [
+              0.72,
+              0.17340821360405612,
+              2.02
+            ],
+            [
+              0.72,
+              0.23121095147207477,
+              2.02
+            ],
+            [
+              0.72,
+              0.2890136893400936,
+              2.02
+            ],
+            [
+              0.72,
+              0.34681642720811223,
+              2.02
+            ],
+            [
+              0.72,
+              0.4046191650761309,
+              2.02
+            ],
+            [
+              0.72,
+              0.4624219029441497,
+              2.02
+            ],
+            [
+              0.72,
+              0.5202246408121683,
+              2.02
+            ],
+            [
+              0.72,
+              0.578027378680187,
+              2.02
+            ],
+            [
+              0.72,
+              0.6358301165482058,
+              2.02
+            ],
+            [
+              0.72,
+              0.6936328544162245,
+              2.02
+            ]
+          ],
+          "region": "top",
+          "mechanism": "WORLD_FIXED"
+        }
+      ],
+      "collision_offset_readback": [],
+      "capture_error": null,
+      "scope": "Read-only initialization and numerical validity evidence",
+      "node_count": 825,
+      "edge_count": 2360,
+      "median_rest_edge_spacing_m": 0.06237068027257919,
+      "minimum_rest_edge_spacing_m": 0.05407162755727768,
+      "initial_max_node_speed_mps": 3.817396879196167,
+      "initial_attachment_drift_m": [
+        0.0,
+        0.0
+      ],
+      "initial_max_neighbor_stretch": 1.0,
+      "cloth_initial_x_min_m": 0.7166395783424377,
+      "cloth_initial_x_max_m": 0.7233722805976868,
+      "wall_gap_contract": {
+        "direction": "+X",
+        "nominal_initial_cloth_plane_x_m": 0.72,
+        "requested_wall_gap_m": null,
+        "builder_built_wall_gap_m": null,
+        "readback_wall_front_x_m": null,
+        "readback_wall_gap_m": null,
+        "initial_directional_surface_clearance_m": null,
+        "geometric_overrun_m": null
+      },
+      "wall_geometry_readback": null,
+      "wall_front_x_m": null,
+      "initial_minimum_cloth_to_wall_gap_m": null,
+      "legacy_wrong_direction_nodes_min_x_minus_wall_front_m": null,
+      "initial_geometry_finite": true
+    },
+    "material_readback": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_train_S1_ccf83553c612682ccbdd_pbaa6d484ab4f/core_native_material_readback.json",
+    "solver_readback": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_train_S1_ccf83553c612682ccbdd_pbaa6d484ab4f/solver_parameter_readback.json"
+  },
+  {
+    "episode": "r2m_expa_physical_modeling_infra_patch3_train_S6_025b3b12b144a12d31aa_p384094962008",
+    "audit": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_train_S6_025b3b12b144a12d31aa_p384094962008/S4_CLOTH_INITIALIZATION_AUDIT.json",
+    "audit_sha256": "8821977dc67410886030d221d7456d6d65c80eebca46184ff3e8c96d73d45603",
+    "initialization": {
+      "schema": "SIM5090_CLOTH_INITIALIZATION_AUDIT_V2",
+      "source_scene": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/configs/S6_4555c3bad6813d76.json",
+      "physics_dt_s": 0.005,
+      "solver_position_iterations": 32,
+      "solver_velocity_iterations": 8,
+      "scene_physics": {
+        "density_kg_m3": 109.53174433068601,
+        "thickness_m": 0.0020541990029913624,
+        "stretch_stiffness": 523.5257091640838,
+        "shear_stiffness": 250.0,
+        "bend_stiffness": 0.020292909020519865,
+        "damping": 0.05580362671571333,
+        "static_friction": 0.4484193241167502,
+        "dynamic_friction": 0.35873545929340017,
+        "hem_mass_kg": 0.0
+      },
+      "wall": null,
+      "constraints": [
+        {
+          "attachment_path": "/World/Bimanual/sheet_00/Sheet_Attachment",
+          "support_path": "/World/Bimanual/sheet_00/Sheet_Support",
+          "global_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "local_vertex_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ],
+          "world_positions": [
+            [
+              0.72,
+              -0.6936328544162245,
+              2.02
+            ],
+            [
+              0.72,
+              -0.6358301165482058,
+              2.02
+            ],
+            [
+              0.72,
+              -0.578027378680187,
+              2.02
+            ],
+            [
+              0.72,
+              -0.5202246408121683,
+              2.02
+            ],
+            [
+              0.72,
+              -0.4624219029441497,
+              2.02
+            ],
+            [
+              0.72,
+              -0.4046191650761309,
+              2.02
+            ],
+            [
+              0.72,
+              -0.34681642720811223,
+              2.02
+            ],
+            [
+              0.72,
+              -0.2890136893400935,
+              2.02
+            ],
+            [
+              0.72,
+              -0.23121095147207485,
+              2.02
+            ],
+            [
+              0.72,
+              -0.17340821360405612,
+              2.02
+            ],
+            [
+              0.72,
+              -0.11560547573603738,
+              2.02
+            ],
+            [
+              0.72,
+              -0.05780273786801873,
+              2.02
+            ],
+            [
+              0.72,
+              0.0,
+              2.02
+            ],
+            [
+              0.72,
+              0.05780273786801866,
+              2.02
+            ],
+            [
+              0.72,
+              0.11560547573603747,
+              2.02
+            ],
+            [
+              0.72,
+              0.17340821360405612,
+              2.02
+            ],
+            [
+              0.72,
+              0.23121095147207477,
+              2.02
+            ],
+            [
+              0.72,
+              0.2890136893400936,
+              2.02
+            ],
+            [
+              0.72,
+              0.34681642720811223,
+              2.02
+            ],
+            [
+              0.72,
+              0.4046191650761309,
+              2.02
+            ],
+            [
+              0.72,
+              0.4624219029441497,
+              2.02
+            ],
+            [
+              0.72,
+              0.5202246408121683,
+              2.02
+            ],
+            [
+              0.72,
+              0.578027378680187,
+              2.02
+            ],
+            [
+              0.72,
+              0.6358301165482058,
+              2.02
+            ],
+            [
+              0.72,
+              0.6936328544162245,
+              2.02
+            ]
+          ],
+          "region": "top",
+          "mechanism": "WORLD_FIXED"
+        }
+      ],
+      "collision_offset_readback": [
+        {
+          "prim": "/World/Bimanual/RigidBarrier/geometry/mesh",
+          "attribute": "physxCollision:contactOffset",
+          "value": 0.004999999888241291
+        },
+        {
+          "prim": "/World/Bimanual/RigidBarrier/geometry/mesh",
+          "attribute": "physxCollision:restOffset",
+          "value": 0.0
+        }
+      ],
+      "capture_error": null,
+      "scope": "Read-only initialization and numerical validity evidence",
+      "node_count": 825,
+      "edge_count": 2360,
+      "median_rest_edge_spacing_m": 0.06237068027257919,
+      "minimum_rest_edge_spacing_m": 0.05407162755727768,
+      "initial_max_node_speed_mps": 3.817396879196167,
+      "initial_attachment_drift_m": [
+        0.0,
+        0.0
+      ],
+      "initial_max_neighbor_stretch": 1.0,
+      "cloth_initial_x_min_m": 0.7166395783424377,
+      "cloth_initial_x_max_m": 0.7233722805976868,
+      "wall_gap_contract": {
+        "direction": "+X",
+        "nominal_initial_cloth_plane_x_m": 0.72,
+        "requested_wall_gap_m": 0.06,
+        "builder_built_wall_gap_m": 0.06000000000000005,
+        "readback_wall_front_x_m": 0.7800000123679638,
+        "readback_wall_gap_m": 0.06000001236796382,
+        "initial_directional_surface_clearance_m": 0.05662773177027702,
+        "geometric_overrun_m": 0.0
+      },
+      "wall_geometry_readback": {
+        "prim_path": "/World/Bimanual/RigidBarrier",
+        "found": true,
+        "prim_type": "Xform",
+        "collision_enabled": null,
+        "stage_meters_per_unit": 1.0,
+        "world_bounds_stage_units": {
+          "min": [
+            0.7800000123679638,
+            -0.6936328732900421,
+            2.2351741790771484e-08
+          ],
+          "max": [
+            0.8200000114738941,
+            0.6936328732900421,
+            1.9999999776482582
+          ]
+        },
+        "world_bounds_m": {
+          "min": [
+            0.7800000123679638,
+            -0.6936328732900421,
+            2.2351741790771484e-08
+          ],
+          "max": [
+            0.8200000114738941,
+            0.6936328732900421,
+            1.9999999776482582
+          ]
+        },
+        "contact_rest_offset_attributes": [],
+        "effective_automatic_offsets_exposed": false
+      },
+      "wall_front_x_m": 0.7800000123679638,
+      "initial_minimum_cloth_to_wall_gap_m": 0.05662773177027702,
+      "legacy_wrong_direction_nodes_min_x_minus_wall_front_m": -0.06336045265197754,
+      "initial_geometry_finite": true
+    },
+    "material_readback": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_train_S6_025b3b12b144a12d31aa_p384094962008/core_native_material_readback.json",
+    "solver_readback": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_train_S6_025b3b12b144a12d31aa_p384094962008/solver_parameter_readback.json"
+  }
+]

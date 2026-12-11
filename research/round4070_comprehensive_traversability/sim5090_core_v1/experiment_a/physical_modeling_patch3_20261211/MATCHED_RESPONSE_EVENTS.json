@@ -1,0 +1,166 @@
+[
+  {
+    "episode": "r2m_expa_physical_modeling_infra_patch3_S1_offsets_40f2e0f6f6b2e453",
+    "source_sha256": "e5deecbfb3a9363c2da6f974e9b3a0ca0f829f4ff9e71696cd8984929fcd7ede",
+    "core_result": {
+      "schema": "CORE_V1_PHYSICAL_TRIAL",
+      "role": "probe",
+      "controller": "Frozen original FALCON + preserved standing path + direct RGBD/foot-odom feedback",
+      "no_nudge": true,
+      "no_low_level_training": true,
+      "no_traversability_model": true,
+      "probe_complete": true,
+      "observation_cutoff_step": 3800,
+      "per_hand_peak_reference_fraction": [
+        0.7229773191525636,
+        0.6849528322758694
+      ],
+      "blocked_reference_events": [
+        {
+          "step": 3696,
+          "time_s": 18.48,
+          "hand": 1,
+          "reason": "BOUNDED_MOTOR_RESPONSE_HOLD_NOT_REFERENCE_LABEL",
+          "error_increase_rad": 0.019485626369714737,
+          "load_ratio": 0.22777552902698517,
+          "response_revision": "EXPA_R4_EARLY_REFERENCE_HOLD_V1",
+          "free_response_residual_rad": null
+        }
+      ],
+      "raw_result_sha256": "3d3ea97bf5c488084307628021a0375e05b31b4490ce3bbc7380156be01eb4a8",
+      "legal_index": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_S1_offsets_40f2e0f6f6b2e453/legal_proprio_200hz/index.json",
+      "initial_stance": "CONTROLLED_INITIAL_STANCE",
+      "reference_label": "U",
+      "reference_label_generated_independently": true
+    },
+    "caution": "Per-arm HOLD is a legal response event, not a certified collision-onset timestamp or traversability label"
+  },
+  {
+    "episode": "r2m_expa_physical_modeling_infra_patch3_S4_offsets_37b863596956a5a0",
+    "source_sha256": "e58040eb25d2be0be5c3e2bee6fda29952b0a3a5cda60aef0e91ac61a0f48a77",
+    "core_result": {
+      "schema": "CORE_V1_PHYSICAL_TRIAL",
+      "role": "probe",
+      "controller": "Frozen original FALCON + preserved standing path + direct RGBD/foot-odom feedback",
+      "no_nudge": true,
+      "no_low_level_training": true,
+      "no_traversability_model": true,
+      "probe_complete": true,
+      "observation_cutoff_step": 3156,
+      "per_hand_peak_reference_fraction": [
+        0.21576257039941102,
+        0.22843739935830917
+      ],
+      "blocked_reference_events": [
+        {
+          "step": 3076,
+          "time_s": 15.38,
+          "hand": 0,
+          "reason": "BOUNDED_MOTOR_RESPONSE_HOLD_NOT_REFERENCE_LABEL",
+          "error_increase_rad": 0.019025519490242004,
+          "load_ratio": 0.16654664278030396,
+          "response_revision": "EXPA_R4_EARLY_REFERENCE_HOLD_V1",
+          "free_response_residual_rad": null
+        },
+        {
+          "step": 3092,
+          "time_s": 15.46,
+          "hand": 1,
+          "reason": "BOUNDED_MOTOR_RESPONSE_HOLD_NOT_REFERENCE_LABEL",
+          "error_increase_rad": 0.016384296119213104,
+          "load_ratio": 0.1902555525302887,
+          "response_revision": "EXPA_R4_EARLY_REFERENCE_HOLD_V1",
+          "free_response_residual_rad": null
+        }
+      ],
+      "raw_result_sha256": "1c80b1841c14e417af62ac87866b8b65384ed76d4294e3d84fb1d8c51fa6d639",
+      "legal_index": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_S4_offsets_37b863596956a5a0/legal_proprio_200hz/index.json",
+      "initial_stance": "CONTROLLED_INITIAL_STANCE",
+      "reference_label": "U",
+      "reference_label_generated_independently": true
+    },
+    "caution": "Per-arm HOLD is a legal response event, not a certified collision-onset timestamp or traversability label"
+  },
+  {
+    "episode": "r2m_expa_physical_modeling_infra_patch3_S5_offsets_6e594437cb3f0e18",
+    "source_sha256": "f4bccc8e35d0f13aeb991fd7a9f92e9159a97d3240e5a6f93e31946cf1bb0a83",
+    "core_result": {
+      "schema": "CORE_V1_PHYSICAL_TRIAL",
+      "role": "probe",
+      "controller": "Frozen original FALCON + preserved standing path + direct RGBD/foot-odom feedback",
+      "no_nudge": true,
+      "no_low_level_training": true,
+      "no_traversability_model": true,
+      "probe_complete": true,
+      "observation_cutoff_step": 3228,
+      "per_hand_peak_reference_fraction": [
+        0.2686317739138931,
+        0.2844753101125159
+      ],
+      "blocked_reference_events": [
+        {
+          "step": 3148,
+          "time_s": 15.74,
+          "hand": 0,
+          "reason": "BOUNDED_MOTOR_RESPONSE_HOLD_NOT_REFERENCE_LABEL",
+          "error_increase_rad": 0.020739559084177017,
+          "load_ratio": 0.1813955157995224,
+          "response_revision": "EXPA_R4_EARLY_REFERENCE_HOLD_V1",
+          "free_response_residual_rad": null
+        },
+        {
+          "step": 3168,
+          "time_s": 15.84,
+          "hand": 1,
+          "reason": "BOUNDED_MOTOR_RESPONSE_HOLD_NOT_REFERENCE_LABEL",
+          "error_increase_rad": 0.017944343388080597,
+          "load_ratio": 0.1869048923254013,
+          "response_revision": "EXPA_R4_EARLY_REFERENCE_HOLD_V1",
+          "free_response_residual_rad": null
+        }
+      ],
+      "raw_result_sha256": "afd8237a39edd756e19c395b00329a1bd54e8b1150cedad98e3d71c42f868254",
+      "legal_index": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_S5_offsets_6e594437cb3f0e18/legal_proprio_200hz/index.json",
+      "initial_stance": "CONTROLLED_INITIAL_STANCE",
+      "reference_label": "U",
+      "reference_label_generated_independently": true
+    },
+    "caution": "Per-arm HOLD is a legal response event, not a certified collision-onset timestamp or traversability label"
+  },
+  {
+    "episode": "r2m_expa_physical_modeling_infra_patch3_S6_offsets_5d918d1be68ebd9b",
+    "source_sha256": "133e205c64157d66db048a13be557e5b4048b18fe738be61a5f0fa40da7b15c5",
+    "core_result": {
+      "schema": "CORE_V1_PHYSICAL_TRIAL",
+      "role": "probe",
+      "controller": "Frozen original FALCON + preserved standing path + direct RGBD/foot-odom feedback",
+      "no_nudge": true,
+      "no_low_level_training": true,
+      "no_traversability_model": true,
+      "probe_complete": true,
+      "observation_cutoff_step": 3316,
+      "per_hand_peak_reference_fraction": [
+        0.31562114640837985,
+        0.3504769260453501
+      ],
+      "blocked_reference_events": [
+        {
+          "step": 3212,
+          "time_s": 16.06,
+          "hand": 0,
+          "reason": "BOUNDED_MOTOR_RESPONSE_HOLD_NOT_REFERENCE_LABEL",
+          "error_increase_rad": 0.019879687577486038,
+          "load_ratio": 0.20978683233261108,
+          "response_revision": "EXPA_R4_EARLY_REFERENCE_HOLD_V1",
+          "free_response_residual_rad": null
+        }
+      ],
+      "raw_result_sha256": "2309fd161a5ec576238ec8aee9b4c79170e4647c209e341dde307fb7bbeda7cf",
+      "legal_index": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_S6_offsets_5d918d1be68ebd9b/legal_proprio_200hz/index.json",
+      "initial_stance": "CONTROLLED_INITIAL_STANCE",
+      "reference_label": "U",
+      "reference_label_generated_independently": true
+    },
+    "caution": "Per-arm HOLD is a legal response event, not a certified collision-onset timestamp or traversability label"
+  }
+]

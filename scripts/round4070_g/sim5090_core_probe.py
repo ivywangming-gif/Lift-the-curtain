@@ -47,7 +47,12 @@ def validate_core(a):
     if not .2<=p['hold_s']<=.5 or not 1.2<=g['width_m']<=1.6:raise ValueError('CORE_HOLD_OR_WIDTH_RANGE')
     if g['kind']=='surface':
         areal=s['physics']['density_kg_m3']*s['physics']['thickness_m']
-        proxy=bool(p.get('experiment_a_fast_mode') and asset['scene_id'] in ('BI_E_PVC_INDEPENDENT_PROXY','BI_E_OPEN_MESH_PROXY') and (asset.get('core_material',{}).get('source_physics_preserved') or (p.get('expa_r5_revision')=='EXPA_R5_FINAL_V1' and asset.get('core_material',{}).get('source_base_then_bounded_R5_physical_DR'))))
+        engineering_proxy=bool(
+            execution_mode=='A1-Probe' and p.get('engineering_material_smoke') is True
+            and p.get('formal_eligible') is False and asset.get('r5_material_proxy') is True
+            and asset.get('core_material',{}).get('source_base_then_bounded_R5_physical_DR'))
+        proxy=bool((p.get('experiment_a_fast_mode') and asset['scene_id'] in ('BI_E_PVC_INDEPENDENT_PROXY','BI_E_OPEN_MESH_PROXY') and (asset.get('core_material',{}).get('source_physics_preserved') or (p.get('expa_r5_revision')=='EXPA_R5_FINAL_V1' and asset.get('core_material',{}).get('source_base_then_bounded_R5_physical_DR'))))
+                   or (asset['scene_id'] in ('BI_E_PVC_INDEPENDENT_PROXY','BI_E_OPEN_MESH_PROXY') and engineering_proxy))
         if not proxy and not .2<=areal<=.400001:raise ValueError('CORE_AREAL_MASS_MUST_BE_PHYSICAL_200_400G')
         if proxy and (not np.isfinite(areal) or areal<=0):raise ValueError('CORE_PROXY_INVALID_MASS')
     if asset['scene_id']!=s['scene_id']:raise ValueError('CORE_PARENT_SCENE_ID_MISMATCH')
@@ -56,7 +61,9 @@ def validate_core(a):
 class CoreProbeSkills(FeedbackPassageSkills):
     def build_task(self,stage):
         super().build_task(stage)
-        if read(self.args.scene_config)['scene_config']['geometry']['kind']=='rigid_board':self.kind='rigid'
+        geometry_kind=read(self.args.scene_config)['scene_config']['geometry']['kind']
+        if geometry_kind in ('rigid_board','empty'):
+            self.kind={'rigid_board':'rigid','empty':'empty'}[geometry_kind]
         self.core_docked=not self.protocol.get('core_rgbd_approach',False)
         self.core_docking=False
         self.core_navigation_map=None
@@ -394,6 +401,11 @@ class CoreProbeSkills(FeedbackPassageSkills):
         duration=self.path_timing.duration;desired=self.upper[0].cpu().numpy().copy()
         speed=float(np.max(self.legal_surface_velocity.max_abs_x));norm=float(np.max(self.legal_surface_velocity.max_norm))
         self.governor_scale=float(np.clip(min((.13-speed)/.07,(.32-norm)/.14),0.,1.))
+        if self.phase=='extend':
+            diagnostic_cutoff=p.get('engineering_forced_retract_after_s')
+            if diagnostic_cutoff is not None and t-self.motion_origin>=float(diagnostic_cutoff):
+                self.core_cutoff_step=self.elapsed
+                self.transition('retract','ENGINEERING_PAIRED_FIXED_TIME_CUTOFF')
         if self.phase=='extend':
             self.core_phase='ADVANCE'
             if p.get('standing_retreat_response_revision')=='R2M_LEGAL_STANCE_RESPONSE_V1':

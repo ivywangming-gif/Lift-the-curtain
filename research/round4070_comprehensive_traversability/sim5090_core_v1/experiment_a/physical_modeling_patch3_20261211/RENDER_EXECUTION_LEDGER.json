@@ -1,0 +1,57 @@
+{
+  "scope": "This revision only; preserved render result/failure records, not physical runs",
+  "recorded_result_records": 7,
+  "recorded_kit_renderer_attempts": 5,
+  "caption_only_derivatives": 2,
+  "records": [
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/PHYSICAL_MODELING_INFRA_PATCH3_20261211/videos/S6_EXPLICIT_OFFSETS_FULL_PROBE_14_22s.json",
+      "sha256": "b28752b3524edb577e8fa6f4ea8f2cf6c14629abb37efffe638812b738d09e26",
+      "status": "VERIFIED",
+      "error": null,
+      "no_kit_launch": false
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/PHYSICAL_MODELING_INFRA_PATCH3_20261211/videos/S6_EXPLICIT_OFFSETS_FULL_PROBE_14_22s_V2.json",
+      "sha256": "427eaaa9bfb03673d47ec9acc24667ebc45f8356d39cb58eef4cb95355398218",
+      "status": "VERIFIED",
+      "error": null,
+      "no_kit_launch": false
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/PHYSICAL_MODELING_INFRA_PATCH3_20261211/videos/S6_EXPLICIT_OFFSETS_FULL_PROBE_14_22s_V3.json",
+      "sha256": "61eb7d0549ed6b5ec83b0dd18e7d93af772ce245a78e201d112cf67de1f060d9",
+      "status": "COMPLETE_CAPTION_ONLY_DERIVATIVE",
+      "error": null,
+      "no_kit_launch": true
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/PHYSICAL_MODELING_INFRA_PATCH3_20261211/videos/S6_NATIVE_FIXED_DYNAMICS_14_19s.json",
+      "sha256": "bea3c337a71cccdeb226b23d361001d02cc9338b36710c963dc4cc6ed38bf63e",
+      "status": "VERIFIED",
+      "error": null,
+      "no_kit_launch": false
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/PHYSICAL_MODELING_INFRA_PATCH3_20261211/videos/S6_NATIVE_FIXED_DYNAMICS_14_19s_V2_failure.json",
+      "sha256": "f576e905b7b3233291cebd303b0a21e1b1ba59d4213fedf87f29384460739a67",
+      "status": "RENDER_FAILED",
+      "error": "AttributeError: 'Bundle' object has no attribute 'wall'",
+      "no_kit_launch": false
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/PHYSICAL_MODELING_INFRA_PATCH3_20261211/videos/S6_NATIVE_FIXED_DYNAMICS_14_19s_V3.json",
+      "sha256": "07db3a6e907c21d46bb375b9a1f05f529b085968b0463b263d3d96f663bcfcdc",
+      "status": "VERIFIED",
+      "error": null,
+      "no_kit_launch": false
+    },
+    {
+      "path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_core_v1/core_v4/experiment_a/final_r5/r2m_final_v1/PHYSICAL_MODELING_INFRA_PATCH3_20261211/videos/S6_NATIVE_FIXED_DYNAMICS_14_19s_V4.json",
+      "sha256": "d9165df007dbc753846b3109c6366a80cc2f36de43b9730780045076ce603e01",
+      "status": "COMPLETE_CAPTION_ONLY_DERIVATIVE",
+      "error": null,
+      "no_kit_launch": true
+    }
+  ]
+}

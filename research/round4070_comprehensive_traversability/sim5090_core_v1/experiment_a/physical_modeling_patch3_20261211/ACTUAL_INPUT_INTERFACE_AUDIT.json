@@ -1,0 +1,43 @@
+{
+  "checks": [
+    {
+      "episode": "r2m_expa_physical_modeling_infra_patch3_train_S1_ccf83553c612682ccbdd_pbaa6d484ab4f",
+      "channels": 241,
+      "samples": 31,
+      "raw_to_online_20hz_bit_exact": true
+    },
+    {
+      "episode": "r2m_expa_physical_modeling_infra_patch3_train_S6_025b3b12b144a12d31aa_p384094962008",
+      "channels": 241,
+      "samples": 31,
+      "raw_to_online_20hz_bit_exact": true
+    },
+    {
+      "episode": "r2m_deploy_online_smoke_S6_3fc9d933ac5ceb6796f4",
+      "channels": 241,
+      "samples": 31,
+      "raw_to_online_20hz_bit_exact": true,
+      "sensor_replay_saved_prefix_bit_exact": true,
+      "sensor_timestamps_bit_exact": true,
+      "sensor_reinstantiation_bit_exact": true,
+      "privileged_field_mutation_no_feature_effect": true,
+      "online_samples": 31,
+      "raw_rebuilt_samples": 31
+    },
+    {
+      "episode": "r2m_expa_physical_modeling_infra_patch3_S1_offsets_40f2e0f6f6b2e453",
+      "channels": 241,
+      "samples": 100,
+      "raw_to_online_20hz_bit_exact": true
+    },
+    {
+      "episode": "r2m_expa_physical_modeling_infra_patch3_S6_offsets_5d918d1be68ebd9b",
+      "channels": 241,
+      "samples": 52,
+      "raw_to_online_20hz_bit_exact": true
+    }
+  ],
+  "limit": "Input replay and state reinitialization verified; this does not prove every inherited motion branch is privilege-free.",
+  "raw_effort": "native applied torque in unadapted export",
+  "deployed_effort": "computable PD proxy in versioned SensorStream; never pool with unadapted export"
+}

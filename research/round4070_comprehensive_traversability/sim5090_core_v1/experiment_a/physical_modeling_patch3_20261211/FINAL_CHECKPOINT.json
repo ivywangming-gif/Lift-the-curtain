@@ -1,0 +1,43 @@
+{
+  "utc": "2026-12-11T04:43:31.736056+00:00",
+  "base_commit": "3ad2092",
+  "head_at_evidence_capture": "3ad20923a3f71feb4658ac467ee92ff31760addf",
+  "queue_status": "FINITE_QUEUE_ENDED",
+  "current_job": null,
+  "worker_pid": null,
+  "actual_native_processes": [],
+  "recorded_research_service_states": [
+    "sim5090-core-v4-online-dev-v2.service                                                                                         loaded    failed   failed    /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u scripts/round4070_g/run_sim5090_core_v4_online.py --run",
+    "sim5090-core-v4-online-dev.service                                                                                            loaded    failed   failed    /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u scripts/round4070_g/run_sim5090_core_v4_online.py --run",
+    "sim5090-diagonal-ppo.service                                                                                                  loaded    failed   failed    /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u scripts/round4070_g/train_sim5090_diagonal_residual.py --updates 4 --resume",
+    "sim5090-ordinary-normal-gait-v14.service                                                                                      loaded    failed   failed    /home/ivy/miniconda3/envs/falcon_isaaclab/bin/python -u /home/ivy/curtein/round4070-g-5090/scripts/round4070_g/run_sim5090_ordinary_skills_queue.py --manifest /home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skill_queue_v14.json --recover"
+  ],
+  "service_query_exit_code": 0,
+  "positive_step_native_runs": 22,
+  "explicit_physics_advances": 62976,
+  "zero_step_g1_jobs": 1,
+  "recorded_minimal_preapp_failures": 2,
+  "recorded_kit_render_attempts": 5,
+  "caption_only_video_derivatives": 2,
+  "sampled_g1_gpu_peak_mib": 12439.0,
+  "sampled_g1_rss_peak_mib": 7883.98046875,
+  "central_native_invocations_used": 1514,
+  "central_native_allocation": 1515,
+  "formal_collection": false,
+  "model_training": false,
+  "calibration": false,
+  "test_confirmation": false,
+  "R2M_status": "DEVELOPMENT_ONLINE_UNCALIBRATED",
+  "research_complete": false,
+  "platform": "Linux-6.8.0-139-generic-x86_64-with-glibc2.39",
+  "gpu": "NVIDIA GeForce RTX 5090, 580.65.06, 32607 MiB, 540 MiB, 0 %",
+  "free_ram_mib": 32400,
+  "disk_free_gib": 612.3532257080078,
+  "unresolved": [
+    "Effective automatic cloth offsets not exposed",
+    "Loaded retract translation remains configuration-dependent",
+    "Mesh and time-step convergence not yet demonstrated for G1 interactions",
+    "New physical revision A1-Passage/A2 not certified",
+    "S7-S9 proxy task/material validation incomplete"
+  ]
+}

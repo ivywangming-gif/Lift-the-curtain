@@ -164,12 +164,15 @@ class StandingProbeSkills(FoundationContactSkills):
     def _write_cloth_initialization_audit(self, stage):
         if self.cloth is None:
             return
-        audit = dict(schema='SIM5090_CLOTH_INITIALIZATION_AUDIT_V1',
+        wall_config = getattr(self.bundle, 'wall', None)
+        if wall_config is None:
+            wall_config = getattr(self.bundle, 'evaluation_metadata', {}).get('wall')
+        audit = dict(schema='SIM5090_CLOTH_INITIALIZATION_AUDIT_V2',
             source_scene=str(self.args.scene_config), physics_dt_s=float(self.dt),
             solver_position_iterations=int(self.args.solver_position_iterations),
             solver_velocity_iterations=int(self.args.solver_velocity_iterations),
             scene_physics=self.asset.get('scene_config', {}).get('physics'),
-            wall=getattr(self.bundle, 'wall', None), constraints=getattr(self.bundle, 'constraints', None),
+            wall=wall_config, constraints=getattr(self.bundle, 'constraints', None),
             collision_offset_readback=[], capture_error=None,
             scope='Read-only initialization and numerical validity evidence')
         for prim in stage.Traverse():
@@ -197,19 +200,46 @@ class StandingProbeSkills(FoundationContactSkills):
                 wall = getattr(self.bundle, 'evaluation_metadata', {}).get('wall')
             wall_front = None
             minimum_wall_gap = None
+            wall_geometry_readback = None
+            cloth_x_min = float(np.min(nodes[:, 0]))
+            cloth_x_max = float(np.max(nodes[:, 0]))
+            nominal_plane_x = float(self.bundle.spec['geometry']['center_x_m'])
             if wall:
                 center = wall.get('center_xyz', wall.get('center_xyz_m'))
                 size = wall.get('size_xyz', wall.get('size_xyz_m'))
                 if center is not None and size is not None:
                     wall_front = float(center[0] - size[0] / 2)
-                    minimum_wall_gap = float(np.min(nodes[:, 0] - wall_front))
+                    minimum_wall_gap = float(wall_front - cloth_x_max)
+                try:
+                    from physics_scene_builder import read_wall_geometry
+                    wall_geometry_readback = read_wall_geometry(
+                        stage, wall.get('prim_path', '/World/Bimanual/RigidBarrier'))
+                    bounds = wall_geometry_readback.get('world_bounds_m') or {}
+                    if bounds.get('min') is not None:
+                        wall_front = float(bounds['min'][0])
+                        minimum_wall_gap = float(wall_front - cloth_x_max)
+                except Exception as exc:
+                    wall_geometry_readback = dict(
+                        found=False, readback_error=f'{type(exc).__name__}: {exc}')
+            requested_gap = None if not wall else wall.get(
+                'requested_wall_gap_m', wall.get('wall_gap_m', wall.get('initial_gap_m')))
+            built_gap = None if not wall else wall.get('built_wall_gap_m')
             audit.update(node_count=int(len(nodes)), edge_count=int(len(edges)),
                 median_rest_edge_spacing_m=float(np.median(edge_lengths)) if len(edge_lengths) else None,
                 minimum_rest_edge_spacing_m=float(np.min(edge_lengths)) if len(edge_lengths) else None,
                 initial_max_node_speed_mps=float(np.linalg.norm(velocities, axis=1).max()),
                 initial_attachment_drift_m=drift.tolist(),
                 initial_max_neighbor_stretch=float(np.max(ratios)),
+                cloth_initial_x_min_m=cloth_x_min, cloth_initial_x_max_m=cloth_x_max,
+                wall_gap_contract=dict(direction='+X', nominal_initial_cloth_plane_x_m=nominal_plane_x,
+                    requested_wall_gap_m=requested_gap, builder_built_wall_gap_m=built_gap,
+                    readback_wall_front_x_m=wall_front,
+                    readback_wall_gap_m=None if wall_front is None else float(wall_front-nominal_plane_x),
+                    initial_directional_surface_clearance_m=minimum_wall_gap,
+                    geometric_overrun_m=None if minimum_wall_gap is None else float(max(0.,-minimum_wall_gap))),
+                wall_geometry_readback=wall_geometry_readback,
                 wall_front_x_m=wall_front, initial_minimum_cloth_to_wall_gap_m=minimum_wall_gap,
+                legacy_wrong_direction_nodes_min_x_minus_wall_front_m=None if wall_front is None else float(np.min(nodes[:,0]-wall_front)),
                 initial_geometry_finite=bool(np.isfinite(nodes).all() and np.isfinite(velocities).all()))
             self.cloth_initial_window.append((0, nodes.copy(), velocities.copy()))
             np.savez_compressed(self.args.run_root/'cloth_initial_state.npz',

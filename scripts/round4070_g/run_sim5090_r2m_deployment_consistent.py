@@ -37,9 +37,9 @@ def checkpoint(status, **kwargs):
     ))
 
 
-def prepare(row):
+def prepare(row, *, revision=REV, out_dir=OUT, protocol_overrides=None):
     row = copy.deepcopy(row)
-    row.update(mode="controlled", execution_revision=REV)
+    row.update(mode="controlled", execution_revision=revision)
     register_dr(row)
     job, item = build(row)
 
@@ -62,7 +62,7 @@ def prepare(row):
     ):
         protocol.pop(key, None)
     protocol.update(
-        core_protocol_data_version=REV,
+        core_protocol_data_version=revision,
         r2m_execution_mode="A1-Probe",
         deployment_consistent_online_v1=True,
         privileged_geometry_diagnostic_only=True,
@@ -84,8 +84,24 @@ def prepare(row):
         hand_surface_legacy_thresholds=dict(world_x_mps=.20, surface_norm_mps=.50),
         old_protocols_not_pooled=True,
     )
-    name = f"r2m_deploy_consistent_{row['split']}_{row['scene']}_{queue.digest([row, REV])[:20]}"
-    protocol_path = OUT / "protocols" / f"{name}.json"
+    if protocol_overrides:
+        protocol.update(copy.deepcopy(protocol_overrides))
+    prefix = 'r2m_deploy_consistent' if revision == REV else revision.lower()
+    name = f"{prefix}_{row['split']}_{row['scene']}_{queue.digest([row, revision])[:20]}"
+    protocol_path = out_dir / "protocols" / f"{name}.json"
+    if protocol_path.exists() and read(protocol_path) != protocol:
+        previous = read(protocol_path)
+        protocol_digest = queue.digest(protocol)
+        changed = sorted(k for k in set(previous) | set(protocol)
+                         if previous.get(k) != protocol.get(k))
+        conflict_path = out_dir / "protocol_conflicts" / f"{name}_{protocol_digest[:12]}.json"
+        immutable(conflict_path, dict(schema="R2M_PROTOCOL_IDENTITY_CONFLICT_V1",
+            base_path=str(protocol_path), base_sha256=sha(protocol_path),
+            versioned_path=str(out_dir / "protocols" / f"{name}_p{protocol_digest[:12]}.json"),
+            versioned_content_digest=protocol_digest, changed_fields=changed,
+            changed_values={k: dict(previous=previous.get(k), versioned=protocol.get(k)) for k in changed}))
+        name = f"{name}_p{protocol_digest[:12]}"
+        protocol_path = out_dir / "protocols" / f"{name}.json"
     immutable(protocol_path, protocol)
     job.update(
         id=name, standing_protocol=str(protocol_path),
@@ -94,12 +110,13 @@ def prepare(row):
     )
     item.update(
         id=name, run=str(BASE / "ordinary_skills_queue" / name),
-        protocol=str(protocol_path), protocol_revision=REV,
-        acquisition_contract=REV, repair_revision=REV,
+        protocol=str(protocol_path), protocol_revision=revision,
+        acquisition_contract=revision, repair_revision=revision,
         initialization_adapter="R2M_DEPLOYMENT_CONSISTENT_CONTROLLED_PROPRIO",
         r2m_deployment_consistent=True,
         r2m_a1_removed_build_index_offset_m=authored_offset,
         r2m_a1_no_rgbd_far_start=True,
+        protocol_sha256=sha(protocol_path),
         old_protocols_not_pooled=True,
     )
     return job, item

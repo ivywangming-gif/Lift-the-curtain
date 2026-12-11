@@ -44,6 +44,87 @@ def array(value):
     return np.asarray(value)
 
 
+def resolve_wall_gap(wall):
+    """Read a continuous wall gap without rounding; accept the legacy key."""
+    if wall is None:
+        return None
+    has_new = 'wall_gap_m' in wall
+    has_legacy = 'initial_gap_m' in wall
+    if not has_new and not has_legacy:
+        raise ValueError('WALL_GAP_M_REQUIRED')
+    requested = float(wall['wall_gap_m'] if has_new else wall['initial_gap_m'])
+    if not math.isfinite(requested) or requested < 0:
+        raise ValueError('WALL_GAP_M_MUST_BE_FINITE_AND_NONNEGATIVE')
+    if has_new and has_legacy and float(wall['initial_gap_m']) != requested:
+        raise ValueError('WALL_GAP_M_LEGACY_VALUE_CONFLICT')
+    return requested
+
+
+def sample_wall_gap(seed, low_m=0.02, high_m=0.06):
+    """Return a reproducible continuous engineering sample, without quantizing."""
+    low, high = float(low_m), float(high_m)
+    if not math.isfinite(low) or not math.isfinite(high) or low < 0 or high <= low:
+        raise ValueError('INVALID_WALL_GAP_SAMPLE_RANGE')
+    rng = np.random.default_rng(int(seed))
+    return dict(seed=int(seed), low_m=low, high_m=high,
+                wall_gap_m=float(rng.uniform(low, high)),
+                distribution='uniform_continuous_numpy_default_rng')
+
+
+def read_wall_geometry(stage, prim_path=None):
+    """Read the authored wall collision prim from the live USD stage."""
+    from pxr import Usd, UsdGeom, UsdPhysics
+
+    candidates = [prim_path] if prim_path else []
+    candidates.extend(('/World/GScene/RigidBarrier', '/World/Bimanual/RigidBarrier'))
+    prim = None
+    for candidate in dict.fromkeys(candidates):
+        candidate_prim = stage.GetPrimAtPath(candidate)
+        if candidate_prim and candidate_prim.IsValid():
+            prim = candidate_prim
+            prim_path = candidate
+            break
+    if prim is None:
+        return dict(prim_path=prim_path, tried_prim_paths=list(dict.fromkeys(candidates)), found=False)
+    meters_per_unit = float(UsdGeom.GetStageMetersPerUnit(stage))
+    cache = UsdGeom.BBoxCache(Usd.TimeCode.Default(), [UsdGeom.Tokens.default_])
+    bounds = cache.ComputeWorldBound(prim).ComputeAlignedBox()
+    lo = np.asarray(bounds.GetMin(), dtype=float)
+    hi = np.asarray(bounds.GetMax(), dtype=float)
+    collider_rows = []
+    attributes = []
+    for candidate_prim in Usd.PrimRange(prim):
+        if not candidate_prim.HasAPI(UsdPhysics.CollisionAPI):
+            continue
+        collision = UsdPhysics.CollisionAPI(candidate_prim)
+        enabled_attr = collision.GetCollisionEnabledAttr()
+        if enabled_attr:
+            collider_rows.append(dict(prim_path=str(candidate_prim.GetPath()),
+                                      collision_enabled=bool(enabled_attr.Get()),
+                                      collision_enabled_authored=bool(enabled_attr.HasAuthoredValueOpinion())))
+        for attr in candidate_prim.GetAttributes():
+            name = attr.GetName()
+            if 'contactOffset' in name or 'restOffset' in name:
+                try:
+                    value = attr.Get()
+                    attributes.append(dict(prim_path=str(candidate_prim.GetPath()), name=name,
+                                           value=None if value is None else float(value),
+                                           authored=bool(attr.HasAuthoredValueOpinion())))
+                except Exception:
+                    attributes.append(dict(prim_path=str(candidate_prim.GetPath()), name=name,
+                                           value=None, authored=bool(attr.HasAuthoredValueOpinion())))
+    return dict(
+        prim_path=prim_path, found=True, prim_type=prim.GetTypeName(),
+        collision_enabled=any(row['collision_enabled'] for row in collider_rows) if collider_rows else None,
+        collision_prims=collider_rows,
+        stage_meters_per_unit=meters_per_unit,
+        world_bounds_stage_units=dict(min=lo.tolist(), max=hi.tolist()),
+        world_bounds_m=dict(min=(lo * meters_per_unit).tolist(), max=(hi * meters_per_unit).tolist()),
+        contact_rest_offset_attributes=attributes,
+        effective_automatic_offsets_exposed=False,
+    )
+
+
 def rotation(q):
     w,x,y,z=np.asarray(q,float)
     return np.array([[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)],[2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],[2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]])
@@ -70,7 +151,7 @@ class Bundle:
         self.constraints,self.dynamic_bodies=constraints,bodies
         self.scene_kind={'rigid_board':'rigid','empty':'empty'}.get(spec['geometry']['kind'],'curtain')
         self.is_control=spec['geometry']['kind']=='empty'
-        self.evaluation_metadata=dict(scene_id=spec['scene_id'],physical_config_id=spec.get('physical_config_id'),material_fidelity=spec['material_fidelity'],real_material_validated=False,wall=wall,candidate_plane_x=spec['geometry']['center_x_m'],initial_gap_m=None if not wall else wall['initial_gap_m'],label_scope=spec['scope'],out_of_probe_range=spec['scope']!='NEAR_FIELD_ACTION_TRAVERSABILITY')
+        self.evaluation_metadata=dict(scene_id=spec['scene_id'],physical_config_id=spec.get('physical_config_id'),material_fidelity=spec['material_fidelity'],real_material_validated=False,wall=wall,candidate_plane_x=spec['geometry']['center_x_m'],initial_gap_m=None if not wall else wall['built_wall_gap_m'],wall_gap_requested_m=None if not wall else wall['requested_wall_gap_m'],wall_gap_built_m=None if not wall else wall['built_wall_gap_m'],label_scope=spec['scope'],out_of_probe_range=spec['scope']!='NEAR_FIELD_ACTION_TRAVERSABILITY')
         self.evaluation_metadata.update(constraints=constraints,is_control=self.is_control,rigid_candidate=self.scene_kind=='rigid')
         self.offsets=[];off=0;fixed=[];bottom=[];tops=[];rest=[];paths=[]
         for info in infos:
@@ -181,6 +262,17 @@ def create_scene(stage,spec,prim_root='/World/GScene'):
         cfg=_legacy.CurtainConfig(width_m=g['width_m'],height_m=g['height_m'],columns=g['columns'],rows=g['rows'],support_z_m=g['bottom_z_m']+g['height_m'],density_kg_m3=p['density_kg_m3'],surface_thickness_m=p['thickness_m'],stretch_stiffness=p['stretch_stiffness'],shear_stiffness=p['shear_stiffness'],bend_stiffness=p['bend_stiffness'],damping=p['damping'],translation_m=(g['center_x_m'],g['center_y_m'],0.),yaw_rad=math.pi/2,structural_topology=topology,bottom_anchor_mode=bottom,attachment_overlap_offset_m=.005 if small else .01,bottom_anchor_size_m=.006 if small else .02)
         mesh_path=f'{prim_root}/{sheet["name"]}/Sheet'
         info=_legacy.create_surface_sheet(stage,mesh_path,cfg,create_attachment=use_legacy)
+        explicit_rest=p.get('surface_rest_offset_m')
+        explicit_contact=p.get('surface_contact_offset_m')
+        if explicit_rest is not None or explicit_contact is not None:
+            if (explicit_rest is None or explicit_contact is None
+                    or not math.isfinite(float(explicit_rest)) or not math.isfinite(float(explicit_contact))
+                    or not 0<=float(explicit_rest)<float(explicit_contact)):
+                raise ValueError('INVALID_EXPLICIT_SURFACE_COLLISION_OFFSETS')
+            from pxr import PhysxSchema
+            api=PhysxSchema.PhysxCollisionAPI.Apply(stage.GetPrimAtPath(mesh_path))
+            api.CreateRestOffsetAttr(float(explicit_rest))
+            api.CreateContactOffsetAttr(float(explicit_contact))
         points=np.asarray(info.rest_points);requested=fixed_indices(g,t);attachment_paths=list(info.attachment_paths);support_paths=[]
         def attachment_indices(path):
             ids=[]
@@ -236,10 +328,19 @@ def create_scene(stage,spec,prim_root='/World/GScene'):
         infos.append(info);configs.append(sheet);faces.append(face);offset+=len(points)
     wall=None
     if spec['wall'] or spec['geometry']['kind']=='rigid_board':
-        w=spec['wall'] or dict(initial_gap_m=0.,width_m=1.2,height_m=2.,thickness_m=.04,center_y_m=0.,bottom_z_m=0.,fixed=True)
-        center_x=spec['geometry']['center_x_m']+w['initial_gap_m']+(w['thickness_m']/2 if spec['wall'] else 0.)
+        w=dict(spec['wall']) if spec['wall'] else dict(wall_gap_m=0.,width_m=1.2,height_m=2.,thickness_m=.04,center_y_m=0.,bottom_z_m=0.,fixed=True)
+        requested_gap=resolve_wall_gap(w)
+        plane_x=float(spec['geometry']['center_x_m'])
+        thickness=float(w['thickness_m'])
+        center_x=plane_x+requested_gap+(thickness/2 if spec['wall'] else 0.)
         center=(center_x,w['center_y_m'],w['bottom_z_m']+w['height_m']/2);size=(w['thickness_m'],w['width_m'],w['height_m'])
         cuboid=sim_utils.CuboidCfg(size=size,collision_props=sim_utils.CollisionPropertiesCfg(contact_offset=.005,rest_offset=0.))
-        cuboid.func(prim_root+'/RigidBarrier',cuboid,translation=center)
-        wall=dict(center_xyz=center,size_xyz=size,fixed=True,initial_gap_m=w['initial_gap_m'],candidate_plane_x=spec['geometry']['center_x_m'])
+        wall_path=prim_root+'/RigidBarrier'
+        cuboid.func(wall_path,cuboid,translation=center)
+        collider_front_x=float(center_x-thickness/2)
+        built_gap=float(collider_front_x-plane_x)
+        wall=dict(center_xyz=center,size_xyz=size,fixed=True,initial_gap_m=requested_gap,
+                  wall_gap_m=requested_gap,requested_wall_gap_m=requested_gap,
+                  built_wall_gap_m=built_gap,collider_front_x_m=collider_front_x,
+                  candidate_plane_x=plane_x,prim_path=wall_path)
     return Bundle(stage,spec,infos,configs,faces,constraints,bodies,wall)

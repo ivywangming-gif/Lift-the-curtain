@@ -1,0 +1,49 @@
+{
+  "runs": [
+    {
+      "run": "MINIMAL_NATIVE_WALL02_MOVING_EXPLICIT_DT0025_20261211",
+      "wall_gap_m": 0.02,
+      "explicit_steps": 1200,
+      "physics_dt_s": 0.0025,
+      "legacy_summary_steps": 1200,
+      "reset_callback_count": 2,
+      "initial_probe_speed_mps": 0.12,
+      "initial_probe_front_gap_m": 0.018,
+      "explicit_rest_offset_m": 0.001027099555,
+      "no_wall_activation_speed_mps": 0.04727606102824211,
+      "wall_activation_speed_mps": 0.04727606102824211,
+      "no_wall_probe_final_vx_mps": -0.0404554158449173,
+      "wall_probe_final_vx_mps": -0.07766342163085938,
+      "max_wall_node_speed_mps": 0.33981049991270856,
+      "min_wall_surface_gap_m": -2.6056766510018647e-05,
+      "max_stretch": 1.008503652692315,
+      "max_attachment_drift_m": 1.2908294210932827e-05,
+      "summary_sha256": "71cf5da5d734d039bdc2e81ff724e6a8ec903cf92969a91650625f00968b5b29",
+      "formal_eligible": false
+    },
+    {
+      "run": "MINIMAL_NATIVE_WALL02_MOVING_EXPLICIT_DT005_20261211",
+      "wall_gap_m": 0.02,
+      "explicit_steps": 600,
+      "physics_dt_s": 0.005,
+      "legacy_summary_steps": 600,
+      "reset_callback_count": 2,
+      "initial_probe_speed_mps": 0.12,
+      "initial_probe_front_gap_m": 0.018,
+      "explicit_rest_offset_m": 0.001027099555,
+      "no_wall_activation_speed_mps": 0.09104293584823608,
+      "wall_activation_speed_mps": 0.09091836214065552,
+      "no_wall_probe_final_vx_mps": -0.03741798177361488,
+      "wall_probe_final_vx_mps": -0.08324746787548065,
+      "max_wall_node_speed_mps": 0.23536130502441216,
+      "min_wall_surface_gap_m": -0.001424262523651132,
+      "max_stretch": 1.009455812873436,
+      "max_attachment_drift_m": 4.0423830633455324e-05,
+      "summary_sha256": "69b263d48434774b8a1b02de4e92b873729aecccf06b0e64f94a2a0b7330b12a",
+      "formal_eligible": false
+    }
+  ],
+  "no_wall_final_probe_vx_abs_difference_mps": 0.003037434071302414,
+  "wall_final_probe_vx_abs_difference_mps": 0.005584046244621277,
+  "limit": "One 2cm-wall passive-probe pair at each dt; not a G1 convergence study or material calibration"
+}

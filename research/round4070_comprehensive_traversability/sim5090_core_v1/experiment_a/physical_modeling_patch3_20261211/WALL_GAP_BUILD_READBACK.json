@@ -1,0 +1,257 @@
+{
+  "scope": "USD build/readback only; zero physics steps",
+  "rows": [
+    {
+      "requested_m": 0.025,
+      "readback_m": 0.024999986141920116,
+      "geometry": {
+        "prim_path": "/World/Gap0/RigidBarrier",
+        "found": true,
+        "prim_type": "Xform",
+        "collision_enabled": true,
+        "collision_prims": [
+          {
+            "prim_path": "/World/Gap0/RigidBarrier/geometry/mesh",
+            "collision_enabled": true,
+            "collision_enabled_authored": false
+          }
+        ],
+        "stage_meters_per_unit": 1.0,
+        "world_bounds_stage_units": {
+          "min": [
+            0.7449999861419201,
+            -0.6999999843537807,
+            2.2351741790771484e-08
+          ],
+          "max": [
+            0.7849999852478504,
+            0.6999999843537807,
+            1.9999999776482582
+          ]
+        },
+        "world_bounds_m": {
+          "min": [
+            0.7449999861419201,
+            -0.6999999843537807,
+            2.2351741790771484e-08
+          ],
+          "max": [
+            0.7849999852478504,
+            0.6999999843537807,
+            1.9999999776482582
+          ]
+        },
+        "contact_rest_offset_attributes": [
+          {
+            "prim_path": "/World/Gap0/RigidBarrier/geometry/mesh",
+            "name": "physxCollision:contactOffset",
+            "value": 0.004999999888241291,
+            "authored": true
+          },
+          {
+            "prim_path": "/World/Gap0/RigidBarrier/geometry/mesh",
+            "name": "physxCollision:restOffset",
+            "value": 0.0,
+            "authored": true
+          }
+        ],
+        "effective_automatic_offsets_exposed": false
+      }
+    },
+    {
+      "requested_m": 0.037,
+      "readback_m": 0.037000010460615185,
+      "geometry": {
+        "prim_path": "/World/Gap1/RigidBarrier",
+        "found": true,
+        "prim_type": "Xform",
+        "collision_enabled": true,
+        "collision_prims": [
+          {
+            "prim_path": "/World/Gap1/RigidBarrier/geometry/mesh",
+            "collision_enabled": true,
+            "collision_enabled_authored": false
+          }
+        ],
+        "stage_meters_per_unit": 1.0,
+        "world_bounds_stage_units": {
+          "min": [
+            0.7570000104606152,
+            -0.6999999843537807,
+            2.2351741790771484e-08
+          ],
+          "max": [
+            0.7970000095665455,
+            0.6999999843537807,
+            1.9999999776482582
+          ]
+        },
+        "world_bounds_m": {
+          "min": [
+            0.7570000104606152,
+            -0.6999999843537807,
+            2.2351741790771484e-08
+          ],
+          "max": [
+            0.7970000095665455,
+            0.6999999843537807,
+            1.9999999776482582
+          ]
+        },
+        "contact_rest_offset_attributes": [
+          {
+            "prim_path": "/World/Gap1/RigidBarrier/geometry/mesh",
+            "name": "physxCollision:contactOffset",
+            "value": 0.004999999888241291,
+            "authored": true
+          },
+          {
+            "prim_path": "/World/Gap1/RigidBarrier/geometry/mesh",
+            "name": "physxCollision:restOffset",
+            "value": 0.0,
+            "authored": true
+          }
+        ],
+        "effective_automatic_offsets_exposed": false
+      }
+    },
+    {
+      "requested_m": 0.05,
+      "readback_m": 0.05000002190470698,
+      "geometry": {
+        "prim_path": "/World/Gap2/RigidBarrier",
+        "found": true,
+        "prim_type": "Xform",
+        "collision_enabled": true,
+        "collision_prims": [
+          {
+            "prim_path": "/World/Gap2/RigidBarrier/geometry/mesh",
+            "collision_enabled": true,
+            "collision_enabled_authored": false
+          }
+        ],
+        "stage_meters_per_unit": 1.0,
+        "world_bounds_stage_units": {
+          "min": [
+            0.770000021904707,
+            -0.6999999843537807,
+            2.2351741790771484e-08
+          ],
+          "max": [
+            0.8100000210106373,
+            0.6999999843537807,
+            1.9999999776482582
+          ]
+        },
+        "world_bounds_m": {
+          "min": [
+            0.770000021904707,
+            -0.6999999843537807,
+            2.2351741790771484e-08
+          ],
+          "max": [
+            0.8100000210106373,
+            0.6999999843537807,
+            1.9999999776482582
+          ]
+        },
+        "contact_rest_offset_attributes": [
+          {
+            "prim_path": "/World/Gap2/RigidBarrier/geometry/mesh",
+            "name": "physxCollision:contactOffset",
+            "value": 0.004999999888241291,
+            "authored": true
+          },
+          {
+            "prim_path": "/World/Gap2/RigidBarrier/geometry/mesh",
+            "name": "physxCollision:restOffset",
+            "value": 0.0,
+            "authored": true
+          }
+        ],
+        "effective_automatic_offsets_exposed": false
+      }
+    },
+    {
+      "requested_m": 0.055,
+      "readback_m": 0.0550000171363354,
+      "geometry": {
+        "prim_path": "/World/Gap3/RigidBarrier",
+        "found": true,
+        "prim_type": "Xform",
+        "collision_enabled": true,
+        "collision_prims": [
+          {
+            "prim_path": "/World/Gap3/RigidBarrier/geometry/mesh",
+            "collision_enabled": true,
+            "collision_enabled_authored": false
+          }
+        ],
+        "stage_meters_per_unit": 1.0,
+        "world_bounds_stage_units": {
+          "min": [
+            0.7750000171363354,
+            -0.6999999843537807,
+            2.2351741790771484e-08
+          ],
+          "max": [
+            0.8150000162422657,
+            0.6999999843537807,
+            1.9999999776482582
+          ]
+        },
+        "world_bounds_m": {
+          "min": [
+            0.7750000171363354,
+            -0.6999999843537807,
+            2.2351741790771484e-08
+          ],
+          "max": [
+            0.8150000162422657,
+            0.6999999843537807,
+            1.9999999776482582
+          ]
+        },
+        "contact_rest_offset_attributes": [
+          {
+            "prim_path": "/World/Gap3/RigidBarrier/geometry/mesh",
+            "name": "physxCollision:contactOffset",
+            "value": 0.004999999888241291,
+            "authored": true
+          },
+          {
+            "prim_path": "/World/Gap3/RigidBarrier/geometry/mesh",
+            "name": "physxCollision:restOffset",
+            "value": 0.0,
+            "authored": true
+          }
+        ],
+        "effective_automatic_offsets_exposed": false
+      }
+    }
+  ],
+  "sampling": [
+    {
+      "seed": 7,
+      "low_m": 0.02,
+      "high_m": 0.06,
+      "wall_gap_m": 0.04500381866418668,
+      "distribution": "uniform_continuous_numpy_default_rng"
+    },
+    {
+      "seed": 41,
+      "low_m": 0.02,
+      "high_m": 0.06,
+      "wall_gap_m": 0.05816604411848017,
+      "distribution": "uniform_continuous_numpy_default_rng"
+    },
+    {
+      "seed": 5090,
+      "low_m": 0.02,
+      "high_m": 0.06,
+      "wall_gap_m": 0.020384903517661687,
+      "distribution": "uniform_continuous_numpy_default_rng"
+    }
+  ],
+  "quantization": false
+}

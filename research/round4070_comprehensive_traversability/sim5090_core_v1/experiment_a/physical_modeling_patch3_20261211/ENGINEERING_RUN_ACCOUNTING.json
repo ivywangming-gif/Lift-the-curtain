@@ -1,0 +1,47 @@
+{
+  "registered_jobs": 13,
+  "positive_step_runs": 12,
+  "explicit_g1_steps": 56376,
+  "zero_step_jobs": [
+    {
+      "episode": "r2m_expa_physical_modeling_infra_patch3_train_EMPTY_68bfc71bd01a634f",
+      "group": "retract",
+      "scene": "S0_EMPTY_CONTROL",
+      "raw_path": "/home/ivy/curtein/round4070-g-5090/outputs/round4070_comprehensive_traversability/sim5090_skills_v1/ordinary_skills_queue/r2m_expa_physical_modeling_infra_patch3_train_EMPTY_68bfc71bd01a634f",
+      "registered_protocol_sha256": "0e639f9edd7751ee1ea505efdb8a70ae6a4fa67df08691084e90d5e3d1a331f8",
+      "actual_immutable_protocol_sha256": "0e639f9edd7751ee1ea505efdb8a70ae6a4fa67df08691084e90d5e3d1a331f8",
+      "registration_protocol_hash_matches": true,
+      "native_steps": 0,
+      "ledger_status": "TECHNICAL_FAILURE",
+      "ledger_reason": "'NoneType' object has no attribute 'get_nodal_positions'",
+      "physical_error": null,
+      "technical_error": null,
+      "full_return": null,
+      "ordinary_probe": null,
+      "post_retract_displacement_m": null,
+      "post_retract_peak_speed_mps": null,
+      "max_left_tip_depth_m": null,
+      "max_right_tip_depth_m": null,
+      "max_recorded_cloth_node_speed_mps": null,
+      "max_recorded_cloth_stretch": null,
+      "max_recorded_attachment_drift_m": null,
+      "sampled_gpu_peak_mib": null,
+      "sampled_rss_peak_mib": null,
+      "formal_eligible": false
+    }
+  ],
+  "inherited_parent_protocol_hash_ids": [
+    "r2m_expa_physical_modeling_infra_patch3_train_S5_GAP_037MM_7e4f5f36374d",
+    "r2m_expa_physical_modeling_infra_patch3_S1_offsets_afc9e20ae0fb2dda",
+    "r2m_expa_physical_modeling_infra_patch3_S6_offsets_3d88ca490addadc5",
+    "r2m_expa_physical_modeling_infra_patch3_S1_offsets_40f2e0f6f6b2e453",
+    "r2m_expa_physical_modeling_infra_patch3_S4_offsets_37b863596956a5a0",
+    "r2m_expa_physical_modeling_infra_patch3_S5_offsets_6e594437cb3f0e18",
+    "r2m_expa_physical_modeling_infra_patch3_S6_offsets_5d918d1be68ebd9b"
+  ],
+  "unfinished_jobs": [],
+  "central_native_used": 1514,
+  "central_ledger_not_reset": true,
+  "formal_collection": false,
+  "training": false
+}

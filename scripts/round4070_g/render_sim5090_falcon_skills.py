@@ -4,11 +4,40 @@
 traversability predictions are manufactured by this renderer.
 """
 import argparse
+from contextlib import ExitStack
 import fcntl
 from pathlib import Path
 import time
 import numpy as np
 from run_sim5090_v1 import ROOT, read, sha, write
+
+
+def wall_gap_build_audit(path):
+    """Build isolated USD walls without stepping or altering the replay stage."""
+    from pxr import Usd, UsdGeom
+    from isaacsim.core.utils.stage import use_stage
+    from physics_scene_builder import create_scene, read_wall_geometry, sample_wall_gap
+    stage = Usd.Stage.CreateInMemory()
+    UsdGeom.SetStageMetersPerUnit(stage, 1.)
+    rows = []
+    for i, gap in enumerate((.025, .037, .050, .055)):
+        spec = dict(scene_id='ENGINEERING_WALL_BUILD_ONLY', material_fidelity='RIGID',
+                    scope='ENGINEERING_ONLY', sheets=[], topology={}, physics={},
+                    geometry=dict(kind='empty', center_x_m=.72),
+                    wall=dict(wall_gap_m=gap, thickness_m=.04, width_m=1.4,
+                              height_m=2., center_y_m=0., bottom_z_m=0., fixed=True))
+        with use_stage(stage):
+            bundle = create_scene(stage, spec, prim_root=f'/World/Gap{i}')
+        actual = read_wall_geometry(stage, bundle.evaluation_metadata['wall']['prim_path'])
+        built = actual['world_bounds_m']['min'][0] - .72
+        if abs(built-gap) > 1e-6 or actual['collision_enabled'] is not True:
+            raise ValueError('CONTINUOUS_WALL_GAP_READBACK_FAILED')
+        rows.append(dict(requested_m=gap, readback_m=built, geometry=actual))
+    samples = [sample_wall_gap(seed) for seed in (7, 41, 5090)]
+    if samples != [sample_wall_gap(seed) for seed in (7, 41, 5090)]:
+        raise ValueError('WALL_GAP_SAMPLING_NOT_REPRODUCIBLE')
+    write(path, dict(scope='USD build/readback only; zero physics steps',
+                     rows=rows, sampling=samples, quantization=False))
 
 
 def render(args, app):
@@ -148,7 +177,12 @@ def render(args, app):
             goals = dict(main=(smooth+[-.35, -3.1, 1.05], smooth+[.08, 0., -.02]),
                          front=(root+[1.2, -2.8, .9], root+[.1, 0., -.05]),
                          hands=(root+[.20, -.95, .65], root+[.40, 0., .30]))
-            if online_trace is not None:
+            if getattr(args, 'physics_model_diagnostic', False):
+                # Fixed world cameras expose pelvis and feet displacement.
+                goals = dict(main=(root0+[-.20,-3.1,1.0],root0+[.15,0.,-.05]),
+                             front=(root0+[.15,-.10,2.5],root0+[.28,0.,.10]),
+                             hands=(root0+[-.35,-.70,.90],root0+[.42,0.,.35]))
+            if online_trace is not None and not getattr(args, 'physics_model_diagnostic', False):
                 # The old opposite-side oblique camera was hidden behind an
                 # opaque curtain. A diagnostic overhead view reveals both
                 # hands; recorded states and the deployment camera stay fixed.
@@ -297,7 +331,7 @@ def render(args, app):
                             'NO TRAVERSABILITY MODEL | OFFLINE STATE REPLAY | actual robot + cloth, 10 Hz',
                             f'Actual fixed-tip depth: L={depth[0]:+.2f}cm R={depth[1]:+.2f}cm',
                             standing_line,
-                            'Gate revision: '+control_protocol.get('core_gate_revision','HISTORICAL_CORE_V1'),
+                            'Control protocol: '+control_protocol.get('core_protocol_data_version',control_protocol.get('core_gate_revision','UNRECORDED')),
                             ('POST-RUN STOP: '+str(error)) if error else 'POST-RUN: '+ordinary['phase']+' | all-body crossings='+str(len(ordinary.get('full_body_passage_records',[])))]
                         audit_path=ROOT/'research/round4070_comprehensive_traversability/sim5090_core_v1/GATE_AUDIT_V2.json'
                         if audit_path.exists():
@@ -404,11 +438,20 @@ def render(args, app):
                     depths=100*(standing_trace['tip'][current_index,:,0]-plane_x)
                     text.append(f'Actual fixed-tip depth vs initial plane L/R={depths[0]:+.1f}/{depths[1]:+.1f}cm')
                 if decision_time is not None and t>=float(decision_time):
-                    text.append('decision_source='+str(committed.get('decision_source','LEGACY_NOT_RELABELED')))
+                    source=committed.get('decision_source')
+                    text.append('decision_source='+str(source) if source is not None else
+                                'saved decision reason='+str(committed.get('reason'))+'; source field absent')
                 if failure and t >= float(failure.get('time_s', float('inf'))):
                     text.append('Task outcome unresolved (U): route stopped by the independent physical guard')
                 if getattr(args, 'segment_label', None):
                     text.insert(1, args.segment_label)
+            if getattr(args, 'physics_model_diagnostic', False):
+                cv2.rectangle(canvas,(1418,23),(1900,49),(24,24,24),-1)
+                cv2.putText(canvas,'OVERHEAD / SAVED NATIVE STATES',(1420,45),cv2.FONT_HERSHEY_SIMPLEX,.50,(255,255,255),2)
+                if ordinary is not None:
+                    acceptance=ordinary.get('acceptance',{})
+                    text.append('POST-RUN full_return='+str(acceptance.get('full_return'))+
+                                '; motion_quality='+str(acceptance.get('motion_quality')))
             import textwrap
             wrapped=[line for message in text for line in textwrap.wrap(message,width=90)]
             for j, message in enumerate(wrapped):
@@ -558,15 +601,23 @@ if __name__ == '__main__':
     p.add_argument('--wall-limit-s', type=float, default=900)
     p.add_argument('--alignment-diagnostic',action='store_true')
     p.add_argument('--online-diagnostic',action='store_true',help='Annotate a replay using only its saved causal online decision trace')
+    p.add_argument('--physics-model-diagnostic',action='store_true',help='Fixed world side/full-body, overhead, and hand cameras; saved Native cloth/robot only')
+    p.add_argument('--wall-gap-build-audit',type=Path)
     a=p.parse_args();a.output=a.output.resolve()
     if not a.source and not a.sequence_json:p.error('--source or --sequence-json required')
     if a.source:a.source=a.source.resolve()
-    lock_path=ROOT/'outputs/round4070_comprehensive_traversability/sim5090_v3/campaign.lock'
-    with lock_path.open('a+') as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    base=ROOT/'outputs/round4070_comprehensive_traversability'
+    with ExitStack() as locks:
+        for lock_path in (base/'sim5090_core_v1/coordinator.lock',
+                          base/'sim5090_skills_v1/ordinary_skills_queue.lock',
+                          base/'sim5090_v3/campaign.lock'):
+            lock=locks.enter_context(lock_path.open('a+'))
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         from isaaclab.app import AppLauncher
         app=AppLauncher(headless=True, enable_cameras=True, device='cuda:0').app
         try:
+            if a.wall_gap_build_audit:
+                wall_gap_build_audit(a.wall_gap_build_audit)
             render_sequence(a,app) if a.sequence_json else render(a,app)
         except BaseException as exc:
             # Kit fast shutdown can terminate Python before an exception

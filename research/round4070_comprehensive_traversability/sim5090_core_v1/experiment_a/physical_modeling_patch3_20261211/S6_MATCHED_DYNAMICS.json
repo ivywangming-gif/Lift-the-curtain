@@ -1,0 +1,142 @@
+{
+  "S1": {
+    "episode": "r2m_expa_physical_modeling_infra_patch3_train_S1_ccf83553c612682ccbdd_pbaa6d484ab4f",
+    "explicit_steps": 4212,
+    "raw_dt_s": 0.004999999999999893,
+    "retract_start_s": 15.545,
+    "retract_reference_jump_rad": 0.005456417798995972,
+    "max_reference_rate_rad_s": 1.1878252029418945,
+    "negative_base_velocity_sent": false,
+    "any_walk_command": false,
+    "root_max_post_retract_displacement_m": 0.0028104286175221205,
+    "root_peak_post_retract_speed_mps": 0.037338197231292725,
+    "root_peak_time_s": 15.610000000000001,
+    "first_post_retract_displacement_over_10mm_s": null,
+    "max_foot_x_change_m": [
+      3.3974647521972656e-06,
+      3.933906555175781e-06
+    ],
+    "foot_origin_max_vertical_change_m": [
+      1.6167759895324707e-06,
+      1.4118850231170654e-06
+    ],
+    "max_tilt_rad": 0.024306833744049072,
+    "full_return": true,
+    "phase_transitions": [
+      {
+        "time_s": 0.005,
+        "phase": "settle"
+      },
+      {
+        "time_s": 14.005,
+        "phase": "extend"
+      },
+      {
+        "time_s": 15.545,
+        "phase": "retract"
+      },
+      {
+        "time_s": 17.025,
+        "phase": "final_settle"
+      },
+      {
+        "time_s": 21.025000000000002,
+        "phase": "core_map_prepare"
+      },
+      {
+        "time_s": 21.045,
+        "phase": "complete"
+      }
+    ],
+    "raw_effort_source": "Saved native applied torque (diagnostic); model effort uses versioned computable PD proxy",
+    "foot_contact_and_com": "Not directly recorded; foot link trajectory is not a contact sensor or a mass-weighted CoM"
+  },
+  "S6": {
+    "episode": "r2m_expa_physical_modeling_infra_patch3_train_S6_025b3b12b144a12d31aa_p384094962008",
+    "explicit_steps": 4212,
+    "raw_dt_s": 0.004999999999999893,
+    "retract_start_s": 15.545,
+    "retract_reference_jump_rad": 0.005456417798995972,
+    "max_reference_rate_rad_s": 1.1878252029418945,
+    "negative_base_velocity_sent": false,
+    "any_walk_command": false,
+    "root_max_post_retract_displacement_m": 0.17040443420410156,
+    "root_peak_post_retract_speed_mps": 0.32513996958732605,
+    "root_peak_time_s": 16.9,
+    "first_post_retract_displacement_over_10mm_s": 15.790000000000001,
+    "max_foot_x_change_m": [
+      0.13365966081619263,
+      0.17496763169765472
+    ],
+    "foot_origin_max_vertical_change_m": [
+      0.012449968606233597,
+      0.01676308736205101
+    ],
+    "max_tilt_rad": 0.08181187510490417,
+    "full_return": false,
+    "phase_transitions": [
+      {
+        "time_s": 0.005,
+        "phase": "settle"
+      },
+      {
+        "time_s": 14.005,
+        "phase": "extend"
+      },
+      {
+        "time_s": 15.545,
+        "phase": "retract"
+      },
+      {
+        "time_s": 17.045,
+        "phase": "final_settle"
+      },
+      {
+        "time_s": 21.045,
+        "phase": "complete"
+      }
+    ],
+    "raw_effort_source": "Saved native applied torque (diagnostic); model effort uses versioned computable PD proxy",
+    "foot_contact_and_com": "Not directly recorded; foot link trajectory is not a contact sensor or a mass-weighted CoM"
+  },
+  "pair_quality": {
+    "root_initial_bit_exact": true,
+    "cloth_initial_bit_exact": true,
+    "reference_max_difference_rad": 0.0037311315536499023,
+    "applied_references_bit_exact": false,
+    "caveat": "Same intended path/cutoff, but feedback-governed references differ; not an exact open-loop command replay."
+  },
+  "online_saved_event": {
+    "decision": "BLOCKED",
+    "reason": "EARLY_BLOCKED_THRESHOLD",
+    "simulation_time_s": 15.505,
+    "elapsed_probe_s": 1.5,
+    "evidence": {
+      "p_block": 0.9974599340930581
+    },
+    "control_timing": {
+      "decision": "BLOCKED",
+      "t_committed_decision": 15.505,
+      "t_stop_advance_command": 15.52,
+      "t_actual_advance_stopped": 15.555,
+      "t_retract_start": 15.525,
+      "t_retract_complete": 21.005,
+      "t_passage_or_bypass_complete": null,
+      "world_fk_at_stop_command": [
+        [
+          0.3673955456378695,
+          0.18707784515651307,
+          0.35114008051409373
+        ],
+        [
+          0.37373353187375347,
+          -0.20107118275979266,
+          0.34259208717695755
+        ]
+      ],
+      "max_forward_travel_after_stop_command_m": 0.002995023612213941,
+      "actual_stop_velocity_threshold_mps": 0.005,
+      "actual_stop_consecutive_samples": 5
+    }
+  }
+}
