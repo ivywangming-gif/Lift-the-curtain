@@ -366,6 +366,39 @@ class CoreProbeSkills(FeedbackPassageSkills):
                 self.transition('complete','A1_PROBE_COMPLETE_NO_PASSAGE_MAP_CLAIM')
             elif t-self.phase_entered>5:self.abort('CORE_NO_REAL_VISIBLE_PASSAGE_MAP')
             else:return self.stationary_command(self.initial_reference.cpu().numpy())
+        if self.phase=='recover_walk':
+            duration=float(p.get('closure_recovery_walk_s',0.))
+            stop_s=float(p.get('closure_recovery_walk_stop_s',1.))
+            elapsed=t-self.phase_entered
+            if elapsed<duration:
+                self.stationary_command(self.initial_reference.cpu().numpy())
+                speed=float(p.get('closure_recovery_walk_speed_mps',.25))
+                direction=float(p.get('closure_recovery_walk_direction',-1.))
+                self.command[0,:]=self.torch.tensor([direction*speed,0.,0.],device=self.device)
+                self.last_command=self.command.clone();self.walk[:]=1.;self.heights[:]=.75
+                self.command_rows[-1].update(body_command=self.command[0].cpu().tolist(),
+                    walk_binary=1,recovery_walk=True)
+                return self.command
+            self.stationary_command(self.initial_reference.cpu().numpy())
+            quiet=(float(np.linalg.norm(self.filtered_velocity))<=.05
+                   and float(self.robot.data.root_ang_vel_b[0].norm())<=.15)
+            self.recovery_walk_quiet_s=getattr(self,'recovery_walk_quiet_s',0.)+.02 if quiet else 0.
+            if self.recovery_walk_quiet_s>=stop_s:
+                write(self.args.run_root/'recovery_walk_result.json',dict(
+                    schema='CLOSURE_RECOVERY_WALK_V1',direction=float(p.get('closure_recovery_walk_direction',-1.)),
+                    speed_mps=float(p.get('closure_recovery_walk_speed_mps',.25)),
+                    commanded_duration_s=duration,stop_quiet_s=stop_s,completed=True,
+                    proprioceptive_stop=True,geometry_not_used=True))
+                self.motion_complete=True
+                self.transition('complete','CLOSURE_RECOVERY_WALK_AND_PROPRIO_STOP_COMPLETE')
+            elif elapsed>=duration+max(2.,stop_s+2.):
+                write(self.args.run_root/'recovery_walk_result.json',dict(
+                    schema='CLOSURE_RECOVERY_WALK_V1',direction=float(p.get('closure_recovery_walk_direction',-1.)),
+                    speed_mps=float(p.get('closure_recovery_walk_speed_mps',.25)),
+                    commanded_duration_s=duration,stop_quiet_s=stop_s,completed=False,
+                    proprioceptive_stop=False,geometry_not_used=True))
+                self.abort('CLOSURE_RECOVERY_WALK_STOP_NOT_QUIET')
+            return self.command
         if self.phase in ('normal_side_tap','normal_side_move','normal_pass_tap','normal_pass_advance','normal_brake'):
             self.core_phase='APPROACH'if self.core_docking else'REFERENCE_PASSAGE'
             command=super().commands()
@@ -509,6 +542,9 @@ class CoreProbeSkills(FeedbackPassageSkills):
                     self.abort('LEGAL_PROPRIO_POST_RETRACT_STABILITY_TIMEOUT')
             if settled:
                 self.motion_complete=True;self.core_probe_done=True
+                if p.get('closure_recovery_walk_s') is not None:
+                    self.transition('recover_walk','CLOSURE_STABLE_BEFORE_RECOVERY_WALK')
+                    return self.stationary_command(self.initial_reference.cpu().numpy())
                 if self.core_online is not None:
                     if self.core_online.committed is None:self.core_online.finish_budget(t)
                     if self.core_online.committed['decision'] not in ('PASSABLE','BLOCKED'):

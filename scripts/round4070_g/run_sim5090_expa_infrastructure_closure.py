@@ -87,12 +87,93 @@ HYPOTHESES={
  'regression':('Check unchanged S1/S2 physical passage under the versioned recovery completion; no model or new labels', [('S1',dict(passage=True)),('S2',dict(passage=True))]),
  'proxies':('Actual full-body passage under onboard geometry and legal odometry, not probe completion; preserve proxy material identity', [('S7',dict(passage=True)),('S8',dict(passage=True)),('S9',dict(passage=True))]),
  'proxy_remaining':('Resume unexecuted S8 passage with current archived source hashes after an intentional implementation boundary; S7/S9 completed and are not replayed', [('S8',dict(passage=True))]),
+ 'matched_s4':('Separate the S4 2cm cloth-plus-wall response from a same-front-face bare wall and same-curtain no-wall control; fixed 49x65/API16, explicit offsets, FALCON and immediate release', []),
+ 'recovery_walk':('After a stable S6 blocked-condition retract, verify a short rearward normal-FALCON walk and proprioceptive stop; no map, model or physics changes', []),
 }
+
+def build_matched_s4_condition(condition, repeat):
+    """Build one matched S4/A-B-C condition without changing the controller.
+
+    A retains the 2 cm curtain-to-wall gap. B uses the same wall front face
+    (x=0.74 m) as A while removing the curtain. C retains the curtain and
+    removes the wall. The repeat changes only the native initial seed.
+    """
+    # Derive from the immutable, already executed S4 fine/API16 task. Calling
+    # the older builder here would try to write a changed same-name protocol
+    # into the historical PATCH3 directory.
+    reference_run = old.BASE / 'ordinary_skills_queue' / 'expa_infrastructure_closure_v1_S4_fine_2c27e2b286314de9'
+    raw_job = old.expa.read(reference_run / 'run_config.json')
+    allowed = old.queue.VALUE_OPTIONS | old.queue.FLAG_OPTIONS | old.queue.METADATA
+    job = {key: value for key, value in raw_job.items() if key in allowed}
+    asset = old.expa.read(job['scene_config'])
+    spec = asset['scene_config']
+    if condition == 'B_BARE_WALL':
+        spec['geometry']['kind'] = 'rigid_board'
+        # Rigid-board construction adds half the wall thickness to the
+        # candidate plane. Shift the plane so its front face remains x=.74 m.
+        spec['geometry']['center_x_m'] = .74
+        spec['wall']['initial_gap_m'] = 0.0
+    elif condition == 'C_NO_WALL':
+        spec['wall'] = None
+    elif condition != 'A_S4':
+        raise ValueError('UNKNOWN_MATCHED_S4_CONDITION')
+    spec.pop('physical_config_id', None)
+    cfg = old.queue.digest(spec)[:16]
+    spec['physical_config_id'] = asset['physical_config_id'] = cfg
+    protocol = old.expa.read(job['standing_protocol'])
+    protocol['matched_condition'] = condition
+    protocol['matched_repeat'] = int(repeat)
+    protocol['matched_wall_front_x_m'] = .74
+    protocol['matched_protocol_revision'] = 'S4_TARGETED_MATCHED_ABC_V1'
+    token = f'{condition.lower()}_r{repeat}'
+    name = f'{REV.lower()}_matched_{token}_{old.queue.digest([cfg, protocol])[:16]}'
+    asset_path = OUT / 'scene_configs' / f'{name}.json'
+    protocol_path = OUT / 'protocols' / f'{name}.json'
+    old.immutable(asset_path, asset)
+    old.immutable(protocol_path, protocol)
+    item = {}
+    job.update(id=name, scene_config=str(asset_path), standing_protocol=str(protocol_path),
+               seed=8500 + int(repeat), requires_acceptance=[])
+    item.update(id=name, scene_family=condition, scene_id=asset['scene_id'],
+                physical_config_id=cfg, scene_config=str(asset_path),
+                protocol=str(protocol_path), protocol_sha256=old.expa.sha(protocol_path),
+                run=str(old.BASE / 'ordinary_skills_queue' / name),
+                matched_condition=condition, matched_repeat=int(repeat),
+                matched_wall_front_x_m=.74, formal_eligible=False)
+    return job, item
+
+def build_recovery_walk_s6():
+    """Reuse one already stable S6 probe and append a bounded rearward walk."""
+    reference_run = old.BASE / 'ordinary_skills_queue' / 'expa_infrastructure_closure_v1_S6_fine_873df3e7af10d234'
+    raw_job = old.expa.read(reference_run / 'run_config.json')
+    allowed = old.queue.VALUE_OPTIONS | old.queue.FLAG_OPTIONS | old.queue.METADATA
+    job = {key: value for key, value in raw_job.items() if key in allowed}
+    asset = old.expa.read(job['scene_config'])
+    protocol = old.expa.read(job['standing_protocol'])
+    protocol.update(closure_recovery_walk_s=.8, closure_recovery_walk_speed_mps=.25,
+                    closure_recovery_walk_direction=-1., closure_recovery_walk_stop_s=1.,
+                    targeted_resolution_revision='S4_TARGETED_RECOVERY_WALK_V1',
+                    formal_eligible=False, no_reference_label=True, no_model_training=True)
+    name = f'{REV.lower()}_s6_recovery_walk_{old.queue.digest(protocol)[:16]}'
+    asset_path = OUT / 'scene_configs' / f'{name}.json'
+    protocol_path = OUT / 'protocols' / f'{name}.json'
+    old.immutable(asset_path, asset)
+    old.immutable(protocol_path, protocol)
+    job.update(id=name, scene_config=str(asset_path), standing_protocol=str(protocol_path),
+               seed=8500, requires_acceptance=[])
+    item = dict(id=name, scene_family='S6', scene_id=asset['scene_id'],
+                physical_config_id=asset['physical_config_id'], scene_config=str(asset_path),
+                protocol=str(protocol_path), protocol_sha256=old.expa.sha(protocol_path),
+                run=str(old.BASE / 'ordinary_skills_queue' / name), formal_eligible=False,
+                recovery_walk=True, no_reference_label=True)
+    return job, item
 
 def execute(group):
     OUT.mkdir(parents=True,exist_ok=True)
     old.immutable(OUT/'EVALUATION_DEFINITION.json',EVAL)
     reason,design=HYPOTHESES[group]
+    if group == 'matched_s4':
+        design = [(f'A_S4:{i}', {}) for i in range(3)] + [(f'B_BARE_WALL:{i}', {}) for i in range(3)] + [(f'C_NO_WALL:{i}', {}) for i in range(3)]
     saved=OUT/f'REGISTRATION_{group.upper()}.json'
     with (old.V/'coordinator.lock').open('a+') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -102,7 +183,14 @@ def execute(group):
             reg=old.expa.read(saved);manifest=Path(reg['manifest'])
             if old.expa.sha(manifest)!=reg['manifest_sha256']:raise ValueError('MANIFEST_HASH_MISMATCH')
         else:
-            pairs=[build(scene,**kwargs) for scene,kwargs in design]
+            if group == 'matched_s4':
+                pairs=[build_matched_s4_condition(scene, int(repeat))
+                       for token, _ in design
+                       for scene, repeat in [token.split(':')]]
+            elif group == 'recovery_walk':
+                pairs=[build_recovery_walk_s6()]
+            else:
+                pairs=[build(scene,**kwargs) for scene,kwargs in design]
             for job,_ in pairs:old.expa.preflight(job)
             r=old.queue.register([j for j,_ in pairs],REV+': '+reason,
                 repair_reason='Targeted engineering resolution under current owner instruction; zero training updates',rolling=True)
