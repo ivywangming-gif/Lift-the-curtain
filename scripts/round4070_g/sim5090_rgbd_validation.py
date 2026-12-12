@@ -63,7 +63,12 @@ class RGBDValidationSkills(FoundationContactSkills):
         self.last_command=self.command.clone()
         return self.command
     def capture(self):
-        c=self.camera_config;t0=time.monotonic();self.sim.render();self.camera.update(.1,force_recompute=True)
+        c=self.camera_config;t0=time.monotonic()
+        if getattr(self,'protocol',{}).get('recovery_sensor_mount_v1'):
+            # Native renderer only. No world pose is returned to perception.
+            from recovery_sensor import bind_camera_for_exposure
+            bind_camera_for_exposure(self.camera,self.robot,c)
+        self.sim.render();self.camera.update(.1,force_recompute=True)
         rgb=self.camera.data.output['rgb'][0,:,:,:3].cpu().numpy().copy()
         depth=self.camera.data.output['distance_to_image_plane'][0].cpu().numpy().squeeze().copy()
         k=self.camera.data.intrinsic_matrices[0].cpu().numpy().copy();poses=self.encoder_poses();fk=self.camera_extrinsic(poses[c['parent_link']])

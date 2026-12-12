@@ -32,8 +32,7 @@ class ArmKinematics:
         return transform
 
 
-def make_bank(path,varied=False):
-    urdf=Path('/home/ivy/robotics/FALCON-original/humanoidverse/data/robots/g1/g1_29dof_fakehand.urdf')
+def make_bank(path,varied=False,urdf=Path('/home/ivy/robotics/FALCON-original/humanoidverse/data/robots/g1/g1_29dof_fakehand.urdf')):
     library=ROOT/'outputs/round4070_comprehensive_traversability/sim5090_v2/native_calibration01/native_collision_library_5090.json'
     kin=ArmKinematics(urdf);lib=read(library);offsets=[]
     for side in ('left','right'):

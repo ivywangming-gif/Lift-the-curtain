@@ -203,6 +203,13 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
             self.plane=float(read(source)['scene_config']['geometry']['center_x_m'])
             if not np.isfinite(self.plane)or not .72<=self.plane<=1.50:
                 raise ValueError('EXPA_AUTHORED_PLANE_OUTSIDE_REGISTERED_CONTROL_RANGE')
+        if getattr(self,'protocol',{}).get('recovery_wall_front_m') is not None:
+            # Keep the 0.72 m construction frame and the exact same root reset.
+            # A separate board offset is authored in the scene, never in commands.
+            spec=read(source)['scene_config']
+            expected=float(self.protocol['recovery_wall_front_m'])
+            if abs(self.plane + spec['wall']['initial_gap_m'] - expected)>1e-7:
+                raise ValueError('RECOVERY_MISMATCHED_BARRIER')
         if getattr(a,'task','') in ('standing_probe','ordinary_skills') and read(source)['scene_id'] in ('BI_C_LEFT_EDGE_FIXED','BI_C_RIGHT_EDGE_FIXED'):
             self.asset=copy.deepcopy(read(source));spec=self.asset['scene_config'];spec['geometry']['center_x_m']=self.plane;spec['geometry']['center_y_m']=0.
             import hashlib
@@ -290,6 +297,13 @@ class FoundationContactSkills(FoundationSkills, ClothSkills):
                 for header in headers:
                     actors = [str(PhysicsSchemaTools.intToSdfPath(a)) for a in (header.actor0, header.actor1)]
                     if not any('/World/Bimanual/RigidBarrier' in p for p in actors):
+                        continue
+                    if getattr(self,"protocol",{}).get('recovery_trace_v1'):
+                        for j in range(header.contact_data_offset, header.contact_data_offset + header.num_contact_data):
+                            point = data[j]
+                            self.board_contacts.append(dict(step=self.elapsed+1,actors=actors,
+                                separation_m=float(point.separation),
+                                impulse=np.asarray(point.impulse).tolist() if hasattr(point,'impulse') else None))
                         continue
                     if not any(s + '_rubber_hand' in p for p in actors for s in ('left', 'right')):
                         continue

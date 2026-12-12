@@ -7,7 +7,7 @@ Contact curriculum is gated separately; free-space reward is not passage proof.
 from __future__ import annotations
 
 import argparse
-import fcntl
+from recovery_lock import lock_exclusive
 import json
 import os
 from pathlib import Path
@@ -55,6 +55,8 @@ class NativeSkills:
         from lift_curtain.control.falcon_adapter import FalconAdapter
         self.torch = torch
         self.args = args
+        if args.bent_seed:
+            self.bent_reference = read(args.bent_seed)
         self.n = args.num_envs
         self.device = 'cuda:0'
         self.dt=args.physics_dt
@@ -67,7 +69,7 @@ class NativeSkills:
         stage = get_current_stage()
         for i in range(self.n):
             UsdGeom.Xform.Define(stage, f'/World/envs/env_{i}')
-        asset = ROOT / 'external_inputs/g1_5090_generated/g1_29dof_falcon_rubberhand.usd'
+        asset = Path(os.environ.get('LTC_G1_USD', ROOT / 'external_inputs/g1_5090_generated/g1_29dof_falcon_rubberhand.usd'))
         actuator = ImplicitActuatorCfg if args.actuator_mode == 'implicit' else IdealPDActuatorCfg
         self.robot = Articulation(ArticulationCfg(
             prim_path='/World/envs/env_.*/Robot',
@@ -92,6 +94,13 @@ class NativeSkills:
             self.closure_foot_sensor = ContactSensor(ContactSensorCfg(
                 prim_path='/World/envs/env_.*/Robot/.*ankle_roll_link',
                 update_period=0., history_length=1, track_air_time=True))
+        self.recovery_hand_sensor = None
+        if getattr(self,'protocol',{}).get('recovery_trace_v1'):
+            from isaaclab.sensors import ContactSensor, ContactSensorCfg
+            # Normal force summed over rigid contacts per link. Offline only.
+            self.recovery_hand_sensor = ContactSensor(ContactSensorCfg(
+                prim_path='/World/envs/env_.*/Robot/.*rubber_hand',
+                update_period=0., history_length=1))
         self.contact_count = 0
         self.minimum_contact_separation = 0.
         self.contact_violations = {}
@@ -138,6 +147,16 @@ class NativeSkills:
             raise RuntimeError('ACTUAL_ARTICULATION_SOLVER_COVERAGE_MISMATCH')
         write(args.run_root/'solver_parameter_readback.json',solver_readback)
         from physics_native_bind import query_native_inventory
+        if os.environ.get("LTC_CALIBRATION_VERIFIER"):
+            # Run the exact archived verifier bound to the Windows V3 library.
+            import importlib.util
+            path = Path(os.environ["LTC_CALIBRATION_VERIFIER"])
+            if sha(path) != "45ecac9c37d4e350f57bff7aee687a5a0902cac1bac94ab80d592e262b0ce218":
+                raise RuntimeError("UNRECOGNIZED_CALIBRATION_VERIFIER")
+            spec = importlib.util.spec_from_file_location("archived_verifier", path)
+            verifier = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(verifier)
+            query_native_inventory = verifier.query_native_inventory
         from audit_sim5090_cloth import bind_library
         write(args.run_root/'native_body_inventory.json', query_native_inventory(stage, self.robot))
         layers={str(Path(l.realPath)):sha(l.realPath) for l in stage.GetUsedLayers() if l.realPath and Path(l.realPath).is_file()}
@@ -357,6 +376,8 @@ class NativeSkills:
         desired[:, 8] = -.22
         desired[:, 3] = .4
         desired[:, 10] = .4
+        if self.args.bent_seed:
+            desired[:] = torch.as_tensor(self.bent_reference,device=self.device)
         if getattr(self.args,'arm_task','reach')=='mirrored_opening':
             desired[:,0]=-.9;desired[:,7]=-.9
             desired[:,1]=.15;desired[:,8]=-.15
@@ -450,6 +471,9 @@ class NativeSkills:
         if hasattr(self,'constrain_upper_targets'):
             target=self.constrain_upper_targets(target)
         target = torch.maximum(torch.minimum(target, self.hi), self.lo)
+        if getattr(self,'protocol',{}).get('recovery_trace_v1'):
+            from recovery_trace import capture_command
+            capture_command(self, action, residual, target)
         self.target = target
         self.previous_action = action.clone()
         if not self.args.official_upper_residual:
@@ -598,6 +622,11 @@ def save_trace(env, root):
         note='Free-space motion diagnostics; near-field cloth task retains its independent protection at every step from initialization'))
     write(root/'telemetry.json', env.samples)
     write(root/'episode_results.json', env.episode_results)
+    if getattr(env,'recovery_rows',None):
+        np.savez_compressed(root/'control_50hz.npz', **{
+            key:np.asarray([row[key] for row in env.recovery_rows])
+            for key in env.recovery_rows[0]})
+        write(root/'barrier_contacts.json',env.board_contacts)
     if hasattr(env, 'save_task'):
         env.save_task()
     if env.record:
@@ -717,6 +746,17 @@ def execute(args):
     else:
         env = NativeSkills(args)
     obs = env.observation()
+    if (os.name=='nt' and args.ordinary_test=='workflow'
+            and getattr(env,'protocol',{}).get('recovery_trace_v1')):
+        # Discard unused startup pages of *this* headless camera worker once.
+        # Never touch other processes, system limits or the resource checks.
+        import ctypes,gc,psutil
+        gc.collect()
+        me=ctypes.windll.kernel32.GetCurrentProcess()
+        before=psutil.virtual_memory().available/1024**2
+        ok=ctypes.windll.psapi.EmptyWorkingSet(ctypes.c_void_p(me))
+        write(args.run_root/'startup_memory.json',dict(trimmed_own_working_set=bool(ok),
+              before_available_mib=before,after_available_mib=psutil.virtual_memory().available/1024**2))
     peak = resources()
     updates = []
     evaluated_done = torch.zeros(args.num_envs, dtype=torch.bool, device='cuda:0')
@@ -949,7 +989,10 @@ def main():
     p.add_argument('--record', action='store_true')
     p.add_argument('--seed', type=int, default=5090)
     p.add_argument('--preflight-only',action='store_true')
+    p.add_argument('--bent-seed',type=Path,help='Empty-space, stationary Native initialization only')
     args = p.parse_args()
+    if args.bent_seed and not (args.task=='empty' and args.mode=='eval' and args.episode_s<12 and args.num_envs==1):
+        p.error('Use a single stationary empty environment before locomotion')
     if args.num_envs < 1 or args.num_envs > 16:
         p.error('Measured-scale bound: 1..16 environments')
     if not .95 <= args.robot_mass_scale <= 1.05:
@@ -1001,10 +1044,13 @@ def main():
     signal.signal(signal.SIGTERM, stop)
     signal.signal(signal.SIGINT, stop)
     lock_path = ROOT/'outputs/round4070_comprehensive_traversability/sim5090_v3/campaign.lock'
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
     with lock_path.open('a+') as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        lock_exclusive(lock)
         write(args.run_root/'run_config.json', dict(**{k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
-            owner_authorization='2026-11-29 project-owner instruction: FALCON virtual base/contact skill pretraining and targeted PPO',
+            owner_authorization=('Rigid contact recovery engineering evaluation only; original actor, no training'
+                if args.bent_seed or (args.standing_protocol and read(args.standing_protocol).get('recovery_trace_v1'))
+                else '2026-11-29 project-owner instruction: FALCON virtual base/contact skill pretraining and targeted PPO'),
             code_sha256=sha(Path(__file__)), model_code_sha256=sha(Path(__file__).with_name('sim5090_falcon_skill_model.py')),
             original_falcon_source_commit='a967a6d8494f57777cf8d266a644ac8e45833301'))
         resources()
@@ -1012,9 +1058,26 @@ def main():
         faulthandler.enable()
         if not args.disable_periodic_stack_dump:
             faulthandler.dump_traceback_later(90, repeat=True)
+        if os.name=='nt' and args.standing_protocol and read(args.standing_protocol).get('recovery_trace_v1'):
+            # Worker thread only. Keep the system awake until process exit.
+            # No change to display state or power plan.
+            import ctypes
+            ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)
+            # Request finer process-local scheduling while waiting for GPU work.
+            # Physics dt and all command/observation clocks are simulation-based.
+            import atexit
+            if ctypes.windll.winmm.timeBeginPeriod(1)==0:
+                atexit.register(ctypes.windll.winmm.timeEndPeriod,1)
         from isaaclab.app import AppLauncher
         app_started_wall=time.monotonic()
-        app = AppLauncher(headless=True, device='cuda:0', multi_gpu=False,enable_cameras=(args.task=='ordinary_skills' and args.ordinary_test in ('dock','side','workflow')) or args.task in ('rgbd_cloth','rgbd_validate') or (args.task=='standing_probe' and args.standing_test in ('dock','contact'))).app
+        graphics={}
+        if (os.name=='nt' and args.standing_protocol and read(args.standing_protocol).get('recovery_trace_v1')
+                and args.task=='ordinary_skills' and args.ordinary_test=='workflow'):
+            # The Lab Windows headless-rendering experience forces Vulkan. On
+            # this driver RTX SceneDB crashed before the SimulationApp returned.
+            graphics['kit_args']='--/app/vulkan=false'
+            print('RECOVERY_WINDOWS_GRAPHICS',graphics,flush=True)
+        app = AppLauncher(**graphics,headless=True, device='cuda:0', multi_gpu=False,enable_cameras=(args.task=='ordinary_skills' and args.ordinary_test in ('dock','side','workflow')) or args.task in ('rgbd_cloth','rgbd_validate') or (args.task=='standing_probe' and args.standing_test in ('dock','contact'))).app
         if args.standing_protocol and read(args.standing_protocol).get('core_protocol_data_version','').startswith('R2M_EFFECTIVE_PROBE_V2'):
             write(args.run_root/'quality_kit_startup_timing.json',dict(app_launcher_wall_s=time.monotonic()-app_started_wall,
                 scope='AppLauncher construction only; task USD build and physical initialization are separate',physics_dt_s=args.physics_dt))

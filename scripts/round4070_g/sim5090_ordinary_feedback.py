@@ -37,7 +37,15 @@ def feedback_command(error,velocity,error_yaw,yaw_rate,rotation,previous,p,braki
 class FeedbackPassageSkills(OrdinarySkills):
     def build_task(self,stage):
         super().build_task(stage)
-        if not self.vision_enabled:raise ValueError('V34_REQUIRES_REAL_ONBOARD_RGBD')
+        if not self.vision_enabled and not (
+            self.protocol.get('recovery_trace_v1') and self.isolated_contact
+            and self.protocol.get('core_role') == 'probe'
+            and self.protocol.get('r2m_execution_mode') == 'A1-Probe'
+            and not self.protocol.get('core_rgbd_approach')
+            and not self.protocol.get('core_online_controller')
+            and self.args.ordinary_test == 'reach' and self.args.initial_pose is not None
+        ):
+            raise ValueError('V34_REQUIRES_REAL_ONBOARD_RGBD')
         self.feedback_rows=[];self.wall_audit=[];self.visual_map=None;self.map_history=[]
         if self.protocol.get('gravity_aligned_foot_odometry_v37'):
             from sim5090_feedback_odometry import GravityAlignedFootOdometry

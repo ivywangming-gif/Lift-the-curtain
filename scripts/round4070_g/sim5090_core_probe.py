@@ -24,6 +24,15 @@ def validate_core(a):
     if 'core_speed_diagnostic_tail_s'in p:
         if p.get('core_gate_revision')!='CORE_EVIDENCE_GATES_V2'or not 0<float(p['core_speed_diagnostic_tail_s'])<=2.:
             raise ValueError('CORE_DIAGNOSTIC_CONTINUATION_MUST_BE_BOUNDED_2S')
+    if p.get('recovery_governor') is not None:
+        if (p['recovery_governor'] not in ('COUPLED_V1','COUPLED_V2','COUPLED_V3') or not p.get('recovery_trace_v1')
+                or p.get('core_online_controller') or p.get('formal_eligible') is not False
+                or p.get('core_rgbd_approach') or not p.get('deployment_consistent_online_v1')
+                or p.get('closure_stop_revision')!='IMMEDIATE_RELEASE_NO_FIXED_HOLD_V1'
+                or p.get('closure_return_revision') or not 0<p['advance_budget_s']<=5.5
+                or p.get('closure_settle_revision')!='LEGAL_PROPRIO_STABILITY_V1'
+                or p.get('closure_stability_timeout_s')!=12.):
+            raise ValueError('RECOVERY_REQUIRES_CONTROLLED_ENGINEERING_PROTOCOL')
     if p.get('single_hand_nudge_v40') or p.get('diagonal_task_residual_v48') or a.checkpoint:raise ValueError('CORE_NO_NUDGE_OR_PPO')
     if 'core_v4_first_response_hold_grace_s'in p and not 0<float(p['core_v4_first_response_hold_grace_s'])<=1.:
         raise ValueError('CORE_V4_RESPONSE_INFORMATION_GRACE_MUST_BE_BOUNDED_1S')
@@ -122,6 +131,9 @@ class CoreProbeSkills(FeedbackPassageSkills):
             relevant=[b for b in bounds if b[1][1]>=center[1]-size[1]/2 and b[0][1]<=center[1]+size[1]/2 and b[1][2]>=center[2]-size[2]/2 and b[0][2]<=center[2]+size[2]/2]
             gap=front-max(b[1][0]for b in relevant)
             write(self.args.run_root/'core_initial_rigid_clearance.json',dict(actual_front_x_m=front,minimum_native_AABB_gap_m=float(gap),contact_offset_m=.005,scope='Initialization validity only; not a controller or classification input'))
+            expected=self.protocol.get('recovery_wall_front_m')
+            if expected is not None and abs(front-expected)>1e-7:
+                raise ValueError('RECOVERY_ACTUAL_FRONT_MISMATCH')
             if gap<.005:raise ValueError('CORE_INITIAL_RIGID_GEOMETRY_CLEARANCE_INVALID')
         from sim5090_expa_geometry_record import capture
         capture(self,event='initialized_native_state')
@@ -133,7 +145,21 @@ class CoreProbeSkills(FeedbackPassageSkills):
         return getattr(self,'core_navigation_map',None) is None
 
     def capture(self):
+        stationary=self.protocol.get('recovery_stationary_map_v1')
+        if stationary:
+            if (self.protocol.get('r2m_execution_mode')!='A1-Passage' or self.core_online is not None
+                    or self.protocol.get('passage_side')!='center' or not self.protocol.get('recovery_sensor_mount_v1')
+                    or self.protocol.get('core_rgbd_approach') or self.args.ordinary_test!='workflow'):
+                raise ValueError('STATIONARY_RGBD_MAP_REQUIRES_CONTROLLED_CENTER_PASSAGE')
+            # Once frozen, accept_visual_map_candidate rejects all replacements.
+            # Suppress only redundant audit renders on this constrained host.
+            if self.core_navigation_map is not None:
+                return
         super().capture()
+        if stationary and getattr(self,'perception_frame_metadata',{}).get('warmup'):
+            # Ignore the transport priming sample. Never use it as a target.
+            self.visual_map=None
+            return
         # A docked camera cannot see both aperture edges. For the explicitly
         # controlled center route, use its real local depth plane for heading
         # and the 3m target; do not invent clipped edges or lateral candidates.
@@ -153,6 +179,8 @@ class CoreProbeSkills(FeedbackPassageSkills):
                 self.robot.data.projected_gravity_b[0].cpu().numpy(),self.elapsed,
                 self.args.run_root/'rgbd_frames'/f'{len(self.visual_records)-1:08d}.npz')
             self.map_history.append(copy.deepcopy(self.visual_map))
+        if stationary and self.phase=='settle' and self.visual_map is not None:
+            self.freeze_navigation_map()
 
     def freeze_navigation_map(self):
         if self.core_navigation_map is None and self.visual_map is not None:
@@ -329,7 +357,7 @@ class CoreProbeSkills(FeedbackPassageSkills):
             self.command_rows[-1].update(body_command=self.command[0].cpu().tolist(),walk_binary=int(self.walk[0]),heading_response_diagnostic=True)
             return self.command
         if self.phase=='settle':
-            if t>=10 and self.elapsed-self.last_capture>=40:self.capture()
+            if self.vision_enabled and t>=10 and self.elapsed-self.last_capture>=40:self.capture()
             if t>=p['settle_s']:
                 if self.core_docked:
                     if p.get('experiment_a_controlled_alignment'):self.begin_precontact_alignment()
@@ -441,6 +469,9 @@ class CoreProbeSkills(FeedbackPassageSkills):
             if diagnostic_cutoff is not None and t-self.motion_origin>=float(diagnostic_cutoff):
                 self.core_cutoff_step=self.elapsed
                 self.transition('retract','ENGINEERING_PAIRED_FIXED_TIME_CUTOFF')
+        if p.get('recovery_governor') in ('COUPLED_V1','COUPLED_V2','COUPLED_V3') and self.phase in ('extend','retract'):
+            from recovery_governor import reference
+            return self.stationary_command(reference(self,err,load,t,.02/duration))
         if self.phase=='extend':
             self.core_phase='ADVANCE'
             if p.get('standing_retreat_response_revision')=='R2M_LEGAL_STANCE_RESPONSE_V1':
@@ -538,6 +569,12 @@ class CoreProbeSkills(FeedbackPassageSkills):
                 quiet=gyro<=.15 and joint_speed<=.30 and own_speed<=.05 and hand_speed<=.10
                 self.closure_stable_s=getattr(self,'closure_stable_s',0.)+.02 if quiet else 0.
                 settled=self.closure_stable_s>=1.
+                if p.get('recovery_governor') in ('COUPLED_V2','COUPLED_V3'):
+                    from recovery_governor import odometry_settled
+                    if not hasattr(self,'recovery_odom_window'):
+                        self.recovery_odom_window=[]
+                    stable_xy=odometry_settled(self.recovery_odom_window,self.odom.pose[:2,3])
+                    settled=settled and stable_xy
                 if not settled and t-self.phase_entered>=float(p.get('closure_stability_timeout_s',8.)):
                     self.abort('LEGAL_PROPRIO_POST_RETRACT_STABILITY_TIMEOUT')
             if settled:
@@ -604,6 +641,16 @@ class CoreProbeSkills(FeedbackPassageSkills):
         desired=self.closure_return_start+(goal-self.closure_return_start)*alpha
         self.core_progress[:]=1.-alpha
         return desired,x>=1.
+
+    def constrain_upper_targets(self,target):
+        target=super().constrain_upper_targets(target)
+        delta=getattr(self,'recovery_reverse_delta',None)
+        if delta is not None and self.phase=='retract':
+            old=self.target[0,15:]
+            dq=self.torch.as_tensor(delta,device=self.device,dtype=old.dtype)
+            oppose=((target[0,15:]-old)*dq<0)&(dq.abs()>1.e-5)
+            target[0,15:]=self.torch.where(oppose,old,target[0,15:])
+        return target
 
     def stationary_command(self,desired):
         self.upper+=(self.torch.as_tensor(np.asarray(desired),device=self.device)[None]-self.upper).clamp(-self.args.upper_target_rate*.02,self.args.upper_target_rate*.02)
@@ -707,7 +754,7 @@ class CoreProbeSkills(FeedbackPassageSkills):
         online_metadata=self.core_online.metadata()if self.core_online is not None else None
         if online_metadata is not None:
             write(self.args.run_root/'online_decision_trace.json',_finite_json(online_metadata))
-        write(self.args.run_root/'core_trial_result.json',_finite_json(dict(schema='CORE_V1_PHYSICAL_TRIAL',role=self.protocol['core_role'],controller='Frozen original FALCON + preserved standing path + direct RGBD/foot-odom feedback',no_nudge=True,no_low_level_training=True,no_traversability_model=True,probe_complete=self.core_probe_done,observation_cutoff_step=self.core_cutoff_step,per_hand_peak_reference_fraction=self.core_peak_progress,blocked_reference_events=self.core_block_events,raw_result_sha256=sha(self.args.run_root/'ordinary_skill_result.json'),legal_index=str(self.core_record_dir/'index.json'),initial_stance='RGBD_APPROACHED_AND_DOCKED'if self.protocol.get('core_rgbd_approach')else'CONTROLLED_INITIAL_STANCE',reference_label='U',reference_label_generated_independently=True)))
+        write(self.args.run_root/'core_trial_result.json',_finite_json(dict(schema='CORE_V1_PHYSICAL_TRIAL',role=self.protocol['core_role'],controller=('Frozen FALCON + controlled start + legal proprioception' if self.protocol.get('recovery_trace_v1') and not self.vision_enabled else 'Frozen original FALCON + preserved standing path + direct RGBD/foot-odom feedback'),no_nudge=True,no_low_level_training=True,no_traversability_model=True,probe_complete=self.core_probe_done,observation_cutoff_step=self.core_cutoff_step,per_hand_peak_reference_fraction=self.core_peak_progress,blocked_reference_events=self.core_block_events,raw_result_sha256=sha(self.args.run_root/'ordinary_skill_result.json'),legal_index=str(self.core_record_dir/'index.json'),initial_stance='RGBD_APPROACHED_AND_DOCKED'if self.protocol.get('core_rgbd_approach')else'CONTROLLED_INITIAL_STANCE',reference_label='U',reference_label_generated_independently=True)))
         if online_metadata is not None:
             core=read(self.args.run_root/'core_trial_result.json')
             core.update(no_traversability_model=False,online_method=self.core_online.method,

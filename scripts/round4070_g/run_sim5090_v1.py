@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import argparse
 import copy
-import fcntl
+from recovery_lock import lock_exclusive
 import hashlib
 import json
 import os
@@ -227,7 +227,7 @@ def execute(args):
 
     OUTPUT.mkdir(parents=True, exist_ok=True)
     lock = (OUTPUT / "campaign.lock").open("a+")
-    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    lock_exclusive(lock)
     other_kit = [p.pid for p in psutil.process_iter(["cmdline"])
                  if p.pid != os.getpid() and any("kit/kit" in c or "--worker" == c and
                     "run_sim5090_v1.py" in " ".join(p.info["cmdline"] or [])

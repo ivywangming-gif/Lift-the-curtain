@@ -8,6 +8,10 @@ def capture(skill, event=None):
         return
     if not hasattr(skill, 'expa_geometry_rows'):
         skill.expa_geometry_rows=[];skill.expa_geometry_chunks=[]
+        if skill.protocol.get('recovery_trace_v1'):
+            np.save(skill.args.run_root/'recovery_faces.npy',np.concatenate([
+                np.asarray(f).reshape(-1,3)+offset
+                for f,offset in zip(skill.bundle.faces,skill.bundle.offsets)]))
         skill.expa_geometry_phase=None;skill.expa_geometry_decision=False
     decision=getattr(getattr(skill,'core_online',None),'committed',None)
     changed=skill.phase!=skill.expa_geometry_phase

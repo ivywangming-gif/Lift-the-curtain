@@ -36,7 +36,12 @@ class StandingProbeSkills(FoundationContactSkills):
         self.guidance=RGBDGuidance(c,self.args.side)
         self.masker=GroundedMask(c['grounding_dino_local_path'],c['sam_local_path'],c.get('python_overlay_path'),c.get('vision_device','cuda:0'))
         DomeLightCfg(intensity=1800).func('/World/StandingLight',DomeLightCfg(intensity=1800))
-        self.camera=Camera(CameraCfg(prim_path='/World/envs/env_0/Robot/'+c['parent_link']+'/StandingRGBD',
+        camera_path='/World/envs/env_0/Robot/'+c['parent_link']+'/StandingRGBD'
+        if self.protocol.get('recovery_sensor_mount_v1'):
+            # A separate sensor prim avoids the stale reset transform of the
+            # nested USD camera in the local Windows headless experience.
+            camera_path='/World/envs/env_0/StandingRGBD'
+        self.camera=Camera(CameraCfg(prim_path=camera_path,
             width=c['width'],height=c['height'],data_types=['rgb','distance_to_image_plane'],update_period=.1,
             offset=CameraCfg.OffsetCfg(pos=tuple(c['position_link_m']),rot=tuple(c['orientation_world_convention_wxyz']),convention='world'),
             spawn=PinholeCameraCfg(focal_length=c['focal_length_mm'],horizontal_aperture=c['horizontal_aperture_mm'],clipping_range=tuple(c['clipping_range_m'])),update_latest_camera_pose=True))
@@ -560,6 +565,11 @@ class StandingProbeSkills(FoundationContactSkills):
                 foot_ground_points=np.asarray([contacts.get(s,{}).get('points',0) for s in ('left','right')]),
                 foot_ground_impulse=np.asarray([contacts.get(s,{}).get('impulse',[0.,0.,0.]) for s in ('left','right')]),
                 foot_ground_separation=np.asarray([contacts.get(s,{}).get('minimum_separation_m',0.) for s in ('left','right')]))
+            if getattr(self,'recovery_hand_sensor',None) is not None:
+                self.recovery_hand_sensor.update(self.dt,force_recompute=True)
+                sensor=self.recovery_hand_sensor
+                ids=[sensor.body_names.index(h+'_rubber_hand') for h in ('left','right')]
+                self.standing_rows[-1]['hand_net_normal_force_w']=sensor.data.net_forces_w[0,ids].cpu().numpy().copy()
             if self.closure_foot_sensor is not None:
                 self.closure_foot_sensor.update(self.dt, force_recompute=True)
                 sensor=self.closure_foot_sensor.data
