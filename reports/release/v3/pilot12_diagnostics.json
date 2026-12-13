@@ -1,0 +1,58 @@
+{
+  "architecture": "sim5090_expa_r5_models.make_model(R2-M)",
+  "n_parameters": 195457,
+  "seed": 50900,
+  "epochs": 30,
+  "scope": "Development only, no thresholds or online decisions",
+  "checkpoint": "r2m_dev.pt",
+  "sha256": "0dad84933e22dc99c80d40d6e4a929c93708474bda1c16ee06e8cb7b1b2aae9b",
+  "elapsed_s": 3.941569900000104,
+  "counts": {
+    "train": {
+      "independent_histories": [
+        "a_H5",
+        "a_S1",
+        "a_S2",
+        "a_S4",
+        "a_S5",
+        "a_S6"
+      ],
+      "outer_families": [
+        "v3dev_a"
+      ],
+      "matched_clocks": 11,
+      "mean_delta_P": 0.7894952743585009
+    },
+    "validation": {
+      "independent_histories": [
+        "d_H5",
+        "d_S1",
+        "d_S2",
+        "d_S4",
+        "d_S5",
+        "d_S6"
+      ],
+      "outer_families": [
+        "v3dev_d"
+      ],
+      "matched_clocks": 9,
+      "mean_delta_P": 0.2845529197169551
+    }
+  },
+  "loss": [
+    {
+      "epoch": 0,
+      "train_BCE": 0.6949638724327087,
+      "validation_BCE": 0.6956427693367004
+    },
+    {
+      "epoch": 30,
+      "train_BCE": 0.15989042818546295,
+      "validation_BCE": 1.2662913799285889
+    }
+  ],
+  "max_stream_vs_batch": 8.344650268554688e-07,
+  "state_reset_and_prefix_verified": true,
+  "normalization": "Train only, matched clocks",
+  "exclusions": []
+}

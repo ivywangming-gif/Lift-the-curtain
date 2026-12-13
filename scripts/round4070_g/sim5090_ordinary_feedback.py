@@ -210,6 +210,9 @@ class FeedbackPassageSkills(OrdinarySkills):
             if t>=p.get('settle_s',14.):
                 if self.visual_map is not None:self.set_feedback_target('side' if p['passage_side']=='right' or (p.get('single_hand_nudge_v40') and p['passage_side']=='left') else 'pass')
                 elif t>23:self.abort('NO_VALID_RGBD_CURTAIN_AND_TWO_WALLS_MAP')
+        if self.phase=='normal_pass_tap' and p.get('passage_odometry'):
+            from v3_passage import enable
+            enable(self)
         if self.phase in ('normal_side_tap','normal_pass_tap'):
             walk=True
             if t-self.phase_entered>=1.:self.transition('normal_side_move' if self.feedback_leg=='side' else 'normal_pass_advance','NORMAL_BINARY_GAIT_AFTER_STAND')
@@ -227,7 +230,12 @@ class FeedbackPassageSkills(OrdinarySkills):
                 self.transition('normal_brake','ESTIMATED_POSITION_VELOCITY_BRAKING_BOUNDARY')
                 self.feedback_settle=0.;self.stop_window=[]
             elif t-self.phase_entered>leg_budget_s(p):self.abort('FEEDBACK_LEG_TIME_BUDGET')
-            else:velocity=feedback_command(error,self.filtered_velocity,vyaw,self.odom.last_yaw_rate,rot,self.previous_feedback,p)
+            else:
+                tracking_error=error
+                if p.get('passage_odometry'):
+                    from v3_passage import segment_error
+                    tracking_error=segment_error(error,self.feedback_yaw)
+                velocity=feedback_command(tracking_error,self.filtered_velocity,vyaw,self.odom.last_yaw_rate,rot,self.previous_feedback,p)
             self.feedback_rows.append(dict(time_s=t,phase=self.phase,target_odom_m=self.feedback_target.tolist(),position_odom_m=pos.tolist(),error_odom_m=error.tolist(),yaw_error_rad=vyaw,velocity_odom_mps=self.filtered_velocity.tolist(),yaw_rate_rad_s=self.odom.last_yaw_rate,braking_boundary_m=boundary,command=velocity.tolist(),map_source_step=None if self.visual_map is None else self.visual_map['source_step']))
         if self.phase=='normal_brake':
             velocity=self.previous_feedback+np.clip(-self.previous_feedback,-.04,.04)

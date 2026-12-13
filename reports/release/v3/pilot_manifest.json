@@ -1,0 +1,2617 @@
+{
+  "revision": "V3_4070_DEV_01",
+  "online_commit": null,
+  "formal": false,
+  "split_unit": "physical outer family",
+  "supervision": "independent passage or fixed sealed aperture, subject to separate interaction checks",
+  "attempts": [
+    {
+      "id": "a_H5",
+      "family": "v3dev_a",
+      "scene": "H5",
+      "split": "train",
+      "mode": "A1-Probe",
+      "raw": "outputs/coupled_v3_dev/a_H5/native",
+      "protocol": "RECOVERY_COUPLED_V3",
+      "protocol_hash": "0d751ae1ff1f0dbbaf231399a2d280494a6d55e0be127ee12b7fe1a32aeabf14",
+      "physical_id": "94a2dff1a9e37446",
+      "model_commit": null,
+      "credit_for_unload": false,
+      "formal_eligible": false,
+      "reference": "B",
+      "usable": true,
+      "exit": 0,
+      "native_steps": 3756,
+      "elapsed_s": 251.25,
+      "worker_s": 250.11000000000058,
+      "simulator_s": 216.0,
+      "gpu_mib": 3511,
+      "worker_peak": {
+        "gpu_mib": 3511,
+        "rss_mib": 3270.78515625,
+        "available_ram_mib": 8793.05859375,
+        "disk_gib": 242.9333381652832
+      },
+      "physical_error": null,
+      "technical_error": null,
+      "end_phase": "complete",
+      "probe_complete": true,
+      "failure": null,
+      "accounting": "DEVELOPMENT_PROBE",
+      "outcome": "CLEAN",
+      "history": {
+        "observations_path": "outputs/coupled_v3_analysis/a_H5/native_probe_prefix.npz",
+        "observations_sha256": "e445cabaf4aca217d8459dc0b23e6d91bdd4940f594f8baea58b4f79ebd916ff",
+        "samples": 32,
+        "cutoff_step": 3112,
+        "cutoff_s": 15.555,
+        "truncated_technical": false,
+        "feature_count": 241,
+        "schema": "CORE_V1_LEGAL_CAUSAL_20HZ",
+        "probe_complete": true,
+        "source_legal_index": {
+          "path": "outputs/coupled_v3_dev/a_H5/native/legal_proprio_200hz/index.json",
+          "sha256": "983c0c5dadc2becd75e3c5783a8b17c08ba76b072e7c7395e321319edccab595"
+        }
+      },
+      "executed": "outputs/coupled_v3_analysis/a_H5/executed_50hz.npz",
+      "executed_sha256": "a00834f30d40f3026934d9731e97b62e3d33a80e47d9dd7f911367c38c995b36",
+      "controller_end": "BIMANUAL_UNLOAD",
+      "end_s": 15.56,
+      "last_available_20hz_s": 15.555,
+      "sample_count": 32,
+      "ticks": 312,
+      "interaction": {
+        "barrier": {
+          "scene_usd_sha256": "f6c710d0490ddb6cd3d6a3aea9f3a469954b8a6814adb42b0e688928a1327b8f",
+          "exists": true,
+          "sealed": true,
+          "front_m": 0.76,
+          "board": [
+            [
+              0.7599999713897705,
+              -0.68,
+              0.0
+            ],
+            [
+              0.7999999713897705,
+              0.68,
+              2.0
+            ]
+          ],
+          "sides": [
+            [
+              [
+                0.6400000017881393,
+                0.6799999761581421,
+                4.768371586472142e-08
+              ],
+              [
+                0.7999999982118606,
+                1.880000023841858,
+                2.099999952316284
+              ]
+            ],
+            [
+              [
+                0.6400000017881393,
+                -1.880000023841858,
+                4.768371586472142e-08
+              ],
+              [
+                0.7999999982118606,
+                -0.6799999761581421,
+                2.099999952316284
+              ]
+            ]
+          ],
+          "scope": "fixed full-height collider closes the original aperture for upright passage"
+        },
+        "kind": "surface",
+        "contact_checked": true,
+        "face_count": 6144,
+        "native_materials": 1,
+        "measured_density_times_thickness": 0.335000017176057,
+        "sheet_total_mass_measured": false,
+        "proximity_proxy": "actual vertex or face centroid <=5mm from same-step native local rubber hand AABB",
+        "local_deformation": "max forward node displacement relative to first advance sample within 25mm of local hand envelope",
+        "first_near": [
+          14.515,
+          14.595
+        ],
+        "near_ticks": [
+          210,
+          194
+        ],
+        "hand_local_dx_mm": [
+          42.186081409454346,
+          38.014769554138184
+        ],
+        "peak_near_hand_x_m": [
+          0.760282039642334,
+          0.7591325640678406
+        ],
+        "first_10mm_s": 14.89,
+        "first_bilateral_s": 14.595,
+        "max_edge_ratio": 1.0157657861709595,
+        "attachment_drift_mm": 0.02413156471448019,
+        "rail_probe_span_m": null,
+        "interaction_ok": true,
+        "bilateral_10mm": true,
+        "first_contact_band_s": 15.285,
+        "first_2mm_s": 15.455,
+        "min_hand_local_cloth_wall_mm": -0.2820396423339755,
+        "independent_rigid_evidence": true
+      },
+      "recovered": true,
+      "release": "DISJOINT_BOUNDING_VOLUMES",
+      "passage": false,
+      "timing": "outputs/coupled_v3_analysis/a_H5/timing.json",
+      "label_source": "USD_STATIC_SEAL",
+      "proof": {
+        "scene_usd_sha256": "f6c710d0490ddb6cd3d6a3aea9f3a469954b8a6814adb42b0e688928a1327b8f",
+        "exists": true,
+        "sealed": true,
+        "front_m": 0.76,
+        "board": [
+          [
+            0.7599999713897705,
+            -0.68,
+            0.0
+          ],
+          [
+            0.7999999713897705,
+            0.68,
+            2.0
+          ]
+        ],
+        "sides": [
+          [
+            [
+              0.6400000017881393,
+              0.6799999761581421,
+              4.768371586472142e-08
+            ],
+            [
+              0.7999999982118606,
+              1.880000023841858,
+              2.099999952316284
+            ]
+          ],
+          [
+            [
+              0.6400000017881393,
+              -1.880000023841858,
+              4.768371586472142e-08
+            ],
+            [
+              0.7999999982118606,
+              -0.6799999761581421,
+              2.099999952316284
+            ]
+          ]
+        ],
+        "scope": "fixed full-height collider closes the original aperture for upright passage"
+      }
+    },
+    {
+      "id": "a_S1",
+      "family": "v3dev_a",
+      "scene": "S1",
+      "split": "train",
+      "mode": "A1-Probe",
+      "raw": "outputs/coupled_v3_dev/a_S1/native",
+      "protocol": "RECOVERY_COUPLED_V3",
+      "protocol_hash": "708d58edde1621a72be21dfc6c6626c864da44d5a1522e7a0bbe77cab9c79b7a",
+      "physical_id": "a79ccbb452876e86",
+      "model_commit": null,
+      "credit_for_unload": false,
+      "formal_eligible": false,
+      "reference": "P",
+      "usable": true,
+      "exit": 0,
+      "native_steps": 5076,
+      "elapsed_s": 373.3130000000001,
+      "worker_s": 371.25,
+      "simulator_s": 313.85899999999947,
+      "gpu_mib": 3511,
+      "worker_peak": {
+        "gpu_mib": 3511,
+        "rss_mib": 3284.3828125,
+        "available_ram_mib": 7754.09375,
+        "disk_gib": 245.77144622802734
+      },
+      "physical_error": null,
+      "technical_error": null,
+      "end_phase": "complete",
+      "probe_complete": true,
+      "failure": null,
+      "accounting": "DEVELOPMENT_PROBE",
+      "outcome": "CLEAN",
+      "history": {
+        "observations_path": "outputs/coupled_v3_analysis/a_S1/native_probe_prefix.npz",
+        "observations_sha256": "00d1e18913125bb955379872f355d89b427364694edce7d2f0b08d65528022ac",
+        "samples": 110,
+        "cutoff_step": 3900,
+        "cutoff_s": 19.455000000000002,
+        "truncated_technical": false,
+        "feature_count": 241,
+        "schema": "CORE_V1_LEGAL_CAUSAL_20HZ",
+        "probe_complete": true,
+        "source_legal_index": {
+          "path": "outputs/coupled_v3_dev/a_S1/native/legal_proprio_200hz/index.json",
+          "sha256": "a33d9be23cc21b0491d96d6cfb5d4a4b5f85b61aae0feda69607d738a5ff74b0"
+        }
+      },
+      "executed": "outputs/coupled_v3_analysis/a_S1/executed_50hz.npz",
+      "executed_sha256": "409ea953f748d0e885597aca156741f39cd0e24b69c537f1ed7ae78dfebf75b4",
+      "controller_end": "ADVANCE_BUDGET",
+      "end_s": 19.5,
+      "last_available_20hz_s": 19.455000000000002,
+      "sample_count": 110,
+      "ticks": 1100,
+      "interaction": {
+        "barrier": {
+          "scene_usd_sha256": "9c589a1189a0444353432ea2c1442ef9993e732fc7493b4894a71a55dfdb281c",
+          "exists": false,
+          "sealed": false
+        },
+        "kind": "surface",
+        "contact_checked": true,
+        "face_count": 6144,
+        "native_materials": 1,
+        "measured_density_times_thickness": 0.2320000144681238,
+        "sheet_total_mass_measured": false,
+        "proximity_proxy": "actual vertex or face centroid <=5mm from same-step native local rubber hand AABB",
+        "local_deformation": "max forward node displacement relative to first advance sample within 25mm of local hand envelope",
+        "first_near": [
+          14.525,
+          14.605
+        ],
+        "near_ticks": [
+          996,
+          980
+        ],
+        "hand_local_dx_mm": [
+          165.46201705932617,
+          155.30002117156982
+        ],
+        "peak_near_hand_x_m": [
+          0.8834016919136047,
+          0.8755106329917908
+        ],
+        "first_10mm_s": 14.89,
+        "first_bilateral_s": 14.605,
+        "max_edge_ratio": 1.0203787088394165,
+        "attachment_drift_mm": 0.03485302295302972,
+        "rail_probe_span_m": null,
+        "interaction_ok": true,
+        "bilateral_10mm": true
+      },
+      "recovered": true,
+      "release": "DISJOINT_BOUNDING_VOLUMES",
+      "passage": false,
+      "timing": "outputs/coupled_v3_analysis/a_S1/timing.json",
+      "label_source": "A1_PASSAGE_PHYSICAL",
+      "proof": {
+        "source": "outputs/coupled_v3_dev/a_S1_ref/native",
+        "result_sha256": "83ef0edc850b957cc899d2fceb2a8278ce003712f4d36f5d94f117a9004e29b1",
+        "physical_passage": true,
+        "first_passage": {
+          "step": 6263,
+          "native_all_body_min_x": 0.9709957543307228,
+          "inside_original_width": true,
+          "full_body": true,
+          "stable_settle_s": 0.5
+        },
+        "minimum_side_clearance_m": 0.29129014235949224,
+        "scope": "Full body through original aperture and stable stop. Final PointGoal precision separately scored."
+      }
+    },
+    {
+      "id": "a_S1_ref",
+      "family": "v3dev_a",
+      "scene": "S1",
+      "split": "train",
+      "mode": "A1-Passage",
+      "raw": "outputs/coupled_v3_dev/a_S1_ref/native",
+      "protocol": "RECOVERY_COUPLED_V3",
+      "protocol_hash": "1cdb5245e2ab18a8da4673d55c6974bd3fe8952898c48f9ab68f88cdd785d8df",
+      "physical_id": "a79ccbb452876e86",
+      "model_commit": null,
+      "credit_for_unload": false,
+      "formal_eligible": false,
+      "reference": "U",
+      "usable": false,
+      "exit": 0,
+      "native_steps": 9632,
+      "elapsed_s": 728.9369999999999,
+      "worker_s": 726.530999999999,
+      "simulator_s": 671.5469999999987,
+      "gpu_mib": 5346,
+      "worker_peak": {
+        "gpu_mib": 5346,
+        "rss_mib": 2769.875,
+        "available_ram_mib": 5384.92578125,
+        "disk_gib": 242.74591827392578
+      },
+      "physical_error": null,
+      "technical_error": null,
+      "end_phase": "complete",
+      "probe_complete": true,
+      "failure": null,
+      "accounting": "REFERENCE_ONLY",
+      "outcome": "CLEAN",
+      "history": {
+        "observations_path": "outputs/coupled_v3_analysis/a_S1_ref/native_probe_prefix.npz",
+        "observations_sha256": "6987613e783f6233b7f05b72a66a785ff0887418fae0871b3da0918c04d54bb2",
+        "samples": 110,
+        "cutoff_step": 3900,
+        "cutoff_s": 19.455000000000002,
+        "truncated_technical": false,
+        "feature_count": 241,
+        "schema": "CORE_V1_LEGAL_CAUSAL_20HZ",
+        "probe_complete": true,
+        "source_legal_index": {
+          "path": "outputs/coupled_v3_dev/a_S1_ref/native/legal_proprio_200hz/index.json",
+          "sha256": "8d8efd9230c00f99266227762faa65df4fa90d16a53595141160410ac6976f29"
+        }
+      },
+      "executed": "outputs/coupled_v3_analysis/a_S1_ref/executed_50hz.npz",
+      "executed_sha256": "17234c546a7128bf9d2327f30fc1dae2a2c392bcc911f26341669e2c1ff546ad",
+      "controller_end": "ADVANCE_BUDGET",
+      "end_s": 19.5,
+      "last_available_20hz_s": 19.455000000000002,
+      "sample_count": 110,
+      "ticks": 1100,
+      "interaction": {
+        "barrier": {
+          "scene_usd_sha256": "abc8c9404288d02b1c3eafadd0b7d63c3bd00746b6334fa212a45e836d2a722d",
+          "exists": false,
+          "sealed": false
+        },
+        "kind": "surface",
+        "contact_checked": true,
+        "face_count": 6144,
+        "native_materials": 1,
+        "measured_density_times_thickness": 0.2320000144681238,
+        "sheet_total_mass_measured": false,
+        "proximity_proxy": "actual vertex or face centroid <=5mm from same-step native local rubber hand AABB",
+        "local_deformation": "max forward node displacement relative to first advance sample within 25mm of local hand envelope",
+        "first_near": [
+          14.525,
+          14.605
+        ],
+        "near_ticks": [
+          996,
+          980
+        ],
+        "hand_local_dx_mm": [
+          163.7246012687683,
+          154.88028526306152
+        ],
+        "peak_near_hand_x_m": [
+          0.8816642761230469,
+          0.8751729130744934
+        ],
+        "first_10mm_s": 14.89,
+        "first_bilateral_s": 14.605,
+        "max_edge_ratio": 1.0841549634933472,
+        "attachment_drift_mm": 0.10526581900194287,
+        "rail_probe_span_m": null,
+        "interaction_ok": true,
+        "bilateral_10mm": true
+      },
+      "recovered": true,
+      "release": "DISJOINT_BOUNDING_VOLUMES",
+      "passage": true,
+      "timing": "outputs/coupled_v3_analysis/a_S1_ref/timing.json",
+      "navigation": {
+        "name": "a_S1_ref",
+        "source_step": 2040,
+        "world_goal": [
+          3.718927425525563,
+          0.00758645904372994
+        ],
+        "final_xy": [
+          3.659635305404663,
+          0.012572821229696274
+        ],
+        "true_goal_error": [
+          -0.059292120120900016,
+          0.004986362185966334
+        ],
+        "true_goal_distance_m": 0.05950142280887803,
+        "within_65mm": true,
+        "end_odom_error": [
+          -0.017295303390157724,
+          -0.04276030889038525
+        ],
+        "max_abs_world_y_m": 0.263007789850235,
+        "brake_boundary_m": 0.065,
+        "settled": {
+          "time_s": 48.14,
+          "window_s": 2.020000000000003,
+          "net_own_displacement_m": 0.008643596535829726,
+          "box_span_m": 0.010902580355064195,
+          "yaw_change_rad": 0.007678139976598164,
+          "settled": true
+        },
+        "passage": true,
+        "clearance_m": 0.29129014235949224,
+        "sidewall_contact_points": 0,
+        "end_yaw_rad": 0.8062828433918119,
+        "last_2s_xy_span": [
+          0.011295318603515625,
+          0.006997682154178619
+        ],
+        "n_full_body_records": 1,
+        "executed": {
+          "end_estimate_minus_true_m": [
+            0.04349834490802218,
+            -0.048323738667288355
+          ],
+          "rms_m": 0.040242444266411936,
+          "yaw_error_rad": -0.09681893022442412
+        },
+        "sole_replay": {
+          "end_estimate_minus_true_m": [
+            0.043498344908075026,
+            -0.0483237386672859
+          ],
+          "rms_m": 0.04024244426643542,
+          "yaw_error_rad": -0.09681893022442611
+        }
+      }
+    },
+    {
+      "id": "a_S2",
+      "family": "v3dev_a",
+      "scene": "S2",
+      "split": "train",
+      "mode": "A1-Probe",
+      "raw": "outputs/coupled_v3_dev/a_S2/native",
+      "protocol": "RECOVERY_COUPLED_V3",
+      "protocol_hash": "708d58edde1621a72be21dfc6c6626c864da44d5a1522e7a0bbe77cab9c79b7a",
+      "physical_id": "23adbda9bb2cec82",
+      "model_commit": null,
+      "credit_for_unload": false,
+      "formal_eligible": false,
+      "reference": "P",
+      "usable": true,
+      "exit": 0,
+      "native_steps": 4148,
+      "elapsed_s": 315.25,
+      "worker_s": 313.8130000000001,
+      "simulator_s": 249.26499999999942,
+      "gpu_mib": 3511,
+      "worker_peak": {
+        "gpu_mib": 3511,
+        "rss_mib": 3265.62890625,
+        "available_ram_mib": 8789.3203125,
+        "disk_gib": 242.80489349365234
+      },
+      "physical_error": null,
+      "technical_error": null,
+      "end_phase": "complete",
+      "probe_complete": true,
+      "failure": null,
+      "accounting": "DEVELOPMENT_PROBE",
+      "outcome": "CLEAN",
+      "history": {
+        "observations_path": "outputs/coupled_v3_analysis/a_S2/native_probe_prefix.npz",
+        "observations_sha256": "059f50b60f84efe9cf8ff7d8eefe764d05044e9279761b3d63c373358a3149e4",
+        "samples": 64,
+        "cutoff_step": 3440,
+        "cutoff_s": 17.155,
+        "truncated_technical": false,
+        "feature_count": 241,
+        "schema": "CORE_V1_LEGAL_CAUSAL_20HZ",
+        "probe_complete": true,
+        "source_legal_index": {
+          "path": "outputs/coupled_v3_dev/a_S2/native/legal_proprio_200hz/index.json",
+          "sha256": "344f34ff0e4ca5d8aa321fe6a40523c172e8bf41eb40acc09383e343e89b867c"
+        }
+      },
+      "executed": "outputs/coupled_v3_analysis/a_S2/executed_50hz.npz",
+      "executed_sha256": "ac59f487c4438083d6b3e630cb7ae824d97295c1b5777320ffee197bee376f71",
+      "controller_end": "BIMANUAL_UNLOAD",
+      "end_s": 17.2,
+      "last_available_20hz_s": 17.155,
+      "sample_count": 64,
+      "ticks": 640,
+      "interaction": {
+        "barrier": {
+          "scene_usd_sha256": "dae692ff16c937232c96d854d2042298feebda6f3a9c19eef17ad8eae40beec0",
+          "exists": false,
+          "sealed": false
+        },
+        "kind": "surface",
+        "contact_checked": true,
+        "face_count": 6144,
+        "native_materials": 1,
+        "measured_density_times_thickness": 0.335000017176057,
+        "sheet_total_mass_measured": false,
+        "proximity_proxy": "actual vertex or face centroid <=5mm from same-step native local rubber hand AABB",
+        "local_deformation": "max forward node displacement relative to first advance sample within 25mm of local hand envelope",
+        "first_near": [
+          14.515,
+          14.595
+        ],
+        "near_ticks": [
+          538,
+          522
+        ],
+        "hand_local_dx_mm": [
+          121.6360330581665,
+          116.0745620727539
+        ],
+        "peak_near_hand_x_m": [
+          0.8397319912910461,
+          0.8378955721855164
+        ],
+        "first_10mm_s": 14.89,
+        "first_bilateral_s": 14.595,
+        "max_edge_ratio": 1.0234811305999756,
+        "attachment_drift_mm": 0.029382126740529202,
+        "rail_probe_span_m": null,
+        "interaction_ok": true,
+        "bilateral_10mm": true
+      },
+      "recovered": true,
+      "release": "DISJOINT_BOUNDING_VOLUMES",
+      "passage": false,
+      "timing": "outputs/coupled_v3_analysis/a_S2/timing.json",
+      "label_source": "A1_PASSAGE_PHYSICAL",
+      "proof": {
+        "source": "outputs/coupled_v3_dev/a_S2_ref/native",
+        "result_sha256": "5736cc940ef0cc0c908992d61a9a01d022220b53222825c3f342b95a079dd86d",
+        "physical_passage": true,
+        "first_passage": {
+          "step": 5404,
+          "native_all_body_min_x": 0.8647564529880337,
+          "inside_original_width": true,
+          "full_body": true,
+          "stable_settle_s": 0.5
+        },
+        "minimum_side_clearance_m": 0.27098202123969645,
+        "scope": "Full body through original aperture and stable stop. Final PointGoal precision separately scored."
+      }
+    },
+    {
+      "id": "a_S2_ref",
+      "family": "v3dev_a",
+      "scene": "S2",
+      "split": "train",
+      "mode": "A1-Passage",
+      "raw": "outputs/coupled_v3_dev/a_S2_ref/native",
+      "protocol": "RECOVERY_COUPLED_V3",
+      "protocol_hash": "1cdb5245e2ab18a8da4673d55c6974bd3fe8952898c48f9ab68f88cdd785d8df",
+      "physical_id": "23adbda9bb2cec82",
+      "model_commit": null,
+      "credit_for_unload": false,
+      "formal_eligible": false,
+      "reference": "U",
+      "usable": false,
+      "exit": 0,
+      "native_steps": 7980,
+      "elapsed_s": 620.8899999999994,
+      "worker_s": 619.1710000000003,
+      "simulator_s": 568.2340000000004,
+      "gpu_mib": 5218,
+      "worker_peak": {
+        "gpu_mib": 5218,
+        "rss_mib": 2791.31640625,
+        "available_ram_mib": 5418.7421875,
+        "disk_gib": 242.47942352294922
+      },
+      "physical_error": null,
+      "technical_error": null,
+      "end_phase": "complete",
+      "probe_complete": true,
+      "failure": null,
+      "accounting": "REFERENCE_ONLY",
+      "outcome": "CLEAN",
+      "history": {
+        "observations_path": "outputs/coupled_v3_analysis/a_S2_ref/native_probe_prefix.npz",
+        "observations_sha256": "70aecd977cfe1813a0b87d94e699f0f004d1e7ad308d77419fd1b50e71c8f47e",
+        "samples": 66,
+        "cutoff_step": 3456,
+        "cutoff_s": 17.255,
+        "truncated_technical": false,
+        "feature_count": 241,
+        "schema": "CORE_V1_LEGAL_CAUSAL_20HZ",
+        "probe_complete": true,
+        "source_legal_index": {
+          "path": "outputs/coupled_v3_dev/a_S2_ref/native/legal_proprio_200hz/index.json",
+          "sha256": "bda405843a73694e6ebe7872110590b0c054c930915ef80324f0d15fe27cf80b"
+        }
+      },
+      "executed": "outputs/coupled_v3_analysis/a_S2_ref/executed_50hz.npz",
+      "executed_sha256": "c4211219574a7c354ad60ab01d233cf1347664811c788d03c5a4464e2187c391",
+      "controller_end": "BIMANUAL_UNLOAD",
+      "end_s": 17.28,
+      "last_available_20hz_s": 17.255,
+      "sample_count": 66,
+      "ticks": 656,
+      "interaction": {
+        "barrier": {
+          "scene_usd_sha256": "f87335a379393d9ef5839731c5be31e660c79516a7484f9999c2e577dc85b484",
+          "exists": false,
+          "sealed": false
+        },
+        "kind": "surface",
+        "contact_checked": true,
+        "face_count": 6144,
+        "native_materials": 1,
+        "measured_density_times_thickness": 0.335000017176057,
+        "sheet_total_mass_measured": false,
+        "proximity_proxy": "actual vertex or face centroid <=5mm from same-step native local rubber hand AABB",
+        "local_deformation": "max forward node displacement relative to first advance sample within 25mm of local hand envelope",
+        "first_near": [
+          14.515,
+          14.595
+        ],
+        "near_ticks": [
+          554,
+          538
+        ],
+        "hand_local_dx_mm": [
+          124.01622533798218,
+          117.12074279785156
+        ],
+        "peak_near_hand_x_m": [
+          0.8421121835708618,
+          0.838941752910614
+        ],
+        "first_10mm_s": 14.89,
+        "first_bilateral_s": 14.595,
+        "max_edge_ratio": 1.1315665245056152,
+        "attachment_drift_mm": 0.1339559385087341,
+        "rail_probe_span_m": null,
+        "interaction_ok": true,
+        "bilateral_10mm": true
+      },
+      "recovered": true,
+      "release": "DISJOINT_BOUNDING_VOLUMES",
+      "passage": true,
+      "timing": "outputs/coupled_v3_analysis/a_S2_ref/timing.json",
+      "navigation": {
+        "name": "a_S2_ref",
+        "source_step": 2040,
+        "world_goal": [
+          3.719047628109979,
+          0.005491921006226641
+        ],
+        "final_xy": [
+          3.850135564804077,
+          -0.13354527950286865
+        ],
+        "true_goal_error": [
+          0.13108793669409824,
+          -0.1390372005090953
+        ],
+        "true_goal_distance_m": 0.1910900056835058,
+        "within_65mm": false,
+        "end_odom_error": [
+          0.002731677721566683,
+          -0.05936487175924414
+        ],
+        "max_abs_world_y_m": 0.3527858257293701,
+        "brake_boundary_m": 0.08135557654246894,
+        "settled": {
+          "time_s": 39.88,
+          "window_s": 2.020000000000003,
+          "net_own_displacement_m": 0.008090131685047438,
+          "box_span_m": 0.009933423385042328,
+          "yaw_change_rad": 0.005627275743813165,
+          "settled": true
+        },
+        "passage": true,
+        "clearance_m": 0.27098202123969645,
+        "sidewall_contact_points": 0,
+        "end_yaw_rad": 2.0226553147086532,
+        "last_2s_xy_span": [
+          0.008406877517700195,
+          0.004139348864555359
+        ],
+        "n_full_body_records": 3,
+        "executed": {
+          "end_estimate_minus_true_m": [
+            -0.126287924302535,
+            0.07980368007339234
+          ],
+          "rms_m": 0.09214731274442968,
+          "yaw_error_rad": -0.04172311267421147
+        },
+        "sole_replay": {
+          "end_estimate_minus_true_m": [
+            -0.12628792430249636,
+            0.07980368007339955
+          ],
+          "rms_m": 0.09214731274441453,
+          "yaw_error_rad": -0.04172311267420392
+        }
+      }
+    },
+    {
+      "id": "a_S4",
+      "family": "v3dev_a",
+      "scene": "S4",
+      "split": "train",
+      "mode": "A1-Probe",
+      "raw": "outputs/coupled_v3_dev/a_S4/native",
+      "protocol": "RECOVERY_COUPLED_V3",
+      "protocol_hash": "9852c3827ecd9000194080b18cba7f24beb4502905114ea013ea78fe07840c96",
+      "physical_id": "dedd8b315f8fe929",
+      "model_commit": null,
+      "credit_for_unload": false,
+      "formal_eligible": false,
+      "reference": "B",
+      "usable": true,
+      "exit": 0,
+      "native_steps": 3460,
+      "elapsed_s": 231.375,
+      "worker_s": 230.45300000000043,
+      "simulator_s": 195.26500000000033,
+      "gpu_mib": 3369,
+      "worker_peak": {
+        "gpu_mib": 3369,
+        "rss_mib": 3254.66796875,
+        "available_ram_mib": 8342.3984375,
+        "disk_gib": 245.48574829101562
+      },
+      "physical_error": null,
+      "technical_error": null,
+      "end_phase": "complete",
+      "probe_complete": true,
+      "failure": null,
+      "accounting": "DEVELOPMENT_PROBE",
+      "outcome": "CLEAN",
+      "history": {
+        "observations_path": "outputs/coupled_v3_analysis/a_S4/native_probe_prefix.npz",
+        "observations_sha256": "1480991e3b258b2716293f67347ecc565f9121cf882684b325749605843db522",
+        "samples": 24,
+        "cutoff_step": 3032,
+        "cutoff_s": 15.155000000000001,
+        "truncated_technical": false,
+        "feature_count": 241,
+        "schema": "CORE_V1_LEGAL_CAUSAL_20HZ",
+        "probe_complete": true,
+        "source_legal_index": {
+          "path": "outputs/coupled_v3_dev/a_S4/native/legal_proprio_200hz/index.json",
+          "sha256": "559fe94e799bde34ee993cdb86fb69df5710c9a73bbb206090ada6658df3c07f"
+        }
+      },
+      "executed": "outputs/coupled_v3_analysis/a_S4/executed_50hz.npz",
+      "executed_sha256": "4e6ab21701e879752df369cb7c174790d931e622ab513d33b5fd50271f2e2608",
+      "controller_end": "BIMANUAL_UNLOAD",
+      "end_s": 15.16,
+      "last_available_20hz_s": 15.155000000000001,
+      "sample_count": 24,
+      "ticks": 232,
+      "interaction": {
+        "barrier": {
+          "scene_usd_sha256": "f69df63a2a56a9ffd53bd3390de5d3a47f6bace537324af1fe255b26cdaa582b",
+          "exists": true,
+          "sealed": true,
+          "front_m": 0.74,
+          "board": [
+            [
+              0.7399999904632568,
+              -0.68,
+              0.0
+            ],
+            [
+              0.7799999904632569,
+              0.68,
+              2.0
+            ]
+          ],
+          "sides": [
+            [
+              [
+                0.6400000017881393,
+                0.6799999761581421,
+                4.768371586472142e-08
+              ],
+              [
+                0.7999999982118606,
+                1.880000023841858,
+                2.099999952316284
+              ]
+            ],
+            [
+              [
+                0.6400000017881393,
+                -1.880000023841858,
+                4.768371586472142e-08
+              ],
+              [
+                0.7999999982118606,
+                -0.6799999761581421,
+                2.099999952316284
+              ]
+            ]
+          ],
+          "scope": "fixed full-height collider closes the original aperture for upright passage"
+        },
+        "kind": "surface",
+        "contact_checked": true,
+        "face_count": 6144,
+        "native_materials": 1,
+        "measured_density_times_thickness": 0.2320000144681238,
+        "sheet_total_mass_measured": false,
+        "proximity_proxy": "actual vertex or face centroid <=5mm from same-step native local rubber hand AABB",
+        "local_deformation": "max forward node displacement relative to first advance sample within 25mm of local hand envelope",
+        "first_near": [
+          14.525,
+          14.605
+        ],
+        "near_ticks": [
+          128,
+          112
+        ],
+        "hand_local_dx_mm": [
+          21.220088005065918,
+          18.80544424057007
+        ],
+        "peak_near_hand_x_m": [
+          0.7391597628593445,
+          0.7392134070396423
+        ],
+        "first_10mm_s": 14.89,
+        "first_bilateral_s": 14.605,
+        "max_edge_ratio": 1.0095884799957275,
+        "attachment_drift_mm": 0.020516556105576456,
+        "rail_probe_span_m": null,
+        "interaction_ok": true,
+        "bilateral_10mm": true,
+        "first_contact_band_s": 14.91,
+        "first_2mm_s": 15.075000000000001,
+        "min_hand_local_cloth_wall_mm": 0.7865929603576571,
+        "independent_rigid_evidence": true
+      },
+      "recovered": true,
+      "release": "DISJOINT_BOUNDING_VOLUMES",
+      "passage": false,
+      "timing": "outputs/coupled_v3_analysis/a_S4/timing.json",
+      "label_source": "USD_STATIC_SEAL",
+      "proof": {
+        "scene_usd_sha256": "f69df63a2a56a9ffd53bd3390de5d3a47f6bace537324af1fe255b26cdaa582b",
+        "exists": true,
+        "sealed": true,
+        "front_m": 0.74,
+        "board": [
+          [
+            0.7399999904632568,
+            -0.68,
+            0.0
+          ],
+          [
+            0.7799999904632569,
+            0.68,
+            2.0
+          ]
+        ],
+        "sides": [
+          [
+            [
+              0.6400000017881393,
+              0.6799999761581421,
+              4.768371586472142e-08
+            ],
+            [
+              0.7999999982118606,
+              1.880000023841858,
+              2.099999952316284
+            ]
+          ],
+          [
+            [
+              0.6400000017881393,
+              -1.880000023841858,
+              4.768371586472142e-08
+            ],
+            [
+              0.7999999982118606,
+              -0.6799999761581421,
+              2.099999952316284
+            ]
+          ]
+        ],
+        "scope": "fixed full-height collider closes the original aperture for upright passage"
+      }
+    },
+    {
+      "id": "a_S5",
+      "family": "v3dev_a",
+      "scene": "S5",
+      "split": "train",
+      "mode": "A1-Probe",
+      "raw": "outputs/coupled_v3_dev/a_S5/native",
+      "protocol": "RECOVERY_COUPLED_V3",
+      "protocol_hash": "0d751ae1ff1f0dbbaf231399a2d280494a6d55e0be127ee12b7fe1a32aeabf14",
+      "physical_id": "86bbe741134c5c07",
+      "model_commit": null,
+      "credit_for_unload": false,
+      "formal_eligible": false,
+      "reference": "B",
+      "usable": true,
+      "exit": 0,
+      "native_steps": 3724,
+      "elapsed_s": 293.71900000000005,
+      "worker_s": 292.5620000000008,
+      "simulator_s": 212.03100000000086,
+      "gpu_mib": 3511,
+      "worker_peak": {
+        "gpu_mib": 3511,
+        "rss_mib": 3257.81640625,
+        "available_ram_mib": 8627.234375,
+        "disk_gib": 242.7478790283203
+      },
+      "physical_error": null,
+      "technical_error": null,
+      "end_phase": "complete",
+      "probe_complete": true,
+      "failure": null,
+      "accounting": "DEVELOPMENT_PROBE",
+      "outcome": "CLEAN",
+      "history": {
+        "observations_path": "outputs/coupled_v3_analysis/a_S5/native_probe_prefix.npz",
+        "observations_sha256": "894a780af9432b11c359215666483e8e217448b8d85c7d417f1eed15a2e49aa2",
+        "samples": 32,
+        "cutoff_step": 3112,
+        "cutoff_s": 15.555,
+        "truncated_technical": false,
+        "feature_count": 241,
+        "schema": "CORE_V1_LEGAL_CAUSAL_20HZ",
+        "probe_complete": true,
+        "source_legal_index": {
+          "path": "outputs/coupled_v3_dev/a_S5/native/legal_proprio_200hz/index.json",
+          "sha256": "47a75a765d2509f21fd8c10729c996cc02507466037b22cc7b3380d008fabfd1"
+        }
+      },
+      "executed": "outputs/coupled_v3_analysis/a_S5/executed_50hz.npz",
+      "executed_sha256": "71025164eace3ef87d87092b7222da764d6c126758d5319f3db9f41686083c0f",
+      "controller_end": "BIMANUAL_UNLOAD",
+      "end_s": 15.56,
+      "last_available_20hz_s": 15.555,
+      "sample_count": 32,
+      "ticks": 312,
+      "interaction": {
+        "barrier": {
+          "scene_usd_sha256": "9abe89321a12e981165e6e5f9027a2d3b290517ee8e7b02ecb16b2da8a8f0626",
+          "exists": true,
+          "sealed": true,
+          "front_m": 0.76,
+          "board": [
+            [
+              0.7599999713897705,
+              -0.68,
+              0.0
+            ],
+            [
+              0.7999999713897705,
+              0.68,
+              2.0
+            ]
+          ],
+          "sides": [
+            [
+              [
+                0.6400000017881393,
+                0.6799999761581421,
+                4.768371586472142e-08
+              ],
+              [
+                0.7999999982118606,
+                1.880000023841858,
+                2.099999952316284
+              ]
+            ],
+            [
+              [
+                0.6400000017881393,
+                -1.880000023841858,
+                4.768371586472142e-08
+              ],
+              [
+                0.7999999982118606,
+                -0.6799999761581421,
+                2.099999952316284
+              ]
+            ]
+          ],
+          "scope": "fixed full-height collider closes the original aperture for upright passage"
+        },
+        "kind": "surface",
+        "contact_checked": true,
+        "face_count": 6144,
+        "native_materials": 1,
+        "measured_density_times_thickness": 0.2320000144681238,
+        "sheet_total_mass_measured": false,
+        "proximity_proxy": "actual vertex or face centroid <=5mm from same-step native local rubber hand AABB",
+        "local_deformation": "max forward node displacement relative to first advance sample within 25mm of local hand envelope",
+        "first_near": [
+          14.525,
+          14.605
+        ],
+        "near_ticks": [
+          208,
+          192
+        ],
+        "hand_local_dx_mm": [
+          41.42916202545166,
+          38.83081674575806
+        ],
+        "peak_near_hand_x_m": [
+          0.7593688368797302,
+          0.7591897249221802
+        ],
+        "first_10mm_s": 14.89,
+        "first_bilateral_s": 14.605,
+        "max_edge_ratio": 1.0108327865600586,
+        "attachment_drift_mm": 0.021224694137345068,
+        "rail_probe_span_m": null,
+        "interaction_ok": true,
+        "bilateral_10mm": true,
+        "first_contact_band_s": 15.280000000000001,
+        "first_2mm_s": 15.450000000000001,
+        "min_hand_local_cloth_wall_mm": 0.6311631202697843,
+        "independent_rigid_evidence": true
+      },
+      "recovered": true,
+      "release": "DISJOINT_BOUNDING_VOLUMES",
+      "passage": false,
+      "timing": "outputs/coupled_v3_analysis/a_S5/timing.json",
+      "label_source": "USD_STATIC_SEAL",
+      "proof": {
+        "scene_usd_sha256": "9abe89321a12e981165e6e5f9027a2d3b290517ee8e7b02ecb16b2da8a8f0626",
+        "exists": true,
+        "sealed": true,
+        "front_m": 0.76,
+        "board": [
+          [
+            0.7599999713897705,
+            -0.68,
+            0.0
+          ],
+          [
+            0.7999999713897705,
+            0.68,
+            2.0
+          ]
+        ],
+        "sides": [
+          [
+            [
+              0.6400000017881393,
+              0.6799999761581421,
+              4.768371586472142e-08
+            ],
+            [
+              0.7999999982118606,
+              1.880000023841858,
+              2.099999952316284
+            ]
+          ],
+          [
+            [
+              0.6400000017881393,
+              -1.880000023841858,
+              4.768371586472142e-08
+            ],
+            [
+              0.7999999982118606,
+              -0.6799999761581421,
+              2.099999952316284
+            ]
+          ]
+        ],
+        "scope": "fixed full-height collider closes the original aperture for upright passage"
+      }
+    },
+    {
+      "id": "a_S6",
+      "family": "v3dev_a",
+      "scene": "S6",
+      "split": "train",
+      "mode": "A1-Probe",
+      "raw": "outputs/coupled_v3_dev/a_S6/native",
+      "protocol": "RECOVERY_COUPLED_V3",
+      "protocol_hash": "89a93fbaf36ba43fec69c93bcdf1e1f942dee59fce530569792ff23cc86a87c4",
+      "physical_id": "c13da9f9175a623d",
+      "model_commit": null,
+      "credit_for_unload": false,
+      "formal_eligible": false,
+      "reference": "B",
+      "usable": true,
+      "exit": 0,
+      "native_steps": 3896,
+      "elapsed_s": 293.875,
+      "worker_s": 292.65699999999924,
+      "simulator_s": 226.64099999999962,
+      "gpu_mib": 3511,
+      "worker_peak": {
+        "gpu_mib": 3511,
+        "rss_mib": 3259.73828125,
+        "available_ram_mib": 8478.2421875,
+        "disk_gib": 242.8327980041504
+      },
+      "physical_error": null,
+      "technical_error": null,
+      "end_phase": "complete",
+      "probe_complete": true,
+      "failure": null,
+      "accounting": "DEVELOPMENT_PROBE",
+      "outcome": "CLEAN",
+      "history": {
+        "observations_path": "outputs/coupled_v3_analysis/a_S6/native_probe_prefix.npz",
+        "observations_sha256": "68ae69da68ff4fcabc392a203e30ef19668e1656824030021e8f0d56273736a1",
+        "samples": 39,
+        "cutoff_step": 3184,
+        "cutoff_s": 15.905000000000001,
+        "truncated_technical": false,
+        "feature_count": 241,
+        "schema": "CORE_V1_LEGAL_CAUSAL_20HZ",
+        "probe_complete": true,
+        "source_legal_index": {
+          "path": "outputs/coupled_v3_dev/a_S6/native/legal_proprio_200hz/index.json",
+          "sha256": "7ecdc79379a121b7a67f10dc3fc865cc4231caf127a1e0bd059502061c3ca92b"
+        }
+      },
+      "executed": "outputs/coupled_v3_analysis/a_S6/executed_50hz.npz",
+      "executed_sha256": "b4a2d64defa57f3d51a370fe2af9ab2acc23bc3827647234b09faa04ce432993",
+      "controller_end": "BIMANUAL_UNLOAD",
+      "end_s": 15.92,
+      "last_available_20hz_s": 15.905000000000001,
+      "sample_count": 39,
+      "ticks": 384,
+      "interaction": {
+        "barrier": {
+          "scene_usd_sha256": "79436f7238830b1bf2bdf1d70eaeaed9a9123c9767d1a38ac7a17d4330ec59a4",
+          "exists": true,
+          "sealed": true,
+          "front_m": 0.78,
+          "board": [
+            [
+              0.7800000119209289,
+              -0.68,
+              0.0
+            ],
+            [
+              0.820000011920929,
+              0.68,
+              2.0
+            ]
+          ],
+          "sides": [
+            [
+              [
+                0.6400000017881393,
+                0.6799999761581421,
+                4.768371586472142e-08
+              ],
+              [
+                0.7999999982118606,
+                1.880000023841858,
+                2.099999952316284
+              ]
+            ],
+            [
+              [
+                0.6400000017881393,
+                -1.880000023841858,
+                4.768371586472142e-08
+              ],
+              [
+                0.7999999982118606,
+                -0.6799999761581421,
+                2.099999952316284
+              ]
+            ]
+          ],
+          "scope": "fixed full-height collider closes the original aperture for upright passage"
+        },
+        "kind": "surface",
+        "contact_checked": true,
+        "face_count": 6144,
+        "native_materials": 1,
+        "measured_density_times_thickness": 0.2320000144681238,
+        "sheet_total_mass_measured": false,
+        "proximity_proxy": "actual vertex or face centroid <=5mm from same-step native local rubber hand AABB",
+        "local_deformation": "max forward node displacement relative to first advance sample within 25mm of local hand envelope",
+        "first_near": [
+          14.525,
+          14.605
+        ],
+        "near_ticks": [
+          280,
+          264
+        ],
+        "hand_local_dx_mm": [
+          63.41540813446045,
+          58.10439586639404
+        ],
+        "peak_near_hand_x_m": [
+          0.781355082988739,
+          0.7790719866752625
+        ],
+        "first_10mm_s": 14.89,
+        "first_bilateral_s": 14.605,
+        "max_edge_ratio": 1.0130293369293213,
+        "attachment_drift_mm": 0.02271445373480674,
+        "rail_probe_span_m": null,
+        "interaction_ok": true,
+        "bilateral_10mm": true,
+        "first_contact_band_s": 15.645,
+        "first_2mm_s": 15.805,
+        "min_hand_local_cloth_wall_mm": -1.355082988738987,
+        "independent_rigid_evidence": true
+      },
+      "recovered": true,
+      "release": "DISJOINT_BOUNDING_VOLUMES",
+      "passage": false,
+      "timing": "outputs/coupled_v3_analysis/a_S6/timing.json",
+      "label_source": "USD_STATIC_SEAL",
+      "proof": {
+        "scene_usd_sha256": "79436f7238830b1bf2bdf1d70eaeaed9a9123c9767d1a38ac7a17d4330ec59a4",
+        "exists": true,
+        "sealed": true,
+        "front_m": 0.78,
+        "board": [
+          [
+            0.7800000119209289,
+            -0.68,
+            0.0
+          ],
+          [
+            0.820000011920929,
+            0.68,
+            2.0
+          ]
+        ],
+        "sides": [
+          [
+            [
+              0.6400000017881393,
+              0.6799999761581421,
+              4.768371586472142e-08
+            ],
+            [
+              0.7999999982118606,
+              1.880000023841858,
+              2.099999952316284
+            ]
+          ],
+          [
+            [
+              0.6400000017881393,
+              -1.880000023841858,
+              4.768371586472142e-08
+            ],
+            [
+              0.7999999982118606,
+              -0.6799999761581421,
+              2.099999952316284
+            ]
+          ]
+        ],
+        "scope": "fixed full-height collider closes the original aperture for upright passage"
+      }
+    },
+    {
+      "id": "d_H5",
+      "family": "v3dev_d",
+      "scene": "H5",
+      "split": "validation",
+      "mode": "A1-Probe",
+      "raw": "outputs/coupled_v3_dev/d_H5/native",
+      "protocol": "RECOVERY_COUPLED_V3",
+      "protocol_hash": "0d751ae1ff1f0dbbaf231399a2d280494a6d55e0be127ee12b7fe1a32aeabf14",
+      "physical_id": "0b6706d675f4e310",
+      "model_commit": null,
+      "credit_for_unload": false,
+      "formal_eligible": false,
+      "reference": "B",
+      "usable": true,
+      "exit": 0,
+      "native_steps": 3716,
+      "elapsed_s": 254.54700000000048,
+      "worker_s": 253.39099999999962,
+      "simulator_s": 219.46899999999914,
+      "gpu_mib": 3511,
+      "worker_peak": {
+        "gpu_mib": 3511,
+        "rss_mib": 3271.4296875,
+        "available_ram_mib": 8110.69140625,
+        "disk_gib": 241.90352249145508
+      },
+      "physical_error": null,
+      "technical_error": null,
+      "end_phase": "complete",
+      "probe_complete": true,
+      "failure": null,
+      "accounting": "DEVELOPMENT_PROBE",
+      "outcome": "CLEAN",
+      "history": {
+        "observations_path": "outputs/coupled_v3_analysis/d_H5/native_probe_prefix.npz",
+        "observations_sha256": "6e24e1ca1bbe2ea45ef35d1f1c53103ce8afae87f9a767118ecce945bdcd93a3",
+        "samples": 32,
+        "cutoff_step": 3112,
+        "cutoff_s": 15.555,
+        "truncated_technical": false,
+        "feature_count": 241,
+        "schema": "CORE_V1_LEGAL_CAUSAL_20HZ",
+        "probe_complete": true,
+        "source_legal_index": {
+          "path": "outputs/coupled_v3_dev/d_H5/native/legal_proprio_200hz/index.json",
+          "sha256": "b0a8ec574fc4e1984727b0c3034b0de89fe4f0f8fe7d1351644394905d18a3fa"
+        }
+      },
+      "executed": "outputs/coupled_v3_analysis/d_H5/executed_50hz.npz",
+      "executed_sha256": "913d28af97b360a59f2939981020fc13a2605131514914700a64f215cf8fe6ba",
+      "controller_end": "BIMANUAL_UNLOAD",
+      "end_s": 15.56,
+      "last_available_20hz_s": 15.555,
+      "sample_count": 32,
+      "ticks": 312,
+      "interaction": {
+        "barrier": {
+          "scene_usd_sha256": "264438934425560d16a5bb647d15cc45b6f8ab6d0345ce80269ed156d9dcf730",
+          "exists": true,
+          "sealed": true,
+          "front_m": 0.76,
+          "board": [
+            [
+              0.7599999713897705,
+              -0.7000000000000001,
+              0.0
+            ],
+            [
+              0.7999999713897705,
+              0.7000000000000001,
+              2.0
+            ]
+          ],
+          "sides": [
+            [
+              [
+                0.6400000017881393,
+                0.6999999761581419,
+                4.768371586472142e-08
+              ],
+              [
+                0.7999999982118606,
+                1.9000000238418577,
+                2.099999952316284
+              ]
+            ],
+            [
+              [
+                0.6400000017881393,
+                -1.9000000238418577,
+                4.768371586472142e-08
+              ],
+              [
+                0.7999999982118606,
+                -0.6999999761581419,
+                2.099999952316284
+              ]
+            ]
+          ],
+          "scope": "fixed full-height collider closes the original aperture for upright passage"
+        },
+        "kind": "surface",
+        "contact_checked": true,
+        "face_count": 6144,
+        "native_materials": 1,
+        "measured_density_times_thickness": 0.3490000160225435,
+        "sheet_total_mass_measured": false,
+        "proximity_proxy": "actual vertex or face centroid <=5mm from same-step native local rubber hand AABB",
+        "local_deformation": "max forward node displacement relative to first advance sample within 25mm of local hand envelope",
+        "first_near": [
+          14.52,
+          14.625
+        ],
+        "near_ticks": [
+          209,
+          188
+        ],
+        "hand_local_dx_mm": [
+          43.0646538734436,
+          36.662161350250244
+        ],
+        "peak_near_hand_x_m": [
+          0.7613010406494141,
+          0.7591980695724487
+        ],
+        "first_10mm_s": 14.9,
+        "first_bilateral_s": 14.625,
+        "max_edge_ratio": 1.0147978067398071,
+        "attachment_drift_mm": 0.024910605134209618,
+        "rail_probe_span_m": null,
+        "interaction_ok": true,
+        "bilateral_10mm": true,
+        "first_contact_band_s": 15.295,
+        "first_2mm_s": 15.46,
+        "min_hand_local_cloth_wall_mm": -1.3010406494140536,
+        "independent_rigid_evidence": true
+      },
+      "recovered": true,
+      "release": "DISJOINT_BOUNDING_VOLUMES",
+      "passage": false,
+      "timing": "outputs/coupled_v3_analysis/d_H5/timing.json",
+      "label_source": "USD_STATIC_SEAL",
+      "proof": {
+        "scene_usd_sha256": "264438934425560d16a5bb647d15cc45b6f8ab6d0345ce80269ed156d9dcf730",
+        "exists": true,
+        "sealed": true,
+        "front_m": 0.76,
+        "board": [
+          [
+            0.7599999713897705,
+            -0.7000000000000001,
+            0.0
+          ],
+          [
+            0.7999999713897705,
+            0.7000000000000001,
+            2.0
+          ]
+        ],
+        "sides": [
+          [
+            [
+              0.6400000017881393,
+              0.6999999761581419,
+              4.768371586472142e-08
+            ],
+            [
+              0.7999999982118606,
+              1.9000000238418577,
+              2.099999952316284
+            ]
+          ],
+          [
+            [
+              0.6400000017881393,
+              -1.9000000238418577,
+              4.768371586472142e-08
+            ],
+            [
+              0.7999999982118606,
+              -0.6999999761581419,
+              2.099999952316284
+            ]
+          ]
+        ],
+        "scope": "fixed full-height collider closes the original aperture for upright passage"
+      }
+    },
+    {
+      "id": "d_S1",
+      "family": "v3dev_d",
+      "scene": "S1",
+      "split": "validation",
+      "mode": "A1-Probe",
+      "raw": "outputs/coupled_v3_dev/d_S1/native",
+      "protocol": "RECOVERY_COUPLED_V3",
+      "protocol_hash": "708d58edde1621a72be21dfc6c6626c864da44d5a1522e7a0bbe77cab9c79b7a",
+      "physical_id": "5aefacb90d51a4d2",
+      "model_commit": null,
+      "credit_for_unload": false,
+      "formal_eligible": false,
+      "reference": "P",
+      "usable": true,
+      "exit": 0,
+      "native_steps": 4636,
+      "elapsed_s": 319.3909999999996,
+      "worker_s": 317.6090000000004,
+      "simulator_s": 289.0619999999999,
+      "gpu_mib": 3511,
+      "worker_peak": {
+        "gpu_mib": 3511,
+        "rss_mib": 3276.875,
+        "available_ram_mib": 8759.44921875,
+        "disk_gib": 242.2860565185547
+      },
+      "physical_error": null,
+      "technical_error": null,
+      "end_phase": "complete",
+      "probe_complete": true,
+      "failure": null,
+      "accounting": "DEVELOPMENT_PROBE",
+      "outcome": "CLEAN",
+      "history": {
+        "observations_path": "outputs/coupled_v3_analysis/d_S1/native_probe_prefix.npz",
+        "observations_sha256": "0f9eee83fb0f9dd74e6ac43a480b870b7feef422c3c13fce2873ea370c85bb37",
+        "samples": 88,
+        "cutoff_step": 3680,
+        "cutoff_s": 18.355,
+        "truncated_technical": false,
+        "feature_count": 241,
+        "schema": "CORE_V1_LEGAL_CAUSAL_20HZ",
+        "probe_complete": true,
+        "source_legal_index": {
+          "path": "outputs/coupled_v3_dev/d_S1/native/legal_proprio_200hz/index.json",
+          "sha256": "41f23c2a78faf0de39ba0cd9786c04bf6c08fd5d78e0ea4e2966553ccab39355"
+        }
+      },
+      "executed": "outputs/coupled_v3_analysis/d_S1/executed_50hz.npz",
+      "executed_sha256": "9d084ccd6b57f4747ad2a1058183f38cc00ca736ac2b2c4d6f6e7d26fef20996",
+      "controller_end": "BIMANUAL_UNLOAD",
+      "end_s": 18.400000000000002,
+      "last_available_20hz_s": 18.355,
+      "sample_count": 88,
+      "ticks": 880,
+      "interaction": {
+        "barrier": {
+          "scene_usd_sha256": "04e1d3f485746ce153322882c827081d668c555a862627e682c7c4d91a8c9d89",
+          "exists": false,
+          "sealed": false
+        },
+        "kind": "surface",
+        "contact_checked": true,
+        "face_count": 6144,
+        "native_materials": 1,
+        "measured_density_times_thickness": 0.2540000148943591,
+        "sheet_total_mass_measured": false,
+        "proximity_proxy": "actual vertex or face centroid <=5mm from same-step native local rubber hand AABB",
+        "local_deformation": "max forward node displacement relative to first advance sample within 25mm of local hand envelope",
+        "first_near": [
+          14.515,
+          14.635
+        ],
+        "near_ticks": [
+          778,
+          754
+        ],
+        "hand_local_dx_mm": [
+          150.06321668624878,
+          135.8596682548523
+        ],
+        "peak_near_hand_x_m": [
+          0.8682106733322144,
+          0.8582441210746765
+        ],
+        "first_10mm_s": 14.895,
+        "first_bilateral_s": 14.635,
+        "max_edge_ratio": 1.0250312089920044,
+        "attachment_drift_mm": 0.03433605161262676,
+        "rail_probe_span_m": null,
+        "interaction_ok": true,
+        "bilateral_10mm": true
+      },
+      "recovered": true,
+      "release": "DISJOINT_BOUNDING_VOLUMES",
+      "passage": false,
+      "timing": "outputs/coupled_v3_analysis/d_S1/timing.json",
+      "label_source": "A1_PASSAGE_PHYSICAL",
+      "proof": {
+        "source": "outputs/coupled_v3_dev/d_S1_ref/native",
+        "result_sha256": "efe28287c5d5a7768549a1d93ade08d6cb44f702dd3a5f84e71e4349a1d6e8fc",
+        "physical_passage": true,
+        "first_passage": {
+          "step": 5836,
+          "native_all_body_min_x": 0.8928912340644847,
+          "inside_original_width": true,
+          "full_body": true,
+          "stable_settle_s": 0.5
+        },
+        "minimum_side_clearance_m": 0.32480264615879517,
+        "scope": "Full body through original aperture and stable stop. Final PointGoal precision separately scored."
+      }
+    },
+    {
+      "id": "d_S1_ref",
+      "family": "v3dev_d",
+      "scene": "S1",
+      "split": "validation",
+      "mode": "A1-Passage",
+      "raw": "outputs/coupled_v3_dev/d_S1_ref/native",
+      "protocol": "RECOVERY_COUPLED_V3",
+      "protocol_hash": "1cdb5245e2ab18a8da4673d55c6974bd3fe8952898c48f9ab68f88cdd785d8df",
+      "physical_id": "5aefacb90d51a4d2",
+      "model_commit": null,
+      "credit_for_unload": false,
+      "formal_eligible": false,
+      "reference": "U",
+      "usable": false,
+      "exit": 0,
+      "native_steps": 10292,
+      "elapsed_s": 826.3589999999986,
+      "worker_s": 824.1719999999987,
+      "simulator_s": 769.4220000000005,
+      "gpu_mib": 5219,
+      "worker_peak": {
+        "gpu_mib": 5219,
+        "rss_mib": 2839.35546875,
+        "available_ram_mib": 5227.03515625,
+        "disk_gib": 241.79993438720703
+      },
+      "physical_error": null,
+      "technical_error": null,
+      "end_phase": "complete",
+      "probe_complete": true,
+      "failure": null,
+      "accounting": "REFERENCE_ONLY",
+      "outcome": "CLEAN",
+      "history": {
+        "observations_path": "outputs/coupled_v3_analysis/d_S1_ref/native_probe_prefix.npz",
+        "observations_sha256": "a5eb367f2044a902efa63b1cecc8b25192f776e03a4d7db687bbfff37eec7080",
+        "samples": 90,
+        "cutoff_step": 3692,
+        "cutoff_s": 18.455000000000002,
+        "truncated_technical": false,
+        "feature_count": 241,
+        "schema": "CORE_V1_LEGAL_CAUSAL_20HZ",
+        "probe_complete": true,
+        "source_legal_index": {
+          "path": "outputs/coupled_v3_dev/d_S1_ref/native/legal_proprio_200hz/index.json",
+          "sha256": "3078edb755d23ed0dc41d1cf0c0632e8ad9226664561fba0b8609ff0973079be"
+        }
+      },
+      "executed": "outputs/coupled_v3_analysis/d_S1_ref/executed_50hz.npz",
+      "executed_sha256": "ef6e72458abb9c04106599ac083e6df193d540bf21131af4985f8ca07294c16c",
+      "controller_end": "BIMANUAL_UNLOAD",
+      "end_s": 18.46,
+      "last_available_20hz_s": 18.455000000000002,
+      "sample_count": 90,
+      "ticks": 892,
+      "interaction": {
+        "barrier": {
+          "scene_usd_sha256": "d839f91bd745c8e0be4905f8f5986122103e0eefd490f84a0c86a086e898e043",
+          "exists": false,
+          "sealed": false
+        },
+        "kind": "surface",
+        "contact_checked": true,
+        "face_count": 6144,
+        "native_materials": 1,
+        "measured_density_times_thickness": 0.2540000148943591,
+        "sheet_total_mass_measured": false,
+        "proximity_proxy": "actual vertex or face centroid <=5mm from same-step native local rubber hand AABB",
+        "local_deformation": "max forward node displacement relative to first advance sample within 25mm of local hand envelope",
+        "first_near": [
+          14.515,
+          14.635
+        ],
+        "near_ticks": [
+          790,
+          766
+        ],
+        "hand_local_dx_mm": [
+          150.71731805801392,
+          137.26884126663208
+        ],
+        "peak_near_hand_x_m": [
+          0.8688647747039795,
+          0.8596532940864563
+        ],
+        "first_10mm_s": 14.895,
+        "first_bilateral_s": 14.635,
+        "max_edge_ratio": 1.1763012409210205,
+        "attachment_drift_mm": 0.23287604562938213,
+        "rail_probe_span_m": null,
+        "interaction_ok": true,
+        "bilateral_10mm": true
+      },
+      "recovered": true,
+      "release": "DISJOINT_BOUNDING_VOLUMES",
+      "passage": true,
+      "timing": "outputs/coupled_v3_analysis/d_S1_ref/timing.json",
+      "navigation": {
+        "name": "d_S1_ref",
+        "source_step": 2040,
+        "world_goal": [
+          3.7191289825102833,
+          0.005538379208852404
+        ],
+        "final_xy": [
+          3.73980975151062,
+          0.19565799832344055
+        ],
+        "true_goal_error": [
+          0.020680769000336774,
+          0.19011961911458813
+        ],
+        "true_goal_distance_m": 0.191241114247751,
+        "within_65mm": false,
+        "end_odom_error": [
+          -0.015234315704316437,
+          -0.05546542882161214
+        ],
+        "max_abs_world_y_m": 0.3334008753299713,
+        "brake_boundary_m": 0.08738019929016147,
+        "settled": {
+          "time_s": 51.44,
+          "window_s": 2.019999999999996,
+          "net_own_displacement_m": 0.0060982877034480975,
+          "box_span_m": 0.00961208592270335,
+          "yaw_change_rad": 0.005813389298173988,
+          "settled": true
+        },
+        "passage": true,
+        "clearance_m": 0.32480264615879517,
+        "sidewall_contact_points": 0,
+        "end_yaw_rad": 1.7508447459234078,
+        "last_2s_xy_span": [
+          0.00618433952331543,
+          0.008084550499916077
+        ],
+        "n_full_body_records": 2,
+        "executed": {
+          "end_estimate_minus_true_m": [
+            -0.03397179455419286,
+            -0.2460825247670901
+          ],
+          "rms_m": 0.11873554422094382,
+          "yaw_error_rad": -0.1921405342571627
+        },
+        "sole_replay": {
+          "end_estimate_minus_true_m": [
+            -0.03397179455411914,
+            -0.2460825247670865
+          ],
+          "rms_m": 0.11873554422093625,
+          "yaw_error_rad": -0.19214053425716537
+        }
+      }
+    },
+    {
+      "id": "d_S2",
+      "family": "v3dev_d",
+      "scene": "S2",
+      "split": "validation",
+      "mode": "A1-Probe",
+      "raw": "outputs/coupled_v3_dev/d_S2/native",
+      "protocol": "RECOVERY_COUPLED_V3",
+      "protocol_hash": "708d58edde1621a72be21dfc6c6626c864da44d5a1522e7a0bbe77cab9c79b7a",
+      "physical_id": "4c6b867a29490aaa",
+      "model_commit": null,
+      "credit_for_unload": false,
+      "formal_eligible": false,
+      "reference": "P",
+      "usable": true,
+      "exit": 0,
+      "native_steps": 4460,
+      "elapsed_s": 303.09399999999914,
+      "worker_s": 301.40599999999904,
+      "simulator_s": 273.29699999999866,
+      "gpu_mib": 3511,
+      "worker_peak": {
+        "gpu_mib": 3511,
+        "rss_mib": 3273.640625,
+        "available_ram_mib": 8656.0625,
+        "disk_gib": 242.01302337646484
+      },
+      "physical_error": null,
+      "technical_error": null,
+      "end_phase": "complete",
+      "probe_complete": true,
+      "failure": null,
+      "accounting": "DEVELOPMENT_PROBE",
+      "outcome": "CLEAN",
+      "history": {
+        "observations_path": "outputs/coupled_v3_analysis/d_S2/native_probe_prefix.npz",
+        "observations_sha256": "b941e54ce6805b00785d847bfec92a4c2aa57333f44eb87271613f0597640fb3",
+        "samples": 79,
+        "cutoff_step": 3588,
+        "cutoff_s": 17.905,
+        "truncated_technical": false,
+        "feature_count": 241,
+        "schema": "CORE_V1_LEGAL_CAUSAL_20HZ",
+        "probe_complete": true,
+        "source_legal_index": {
+          "path": "outputs/coupled_v3_dev/d_S2/native/legal_proprio_200hz/index.json",
+          "sha256": "ed3552a9836a7d6d2f341e5f1b34c85b76f289616c69ce5087274d15b4cc7dcc"
+        }
+      },
+      "executed": "outputs/coupled_v3_analysis/d_S2/executed_50hz.npz",
+      "executed_sha256": "d222cddac67b87b3d0c9ced06b2db0ab40e19a8789ff590865c64257734a0ea8",
+      "controller_end": "BIMANUAL_UNLOAD",
+      "end_s": 17.94,
+      "last_available_20hz_s": 17.905,
+      "sample_count": 79,
+      "ticks": 788,
+      "interaction": {
+        "barrier": {
+          "scene_usd_sha256": "d929feae7f42239e9ecf18775a0e4b4709522535614342ac2ec35587f7a732a1",
+          "exists": false,
+          "sealed": false
+        },
+        "kind": "surface",
+        "contact_checked": true,
+        "face_count": 6144,
+        "native_materials": 1,
+        "measured_density_times_thickness": 0.3490000160225435,
+        "sheet_total_mass_measured": false,
+        "proximity_proxy": "actual vertex or face centroid <=5mm from same-step native local rubber hand AABB",
+        "local_deformation": "max forward node displacement relative to first advance sample within 25mm of local hand envelope",
+        "first_near": [
+          14.52,
+          14.625
+        ],
+        "near_ticks": [
+          685,
+          664
+        ],
+        "hand_local_dx_mm": [
+          141.15393161773682,
+          128.79401445388794
+        ],
+        "peak_near_hand_x_m": [
+          0.8593903183937073,
+          0.8512586355209351
+        ],
+        "first_10mm_s": 14.9,
+        "first_bilateral_s": 14.625,
+        "max_edge_ratio": 1.0291458368301392,
+        "attachment_drift_mm": 0.030123233955237083,
+        "rail_probe_span_m": null,
+        "interaction_ok": true,
+        "bilateral_10mm": true
+      },
+      "recovered": true,
+      "release": "DISJOINT_BOUNDING_VOLUMES",
+      "passage": false,
+      "timing": "outputs/coupled_v3_analysis/d_S2/timing.json",
+      "label_source": "A1_PASSAGE_PHYSICAL",
+      "proof": {
+        "source": "outputs/coupled_v3_dev/d_S2_ref/native",
+        "result_sha256": "8370a80a67e80a102e3abe3e1c8574148122d71c50642b4879366a59092a29f2",
+        "physical_passage": true,
+        "first_passage": {
+          "step": 6197,
+          "native_all_body_min_x": 0.9868260799163726,
+          "inside_original_width": true,
+          "full_body": true,
+          "stable_settle_s": 0.5
+        },
+        "minimum_side_clearance_m": 0.31054323962272695,
+        "scope": "Full body through original aperture and stable stop. Final PointGoal precision separately scored."
+      }
+    },
+    {
+      "id": "d_S2_ref",
+      "family": "v3dev_d",
+      "scene": "S2",
+      "split": "validation",
+      "mode": "A1-Passage",
+      "raw": "outputs/coupled_v3_dev/d_S2_ref/native",
+      "protocol": "RECOVERY_COUPLED_V3",
+      "protocol_hash": "1cdb5245e2ab18a8da4673d55c6974bd3fe8952898c48f9ab68f88cdd785d8df",
+      "physical_id": "4c6b867a29490aaa",
+      "model_commit": null,
+      "credit_for_unload": false,
+      "formal_eligible": false,
+      "reference": "U",
+      "usable": false,
+      "exit": 0,
+      "native_steps": 8568,
+      "elapsed_s": 666.6719999999987,
+      "worker_s": 664.405999999999,
+      "simulator_s": 608.2970000000005,
+      "gpu_mib": 5217,
+      "worker_peak": {
+        "gpu_mib": 5217,
+        "rss_mib": 2808.1953125,
+        "available_ram_mib": 5886.734375,
+        "disk_gib": 241.67641067504883
+      },
+      "physical_error": null,
+      "technical_error": null,
+      "end_phase": "complete",
+      "probe_complete": true,
+      "failure": null,
+      "accounting": "REFERENCE_ONLY",
+      "outcome": "CLEAN",
+      "history": {
+        "observations_path": "outputs/coupled_v3_analysis/d_S2_ref/native_probe_prefix.npz",
+        "observations_sha256": "42106467d788f4dcc3fcb46437ca9d03b225a7113c6f56ea773c4ea15be94dfe",
+        "samples": 110,
+        "cutoff_step": 3900,
+        "cutoff_s": 19.455000000000002,
+        "truncated_technical": false,
+        "feature_count": 241,
+        "schema": "CORE_V1_LEGAL_CAUSAL_20HZ",
+        "probe_complete": true,
+        "source_legal_index": {
+          "path": "outputs/coupled_v3_dev/d_S2_ref/native/legal_proprio_200hz/index.json",
+          "sha256": "9372bc9a8ab7d1bebaf67d6e01c74aba25320eaaa341f023c9b41676b8c715cb"
+        }
+      },
+      "executed": "outputs/coupled_v3_analysis/d_S2_ref/executed_50hz.npz",
+      "executed_sha256": "c54df94a31e022dd6dd29310c72451cfb0ae1656b3a23bd9331f062608e18028",
+      "controller_end": "ADVANCE_BUDGET",
+      "end_s": 19.5,
+      "last_available_20hz_s": 19.455000000000002,
+      "sample_count": 110,
+      "ticks": 1100,
+      "interaction": {
+        "barrier": {
+          "scene_usd_sha256": "d96ada9019fbb5898ddd3d73d8ab841b2e5f1ee7afd085aaab3161f810c39a78",
+          "exists": false,
+          "sealed": false
+        },
+        "kind": "surface",
+        "contact_checked": true,
+        "face_count": 6144,
+        "native_materials": 1,
+        "measured_density_times_thickness": 0.3490000160225435,
+        "sheet_total_mass_measured": false,
+        "proximity_proxy": "actual vertex or face centroid <=5mm from same-step native local rubber hand AABB",
+        "local_deformation": "max forward node displacement relative to first advance sample within 25mm of local hand envelope",
+        "first_near": [
+          14.52,
+          14.625
+        ],
+        "near_ticks": [
+          997,
+          976
+        ],
+        "hand_local_dx_mm": [
+          159.04074907302856,
+          148.54472875595093
+        ],
+        "peak_near_hand_x_m": [
+          0.877277135848999,
+          0.8709284663200378
+        ],
+        "first_10mm_s": 14.9,
+        "first_bilateral_s": 14.625,
+        "max_edge_ratio": 1.1737418174743652,
+        "attachment_drift_mm": 0.16186549328267574,
+        "rail_probe_span_m": null,
+        "interaction_ok": true,
+        "bilateral_10mm": true
+      },
+      "recovered": true,
+      "release": "DISJOINT_BOUNDING_VOLUMES",
+      "passage": true,
+      "timing": "outputs/coupled_v3_analysis/d_S2_ref/timing.json",
+      "navigation": {
+        "name": "d_S2_ref",
+        "source_step": 2040,
+        "world_goal": [
+          3.719090995290568,
+          0.005028947862068769
+        ],
+        "final_xy": [
+          3.8349127769470215,
+          -0.08744781464338303
+        ],
+        "true_goal_error": [
+          0.1158217816564533,
+          -0.0924767625054518
+        ],
+        "true_goal_distance_m": 0.1482114594407763,
+        "within_65mm": false,
+        "end_odom_error": [
+          -0.024992685167048112,
+          -0.09355693949196742
+        ],
+        "max_abs_world_y_m": 0.45806068181991577,
+        "brake_boundary_m": 0.10805105393962966,
+        "settled": {
+          "time_s": 42.82,
+          "window_s": 2.019999999999996,
+          "net_own_displacement_m": 0.0056441357828081766,
+          "box_span_m": 0.005652146513203338,
+          "yaw_change_rad": 0.005850754464004294,
+          "settled": true
+        },
+        "passage": true,
+        "clearance_m": 0.31054323962272695,
+        "sidewall_contact_points": 0,
+        "end_yaw_rad": 2.5273761311588485,
+        "last_2s_xy_span": [
+          0.004311084747314453,
+          0.004089824855327606
+        ],
+        "n_full_body_records": 2,
+        "executed": {
+          "end_estimate_minus_true_m": [
+            -0.13753702827013958,
+            -0.0018947549321183393
+          ],
+          "rms_m": 0.07213657958926717,
+          "yaw_error_rad": -0.02270247388094182
+        },
+        "sole_replay": {
+          "end_estimate_minus_true_m": [
+            -0.13753702827008984,
+            -0.0018947549321199075
+          ],
+          "rms_m": 0.0721365795892403,
+          "yaw_error_rad": -0.02270247388094404
+        }
+      }
+    },
+    {
+      "id": "d_S4",
+      "family": "v3dev_d",
+      "scene": "S4",
+      "split": "validation",
+      "mode": "A1-Probe",
+      "raw": "outputs/coupled_v3_dev/d_S4/native",
+      "protocol": "RECOVERY_COUPLED_V3",
+      "protocol_hash": "9852c3827ecd9000194080b18cba7f24beb4502905114ea013ea78fe07840c96",
+      "physical_id": "3369bc9069e620d4",
+      "model_commit": null,
+      "credit_for_unload": false,
+      "formal_eligible": false,
+      "reference": "B",
+      "usable": true,
+      "exit": 0,
+      "native_steps": 3524,
+      "elapsed_s": 244.85900000000038,
+      "worker_s": 243.89099999999962,
+      "simulator_s": 208.73499999999876,
+      "gpu_mib": 3369,
+      "worker_peak": {
+        "gpu_mib": 3369,
+        "rss_mib": 3259.15625,
+        "available_ram_mib": 8737.01953125,
+        "disk_gib": 242.11125564575195
+      },
+      "physical_error": null,
+      "technical_error": null,
+      "end_phase": "complete",
+      "probe_complete": true,
+      "failure": null,
+      "accounting": "DEVELOPMENT_PROBE",
+      "outcome": "CLEAN",
+      "history": {
+        "observations_path": "outputs/coupled_v3_analysis/d_S4/native_probe_prefix.npz",
+        "observations_sha256": "c23acbc79fedd61680a5d177417ced09f8aac3c576f1a2eb09055467f7db484c",
+        "samples": 24,
+        "cutoff_step": 3040,
+        "cutoff_s": 15.155000000000001,
+        "truncated_technical": false,
+        "feature_count": 241,
+        "schema": "CORE_V1_LEGAL_CAUSAL_20HZ",
+        "probe_complete": true,
+        "source_legal_index": {
+          "path": "outputs/coupled_v3_dev/d_S4/native/legal_proprio_200hz/index.json",
+          "sha256": "604befee668790bfde3e20c720be3a39842afca467c849e82d408d1226b4ace1"
+        }
+      },
+      "executed": "outputs/coupled_v3_analysis/d_S4/executed_50hz.npz",
+      "executed_sha256": "5e4e7234a4d90ed427e20ccda0e63db8f9d5e4ff9f243d61bf1fd29e3c377237",
+      "controller_end": "BIMANUAL_UNLOAD",
+      "end_s": 15.200000000000001,
+      "last_available_20hz_s": 15.155000000000001,
+      "sample_count": 24,
+      "ticks": 240,
+      "interaction": {
+        "barrier": {
+          "scene_usd_sha256": "e9be61d48b98aa74cb6a5c47463fb4f944020f0887f1eff1dc252768adde005f",
+          "exists": true,
+          "sealed": true,
+          "front_m": 0.74,
+          "board": [
+            [
+              0.7399999904632568,
+              -0.7000000000000001,
+              0.0
+            ],
+            [
+              0.7799999904632569,
+              0.7000000000000001,
+              2.0
+            ]
+          ],
+          "sides": [
+            [
+              [
+                0.6400000017881393,
+                0.6999999761581419,
+                4.768371586472142e-08
+              ],
+              [
+                0.7999999982118606,
+                1.9000000238418577,
+                2.099999952316284
+              ]
+            ],
+            [
+              [
+                0.6400000017881393,
+                -1.9000000238418577,
+                4.768371586472142e-08
+              ],
+              [
+                0.7999999982118606,
+                -0.6999999761581419,
+                2.099999952316284
+              ]
+            ]
+          ],
+          "scope": "fixed full-height collider closes the original aperture for upright passage"
+        },
+        "kind": "surface",
+        "contact_checked": true,
+        "face_count": 6144,
+        "native_materials": 1,
+        "measured_density_times_thickness": 0.2540000148943591,
+        "sheet_total_mass_measured": false,
+        "proximity_proxy": "actual vertex or face centroid <=5mm from same-step native local rubber hand AABB",
+        "local_deformation": "max forward node displacement relative to first advance sample within 25mm of local hand envelope",
+        "first_near": [
+          14.515,
+          14.635
+        ],
+        "near_ticks": [
+          138,
+          114
+        ],
+        "hand_local_dx_mm": [
+          22.910594940185547,
+          18.59891414642334
+        ],
+        "peak_near_hand_x_m": [
+          0.7410580515861511,
+          0.7406102418899536
+        ],
+        "first_10mm_s": 14.895,
+        "first_bilateral_s": 14.635,
+        "max_edge_ratio": 1.0109004974365234,
+        "attachment_drift_mm": 0.02186353231081739,
+        "rail_probe_span_m": null,
+        "interaction_ok": true,
+        "bilateral_10mm": true,
+        "first_contact_band_s": 14.91,
+        "first_2mm_s": 15.08,
+        "min_hand_local_cloth_wall_mm": -1.058051586151132,
+        "independent_rigid_evidence": true
+      },
+      "recovered": true,
+      "release": "DISJOINT_BOUNDING_VOLUMES",
+      "passage": false,
+      "timing": "outputs/coupled_v3_analysis/d_S4/timing.json",
+      "label_source": "USD_STATIC_SEAL",
+      "proof": {
+        "scene_usd_sha256": "e9be61d48b98aa74cb6a5c47463fb4f944020f0887f1eff1dc252768adde005f",
+        "exists": true,
+        "sealed": true,
+        "front_m": 0.74,
+        "board": [
+          [
+            0.7399999904632568,
+            -0.7000000000000001,
+            0.0
+          ],
+          [
+            0.7799999904632569,
+            0.7000000000000001,
+            2.0
+          ]
+        ],
+        "sides": [
+          [
+            [
+              0.6400000017881393,
+              0.6999999761581419,
+              4.768371586472142e-08
+            ],
+            [
+              0.7999999982118606,
+              1.9000000238418577,
+              2.099999952316284
+            ]
+          ],
+          [
+            [
+              0.6400000017881393,
+              -1.9000000238418577,
+              4.768371586472142e-08
+            ],
+            [
+              0.7999999982118606,
+              -0.6999999761581419,
+              2.099999952316284
+            ]
+          ]
+        ],
+        "scope": "fixed full-height collider closes the original aperture for upright passage"
+      }
+    },
+    {
+      "id": "d_S5",
+      "family": "v3dev_d",
+      "scene": "S5",
+      "split": "validation",
+      "mode": "A1-Probe",
+      "raw": "outputs/coupled_v3_dev/d_S5/native",
+      "protocol": "RECOVERY_COUPLED_V3",
+      "protocol_hash": "0d751ae1ff1f0dbbaf231399a2d280494a6d55e0be127ee12b7fe1a32aeabf14",
+      "physical_id": "cae7c2293eb152c0",
+      "model_commit": null,
+      "credit_for_unload": false,
+      "formal_eligible": false,
+      "reference": "B",
+      "usable": true,
+      "exit": 0,
+      "native_steps": 3616,
+      "elapsed_s": 248.82799999999952,
+      "worker_s": 247.70299999999952,
+      "simulator_s": 215.92200000000048,
+      "gpu_mib": 3511,
+      "worker_peak": {
+        "gpu_mib": 3511,
+        "rss_mib": 3254.27734375,
+        "available_ram_mib": 8296.76171875,
+        "disk_gib": 241.79237365722656
+      },
+      "physical_error": null,
+      "technical_error": null,
+      "end_phase": "complete",
+      "probe_complete": true,
+      "failure": null,
+      "accounting": "DEVELOPMENT_PROBE",
+      "outcome": "CLEAN",
+      "history": {
+        "observations_path": "outputs/coupled_v3_analysis/d_S5/native_probe_prefix.npz",
+        "observations_sha256": "3e9a5a242051b72ca3f13c8b6f02eb5e14f3be38fb4b2c239bb26ae081aa1c97",
+        "samples": 32,
+        "cutoff_step": 3112,
+        "cutoff_s": 15.555,
+        "truncated_technical": false,
+        "feature_count": 241,
+        "schema": "CORE_V1_LEGAL_CAUSAL_20HZ",
+        "probe_complete": true,
+        "source_legal_index": {
+          "path": "outputs/coupled_v3_dev/d_S5/native/legal_proprio_200hz/index.json",
+          "sha256": "533cc59f850c0e1b4ac46133aa3c2b73b80fde43daf20eaa6cd96d519389ac39"
+        }
+      },
+      "executed": "outputs/coupled_v3_analysis/d_S5/executed_50hz.npz",
+      "executed_sha256": "7f05d60e28c81328ed2a6113fbf108c5929f8d30f563fc0d4e4b7790f98b38c0",
+      "controller_end": "BIMANUAL_UNLOAD",
+      "end_s": 15.56,
+      "last_available_20hz_s": 15.555,
+      "sample_count": 32,
+      "ticks": 312,
+      "interaction": {
+        "barrier": {
+          "scene_usd_sha256": "1339cc8e49893d09a46bfe34a5035e6a82aaa1e138012975f698b308531ca376",
+          "exists": true,
+          "sealed": true,
+          "front_m": 0.76,
+          "board": [
+            [
+              0.7599999713897705,
+              -0.7000000000000001,
+              0.0
+            ],
+            [
+              0.7999999713897705,
+              0.7000000000000001,
+              2.0
+            ]
+          ],
+          "sides": [
+            [
+              [
+                0.6400000017881393,
+                0.6999999761581419,
+                4.768371586472142e-08
+              ],
+              [
+                0.7999999982118606,
+                1.9000000238418577,
+                2.099999952316284
+              ]
+            ],
+            [
+              [
+                0.6400000017881393,
+                -1.9000000238418577,
+                4.768371586472142e-08
+              ],
+              [
+                0.7999999982118606,
+                -0.6999999761581419,
+                2.099999952316284
+              ]
+            ]
+          ],
+          "scope": "fixed full-height collider closes the original aperture for upright passage"
+        },
+        "kind": "surface",
+        "contact_checked": true,
+        "face_count": 6144,
+        "native_materials": 1,
+        "measured_density_times_thickness": 0.2540000148943591,
+        "sheet_total_mass_measured": false,
+        "proximity_proxy": "actual vertex or face centroid <=5mm from same-step native local rubber hand AABB",
+        "local_deformation": "max forward node displacement relative to first advance sample within 25mm of local hand envelope",
+        "first_near": [
+          14.515,
+          14.635
+        ],
+        "near_ticks": [
+          210,
+          186
+        ],
+        "hand_local_dx_mm": [
+          43.171048164367676,
+          37.41079568862915
+        ],
+        "peak_near_hand_x_m": [
+          0.7613185048103333,
+          0.7594221234321594
+        ],
+        "first_10mm_s": 14.895,
+        "first_bilateral_s": 14.635,
+        "max_edge_ratio": 1.0119860172271729,
+        "attachment_drift_mm": 0.022423550035455264,
+        "rail_probe_span_m": null,
+        "interaction_ok": true,
+        "bilateral_10mm": true,
+        "first_contact_band_s": 15.285,
+        "first_2mm_s": 15.450000000000001,
+        "min_hand_local_cloth_wall_mm": -1.318504810333243,
+        "independent_rigid_evidence": true
+      },
+      "recovered": true,
+      "release": "DISJOINT_BOUNDING_VOLUMES",
+      "passage": false,
+      "timing": "outputs/coupled_v3_analysis/d_S5/timing.json",
+      "label_source": "USD_STATIC_SEAL",
+      "proof": {
+        "scene_usd_sha256": "1339cc8e49893d09a46bfe34a5035e6a82aaa1e138012975f698b308531ca376",
+        "exists": true,
+        "sealed": true,
+        "front_m": 0.76,
+        "board": [
+          [
+            0.7599999713897705,
+            -0.7000000000000001,
+            0.0
+          ],
+          [
+            0.7999999713897705,
+            0.7000000000000001,
+            2.0
+          ]
+        ],
+        "sides": [
+          [
+            [
+              0.6400000017881393,
+              0.6999999761581419,
+              4.768371586472142e-08
+            ],
+            [
+              0.7999999982118606,
+              1.9000000238418577,
+              2.099999952316284
+            ]
+          ],
+          [
+            [
+              0.6400000017881393,
+              -1.9000000238418577,
+              4.768371586472142e-08
+            ],
+            [
+              0.7999999982118606,
+              -0.6999999761581419,
+              2.099999952316284
+            ]
+          ]
+        ],
+        "scope": "fixed full-height collider closes the original aperture for upright passage"
+      }
+    },
+    {
+      "id": "d_S6",
+      "family": "v3dev_d",
+      "scene": "S6",
+      "split": "validation",
+      "mode": "A1-Probe",
+      "raw": "outputs/coupled_v3_dev/d_S6/native",
+      "protocol": "RECOVERY_COUPLED_V3",
+      "protocol_hash": "89a93fbaf36ba43fec69c93bcdf1e1f942dee59fce530569792ff23cc86a87c4",
+      "physical_id": "c8a00dc2c751385e",
+      "model_commit": null,
+      "credit_for_unload": false,
+      "formal_eligible": false,
+      "reference": "B",
+      "usable": true,
+      "exit": 0,
+      "native_steps": 3748,
+      "elapsed_s": 255.09399999999914,
+      "worker_s": 253.88999999999942,
+      "simulator_s": 221.23400000000038,
+      "gpu_mib": 3511,
+      "worker_peak": {
+        "gpu_mib": 3511,
+        "rss_mib": 3259.203125,
+        "available_ram_mib": 8374.3671875,
+        "disk_gib": 241.69841384887695
+      },
+      "physical_error": null,
+      "technical_error": null,
+      "end_phase": "complete",
+      "probe_complete": true,
+      "failure": null,
+      "accounting": "DEVELOPMENT_PROBE",
+      "outcome": "CLEAN",
+      "history": {
+        "observations_path": "outputs/coupled_v3_analysis/d_S6/native_probe_prefix.npz",
+        "observations_sha256": "41e12cb96e212d4427e39ee1e9ee3cc89371f85ac5e56e294936ef3e0b869b68",
+        "samples": 39,
+        "cutoff_step": 3184,
+        "cutoff_s": 15.905000000000001,
+        "truncated_technical": false,
+        "feature_count": 241,
+        "schema": "CORE_V1_LEGAL_CAUSAL_20HZ",
+        "probe_complete": true,
+        "source_legal_index": {
+          "path": "outputs/coupled_v3_dev/d_S6/native/legal_proprio_200hz/index.json",
+          "sha256": "51b6d3e68bbd7254034bea28562a25c7f599d28956a8cbda10119a1a3e646882"
+        }
+      },
+      "executed": "outputs/coupled_v3_analysis/d_S6/executed_50hz.npz",
+      "executed_sha256": "aa3614aa36c9de4030ad381655adec8c1d2ebc514744c380b09a993f1fcd330e",
+      "controller_end": "BIMANUAL_UNLOAD",
+      "end_s": 15.92,
+      "last_available_20hz_s": 15.905000000000001,
+      "sample_count": 39,
+      "ticks": 384,
+      "interaction": {
+        "barrier": {
+          "scene_usd_sha256": "086b7b7585d9c62a483dc10c79a66c026b0f1b1f343cdbca6800bc396314a0f9",
+          "exists": true,
+          "sealed": true,
+          "front_m": 0.78,
+          "board": [
+            [
+              0.7800000119209289,
+              -0.7000000000000001,
+              0.0
+            ],
+            [
+              0.820000011920929,
+              0.7000000000000001,
+              2.0
+            ]
+          ],
+          "sides": [
+            [
+              [
+                0.6400000017881393,
+                0.6999999761581419,
+                4.768371586472142e-08
+              ],
+              [
+                0.7999999982118606,
+                1.9000000238418577,
+                2.099999952316284
+              ]
+            ],
+            [
+              [
+                0.6400000017881393,
+                -1.9000000238418577,
+                4.768371586472142e-08
+              ],
+              [
+                0.7999999982118606,
+                -0.6999999761581419,
+                2.099999952316284
+              ]
+            ]
+          ],
+          "scope": "fixed full-height collider closes the original aperture for upright passage"
+        },
+        "kind": "surface",
+        "contact_checked": true,
+        "face_count": 6144,
+        "native_materials": 1,
+        "measured_density_times_thickness": 0.2540000148943591,
+        "sheet_total_mass_measured": false,
+        "proximity_proxy": "actual vertex or face centroid <=5mm from same-step native local rubber hand AABB",
+        "local_deformation": "max forward node displacement relative to first advance sample within 25mm of local hand envelope",
+        "first_near": [
+          14.515,
+          14.635
+        ],
+        "near_ticks": [
+          282,
+          258
+        ],
+        "hand_local_dx_mm": [
+          63.21895122528076,
+          56.939780712127686
+        ],
+        "peak_near_hand_x_m": [
+          0.7813664078712463,
+          0.7790206074714661
+        ],
+        "first_10mm_s": 14.895,
+        "first_bilateral_s": 14.635,
+        "max_edge_ratio": 1.014953851699829,
+        "attachment_drift_mm": 0.023796590539859608,
+        "rail_probe_span_m": null,
+        "interaction_ok": true,
+        "bilateral_10mm": true,
+        "first_contact_band_s": 15.665000000000001,
+        "first_2mm_s": 15.835,
+        "min_hand_local_cloth_wall_mm": -1.3664078712463112,
+        "independent_rigid_evidence": true
+      },
+      "recovered": true,
+      "release": "DISJOINT_BOUNDING_VOLUMES",
+      "passage": false,
+      "timing": "outputs/coupled_v3_analysis/d_S6/timing.json",
+      "label_source": "USD_STATIC_SEAL",
+      "proof": {
+        "scene_usd_sha256": "086b7b7585d9c62a483dc10c79a66c026b0f1b1f343cdbca6800bc396314a0f9",
+        "exists": true,
+        "sealed": true,
+        "front_m": 0.78,
+        "board": [
+          [
+            0.7800000119209289,
+            -0.7000000000000001,
+            0.0
+          ],
+          [
+            0.820000011920929,
+            0.7000000000000001,
+            2.0
+          ]
+        ],
+        "sides": [
+          [
+            [
+              0.6400000017881393,
+              0.6999999761581419,
+              4.768371586472142e-08
+            ],
+            [
+              0.7999999982118606,
+              1.9000000238418577,
+              2.099999952316284
+            ]
+          ],
+          [
+            [
+              0.6400000017881393,
+              -1.9000000238418577,
+              4.768371586472142e-08
+            ],
+            [
+              0.7999999982118606,
+              -0.6999999761581419,
+              2.099999952316284
+            ]
+          ]
+        ],
+        "scope": "fixed full-height collider closes the original aperture for upright passage"
+      }
+    }
+  ],
+  "eligible": [
+    "a_H5",
+    "a_S1",
+    "a_S2",
+    "a_S4",
+    "a_S5",
+    "a_S6",
+    "d_H5",
+    "d_S1",
+    "d_S2",
+    "d_S4",
+    "d_S5",
+    "d_S6"
+  ],
+  "path_base": "repository root",
+  "windows_source_sha256": "accf0121c1fd77452463543016e65211a2a398a947b1f0b3e747d7a7d84b74d7"
+}

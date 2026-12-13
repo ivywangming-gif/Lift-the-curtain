@@ -1,0 +1,86 @@
+{
+  "architecture": "sim5090_expa_r5_models.make_model(R2-M)",
+  "n_parameters": 195457,
+  "seed": 50900,
+  "epochs": 30,
+  "scope": "Development only, no thresholds or online decisions",
+  "optimizer": "AdamW",
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "grad_clip": 1.0,
+  "device": "cpu",
+  "threads": 1,
+  "checkpoint": "r2m_dev.pt",
+  "sha256": "f848c494a7dc1eb3dda46eacd0cb1cc902fe8c1bf820a849e01149bc5c5a08dd",
+  "elapsed_s": 5.765676499999245,
+  "counts": {
+    "train": {
+      "independent_histories": [
+        "a_H5",
+        "a_S1",
+        "a_S2",
+        "a_S4",
+        "a_S5",
+        "a_S6",
+        "b_H5",
+        "b_S1",
+        "b_S2",
+        "b_S4",
+        "b_S5",
+        "b_S6",
+        "c_H5",
+        "c_S1",
+        "c_S2",
+        "c_S4",
+        "c_S5",
+        "c_S6",
+        "p_S7",
+        "p_S8",
+        "p_S9"
+      ],
+      "outer_families": [
+        "v3dev_a",
+        "v3dev_b",
+        "v3dev_c",
+        "v3dev_proxy_S7",
+        "v3dev_proxy_S8",
+        "v3dev_proxy_S9"
+      ],
+      "same_outer_clocks": 27,
+      "matched_clocks": 51,
+      "mean_delta_P": 0.6588863335719889
+    },
+    "validation": {
+      "independent_histories": [
+        "d_H5",
+        "d_S1",
+        "d_S2",
+        "d_S4",
+        "d_S5",
+        "d_S6"
+      ],
+      "outer_families": [
+        "v3dev_d"
+      ],
+      "same_outer_clocks": 9,
+      "matched_clocks": 9,
+      "mean_delta_P": 0.5088257476503107
+    }
+  },
+  "loss": [
+    {
+      "epoch": 0,
+      "train_BCE": 0.6934988498687744,
+      "validation_BCE": 0.6957912445068359
+    },
+    {
+      "epoch": 30,
+      "train_BCE": 0.24348092079162598,
+      "validation_BCE": 0.4211147427558899
+    }
+  ],
+  "max_stream_vs_batch": 3.5762786865234375e-07,
+  "state_reset_and_prefix_verified": true,
+  "normalization": "Train only, matched clocks",
+  "exclusions": []
+}
