@@ -185,6 +185,7 @@ def single(key,host,execute):
     from v3_features import locate
     job=jobs().get(key)
     inherited={'bare_v3':'legacy','s4_v3':'S4','s5_v3':'S5','s6_v3':'S6','s1_final_v3':'S1','s2_final_v3':'S2'}
+    inherited.update(paired_bare_v3='legacy',paired_s4_v3='S4',repeat_s6_v3='S6',empty='empty')
     if key not in inherited and not job:raise ValueError(key)
     passage=job['passage'] if job else key.startswith(('s1_','s2_'))
     if passage:
@@ -192,8 +193,16 @@ def single(key,host,execute):
             for k,v in m['files'].items():
                 if sha(Path(m['path'])/k)!=v['sha256']:raise ValueError(k)
     src=locate(key).parent
+    original_run=src/'native/run_config.json'
+    archived=obj(original_run) if original_run.is_file() else None
+    aligned=key not in ('bare_v3','paired_bare_v3')
+    seed=8502 if key in ('paired_bare_v3','paired_s4_v3','repeat_s6_v3') else 8501
+    if archived:
+        assert archived['seed']==seed
+        assert Path(archived['initial_pose']).name==('initial_aligned.json' if aligned else 'initial.json')
+        assert archived['ordinary_test']==('workflow' if passage else 'reach')
     cfg=SimpleNamespace(scene=job['template'] if job else inherited[key],passage=passage,
-        seed=8501,aligned=True,stationary_map=passage,historical=None,variant='COUPLED_V3',walk=False,limit=None)
+        seed=seed,aligned=aligned,stationary_map=passage,historical=None,variant='COUPLED_V3',walk=False,limit=None)
     if host:bind(host)
     if execute and not host:raise ValueError('Require --host with independently calibrated source checkout')
     dest=ROOT/'outputs/v3_reproduction'/key
@@ -203,6 +212,16 @@ def single(key,host,execute):
         else:dest.mkdir(exist_ok=False)
         cmd,files=prepare(cfg,dest)
         if job:configure(job,files)
+        if archived:
+            from recovery_launcher import VALUES,FLAGS
+            for key_arg in VALUES:
+                flag='--'+key_arg.replace('_','-')
+                if flag in cmd:
+                    arg=cmd[cmd.index(flag)+1]
+                    expected=archived[key_arg]
+                    assert arg==str(expected) or float(arg)==expected,key_arg
+            for key_arg in FLAGS:
+                assert ('--'+key_arg.replace('_','-') in cmd)==bool(archived[key_arg]),key_arg
         if host:rebind_bank(cmd,files,dest,host)
         for k,filename in [('standing_protocol','protocol.json'),('scene_config','scene.json')]:
             original=obj(src/filename)
