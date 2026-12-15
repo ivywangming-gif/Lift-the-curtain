@@ -1,0 +1,83 @@
+{
+  "R2M20": {
+    "file": "training/r2m_dev.pt",
+    "sha256": "405040fb4a48f1c541671f89ef4341a5ea415e6a9f11eb55802813d0527e138d",
+    "params": 195457,
+    "p50_ms": 0.4455,
+    "p95_ms": 0.5101,
+    "reference_error": 4.76837158203125e-07,
+    "stream_batch": 6.258487701416016e-07
+  },
+  "NoMemory20": {
+    "file": "early20/gru/gru_dev.pt",
+    "sha256": "c332706c74bf9c54504371bfce266146fcaef3f95d906dac9f4214b3e9ec3c27",
+    "params": 100481,
+    "p50_ms": 0.2285,
+    "p95_ms": 0.2587599999999998,
+    "reference_error": 3.2782554626464844e-07,
+    "stream_batch": 3.8743019104003906e-07
+  },
+  "R2M50": {
+    "file": "clock50/R2_M/checkpoint.pt",
+    "sha256": "a30fea9344578179149489bf91dd50adeae572a0e226b80c214c95980af2da4a",
+    "params": 195457,
+    "p50_ms": 0.4653,
+    "p95_ms": 0.5777,
+    "reference_error": 5.364418029785156e-07,
+    "stream_batch": 5.960464477539062e-07
+  },
+  "NoMemory50": {
+    "file": "clock50/R1_GRU/checkpoint.pt",
+    "sha256": "e279d074a906ce58999298f5545510beca7a71d59a5ce1d7417db1ce45cc4a6c",
+    "params": 100481,
+    "p50_ms": 0.2299,
+    "p95_ms": 0.2601,
+    "reference_error": 3.2782554626464844e-07,
+    "stream_batch": 4.172325134277344e-07
+  },
+  "MLP20": {
+    "file": "study\\models\\MLP20.pt",
+    "sha256": "0b241b0169b51cadb44f70ec5a77ca95ab49092b7a34297638a42970da5879c4",
+    "params": 47617,
+    "p50_ms": 0.0909,
+    "p95_ms": 0.1014,
+    "reference_error": null,
+    "stream_batch": 1.1324882507324219e-06
+  },
+  "GRU20": {
+    "file": "study\\models\\GRU20.pt",
+    "sha256": "61220bd58b0b03f95be23efdba1402577de0d0d8c0e76928b6be162e264ae1e4",
+    "params": 143361,
+    "p50_ms": 0.1194,
+    "p95_ms": 0.1347,
+    "reference_error": null,
+    "stream_batch": 2.384185791015625e-07
+  },
+  "TCN20": {
+    "file": "study\\models\\TCN20.pt",
+    "sha256": "f44b32522a8b9472da7900230c9fce7ee59550dfc80f707b19b5635f82411131",
+    "params": 326785,
+    "p50_ms": 1.4967,
+    "p95_ms": 2.0086399999999998,
+    "reference_error": null,
+    "stream_batch": 1.4901161193847656e-06
+  },
+  "NoAction20": {
+    "file": "study\\models\\NoAction20.pt",
+    "sha256": "9515e3ce5d4a1e957ad05d9eda73cf7ce50b3e50175266ac0b5ad1cc6405028a",
+    "params": 195457,
+    "p50_ms": 0.445,
+    "p95_ms": 0.5073,
+    "reference_error": null,
+    "stream_batch": 2.980232238769531e-07
+  },
+  "E220": {
+    "file": "None",
+    "sha256": null,
+    "params": 0,
+    "p50_ms": 0.21915628997540365,
+    "p95_ms": 0.23070181947156426,
+    "reference_error": null,
+    "stream_batch": null
+  }
+}

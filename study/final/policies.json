@@ -1,0 +1,117 @@
+{
+  "checkpoint_sha256": "405040fb4a48f1c541671f89ef4341a5ea415e6a9f11eb55802813d0527e138d",
+  "status": "offline_only_no_authority",
+  "V2_registration": "74b5d1f35306fafd8f42a1ee0f6b376bd587bd63e80ced3c3e98556ee93a7ef3",
+  "at20": {
+    "V1": {
+      "first_pass_frame": 91,
+      "first_block_frame": 21,
+      "consecutive_pass_frames": 5,
+      "pass_above": 0.95,
+      "block_below": 0.15,
+      "lag_frames": 3,
+      "prior_above": 0.97,
+      "drop_above": 0.08,
+      "hz": 20,
+      "support": 2,
+      "mode": "absolute"
+    },
+    "V2": {
+      "first_pass_frame": 91,
+      "first_block_frame": 21,
+      "consecutive_pass_frames": 5,
+      "pass_above": 0.95,
+      "block_below": 0.15,
+      "lag_frames": 3,
+      "prior_above": 0.97,
+      "drop_above": 0.08,
+      "hz": 20,
+      "support": 2,
+      "mode": "drop"
+    },
+    "V3": {
+      "first_pass_frame": 91,
+      "first_block_frame": 21,
+      "consecutive_pass_frames": 5,
+      "pass_above": 0.95,
+      "block_below": 0.15,
+      "lag_frames": 3,
+      "prior_above": 0.97,
+      "drop_above": 0.08,
+      "hz": 20,
+      "support": 2,
+      "mode": "combined",
+      "fall_cap": 0.9,
+      "strong_below": 0.05
+    },
+    "Persistent": {
+      "first_pass_frame": 91,
+      "first_block_frame": 21,
+      "consecutive_pass_frames": 5,
+      "pass_above": 0.95,
+      "block_below": 0.15,
+      "lag_frames": 3,
+      "prior_above": 0.97,
+      "drop_above": 0.08,
+      "hz": 20,
+      "support": 2,
+      "mode": "persistent"
+    }
+  },
+  "at50_analog": {
+    "V1": {
+      "first_pass_frame": 226,
+      "first_block_frame": 51,
+      "consecutive_pass_frames": 11,
+      "pass_above": 0.95,
+      "block_below": 0.15,
+      "lag_frames": 8,
+      "prior_above": 0.97,
+      "drop_above": 0.08,
+      "hz": 50,
+      "support": 4,
+      "mode": "absolute"
+    },
+    "V2": {
+      "first_pass_frame": 226,
+      "first_block_frame": 51,
+      "consecutive_pass_frames": 11,
+      "pass_above": 0.95,
+      "block_below": 0.15,
+      "lag_frames": 8,
+      "prior_above": 0.97,
+      "drop_above": 0.08,
+      "hz": 50,
+      "support": 4,
+      "mode": "drop"
+    },
+    "V3": {
+      "first_pass_frame": 226,
+      "first_block_frame": 51,
+      "consecutive_pass_frames": 11,
+      "pass_above": 0.95,
+      "block_below": 0.15,
+      "lag_frames": 8,
+      "prior_above": 0.97,
+      "drop_above": 0.08,
+      "hz": 50,
+      "support": 4,
+      "mode": "combined",
+      "fall_cap": 0.9,
+      "strong_below": 0.05
+    },
+    "Persistent": {
+      "first_pass_frame": 226,
+      "first_block_frame": 51,
+      "consecutive_pass_frames": 11,
+      "pass_above": 0.95,
+      "block_below": 0.15,
+      "lag_frames": 8,
+      "prior_above": 0.97,
+      "drop_above": 0.08,
+      "hz": 50,
+      "support": 4,
+      "mode": "persistent"
+    }
+  }
+}

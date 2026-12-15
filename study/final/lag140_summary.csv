@@ -1,0 +1,4 @@
+split,N,P,B,PC,BC,FP,FR,U,P_recall,B_recall,false_pass_rate,false_reject_rate,coverage,all_correct,selective_risk,PC_applied_window,B_strict,B_strict_rate,B_extra_tick,B_post_evidence,B_post_delta,P_precontact,P_median_ms,B_median_ms,lead_median_ms,lead_mean_with_misses_ms
+train,119,41,78,0,77,0,35,7,0.0,0.9871794871794872,0.0,0.8536585365853658,0.9411764705882353,0.6470588235294118,0.3125,0,67,0.8589743589743589,53,57,52,0,,1480,40,70.51282051282051
+validation,26,8,18,0,18,0,7,1,0.0,1.0,0.0,0.875,0.9615384615384616,0.6923076923076923,0.28,0,17,0.9444444444444444,16,16,13,0,,1480.0,60,57.77777777777778
+online,9,5,4,5,4,0,0,0,1.0,1.0,0.0,0.0,1.0,1.0,0.0,5,4,1.0,4,0,0,0,4700,2830.0,70.0,85.0
