@@ -1,0 +1,20 @@
+{
+  "version": "EA-V3.2",
+  "authority": false,
+  "rule": {
+    "first_block_frame": 21,
+    "consecutive_pass_frames": 5,
+    "pass_above": 0.5,
+    "block_below": 0.15,
+    "lag_frames": 3,
+    "prior_above": 0.97,
+    "drop_above": 0.08,
+    "travel_m": 0.15,
+    "follow_m": 0.003,
+    "support": "innovation",
+    "mean_decel_mps": 0.005
+  },
+  "index": 0,
+  "checkpoint": "../training/r2m_dev.pt",
+  "sha256": "405040fb4a48f1c541671f89ef4341a5ea415e6a9f11eb55802813d0527e138d"
+}

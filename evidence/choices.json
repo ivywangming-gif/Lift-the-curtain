@@ -1,0 +1,47 @@
+{
+  "old": {
+    "index": 0,
+    "rule": {
+      "first_block_frame": 21,
+      "consecutive_pass_frames": 5,
+      "pass_above": 0.95,
+      "block_below": 0.15,
+      "lag_frames": 3,
+      "prior_above": 0.97,
+      "drop_above": 0.08,
+      "travel_m": 0.15,
+      "follow_m": 0.003,
+      "support": "motion"
+    }
+  },
+  "warm": {
+    "index": 0,
+    "rule": {
+      "first_block_frame": 21,
+      "consecutive_pass_frames": 5,
+      "pass_above": 0.95,
+      "block_below": 0.15,
+      "lag_frames": 3,
+      "prior_above": 0.97,
+      "drop_above": 0.08,
+      "travel_m": 0.15,
+      "follow_m": 0.003,
+      "support": "motion"
+    }
+  },
+  "fresh": {
+    "index": 0,
+    "rule": {
+      "first_block_frame": 21,
+      "consecutive_pass_frames": 5,
+      "pass_above": 0.95,
+      "block_below": 0.15,
+      "lag_frames": 3,
+      "prior_above": 0.97,
+      "drop_above": 0.08,
+      "travel_m": 0.15,
+      "follow_m": 0.003,
+      "support": "motion"
+    }
+  }
+}
