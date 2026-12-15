@@ -1,0 +1,20 @@
+{
+  "version": "R2M90_SEQUENCE_3",
+  "target_mm": 90.0,
+  "tolerance_mm": 5.0,
+  "budget_steps": 1100,
+  "low": 0.15,
+  "absolute_pass": 0.95,
+  "prior": 0.97,
+  "drop": 0.08,
+  "logit_drop": 2.0,
+  "previous_speed": 0.02,
+  "mean_loss": 0.005,
+  "hand_loss": 0.01,
+  "stall": 0.012,
+  "joint_delta": 0.1,
+  "pass_median": 0.6,
+  "pass_floor": 0.15,
+  "lookback": 3,
+  "score_window": 5
+}

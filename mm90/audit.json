@@ -1,0 +1,42 @@
+{
+  "fixture_gap_mm": [
+    38.0,
+    43.0
+  ],
+  "scores_error": 0.0,
+  "steps": 7965,
+  "model_ms": [
+    0.4509,
+    0.5378599999999999,
+    0.7219079999999999,
+    5.8098
+  ],
+  "v2_validation": {
+    "N": 26,
+    "P": 8,
+    "B": 18,
+    "PC": 0,
+    "BC": 18,
+    "FP": 0,
+    "FR": 4,
+    "U": 4,
+    "P_recall": 0.0,
+    "B_recall": 1.0,
+    "false_pass_rate": 0.0,
+    "false_reject_rate": 0.5,
+    "coverage": 0.8461538461538461,
+    "all_correct": 0.6923076923076923,
+    "selective_risk": 0.18181818181818182,
+    "PC_applied_window": 0,
+    "B_strict": 15,
+    "B_strict_rate": 0.8333333333333334,
+    "B_extra_tick": 14,
+    "B_post_evidence": 13,
+    "B_post_delta": 11,
+    "P_precontact": 0,
+    "P_median_ms": null,
+    "B_median_ms": 1500.0,
+    "lead_median_ms": 40,
+    "lead_mean_with_misses_ms": 52.22222222222222
+  }
+}
