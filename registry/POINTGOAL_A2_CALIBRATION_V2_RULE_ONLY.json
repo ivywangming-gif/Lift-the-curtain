@@ -1,0 +1,27 @@
+{
+  "schema": "POINTGOAL_A2_CALIBRATION_V2",
+  "checkpoint_sha256": "405040fb4a48f1c541671f89ef4341a5ea415e6a9f11eb55802813d0527e138d",
+  "canonical_sha256": "5c1abdf78ba8ff44b1438d8d0aa55b7b106fe62d642a98a353d6affa96fe3bbf",
+  "scope": "Independent engineering calibration only. No risk certification, Test or Confirmation.",
+  "clock_hz": 20,
+  "policy": {
+    "first_pass_frame": 91,
+    "first_block_frame": 21,
+    "consecutive_pass_frames": 5,
+    "pass_above": 0.95,
+    "block_below": 0.15,
+    "lag_frames": 3,
+    "prior_above": 0.97,
+    "drop_above": 0.08
+  },
+  "parent_sha256": "95c2f6c4b570271b45949090314a87060b5a58f1a34ac0ad3bbe710f2631a52e",
+  "progress_budget": true,
+  "drop_code_sha256": "43f027156c422688ca40bd396c16696911c1e0d4d015004d1de56debe8264c6f",
+  "base_code_sha256": "890b523c05eca3559748cdf24b9e3a9b3c6476d48fc1d4f1aa5b06960ed666f4",
+  "release": "All nine arms verified. Zero false decisions. At least one correct decision per direction. No threshold search.",
+  "development": "V1 calibration and V1 online traces inspected. Only new families d/e/f are held out.",
+  "registered_file_sha256": "74b5d1f35306fafd8f42a1ee0f6b376bd587bd63e80ced3c3e98556ee93a7ef3",
+  "withheld_arms": 9,
+  "withheld_families": 3,
+  "redaction": "Only frozen algorithm configuration. Holdout allocations, data and outcomes withheld."
+}

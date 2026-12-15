@@ -1,0 +1,20 @@
+{
+  "schema": "CORE_V1_PHYSICAL_TRIAL",
+  "role": "reference_pass",
+  "controller": "Frozen original FALCON + preserved standing path + direct RGBD/foot-odom feedback",
+  "no_nudge": true,
+  "no_low_level_training": true,
+  "no_traversability_model": true,
+  "probe_complete": true,
+  "observation_cutoff_step": null,
+  "per_hand_peak_reference_fraction": [
+    0.0,
+    0.0
+  ],
+  "blocked_reference_events": [],
+  "raw_result_sha256": "2dc8f5d1ed23a4200109c0c1fb2bc9ccda59191b82aa5a9b2183b15e373bf03a",
+  "legal_index": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s0/native/legal_proprio_200hz/index.json",
+  "initial_stance": "CONTROLLED_INITIAL_STANCE",
+  "reference_label": "U",
+  "reference_label_generated_independently": true
+}

@@ -1,0 +1,178 @@
+{
+  "schema": "R2M_NATIVE_ONLINE_REPLAY_V1",
+  "formal": false,
+  "status": "INDEPENDENT_ENGINEERING_CALIBRATION_ONLY",
+  "run": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native",
+  "run_registration_sha256": "caade846f8d47ffb18becf1dd629b24811cef2e9bc9adb45999ce07ae376e840",
+  "checkpoint": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/domain_training/portable_final_canonical_v1_20261214/r2m_dev.pt",
+  "checkpoint_sha256": "405040fb4a48f1c541671f89ef4341a5ea415e6a9f11eb55802813d0527e138d",
+  "legal_stream_index_sha256": "732bd471853d40ae7b34e05b14af7c6d89ceb03db7dbb0152dc28719b3639aee",
+  "legal_chunk_sources": [
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/index.json",
+      "sha256": "732bd471853d40ae7b34e05b14af7c6d89ceb03db7dbb0152dc28719b3639aee"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00000.npz",
+      "sha256": "ea09490d743a99dfbf04b8d48058271b08b5b89445b49eb5d5d1ad14a8089131"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00001.npz",
+      "sha256": "cd25074b0db7c2f7785511d78d4dd6426652a3c82bbf0e2141d9031fedc066a2"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00002.npz",
+      "sha256": "41d3dd5071592f9c39a6c37b3f96d561bf4bcbae2c48fca5c1ba9e5e7f372f09"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00003.npz",
+      "sha256": "a2c984f4658d27688ab25b5b781377bde40d05a7b455ca3c35ca67f6ba6f4751"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00004.npz",
+      "sha256": "84b77ebd14591c6fdeb57af11fcdc2e8aad762ba8a0ffee84b3961730ae64d49"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00005.npz",
+      "sha256": "e063eaefbbadbdf19adf9397cd9b640e0e10d82e6d941f8feebb441995a4719c"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00006.npz",
+      "sha256": "78fff909c5192c7d56b47c1961e98138673715af323d619133425c8eb66d2607"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00007.npz",
+      "sha256": "a27fb22bbd6e6b976e950fda2d7c5c27a9cf3f4dc55014e96cccaf7be7853a1f"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00008.npz",
+      "sha256": "2dd42d7d69caabee7866d7e2bfd9d48b31e4393d5daad2224747eec5b2aa4e8d"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00009.npz",
+      "sha256": "777c651f581a76d9e7598431e0fe2b43496e7636cdee30b19a6c15168574cf72"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00010.npz",
+      "sha256": "4481d90d5e0fa3352d6645fb5a06dfd14303b099ad9cc758d807290048fea432"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00011.npz",
+      "sha256": "58f177c4cda7f5281ab518f885ce013e68125a3862a2e3c47eb96ad951044f86"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00012.npz",
+      "sha256": "ae1c654d6d5fec0dceaf02b33194d3bbde5053882d221e9f912eff1981bae20f"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00013.npz",
+      "sha256": "3c7a868713cd0eb1aa8ba54d48e62b8a96fa7b3fd716625d44380eb50c8d24f4"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00014.npz",
+      "sha256": "447acacf3c5a8df39cef3b88ad9ab475e2f309c078014dcc8c530f15f7fbacda"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00015.npz",
+      "sha256": "57c4617bd2728ea6438b5d3908dad6db1ac1c316a6e663e308ff18aca9a2c38e"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00016.npz",
+      "sha256": "46ea6a09eb40f43106d56ee0d3ad9d183e26654ad276dfabf8563487c8919f8d"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00017.npz",
+      "sha256": "579eb3a84be4fdce2e7615abd7a380f7d0219dea22d964075bd5d884c987d3c9"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00018.npz",
+      "sha256": "f0f9ff7021b3e5494657095d40987dea4dede7be24d75dc3b2fc5688ede16a1c"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00019.npz",
+      "sha256": "6c4ab72fbf9f66a282ef3394bd3e9e0b90c132f9dddac930b4ddde92f68012bb"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00020.npz",
+      "sha256": "50513f78c4a7387498abb6e3d4b4d1b22fb04a9ebb8bd8f28ad3be548367d6b5"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00021.npz",
+      "sha256": "204af0150fd77752661b221e1509ff40bd877035c1c0e7e38b65d65ade44625f"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00022.npz",
+      "sha256": "265c9e85c38deb730e704dc53ff871fee4f358888d6f05d8734ee2d336fbac9c"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00023.npz",
+      "sha256": "a655519ebeb199478df09b819d0dcd2a254376dadf2fa75462a156441c9dc2f4"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00024.npz",
+      "sha256": "cfa6454bab0b5b0290a202283ed1742d0a9ba2d2fe3ec920b6ce4272def12ad5"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00025.npz",
+      "sha256": "d7a5ad5ff7dce97095bdf4f7bcd17978dd7ec109fbb37b74a4a3b2ca320d60d8"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00026.npz",
+      "sha256": "b4333d0544f7d96f092087901ebb121f76b3acadbfcdf0cf2c20100961671266"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00027.npz",
+      "sha256": "e31c8c36545aa9a9e448755a7171f9f2fdb2d909aa75662291b65aeff286789e"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00028.npz",
+      "sha256": "ab6beacd8b1f4a43041d24c82db0d65f3f22b40328c6c9c372ddad251cd88f25"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00029.npz",
+      "sha256": "6d3101ab338119d2e0398ebd45d2633e4b9350a0a2dd8b274d7b350fea2e5fd0"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00030.npz",
+      "sha256": "262f20d030997cc716fb822fb17d34aa0d47876b60a0d9093dae6f5049431ef2"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00031.npz",
+      "sha256": "6e8bef4c0aaea2b34bfef3d1f7102601dc157f3af2282380a3f499f94e8680de"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00032.npz",
+      "sha256": "68493292cc0c055367cafcb8fd2decbedb471e659d0d9abd8a191b7d44753ecb"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00033.npz",
+      "sha256": "22ff1e8e676186320a085113f7d1a48069e70d26f9e3caea96c867c95a77898d"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00034.npz",
+      "sha256": "d428db7f0ed854f0f3d603ab5f9d195638a69e2a4dbb913982a89768fdb91647"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00035.npz",
+      "sha256": "01cdfd4238232d3e36a292486dcb3a2eeefa5eef53b18f141453652397a11b35"
+    },
+    {
+      "path": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s7/native/legal_proprio_200hz/chunk_00036.npz",
+      "sha256": "601990a7f4dcc40b6a2aad049cebbdbab35fcc48611dd6926a10df5a6188ea19"
+    }
+  ],
+  "compared_frames": 95,
+  "maximum_absolute_probability_difference": 0.0,
+  "mean_absolute_probability_difference": 0.0,
+  "probability_match": true,
+  "model_commands_applied": 1,
+  "permission_to_pass": true,
+  "feature_source": "Same-step legal articulation, foot/IMU odometry, FK and applied command; no root truth, RGB-D, geometry or labels.",
+  "decision": {
+    "decision": "PASSABLE",
+    "step": 6385,
+    "frame": 95,
+    "score_P": 0.9835702180862427
+  },
+  "online_trace_sha256": "9e6d7da727e8baa0985e44c4d5f984b1399be54a9167fab2fcf7b5fc72728732"
+}

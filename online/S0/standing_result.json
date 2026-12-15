@@ -1,0 +1,175 @@
+{
+  "test": "contact",
+  "native_steps": 8492,
+  "physical_error": null,
+  "failures": [],
+  "full_task_certified": false,
+  "program_complete": true,
+  "technical_incomplete_reason": null,
+  "failure_sample": null,
+  "board_contact_records": [],
+  "blocked_each": [
+    false,
+    false
+  ],
+  "budget_stop_each": [
+    false,
+    false
+  ],
+  "dock_events": [
+    {
+      "time_s": 14.0,
+      "previous": "settle",
+      "phase": "normal_pass_tap",
+      "reason": "CORE_VISIBLE_GEOMETRY_DIRECT_REFERENCE",
+      "odometry": [
+        [
+          0.9999974577731026,
+          0.002254871908764299,
+          0.0,
+          0.004349681189594157
+        ],
+        [
+          -0.002254871908764299,
+          0.999997457773108,
+          0.0,
+          -0.00041519483162505286
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "filtered_velocity": [
+        -2.33491964207424e-07,
+        -1.0860432685854388e-06
+      ],
+      "vision_gap_each_m": null
+    },
+    {
+      "time_s": 15.0,
+      "previous": "normal_pass_tap",
+      "phase": "normal_pass_advance",
+      "reason": "NORMAL_BINARY_GAIT_AFTER_STAND",
+      "odometry": [
+        [
+          0.9926763625660988,
+          -0.1208041357012923,
+          0.0,
+          -0.02131066675967867
+        ],
+        [
+          0.12080413570129292,
+          0.9926763625661028,
+          0.0,
+          -0.016034094401535796
+        ],
+        [
+          0.0,
+          0.0,
+          0.9999999999999976,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "filtered_velocity": [
+        -0.08425713508518207,
+        -0.039467015458545106
+      ],
+      "vision_gap_each_m": null
+    },
+    {
+      "time_s": 39.94,
+      "previous": "normal_pass_advance",
+      "phase": "normal_brake",
+      "reason": "ESTIMATED_POSITION_VELOCITY_BRAKING_BOUNDARY",
+      "odometry": [
+        [
+          0.9905229007668362,
+          -0.13734767219145602,
+          0.0,
+          3.8992266605572894
+        ],
+        [
+          0.13734767219145735,
+          0.9905229007668487,
+          0.0,
+          -0.18381582243395184
+        ],
+        [
+          0.0,
+          0.0,
+          0.9999999999999002,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "filtered_velocity": [
+        0.11796089069637802,
+        0.024340865947551773
+      ],
+      "vision_gap_each_m": null
+    },
+    {
+      "time_s": 42.44,
+      "previous": "normal_brake",
+      "phase": "complete",
+      "reason": "ESTIMATED_GOAL_AND_STABLE_STOP",
+      "odometry": [
+        [
+          0.9933658483714143,
+          -0.11499691860782418,
+          0.0,
+          3.9468537549192075
+        ],
+        [
+          0.11499691860782489,
+          0.9933658483714264,
+          0.0,
+          -0.14883223488513014
+        ],
+        [
+          0.0,
+          0.0,
+          0.999999999999885,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "filtered_velocity": [
+        0.004774380086872677,
+        -0.0005546734860659895
+      ],
+      "vision_gap_each_m": null
+    }
+  ],
+  "dock_decisions": [],
+  "hand_speed_diagnostic_events": [],
+  "legacy_hand_speed_gate_control_effect": "DIAGNOSTIC_ONLY",
+  "root_z_modified_after_reset": false,
+  "no_PPO": true,
+  "no_traversability_model": true
+}

@@ -1,0 +1,250 @@
+[
+  {
+    "scene": "S0",
+    "frames": 0,
+    "applied": null,
+    "guard": [],
+    "cutoff": null,
+    "retract_reason": null,
+    "branch": null,
+    "max_abs_diff": null,
+    "model_blocked": false
+  },
+  {
+    "scene": "S1",
+    "frames": 95,
+    "applied": {
+      "decision": "PASSABLE",
+      "step": 6409,
+      "frame": 95,
+      "score_P": 0.9666746258735657,
+      "command_step": 6412,
+      "delay_ms": 15
+    },
+    "guard": [],
+    "cutoff": 6412,
+    "retract_reason": "R2M_PASSABLE",
+    "branch": {
+      "state": "R2M_DECISION",
+      "version": 0,
+      "source": "R2M_CALIBRATED",
+      "decision": "PASSABLE",
+      "model_control": true,
+      "step": 6412
+    },
+    "max_abs_diff": 0.0,
+    "model_blocked": false
+  },
+  {
+    "scene": "S2",
+    "frames": 95,
+    "applied": {
+      "decision": "PASSABLE",
+      "step": 6397,
+      "frame": 95,
+      "score_P": 0.9761842489242554,
+      "command_step": 6400,
+      "delay_ms": 15
+    },
+    "guard": [],
+    "cutoff": 6400,
+    "retract_reason": "R2M_PASSABLE",
+    "branch": {
+      "state": "R2M_DECISION",
+      "version": 0,
+      "source": "R2M_CALIBRATED",
+      "decision": "PASSABLE",
+      "model_control": true,
+      "step": 6400
+    },
+    "max_abs_diff": 0.0,
+    "model_blocked": false
+  },
+  {
+    "scene": "S3",
+    "frames": 53,
+    "applied": null,
+    "guard": [
+      {
+        "step": 6052,
+        "time_s": 30.26,
+        "hand": 0,
+        "reason": "COUPLED_REFERENCE_UNLOAD",
+        "risk": 0.9012947082519531,
+        "error_increase_rad": 0.011543948203325272,
+        "load_ratio": 0.21551825106143951
+      }
+    ],
+    "cutoff": 6052,
+    "retract_reason": "BIMANUAL_UNLOAD",
+    "branch": {
+      "state": "R2M_DECISION",
+      "version": 0,
+      "source": "GUARD_ONLY",
+      "decision": "UNDECIDED",
+      "model_control": false,
+      "step": 6056
+    },
+    "max_abs_diff": 0.0,
+    "model_blocked": false
+  },
+  {
+    "scene": "S4",
+    "frames": 54,
+    "applied": null,
+    "guard": [
+      {
+        "step": 5992,
+        "time_s": 29.96,
+        "hand": 0,
+        "reason": "COUPLED_REFERENCE_UNLOAD",
+        "risk": 0.8388204574584961,
+        "error_increase_rad": 0.008546348661184311,
+        "load_ratio": 0.21217399835586548
+      }
+    ],
+    "cutoff": 5992,
+    "retract_reason": "BIMANUAL_UNLOAD",
+    "branch": {
+      "state": "R2M_DECISION",
+      "version": 0,
+      "source": "GUARD_ONLY",
+      "decision": "UNDECIDED",
+      "model_control": false,
+      "step": 5996
+    },
+    "max_abs_diff": 0.0,
+    "model_blocked": false
+  },
+  {
+    "scene": "S5",
+    "frames": 62,
+    "applied": null,
+    "guard": [
+      {
+        "step": 6084,
+        "time_s": 30.42,
+        "hand": 0,
+        "reason": "COUPLED_REFERENCE_UNLOAD",
+        "risk": 0.9998297451013076,
+        "error_increase_rad": 0.009290987625718117,
+        "load_ratio": 0.21431463956832886
+      }
+    ],
+    "cutoff": 6084,
+    "retract_reason": "BIMANUAL_UNLOAD",
+    "branch": {
+      "state": "R2M_DECISION",
+      "version": 0,
+      "source": "GUARD_ONLY",
+      "decision": "UNDECIDED",
+      "model_control": false,
+      "step": 6088
+    },
+    "max_abs_diff": 0.0,
+    "model_blocked": false
+  },
+  {
+    "scene": "S6",
+    "frames": 74,
+    "applied": null,
+    "guard": [
+      {
+        "step": 6204,
+        "time_s": 31.02,
+        "hand": 0,
+        "reason": "COUPLED_REFERENCE_UNLOAD",
+        "risk": 0.6812720875585349,
+        "error_increase_rad": 0.02893555723130703,
+        "load_ratio": 0.21042777597904205
+      }
+    ],
+    "cutoff": 6204,
+    "retract_reason": "BIMANUAL_UNLOAD",
+    "branch": {
+      "state": "R2M_DECISION",
+      "version": 0,
+      "source": "GUARD_ONLY",
+      "decision": "UNDECIDED",
+      "model_control": false,
+      "step": 6208
+    },
+    "max_abs_diff": 0.0,
+    "model_blocked": false
+  },
+  {
+    "scene": "S7",
+    "frames": 95,
+    "applied": {
+      "decision": "PASSABLE",
+      "step": 6385,
+      "frame": 95,
+      "score_P": 0.9835702180862427,
+      "command_step": 6388,
+      "delay_ms": 15
+    },
+    "guard": [],
+    "cutoff": 6388,
+    "retract_reason": "R2M_PASSABLE",
+    "branch": {
+      "state": "R2M_DECISION",
+      "version": 0,
+      "source": "R2M_CALIBRATED",
+      "decision": "PASSABLE",
+      "model_control": true,
+      "step": 6388
+    },
+    "max_abs_diff": 0.0,
+    "model_blocked": false
+  },
+  {
+    "scene": "S8",
+    "frames": 95,
+    "applied": {
+      "decision": "PASSABLE",
+      "step": 6385,
+      "frame": 95,
+      "score_P": 0.9849847555160522,
+      "command_step": 6388,
+      "delay_ms": 15
+    },
+    "guard": [],
+    "cutoff": 6388,
+    "retract_reason": "R2M_PASSABLE",
+    "branch": {
+      "state": "R2M_DECISION",
+      "version": 0,
+      "source": "R2M_CALIBRATED",
+      "decision": "PASSABLE",
+      "model_control": true,
+      "step": 6388
+    },
+    "max_abs_diff": 0.0,
+    "model_blocked": false
+  },
+  {
+    "scene": "S9",
+    "frames": 95,
+    "applied": {
+      "decision": "PASSABLE",
+      "step": 6397,
+      "frame": 95,
+      "score_P": 0.9795646667480469,
+      "command_step": 6400,
+      "delay_ms": 15
+    },
+    "guard": [],
+    "cutoff": 6400,
+    "retract_reason": "R2M_PASSABLE",
+    "branch": {
+      "state": "R2M_DECISION",
+      "version": 0,
+      "source": "R2M_CALIBRATED",
+      "decision": "PASSABLE",
+      "model_control": true,
+      "step": 6400
+    },
+    "max_abs_diff": 0.0,
+    "model_blocked": false
+  }
+]

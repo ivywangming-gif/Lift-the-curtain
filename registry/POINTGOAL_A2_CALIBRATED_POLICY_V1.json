@@ -1,0 +1,385 @@
+{
+  "schema": "POINTGOAL_A2_POLICY_V1",
+  "scope": "INDEPENDENT_ENGINEERING_CALIBRATION_ONLY",
+  "risk_certified": false,
+  "checkpoint_sha256": "405040fb4a48f1c541671f89ef4341a5ea415e6a9f11eb55802813d0527e138d",
+  "plan_sha256": "df958a0fdfc8051889a53e10e0acecd575df06b2a8183fd6e118bbd5045e23af",
+  "policy_code_sha256": "890b523c05eca3559748cdf24b9e3a9b3c6476d48fc1d4f1aa5b06960ed666f4",
+  "rule": {
+    "first_pass_frame": 91,
+    "first_block_frame": 21,
+    "consecutive_pass_frames": 5,
+    "pass_above": 0.95,
+    "block_below": 0.15
+  },
+  "decisions": {
+    "b_cal_a_open": {
+      "decision": "PASSABLE",
+      "step": 6501,
+      "frame": 101,
+      "score_P": 0.9585480690002441
+    },
+    "b_cal_a_sealed": {
+      "decision": "BLOCKED",
+      "step": 5991,
+      "frame": 52,
+      "score_P": 0.10268896073102951
+    },
+    "b_cal_b_open": {
+      "decision": "PASSABLE",
+      "step": 6537,
+      "frame": 107,
+      "score_P": 0.9747393727302551
+    },
+    "b_cal_b_sealed": {
+      "decision": "UNDECIDED"
+    },
+    "b_cal_c_open": {
+      "decision": "PASSABLE",
+      "step": 6481,
+      "frame": 103,
+      "score_P": 0.9642218947410583
+    },
+    "b_cal_c_sealed": {
+      "decision": "UNDECIDED"
+    }
+  },
+  "evidence": {
+    "b_cal_a_open": {
+      "registration": "98b83289615fae5018412d6bd50aacadf3e57458c012b038deaea0a5287785ee",
+      "exit_hash": "5eaa74ece64a63d42b51e35666380f8d7f4034314fc35bb18f20d5708ba90ab6",
+      "physics": "43b5ff9b66a9b3ce2f47be290ddb62ff2457a5d07632f5c41e55dde8e796b72f",
+      "stance": "779de7505e204ec1161d6d4fda109099068da0fc9249cd88651c04f20aedb544",
+      "assets": "a72bf8dc97cf45197785c2e147f753ab4d11b1a3ce000507763523f39563116d",
+      "layers": {
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_robot.usd": "5ce0f22b24f12aa054b8fb74f20a217053638ea831a93278f1e5a37cface8a36",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/g1_29dof_falcon_rubberhand.usd": "7e022955b8be18cd90dd2bbcd05f14d9ae2771ac6abb7dad089eab14efee6f5d",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_base.usd": "5cecb7f82e80dfbfd8650d35143756a4b32e4bb4ff00c1de05e72d4207eb850a",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_physics.usd": "26455a852f8e9597b506cf9cd41b1e8160d1573689362c6f4fc72668e7743ad4",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_sensor.usd": "0b90b3f63782f3978fd8d1a3d043f057d57f665bcf8d5979d1aab7b61f2f85bf"
+      },
+      "scene_id": "7e9cf3f41ef6975b",
+      "stream": "05ef31093dd7e1dd049deb18bf2e0870d9035413b41e97970d5f0b90244239dc",
+      "barrier": {
+        "scene_usd_sha256": "266b63fe78f4a07ea81c2173d7255f579faba8ffd480e977d826f41b586961c0",
+        "exists": false,
+        "sealed": false
+      },
+      "frames": 110,
+      "cutoff_step": 6600,
+      "label": "PASSABLE",
+      "reference": "b_cal_a_reference"
+    },
+    "b_cal_a_sealed": {
+      "registration": "960332bf2d48ee2103bff8be37de45a9e66f5261ff0e72419e411382c35e9484",
+      "exit_hash": "fb0daf42cee8c95cc8b461cebb08e875aa40248e21aa7f14f413bccf985ea2eb",
+      "physics": "f392cb1b71476edc236ef6707ff86bdaf47d24a2903408ca88446040d54afc35",
+      "stance": "779de7505e204ec1161d6d4fda109099068da0fc9249cd88651c04f20aedb544",
+      "assets": "2155894c42ade8d67b5866d58d9b45b824eb84441751b2640dee2d24172baa5e",
+      "layers": {
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/g1_29dof_falcon_rubberhand.usd": "7e022955b8be18cd90dd2bbcd05f14d9ae2771ac6abb7dad089eab14efee6f5d",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_base.usd": "5cecb7f82e80dfbfd8650d35143756a4b32e4bb4ff00c1de05e72d4207eb850a",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_physics.usd": "26455a852f8e9597b506cf9cd41b1e8160d1573689362c6f4fc72668e7743ad4",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_robot.usd": "5ce0f22b24f12aa054b8fb74f20a217053638ea831a93278f1e5a37cface8a36",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_sensor.usd": "0b90b3f63782f3978fd8d1a3d043f057d57f665bcf8d5979d1aab7b61f2f85bf"
+      },
+      "scene_id": "093246366341f521",
+      "stream": "a7f594cfd9c15c9a3fa2744ea3b86ba381b9105d20345800fbfbbdd58f4aa2f4",
+      "barrier": {
+        "scene_usd_sha256": "ecbb38cde1bc3bfce77f00d29ed93604b62c6494887fb9cdf2adc807dfffa1dc",
+        "exists": true,
+        "sealed": true,
+        "front_m": 0.74,
+        "board": [
+          [
+            0.7399999904632568,
+            -0.698499984741211,
+            0.0
+          ],
+          [
+            0.7799999904632569,
+            0.698499984741211,
+            2.0
+          ]
+        ],
+        "sides": [
+          [
+            [
+              0.6400000017881393,
+              0.6984999761581421,
+              4.768371586472142e-08
+            ],
+            [
+              0.7999999982118606,
+              1.898500023841858,
+              2.099999952316284
+            ]
+          ],
+          [
+            [
+              0.6400000017881393,
+              -1.898500023841858,
+              4.768371586472142e-08
+            ],
+            [
+              0.7999999982118606,
+              -0.6984999761581421,
+              2.099999952316284
+            ]
+          ]
+        ],
+        "scope": "fixed full-height collider closes the original aperture for upright passage"
+      },
+      "frames": 53,
+      "cutoff_step": 6008,
+      "label": "BLOCKED"
+    },
+    "b_cal_a_reference": {
+      "registration": "8fa08c3b0a32c9b61ea68717f9d0b67ba35ad884f5540e068429417da62f39ac",
+      "exit_hash": "18aba8c7adcdac9a0c0c770dd5a2e98a731d0a2ffc794578a83bbbba38ebabc3",
+      "physics": "4c72ad84fab6985630a7733eae00c39a25541d29d46b55e88dd3e48745c9b288",
+      "stance": "779de7505e204ec1161d6d4fda109099068da0fc9249cd88651c04f20aedb544",
+      "assets": "b1d1958568363998b7c8e4f10f0b15e7c9903d8d9aa1790fe5d229a98ede7fc2",
+      "layers": {
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/g1_29dof_falcon_rubberhand.usd": "7e022955b8be18cd90dd2bbcd05f14d9ae2771ac6abb7dad089eab14efee6f5d",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_physics.usd": "26455a852f8e9597b506cf9cd41b1e8160d1573689362c6f4fc72668e7743ad4",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_base.usd": "5cecb7f82e80dfbfd8650d35143756a4b32e4bb4ff00c1de05e72d4207eb850a",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_robot.usd": "5ce0f22b24f12aa054b8fb74f20a217053638ea831a93278f1e5a37cface8a36",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_sensor.usd": "0b90b3f63782f3978fd8d1a3d043f057d57f665bcf8d5979d1aab7b61f2f85bf"
+      },
+      "scene_id": "7e9cf3f41ef6975b",
+      "crossings": [
+        {
+          "step": 8718,
+          "y_m": -0.15220309793949127,
+          "zone": "opening"
+        }
+      ],
+      "direct_full_body_step": 9113
+    },
+    "b_cal_b_open": {
+      "registration": "9b7d6bc7481ddac310d77d96fd0759b3b1773ef60c15bcd6533f35acddc4a178",
+      "exit_hash": "05b54b1a33d42c742e04f30ba371d1fea80b33edc1f55f807687f93117938b24",
+      "physics": "9df13217131dd22a7a601d4637af5345433d163a428376fa11ad9e96b4324b25",
+      "stance": "779de7505e204ec1161d6d4fda109099068da0fc9249cd88651c04f20aedb544",
+      "assets": "c91522fff3178e3b93a5b88de5320a1f027ed9062b2cfb08f01a2803b5353575",
+      "layers": {
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/g1_29dof_falcon_rubberhand.usd": "7e022955b8be18cd90dd2bbcd05f14d9ae2771ac6abb7dad089eab14efee6f5d",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_sensor.usd": "0b90b3f63782f3978fd8d1a3d043f057d57f665bcf8d5979d1aab7b61f2f85bf",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_base.usd": "5cecb7f82e80dfbfd8650d35143756a4b32e4bb4ff00c1de05e72d4207eb850a",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_physics.usd": "26455a852f8e9597b506cf9cd41b1e8160d1573689362c6f4fc72668e7743ad4",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_robot.usd": "5ce0f22b24f12aa054b8fb74f20a217053638ea831a93278f1e5a37cface8a36"
+      },
+      "scene_id": "631ca9a7ab0dc137",
+      "stream": "46559b3e6036f502f30ef600b3e758fa7e3d2ee6137d80b07fd1e722c96a2faf",
+      "barrier": {
+        "scene_usd_sha256": "7dbac79148b714d80b0dcaa30d71ee32c8db1c23cb1273a25933e889cf0a3fbf",
+        "exists": false,
+        "sealed": false
+      },
+      "frames": 110,
+      "cutoff_step": 6576,
+      "label": "PASSABLE",
+      "reference": "b_cal_b_reference"
+    },
+    "b_cal_b_sealed": {
+      "registration": "e64490f43c68cc1326bf6f64b5d425c16e6869bdf5202117cc6b191029f952d9",
+      "exit_hash": "440f5a19ae144b34cc26143fe2eee856d8ab33ba54bdbfbebfe2d34a3fa9627c",
+      "physics": "494158a4df2a59f390565df7ba1d814b76d62061bb8cff2ceb49a311ba989258",
+      "stance": "779de7505e204ec1161d6d4fda109099068da0fc9249cd88651c04f20aedb544",
+      "assets": "4ad87b0b5188bd7c43c6995d85d84feaae8447b0c158e5d73744de781349200d",
+      "layers": {
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_physics.usd": "26455a852f8e9597b506cf9cd41b1e8160d1573689362c6f4fc72668e7743ad4",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/g1_29dof_falcon_rubberhand.usd": "7e022955b8be18cd90dd2bbcd05f14d9ae2771ac6abb7dad089eab14efee6f5d",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_base.usd": "5cecb7f82e80dfbfd8650d35143756a4b32e4bb4ff00c1de05e72d4207eb850a",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_robot.usd": "5ce0f22b24f12aa054b8fb74f20a217053638ea831a93278f1e5a37cface8a36",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_sensor.usd": "0b90b3f63782f3978fd8d1a3d043f057d57f665bcf8d5979d1aab7b61f2f85bf"
+      },
+      "scene_id": "1cb4086d7a227dc9",
+      "stream": "a19de731bd457639fb3826956674b88f557bfd3af112138df8d4ac97e79135c0",
+      "barrier": {
+        "scene_usd_sha256": "c7f433d66cbcfd6a7977d02a08962a38ca555426af82f151174c3d0e178814f5",
+        "exists": true,
+        "sealed": true,
+        "front_m": 0.76,
+        "board": [
+          [
+            0.7599999713897705,
+            -0.715999984741211,
+            0.0
+          ],
+          [
+            0.7999999713897705,
+            0.715999984741211,
+            2.0
+          ]
+        ],
+        "sides": [
+          [
+            [
+              0.6400000017881393,
+              0.7159999761581419,
+              4.768371586472142e-08
+            ],
+            [
+              0.7999999982118606,
+              1.9160000238418577,
+              2.099999952316284
+            ]
+          ],
+          [
+            [
+              0.6400000017881393,
+              -1.9160000238418577,
+              4.768371586472142e-08
+            ],
+            [
+              0.7999999982118606,
+              -0.7159999761581419,
+              2.099999952316284
+            ]
+          ]
+        ],
+        "scope": "fixed full-height collider closes the original aperture for upright passage"
+      },
+      "frames": 66,
+      "cutoff_step": 6116,
+      "label": "BLOCKED"
+    },
+    "b_cal_b_reference": {
+      "registration": "078f476957c1cf72bc21f7c90106261ed67ffbf583652eb9b47ad0adb0527e09",
+      "exit_hash": "293528bb430cdb5404ec9b1278d01a98efe97c87c4f4ee8a80d890b29f7b940b",
+      "physics": "6f18a5a664ae6b93407be698924a33d5d0c55fa5e95bb5b3b16ce78ad174a6c3",
+      "stance": "779de7505e204ec1161d6d4fda109099068da0fc9249cd88651c04f20aedb544",
+      "assets": "b1d1958568363998b7c8e4f10f0b15e7c9903d8d9aa1790fe5d229a98ede7fc2",
+      "layers": {
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/g1_29dof_falcon_rubberhand.usd": "7e022955b8be18cd90dd2bbcd05f14d9ae2771ac6abb7dad089eab14efee6f5d",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_physics.usd": "26455a852f8e9597b506cf9cd41b1e8160d1573689362c6f4fc72668e7743ad4",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_base.usd": "5cecb7f82e80dfbfd8650d35143756a4b32e4bb4ff00c1de05e72d4207eb850a",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_robot.usd": "5ce0f22b24f12aa054b8fb74f20a217053638ea831a93278f1e5a37cface8a36",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_sensor.usd": "0b90b3f63782f3978fd8d1a3d043f057d57f665bcf8d5979d1aab7b61f2f85bf"
+      },
+      "scene_id": "631ca9a7ab0dc137",
+      "crossings": [
+        {
+          "step": 8645,
+          "y_m": -0.0797862708568573,
+          "zone": "opening"
+        }
+      ],
+      "direct_full_body_step": 8888
+    },
+    "b_cal_c_open": {
+      "registration": "3a20c90c7480bb81cf9ea05178090bb39fdcef1a56d1e27b864f7204155f8881",
+      "exit_hash": "6d4095592f785610a836be10c195171fea25783529cbf04c4054e9e5e2ac05c5",
+      "physics": "ac6ce5ed182b2ac242a18e3eac6af003249f72c5178bdc23a3a7a5721f73a306",
+      "stance": "779de7505e204ec1161d6d4fda109099068da0fc9249cd88651c04f20aedb544",
+      "assets": "b1d1958568363998b7c8e4f10f0b15e7c9903d8d9aa1790fe5d229a98ede7fc2",
+      "layers": {
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/g1_29dof_falcon_rubberhand.usd": "7e022955b8be18cd90dd2bbcd05f14d9ae2771ac6abb7dad089eab14efee6f5d",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_physics.usd": "26455a852f8e9597b506cf9cd41b1e8160d1573689362c6f4fc72668e7743ad4",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_base.usd": "5cecb7f82e80dfbfd8650d35143756a4b32e4bb4ff00c1de05e72d4207eb850a",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_robot.usd": "5ce0f22b24f12aa054b8fb74f20a217053638ea831a93278f1e5a37cface8a36",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_sensor.usd": "0b90b3f63782f3978fd8d1a3d043f057d57f665bcf8d5979d1aab7b61f2f85bf"
+      },
+      "scene_id": "aa21b04934139189",
+      "stream": "87d9f82293ead297e330e9996b97e287b6f6aaf6ee675826732c004dc13fe3bd",
+      "barrier": {
+        "scene_usd_sha256": "73969c947bb3ca990979a4dd64cc3ffcefcc956c89b13cb38ab171f31dd232ab",
+        "exists": false,
+        "sealed": false
+      },
+      "frames": 111,
+      "cutoff_step": 6564,
+      "label": "PASSABLE",
+      "reference": "b_cal_c_reference"
+    },
+    "b_cal_c_sealed": {
+      "registration": "0920f2f62839524330608818e6967e4314159aba2ab624b4b7658ccfa146811e",
+      "exit_hash": "04f9c6233f4197fea3aa378eb7a79ed01576fb1acabf8c669d096df5059190cc",
+      "physics": "dafa9ce40951d1eee1aefe2cf0c5e857be8936eb46b5304977f27d7a0ad6656a",
+      "stance": "779de7505e204ec1161d6d4fda109099068da0fc9249cd88651c04f20aedb544",
+      "assets": "4ad87b0b5188bd7c43c6995d85d84feaae8447b0c158e5d73744de781349200d",
+      "layers": {
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_physics.usd": "26455a852f8e9597b506cf9cd41b1e8160d1573689362c6f4fc72668e7743ad4",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/g1_29dof_falcon_rubberhand.usd": "7e022955b8be18cd90dd2bbcd05f14d9ae2771ac6abb7dad089eab14efee6f5d",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_base.usd": "5cecb7f82e80dfbfd8650d35143756a4b32e4bb4ff00c1de05e72d4207eb850a",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_robot.usd": "5ce0f22b24f12aa054b8fb74f20a217053638ea831a93278f1e5a37cface8a36",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_sensor.usd": "0b90b3f63782f3978fd8d1a3d043f057d57f665bcf8d5979d1aab7b61f2f85bf"
+      },
+      "scene_id": "d5775cc8ffee49fe",
+      "stream": "a97f98d1068d9a6bc58a036cfbfdd271adbf34deb4f01bb7e15f1f31ac894d5a",
+      "barrier": {
+        "scene_usd_sha256": "287726b8d9d34d2613c6851a605ddfeae1681656458dadcc276e2c74b27e4365",
+        "exists": true,
+        "sealed": true,
+        "front_m": 0.78,
+        "board": [
+          [
+            0.7800000119209289,
+            -0.7069999694824219,
+            0.0
+          ],
+          [
+            0.820000011920929,
+            0.7069999694824219,
+            2.0
+          ]
+        ],
+        "sides": [
+          [
+            [
+              0.6400000017881393,
+              0.706999976158142,
+              4.768371586472142e-08
+            ],
+            [
+              0.7999999982118606,
+              1.9070000238418578,
+              2.099999952316284
+            ]
+          ],
+          [
+            [
+              0.6400000017881393,
+              -1.9070000238418578,
+              4.768371586472142e-08
+            ],
+            [
+              0.7999999982118606,
+              -0.706999976158142,
+              2.099999952316284
+            ]
+          ]
+        ],
+        "scope": "fixed full-height collider closes the original aperture for upright passage"
+      },
+      "frames": 70,
+      "cutoff_step": 6152,
+      "label": "BLOCKED"
+    },
+    "b_cal_c_reference": {
+      "registration": "149c6b59187835c458acae54cd15a1c2279134a9d3138d29fc5e7772d3bfc5a8",
+      "exit_hash": "0a8fc8e56825c20219d2b915fc7446e6f48ddfdf99d9eb4b918b0a47fdb1394e",
+      "physics": "8edeb4fc064fb28bf9fb7ccd3adc7bab33b43eeeacb6254b482e1507b9f2cc6f",
+      "stance": "779de7505e204ec1161d6d4fda109099068da0fc9249cd88651c04f20aedb544",
+      "assets": "4ad87b0b5188bd7c43c6995d85d84feaae8447b0c158e5d73744de781349200d",
+      "layers": {
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_physics.usd": "26455a852f8e9597b506cf9cd41b1e8160d1573689362c6f4fc72668e7743ad4",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/g1_29dof_falcon_rubberhand.usd": "7e022955b8be18cd90dd2bbcd05f14d9ae2771ac6abb7dad089eab14efee6f5d",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_base.usd": "5cecb7f82e80dfbfd8650d35143756a4b32e4bb4ff00c1de05e72d4207eb850a",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_robot.usd": "5ce0f22b24f12aa054b8fb74f20a217053638ea831a93278f1e5a37cface8a36",
+        "/home/ivy/curtein/ltc-v3-5090/external_inputs/g1_5090_generated/configuration/g1_29dof_falcon_rubberhand_sensor.usd": "0b90b3f63782f3978fd8d1a3d043f057d57f665bcf8d5979d1aab7b61f2f85bf"
+      },
+      "scene_id": "aa21b04934139189",
+      "crossings": [
+        {
+          "step": 8713,
+          "y_m": -0.1053113341331482,
+          "zone": "opening"
+        }
+      ],
+      "direct_full_body_step": 8996
+    }
+  }
+}

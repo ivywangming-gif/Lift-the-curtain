@@ -1,0 +1,142 @@
+{
+  "job": "outputs/nav_study/experiment_b_online_v1/b_s0",
+  "finished": {
+    "exit": 0,
+    "phase": "complete",
+    "native_complete": true,
+    "failure_reason": null,
+    "physical_error": null,
+    "technical_error": null,
+    "utc": "2026-12-15T02:51:45.653126+00:00"
+  },
+  "crossings": [
+    {
+      "step": 4308,
+      "y_m": -0.08796156197786331,
+      "zone": "opening"
+    }
+  ],
+  "direct_full_body_step": null,
+  "failures": [],
+  "preview_m": 0.3,
+  "goal": [
+    3.947404236235584,
+    -0.14317749735684027
+  ],
+  "protocol_sha256": "13397b2bcb96a58718e7dbe934b1ccc1f28d65a2a0cfceb017a7b74238a94a9b",
+  "trace_sha256": "733ab115f5de7869ed37afa214e50fe08abcbeca7c42743fef693349319a6ca4",
+  "actions": [
+    [
+      14.0,
+      "normal_pass_tap",
+      "CORE_VISIBLE_GEOMETRY_DIRECT_REFERENCE"
+    ],
+    [
+      15.0,
+      "normal_pass_advance",
+      "NORMAL_BINARY_GAIT_AFTER_STAND"
+    ],
+    [
+      39.94,
+      "normal_brake",
+      "ESTIMATED_POSITION_VELOCITY_BRAKING_BOUNDARY"
+    ],
+    [
+      42.44,
+      "complete",
+      "ESTIMATED_GOAL_AND_STABLE_STOP"
+    ]
+  ],
+  "unload": null,
+  "registration": {
+    "reasons": {
+      "MAP_FROZEN": 39,
+      "REGISTERED": 275
+    },
+    "first_rank2": 3140,
+    "rank2_frames": 263
+  },
+  "true_goal_error_norm_m": 0.015927497119420674,
+  "estimated_goal_residual_norm_m": 0.0056942923609499966,
+  "localization_error_norm_m": 0.010406545192994552,
+  "true_goal_error_world_m": [
+    -0.003944094113813357,
+    -0.015431438238561454
+  ],
+  "estimated_goal_residual_world_m": [
+    -0.0002919318706884333,
+    -0.0056868041354393275
+  ],
+  "localization_error_world_m": [
+    -0.0036521622431249234,
+    -0.009744634103122126
+  ],
+  "max_cross_track_m": 0.10001593484419957,
+  "rms_cross_track_m": 0.0760359069514141,
+  "actual_last_2s": {
+    "net_m": 0.014029939658939838,
+    "span_m": 0.01399540901184082,
+    "turn_rad": 0.009175268823506666,
+    "stable": true
+  },
+  "within_65mm": true,
+  "pointgoal_pass": true,
+  "navigation_clean": true,
+  "true_heading_error_rad": 0.15136779724300103,
+  "actual_yaw_world_rad": 0.15001135544495445,
+  "target_world_xy_m": [
+    3.7199601482672557,
+    -0.00538483574873179
+  ],
+  "trajectory_sha256": "8395e4e380793fc6874ef50aa5f55bbee71ae099b1e2de76e046fca0a41fefc4",
+  "endpoint": true,
+  "events": [
+    [
+      0,
+      "INITIALIZE"
+    ],
+    [
+      2800,
+      "LOCALIZE"
+    ],
+    [
+      2800,
+      "PLAN"
+    ],
+    [
+      2800,
+      "TRACK_PATH"
+    ]
+  ],
+  "routes": [
+    80
+  ],
+  "map_changes": [],
+  "decision": null,
+  "original_goal": [
+    102,
+    30
+  ],
+  "mission_sha256": "ac22979f3ab5c4c71b7fc66d8af6be0004fa9e8755764a1bc83fa6e7e231e767",
+  "video": {
+    "frames": 426,
+    "step_range": [
+      1,
+      8492
+    ],
+    "phases": {
+      "settle": 141,
+      "normal_pass_tap": 10,
+      "normal_pass_advance": 249,
+      "normal_brake": 25,
+      "complete": 1
+    },
+    "unsampled_phases": [],
+    "max_frame_difference": 2.6361754385964913,
+    "sha256": "2de4e4a46607311cefd8cfe91160dd6c44b07d89c76dc282acb7fc886bebeca3"
+  },
+  "figure_sha256": "81d7f649c3c483f8b13c6baef841ee23a7321baf594459c8fb90c927db2d7b03",
+  "rgbd_frames": 316,
+  "max_age_s": 0.0,
+  "p95_rgbd_wall_ms": 273.27414948376827
+}

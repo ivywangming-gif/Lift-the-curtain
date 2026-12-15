@@ -1,0 +1,248 @@
+{
+  "job": "outputs/nav_study/experiment_b_online_v1/b_s3",
+  "finished": {
+    "exit": 0,
+    "phase": "complete",
+    "native_complete": true,
+    "failure_reason": null,
+    "physical_error": null,
+    "technical_error": null,
+    "utc": "2026-12-15T03:29:53.724363+00:00"
+  },
+  "crossings": [
+    {
+      "step": 10154,
+      "y_m": 2.1383769512176514,
+      "zone": "bypass"
+    }
+  ],
+  "direct_full_body_step": null,
+  "failures": [],
+  "preview_m": 0.3,
+  "goal": [
+    3.947404236235584,
+    -0.14317749735684027
+  ],
+  "protocol_sha256": "7b7327ec0b27a3d9136f263cc969968f2922a155c19ce2f019818add38451d5b",
+  "trace_sha256": "5eaea134d8349152dc8d724c023a6337c2ae80783f8134d849b3e358b62f2d80",
+  "actions": [
+    [
+      14.0,
+      "normal_pass_tap",
+      "CORE_VISIBLE_GEOMETRY_DIRECT_REFERENCE"
+    ],
+    [
+      15.0,
+      "normal_pass_advance",
+      "NORMAL_BINARY_GAIT_AFTER_STAND"
+    ],
+    [
+      19.14,
+      "normal_brake",
+      "ESTIMATED_POSITION_VELOCITY_BRAKING_BOUNDARY"
+    ],
+    [
+      21.64,
+      "complete",
+      "ESTIMATED_GOAL_AND_STABLE_STOP"
+    ],
+    [
+      21.64,
+      "core_dock_settle",
+      "CORE_RGBD_NORMAL_GAIT_STOP_THEN_STANDING_PROBE"
+    ],
+    [
+      27.64,
+      "extend",
+      "CORE_BOUNDED_STANDING_ADVANCE"
+    ],
+    [
+      30.26,
+      "retract",
+      "BIMANUAL_UNLOAD"
+    ],
+    [
+      32.14,
+      "final_settle",
+      "CORE_REFERENCE_FULL_RETURN"
+    ],
+    [
+      33.160000000000004,
+      "normal_pass_tap",
+      "CORE_VISIBLE_GEOMETRY_DIRECT_REFERENCE"
+    ],
+    [
+      34.160000000000004,
+      "normal_pass_advance",
+      "NORMAL_BINARY_GAIT_AFTER_STAND"
+    ],
+    [
+      71.34,
+      "normal_brake",
+      "ESTIMATED_POSITION_VELOCITY_BRAKING_BOUNDARY"
+    ],
+    [
+      73.84,
+      "complete",
+      "ESTIMATED_GOAL_AND_STABLE_STOP"
+    ]
+  ],
+  "unload": "BIMANUAL_UNLOAD",
+  "registration": {
+    "reasons": {
+      "NO_STATIC_MATCH": 178,
+      "REGISTERED": 219
+    },
+    "first_rank2": 12172,
+    "rank2_frames": 128
+  },
+  "true_goal_error_norm_m": 0.020047704574347423,
+  "estimated_goal_residual_norm_m": 0.011884874337617894,
+  "localization_error_norm_m": 0.009296026485607291,
+  "true_goal_error_world_m": [
+    -0.012746741625411229,
+    -0.01547355927494768
+  ],
+  "estimated_goal_residual_world_m": [
+    -0.009858661030127447,
+    -0.006637547793727349
+  ],
+  "localization_error_world_m": [
+    -0.002888080595283782,
+    -0.008836011481220332
+  ],
+  "max_cross_track_m": 0.3481943545346174,
+  "rms_cross_track_m": 0.19239851536702385,
+  "actual_last_2s": {
+    "net_m": 0.005077546462416649,
+    "span_m": 0.010114908218383789,
+    "turn_rad": 0.011004383164498865,
+    "stable": true
+  },
+  "within_65mm": true,
+  "pointgoal_pass": false,
+  "navigation_clean": true,
+  "true_heading_error_rad": 0.06559440730300492,
+  "actual_yaw_world_rad": 0.06575303353929637,
+  "target_world_xy_m": [
+    3.719960143419845,
+    -0.0053844863924622155
+  ],
+  "trajectory_sha256": "4421f253ce590b358c0f644dc69f4eeb36a89173397e7ac4c30fad16c1c170e5",
+  "endpoint": true,
+  "events": [
+    [
+      0,
+      "INITIALIZE"
+    ],
+    [
+      2800,
+      "LOCALIZE"
+    ],
+    [
+      2800,
+      "PLAN"
+    ],
+    [
+      2800,
+      "TRACK_PATH"
+    ],
+    [
+      5528,
+      "APPROACH_UNKNOWN"
+    ],
+    [
+      5528,
+      "VISUAL_DOCK"
+    ],
+    [
+      5528,
+      "PROBE"
+    ],
+    [
+      6056,
+      "R2M_DECISION"
+    ],
+    [
+      6056,
+      "UNLOAD_RETRACT"
+    ],
+    [
+      6632,
+      "TEMPORARY_AVOID"
+    ],
+    [
+      6632,
+      "REPLAN"
+    ],
+    [
+      6632,
+      "REPLAN"
+    ],
+    [
+      6632,
+      "LOCALIZE"
+    ],
+    [
+      6632,
+      "PLAN"
+    ],
+    [
+      6632,
+      "TRACK_PATH"
+    ]
+  ],
+  "routes": [
+    80,
+    117
+  ],
+  "map_changes": [],
+  "decision": {
+    "state": "R2M_DECISION",
+    "version": 0,
+    "source": "GUARD_ONLY",
+    "decision": "UNDECIDED",
+    "model_control": false,
+    "step": 6056
+  },
+  "original_goal": [
+    102,
+    30
+  ],
+  "mission_sha256": "a0d73f8de2fef9e1afc7d6a259bd64c728d54817117bfebf0d7be9e87a984736",
+  "full_bypass_max_m": 0.3481859117069903,
+  "bypass_peak_step": 12184,
+  "replay_max_diff": 0.0,
+  "online": {
+    "applied": null,
+    "frames": 53,
+    "first_threshold": null,
+    "trace_sha256": "b827591f4710cbd9341908a767417da79631104430c0f2d98a09f4e83dc29c5c",
+    "policy_sha256": "95c2f6c4b570271b45949090314a87060b5a58f1a34ac0ad3bbe710f2631a52e"
+  },
+  "video": {
+    "frames": 740,
+    "step_range": [
+      1,
+      14772
+    ],
+    "phases": {
+      "settle": 141,
+      "normal_pass_tap": 20,
+      "normal_pass_advance": 413,
+      "normal_brake": 50,
+      "core_dock_settle": 60,
+      "extend": 26,
+      "retract": 19,
+      "final_settle": 10,
+      "complete": 1
+    },
+    "unsampled_phases": [],
+    "max_frame_difference": 2.7321929824561404,
+    "sha256": "7033988946f6fef770d6a617e4c7a945c3d60ea18c15e2218614b25f930ba176"
+  },
+  "figure_sha256": "4a0f294954040132581b58a231d75c66cd8d38746de0b78d54de735a80acb775",
+  "rgbd_frames": 480,
+  "max_age_s": 0.0,
+  "p95_rgbd_wall_ms": 643.349420519371
+}

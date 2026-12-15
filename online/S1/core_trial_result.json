@@ -1,0 +1,29 @@
+{
+  "schema": "CORE_V1_PHYSICAL_TRIAL",
+  "role": "probe",
+  "controller": "Frozen original FALCON + preserved standing path + direct RGBD/foot-odom feedback",
+  "no_nudge": true,
+  "no_low_level_training": true,
+  "no_traversability_model": false,
+  "probe_complete": true,
+  "observation_cutoff_step": 6412,
+  "per_hand_peak_reference_fraction": [
+    0.7363796871831977,
+    0.7363796871831977
+  ],
+  "blocked_reference_events": [],
+  "raw_result_sha256": "4ec5055fb8dbb75379973e1c6c225022565c1bd15701d09bf1981cabfccd514d",
+  "legal_index": "/home/ivy/curtein/ltc-v3-5090/outputs/nav_study/experiment_b_online_v1/b_s1/native/legal_proprio_200hz/index.json",
+  "initial_stance": "RGBD_APPROACHED_AND_DOCKED",
+  "reference_label": "U",
+  "reference_label_generated_independently": true,
+  "online_method": "R2-M",
+  "online_decision": {
+    "decision": "PASSABLE",
+    "step": 6409,
+    "frame": 95,
+    "score_P": 0.9666746258735657,
+    "command_step": 6412,
+    "delay_ms": 15
+  }
+}
