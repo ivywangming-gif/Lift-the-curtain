@@ -4,18 +4,19 @@
 
 ## Windows 复现
 
-在放有 bundle 和 ZIP 的目录运行 PowerShell。推荐短路径与 Python 3.11。重放和训练只用 CPU，无需 Isaac、USD、显卡、FALCON 权重或全部工程。数据由原始记录导出，保留文件字节，路径在载入时映射。运行前先对照外部 `SHA256SUMS` 核验两份交付文件。
+推荐短路径与 Python 3.11。重放和训练只用 CPU，无需 Isaac、USD、显卡、FALCON 权重或全部工程。数据由原始记录导出，保留文件字节，路径在载入时映射。直接在 PowerShell 执行以下命令。`unpack` 自动验证并合并 `volumes` 内的分卷，校验 ZIP 及每个文件，解压到 `data`。
 
 ```powershell
-Get-FileHash *.bundle,*.zip -Algorithm SHA256
-git clone -b codex/r2m-algorithm-handover-20261215 R2M_ALGORITHM_20261215.bundle r2m
+git clone --single-branch -b codex/r2m-algorithm-handover-20261215 https://github.com/ivywangming-gif/Lift-the-curtain.git r2m
 Set-Location r2m
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install numpy==1.26.0 scipy==1.15.3 torch==2.7.0
-.\.venv\Scripts\python.exe -I r2m_cpu.py unpack --archive ..\R2M_ALGORITHM_DATA_20261215.zip
+.\.venv\Scripts\python.exe -I r2m_cpu.py unpack
 .\.venv\Scripts\python.exe -I r2m_cpu.py rebuild
 .\.venv\Scripts\python.exe -I r2m_cpu.py train --out run01
 ```
+
+离线备份保留轻量代码提交 `90c0c090ab8cb478ff5bc08a0e1de3a3e3d25104` 的独立 bundle 和相同原始 ZIP。核对外部 `SHA256SUMS` 后，将克隆命令的远端地址换成 `R2M_ALGORITHM_20261215.bundle`，在 `unpack` 命令后加 `--archive ..\R2M_ALGORITHM_DATA_20261215.zip` 即可。
 
 `verify` 只校验数据，`replay` 只复核首轮在线和匹配样本，`rebuild` 另从 200 Hz 重建两种时钟。`train` 在新目录运行原始 `v3_train.py`。数据另存时加 `--data`。已在 Linux Python 3.11 隔离进程用 CPU 验证，Windows 尚未实机运行。原训练脚本与 Native 依赖均保留在 `source`。`cpu` 只提供文件读写和从原源码抽取的 FK、表格函数。Native 审核脚本供查阅，跨平台执行使用 `r2m_cpu.py`。
 

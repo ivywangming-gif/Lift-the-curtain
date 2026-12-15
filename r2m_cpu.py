@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+import tempfile
 import zipfile
 
 ROOT=Path(__file__).resolve().parent
@@ -39,6 +40,19 @@ def extract(archive,data):
             p.parent.mkdir(exist_ok=True,parents=True)
             with p.open('xb') as f:f.write(buf)
     print('Extracted and verified',len(files),'files')
+
+
+def extract_parts(data):
+    parts=read(ROOT/'registry/volumes.json')
+    with tempfile.TemporaryDirectory() as directory:
+        archive=Path(directory)/'data.zip'
+        with archive.open('xb') as out:
+            for name,digest in sorted(parts.items()):
+                p=ROOT/'volumes'/name
+                buf=p.read_bytes()
+                check(hashlib.sha256(buf).hexdigest()==digest,name)
+                out.write(buf)
+        extract(archive,data)
 
 
 def manifest(data):
@@ -166,7 +180,7 @@ def main():
     args=parser.parse_args()
     data=args.data.resolve()
     if args.mode=='unpack':
-        if args.archive is None:parser.error('unpack requires --archive')
+        if args.archive is None:return extract_parts(data)
         return extract(args.archive,data)
     verify_data(data)
     if args.mode=='verify':return
