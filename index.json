@@ -221,6 +221,226 @@
         ]
       },
       "reason": "VERIFIED_G"
+    },
+    {
+      "id": "b_cd08_01_heavy_ref",
+      "family": "continuous_dev08_01",
+      "split": "DEVELOPMENT_ONLY",
+      "passage": true,
+      "finished": {
+        "exit": 0,
+        "phase": "complete",
+        "native_complete": true,
+        "failure_reason": null,
+        "physical_error": null,
+        "technical_error": null,
+        "utc": "2026-12-16T06:09:44.371031+00:00"
+      },
+      "physical_id": "67fff44a877203e0",
+      "sha256_plan": "b00abf358417de66696a0532c00b84d0a79470fcc775fd4c136d2b34bfe2e3a2",
+      "eligible": false,
+      "scene": {
+        "shadows_read_back": true,
+        "initial_sha256": "322df409902f81db44983513e4cde12e96ffc97d24d6e9ac9acf5a554d0a4a64",
+        "mesh_x_mm": [
+          719.8110818862915,
+          722.5774526596069
+        ],
+        "vertices": 3185
+      },
+      "label": "REFERENCE",
+      "audit_sha256": "7cbcef1221cdc4ba165c002667210a632c0269de0161bf65228afddff7f2338f",
+      "reason": "CLEAN_FULL_BODY_REFERENCE"
+    },
+    {
+      "id": "b_cd08_01_heavy_0",
+      "family": "continuous_dev08_01",
+      "split": "DEVELOPMENT_ONLY",
+      "passage": false,
+      "finished": {
+        "exit": 0,
+        "phase": "complete",
+        "native_complete": true,
+        "failure_reason": null,
+        "physical_error": null,
+        "technical_error": null,
+        "utc": "2026-12-16T06:14:27.767299+00:00"
+      },
+      "physical_id": "67fff44a877203e0",
+      "sha256_plan": "b00abf358417de66696a0532c00b84d0a79470fcc775fd4c136d2b34bfe2e3a2",
+      "eligible": true,
+      "scene": {
+        "shadows_read_back": true,
+        "initial_sha256": "322df409902f81db44983513e4cde12e96ffc97d24d6e9ac9acf5a554d0a4a64",
+        "mesh_x_mm": [
+          719.8110818862915,
+          722.5774526596069
+        ],
+        "vertices": 3185
+      },
+      "label": "P",
+      "audit_sha256": "e5357a1b3cc4c61936fc2061ea9240d93853799bee4dc04f666e4fe262375600",
+      "actions_sha256": "370a6d876df787f2080698beeb16569381e17ce73c3e397821774338815a254f",
+      "start_hold": false,
+      "first_90_lr": [
+        6229,
+        6314
+      ],
+      "true_at_85_mm": [
+        89.25636669655712,
+        85.94801088829907
+      ],
+      "true_at_arrest_mm": [
+        87.32952734490307,
+        90.60593506356152
+      ],
+      "arm_abs_integral_Nms": 61.9479443359375,
+      "integral_start": "advance",
+      "ticks": 76,
+      "steps": 760,
+      "min_bilateral_at_first_mm": 85.94801088829907,
+      "bilateral_onsets": null,
+      "reason": "VERIFIED_G"
+    },
+    {
+      "id": "b_cd08_01_heavy_1",
+      "family": "continuous_dev08_01",
+      "split": "DEVELOPMENT_ONLY",
+      "passage": false,
+      "finished": {
+        "exit": 0,
+        "phase": "complete",
+        "native_complete": true,
+        "failure_reason": null,
+        "physical_error": null,
+        "technical_error": null,
+        "utc": "2026-12-16T06:19:05.389306+00:00"
+      },
+      "physical_id": "21aaaf7e18fd6836",
+      "sha256_plan": "b00abf358417de66696a0532c00b84d0a79470fcc775fd4c136d2b34bfe2e3a2",
+      "eligible": true,
+      "scene": {
+        "shadows_read_back": true,
+        "initial_sha256": "322df409902f81db44983513e4cde12e96ffc97d24d6e9ac9acf5a554d0a4a64",
+        "mesh_x_mm": [
+          719.8110818862915,
+          722.5774526596069
+        ],
+        "vertices": 3185,
+        "gap_x_mm": [
+          38.84221466234439,
+          46.67175747886498
+        ],
+        "gap_normal_mm": [
+          38.84164027643261,
+          46.67106731224583
+        ],
+        "valid_gap": true
+      },
+      "label": "B",
+      "audit_sha256": "5eb93a609a7f2f1202d2f4bdca634c99fedcb9d8ad6780bcc986f9fa6a46c5d3",
+      "actions_sha256": "7b05e85f9efda3934fae3c515e4792bc5efcb33fea47981ea5ff3ad590212cef",
+      "start_hold": false,
+      "first_90_lr": [
+        null,
+        null
+      ],
+      "true_at_85_mm": null,
+      "true_at_arrest_mm": [
+        40.684780087670404,
+        39.851983990868646
+      ],
+      "arm_abs_integral_Nms": 2.304282684326172,
+      "integral_start": "evidence",
+      "ticks": 50,
+      "steps": 500,
+      "min_bilateral_at_first_mm": null,
+      "bilateral_onsets": {
+        "first_lr": [
+          6065,
+          6060
+        ],
+        "right_minus_left_ms": -25,
+        "cloth_lr": [
+          6065,
+          6060
+        ],
+        "force_lr": [
+          null,
+          6077
+        ]
+      },
+      "reason": "VERIFIED_G"
+    },
+    {
+      "id": "b_cd08_01_heavy_2",
+      "family": "continuous_dev08_01",
+      "split": "DEVELOPMENT_ONLY",
+      "passage": false,
+      "finished": {
+        "exit": 0,
+        "phase": "complete",
+        "native_complete": true,
+        "failure_reason": null,
+        "physical_error": null,
+        "technical_error": null,
+        "utc": "2026-12-16T06:23:47.120424+00:00"
+      },
+      "physical_id": "f1bf720f733b0952",
+      "sha256_plan": "b00abf358417de66696a0532c00b84d0a79470fcc775fd4c136d2b34bfe2e3a2",
+      "eligible": true,
+      "scene": {
+        "shadows_read_back": true,
+        "initial_sha256": "322df409902f81db44983513e4cde12e96ffc97d24d6e9ac9acf5a554d0a4a64",
+        "mesh_x_mm": [
+          719.8110818862915,
+          722.5774526596069
+        ],
+        "vertices": 3185,
+        "gap_x_mm": [
+          49.160930104711674,
+          55.692199146880505
+        ],
+        "gap_normal_mm": [
+          49.160649049752244,
+          55.69188075240061
+        ],
+        "valid_gap": true
+      },
+      "label": "B",
+      "audit_sha256": "ec57385382c51aa56e534ff305a79c4c26d5884cda26d9f43a820cf15f59709d",
+      "actions_sha256": "048621a3c7476ca5edad04ae0d53ac501f4c87d9a0f1ef2f425b44b735df9ba7",
+      "start_hold": false,
+      "first_90_lr": [
+        null,
+        null
+      ],
+      "true_at_85_mm": null,
+      "true_at_arrest_mm": [
+        51.0530080463496,
+        51.01384779473217
+      ],
+      "arm_abs_integral_Nms": 3.213495788574219,
+      "integral_start": "evidence",
+      "ticks": 55,
+      "steps": 544,
+      "min_bilateral_at_first_mm": null,
+      "bilateral_onsets": {
+        "first_lr": [
+          6061,
+          6069
+        ],
+        "right_minus_left_ms": 40,
+        "cloth_lr": [
+          6061,
+          6069
+        ],
+        "force_lr": [
+          6083,
+          null
+        ]
+      },
+      "reason": "VERIFIED_G"
     }
   ],
   "episodes": [
@@ -294,6 +514,78 @@
       "retract": 6001,
       "material": "ordinary",
       "gap_mm": 32.52292795122503,
+      "phase": 0
+    },
+    {
+      "id": "b_cd08_01_heavy_0",
+      "split": "DEVELOPMENT_ONLY",
+      "family": "continuous_dev08_01",
+      "physical_id": "67fff44a877203e0",
+      "label": "P",
+      "file": "development/b_cd08_01_heavy_0.zip",
+      "sha256": "78c0b70037ec1b578c7343dedd0a4e4d46f8deef078213ec58342e91f15aeba9",
+      "method": "G",
+      "authority": false,
+      "legal_sha256": "6dac62199e20741f8e1a9c9206b2b4a255be27f44a3be58f7f871d9eca9659ea",
+      "audit_sha256": "e5357a1b3cc4c61936fc2061ea9240d93853799bee4dc04f666e4fe262375600",
+      "steps": 760,
+      "ticks": 76,
+      "start": 5557,
+      "cutoff": 6316,
+      "evidence": null,
+      "guard": null,
+      "arrest": 6325,
+      "retract": 6327,
+      "material": "heavy",
+      "gap_mm": 0,
+      "phase": 0
+    },
+    {
+      "id": "b_cd08_01_heavy_1",
+      "split": "DEVELOPMENT_ONLY",
+      "family": "continuous_dev08_01",
+      "physical_id": "21aaaf7e18fd6836",
+      "label": "B",
+      "file": "development/b_cd08_01_heavy_1.zip",
+      "sha256": "a0db96c3ad414259f8c6464f20bf8484ba7f559bbde49f78802a5764d4a76680",
+      "method": "G",
+      "authority": false,
+      "legal_sha256": "0e434a98297c0099ac493181bdf5e4e07d9de6a220a9dd0b885795387a395fd7",
+      "audit_sha256": "5eb93a609a7f2f1202d2f4bdca634c99fedcb9d8ad6780bcc986f9fa6a46c5d3",
+      "steps": 500,
+      "ticks": 50,
+      "start": 5581,
+      "cutoff": 6080,
+      "evidence": 6060,
+      "guard": 6080,
+      "arrest": 6087,
+      "retract": 6089,
+      "material": "heavy",
+      "gap_mm": 42.75738671489269,
+      "phase": 0
+    },
+    {
+      "id": "b_cd08_01_heavy_2",
+      "split": "DEVELOPMENT_ONLY",
+      "family": "continuous_dev08_01",
+      "physical_id": "f1bf720f733b0952",
+      "label": "B",
+      "file": "development/b_cd08_01_heavy_2.zip",
+      "sha256": "3a69436cdc783592f5f7ca4a52b0f0828f8e6486101d871accf6ed6ed4f8a49b",
+      "method": "G",
+      "authority": false,
+      "legal_sha256": "4e02dad70ae38400ecbc2758006c4cee5c8b2195617dc365b618345b30926f41",
+      "audit_sha256": "ec57385382c51aa56e534ff305a79c4c26d5884cda26d9f43a820cf15f59709d",
+      "steps": 544,
+      "ticks": 55,
+      "start": 5549,
+      "cutoff": 6092,
+      "evidence": 6061,
+      "guard": 6092,
+      "arrest": 6098,
+      "retract": 6108,
+      "material": "heavy",
+      "gap_mm": 52.42660757984142,
       "phase": 0
     }
   ],
