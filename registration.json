@@ -1,0 +1,4509 @@
+{
+  "schema": "PLANE90_CONTINUOUS_DEV_08",
+  "authority": false,
+  "formal": false,
+  "delivery": "73c24c4661569d7713fdcc429ac9a1b490dea25f",
+  "contract_sha256": "f14d9e928879a9f0625944ae17559814c05fa394edc47a1da3e6e7a73026f438",
+  "algorithm": "5de0b1f615e8fb334b925cef04e1ae83b17febaa17719d0bcf38a05e805cf881",
+  "weights": "d169c297ee2d257c6f5da201af6cd68f81883601cc4c329927e724e907258524",
+  "v2_policy": "2690a73b62fe70162ac3e88439a40aee7b981eec42d73cd5fb1753cf6f5aae73",
+  "v2_weights": "405040fb4a48f1c541671f89ef4341a5ea415e6a9f11eb55802813d0527e138d",
+  "old_protocol": "f670d416d7c4ebfeb9105e32f564caeb22b6395e02d205061d3ce44a03d6aaff",
+  "kit_code": {
+    "sim5090_falcon_skills.py": "9ef1cc792ae68595b9c5a0b10c69fca3d218c325ece85f56c7378e609aa19661",
+    "sim5090_core_probe.py": "92f8ae690fb8ab48d63d4cc54711f44042d56c13988467627731f84c74392f34",
+    "sim5090_ordinary_feedback.py": "57e72367bc66c041b450686ca6be1b21903e33ee4f200d88f316f2df8f9ee6c7",
+    "sim5090_ordinary_skills.py": "96a4f7581990c4ebd273975b6ed9355dcc0460f27d128746e292071b34bbeb0b",
+    "sim5090_expa_r5_worker.py": "7cc205de5eec50a018a59886d4d794db90a17786246dd479a576779fdc2f1297",
+    "sim5090_rgbd_validation.py": "c8b7b447f2a2505be4c2bd484b17af5181f3bcc63af647bf181564ea3c812507",
+    "sim5090_standing_probe.py": "cdc6c9e4fcde684acb9b2c58e5413ed48c3932f0b99ca961f0e60d04b8b5dbac",
+    "sim5090_ordinary_odometry.py": "dac2d6d5128ee30c61de222cd4a53752cac13f22ab25e65788be03f80b8b52e9",
+    "sim5090_core_v4_online.py": "caf3e5ae23c45b9bff5bbf90e2b3fe264bd4e41f10e3da07d432948d17fd082a",
+    "sim5090_expa_r5_models.py": "245fb087cec79ae7d5a8bffd10c34461f3cad785521f2ef4228c4fa897ed0612",
+    "sim5090_expa_v2_models.py": "6db323655a92268bc18962f5edda206f1ea4b710914c2d87134a365c7441d461",
+    "sim5090_core_models.py": "a928092549794909f7154b1484d98e8e6fd15a0727d86c4d3544e42d21926d03",
+    "sim5090_predictive_memory.py": "88d7865e904efa642824ed98830b4769c250bf193918b9c2015718487d477768",
+    "sim5090_predictive_memory_v5.py": "6df1b3df200b96fbd8755332191aef630f7686bbe20d3b16865fa70111cb41e9",
+    "sim5090_falcon_foundation.py": "ebec4740a9d4ee2ccd7cad5bb54aa6bb38ddbb9068a6af26596241af8e274bc4",
+    "sim5090_falcon_foundation_contact.py": "c933b9009aa252e93f433b6491dd2a69cc8ec79474b0431430724a46116a4b44",
+    "sim5090_falcon_cloth_skills.py": "e3f5f122ef78a2ca2c0d99b2aa66f34c63b238a7e38c34109e58d7b5fa06d162",
+    "sim5090_expa_geometry_record.py": "43d4d836b8e19c30fa883dbaff8d9bfe86bce08b727214ecef6036f58ae32b54",
+    "v3_shadow.py": "ab290c2ca3ffe04c5bdaca3fa769722dc8cef71422b553f49013f48d33464b36",
+    "dr_camera_clock.py": "88ce03d3292f0cf1499a50b87c432365f7fafa03a08e249e49af77af983339b2",
+    "v3_passage.py": "0e8133a2bca9ccc5052c9ec17a20fda3519e5308c52715a975f3779b86333feb",
+    "recovery_sensor.py": "65be7c58df4f3494a9dcbd961bc110ec84f3dccd0143f7885eb4308874043497",
+    "v3_pointgoal.py": "53709ca1807d8d29993c881fc11131ef253d1799fd7ea2648360563ca91d6fe8",
+    "v3_static_plane_localization.py": "e1e04e9de7434b1a4e508c62d7dff0e2a0758630c17a47abb818bbc4860a4c23",
+    "v3_research_native.py": "e8a1463e41b90a4744b8b90c6afbee803ee6382778034c76f0d90e17db7b5b9a",
+    "v3_pointgoal_grid.py": "0f0948dc68e15cc5ba2f4d2dee1e37b38b549f63e91771dbbebf7afd8b7d6012",
+    "v3_experiment_b.py": "0c08580cf53facd6d81188f1e513632082024a66921612b27cff98c0059dc8fe",
+    "sim5090_ordinary_speed_policy.py": "df9c898f43d468587dd7987db6bfd3bb83719729e9729c7f11eaea78c5ddf3fb",
+    "recovery_governor.py": "9dc50e6a99f662e1cce28c83885dd2d718fb72a8a6dd3f906b5f23ae68ee8361",
+    "v3_pointgoal_policy.py": "890b523c05eca3559748cdf24b9e3a9b3c6476d48fc1d4f1aa5b06960ed666f4",
+    "v3_pointgoal_drop.py": "43f027156c422688ca40bd396c16696911c1e0d4d015004d1de56debe8264c6f",
+    "v3_mm90.py": "17ac861998a9056ff2a1f59f6b45de2ac837b19b16f4941882a1ab68d0fcd96a",
+    "v3_mm90_queue.py": "89d2c976a88072138e3a4675f07cbf4140811eb489f53fa3d27298b09a0e6dd6",
+    "v3_design.py": "827c58a89cce76e26751b95ec97990b76dcc858422d1763aeb366d51b230c231",
+    "sim5090_expa_robust_plane.py": "f3c49fd7b816bb53c10ca4f387294875caac1930b510ed452a84ce75d2fd8d43",
+    "sim5090_experiment_a_geometry.py": "c7ce143e614f28cca9ac2147234da4fe7311f4764918022f1e20bf8543e87522",
+    "v3_plane_task.py": "f15a38f1b4fe5d197a875b03ac4190f81a25b73924afea474ccc88c975ab6e2f",
+    "v3_pointgoal_survey.py": "4a6c60384a2251745b63954d05789d10fc627ac1f56610d5a414d666dd9a4452",
+    "v3_plane_stop.py": "59786d9c54b2c38ee94457edb038f0f3461523c7ef670441e2c3f480cb5462bc",
+    "v3_plane_control_queue.py": "895d42730a64bf139dd94be603675af3bb78928f6cbd4ec43e6a99eb8f7b7e6e",
+    "v3_plane_dr.py": "07dc8efaf811f2a4392e64ed0e43385440d67e2dc4347b340fc47f3aa5c0e1ba",
+    "v3_plane_dr_queue.py": "e411227c2cbc4adfbf6ef7803b6799a0b59704a84ec8d85ca2ff7f933224b9c9",
+    "v3_continuous_queue.py": "af00b0b83eea726a7a621a294d5198a8fe93627fbfd9c625a397e1fc551ec1a8"
+  },
+  "jobs": {
+    "b_cd08_01_ordinary_ref": {
+      "family": "continuous_dev08_01",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94601,
+      "camera_seed": 95601,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S1",
+      "template": "S1",
+      "mass": 0.24104327129726488,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 347.45037194642936,
+      "ref": "b_cd08_01_ordinary_ref",
+      "passage": true,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": 4.950371946429354,
+          "lateral_mm": 14.176898278291375,
+          "yaw_rad": 0.018548128710019908,
+          "left_initial_joint_rad": 0.0008045213015822207,
+          "right_initial_joint_rad": 0.00029994156681060384
+        },
+        "visual": {
+          "depth_sigma_mm": 0.9345516012684814,
+          "dropout": 0.005579513488654343,
+          "extrinsic_x_mm": -0.019266423156032664,
+          "pitch_error_rad": -0.0006965168776978498,
+          "fit_input_depth_bias_mm": -0.6405493926145842,
+          "mask_occluded_fraction": 0.030830071962766478
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.6440524670117034,
+          0.7641461035596697,
+          0.5131846966791467
+        ],
+        "roughness": 0.6658704618906202,
+        "stripe_pixels": 9,
+        "light_intensity": 1669.056677760151,
+        "light_rgb": [
+          0.975289547493754,
+          0.8573793786268555,
+          0.8439017098676087
+        ],
+        "shadow_gray": 0.1455794948078183
+      },
+      "start_hold": false,
+      "width": 1.4397232965256601,
+      "pleat": 0.001353941262518001,
+      "stretch": 1.0364878362092846,
+      "bend": 1.066536503244986,
+      "damping": 0.05310371866954694,
+      "mu": 0.4740481734135027,
+      "center": 0.7211938295696172,
+      "physical_id": "ce30ba35823f2e45"
+    },
+    "b_cd08_01_ordinary_0": {
+      "family": "continuous_dev08_01",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94601,
+      "camera_seed": 95601,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S1",
+      "template": "S1",
+      "mass": 0.24104327129726488,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 347.45037194642936,
+      "ref": "b_cd08_01_ordinary_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": 4.950371946429354,
+          "lateral_mm": 14.176898278291375,
+          "yaw_rad": 0.018548128710019908,
+          "left_initial_joint_rad": 0.0008045213015822207,
+          "right_initial_joint_rad": 0.00029994156681060384
+        },
+        "visual": {
+          "depth_sigma_mm": 0.9345516012684814,
+          "dropout": 0.005579513488654343,
+          "extrinsic_x_mm": -0.019266423156032664,
+          "pitch_error_rad": -0.0006965168776978498,
+          "fit_input_depth_bias_mm": -0.6405493926145842,
+          "mask_occluded_fraction": 0.030830071962766478
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.6440524670117034,
+          0.7641461035596697,
+          0.5131846966791467
+        ],
+        "roughness": 0.6658704618906202,
+        "stripe_pixels": 9,
+        "light_intensity": 1669.056677760151,
+        "light_rgb": [
+          0.975289547493754,
+          0.8573793786268555,
+          0.8439017098676087
+        ],
+        "shadow_gray": 0.1455794948078183
+      },
+      "start_hold": false,
+      "width": 1.4397232965256601,
+      "pleat": 0.001353941262518001,
+      "stretch": 1.0364878362092846,
+      "bend": 1.066536503244986,
+      "damping": 0.05310371866954694,
+      "mu": 0.4740481734135027,
+      "center": 0.7211938295696172,
+      "physical_id": "ce30ba35823f2e45"
+    },
+    "b_cd08_01_ordinary_1": {
+      "family": "continuous_dev08_01",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94601,
+      "camera_seed": 95601,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S4",
+      "template": "S4",
+      "mass": 0.24104327129726488,
+      "gap_m": 0.024044741824208012,
+      "skew_rad": 0.0017356630871854795,
+      "band": 0,
+      "stand_off_mm": 347.45037194642936,
+      "ref": "b_cd08_01_ordinary_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": 4.950371946429354,
+          "lateral_mm": 14.176898278291375,
+          "yaw_rad": 0.018548128710019908,
+          "left_initial_joint_rad": 0.0008045213015822207,
+          "right_initial_joint_rad": 0.00029994156681060384
+        },
+        "visual": {
+          "depth_sigma_mm": 0.9345516012684814,
+          "dropout": 0.005579513488654343,
+          "extrinsic_x_mm": -0.019266423156032664,
+          "pitch_error_rad": -0.0006965168776978498,
+          "fit_input_depth_bias_mm": -0.6405493926145842,
+          "mask_occluded_fraction": 0.030830071962766478
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.6440524670117034,
+          0.7641461035596697,
+          0.5131846966791467
+        ],
+        "roughness": 0.6658704618906202,
+        "stripe_pixels": 9,
+        "light_intensity": 1669.056677760151,
+        "light_rgb": [
+          0.975289547493754,
+          0.8573793786268555,
+          0.8439017098676087
+        ],
+        "shadow_gray": 0.1455794948078183
+      },
+      "start_hold": false,
+      "width": 1.4397232965256601,
+      "pleat": 0.001353941262518001,
+      "stretch": 1.0364878362092846,
+      "bend": 1.066536503244986,
+      "damping": 0.05310371866954694,
+      "mu": 0.4740481734135027,
+      "center": 0.7211938295696172,
+      "physical_id": "a00cb81ecc02adc2"
+    },
+    "b_cd08_01_ordinary_2": {
+      "family": "continuous_dev08_01",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94601,
+      "camera_seed": 95601,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S5",
+      "template": "S5",
+      "mass": 0.24104327129726488,
+      "gap_m": 0.03252292795122503,
+      "skew_rad": -0.004542426570449156,
+      "band": 1,
+      "stand_off_mm": 347.45037194642936,
+      "ref": "b_cd08_01_ordinary_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": 4.950371946429354,
+          "lateral_mm": 14.176898278291375,
+          "yaw_rad": 0.018548128710019908,
+          "left_initial_joint_rad": 0.0008045213015822207,
+          "right_initial_joint_rad": 0.00029994156681060384
+        },
+        "visual": {
+          "depth_sigma_mm": 0.9345516012684814,
+          "dropout": 0.005579513488654343,
+          "extrinsic_x_mm": -0.019266423156032664,
+          "pitch_error_rad": -0.0006965168776978498,
+          "fit_input_depth_bias_mm": -0.6405493926145842,
+          "mask_occluded_fraction": 0.030830071962766478
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.6440524670117034,
+          0.7641461035596697,
+          0.5131846966791467
+        ],
+        "roughness": 0.6658704618906202,
+        "stripe_pixels": 9,
+        "light_intensity": 1669.056677760151,
+        "light_rgb": [
+          0.975289547493754,
+          0.8573793786268555,
+          0.8439017098676087
+        ],
+        "shadow_gray": 0.1455794948078183
+      },
+      "start_hold": false,
+      "width": 1.4397232965256601,
+      "pleat": 0.001353941262518001,
+      "stretch": 1.0364878362092846,
+      "bend": 1.066536503244986,
+      "damping": 0.05310371866954694,
+      "mu": 0.4740481734135027,
+      "center": 0.7211938295696172,
+      "physical_id": "3cf83d7bee60e89c"
+    },
+    "b_cd08_01_heavy_ref": {
+      "family": "continuous_dev08_01",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94601,
+      "camera_seed": 95601,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S2",
+      "template": "S2",
+      "mass": 0.3812396849472333,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 347.45037194642936,
+      "ref": "b_cd08_01_heavy_ref",
+      "passage": true,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": 4.950371946429354,
+          "lateral_mm": 14.176898278291375,
+          "yaw_rad": 0.018548128710019908,
+          "left_initial_joint_rad": 0.0008045213015822207,
+          "right_initial_joint_rad": 0.00029994156681060384
+        },
+        "visual": {
+          "depth_sigma_mm": 0.9345516012684814,
+          "dropout": 0.005579513488654343,
+          "extrinsic_x_mm": -0.019266423156032664,
+          "pitch_error_rad": -0.0006965168776978498,
+          "fit_input_depth_bias_mm": -0.6405493926145842,
+          "mask_occluded_fraction": 0.030830071962766478
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.6440524670117034,
+          0.7641461035596697,
+          0.5131846966791467
+        ],
+        "roughness": 0.6658704618906202,
+        "stripe_pixels": 9,
+        "light_intensity": 1669.056677760151,
+        "light_rgb": [
+          0.975289547493754,
+          0.8573793786268555,
+          0.8439017098676087
+        ],
+        "shadow_gray": 0.1455794948078183
+      },
+      "start_hold": false,
+      "width": 1.4397232965256601,
+      "pleat": 0.001353941262518001,
+      "stretch": 1.0364878362092846,
+      "bend": 1.066536503244986,
+      "damping": 0.05310371866954694,
+      "mu": 0.4740481734135027,
+      "center": 0.7211938295696172,
+      "physical_id": "67fff44a877203e0"
+    },
+    "b_cd08_01_heavy_0": {
+      "family": "continuous_dev08_01",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94601,
+      "camera_seed": 95601,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S2",
+      "template": "S2",
+      "mass": 0.3812396849472333,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 347.45037194642936,
+      "ref": "b_cd08_01_heavy_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": 4.950371946429354,
+          "lateral_mm": 14.176898278291375,
+          "yaw_rad": 0.018548128710019908,
+          "left_initial_joint_rad": 0.0008045213015822207,
+          "right_initial_joint_rad": 0.00029994156681060384
+        },
+        "visual": {
+          "depth_sigma_mm": 0.9345516012684814,
+          "dropout": 0.005579513488654343,
+          "extrinsic_x_mm": -0.019266423156032664,
+          "pitch_error_rad": -0.0006965168776978498,
+          "fit_input_depth_bias_mm": -0.6405493926145842,
+          "mask_occluded_fraction": 0.030830071962766478
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.6440524670117034,
+          0.7641461035596697,
+          0.5131846966791467
+        ],
+        "roughness": 0.6658704618906202,
+        "stripe_pixels": 9,
+        "light_intensity": 1669.056677760151,
+        "light_rgb": [
+          0.975289547493754,
+          0.8573793786268555,
+          0.8439017098676087
+        ],
+        "shadow_gray": 0.1455794948078183
+      },
+      "start_hold": false,
+      "width": 1.4397232965256601,
+      "pleat": 0.001353941262518001,
+      "stretch": 1.0364878362092846,
+      "bend": 1.066536503244986,
+      "damping": 0.05310371866954694,
+      "mu": 0.4740481734135027,
+      "center": 0.7211938295696172,
+      "physical_id": "67fff44a877203e0"
+    },
+    "b_cd08_01_heavy_1": {
+      "family": "continuous_dev08_01",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94601,
+      "camera_seed": 95601,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S5",
+      "template": "S5",
+      "mass": 0.3812396849472333,
+      "gap_m": 0.04275738671489269,
+      "skew_rad": -0.005438328414566459,
+      "band": 2,
+      "stand_off_mm": 347.45037194642936,
+      "ref": "b_cd08_01_heavy_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": 4.950371946429354,
+          "lateral_mm": 14.176898278291375,
+          "yaw_rad": 0.018548128710019908,
+          "left_initial_joint_rad": 0.0008045213015822207,
+          "right_initial_joint_rad": 0.00029994156681060384
+        },
+        "visual": {
+          "depth_sigma_mm": 0.9345516012684814,
+          "dropout": 0.005579513488654343,
+          "extrinsic_x_mm": -0.019266423156032664,
+          "pitch_error_rad": -0.0006965168776978498,
+          "fit_input_depth_bias_mm": -0.6405493926145842,
+          "mask_occluded_fraction": 0.030830071962766478
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.6440524670117034,
+          0.7641461035596697,
+          0.5131846966791467
+        ],
+        "roughness": 0.6658704618906202,
+        "stripe_pixels": 9,
+        "light_intensity": 1669.056677760151,
+        "light_rgb": [
+          0.975289547493754,
+          0.8573793786268555,
+          0.8439017098676087
+        ],
+        "shadow_gray": 0.1455794948078183
+      },
+      "start_hold": false,
+      "width": 1.4397232965256601,
+      "pleat": 0.001353941262518001,
+      "stretch": 1.0364878362092846,
+      "bend": 1.066536503244986,
+      "damping": 0.05310371866954694,
+      "mu": 0.4740481734135027,
+      "center": 0.7211938295696172,
+      "physical_id": "21aaaf7e18fd6836"
+    },
+    "b_cd08_01_heavy_2": {
+      "family": "continuous_dev08_01",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94601,
+      "camera_seed": 95601,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S6",
+      "template": "S6",
+      "mass": 0.3812396849472333,
+      "gap_m": 0.052426607579841425,
+      "skew_rad": 0.003381432993261416,
+      "band": 3,
+      "stand_off_mm": 347.45037194642936,
+      "ref": "b_cd08_01_heavy_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": 4.950371946429354,
+          "lateral_mm": 14.176898278291375,
+          "yaw_rad": 0.018548128710019908,
+          "left_initial_joint_rad": 0.0008045213015822207,
+          "right_initial_joint_rad": 0.00029994156681060384
+        },
+        "visual": {
+          "depth_sigma_mm": 0.9345516012684814,
+          "dropout": 0.005579513488654343,
+          "extrinsic_x_mm": -0.019266423156032664,
+          "pitch_error_rad": -0.0006965168776978498,
+          "fit_input_depth_bias_mm": -0.6405493926145842,
+          "mask_occluded_fraction": 0.030830071962766478
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.6440524670117034,
+          0.7641461035596697,
+          0.5131846966791467
+        ],
+        "roughness": 0.6658704618906202,
+        "stripe_pixels": 9,
+        "light_intensity": 1669.056677760151,
+        "light_rgb": [
+          0.975289547493754,
+          0.8573793786268555,
+          0.8439017098676087
+        ],
+        "shadow_gray": 0.1455794948078183
+      },
+      "start_hold": false,
+      "width": 1.4397232965256601,
+      "pleat": 0.001353941262518001,
+      "stretch": 1.0364878362092846,
+      "bend": 1.066536503244986,
+      "damping": 0.05310371866954694,
+      "mu": 0.4740481734135027,
+      "center": 0.7211938295696172,
+      "physical_id": "f1bf720f733b0952"
+    },
+    "b_cd08_02_ordinary_ref": {
+      "family": "continuous_dev08_02",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94602,
+      "camera_seed": 95602,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S1",
+      "template": "S1",
+      "mass": 0.2621979889057302,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 339.0136862760683,
+      "ref": "b_cd08_02_ordinary_ref",
+      "passage": true,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -3.486313723931692,
+          "lateral_mm": 3.960759104879287,
+          "yaw_rad": -0.004961248573889486,
+          "left_initial_joint_rad": -0.0009605335220589748,
+          "right_initial_joint_rad": 0.000378118800778833
+        },
+        "visual": {
+          "depth_sigma_mm": 1.463601063020729,
+          "dropout": 0.005373483163794281,
+          "extrinsic_x_mm": -0.7237140824481803,
+          "pitch_error_rad": 0.0008882707075519227,
+          "fit_input_depth_bias_mm": 0.6884944357062639,
+          "mask_occluded_fraction": 0.024807025681469145
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.717714848911828,
+          0.7224935893333623,
+          0.8388256392929663
+        ],
+        "roughness": 0.6429671939098972,
+        "stripe_pixels": 14,
+        "light_intensity": 2096.393269644764,
+        "light_rgb": [
+          0.9233131501077024,
+          0.8491298224551962,
+          0.8946154159333809
+        ],
+        "shadow_gray": 0.0535417456808199
+      },
+      "start_hold": false,
+      "width": 1.371922707811966,
+      "pleat": 0.0017683539176871254,
+      "stretch": 0.9411727888077993,
+      "bend": 1.0043412947674821,
+      "damping": 0.05469097435746461,
+      "mu": 0.4693706110003218,
+      "center": 0.7220011342775654,
+      "physical_id": "53fc6855727a1e35"
+    },
+    "b_cd08_02_ordinary_0": {
+      "family": "continuous_dev08_02",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94602,
+      "camera_seed": 95602,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S1",
+      "template": "S1",
+      "mass": 0.2621979889057302,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 339.0136862760683,
+      "ref": "b_cd08_02_ordinary_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -3.486313723931692,
+          "lateral_mm": 3.960759104879287,
+          "yaw_rad": -0.004961248573889486,
+          "left_initial_joint_rad": -0.0009605335220589748,
+          "right_initial_joint_rad": 0.000378118800778833
+        },
+        "visual": {
+          "depth_sigma_mm": 1.463601063020729,
+          "dropout": 0.005373483163794281,
+          "extrinsic_x_mm": -0.7237140824481803,
+          "pitch_error_rad": 0.0008882707075519227,
+          "fit_input_depth_bias_mm": 0.6884944357062639,
+          "mask_occluded_fraction": 0.024807025681469145
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.717714848911828,
+          0.7224935893333623,
+          0.8388256392929663
+        ],
+        "roughness": 0.6429671939098972,
+        "stripe_pixels": 14,
+        "light_intensity": 2096.393269644764,
+        "light_rgb": [
+          0.9233131501077024,
+          0.8491298224551962,
+          0.8946154159333809
+        ],
+        "shadow_gray": 0.0535417456808199
+      },
+      "start_hold": false,
+      "width": 1.371922707811966,
+      "pleat": 0.0017683539176871254,
+      "stretch": 0.9411727888077993,
+      "bend": 1.0043412947674821,
+      "damping": 0.05469097435746461,
+      "mu": 0.4693706110003218,
+      "center": 0.7220011342775654,
+      "physical_id": "53fc6855727a1e35"
+    },
+    "b_cd08_02_ordinary_1": {
+      "family": "continuous_dev08_02",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94602,
+      "camera_seed": 95602,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S5",
+      "template": "S5",
+      "mass": 0.2621979889057302,
+      "gap_m": 0.034582247409982586,
+      "skew_rad": 0.004959239915316185,
+      "band": 1,
+      "stand_off_mm": 339.0136862760683,
+      "ref": "b_cd08_02_ordinary_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -3.486313723931692,
+          "lateral_mm": 3.960759104879287,
+          "yaw_rad": -0.004961248573889486,
+          "left_initial_joint_rad": -0.0009605335220589748,
+          "right_initial_joint_rad": 0.000378118800778833
+        },
+        "visual": {
+          "depth_sigma_mm": 1.463601063020729,
+          "dropout": 0.005373483163794281,
+          "extrinsic_x_mm": -0.7237140824481803,
+          "pitch_error_rad": 0.0008882707075519227,
+          "fit_input_depth_bias_mm": 0.6884944357062639,
+          "mask_occluded_fraction": 0.024807025681469145
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.717714848911828,
+          0.7224935893333623,
+          0.8388256392929663
+        ],
+        "roughness": 0.6429671939098972,
+        "stripe_pixels": 14,
+        "light_intensity": 2096.393269644764,
+        "light_rgb": [
+          0.9233131501077024,
+          0.8491298224551962,
+          0.8946154159333809
+        ],
+        "shadow_gray": 0.0535417456808199
+      },
+      "start_hold": false,
+      "width": 1.371922707811966,
+      "pleat": 0.0017683539176871254,
+      "stretch": 0.9411727888077993,
+      "bend": 1.0043412947674821,
+      "damping": 0.05469097435746461,
+      "mu": 0.4693706110003218,
+      "center": 0.7220011342775654,
+      "physical_id": "8a933145e636320a"
+    },
+    "b_cd08_02_ordinary_2": {
+      "family": "continuous_dev08_02",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94602,
+      "camera_seed": 95602,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S6",
+      "template": "S6",
+      "mass": 0.2621979889057302,
+      "gap_m": 0.045550128931685786,
+      "skew_rad": -0.005247661495046065,
+      "band": 2,
+      "stand_off_mm": 339.0136862760683,
+      "ref": "b_cd08_02_ordinary_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -3.486313723931692,
+          "lateral_mm": 3.960759104879287,
+          "yaw_rad": -0.004961248573889486,
+          "left_initial_joint_rad": -0.0009605335220589748,
+          "right_initial_joint_rad": 0.000378118800778833
+        },
+        "visual": {
+          "depth_sigma_mm": 1.463601063020729,
+          "dropout": 0.005373483163794281,
+          "extrinsic_x_mm": -0.7237140824481803,
+          "pitch_error_rad": 0.0008882707075519227,
+          "fit_input_depth_bias_mm": 0.6884944357062639,
+          "mask_occluded_fraction": 0.024807025681469145
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.717714848911828,
+          0.7224935893333623,
+          0.8388256392929663
+        ],
+        "roughness": 0.6429671939098972,
+        "stripe_pixels": 14,
+        "light_intensity": 2096.393269644764,
+        "light_rgb": [
+          0.9233131501077024,
+          0.8491298224551962,
+          0.8946154159333809
+        ],
+        "shadow_gray": 0.0535417456808199
+      },
+      "start_hold": false,
+      "width": 1.371922707811966,
+      "pleat": 0.0017683539176871254,
+      "stretch": 0.9411727888077993,
+      "bend": 1.0043412947674821,
+      "damping": 0.05469097435746461,
+      "mu": 0.4693706110003218,
+      "center": 0.7220011342775654,
+      "physical_id": "ac4ad7d5bd0ffc53"
+    },
+    "b_cd08_02_heavy_ref": {
+      "family": "continuous_dev08_02",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94602,
+      "camera_seed": 95602,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S2",
+      "template": "S2",
+      "mass": 0.3605252279485361,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 339.0136862760683,
+      "ref": "b_cd08_02_heavy_ref",
+      "passage": true,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -3.486313723931692,
+          "lateral_mm": 3.960759104879287,
+          "yaw_rad": -0.004961248573889486,
+          "left_initial_joint_rad": -0.0009605335220589748,
+          "right_initial_joint_rad": 0.000378118800778833
+        },
+        "visual": {
+          "depth_sigma_mm": 1.463601063020729,
+          "dropout": 0.005373483163794281,
+          "extrinsic_x_mm": -0.7237140824481803,
+          "pitch_error_rad": 0.0008882707075519227,
+          "fit_input_depth_bias_mm": 0.6884944357062639,
+          "mask_occluded_fraction": 0.024807025681469145
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.717714848911828,
+          0.7224935893333623,
+          0.8388256392929663
+        ],
+        "roughness": 0.6429671939098972,
+        "stripe_pixels": 14,
+        "light_intensity": 2096.393269644764,
+        "light_rgb": [
+          0.9233131501077024,
+          0.8491298224551962,
+          0.8946154159333809
+        ],
+        "shadow_gray": 0.0535417456808199
+      },
+      "start_hold": false,
+      "width": 1.371922707811966,
+      "pleat": 0.0017683539176871254,
+      "stretch": 0.9411727888077993,
+      "bend": 1.0043412947674821,
+      "damping": 0.05469097435746461,
+      "mu": 0.4693706110003218,
+      "center": 0.7220011342775654,
+      "physical_id": "d4812360039a9d08"
+    },
+    "b_cd08_02_heavy_0": {
+      "family": "continuous_dev08_02",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94602,
+      "camera_seed": 95602,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S2",
+      "template": "S2",
+      "mass": 0.3605252279485361,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 339.0136862760683,
+      "ref": "b_cd08_02_heavy_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -3.486313723931692,
+          "lateral_mm": 3.960759104879287,
+          "yaw_rad": -0.004961248573889486,
+          "left_initial_joint_rad": -0.0009605335220589748,
+          "right_initial_joint_rad": 0.000378118800778833
+        },
+        "visual": {
+          "depth_sigma_mm": 1.463601063020729,
+          "dropout": 0.005373483163794281,
+          "extrinsic_x_mm": -0.7237140824481803,
+          "pitch_error_rad": 0.0008882707075519227,
+          "fit_input_depth_bias_mm": 0.6884944357062639,
+          "mask_occluded_fraction": 0.024807025681469145
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.717714848911828,
+          0.7224935893333623,
+          0.8388256392929663
+        ],
+        "roughness": 0.6429671939098972,
+        "stripe_pixels": 14,
+        "light_intensity": 2096.393269644764,
+        "light_rgb": [
+          0.9233131501077024,
+          0.8491298224551962,
+          0.8946154159333809
+        ],
+        "shadow_gray": 0.0535417456808199
+      },
+      "start_hold": false,
+      "width": 1.371922707811966,
+      "pleat": 0.0017683539176871254,
+      "stretch": 0.9411727888077993,
+      "bend": 1.0043412947674821,
+      "damping": 0.05469097435746461,
+      "mu": 0.4693706110003218,
+      "center": 0.7220011342775654,
+      "physical_id": "d4812360039a9d08"
+    },
+    "b_cd08_02_heavy_1": {
+      "family": "continuous_dev08_02",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94602,
+      "camera_seed": 95602,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S6",
+      "template": "S6",
+      "mass": 0.3605252279485361,
+      "gap_m": 0.05176840971151018,
+      "skew_rad": -0.005201774375021494,
+      "band": 3,
+      "stand_off_mm": 339.0136862760683,
+      "ref": "b_cd08_02_heavy_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -3.486313723931692,
+          "lateral_mm": 3.960759104879287,
+          "yaw_rad": -0.004961248573889486,
+          "left_initial_joint_rad": -0.0009605335220589748,
+          "right_initial_joint_rad": 0.000378118800778833
+        },
+        "visual": {
+          "depth_sigma_mm": 1.463601063020729,
+          "dropout": 0.005373483163794281,
+          "extrinsic_x_mm": -0.7237140824481803,
+          "pitch_error_rad": 0.0008882707075519227,
+          "fit_input_depth_bias_mm": 0.6884944357062639,
+          "mask_occluded_fraction": 0.024807025681469145
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.717714848911828,
+          0.7224935893333623,
+          0.8388256392929663
+        ],
+        "roughness": 0.6429671939098972,
+        "stripe_pixels": 14,
+        "light_intensity": 2096.393269644764,
+        "light_rgb": [
+          0.9233131501077024,
+          0.8491298224551962,
+          0.8946154159333809
+        ],
+        "shadow_gray": 0.0535417456808199
+      },
+      "start_hold": false,
+      "width": 1.371922707811966,
+      "pleat": 0.0017683539176871254,
+      "stretch": 0.9411727888077993,
+      "bend": 1.0043412947674821,
+      "damping": 0.05469097435746461,
+      "mu": 0.4693706110003218,
+      "center": 0.7220011342775654,
+      "physical_id": "bb59cae864ded91f"
+    },
+    "b_cd08_02_heavy_2": {
+      "family": "continuous_dev08_02",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94602,
+      "camera_seed": 95602,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S4",
+      "template": "S4",
+      "mass": 0.3605252279485361,
+      "gap_m": 0.02703080343889312,
+      "skew_rad": -0.004893265354638379,
+      "band": 0,
+      "stand_off_mm": 339.0136862760683,
+      "ref": "b_cd08_02_heavy_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -3.486313723931692,
+          "lateral_mm": 3.960759104879287,
+          "yaw_rad": -0.004961248573889486,
+          "left_initial_joint_rad": -0.0009605335220589748,
+          "right_initial_joint_rad": 0.000378118800778833
+        },
+        "visual": {
+          "depth_sigma_mm": 1.463601063020729,
+          "dropout": 0.005373483163794281,
+          "extrinsic_x_mm": -0.7237140824481803,
+          "pitch_error_rad": 0.0008882707075519227,
+          "fit_input_depth_bias_mm": 0.6884944357062639,
+          "mask_occluded_fraction": 0.024807025681469145
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.717714848911828,
+          0.7224935893333623,
+          0.8388256392929663
+        ],
+        "roughness": 0.6429671939098972,
+        "stripe_pixels": 14,
+        "light_intensity": 2096.393269644764,
+        "light_rgb": [
+          0.9233131501077024,
+          0.8491298224551962,
+          0.8946154159333809
+        ],
+        "shadow_gray": 0.0535417456808199
+      },
+      "start_hold": false,
+      "width": 1.371922707811966,
+      "pleat": 0.0017683539176871254,
+      "stretch": 0.9411727888077993,
+      "bend": 1.0043412947674821,
+      "damping": 0.05469097435746461,
+      "mu": 0.4693706110003218,
+      "center": 0.7220011342775654,
+      "physical_id": "d523e84f416e61db"
+    },
+    "b_cd08_03_ordinary_ref": {
+      "family": "continuous_dev08_03",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94603,
+      "camera_seed": 95603,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S1",
+      "template": "S1",
+      "mass": 0.27782963446720743,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 340.2074344810368,
+      "ref": "b_cd08_03_ordinary_ref",
+      "passage": true,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -2.292565518963211,
+          "lateral_mm": 6.937778609091907,
+          "yaw_rad": 0.009609467903207616,
+          "left_initial_joint_rad": 0.0009070146108055379,
+          "right_initial_joint_rad": 0.00020887871079994756
+        },
+        "visual": {
+          "depth_sigma_mm": 1.5846131322559047,
+          "dropout": 0.002383668220270755,
+          "extrinsic_x_mm": -0.5780257009152798,
+          "pitch_error_rad": 0.0004941978632131696,
+          "fit_input_depth_bias_mm": -0.46625831956371266,
+          "mask_occluded_fraction": 0.01088005394363488
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00014601307770507215,
+          "effort_sigma_Nm": 0.0,
+          "gyro_sigma_rad_s": 0.0,
+          "tilt_bias_rad": 0.0,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 0,
+          "qdot_sigma_rad_s": 0.014277346166633571
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5307432426295507,
+          0.6632752482958413,
+          0.6223743229489849
+        ],
+        "roughness": 0.59170616364908,
+        "stripe_pixels": 11,
+        "light_intensity": 1954.0697315738373,
+        "light_rgb": [
+          0.8505693232383155,
+          0.9806115033668557,
+          0.8829017844867717
+        ],
+        "shadow_gray": 0.05335739022654534
+      },
+      "start_hold": false,
+      "width": 1.4647635503508063,
+      "pleat": 0.0032763348193211046,
+      "stretch": 0.9183413355349387,
+      "bend": 0.9189871173734531,
+      "damping": 0.04925461215531158,
+      "mu": 0.44106499248895115,
+      "center": 0.7260700242053166,
+      "physical_id": "172166f9a4368cbd"
+    },
+    "b_cd08_03_ordinary_0": {
+      "family": "continuous_dev08_03",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94603,
+      "camera_seed": 95603,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S1",
+      "template": "S1",
+      "mass": 0.27782963446720743,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 340.2074344810368,
+      "ref": "b_cd08_03_ordinary_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -2.292565518963211,
+          "lateral_mm": 6.937778609091907,
+          "yaw_rad": 0.009609467903207616,
+          "left_initial_joint_rad": 0.0009070146108055379,
+          "right_initial_joint_rad": 0.00020887871079994756
+        },
+        "visual": {
+          "depth_sigma_mm": 1.5846131322559047,
+          "dropout": 0.002383668220270755,
+          "extrinsic_x_mm": -0.5780257009152798,
+          "pitch_error_rad": 0.0004941978632131696,
+          "fit_input_depth_bias_mm": -0.46625831956371266,
+          "mask_occluded_fraction": 0.01088005394363488
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00014601307770507215,
+          "effort_sigma_Nm": 0.0,
+          "gyro_sigma_rad_s": 0.0,
+          "tilt_bias_rad": 0.0,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 0,
+          "qdot_sigma_rad_s": 0.014277346166633571
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5307432426295507,
+          0.6632752482958413,
+          0.6223743229489849
+        ],
+        "roughness": 0.59170616364908,
+        "stripe_pixels": 11,
+        "light_intensity": 1954.0697315738373,
+        "light_rgb": [
+          0.8505693232383155,
+          0.9806115033668557,
+          0.8829017844867717
+        ],
+        "shadow_gray": 0.05335739022654534
+      },
+      "start_hold": false,
+      "width": 1.4647635503508063,
+      "pleat": 0.0032763348193211046,
+      "stretch": 0.9183413355349387,
+      "bend": 0.9189871173734531,
+      "damping": 0.04925461215531158,
+      "mu": 0.44106499248895115,
+      "center": 0.7260700242053166,
+      "physical_id": "172166f9a4368cbd"
+    },
+    "b_cd08_03_ordinary_1": {
+      "family": "continuous_dev08_03",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94603,
+      "camera_seed": 95603,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S5",
+      "template": "S5",
+      "mass": 0.27782963446720743,
+      "gap_m": 0.04419413427617434,
+      "skew_rad": 0.005463803757433593,
+      "band": 2,
+      "stand_off_mm": 340.2074344810368,
+      "ref": "b_cd08_03_ordinary_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -2.292565518963211,
+          "lateral_mm": 6.937778609091907,
+          "yaw_rad": 0.009609467903207616,
+          "left_initial_joint_rad": 0.0009070146108055379,
+          "right_initial_joint_rad": 0.00020887871079994756
+        },
+        "visual": {
+          "depth_sigma_mm": 1.5846131322559047,
+          "dropout": 0.002383668220270755,
+          "extrinsic_x_mm": -0.5780257009152798,
+          "pitch_error_rad": 0.0004941978632131696,
+          "fit_input_depth_bias_mm": -0.46625831956371266,
+          "mask_occluded_fraction": 0.01088005394363488
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00014601307770507215,
+          "effort_sigma_Nm": 0.0,
+          "gyro_sigma_rad_s": 0.0,
+          "tilt_bias_rad": 0.0,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 0,
+          "qdot_sigma_rad_s": 0.014277346166633571
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5307432426295507,
+          0.6632752482958413,
+          0.6223743229489849
+        ],
+        "roughness": 0.59170616364908,
+        "stripe_pixels": 11,
+        "light_intensity": 1954.0697315738373,
+        "light_rgb": [
+          0.8505693232383155,
+          0.9806115033668557,
+          0.8829017844867717
+        ],
+        "shadow_gray": 0.05335739022654534
+      },
+      "start_hold": false,
+      "width": 1.4647635503508063,
+      "pleat": 0.0032763348193211046,
+      "stretch": 0.9183413355349387,
+      "bend": 0.9189871173734531,
+      "damping": 0.04925461215531158,
+      "mu": 0.44106499248895115,
+      "center": 0.7260700242053166,
+      "physical_id": "76d7430fda955ab3"
+    },
+    "b_cd08_03_ordinary_2": {
+      "family": "continuous_dev08_03",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94603,
+      "camera_seed": 95603,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S6",
+      "template": "S6",
+      "mass": 0.27782963446720743,
+      "gap_m": 0.05179489250732434,
+      "skew_rad": -0.0036977616134942193,
+      "band": 3,
+      "stand_off_mm": 340.2074344810368,
+      "ref": "b_cd08_03_ordinary_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -2.292565518963211,
+          "lateral_mm": 6.937778609091907,
+          "yaw_rad": 0.009609467903207616,
+          "left_initial_joint_rad": 0.0009070146108055379,
+          "right_initial_joint_rad": 0.00020887871079994756
+        },
+        "visual": {
+          "depth_sigma_mm": 1.5846131322559047,
+          "dropout": 0.002383668220270755,
+          "extrinsic_x_mm": -0.5780257009152798,
+          "pitch_error_rad": 0.0004941978632131696,
+          "fit_input_depth_bias_mm": -0.46625831956371266,
+          "mask_occluded_fraction": 0.01088005394363488
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00014601307770507215,
+          "effort_sigma_Nm": 0.0,
+          "gyro_sigma_rad_s": 0.0,
+          "tilt_bias_rad": 0.0,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 0,
+          "qdot_sigma_rad_s": 0.014277346166633571
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5307432426295507,
+          0.6632752482958413,
+          0.6223743229489849
+        ],
+        "roughness": 0.59170616364908,
+        "stripe_pixels": 11,
+        "light_intensity": 1954.0697315738373,
+        "light_rgb": [
+          0.8505693232383155,
+          0.9806115033668557,
+          0.8829017844867717
+        ],
+        "shadow_gray": 0.05335739022654534
+      },
+      "start_hold": false,
+      "width": 1.4647635503508063,
+      "pleat": 0.0032763348193211046,
+      "stretch": 0.9183413355349387,
+      "bend": 0.9189871173734531,
+      "damping": 0.04925461215531158,
+      "mu": 0.44106499248895115,
+      "center": 0.7260700242053166,
+      "physical_id": "5fbb844fc0eb62c6"
+    },
+    "b_cd08_03_heavy_ref": {
+      "family": "continuous_dev08_03",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94603,
+      "camera_seed": 95603,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S2",
+      "template": "S2",
+      "mass": 0.3447864076683483,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 340.2074344810368,
+      "ref": "b_cd08_03_heavy_ref",
+      "passage": true,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -2.292565518963211,
+          "lateral_mm": 6.937778609091907,
+          "yaw_rad": 0.009609467903207616,
+          "left_initial_joint_rad": 0.0009070146108055379,
+          "right_initial_joint_rad": 0.00020887871079994756
+        },
+        "visual": {
+          "depth_sigma_mm": 1.5846131322559047,
+          "dropout": 0.002383668220270755,
+          "extrinsic_x_mm": -0.5780257009152798,
+          "pitch_error_rad": 0.0004941978632131696,
+          "fit_input_depth_bias_mm": -0.46625831956371266,
+          "mask_occluded_fraction": 0.01088005394363488
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00014601307770507215,
+          "effort_sigma_Nm": 0.0,
+          "gyro_sigma_rad_s": 0.0,
+          "tilt_bias_rad": 0.0,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 0,
+          "qdot_sigma_rad_s": 0.014277346166633571
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5307432426295507,
+          0.6632752482958413,
+          0.6223743229489849
+        ],
+        "roughness": 0.59170616364908,
+        "stripe_pixels": 11,
+        "light_intensity": 1954.0697315738373,
+        "light_rgb": [
+          0.8505693232383155,
+          0.9806115033668557,
+          0.8829017844867717
+        ],
+        "shadow_gray": 0.05335739022654534
+      },
+      "start_hold": false,
+      "width": 1.4647635503508063,
+      "pleat": 0.0032763348193211046,
+      "stretch": 0.9183413355349387,
+      "bend": 0.9189871173734531,
+      "damping": 0.04925461215531158,
+      "mu": 0.44106499248895115,
+      "center": 0.7260700242053166,
+      "physical_id": "08e9c7457de94c73"
+    },
+    "b_cd08_03_heavy_0": {
+      "family": "continuous_dev08_03",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94603,
+      "camera_seed": 95603,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S2",
+      "template": "S2",
+      "mass": 0.3447864076683483,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 340.2074344810368,
+      "ref": "b_cd08_03_heavy_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -2.292565518963211,
+          "lateral_mm": 6.937778609091907,
+          "yaw_rad": 0.009609467903207616,
+          "left_initial_joint_rad": 0.0009070146108055379,
+          "right_initial_joint_rad": 0.00020887871079994756
+        },
+        "visual": {
+          "depth_sigma_mm": 1.5846131322559047,
+          "dropout": 0.002383668220270755,
+          "extrinsic_x_mm": -0.5780257009152798,
+          "pitch_error_rad": 0.0004941978632131696,
+          "fit_input_depth_bias_mm": -0.46625831956371266,
+          "mask_occluded_fraction": 0.01088005394363488
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00014601307770507215,
+          "effort_sigma_Nm": 0.0,
+          "gyro_sigma_rad_s": 0.0,
+          "tilt_bias_rad": 0.0,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 0,
+          "qdot_sigma_rad_s": 0.014277346166633571
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5307432426295507,
+          0.6632752482958413,
+          0.6223743229489849
+        ],
+        "roughness": 0.59170616364908,
+        "stripe_pixels": 11,
+        "light_intensity": 1954.0697315738373,
+        "light_rgb": [
+          0.8505693232383155,
+          0.9806115033668557,
+          0.8829017844867717
+        ],
+        "shadow_gray": 0.05335739022654534
+      },
+      "start_hold": false,
+      "width": 1.4647635503508063,
+      "pleat": 0.0032763348193211046,
+      "stretch": 0.9183413355349387,
+      "bend": 0.9189871173734531,
+      "damping": 0.04925461215531158,
+      "mu": 0.44106499248895115,
+      "center": 0.7260700242053166,
+      "physical_id": "08e9c7457de94c73"
+    },
+    "b_cd08_03_heavy_1": {
+      "family": "continuous_dev08_03",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94603,
+      "camera_seed": 95603,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S4",
+      "template": "S4",
+      "mass": 0.3447864076683483,
+      "gap_m": 0.028072482665898055,
+      "skew_rad": -0.004030174632307325,
+      "band": 0,
+      "stand_off_mm": 340.2074344810368,
+      "ref": "b_cd08_03_heavy_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -2.292565518963211,
+          "lateral_mm": 6.937778609091907,
+          "yaw_rad": 0.009609467903207616,
+          "left_initial_joint_rad": 0.0009070146108055379,
+          "right_initial_joint_rad": 0.00020887871079994756
+        },
+        "visual": {
+          "depth_sigma_mm": 1.5846131322559047,
+          "dropout": 0.002383668220270755,
+          "extrinsic_x_mm": -0.5780257009152798,
+          "pitch_error_rad": 0.0004941978632131696,
+          "fit_input_depth_bias_mm": -0.46625831956371266,
+          "mask_occluded_fraction": 0.01088005394363488
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00014601307770507215,
+          "effort_sigma_Nm": 0.0,
+          "gyro_sigma_rad_s": 0.0,
+          "tilt_bias_rad": 0.0,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 0,
+          "qdot_sigma_rad_s": 0.014277346166633571
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5307432426295507,
+          0.6632752482958413,
+          0.6223743229489849
+        ],
+        "roughness": 0.59170616364908,
+        "stripe_pixels": 11,
+        "light_intensity": 1954.0697315738373,
+        "light_rgb": [
+          0.8505693232383155,
+          0.9806115033668557,
+          0.8829017844867717
+        ],
+        "shadow_gray": 0.05335739022654534
+      },
+      "start_hold": false,
+      "width": 1.4647635503508063,
+      "pleat": 0.0032763348193211046,
+      "stretch": 0.9183413355349387,
+      "bend": 0.9189871173734531,
+      "damping": 0.04925461215531158,
+      "mu": 0.44106499248895115,
+      "center": 0.7260700242053166,
+      "physical_id": "7f1ebaa2d083e3d2"
+    },
+    "b_cd08_03_heavy_2": {
+      "family": "continuous_dev08_03",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94603,
+      "camera_seed": 95603,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S5",
+      "template": "S5",
+      "mass": 0.3447864076683483,
+      "gap_m": 0.036455601051492995,
+      "skew_rad": -0.0031027669364801147,
+      "band": 1,
+      "stand_off_mm": 340.2074344810368,
+      "ref": "b_cd08_03_heavy_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -2.292565518963211,
+          "lateral_mm": 6.937778609091907,
+          "yaw_rad": 0.009609467903207616,
+          "left_initial_joint_rad": 0.0009070146108055379,
+          "right_initial_joint_rad": 0.00020887871079994756
+        },
+        "visual": {
+          "depth_sigma_mm": 1.5846131322559047,
+          "dropout": 0.002383668220270755,
+          "extrinsic_x_mm": -0.5780257009152798,
+          "pitch_error_rad": 0.0004941978632131696,
+          "fit_input_depth_bias_mm": -0.46625831956371266,
+          "mask_occluded_fraction": 0.01088005394363488
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00014601307770507215,
+          "effort_sigma_Nm": 0.0,
+          "gyro_sigma_rad_s": 0.0,
+          "tilt_bias_rad": 0.0,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 0,
+          "qdot_sigma_rad_s": 0.014277346166633571
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5307432426295507,
+          0.6632752482958413,
+          0.6223743229489849
+        ],
+        "roughness": 0.59170616364908,
+        "stripe_pixels": 11,
+        "light_intensity": 1954.0697315738373,
+        "light_rgb": [
+          0.8505693232383155,
+          0.9806115033668557,
+          0.8829017844867717
+        ],
+        "shadow_gray": 0.05335739022654534
+      },
+      "start_hold": false,
+      "width": 1.4647635503508063,
+      "pleat": 0.0032763348193211046,
+      "stretch": 0.9183413355349387,
+      "bend": 0.9189871173734531,
+      "damping": 0.04925461215531158,
+      "mu": 0.44106499248895115,
+      "center": 0.7260700242053166,
+      "physical_id": "93b3eb4bfe670b42"
+    },
+    "b_cd08_04_ordinary_ref": {
+      "family": "continuous_dev08_04",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94604,
+      "camera_seed": 95604,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S1",
+      "template": "S1",
+      "mass": 0.2511179333153704,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 339.532309829383,
+      "ref": "b_cd08_04_ordinary_ref",
+      "passage": true,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -2.967690170616996,
+          "lateral_mm": 14.95800289272238,
+          "yaw_rad": 0.00995612905723571,
+          "left_initial_joint_rad": -0.000655249724156664,
+          "right_initial_joint_rad": -0.000976396580659882
+        },
+        "visual": {
+          "depth_sigma_mm": 0.7569458785885831,
+          "dropout": 0.006592810099209305,
+          "extrinsic_x_mm": -0.25297403134090146,
+          "pitch_error_rad": 0.0005670514037451476,
+          "fit_input_depth_bias_mm": -0.8441321051003203,
+          "mask_occluded_fraction": 0.005046857883688349
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.0,
+          "effort_sigma_Nm": 0.04944250493478448,
+          "gyro_sigma_rad_s": 0.0,
+          "tilt_bias_rad": 0.0,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 0,
+          "qdot_sigma_rad_s": 0.0
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.6190383453633228,
+          0.7196556333566254,
+          0.7877294275563391
+        ],
+        "roughness": 0.5612229691064949,
+        "stripe_pixels": 14,
+        "light_intensity": 2000.4329398829832,
+        "light_rgb": [
+          0.9186216985387616,
+          0.9399691455810204,
+          0.8438030089072757
+        ],
+        "shadow_gray": 0.1059031848042108
+      },
+      "start_hold": false,
+      "width": 1.4887282869980691,
+      "pleat": 0.0023461759175272914,
+      "stretch": 1.069525434921126,
+      "bend": 1.089920378682041,
+      "damping": 0.051938486727500496,
+      "mu": 0.4618847647168221,
+      "center": 0.727090357944849,
+      "physical_id": "1a9ced56f78c226e"
+    },
+    "b_cd08_04_ordinary_0": {
+      "family": "continuous_dev08_04",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94604,
+      "camera_seed": 95604,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S1",
+      "template": "S1",
+      "mass": 0.2511179333153704,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 339.532309829383,
+      "ref": "b_cd08_04_ordinary_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -2.967690170616996,
+          "lateral_mm": 14.95800289272238,
+          "yaw_rad": 0.00995612905723571,
+          "left_initial_joint_rad": -0.000655249724156664,
+          "right_initial_joint_rad": -0.000976396580659882
+        },
+        "visual": {
+          "depth_sigma_mm": 0.7569458785885831,
+          "dropout": 0.006592810099209305,
+          "extrinsic_x_mm": -0.25297403134090146,
+          "pitch_error_rad": 0.0005670514037451476,
+          "fit_input_depth_bias_mm": -0.8441321051003203,
+          "mask_occluded_fraction": 0.005046857883688349
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.0,
+          "effort_sigma_Nm": 0.04944250493478448,
+          "gyro_sigma_rad_s": 0.0,
+          "tilt_bias_rad": 0.0,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 0,
+          "qdot_sigma_rad_s": 0.0
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.6190383453633228,
+          0.7196556333566254,
+          0.7877294275563391
+        ],
+        "roughness": 0.5612229691064949,
+        "stripe_pixels": 14,
+        "light_intensity": 2000.4329398829832,
+        "light_rgb": [
+          0.9186216985387616,
+          0.9399691455810204,
+          0.8438030089072757
+        ],
+        "shadow_gray": 0.1059031848042108
+      },
+      "start_hold": false,
+      "width": 1.4887282869980691,
+      "pleat": 0.0023461759175272914,
+      "stretch": 1.069525434921126,
+      "bend": 1.089920378682041,
+      "damping": 0.051938486727500496,
+      "mu": 0.4618847647168221,
+      "center": 0.727090357944849,
+      "physical_id": "1a9ced56f78c226e"
+    },
+    "b_cd08_04_ordinary_1": {
+      "family": "continuous_dev08_04",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94604,
+      "camera_seed": 95604,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S6",
+      "template": "S6",
+      "mass": 0.2511179333153704,
+      "gap_m": 0.05293022069920246,
+      "skew_rad": -0.0024499369526009658,
+      "band": 3,
+      "stand_off_mm": 339.532309829383,
+      "ref": "b_cd08_04_ordinary_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -2.967690170616996,
+          "lateral_mm": 14.95800289272238,
+          "yaw_rad": 0.00995612905723571,
+          "left_initial_joint_rad": -0.000655249724156664,
+          "right_initial_joint_rad": -0.000976396580659882
+        },
+        "visual": {
+          "depth_sigma_mm": 0.7569458785885831,
+          "dropout": 0.006592810099209305,
+          "extrinsic_x_mm": -0.25297403134090146,
+          "pitch_error_rad": 0.0005670514037451476,
+          "fit_input_depth_bias_mm": -0.8441321051003203,
+          "mask_occluded_fraction": 0.005046857883688349
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.0,
+          "effort_sigma_Nm": 0.04944250493478448,
+          "gyro_sigma_rad_s": 0.0,
+          "tilt_bias_rad": 0.0,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 0,
+          "qdot_sigma_rad_s": 0.0
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.6190383453633228,
+          0.7196556333566254,
+          0.7877294275563391
+        ],
+        "roughness": 0.5612229691064949,
+        "stripe_pixels": 14,
+        "light_intensity": 2000.4329398829832,
+        "light_rgb": [
+          0.9186216985387616,
+          0.9399691455810204,
+          0.8438030089072757
+        ],
+        "shadow_gray": 0.1059031848042108
+      },
+      "start_hold": false,
+      "width": 1.4887282869980691,
+      "pleat": 0.0023461759175272914,
+      "stretch": 1.069525434921126,
+      "bend": 1.089920378682041,
+      "damping": 0.051938486727500496,
+      "mu": 0.4618847647168221,
+      "center": 0.727090357944849,
+      "physical_id": "b8e6a57c09f987db"
+    },
+    "b_cd08_04_ordinary_2": {
+      "family": "continuous_dev08_04",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94604,
+      "camera_seed": 95604,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S4",
+      "template": "S4",
+      "mass": 0.2511179333153704,
+      "gap_m": 0.02803692342210801,
+      "skew_rad": -0.00558798313142336,
+      "band": 0,
+      "stand_off_mm": 339.532309829383,
+      "ref": "b_cd08_04_ordinary_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -2.967690170616996,
+          "lateral_mm": 14.95800289272238,
+          "yaw_rad": 0.00995612905723571,
+          "left_initial_joint_rad": -0.000655249724156664,
+          "right_initial_joint_rad": -0.000976396580659882
+        },
+        "visual": {
+          "depth_sigma_mm": 0.7569458785885831,
+          "dropout": 0.006592810099209305,
+          "extrinsic_x_mm": -0.25297403134090146,
+          "pitch_error_rad": 0.0005670514037451476,
+          "fit_input_depth_bias_mm": -0.8441321051003203,
+          "mask_occluded_fraction": 0.005046857883688349
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.0,
+          "effort_sigma_Nm": 0.04944250493478448,
+          "gyro_sigma_rad_s": 0.0,
+          "tilt_bias_rad": 0.0,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 0,
+          "qdot_sigma_rad_s": 0.0
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.6190383453633228,
+          0.7196556333566254,
+          0.7877294275563391
+        ],
+        "roughness": 0.5612229691064949,
+        "stripe_pixels": 14,
+        "light_intensity": 2000.4329398829832,
+        "light_rgb": [
+          0.9186216985387616,
+          0.9399691455810204,
+          0.8438030089072757
+        ],
+        "shadow_gray": 0.1059031848042108
+      },
+      "start_hold": false,
+      "width": 1.4887282869980691,
+      "pleat": 0.0023461759175272914,
+      "stretch": 1.069525434921126,
+      "bend": 1.089920378682041,
+      "damping": 0.051938486727500496,
+      "mu": 0.4618847647168221,
+      "center": 0.727090357944849,
+      "physical_id": "478d110c7f52948e"
+    },
+    "b_cd08_04_heavy_ref": {
+      "family": "continuous_dev08_04",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94604,
+      "camera_seed": 95604,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S2",
+      "template": "S2",
+      "mass": 0.37697545904702867,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 339.532309829383,
+      "ref": "b_cd08_04_heavy_ref",
+      "passage": true,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -2.967690170616996,
+          "lateral_mm": 14.95800289272238,
+          "yaw_rad": 0.00995612905723571,
+          "left_initial_joint_rad": -0.000655249724156664,
+          "right_initial_joint_rad": -0.000976396580659882
+        },
+        "visual": {
+          "depth_sigma_mm": 0.7569458785885831,
+          "dropout": 0.006592810099209305,
+          "extrinsic_x_mm": -0.25297403134090146,
+          "pitch_error_rad": 0.0005670514037451476,
+          "fit_input_depth_bias_mm": -0.8441321051003203,
+          "mask_occluded_fraction": 0.005046857883688349
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.0,
+          "effort_sigma_Nm": 0.04944250493478448,
+          "gyro_sigma_rad_s": 0.0,
+          "tilt_bias_rad": 0.0,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 0,
+          "qdot_sigma_rad_s": 0.0
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.6190383453633228,
+          0.7196556333566254,
+          0.7877294275563391
+        ],
+        "roughness": 0.5612229691064949,
+        "stripe_pixels": 14,
+        "light_intensity": 2000.4329398829832,
+        "light_rgb": [
+          0.9186216985387616,
+          0.9399691455810204,
+          0.8438030089072757
+        ],
+        "shadow_gray": 0.1059031848042108
+      },
+      "start_hold": false,
+      "width": 1.4887282869980691,
+      "pleat": 0.0023461759175272914,
+      "stretch": 1.069525434921126,
+      "bend": 1.089920378682041,
+      "damping": 0.051938486727500496,
+      "mu": 0.4618847647168221,
+      "center": 0.727090357944849,
+      "physical_id": "a7cf9c9ae56354e9"
+    },
+    "b_cd08_04_heavy_0": {
+      "family": "continuous_dev08_04",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94604,
+      "camera_seed": 95604,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S2",
+      "template": "S2",
+      "mass": 0.37697545904702867,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 339.532309829383,
+      "ref": "b_cd08_04_heavy_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -2.967690170616996,
+          "lateral_mm": 14.95800289272238,
+          "yaw_rad": 0.00995612905723571,
+          "left_initial_joint_rad": -0.000655249724156664,
+          "right_initial_joint_rad": -0.000976396580659882
+        },
+        "visual": {
+          "depth_sigma_mm": 0.7569458785885831,
+          "dropout": 0.006592810099209305,
+          "extrinsic_x_mm": -0.25297403134090146,
+          "pitch_error_rad": 0.0005670514037451476,
+          "fit_input_depth_bias_mm": -0.8441321051003203,
+          "mask_occluded_fraction": 0.005046857883688349
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.0,
+          "effort_sigma_Nm": 0.04944250493478448,
+          "gyro_sigma_rad_s": 0.0,
+          "tilt_bias_rad": 0.0,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 0,
+          "qdot_sigma_rad_s": 0.0
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.6190383453633228,
+          0.7196556333566254,
+          0.7877294275563391
+        ],
+        "roughness": 0.5612229691064949,
+        "stripe_pixels": 14,
+        "light_intensity": 2000.4329398829832,
+        "light_rgb": [
+          0.9186216985387616,
+          0.9399691455810204,
+          0.8438030089072757
+        ],
+        "shadow_gray": 0.1059031848042108
+      },
+      "start_hold": false,
+      "width": 1.4887282869980691,
+      "pleat": 0.0023461759175272914,
+      "stretch": 1.069525434921126,
+      "bend": 1.089920378682041,
+      "damping": 0.051938486727500496,
+      "mu": 0.4618847647168221,
+      "center": 0.727090357944849,
+      "physical_id": "a7cf9c9ae56354e9"
+    },
+    "b_cd08_04_heavy_1": {
+      "family": "continuous_dev08_04",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94604,
+      "camera_seed": 95604,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S5",
+      "template": "S5",
+      "mass": 0.37697545904702867,
+      "gap_m": 0.03751771040782217,
+      "skew_rad": 0.0038001611569435548,
+      "band": 1,
+      "stand_off_mm": 339.532309829383,
+      "ref": "b_cd08_04_heavy_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -2.967690170616996,
+          "lateral_mm": 14.95800289272238,
+          "yaw_rad": 0.00995612905723571,
+          "left_initial_joint_rad": -0.000655249724156664,
+          "right_initial_joint_rad": -0.000976396580659882
+        },
+        "visual": {
+          "depth_sigma_mm": 0.7569458785885831,
+          "dropout": 0.006592810099209305,
+          "extrinsic_x_mm": -0.25297403134090146,
+          "pitch_error_rad": 0.0005670514037451476,
+          "fit_input_depth_bias_mm": -0.8441321051003203,
+          "mask_occluded_fraction": 0.005046857883688349
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.0,
+          "effort_sigma_Nm": 0.04944250493478448,
+          "gyro_sigma_rad_s": 0.0,
+          "tilt_bias_rad": 0.0,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 0,
+          "qdot_sigma_rad_s": 0.0
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.6190383453633228,
+          0.7196556333566254,
+          0.7877294275563391
+        ],
+        "roughness": 0.5612229691064949,
+        "stripe_pixels": 14,
+        "light_intensity": 2000.4329398829832,
+        "light_rgb": [
+          0.9186216985387616,
+          0.9399691455810204,
+          0.8438030089072757
+        ],
+        "shadow_gray": 0.1059031848042108
+      },
+      "start_hold": false,
+      "width": 1.4887282869980691,
+      "pleat": 0.0023461759175272914,
+      "stretch": 1.069525434921126,
+      "bend": 1.089920378682041,
+      "damping": 0.051938486727500496,
+      "mu": 0.4618847647168221,
+      "center": 0.727090357944849,
+      "physical_id": "adec445c61f1b32d"
+    },
+    "b_cd08_04_heavy_2": {
+      "family": "continuous_dev08_04",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94604,
+      "camera_seed": 95604,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S6",
+      "template": "S6",
+      "mass": 0.37697545904702867,
+      "gap_m": 0.04736024001164454,
+      "skew_rad": -0.0036809803148942187,
+      "band": 2,
+      "stand_off_mm": 339.532309829383,
+      "ref": "b_cd08_04_heavy_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -2.967690170616996,
+          "lateral_mm": 14.95800289272238,
+          "yaw_rad": 0.00995612905723571,
+          "left_initial_joint_rad": -0.000655249724156664,
+          "right_initial_joint_rad": -0.000976396580659882
+        },
+        "visual": {
+          "depth_sigma_mm": 0.7569458785885831,
+          "dropout": 0.006592810099209305,
+          "extrinsic_x_mm": -0.25297403134090146,
+          "pitch_error_rad": 0.0005670514037451476,
+          "fit_input_depth_bias_mm": -0.8441321051003203,
+          "mask_occluded_fraction": 0.005046857883688349
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.0,
+          "effort_sigma_Nm": 0.04944250493478448,
+          "gyro_sigma_rad_s": 0.0,
+          "tilt_bias_rad": 0.0,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 0,
+          "qdot_sigma_rad_s": 0.0
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.6190383453633228,
+          0.7196556333566254,
+          0.7877294275563391
+        ],
+        "roughness": 0.5612229691064949,
+        "stripe_pixels": 14,
+        "light_intensity": 2000.4329398829832,
+        "light_rgb": [
+          0.9186216985387616,
+          0.9399691455810204,
+          0.8438030089072757
+        ],
+        "shadow_gray": 0.1059031848042108
+      },
+      "start_hold": false,
+      "width": 1.4887282869980691,
+      "pleat": 0.0023461759175272914,
+      "stretch": 1.069525434921126,
+      "bend": 1.089920378682041,
+      "damping": 0.051938486727500496,
+      "mu": 0.4618847647168221,
+      "center": 0.727090357944849,
+      "physical_id": "9b82f0d9751c6af9"
+    },
+    "b_cd08_05_ordinary_ref": {
+      "family": "continuous_dev08_05",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94605,
+      "camera_seed": 95605,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S1",
+      "template": "S1",
+      "mass": 0.23661272957400256,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 338.88016678127855,
+      "ref": "b_cd08_05_ordinary_ref",
+      "passage": true,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -3.619833218721448,
+          "lateral_mm": -13.943806191666225,
+          "yaw_rad": 0.0028345630162408715,
+          "left_initial_joint_rad": 0.000266472261849904,
+          "right_initial_joint_rad": -0.0009527197479285559
+        },
+        "visual": {
+          "depth_sigma_mm": 1.6493988323287783,
+          "dropout": 0.007388367794578622,
+          "extrinsic_x_mm": -0.6829216752949812,
+          "pitch_error_rad": -0.0007644706955334416,
+          "fit_input_depth_bias_mm": 0.5295206190098372,
+          "mask_occluded_fraction": 0.014862704869029573
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00038493039329281993,
+          "effort_sigma_Nm": 0.030554097064823135,
+          "gyro_sigma_rad_s": 0.003009174654756411,
+          "tilt_bias_rad": -0.0005412372147595482,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 1,
+          "qdot_sigma_rad_s": 0.013634577221978469
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5049184081992834,
+          0.548433223612823,
+          0.4797612050720525
+        ],
+        "roughness": 0.6163594262023899,
+        "stripe_pixels": 9,
+        "light_intensity": 1705.7256320370054,
+        "light_rgb": [
+          0.8929518833467336,
+          0.883817742473799,
+          0.8899657141503761
+        ],
+        "shadow_gray": 0.04958459689330896
+      },
+      "start_hold": false,
+      "width": 1.5275320190833535,
+      "pleat": 0.0036859356577906626,
+      "stretch": 1.0522948603596711,
+      "bend": 1.03688988670328,
+      "damping": 0.048413689002942455,
+      "mu": 0.5242682805205567,
+      "center": 0.7203940696804206,
+      "physical_id": "9ebd682201744ce2"
+    },
+    "b_cd08_05_ordinary_0": {
+      "family": "continuous_dev08_05",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94605,
+      "camera_seed": 95605,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S1",
+      "template": "S1",
+      "mass": 0.23661272957400256,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 338.88016678127855,
+      "ref": "b_cd08_05_ordinary_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -3.619833218721448,
+          "lateral_mm": -13.943806191666225,
+          "yaw_rad": 0.0028345630162408715,
+          "left_initial_joint_rad": 0.000266472261849904,
+          "right_initial_joint_rad": -0.0009527197479285559
+        },
+        "visual": {
+          "depth_sigma_mm": 1.6493988323287783,
+          "dropout": 0.007388367794578622,
+          "extrinsic_x_mm": -0.6829216752949812,
+          "pitch_error_rad": -0.0007644706955334416,
+          "fit_input_depth_bias_mm": 0.5295206190098372,
+          "mask_occluded_fraction": 0.014862704869029573
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00038493039329281993,
+          "effort_sigma_Nm": 0.030554097064823135,
+          "gyro_sigma_rad_s": 0.003009174654756411,
+          "tilt_bias_rad": -0.0005412372147595482,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 1,
+          "qdot_sigma_rad_s": 0.013634577221978469
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5049184081992834,
+          0.548433223612823,
+          0.4797612050720525
+        ],
+        "roughness": 0.6163594262023899,
+        "stripe_pixels": 9,
+        "light_intensity": 1705.7256320370054,
+        "light_rgb": [
+          0.8929518833467336,
+          0.883817742473799,
+          0.8899657141503761
+        ],
+        "shadow_gray": 0.04958459689330896
+      },
+      "start_hold": false,
+      "width": 1.5275320190833535,
+      "pleat": 0.0036859356577906626,
+      "stretch": 1.0522948603596711,
+      "bend": 1.03688988670328,
+      "damping": 0.048413689002942455,
+      "mu": 0.5242682805205567,
+      "center": 0.7203940696804206,
+      "physical_id": "9ebd682201744ce2"
+    },
+    "b_cd08_05_ordinary_1": {
+      "family": "continuous_dev08_05",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94605,
+      "camera_seed": 95605,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S4",
+      "template": "S4",
+      "mass": 0.23661272957400256,
+      "gap_m": 0.02739400631977838,
+      "skew_rad": -0.002106161000395786,
+      "band": 0,
+      "stand_off_mm": 338.88016678127855,
+      "ref": "b_cd08_05_ordinary_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -3.619833218721448,
+          "lateral_mm": -13.943806191666225,
+          "yaw_rad": 0.0028345630162408715,
+          "left_initial_joint_rad": 0.000266472261849904,
+          "right_initial_joint_rad": -0.0009527197479285559
+        },
+        "visual": {
+          "depth_sigma_mm": 1.6493988323287783,
+          "dropout": 0.007388367794578622,
+          "extrinsic_x_mm": -0.6829216752949812,
+          "pitch_error_rad": -0.0007644706955334416,
+          "fit_input_depth_bias_mm": 0.5295206190098372,
+          "mask_occluded_fraction": 0.014862704869029573
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00038493039329281993,
+          "effort_sigma_Nm": 0.030554097064823135,
+          "gyro_sigma_rad_s": 0.003009174654756411,
+          "tilt_bias_rad": -0.0005412372147595482,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 1,
+          "qdot_sigma_rad_s": 0.013634577221978469
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5049184081992834,
+          0.548433223612823,
+          0.4797612050720525
+        ],
+        "roughness": 0.6163594262023899,
+        "stripe_pixels": 9,
+        "light_intensity": 1705.7256320370054,
+        "light_rgb": [
+          0.8929518833467336,
+          0.883817742473799,
+          0.8899657141503761
+        ],
+        "shadow_gray": 0.04958459689330896
+      },
+      "start_hold": false,
+      "width": 1.5275320190833535,
+      "pleat": 0.0036859356577906626,
+      "stretch": 1.0522948603596711,
+      "bend": 1.03688988670328,
+      "damping": 0.048413689002942455,
+      "mu": 0.5242682805205567,
+      "center": 0.7203940696804206,
+      "physical_id": "242533e6660faa8c"
+    },
+    "b_cd08_05_ordinary_2": {
+      "family": "continuous_dev08_05",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94605,
+      "camera_seed": 95605,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S5",
+      "template": "S5",
+      "mass": 0.23661272957400256,
+      "gap_m": 0.032780516482865896,
+      "skew_rad": 0.00498896696658487,
+      "band": 1,
+      "stand_off_mm": 338.88016678127855,
+      "ref": "b_cd08_05_ordinary_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -3.619833218721448,
+          "lateral_mm": -13.943806191666225,
+          "yaw_rad": 0.0028345630162408715,
+          "left_initial_joint_rad": 0.000266472261849904,
+          "right_initial_joint_rad": -0.0009527197479285559
+        },
+        "visual": {
+          "depth_sigma_mm": 1.6493988323287783,
+          "dropout": 0.007388367794578622,
+          "extrinsic_x_mm": -0.6829216752949812,
+          "pitch_error_rad": -0.0007644706955334416,
+          "fit_input_depth_bias_mm": 0.5295206190098372,
+          "mask_occluded_fraction": 0.014862704869029573
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00038493039329281993,
+          "effort_sigma_Nm": 0.030554097064823135,
+          "gyro_sigma_rad_s": 0.003009174654756411,
+          "tilt_bias_rad": -0.0005412372147595482,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 1,
+          "qdot_sigma_rad_s": 0.013634577221978469
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5049184081992834,
+          0.548433223612823,
+          0.4797612050720525
+        ],
+        "roughness": 0.6163594262023899,
+        "stripe_pixels": 9,
+        "light_intensity": 1705.7256320370054,
+        "light_rgb": [
+          0.8929518833467336,
+          0.883817742473799,
+          0.8899657141503761
+        ],
+        "shadow_gray": 0.04958459689330896
+      },
+      "start_hold": false,
+      "width": 1.5275320190833535,
+      "pleat": 0.0036859356577906626,
+      "stretch": 1.0522948603596711,
+      "bend": 1.03688988670328,
+      "damping": 0.048413689002942455,
+      "mu": 0.5242682805205567,
+      "center": 0.7203940696804206,
+      "physical_id": "046fb919b93db2b4"
+    },
+    "b_cd08_05_heavy_ref": {
+      "family": "continuous_dev08_05",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94605,
+      "camera_seed": 95605,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S2",
+      "template": "S2",
+      "mass": 0.32812107997634954,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 338.88016678127855,
+      "ref": "b_cd08_05_heavy_ref",
+      "passage": true,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -3.619833218721448,
+          "lateral_mm": -13.943806191666225,
+          "yaw_rad": 0.0028345630162408715,
+          "left_initial_joint_rad": 0.000266472261849904,
+          "right_initial_joint_rad": -0.0009527197479285559
+        },
+        "visual": {
+          "depth_sigma_mm": 1.6493988323287783,
+          "dropout": 0.007388367794578622,
+          "extrinsic_x_mm": -0.6829216752949812,
+          "pitch_error_rad": -0.0007644706955334416,
+          "fit_input_depth_bias_mm": 0.5295206190098372,
+          "mask_occluded_fraction": 0.014862704869029573
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00038493039329281993,
+          "effort_sigma_Nm": 0.030554097064823135,
+          "gyro_sigma_rad_s": 0.003009174654756411,
+          "tilt_bias_rad": -0.0005412372147595482,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 1,
+          "qdot_sigma_rad_s": 0.013634577221978469
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5049184081992834,
+          0.548433223612823,
+          0.4797612050720525
+        ],
+        "roughness": 0.6163594262023899,
+        "stripe_pixels": 9,
+        "light_intensity": 1705.7256320370054,
+        "light_rgb": [
+          0.8929518833467336,
+          0.883817742473799,
+          0.8899657141503761
+        ],
+        "shadow_gray": 0.04958459689330896
+      },
+      "start_hold": false,
+      "width": 1.5275320190833535,
+      "pleat": 0.0036859356577906626,
+      "stretch": 1.0522948603596711,
+      "bend": 1.03688988670328,
+      "damping": 0.048413689002942455,
+      "mu": 0.5242682805205567,
+      "center": 0.7203940696804206,
+      "physical_id": "7251f973af7b5754"
+    },
+    "b_cd08_05_heavy_0": {
+      "family": "continuous_dev08_05",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94605,
+      "camera_seed": 95605,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S2",
+      "template": "S2",
+      "mass": 0.32812107997634954,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 338.88016678127855,
+      "ref": "b_cd08_05_heavy_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -3.619833218721448,
+          "lateral_mm": -13.943806191666225,
+          "yaw_rad": 0.0028345630162408715,
+          "left_initial_joint_rad": 0.000266472261849904,
+          "right_initial_joint_rad": -0.0009527197479285559
+        },
+        "visual": {
+          "depth_sigma_mm": 1.6493988323287783,
+          "dropout": 0.007388367794578622,
+          "extrinsic_x_mm": -0.6829216752949812,
+          "pitch_error_rad": -0.0007644706955334416,
+          "fit_input_depth_bias_mm": 0.5295206190098372,
+          "mask_occluded_fraction": 0.014862704869029573
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00038493039329281993,
+          "effort_sigma_Nm": 0.030554097064823135,
+          "gyro_sigma_rad_s": 0.003009174654756411,
+          "tilt_bias_rad": -0.0005412372147595482,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 1,
+          "qdot_sigma_rad_s": 0.013634577221978469
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5049184081992834,
+          0.548433223612823,
+          0.4797612050720525
+        ],
+        "roughness": 0.6163594262023899,
+        "stripe_pixels": 9,
+        "light_intensity": 1705.7256320370054,
+        "light_rgb": [
+          0.8929518833467336,
+          0.883817742473799,
+          0.8899657141503761
+        ],
+        "shadow_gray": 0.04958459689330896
+      },
+      "start_hold": false,
+      "width": 1.5275320190833535,
+      "pleat": 0.0036859356577906626,
+      "stretch": 1.0522948603596711,
+      "bend": 1.03688988670328,
+      "damping": 0.048413689002942455,
+      "mu": 0.5242682805205567,
+      "center": 0.7203940696804206,
+      "physical_id": "7251f973af7b5754"
+    },
+    "b_cd08_05_heavy_1": {
+      "family": "continuous_dev08_05",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94605,
+      "camera_seed": 95605,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S6",
+      "template": "S6",
+      "mass": 0.32812107997634954,
+      "gap_m": 0.04574400220593738,
+      "skew_rad": -0.0056603244715639515,
+      "band": 2,
+      "stand_off_mm": 338.88016678127855,
+      "ref": "b_cd08_05_heavy_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -3.619833218721448,
+          "lateral_mm": -13.943806191666225,
+          "yaw_rad": 0.0028345630162408715,
+          "left_initial_joint_rad": 0.000266472261849904,
+          "right_initial_joint_rad": -0.0009527197479285559
+        },
+        "visual": {
+          "depth_sigma_mm": 1.6493988323287783,
+          "dropout": 0.007388367794578622,
+          "extrinsic_x_mm": -0.6829216752949812,
+          "pitch_error_rad": -0.0007644706955334416,
+          "fit_input_depth_bias_mm": 0.5295206190098372,
+          "mask_occluded_fraction": 0.014862704869029573
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00038493039329281993,
+          "effort_sigma_Nm": 0.030554097064823135,
+          "gyro_sigma_rad_s": 0.003009174654756411,
+          "tilt_bias_rad": -0.0005412372147595482,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 1,
+          "qdot_sigma_rad_s": 0.013634577221978469
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5049184081992834,
+          0.548433223612823,
+          0.4797612050720525
+        ],
+        "roughness": 0.6163594262023899,
+        "stripe_pixels": 9,
+        "light_intensity": 1705.7256320370054,
+        "light_rgb": [
+          0.8929518833467336,
+          0.883817742473799,
+          0.8899657141503761
+        ],
+        "shadow_gray": 0.04958459689330896
+      },
+      "start_hold": false,
+      "width": 1.5275320190833535,
+      "pleat": 0.0036859356577906626,
+      "stretch": 1.0522948603596711,
+      "bend": 1.03688988670328,
+      "damping": 0.048413689002942455,
+      "mu": 0.5242682805205567,
+      "center": 0.7203940696804206,
+      "physical_id": "077c5f537e24332c"
+    },
+    "b_cd08_05_heavy_2": {
+      "family": "continuous_dev08_05",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94605,
+      "camera_seed": 95605,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S6",
+      "template": "S6",
+      "mass": 0.32812107997634954,
+      "gap_m": 0.0507179916975702,
+      "skew_rad": 0.005129368096460084,
+      "band": 3,
+      "stand_off_mm": 338.88016678127855,
+      "ref": "b_cd08_05_heavy_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -3.619833218721448,
+          "lateral_mm": -13.943806191666225,
+          "yaw_rad": 0.0028345630162408715,
+          "left_initial_joint_rad": 0.000266472261849904,
+          "right_initial_joint_rad": -0.0009527197479285559
+        },
+        "visual": {
+          "depth_sigma_mm": 1.6493988323287783,
+          "dropout": 0.007388367794578622,
+          "extrinsic_x_mm": -0.6829216752949812,
+          "pitch_error_rad": -0.0007644706955334416,
+          "fit_input_depth_bias_mm": 0.5295206190098372,
+          "mask_occluded_fraction": 0.014862704869029573
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00038493039329281993,
+          "effort_sigma_Nm": 0.030554097064823135,
+          "gyro_sigma_rad_s": 0.003009174654756411,
+          "tilt_bias_rad": -0.0005412372147595482,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 1,
+          "qdot_sigma_rad_s": 0.013634577221978469
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5049184081992834,
+          0.548433223612823,
+          0.4797612050720525
+        ],
+        "roughness": 0.6163594262023899,
+        "stripe_pixels": 9,
+        "light_intensity": 1705.7256320370054,
+        "light_rgb": [
+          0.8929518833467336,
+          0.883817742473799,
+          0.8899657141503761
+        ],
+        "shadow_gray": 0.04958459689330896
+      },
+      "start_hold": false,
+      "width": 1.5275320190833535,
+      "pleat": 0.0036859356577906626,
+      "stretch": 1.0522948603596711,
+      "bend": 1.03688988670328,
+      "damping": 0.048413689002942455,
+      "mu": 0.5242682805205567,
+      "center": 0.7203940696804206,
+      "physical_id": "5e0fd447455f93bd"
+    },
+    "b_cd08_06_ordinary_ref": {
+      "family": "continuous_dev08_06",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94606,
+      "camera_seed": 95606,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S1",
+      "template": "S1",
+      "mass": 0.22554656820998334,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 342.71340021605585,
+      "ref": "b_cd08_06_ordinary_ref",
+      "passage": true,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": 0.21340021605583248,
+          "lateral_mm": -3.6933883834635104,
+          "yaw_rad": 0.002125883433008513,
+          "left_initial_joint_rad": 6.609904192014576e-05,
+          "right_initial_joint_rad": -0.0006491995568842128
+        },
+        "visual": {
+          "depth_sigma_mm": 1.3569792919042118,
+          "dropout": 0.0047543427132157815,
+          "extrinsic_x_mm": 0.5772687884248384,
+          "pitch_error_rad": 0.0007280810793804907,
+          "fit_input_depth_bias_mm": -0.8691483883858695,
+          "mask_occluded_fraction": 0.016950029771192473
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.0004033335760976313,
+          "effort_sigma_Nm": 0.017399731710823416,
+          "gyro_sigma_rad_s": 0.0011816016941720573,
+          "tilt_bias_rad": 0.00093956596819045,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 4,
+          "qdot_sigma_rad_s": 0.01391426280541416
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5208133257003164,
+          0.773456319432924,
+          0.4858474409450409
+        ],
+        "roughness": 0.5521510770952226,
+        "stripe_pixels": 10,
+        "light_intensity": 2186.5846750120377,
+        "light_rgb": [
+          0.9646092562230869,
+          0.9199666637862793,
+          0.9497599385497946
+        ],
+        "shadow_gray": 0.15738553508582045
+      },
+      "start_hold": false,
+      "width": 1.3941772121637561,
+      "pleat": 0.0029953736240456996,
+      "stretch": 0.9881586912586308,
+      "bend": 0.9854356933488615,
+      "damping": 0.058884555609656546,
+      "mu": 0.49762509018149237,
+      "center": 0.7233782993596654,
+      "physical_id": "e9e5ae8390cda30e"
+    },
+    "b_cd08_06_ordinary_0": {
+      "family": "continuous_dev08_06",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94606,
+      "camera_seed": 95606,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S1",
+      "template": "S1",
+      "mass": 0.22554656820998334,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 342.71340021605585,
+      "ref": "b_cd08_06_ordinary_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": 0.21340021605583248,
+          "lateral_mm": -3.6933883834635104,
+          "yaw_rad": 0.002125883433008513,
+          "left_initial_joint_rad": 6.609904192014576e-05,
+          "right_initial_joint_rad": -0.0006491995568842128
+        },
+        "visual": {
+          "depth_sigma_mm": 1.3569792919042118,
+          "dropout": 0.0047543427132157815,
+          "extrinsic_x_mm": 0.5772687884248384,
+          "pitch_error_rad": 0.0007280810793804907,
+          "fit_input_depth_bias_mm": -0.8691483883858695,
+          "mask_occluded_fraction": 0.016950029771192473
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.0004033335760976313,
+          "effort_sigma_Nm": 0.017399731710823416,
+          "gyro_sigma_rad_s": 0.0011816016941720573,
+          "tilt_bias_rad": 0.00093956596819045,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 4,
+          "qdot_sigma_rad_s": 0.01391426280541416
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5208133257003164,
+          0.773456319432924,
+          0.4858474409450409
+        ],
+        "roughness": 0.5521510770952226,
+        "stripe_pixels": 10,
+        "light_intensity": 2186.5846750120377,
+        "light_rgb": [
+          0.9646092562230869,
+          0.9199666637862793,
+          0.9497599385497946
+        ],
+        "shadow_gray": 0.15738553508582045
+      },
+      "start_hold": true,
+      "width": 1.3941772121637561,
+      "pleat": 0.0029953736240456996,
+      "stretch": 0.9881586912586308,
+      "bend": 0.9854356933488615,
+      "damping": 0.058884555609656546,
+      "mu": 0.49762509018149237,
+      "center": 0.7233782993596654,
+      "physical_id": "e9e5ae8390cda30e"
+    },
+    "b_cd08_06_ordinary_1": {
+      "family": "continuous_dev08_06",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94606,
+      "camera_seed": 95606,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S5",
+      "template": "S5",
+      "mass": 0.22554656820998334,
+      "gap_m": 0.03585133854630672,
+      "skew_rad": -0.005051385399071008,
+      "band": 1,
+      "stand_off_mm": 342.71340021605585,
+      "ref": "b_cd08_06_ordinary_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": 0.21340021605583248,
+          "lateral_mm": -3.6933883834635104,
+          "yaw_rad": 0.002125883433008513,
+          "left_initial_joint_rad": 6.609904192014576e-05,
+          "right_initial_joint_rad": -0.0006491995568842128
+        },
+        "visual": {
+          "depth_sigma_mm": 1.3569792919042118,
+          "dropout": 0.0047543427132157815,
+          "extrinsic_x_mm": 0.5772687884248384,
+          "pitch_error_rad": 0.0007280810793804907,
+          "fit_input_depth_bias_mm": -0.8691483883858695,
+          "mask_occluded_fraction": 0.016950029771192473
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.0004033335760976313,
+          "effort_sigma_Nm": 0.017399731710823416,
+          "gyro_sigma_rad_s": 0.0011816016941720573,
+          "tilt_bias_rad": 0.00093956596819045,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 4,
+          "qdot_sigma_rad_s": 0.01391426280541416
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5208133257003164,
+          0.773456319432924,
+          0.4858474409450409
+        ],
+        "roughness": 0.5521510770952226,
+        "stripe_pixels": 10,
+        "light_intensity": 2186.5846750120377,
+        "light_rgb": [
+          0.9646092562230869,
+          0.9199666637862793,
+          0.9497599385497946
+        ],
+        "shadow_gray": 0.15738553508582045
+      },
+      "start_hold": true,
+      "width": 1.3941772121637561,
+      "pleat": 0.0029953736240456996,
+      "stretch": 0.9881586912586308,
+      "bend": 0.9854356933488615,
+      "damping": 0.058884555609656546,
+      "mu": 0.49762509018149237,
+      "center": 0.7233782993596654,
+      "physical_id": "d94c7ee1b3c373ad"
+    },
+    "b_cd08_06_ordinary_2": {
+      "family": "continuous_dev08_06",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94606,
+      "camera_seed": 95606,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S5",
+      "template": "S5",
+      "mass": 0.22554656820998334,
+      "gap_m": 0.04346438729125899,
+      "skew_rad": -0.0058918723641231555,
+      "band": 2,
+      "stand_off_mm": 342.71340021605585,
+      "ref": "b_cd08_06_ordinary_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": 0.21340021605583248,
+          "lateral_mm": -3.6933883834635104,
+          "yaw_rad": 0.002125883433008513,
+          "left_initial_joint_rad": 6.609904192014576e-05,
+          "right_initial_joint_rad": -0.0006491995568842128
+        },
+        "visual": {
+          "depth_sigma_mm": 1.3569792919042118,
+          "dropout": 0.0047543427132157815,
+          "extrinsic_x_mm": 0.5772687884248384,
+          "pitch_error_rad": 0.0007280810793804907,
+          "fit_input_depth_bias_mm": -0.8691483883858695,
+          "mask_occluded_fraction": 0.016950029771192473
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.0004033335760976313,
+          "effort_sigma_Nm": 0.017399731710823416,
+          "gyro_sigma_rad_s": 0.0011816016941720573,
+          "tilt_bias_rad": 0.00093956596819045,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 4,
+          "qdot_sigma_rad_s": 0.01391426280541416
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5208133257003164,
+          0.773456319432924,
+          0.4858474409450409
+        ],
+        "roughness": 0.5521510770952226,
+        "stripe_pixels": 10,
+        "light_intensity": 2186.5846750120377,
+        "light_rgb": [
+          0.9646092562230869,
+          0.9199666637862793,
+          0.9497599385497946
+        ],
+        "shadow_gray": 0.15738553508582045
+      },
+      "start_hold": true,
+      "width": 1.3941772121637561,
+      "pleat": 0.0029953736240456996,
+      "stretch": 0.9881586912586308,
+      "bend": 0.9854356933488615,
+      "damping": 0.058884555609656546,
+      "mu": 0.49762509018149237,
+      "center": 0.7233782993596654,
+      "physical_id": "3057f0467ce35610"
+    },
+    "b_cd08_06_heavy_ref": {
+      "family": "continuous_dev08_06",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94606,
+      "camera_seed": 95606,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S2",
+      "template": "S2",
+      "mass": 0.3356247387522609,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 342.71340021605585,
+      "ref": "b_cd08_06_heavy_ref",
+      "passage": true,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": 0.21340021605583248,
+          "lateral_mm": -3.6933883834635104,
+          "yaw_rad": 0.002125883433008513,
+          "left_initial_joint_rad": 6.609904192014576e-05,
+          "right_initial_joint_rad": -0.0006491995568842128
+        },
+        "visual": {
+          "depth_sigma_mm": 1.3569792919042118,
+          "dropout": 0.0047543427132157815,
+          "extrinsic_x_mm": 0.5772687884248384,
+          "pitch_error_rad": 0.0007280810793804907,
+          "fit_input_depth_bias_mm": -0.8691483883858695,
+          "mask_occluded_fraction": 0.016950029771192473
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.0004033335760976313,
+          "effort_sigma_Nm": 0.017399731710823416,
+          "gyro_sigma_rad_s": 0.0011816016941720573,
+          "tilt_bias_rad": 0.00093956596819045,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 4,
+          "qdot_sigma_rad_s": 0.01391426280541416
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5208133257003164,
+          0.773456319432924,
+          0.4858474409450409
+        ],
+        "roughness": 0.5521510770952226,
+        "stripe_pixels": 10,
+        "light_intensity": 2186.5846750120377,
+        "light_rgb": [
+          0.9646092562230869,
+          0.9199666637862793,
+          0.9497599385497946
+        ],
+        "shadow_gray": 0.15738553508582045
+      },
+      "start_hold": false,
+      "width": 1.3941772121637561,
+      "pleat": 0.0029953736240456996,
+      "stretch": 0.9881586912586308,
+      "bend": 0.9854356933488615,
+      "damping": 0.058884555609656546,
+      "mu": 0.49762509018149237,
+      "center": 0.7233782993596654,
+      "physical_id": "bc2a37d7e8d7e27b"
+    },
+    "b_cd08_06_heavy_0": {
+      "family": "continuous_dev08_06",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94606,
+      "camera_seed": 95606,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S2",
+      "template": "S2",
+      "mass": 0.3356247387522609,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 342.71340021605585,
+      "ref": "b_cd08_06_heavy_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": 0.21340021605583248,
+          "lateral_mm": -3.6933883834635104,
+          "yaw_rad": 0.002125883433008513,
+          "left_initial_joint_rad": 6.609904192014576e-05,
+          "right_initial_joint_rad": -0.0006491995568842128
+        },
+        "visual": {
+          "depth_sigma_mm": 1.3569792919042118,
+          "dropout": 0.0047543427132157815,
+          "extrinsic_x_mm": 0.5772687884248384,
+          "pitch_error_rad": 0.0007280810793804907,
+          "fit_input_depth_bias_mm": -0.8691483883858695,
+          "mask_occluded_fraction": 0.016950029771192473
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.0004033335760976313,
+          "effort_sigma_Nm": 0.017399731710823416,
+          "gyro_sigma_rad_s": 0.0011816016941720573,
+          "tilt_bias_rad": 0.00093956596819045,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 4,
+          "qdot_sigma_rad_s": 0.01391426280541416
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5208133257003164,
+          0.773456319432924,
+          0.4858474409450409
+        ],
+        "roughness": 0.5521510770952226,
+        "stripe_pixels": 10,
+        "light_intensity": 2186.5846750120377,
+        "light_rgb": [
+          0.9646092562230869,
+          0.9199666637862793,
+          0.9497599385497946
+        ],
+        "shadow_gray": 0.15738553508582045
+      },
+      "start_hold": true,
+      "width": 1.3941772121637561,
+      "pleat": 0.0029953736240456996,
+      "stretch": 0.9881586912586308,
+      "bend": 0.9854356933488615,
+      "damping": 0.058884555609656546,
+      "mu": 0.49762509018149237,
+      "center": 0.7233782993596654,
+      "physical_id": "bc2a37d7e8d7e27b"
+    },
+    "b_cd08_06_heavy_1": {
+      "family": "continuous_dev08_06",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94606,
+      "camera_seed": 95606,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S6",
+      "template": "S6",
+      "mass": 0.3356247387522609,
+      "gap_m": 0.05354990371419798,
+      "skew_rad": -0.0023804296222669744,
+      "band": 3,
+      "stand_off_mm": 342.71340021605585,
+      "ref": "b_cd08_06_heavy_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": 0.21340021605583248,
+          "lateral_mm": -3.6933883834635104,
+          "yaw_rad": 0.002125883433008513,
+          "left_initial_joint_rad": 6.609904192014576e-05,
+          "right_initial_joint_rad": -0.0006491995568842128
+        },
+        "visual": {
+          "depth_sigma_mm": 1.3569792919042118,
+          "dropout": 0.0047543427132157815,
+          "extrinsic_x_mm": 0.5772687884248384,
+          "pitch_error_rad": 0.0007280810793804907,
+          "fit_input_depth_bias_mm": -0.8691483883858695,
+          "mask_occluded_fraction": 0.016950029771192473
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.0004033335760976313,
+          "effort_sigma_Nm": 0.017399731710823416,
+          "gyro_sigma_rad_s": 0.0011816016941720573,
+          "tilt_bias_rad": 0.00093956596819045,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 4,
+          "qdot_sigma_rad_s": 0.01391426280541416
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5208133257003164,
+          0.773456319432924,
+          0.4858474409450409
+        ],
+        "roughness": 0.5521510770952226,
+        "stripe_pixels": 10,
+        "light_intensity": 2186.5846750120377,
+        "light_rgb": [
+          0.9646092562230869,
+          0.9199666637862793,
+          0.9497599385497946
+        ],
+        "shadow_gray": 0.15738553508582045
+      },
+      "start_hold": true,
+      "width": 1.3941772121637561,
+      "pleat": 0.0029953736240456996,
+      "stretch": 0.9881586912586308,
+      "bend": 0.9854356933488615,
+      "damping": 0.058884555609656546,
+      "mu": 0.49762509018149237,
+      "center": 0.7233782993596654,
+      "physical_id": "cf27f0dedad93dd3"
+    },
+    "b_cd08_06_heavy_2": {
+      "family": "continuous_dev08_06",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94606,
+      "camera_seed": 95606,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S4",
+      "template": "S4",
+      "mass": 0.3356247387522609,
+      "gap_m": 0.026359978086015434,
+      "skew_rad": -0.0021191681142249275,
+      "band": 0,
+      "stand_off_mm": 342.71340021605585,
+      "ref": "b_cd08_06_heavy_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": 0.21340021605583248,
+          "lateral_mm": -3.6933883834635104,
+          "yaw_rad": 0.002125883433008513,
+          "left_initial_joint_rad": 6.609904192014576e-05,
+          "right_initial_joint_rad": -0.0006491995568842128
+        },
+        "visual": {
+          "depth_sigma_mm": 1.3569792919042118,
+          "dropout": 0.0047543427132157815,
+          "extrinsic_x_mm": 0.5772687884248384,
+          "pitch_error_rad": 0.0007280810793804907,
+          "fit_input_depth_bias_mm": -0.8691483883858695,
+          "mask_occluded_fraction": 0.016950029771192473
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.0004033335760976313,
+          "effort_sigma_Nm": 0.017399731710823416,
+          "gyro_sigma_rad_s": 0.0011816016941720573,
+          "tilt_bias_rad": 0.00093956596819045,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 4,
+          "qdot_sigma_rad_s": 0.01391426280541416
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5208133257003164,
+          0.773456319432924,
+          0.4858474409450409
+        ],
+        "roughness": 0.5521510770952226,
+        "stripe_pixels": 10,
+        "light_intensity": 2186.5846750120377,
+        "light_rgb": [
+          0.9646092562230869,
+          0.9199666637862793,
+          0.9497599385497946
+        ],
+        "shadow_gray": 0.15738553508582045
+      },
+      "start_hold": true,
+      "width": 1.3941772121637561,
+      "pleat": 0.0029953736240456996,
+      "stretch": 0.9881586912586308,
+      "bend": 0.9854356933488615,
+      "damping": 0.058884555609656546,
+      "mu": 0.49762509018149237,
+      "center": 0.7233782993596654,
+      "physical_id": "455615903463b230"
+    },
+    "b_cd08_07_ordinary_ref": {
+      "family": "continuous_dev08_07",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94607,
+      "camera_seed": 95607,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S1",
+      "template": "S1",
+      "mass": 0.2651749841322604,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 343.2374919365444,
+      "ref": "b_cd08_07_ordinary_ref",
+      "passage": true,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": 0.7374919365444058,
+          "lateral_mm": -2.428341868606589,
+          "yaw_rad": -0.002374800694135676,
+          "left_initial_joint_rad": -0.000770250464375369,
+          "right_initial_joint_rad": -0.0009177811935117353
+        },
+        "visual": {
+          "depth_sigma_mm": 1.3678147333490782,
+          "dropout": 0.006771980701519883,
+          "extrinsic_x_mm": 0.023974039385076695,
+          "pitch_error_rad": 0.0002656028661355849,
+          "fit_input_depth_bias_mm": 0.7382412317356866,
+          "mask_occluded_fraction": 0.039505452997615764
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00039300825274984186,
+          "effort_sigma_Nm": 0.03151029912476056,
+          "gyro_sigma_rad_s": 0.004547428585200831,
+          "tilt_bias_rad": -0.0017701729877864847,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 7,
+          "qdot_sigma_rad_s": 0.014122598635880997
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5799463252797251,
+          0.8149304627696726,
+          0.6070805311513379
+        ],
+        "roughness": 0.6204126937874563,
+        "stripe_pixels": 12,
+        "light_intensity": 2150.697633070147,
+        "light_rgb": [
+          0.8937495234237114,
+          0.9408583263413579,
+          0.9667445963170895
+        ],
+        "shadow_gray": 0.15081452688764918
+      },
+      "start_hold": false,
+      "width": 1.4267052090335715,
+      "pleat": 0.0020664034998404707,
+      "stretch": 0.9724050687512873,
+      "bend": 0.9517369993036242,
+      "damping": 0.05731506013473678,
+      "mu": 0.4855627078338445,
+      "center": 0.7244973723251921,
+      "physical_id": "d4d5c0debef5ce1b"
+    },
+    "b_cd08_07_ordinary_0": {
+      "family": "continuous_dev08_07",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94607,
+      "camera_seed": 95607,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S1",
+      "template": "S1",
+      "mass": 0.2651749841322604,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 343.2374919365444,
+      "ref": "b_cd08_07_ordinary_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": 0.7374919365444058,
+          "lateral_mm": -2.428341868606589,
+          "yaw_rad": -0.002374800694135676,
+          "left_initial_joint_rad": -0.000770250464375369,
+          "right_initial_joint_rad": -0.0009177811935117353
+        },
+        "visual": {
+          "depth_sigma_mm": 1.3678147333490782,
+          "dropout": 0.006771980701519883,
+          "extrinsic_x_mm": 0.023974039385076695,
+          "pitch_error_rad": 0.0002656028661355849,
+          "fit_input_depth_bias_mm": 0.7382412317356866,
+          "mask_occluded_fraction": 0.039505452997615764
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00039300825274984186,
+          "effort_sigma_Nm": 0.03151029912476056,
+          "gyro_sigma_rad_s": 0.004547428585200831,
+          "tilt_bias_rad": -0.0017701729877864847,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 7,
+          "qdot_sigma_rad_s": 0.014122598635880997
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5799463252797251,
+          0.8149304627696726,
+          0.6070805311513379
+        ],
+        "roughness": 0.6204126937874563,
+        "stripe_pixels": 12,
+        "light_intensity": 2150.697633070147,
+        "light_rgb": [
+          0.8937495234237114,
+          0.9408583263413579,
+          0.9667445963170895
+        ],
+        "shadow_gray": 0.15081452688764918
+      },
+      "start_hold": false,
+      "width": 1.4267052090335715,
+      "pleat": 0.0020664034998404707,
+      "stretch": 0.9724050687512873,
+      "bend": 0.9517369993036242,
+      "damping": 0.05731506013473678,
+      "mu": 0.4855627078338445,
+      "center": 0.7244973723251921,
+      "physical_id": "d4d5c0debef5ce1b"
+    },
+    "b_cd08_07_ordinary_1": {
+      "family": "continuous_dev08_07",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94607,
+      "camera_seed": 95607,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S6",
+      "template": "S6",
+      "mass": 0.2651749841322604,
+      "gap_m": 0.04950828821800311,
+      "skew_rad": -0.003966061943527104,
+      "band": 2,
+      "stand_off_mm": 343.2374919365444,
+      "ref": "b_cd08_07_ordinary_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": 0.7374919365444058,
+          "lateral_mm": -2.428341868606589,
+          "yaw_rad": -0.002374800694135676,
+          "left_initial_joint_rad": -0.000770250464375369,
+          "right_initial_joint_rad": -0.0009177811935117353
+        },
+        "visual": {
+          "depth_sigma_mm": 1.3678147333490782,
+          "dropout": 0.006771980701519883,
+          "extrinsic_x_mm": 0.023974039385076695,
+          "pitch_error_rad": 0.0002656028661355849,
+          "fit_input_depth_bias_mm": 0.7382412317356866,
+          "mask_occluded_fraction": 0.039505452997615764
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00039300825274984186,
+          "effort_sigma_Nm": 0.03151029912476056,
+          "gyro_sigma_rad_s": 0.004547428585200831,
+          "tilt_bias_rad": -0.0017701729877864847,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 7,
+          "qdot_sigma_rad_s": 0.014122598635880997
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5799463252797251,
+          0.8149304627696726,
+          0.6070805311513379
+        ],
+        "roughness": 0.6204126937874563,
+        "stripe_pixels": 12,
+        "light_intensity": 2150.697633070147,
+        "light_rgb": [
+          0.8937495234237114,
+          0.9408583263413579,
+          0.9667445963170895
+        ],
+        "shadow_gray": 0.15081452688764918
+      },
+      "start_hold": false,
+      "width": 1.4267052090335715,
+      "pleat": 0.0020664034998404707,
+      "stretch": 0.9724050687512873,
+      "bend": 0.9517369993036242,
+      "damping": 0.05731506013473678,
+      "mu": 0.4855627078338445,
+      "center": 0.7244973723251921,
+      "physical_id": "5dadeb75396302c5"
+    },
+    "b_cd08_07_ordinary_2": {
+      "family": "continuous_dev08_07",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94607,
+      "camera_seed": 95607,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S6",
+      "template": "S6",
+      "mass": 0.2651749841322604,
+      "gap_m": 0.054225611554648404,
+      "skew_rad": 0.0027469200399705615,
+      "band": 3,
+      "stand_off_mm": 343.2374919365444,
+      "ref": "b_cd08_07_ordinary_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": 0.7374919365444058,
+          "lateral_mm": -2.428341868606589,
+          "yaw_rad": -0.002374800694135676,
+          "left_initial_joint_rad": -0.000770250464375369,
+          "right_initial_joint_rad": -0.0009177811935117353
+        },
+        "visual": {
+          "depth_sigma_mm": 1.3678147333490782,
+          "dropout": 0.006771980701519883,
+          "extrinsic_x_mm": 0.023974039385076695,
+          "pitch_error_rad": 0.0002656028661355849,
+          "fit_input_depth_bias_mm": 0.7382412317356866,
+          "mask_occluded_fraction": 0.039505452997615764
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00039300825274984186,
+          "effort_sigma_Nm": 0.03151029912476056,
+          "gyro_sigma_rad_s": 0.004547428585200831,
+          "tilt_bias_rad": -0.0017701729877864847,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 7,
+          "qdot_sigma_rad_s": 0.014122598635880997
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5799463252797251,
+          0.8149304627696726,
+          0.6070805311513379
+        ],
+        "roughness": 0.6204126937874563,
+        "stripe_pixels": 12,
+        "light_intensity": 2150.697633070147,
+        "light_rgb": [
+          0.8937495234237114,
+          0.9408583263413579,
+          0.9667445963170895
+        ],
+        "shadow_gray": 0.15081452688764918
+      },
+      "start_hold": false,
+      "width": 1.4267052090335715,
+      "pleat": 0.0020664034998404707,
+      "stretch": 0.9724050687512873,
+      "bend": 0.9517369993036242,
+      "damping": 0.05731506013473678,
+      "mu": 0.4855627078338445,
+      "center": 0.7244973723251921,
+      "physical_id": "c4feee55d07fc430"
+    },
+    "b_cd08_07_heavy_ref": {
+      "family": "continuous_dev08_07",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94607,
+      "camera_seed": 95607,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S2",
+      "template": "S2",
+      "mass": 0.3655718450541992,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 343.2374919365444,
+      "ref": "b_cd08_07_heavy_ref",
+      "passage": true,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": 0.7374919365444058,
+          "lateral_mm": -2.428341868606589,
+          "yaw_rad": -0.002374800694135676,
+          "left_initial_joint_rad": -0.000770250464375369,
+          "right_initial_joint_rad": -0.0009177811935117353
+        },
+        "visual": {
+          "depth_sigma_mm": 1.3678147333490782,
+          "dropout": 0.006771980701519883,
+          "extrinsic_x_mm": 0.023974039385076695,
+          "pitch_error_rad": 0.0002656028661355849,
+          "fit_input_depth_bias_mm": 0.7382412317356866,
+          "mask_occluded_fraction": 0.039505452997615764
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00039300825274984186,
+          "effort_sigma_Nm": 0.03151029912476056,
+          "gyro_sigma_rad_s": 0.004547428585200831,
+          "tilt_bias_rad": -0.0017701729877864847,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 7,
+          "qdot_sigma_rad_s": 0.014122598635880997
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5799463252797251,
+          0.8149304627696726,
+          0.6070805311513379
+        ],
+        "roughness": 0.6204126937874563,
+        "stripe_pixels": 12,
+        "light_intensity": 2150.697633070147,
+        "light_rgb": [
+          0.8937495234237114,
+          0.9408583263413579,
+          0.9667445963170895
+        ],
+        "shadow_gray": 0.15081452688764918
+      },
+      "start_hold": false,
+      "width": 1.4267052090335715,
+      "pleat": 0.0020664034998404707,
+      "stretch": 0.9724050687512873,
+      "bend": 0.9517369993036242,
+      "damping": 0.05731506013473678,
+      "mu": 0.4855627078338445,
+      "center": 0.7244973723251921,
+      "physical_id": "0004baf7797730d8"
+    },
+    "b_cd08_07_heavy_0": {
+      "family": "continuous_dev08_07",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94607,
+      "camera_seed": 95607,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S2",
+      "template": "S2",
+      "mass": 0.3655718450541992,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 343.2374919365444,
+      "ref": "b_cd08_07_heavy_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": 0.7374919365444058,
+          "lateral_mm": -2.428341868606589,
+          "yaw_rad": -0.002374800694135676,
+          "left_initial_joint_rad": -0.000770250464375369,
+          "right_initial_joint_rad": -0.0009177811935117353
+        },
+        "visual": {
+          "depth_sigma_mm": 1.3678147333490782,
+          "dropout": 0.006771980701519883,
+          "extrinsic_x_mm": 0.023974039385076695,
+          "pitch_error_rad": 0.0002656028661355849,
+          "fit_input_depth_bias_mm": 0.7382412317356866,
+          "mask_occluded_fraction": 0.039505452997615764
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00039300825274984186,
+          "effort_sigma_Nm": 0.03151029912476056,
+          "gyro_sigma_rad_s": 0.004547428585200831,
+          "tilt_bias_rad": -0.0017701729877864847,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 7,
+          "qdot_sigma_rad_s": 0.014122598635880997
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5799463252797251,
+          0.8149304627696726,
+          0.6070805311513379
+        ],
+        "roughness": 0.6204126937874563,
+        "stripe_pixels": 12,
+        "light_intensity": 2150.697633070147,
+        "light_rgb": [
+          0.8937495234237114,
+          0.9408583263413579,
+          0.9667445963170895
+        ],
+        "shadow_gray": 0.15081452688764918
+      },
+      "start_hold": false,
+      "width": 1.4267052090335715,
+      "pleat": 0.0020664034998404707,
+      "stretch": 0.9724050687512873,
+      "bend": 0.9517369993036242,
+      "damping": 0.05731506013473678,
+      "mu": 0.4855627078338445,
+      "center": 0.7244973723251921,
+      "physical_id": "0004baf7797730d8"
+    },
+    "b_cd08_07_heavy_1": {
+      "family": "continuous_dev08_07",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94607,
+      "camera_seed": 95607,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S4",
+      "template": "S4",
+      "mass": 0.3655718450541992,
+      "gap_m": 0.029247042851036707,
+      "skew_rad": 0.003992772330074997,
+      "band": 0,
+      "stand_off_mm": 343.2374919365444,
+      "ref": "b_cd08_07_heavy_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": 0.7374919365444058,
+          "lateral_mm": -2.428341868606589,
+          "yaw_rad": -0.002374800694135676,
+          "left_initial_joint_rad": -0.000770250464375369,
+          "right_initial_joint_rad": -0.0009177811935117353
+        },
+        "visual": {
+          "depth_sigma_mm": 1.3678147333490782,
+          "dropout": 0.006771980701519883,
+          "extrinsic_x_mm": 0.023974039385076695,
+          "pitch_error_rad": 0.0002656028661355849,
+          "fit_input_depth_bias_mm": 0.7382412317356866,
+          "mask_occluded_fraction": 0.039505452997615764
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00039300825274984186,
+          "effort_sigma_Nm": 0.03151029912476056,
+          "gyro_sigma_rad_s": 0.004547428585200831,
+          "tilt_bias_rad": -0.0017701729877864847,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 7,
+          "qdot_sigma_rad_s": 0.014122598635880997
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5799463252797251,
+          0.8149304627696726,
+          0.6070805311513379
+        ],
+        "roughness": 0.6204126937874563,
+        "stripe_pixels": 12,
+        "light_intensity": 2150.697633070147,
+        "light_rgb": [
+          0.8937495234237114,
+          0.9408583263413579,
+          0.9667445963170895
+        ],
+        "shadow_gray": 0.15081452688764918
+      },
+      "start_hold": false,
+      "width": 1.4267052090335715,
+      "pleat": 0.0020664034998404707,
+      "stretch": 0.9724050687512873,
+      "bend": 0.9517369993036242,
+      "damping": 0.05731506013473678,
+      "mu": 0.4855627078338445,
+      "center": 0.7244973723251921,
+      "physical_id": "44f01fa86c9edc78"
+    },
+    "b_cd08_07_heavy_2": {
+      "family": "continuous_dev08_07",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94607,
+      "camera_seed": 95607,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S5",
+      "template": "S5",
+      "mass": 0.3655718450541992,
+      "gap_m": 0.03716770707945549,
+      "skew_rad": -0.005455354176922861,
+      "band": 1,
+      "stand_off_mm": 343.2374919365444,
+      "ref": "b_cd08_07_heavy_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": 0.7374919365444058,
+          "lateral_mm": -2.428341868606589,
+          "yaw_rad": -0.002374800694135676,
+          "left_initial_joint_rad": -0.000770250464375369,
+          "right_initial_joint_rad": -0.0009177811935117353
+        },
+        "visual": {
+          "depth_sigma_mm": 1.3678147333490782,
+          "dropout": 0.006771980701519883,
+          "extrinsic_x_mm": 0.023974039385076695,
+          "pitch_error_rad": 0.0002656028661355849,
+          "fit_input_depth_bias_mm": 0.7382412317356866,
+          "mask_occluded_fraction": 0.039505452997615764
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00039300825274984186,
+          "effort_sigma_Nm": 0.03151029912476056,
+          "gyro_sigma_rad_s": 0.004547428585200831,
+          "tilt_bias_rad": -0.0017701729877864847,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 7,
+          "qdot_sigma_rad_s": 0.014122598635880997
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.5799463252797251,
+          0.8149304627696726,
+          0.6070805311513379
+        ],
+        "roughness": 0.6204126937874563,
+        "stripe_pixels": 12,
+        "light_intensity": 2150.697633070147,
+        "light_rgb": [
+          0.8937495234237114,
+          0.9408583263413579,
+          0.9667445963170895
+        ],
+        "shadow_gray": 0.15081452688764918
+      },
+      "start_hold": false,
+      "width": 1.4267052090335715,
+      "pleat": 0.0020664034998404707,
+      "stretch": 0.9724050687512873,
+      "bend": 0.9517369993036242,
+      "damping": 0.05731506013473678,
+      "mu": 0.4855627078338445,
+      "center": 0.7244973723251921,
+      "physical_id": "2bc49cc1e8033d31"
+    },
+    "b_cd08_08_ordinary_ref": {
+      "family": "continuous_dev08_08",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94608,
+      "camera_seed": 95608,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S1",
+      "template": "S1",
+      "mass": 0.2751601992737842,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 339.8099841220287,
+      "ref": "b_cd08_08_ordinary_ref",
+      "passage": true,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -2.6900158779712737,
+          "lateral_mm": -10.580275975277624,
+          "yaw_rad": -0.016080790178805017,
+          "left_initial_joint_rad": 0.0008270878245007123,
+          "right_initial_joint_rad": 0.0001759343451874242
+        },
+        "visual": {
+          "depth_sigma_mm": 1.4173651300796926,
+          "dropout": 0.0031474018998118246,
+          "extrinsic_x_mm": -0.24853704132629972,
+          "pitch_error_rad": -0.00040356924782891483,
+          "fit_input_depth_bias_mm": -0.3698665412887401,
+          "mask_occluded_fraction": 0.0004431394246247189
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00021755635318221447,
+          "effort_sigma_Nm": 0.01323260812688372,
+          "gyro_sigma_rad_s": 0.0036314356732746324,
+          "tilt_bias_rad": 0.0017640948605657804,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 9,
+          "qdot_sigma_rad_s": 0.006401415412044267
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.6333345809367654,
+          0.6212257225900532,
+          0.6013024072713047
+        ],
+        "roughness": 0.6215443428855112,
+        "stripe_pixels": 8,
+        "light_intensity": 2140.4246381853895,
+        "light_rgb": [
+          0.9047134418035347,
+          0.9096443487867562,
+          0.8686659640660777
+        ],
+        "shadow_gray": 0.10315781536519675
+      },
+      "start_hold": false,
+      "width": 1.5017292736742958,
+      "pleat": 0.0025165152855669837,
+      "stretch": 1.0132938297177598,
+      "bend": 0.9576230783508375,
+      "damping": 0.04506289359929547,
+      "mu": 0.5083915021510654,
+      "center": 0.7253533567302449,
+      "physical_id": "a68e39c413366874"
+    },
+    "b_cd08_08_ordinary_0": {
+      "family": "continuous_dev08_08",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94608,
+      "camera_seed": 95608,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S1",
+      "template": "S1",
+      "mass": 0.2751601992737842,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 339.8099841220287,
+      "ref": "b_cd08_08_ordinary_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -2.6900158779712737,
+          "lateral_mm": -10.580275975277624,
+          "yaw_rad": -0.016080790178805017,
+          "left_initial_joint_rad": 0.0008270878245007123,
+          "right_initial_joint_rad": 0.0001759343451874242
+        },
+        "visual": {
+          "depth_sigma_mm": 1.4173651300796926,
+          "dropout": 0.0031474018998118246,
+          "extrinsic_x_mm": -0.24853704132629972,
+          "pitch_error_rad": -0.00040356924782891483,
+          "fit_input_depth_bias_mm": -0.3698665412887401,
+          "mask_occluded_fraction": 0.0004431394246247189
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00021755635318221447,
+          "effort_sigma_Nm": 0.01323260812688372,
+          "gyro_sigma_rad_s": 0.0036314356732746324,
+          "tilt_bias_rad": 0.0017640948605657804,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 9,
+          "qdot_sigma_rad_s": 0.006401415412044267
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.6333345809367654,
+          0.6212257225900532,
+          0.6013024072713047
+        ],
+        "roughness": 0.6215443428855112,
+        "stripe_pixels": 8,
+        "light_intensity": 2140.4246381853895,
+        "light_rgb": [
+          0.9047134418035347,
+          0.9096443487867562,
+          0.8686659640660777
+        ],
+        "shadow_gray": 0.10315781536519675
+      },
+      "start_hold": true,
+      "width": 1.5017292736742958,
+      "pleat": 0.0025165152855669837,
+      "stretch": 1.0132938297177598,
+      "bend": 0.9576230783508375,
+      "damping": 0.04506289359929547,
+      "mu": 0.5083915021510654,
+      "center": 0.7253533567302449,
+      "physical_id": "a68e39c413366874"
+    },
+    "b_cd08_08_ordinary_1": {
+      "family": "continuous_dev08_08",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94608,
+      "camera_seed": 95608,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S6",
+      "template": "S6",
+      "mass": 0.2751601992737842,
+      "gap_m": 0.051487619952635656,
+      "skew_rad": -0.004667538844898941,
+      "band": 3,
+      "stand_off_mm": 339.8099841220287,
+      "ref": "b_cd08_08_ordinary_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -2.6900158779712737,
+          "lateral_mm": -10.580275975277624,
+          "yaw_rad": -0.016080790178805017,
+          "left_initial_joint_rad": 0.0008270878245007123,
+          "right_initial_joint_rad": 0.0001759343451874242
+        },
+        "visual": {
+          "depth_sigma_mm": 1.4173651300796926,
+          "dropout": 0.0031474018998118246,
+          "extrinsic_x_mm": -0.24853704132629972,
+          "pitch_error_rad": -0.00040356924782891483,
+          "fit_input_depth_bias_mm": -0.3698665412887401,
+          "mask_occluded_fraction": 0.0004431394246247189
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00021755635318221447,
+          "effort_sigma_Nm": 0.01323260812688372,
+          "gyro_sigma_rad_s": 0.0036314356732746324,
+          "tilt_bias_rad": 0.0017640948605657804,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 9,
+          "qdot_sigma_rad_s": 0.006401415412044267
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.6333345809367654,
+          0.6212257225900532,
+          0.6013024072713047
+        ],
+        "roughness": 0.6215443428855112,
+        "stripe_pixels": 8,
+        "light_intensity": 2140.4246381853895,
+        "light_rgb": [
+          0.9047134418035347,
+          0.9096443487867562,
+          0.8686659640660777
+        ],
+        "shadow_gray": 0.10315781536519675
+      },
+      "start_hold": true,
+      "width": 1.5017292736742958,
+      "pleat": 0.0025165152855669837,
+      "stretch": 1.0132938297177598,
+      "bend": 0.9576230783508375,
+      "damping": 0.04506289359929547,
+      "mu": 0.5083915021510654,
+      "center": 0.7253533567302449,
+      "physical_id": "6ddc4d47c9c280f3"
+    },
+    "b_cd08_08_ordinary_2": {
+      "family": "continuous_dev08_08",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94608,
+      "camera_seed": 95608,
+      "axis": "continuous_dev",
+      "material": "ordinary",
+      "scene": "S4",
+      "template": "S4",
+      "mass": 0.2751601992737842,
+      "gap_m": 0.028597029666795278,
+      "skew_rad": 0.005746762689800068,
+      "band": 0,
+      "stand_off_mm": 339.8099841220287,
+      "ref": "b_cd08_08_ordinary_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -2.6900158779712737,
+          "lateral_mm": -10.580275975277624,
+          "yaw_rad": -0.016080790178805017,
+          "left_initial_joint_rad": 0.0008270878245007123,
+          "right_initial_joint_rad": 0.0001759343451874242
+        },
+        "visual": {
+          "depth_sigma_mm": 1.4173651300796926,
+          "dropout": 0.0031474018998118246,
+          "extrinsic_x_mm": -0.24853704132629972,
+          "pitch_error_rad": -0.00040356924782891483,
+          "fit_input_depth_bias_mm": -0.3698665412887401,
+          "mask_occluded_fraction": 0.0004431394246247189
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00021755635318221447,
+          "effort_sigma_Nm": 0.01323260812688372,
+          "gyro_sigma_rad_s": 0.0036314356732746324,
+          "tilt_bias_rad": 0.0017640948605657804,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 9,
+          "qdot_sigma_rad_s": 0.006401415412044267
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.6333345809367654,
+          0.6212257225900532,
+          0.6013024072713047
+        ],
+        "roughness": 0.6215443428855112,
+        "stripe_pixels": 8,
+        "light_intensity": 2140.4246381853895,
+        "light_rgb": [
+          0.9047134418035347,
+          0.9096443487867562,
+          0.8686659640660777
+        ],
+        "shadow_gray": 0.10315781536519675
+      },
+      "start_hold": true,
+      "width": 1.5017292736742958,
+      "pleat": 0.0025165152855669837,
+      "stretch": 1.0132938297177598,
+      "bend": 0.9576230783508375,
+      "damping": 0.04506289359929547,
+      "mu": 0.5083915021510654,
+      "center": 0.7253533567302449,
+      "physical_id": "29d79beffe0be2eb"
+    },
+    "b_cd08_08_heavy_ref": {
+      "family": "continuous_dev08_08",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94608,
+      "camera_seed": 95608,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S2",
+      "template": "S2",
+      "mass": 0.351412463573313,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 339.8099841220287,
+      "ref": "b_cd08_08_heavy_ref",
+      "passage": true,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -2.6900158779712737,
+          "lateral_mm": -10.580275975277624,
+          "yaw_rad": -0.016080790178805017,
+          "left_initial_joint_rad": 0.0008270878245007123,
+          "right_initial_joint_rad": 0.0001759343451874242
+        },
+        "visual": {
+          "depth_sigma_mm": 1.4173651300796926,
+          "dropout": 0.0031474018998118246,
+          "extrinsic_x_mm": -0.24853704132629972,
+          "pitch_error_rad": -0.00040356924782891483,
+          "fit_input_depth_bias_mm": -0.3698665412887401,
+          "mask_occluded_fraction": 0.0004431394246247189
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00021755635318221447,
+          "effort_sigma_Nm": 0.01323260812688372,
+          "gyro_sigma_rad_s": 0.0036314356732746324,
+          "tilt_bias_rad": 0.0017640948605657804,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 9,
+          "qdot_sigma_rad_s": 0.006401415412044267
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.6333345809367654,
+          0.6212257225900532,
+          0.6013024072713047
+        ],
+        "roughness": 0.6215443428855112,
+        "stripe_pixels": 8,
+        "light_intensity": 2140.4246381853895,
+        "light_rgb": [
+          0.9047134418035347,
+          0.9096443487867562,
+          0.8686659640660777
+        ],
+        "shadow_gray": 0.10315781536519675
+      },
+      "start_hold": false,
+      "width": 1.5017292736742958,
+      "pleat": 0.0025165152855669837,
+      "stretch": 1.0132938297177598,
+      "bend": 0.9576230783508375,
+      "damping": 0.04506289359929547,
+      "mu": 0.5083915021510654,
+      "center": 0.7253533567302449,
+      "physical_id": "02067bc2f338db8d"
+    },
+    "b_cd08_08_heavy_0": {
+      "family": "continuous_dev08_08",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94608,
+      "camera_seed": 95608,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S2",
+      "template": "S2",
+      "mass": 0.351412463573313,
+      "gap_m": null,
+      "skew_rad": 0.0,
+      "band": null,
+      "stand_off_mm": 339.8099841220287,
+      "ref": "b_cd08_08_heavy_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -2.6900158779712737,
+          "lateral_mm": -10.580275975277624,
+          "yaw_rad": -0.016080790178805017,
+          "left_initial_joint_rad": 0.0008270878245007123,
+          "right_initial_joint_rad": 0.0001759343451874242
+        },
+        "visual": {
+          "depth_sigma_mm": 1.4173651300796926,
+          "dropout": 0.0031474018998118246,
+          "extrinsic_x_mm": -0.24853704132629972,
+          "pitch_error_rad": -0.00040356924782891483,
+          "fit_input_depth_bias_mm": -0.3698665412887401,
+          "mask_occluded_fraction": 0.0004431394246247189
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00021755635318221447,
+          "effort_sigma_Nm": 0.01323260812688372,
+          "gyro_sigma_rad_s": 0.0036314356732746324,
+          "tilt_bias_rad": 0.0017640948605657804,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 9,
+          "qdot_sigma_rad_s": 0.006401415412044267
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.6333345809367654,
+          0.6212257225900532,
+          0.6013024072713047
+        ],
+        "roughness": 0.6215443428855112,
+        "stripe_pixels": 8,
+        "light_intensity": 2140.4246381853895,
+        "light_rgb": [
+          0.9047134418035347,
+          0.9096443487867562,
+          0.8686659640660777
+        ],
+        "shadow_gray": 0.10315781536519675
+      },
+      "start_hold": true,
+      "width": 1.5017292736742958,
+      "pleat": 0.0025165152855669837,
+      "stretch": 1.0132938297177598,
+      "bend": 0.9576230783508375,
+      "damping": 0.04506289359929547,
+      "mu": 0.5083915021510654,
+      "center": 0.7253533567302449,
+      "physical_id": "02067bc2f338db8d"
+    },
+    "b_cd08_08_heavy_1": {
+      "family": "continuous_dev08_08",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94608,
+      "camera_seed": 95608,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S4",
+      "template": "S4",
+      "mass": 0.351412463573313,
+      "gap_m": 0.030014061030659563,
+      "skew_rad": 0.003613818948872994,
+      "band": 1,
+      "stand_off_mm": 339.8099841220287,
+      "ref": "b_cd08_08_heavy_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -2.6900158779712737,
+          "lateral_mm": -10.580275975277624,
+          "yaw_rad": -0.016080790178805017,
+          "left_initial_joint_rad": 0.0008270878245007123,
+          "right_initial_joint_rad": 0.0001759343451874242
+        },
+        "visual": {
+          "depth_sigma_mm": 1.4173651300796926,
+          "dropout": 0.0031474018998118246,
+          "extrinsic_x_mm": -0.24853704132629972,
+          "pitch_error_rad": -0.00040356924782891483,
+          "fit_input_depth_bias_mm": -0.3698665412887401,
+          "mask_occluded_fraction": 0.0004431394246247189
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00021755635318221447,
+          "effort_sigma_Nm": 0.01323260812688372,
+          "gyro_sigma_rad_s": 0.0036314356732746324,
+          "tilt_bias_rad": 0.0017640948605657804,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 9,
+          "qdot_sigma_rad_s": 0.006401415412044267
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.6333345809367654,
+          0.6212257225900532,
+          0.6013024072713047
+        ],
+        "roughness": 0.6215443428855112,
+        "stripe_pixels": 8,
+        "light_intensity": 2140.4246381853895,
+        "light_rgb": [
+          0.9047134418035347,
+          0.9096443487867562,
+          0.8686659640660777
+        ],
+        "shadow_gray": 0.10315781536519675
+      },
+      "start_hold": true,
+      "width": 1.5017292736742958,
+      "pleat": 0.0025165152855669837,
+      "stretch": 1.0132938297177598,
+      "bend": 0.9576230783508375,
+      "damping": 0.04506289359929547,
+      "mu": 0.5083915021510654,
+      "center": 0.7253533567302449,
+      "physical_id": "16691704669ad308"
+    },
+    "b_cd08_08_heavy_2": {
+      "family": "continuous_dev08_08",
+      "split": "DEVELOPMENT_ONLY",
+      "seed": 94608,
+      "camera_seed": 95608,
+      "axis": "continuous_dev",
+      "material": "heavy",
+      "scene": "S5",
+      "template": "S5",
+      "mass": 0.351412463573313,
+      "gap_m": 0.042204723905744895,
+      "skew_rad": -0.004080892212487472,
+      "band": 2,
+      "stand_off_mm": 339.8099841220287,
+      "ref": "b_cd08_08_heavy_ref",
+      "passage": false,
+      "mm90_revision": "MM90_G_SHADOW_C_V2_DIAGNOSTIC_01",
+      "version": "PLANE90_CONTINUOUS_DEV_08",
+      "delta": {
+        "pose": {
+          "longitudinal_mm": -2.6900158779712737,
+          "lateral_mm": -10.580275975277624,
+          "yaw_rad": -0.016080790178805017,
+          "left_initial_joint_rad": 0.0008270878245007123,
+          "right_initial_joint_rad": 0.0001759343451874242
+        },
+        "visual": {
+          "depth_sigma_mm": 1.4173651300796926,
+          "dropout": 0.0031474018998118246,
+          "extrinsic_x_mm": -0.24853704132629972,
+          "pitch_error_rad": -0.00040356924782891483,
+          "fit_input_depth_bias_mm": -0.3698665412887401,
+          "mask_occluded_fraction": 0.0004431394246247189
+        },
+        "sensors": {
+          "encoder_sigma_rad": 0.00021755635318221447,
+          "effort_sigma_Nm": 0.01323260812688372,
+          "gyro_sigma_rad_s": 0.0036314356732746324,
+          "tilt_bias_rad": 0.0017640948605657804,
+          "compute_delay_steps": 0,
+          "command_delay_steps": 0,
+          "phase": 9,
+          "qdot_sigma_rad_s": 0.006401415412044267
+        }
+      },
+      "appearance": {
+        "cloth_rgb": [
+          0.6333345809367654,
+          0.6212257225900532,
+          0.6013024072713047
+        ],
+        "roughness": 0.6215443428855112,
+        "stripe_pixels": 8,
+        "light_intensity": 2140.4246381853895,
+        "light_rgb": [
+          0.9047134418035347,
+          0.9096443487867562,
+          0.8686659640660777
+        ],
+        "shadow_gray": 0.10315781536519675
+      },
+      "start_hold": true,
+      "width": 1.5017292736742958,
+      "pleat": 0.0025165152855669837,
+      "stretch": 1.0132938297177598,
+      "bend": 0.9576230783508375,
+      "damping": 0.04506289359929547,
+      "mu": 0.5083915021510654,
+      "center": 0.7253533567302449,
+      "physical_id": "51275f088bba7719"
+    }
+  },
+  "evaluation": {
+    "spatial": "Fresh post-dock RGBD. Frozen before advance. G P if min(actual FK depth) >=85 at 20Hz before guard. 90mm nominal stop both hands, 50Hz, independent protection then budget always first.",
+    "diagnostic": "C frozen 20ms; original V2 5ms drop rule on same G stream. V2 raw three-way and conservative mapping U to B separately. No model commands.",
+    "admission": "No unverified bound supplied. Require max bilateral absolute error <=15mm on all approach-to-stop streams plus independent bound, clean return, no false P and execution tests before escalation.",
+    "labels": "B fixed sealed collider verified by USD; P matched independent clean full-body center passage and stable stop. Otherwise unknown.",
+    "onset": "Offline first hand-local cloth point within 2mm of rigid front OR first recorded rigid contact. Also record contact band separately.",
+    "information": "First 3 consecutive legal 200Hz samples outside matched open response baseline (pre-contact mean + 3 SD in 20ms FK speed loss or arm effort RMS), descriptive only.",
+    "schedule": "4*ceil((decision+1)/4), expiry after 4 steps; must precede cutoff and follow physical evidence. Wall time logged independently.",
+    "arrest": "First end of 5 consecutive 200Hz samples with both 20ms tip velocities <=5mm/s, then both <-5mm/s for five samples. Separate per-hand and simultaneous, after dispatch.",
+    "coverage": "All valid probes, unknown labels and technical failures separate, per-family; G, V2, C predictions on identical prefixes. No formal test.",
+    "scope": "48 G probes and 16 separate witnesses. C shadow only. No model stop applied.",
+    "geometry": "Check the full initial cloth mesh against the oriented USD wall, 20-60mm inclusive.",
+    "delay": "Families 06/08 delay first advance by 20ms inside original budget. Stop and protection bypass. No delayed model command."
+  },
+  "parent_sha256": "1728ec4a4bb9827f13a2f24d103f0bc58efc60dedfe982a9379e828512af8385",
+  "spatial_sha256": "2c187c0603bbaccd0042a7bf274a7390d4fc71361460eb2c38a88220e7549d58",
+  "split": "DEVELOPMENT_ONLY",
+  "ranges": {
+    "width": [
+      1.36,
+      1.54
+    ],
+    "pleat": [
+      0.0012,
+      0.0037
+    ],
+    "ordinary": [
+      0.225,
+      0.285
+    ],
+    "heavy": [
+      0.325,
+      0.388
+    ],
+    "stretch": [
+      0.91,
+      1.09
+    ],
+    "bend": [
+      0.91,
+      1.09
+    ],
+    "damping": [
+      0.045,
+      0.06
+    ],
+    "mu": [
+      0.44,
+      0.53
+    ],
+    "center": [
+      0.72,
+      0.728
+    ]
+  },
+  "design_seed": 94600,
+  "controller": "G_ONLY",
+  "future_test": {
+    "min_accuracy": 0.9,
+    "min_balanced_accuracy": 0.9,
+    "min_each_recall": 0.9,
+    "primary": "64 new independent probes. 24 triples balanced by class, selected before observing outcomes. Every false P audited.",
+    "timing": "Active B requires applied model stop after evidence and before independent protection, arrest and stable withdrawal. All B plus separate opportunity denominator.",
+    "benefit": "Paired median evidence-to-arrest benefit >=40ms (two control updates), >=2mm less advance or >=10% smaller integrated absolute arm effort versus each baseline. No more errors. Require positive lower family bootstrap bound for timing. Report missing pairs.",
+    "uncertainty": "Resample whole families 10000 times, seed 94600, percentile 95%. Report raw family counts. No formal tuning."
+  }
+}
