@@ -1,0 +1,127 @@
+{
+  "version": "R2M_ACTION_CONDITIONED_DECISION_CONTRACT_V2",
+  "candidate": "D1",
+  "authority": false,
+  "scope": "DEVELOPMENT_SHADOW_ONLY",
+  "passage": false,
+  "parent": "73c24c4661569d7713fdcc429ac9a1b490dea25f",
+  "weights": "mm90/tuned.pt",
+  "inputs": "Inherit ordered 241 names, groups, mean, std, legal_200 and joint_names from R2M_90MM_DECISION_CONTRACT_V1.json",
+  "clock": {
+    "physics_hz": 200,
+    "command_hz": 50,
+    "observer_hz": 20,
+    "phase": "0..9 fixed prior to ADVANCE",
+    "velocity": "odometry FK difference t - max(start,t-4), divided by .020 s",
+    "filter": "position delta over last two observation ticks, divided by .050 s"
+  },
+  "space": {
+    "target_mm": 90,
+    "tolerance_mm": 5,
+    "max_declared_error_mm": 15,
+    "depth": "1000*n dot (R_odom*tilt(gravity)*fk + translation - p0), frozen visible plane",
+    "qualification": "both measured estimated depths >=85 simultaneously, no additional hold",
+    "declaration": "uncertified simulation only. Reject invalid bound. Keep Native independent guard and limits."
+  },
+  "policy": {
+    "C": {
+      "version": "R2M90_SEQUENCE_3",
+      "target_mm": 90.0,
+      "tolerance_mm": 5.0,
+      "budget_steps": 1100,
+      "low": 0.15,
+      "absolute_pass": 0.95,
+      "prior": 0.97,
+      "drop": 0.08,
+      "logit_drop": 2.0,
+      "previous_speed": 0.02,
+      "mean_loss": 0.005,
+      "hand_loss": 0.01,
+      "stall": 0.012,
+      "joint_delta": 0.1,
+      "pass_median": 0.6,
+      "pass_floor": 0.15,
+      "lookback": 3,
+      "score_window": 5
+    },
+    "residual": 25.0
+  },
+  "same_hand": {
+    "reference": "FK difference in current body pose between executed upper refs at t and t-10, mm/s",
+    "drive": "u and previous u >=20, avg>=30, u-v20>=10, avg-v50>=10, estimated depth >=-15",
+    "impulse": "max abs delta qdot >=.08 or max abs delta effort >=.20 or delta norm tracking >=.002",
+    "strong": "drive and avg-v20>=k and (impulse or prior residual>=10 or residual>=25)",
+    "weak": "drive and residual>=0.5*k and previous v20-v20>=6 and impulse",
+    "H": "any strong",
+    "D1": "any strong or weak on same hand, AND peak previous <=150ms logit minus current logit >=2",
+    "D2": "D1 rule, alternative weights for diagnostic only",
+    "G": "no active block",
+    "C": "frozen V1 contract sequence_3"
+  },
+  "decision": [
+    "independent guard overrides unwritten requests, BLOCKED",
+    "at external end or start +1100 steps: PASSABLE iff qualified else BLOCKED (frozen C uses original fallback)",
+    "active BLOCKED first, else PASSABLE if qualified, else internal CONTINUE"
+  ],
+  "lifecycle": {
+    "permission": "RETRACT_ONLY",
+    "callback": "ac_native.Observer.observe; life.consume; life.acknowledge",
+    "valid": "only 4*(floor(request_step/4)+1), never same step, available_step<=boundary",
+    "commit": "matching accepted dispatch, target set and write at that boundary. No delayed replay. Retry on fresh input for D/H/G.",
+    "invalid": "technical exclusion and independent safety takeover; no model action"
+  },
+  "evaluation": "first requests retained. Timely B requires proof<=request and hypothetical write strictly before guard. 5 ms compute, zero extra effect by default. No Native benefit claimed.",
+  "split": {
+    "seed": 216,
+    "epochs": 10,
+    "lr": 2.5e-05,
+    "anchor": 0.15,
+    "clip": 1.0,
+    "weight_decay": 0.0001,
+    "source": "mm90/tuned.pt",
+    "fit": [
+      "new_c90_dev_k",
+      "new_c90_dev_m",
+      "continuous_dev08_01",
+      "continuous_dev08_02",
+      "continuous_dev08_03",
+      "continuous_dev08_04"
+    ],
+    "held": [
+      "continuous_dev08_05",
+      "continuous_dev08_06",
+      "continuous_dev08_07",
+      "continuous_dev08_08"
+    ],
+    "method": "matched prefix preservation + evidence margin",
+    "clock_hz": 20
+  },
+  "selection": "held families revisited after contact-free failures, diagnostic only",
+  "inputs_git": {
+    "plane90": "de5b3492c45f6653df0383a42d49e1e8c16a7bca",
+    "cd08": "89c709abed07d45fc29d4600e741f55b5467b9dc"
+  },
+  "input_manifest": {
+    "plane90": "76bf96fdd96ab8f16be667d08ac5c94a4dc90b232429d92fdf0b94869e1843cc",
+    "cd08": "b0d961153628c6e789af5646aa67a47b9da9391f508e6c9c6e358a0ad40f8734"
+  },
+  "artifacts": {
+    "R2M_90MM_DECISION_CONTRACT_V1.json": "f14d9e928879a9f0625944ae17559814c05fa394edc47a1da3e6e7a73026f438",
+    "mm_native.py": "81536a5d083211af9ea1edba03c9379039356bfbaef9f4604937cfbbf4750430",
+    "mm_policy.py": "97c8e4bcafd65b21809397973e650504e5c1df1aae0e8e3092ea5c9c58174d84",
+    "cpu/sim5090_falcon_foundation.py": "1ac860a78f4d61b7a8778faa72d0fe4ca1161ae257cf3b8ee2ad78bd61bbf13e",
+    "source/g1.urdf": "3a561056e659cdcaaadeee6e650c2cff7ad0a11f27a43c3909c98ccb31e06a1a",
+    "source/sim5090_core_v4_online.py": "caf3e5ae23c45b9bff5bbf90e2b3fe264bd4e41f10e3da07d432948d17fd082a",
+    "source/sim5090_expa_v2_models.py": "6db323655a92268bc18962f5edda206f1ea4b710914c2d87134a365c7441d461",
+    "source/sim5090_core_models.py": "a928092549794909f7154b1484d98e8e6fd15a0727d86c4d3544e42d21926d03",
+    "source/sim5090_predictive_memory.py": "88d7865e904efa642824ed98830b4769c250bf193918b9c2015718487d477768",
+    "source/sim5090_predictive_memory_v5.py": "6df1b3df200b96fbd8755332191aef630f7686bbe20d3b16865fa70111cb41e9",
+    "source/lift_curtain/control/falcon_contract.py": "ee26c2086e135782ff7dff4a8c5ef2b9a8cbde6a39ba055e02aca9d22e273d26",
+    "mm90/tuned.pt": "d169c297ee2d257c6f5da201af6cd68f81883601cc4c329927e724e907258524",
+    "action/policy.json": "45ad08293a4a1c727e05d85e690dc8365c45d487f47f39efd506c6d7c25e1c08",
+    "ac_native.py": "74fd82237dfaeea28d25e2492b0faaf236b971899670c00a0dfe798697556bdf",
+    "ac_policy.py": "b39f79ef76480b8346946618fe263071c8b03c31fb95071cc302ab1ddc70cf24",
+    "action/D2.pt": "ab78c9171523284bae1e202e1e5f27c0121aeb24959007864f55bf95c6426c67"
+  },
+  "sha256": "d259a51a50118643486bcc7465ae2b61009b6552111dcd1415f95c957358828e"
+}

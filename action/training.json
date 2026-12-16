@@ -1,0 +1,25 @@
+{
+  "seed": 216,
+  "epochs": 10,
+  "lr": 2.5e-05,
+  "anchor": 0.15,
+  "clip": 1.0,
+  "weight_decay": 0.0001,
+  "source": "mm90/tuned.pt",
+  "fit": [
+    "new_c90_dev_k",
+    "new_c90_dev_m",
+    "continuous_dev08_01",
+    "continuous_dev08_02",
+    "continuous_dev08_03",
+    "continuous_dev08_04"
+  ],
+  "held": [
+    "continuous_dev08_05",
+    "continuous_dev08_06",
+    "continuous_dev08_07",
+    "continuous_dev08_08"
+  ],
+  "method": "matched prefix preservation + evidence margin",
+  "clock_hz": 20
+}
