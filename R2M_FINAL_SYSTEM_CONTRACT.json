@@ -1,0 +1,150 @@
+{
+  "schema": "R2M_FINAL_SYSTEM_V1",
+  "parent": "4675ac1ba6ba6de07ad1f73122d7dc6edb6f86aa",
+  "execution": "G_ONLY_D1_SHADOW",
+  "model_authority": false,
+  "passage_authority": false,
+  "entry": "system_probe.Probe",
+  "model": "CoreV4Memory(shared, memory=True, prediction=False), action-conditioned bimanual GRU, 195457 parameters",
+  "checkpoint": "mm90/tuned.pt",
+  "weight_sha256": "d169c297ee2d257c6f5da201af6cd68f81883601cc4c329927e724e907258524",
+  "preprocessing": "R2M_90MM_DECISION_CONTRACT_V1.json",
+  "observer": "R2M_ACTION_CONDITIONED_DECISION_CONTRACT_V2.json",
+  "feature_map": "closure/inputs_241.csv",
+  "sensors": {
+    "physics_hz": 200,
+    "commands_hz": 50,
+    "inference_hz": 20,
+    "phase": "0..9 fixed at reset",
+    "source": "synchronized legal packet, exact fields in system_probe.FIELDS",
+    "time": "monotonic ns with sample step. Caller supplies max_age_ns and recovery_timeout_ns from host deadlines.",
+    "required_plane": "fresh visible RGB-D plane captured at control step immediately preceding ADVANCE; local odometry frame, normal forward",
+    "raw_fields": [
+      "step",
+      "phase",
+      "own_pose",
+      "fk",
+      "q",
+      "qdot",
+      "q_cmd",
+      "upper_ref",
+      "effort",
+      "imu_ang_vel",
+      "gravity",
+      "own_velocity",
+      "own_height",
+      "base_command",
+      "planned_upper",
+      "candidate",
+      "valid"
+    ],
+    "joint_names": [
+      "left_hip_pitch_joint",
+      "right_hip_pitch_joint",
+      "waist_yaw_joint",
+      "left_hip_roll_joint",
+      "right_hip_roll_joint",
+      "waist_roll_joint",
+      "left_hip_yaw_joint",
+      "right_hip_yaw_joint",
+      "waist_pitch_joint",
+      "left_knee_joint",
+      "right_knee_joint",
+      "left_shoulder_pitch_joint",
+      "right_shoulder_pitch_joint",
+      "left_ankle_pitch_joint",
+      "right_ankle_pitch_joint",
+      "left_shoulder_roll_joint",
+      "right_shoulder_roll_joint",
+      "left_ankle_roll_joint",
+      "right_ankle_roll_joint",
+      "left_shoulder_yaw_joint",
+      "right_shoulder_yaw_joint",
+      "left_elbow_joint",
+      "right_elbow_joint",
+      "left_wrist_roll_joint",
+      "right_wrist_roll_joint",
+      "left_wrist_pitch_joint",
+      "right_wrist_pitch_joint",
+      "left_wrist_yaw_joint",
+      "right_wrist_yaw_joint"
+    ],
+    "tip_offsets_m": [
+      [
+        0.11590836197137833,
+        -0.03393639996647835,
+        -0.04300008341670036
+      ],
+      [
+        0.11558161675930023,
+        0.04368506371974945,
+        -0.039917491376399994
+      ]
+    ]
+  },
+  "spatial": {
+    "nominal_mm": 90,
+    "lower_tolerance_mm": 5,
+    "hard_limit_mm": 94,
+    "declared_error_limit_mm": 15,
+    "deadline_steps_after_exposure": 1100,
+    "qualified": "both current estimated depths >=85 mm",
+    "normal_target": "both hands have reached 90 mm and currently qualified",
+    "budget": "native G retains earlier path and time limits"
+  },
+  "decision": {
+    "labels": [
+      "PASSABLE",
+      "BLOCKED"
+    ],
+    "source": [
+      "G_TERMINAL",
+      "PROTECTION"
+    ],
+    "priority": "independent protection wins ties at all times",
+    "terminal": "BIMANUAL_UNLOAD => BLOCKED. MM90_TARGET, ADVANCE_BUDGET or DEPTH_LIMIT => PASSABLE iff qualified, otherwise BLOCKED.",
+    "running": "null, no passage command",
+    "fault": "FAULT with no usable classification. Independent protection stays enabled.",
+    "model": "no decision or actuation authority. G continues irrespective of shadow output.",
+    "advisory": "D1 BLOCKED with same-hand strong, v20 <=12 mm/s, and effort delta >=0.20 Nm or tracking norm rise >=0.002 rad",
+    "validity": "diagnostics only, at 4*(floor(t/4)+1). No replay of expired requests. No acceptance method.",
+    "evidence": "G event dispatch_step == target_set_step == write_step, monotone ns. Log stop, onset of retract, retracted and stable separately."
+  },
+  "states": [
+    "IDLE",
+    "ADVANCE",
+    "RECOVERING",
+    "COMPLETE",
+    "FAULT"
+  ],
+  "development_only": true,
+  "source_commits": {
+    "plane90": "de5b3492c45f6653df0383a42d49e1e8c16a7bca",
+    "cd08": "89c709abed07d45fc29d4600e741f55b5467b9dc"
+  },
+  "source_indexes": {
+    "plane90": "76bf96fdd96ab8f16be667d08ac5c94a4dc90b232429d92fdf0b94869e1843cc",
+    "cd08": "b0d961153628c6e789af5646aa67a47b9da9391f508e6c9c6e358a0ad40f8734"
+  },
+  "artifacts": {
+    "R2M_90MM_DECISION_CONTRACT_V1.json": "f14d9e928879a9f0625944ae17559814c05fa394edc47a1da3e6e7a73026f438",
+    "R2M_ACTION_CONDITIONED_DECISION_CONTRACT_V2.json": "ab16a3b07e28cceaeffa1be1618a63bd9e36410ab3d8840f4b15dfa76bd7df4e",
+    "ac_native.py": "74fd82237dfaeea28d25e2492b0faaf236b971899670c00a0dfe798697556bdf",
+    "ac_policy.py": "b39f79ef76480b8346946618fe263071c8b03c31fb95071cc302ab1ddc70cf24",
+    "action/D2.pt": "ab78c9171523284bae1e202e1e5f27c0121aeb24959007864f55bf95c6426c67",
+    "action/policy.json": "45ad08293a4a1c727e05d85e690dc8365c45d487f47f39efd506c6d7c25e1c08",
+    "closure/inputs_241.csv": "f4db029c290281173ef1dcb949efe79a7c4b821d5dc0f826aa384ac82675e47b",
+    "cpu/sim5090_falcon_foundation.py": "1ac860a78f4d61b7a8778faa72d0fe4ca1161ae257cf3b8ee2ad78bd61bbf13e",
+    "mm90/tuned.pt": "d169c297ee2d257c6f5da201af6cd68f81883601cc4c329927e724e907258524",
+    "mm_native.py": "81536a5d083211af9ea1edba03c9379039356bfbaef9f4604937cfbbf4750430",
+    "mm_policy.py": "97c8e4bcafd65b21809397973e650504e5c1df1aae0e8e3092ea5c9c58174d84",
+    "source/g1.urdf": "3a561056e659cdcaaadeee6e650c2cff7ad0a11f27a43c3909c98ccb31e06a1a",
+    "source/lift_curtain/control/falcon_contract.py": "ee26c2086e135782ff7dff4a8c5ef2b9a8cbde6a39ba055e02aca9d22e273d26",
+    "source/sim5090_core_models.py": "a928092549794909f7154b1484d98e8e6fd15a0727d86c4d3544e42d21926d03",
+    "source/sim5090_core_v4_online.py": "caf3e5ae23c45b9bff5bbf90e2b3fe264bd4e41f10e3da07d432948d17fd082a",
+    "source/sim5090_expa_v2_models.py": "6db323655a92268bc18962f5edda206f1ea4b710914c2d87134a365c7441d461",
+    "source/sim5090_predictive_memory.py": "88d7865e904efa642824ed98830b4769c250bf193918b9c2015718487d477768",
+    "source/sim5090_predictive_memory_v5.py": "6df1b3df200b96fbd8755332191aef630f7686bbe20d3b16865fa70111cb41e9",
+    "system_probe.py": "7f62b8bf39595eccb8752c50a91d25663e99bbb3d57fafe5ec8763e73889c59c"
+  }
+}

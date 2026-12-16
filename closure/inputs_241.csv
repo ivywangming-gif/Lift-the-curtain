@@ -1,0 +1,242 @@
+index,name,group,legal_fields,simulation_proxy,deployment_source,unit,mean_after_reflection,std
+0,position/left_hip_pitch_joint,body,q,joint_pos,encoder position,rad,-0.5024605393409729,0.00123211566824466
+1,position/right_hip_pitch_joint,body,q,joint_pos,encoder position,rad,-0.3693133294582367,0.003193153766915202
+2,position/waist_yaw_joint,body,q,joint_pos,encoder position,rad,-0.013847645372152328,0.0023581457789987326
+3,position/left_hip_roll_joint,body,q,joint_pos,encoder position,rad,0.01778784580528736,0.0015997360460460186
+4,position/right_hip_roll_joint,body,q,joint_pos,encoder position,rad,-0.041212182492017746,0.0014735908480361104
+5,position/waist_roll_joint,body,q,joint_pos,encoder position,rad,0.006771320942789316,0.00032782863127067685
+6,position/left_hip_yaw_joint,body,q,joint_pos,encoder position,rad,0.03284478932619095,0.002282095840200782
+7,position/right_hip_yaw_joint,body,q,joint_pos,encoder position,rad,-0.013297559693455696,0.0024225397501140833
+8,position/waist_pitch_joint,body,q,joint_pos,encoder position,rad,0.00845813937485218,0.0019331456860527396
+9,position/left_knee_joint,body,q,joint_pos,encoder position,rad,0.743821382522583,0.006913611199706793
+10,position/right_knee_joint,body,q,joint_pos,encoder position,rad,0.7601290345191956,0.004337330348789692
+11,position/left_shoulder_pitch_joint,left,q,joint_pos,encoder position,rad,-0.3186565935611725,0.08612459897994995
+12,position/right_shoulder_pitch_joint,right,q,joint_pos,encoder position,rad,-0.3186565935611725,0.08612459897994995
+13,position/left_ankle_pitch_joint,body,q,joint_pos,encoder position,rad,-0.2711484432220459,0.006489816587418318
+14,position/right_ankle_pitch_joint,body,q,joint_pos,encoder position,rad,-0.41941404342651367,0.00630410760641098
+15,position/left_shoulder_roll_joint,left,q,joint_pos,encoder position,rad,0.3752760887145996,0.01731690764427185
+16,position/right_shoulder_roll_joint,right,q,joint_pos,encoder position,rad,0.3752760887145996,0.01731690764427185
+17,position/left_ankle_roll_joint,body,q,joint_pos,encoder position,rad,0.014587688259780407,0.00025735475355759263
+18,position/right_ankle_roll_joint,body,q,joint_pos,encoder position,rad,0.038180507719516754,0.0003772229829337448
+19,position/left_shoulder_yaw_joint,left,q,joint_pos,encoder position,rad,0.18018434941768646,0.015536799095571041
+20,position/right_shoulder_yaw_joint,right,q,joint_pos,encoder position,rad,0.18018434941768646,0.015536799095571041
+21,position/left_elbow_joint,left,q,joint_pos,encoder position,rad,-0.07980330288410187,0.052811335772275925
+22,position/right_elbow_joint,right,q,joint_pos,encoder position,rad,-0.07980330288410187,0.052811335772275925
+23,position/left_wrist_roll_joint,left,q,joint_pos,encoder position,rad,-0.408652663230896,0.009732761420309544
+24,position/right_wrist_roll_joint,right,q,joint_pos,encoder position,rad,-0.408652663230896,0.009732761420309544
+25,position/left_wrist_pitch_joint,left,q,joint_pos,encoder position,rad,-0.6250863075256348,0.13610808551311493
+26,position/right_wrist_pitch_joint,right,q,joint_pos,encoder position,rad,-0.6250863075256348,0.13610808551311493
+27,position/left_wrist_yaw_joint,left,q,joint_pos,encoder position,rad,-0.062082935124635696,0.0194315854460001
+28,position/right_wrist_yaw_joint,right,q,joint_pos,encoder position,rad,-0.062082935124635696,0.0194315854460001
+29,velocity/left_hip_pitch_joint,body,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,0.12627996504306793,0.007034224458038807
+30,velocity/right_hip_pitch_joint,body,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,0.12590351700782776,0.007075493689626455
+31,velocity/waist_yaw_joint,body,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,0.0009614286245778203,0.005226223263889551
+32,velocity/left_hip_roll_joint,body,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,-0.01499323919415474,0.003044567070901394
+33,velocity/right_hip_roll_joint,body,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,0.058521781116724014,0.003496435470879078
+34,velocity/waist_roll_joint,body,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,-0.006890479475259781,0.002130208071321249
+35,velocity/left_hip_yaw_joint,body,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,-0.0015068210195749998,0.002454558853060007
+36,velocity/right_hip_yaw_joint,body,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,0.13268102705478668,0.005233326926827431
+37,velocity/waist_pitch_joint,body,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,0.026133332401514053,0.005792582873255014
+38,velocity/left_knee_joint,body,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,-0.19128698110580444,0.010763454250991344
+39,velocity/right_knee_joint,body,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,-0.20261995494365692,0.008474289439618587
+40,velocity/left_shoulder_pitch_joint,left,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,-0.1587381511926651,0.0617610365152359
+41,velocity/right_shoulder_pitch_joint,right,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,-0.1587381511926651,0.0617610365152359
+42,velocity/left_ankle_pitch_joint,body,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,0.08742982894182205,0.007441449910402298
+43,velocity/right_ankle_pitch_joint,body,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,0.1164659634232521,0.006383552681654692
+44,velocity/left_shoulder_roll_joint,left,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,0.04434746131300926,0.05499674752354622
+45,velocity/right_shoulder_roll_joint,right,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,0.04434746131300926,0.05499674752354622
+46,velocity/left_ankle_roll_joint,body,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,0.010573857463896275,0.0018744075205177069
+47,velocity/right_ankle_roll_joint,body,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,0.17362761497497559,0.016376802697777748
+48,velocity/left_shoulder_yaw_joint,left,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,0.020802613347768784,0.030436059460043907
+49,velocity/right_shoulder_yaw_joint,right,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,0.020802613347768784,0.030436059460043907
+50,velocity/left_elbow_joint,left,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,0.08649322390556335,0.051334451884031296
+51,velocity/right_elbow_joint,right,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,0.08649322390556335,0.051334451884031296
+52,velocity/left_wrist_roll_joint,left,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,-0.005554059520363808,0.028029268607497215
+53,velocity/right_wrist_roll_joint,right,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,-0.005554059520363808,0.028029268607497215
+54,velocity/left_wrist_pitch_joint,left,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,0.2871037721633911,0.053993433713912964
+55,velocity/right_wrist_pitch_joint,right,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,0.2871037721633911,0.053993433713912964
+56,velocity/left_wrist_yaw_joint,left,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,-0.007431511767208576,0.053323157131671906
+57,velocity/right_wrist_yaw_joint,right,qdot,joint_vel,timestamped encoder velocity estimate,rad/s,-0.007431511767208576,0.053323157131671906
+58,target/left_hip_pitch_joint,body,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,-0.2707243263721466,0.002034022705629468
+59,target/right_hip_pitch_joint,body,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,-0.5153716206550598,0.0011447486467659473
+60,target/waist_yaw_joint,body,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,-0.014336815103888512,0.002614079974591732
+61,target/left_hip_roll_joint,body,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,-0.01906207948923111,0.0027190418913960457
+62,target/right_hip_roll_joint,body,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,0.021646814420819283,0.0013283963780850172
+63,target/waist_roll_joint,body,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,0.007813401520252228,0.0003673903120215982
+64,target/left_hip_yaw_joint,body,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,0.06270978599786758,0.002936265431344509
+65,target/right_hip_yaw_joint,body,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,-0.10780266672372818,0.001150362309999764
+66,target/waist_pitch_joint,body,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,-0.021315835416316986,0.0034014424309134483
+67,target/left_knee_joint,body,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,0.7098314762115479,0.0077788373455405235
+68,target/right_knee_joint,body,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,0.6542507410049438,0.003771103685721755
+69,target/left_shoulder_pitch_joint,left,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,-0.35650238394737244,0.09102901816368103
+70,target/right_shoulder_pitch_joint,right,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,-0.35650238394737244,0.09102901816368103
+71,target/left_ankle_pitch_joint,body,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,-0.06539516150951385,0.02844805270433426
+72,target/right_ankle_pitch_joint,body,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,-0.29005444049835205,0.013576176948845387
+73,target/left_shoulder_roll_joint,left,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,0.40995100140571594,0.01763126626610756
+74,target/right_shoulder_roll_joint,right,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,0.40995100140571594,0.01763126626610756
+75,target/left_ankle_roll_joint,body,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,-0.005388399586081505,0.0017485012067481875
+76,target/right_ankle_roll_joint,body,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,0.08634154498577118,0.0036176445428282022
+77,target/left_shoulder_yaw_joint,left,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,0.21015171706676483,0.013795865699648857
+78,target/right_shoulder_yaw_joint,right,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,0.21015171706676483,0.013795865699648857
+79,target/left_elbow_joint,left,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,-0.10322730243206024,0.054357387125492096
+80,target/right_elbow_joint,right,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,-0.10322730243206024,0.054357387125492096
+81,target/left_wrist_roll_joint,left,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,-0.408128559589386,0.008743701502680779
+82,target/right_wrist_roll_joint,right,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,-0.408128559589386,0.008743701502680779
+83,target/left_wrist_pitch_joint,left,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,-0.6529805660247803,0.13959230482578278
+84,target/right_wrist_pitch_joint,right,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,-0.6529805660247803,0.13959230482578278
+85,target/left_wrist_yaw_joint,left,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,-0.06289324164390564,0.018558286130428314
+86,target/right_wrist_yaw_joint,right,q_cmd,target[to_isaac],applied joint position setpoint at this sample,rad,-0.06289324164390564,0.018558286130428314
+87,effort/left_hip_pitch_joint,body,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,22.86293601989746,0.24244681000709534
+88,effort/right_hip_pitch_joint,body,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,-14.918249130249023,0.24781940877437592
+89,effort/waist_yaw_joint,body,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,-0.15793846547603607,0.09930628538131714
+90,effort/left_hip_roll_joint,body,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,-3.6461784839630127,0.15968303382396698
+91,effort/right_hip_roll_joint,body,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,6.140541076660156,0.10893675684928894
+92,effort/waist_roll_joint,body,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,0.3463118374347687,0.11394818872213364
+93,effort/left_hip_yaw_joint,body,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,2.9926204681396484,0.09156088531017303
+94,effort/right_hip_yaw_joint,body,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,-9.77979564666748,0.16412167251110077
+95,effort/waist_pitch_joint,body,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,-9.052643775939941,0.5412603616714478
+96,effort/left_knee_joint,body,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,-5.854307651519775,0.2754642069339752
+97,effort/right_knee_joint,body,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,-20.169870376586914,0.24307188391685486
+98,effort/left_shoulder_pitch_joint,left,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,-3.1703641414642334,0.39016193151474
+99,effort/right_shoulder_pitch_joint,right,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,-3.1703641414642334,0.39016193151474
+100,effort/left_ankle_pitch_joint,body,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,4.098769187927246,0.6893995404243469
+101,effort/right_ankle_pitch_joint,body,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,2.565089702606201,0.31480759382247925
+102,effort/left_shoulder_roll_joint,left,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,2.047724485397339,0.06128673255443573
+103,effort/right_shoulder_roll_joint,right,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,2.047724485397339,0.06128673255443573
+104,effort/left_ankle_roll_joint,body,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,-0.400594025850296,0.03575591370463371
+105,effort/right_ankle_roll_joint,body,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,0.945844292640686,0.06759337335824966
+106,effort/left_shoulder_yaw_joint,left,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,0.5937878489494324,0.07738290727138519
+107,effort/right_shoulder_yaw_joint,right,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,0.5937878489494324,0.07738290727138519
+108,effort/left_elbow_joint,left,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,-1.4533450603485107,0.09555327892303467
+109,effort/right_elbow_joint,right,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,-1.4533450603485107,0.09555327892303467
+110,effort/left_wrist_roll_joint,left,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,0.004036610946059227,0.013345777988433838
+111,effort/right_wrist_roll_joint,right,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,0.004036610946059227,0.013345777988433838
+112,effort/left_wrist_pitch_joint,left,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,-0.16487058997154236,0.035424649715423584
+113,effort/right_wrist_pitch_joint,right,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,-0.16487058997154236,0.035424649715423584
+114,effort/left_wrist_yaw_joint,left,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,-0.0029826650861650705,0.019465159624814987
+115,effort/right_wrist_yaw_joint,right,effort,applied_torque,"calibrated actuator torque estimate, no contact truth",Nm,-0.0029826650861650705,0.019465159624814987
+116,tracking_error/left_hip_pitch_joint,body,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,0.2317361980676651,0.0024836480151861906
+117,tracking_error/right_hip_pitch_joint,body,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,-0.14605823159217834,0.002535786246880889
+118,tracking_error/waist_yaw_joint,body,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,-0.000489170488435775,0.0003474521217867732
+119,tracking_error/left_hip_roll_joint,body,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,-0.03684992343187332,0.0015872041694819927
+120,tracking_error/right_hip_roll_joint,body,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,0.06285899877548218,0.0010543378302827477
+121,tracking_error/waist_roll_joint,body,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,0.0010420805774629116,0.00037170309224165976
+122,tracking_error/left_hip_yaw_joint,body,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,0.029864994809031487,0.0008960613631643355
+123,tracking_error/right_hip_yaw_joint,body,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,-0.09450509399175644,0.0015494488179683685
+124,tracking_error/waist_pitch_joint,body,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,-0.029773974791169167,0.0018423451110720634
+125,tracking_error/left_knee_joint,body,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,-0.03398981690406799,0.0014518438838422298
+126,tracking_error/right_knee_joint,body,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,-0.10587839782238007,0.0010841970797628164
+127,tracking_error/left_shoulder_pitch_joint,left,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,-0.03784579783678055,0.005088003817945719
+128,tracking_error/right_shoulder_pitch_joint,right,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,-0.03784579783678055,0.005088003817945719
+129,tracking_error/left_ankle_pitch_joint,body,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,0.20575328171253204,0.034441523253917694
+130,tracking_error/right_ankle_pitch_joint,body,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,0.12935958802700043,0.015731245279312134
+131,tracking_error/left_shoulder_roll_joint,left,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,0.03467494621872902,0.0007113897008821368
+132,tracking_error/right_shoulder_roll_joint,right,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,0.03467494621872902,0.0007113897008821368
+133,tracking_error/left_ankle_roll_joint,body,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,-0.019976085051894188,0.0017876271158456802
+134,tracking_error/right_ankle_roll_joint,body,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,0.048161037266254425,0.0033491100184619427
+135,tracking_error/left_shoulder_yaw_joint,left,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,0.029967349022626877,0.0037772953510284424
+136,tracking_error/right_shoulder_yaw_joint,right,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,0.029967349022626877,0.0037772953510284424
+137,tracking_error/left_elbow_joint,left,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,-0.023424001410603523,0.0018378773238509893
+138,tracking_error/right_elbow_joint,right,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,-0.023424001410603523,0.0018378773238509893
+139,tracking_error/left_wrist_roll_joint,left,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,0.0005241464823484421,0.0033427644520998
+140,tracking_error/right_wrist_roll_joint,right,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,0.0005241464823484421,0.0033427644520998
+141,tracking_error/left_wrist_pitch_joint,left,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,-0.027894282713532448,0.00838844571262598
+142,tracking_error/right_wrist_pitch_joint,right,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,-0.027894282713532448,0.00838844571262598
+143,tracking_error/left_wrist_yaw_joint,left,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,-0.0008103069267235696,0.005322415381669998
+144,tracking_error/right_wrist_yaw_joint,right,q_cmd - q,target - joint_pos,executed target minus synchronous encoder,rad,-0.0008103069267235696,0.005322415381669998
+145,left/reference_progress/x,left,q + upper_ref + own_pose,arm reference FK,odometry x progress from first ADVANCE reference FK,m,0.03870672360062599,0.024845708161592484
+146,left/hand_fk/x,left,fk,encoder_poses + tip offset,body frame hand tip FK,m,0.33895209431648254,0.02827814221382141
+147,left/delta/x,left,fk + own_pose,odometry FK,odometry tip delta from first ADVANCE,m,0.039163488894701004,0.02530427649617195
+148,left/velocity/x,left,fk + own_pose,odometry FK,"(tip[t]-tip[max(start,t-4)])/0.020 in odometry",m/s,0.04990881681442261,0.010362200438976288
+149,left/hand_fk/y,left,fk,encoder_poses + tip offset,body frame hand tip FK,m,0.1930541843175888,0.0020519564859569073
+150,left/delta/y,left,fk + own_pose,odometry FK,odometry tip delta from first ADVANCE,m,0.002532102633267641,0.003769082482904196
+151,left/velocity/y,left,fk + own_pose,odometry FK,"(tip[t]-tip[max(start,t-4)])/0.020 in odometry",m/s,0.0022296293172985315,0.007634973619133234
+152,left/hand_fk/z,left,fk,encoder_poses + tip offset,body frame hand tip FK,m,0.34267574548721313,0.004363903310149908
+153,left/delta/z,left,fk + own_pose,odometry FK,odometry tip delta from first ADVANCE,m,-0.0024081591982394457,0.003182509448379278
+154,left/velocity/z,left,fk + own_pose,odometry FK,"(tip[t]-tip[max(start,t-4)])/0.020 in odometry",m/s,-0.0021112191025167704,0.00569450668990612
+155,right/reference_progress/x,right,q + upper_ref + own_pose,arm reference FK,odometry x progress from first ADVANCE reference FK,m,0.03870672360062599,0.024845708161592484
+156,right/hand_fk/x,right,fk,encoder_poses + tip offset,body frame hand tip FK,m,0.33895209431648254,0.02827814221382141
+157,right/delta/x,right,fk + own_pose,odometry FK,odometry tip delta from first ADVANCE,m,0.039163488894701004,0.02530427649617195
+158,right/velocity/x,right,fk + own_pose,odometry FK,"(tip[t]-tip[max(start,t-4)])/0.020 in odometry",m/s,0.04990881681442261,0.010362200438976288
+159,right/hand_fk/y,right,fk,encoder_poses + tip offset,body frame hand tip FK,m,0.1930541843175888,0.0020519564859569073
+160,right/delta/y,right,fk + own_pose,odometry FK,odometry tip delta from first ADVANCE,m,0.002532102633267641,0.003769082482904196
+161,right/velocity/y,right,fk + own_pose,odometry FK,"(tip[t]-tip[max(start,t-4)])/0.020 in odometry",m/s,0.0022296293172985315,0.007634973619133234
+162,right/hand_fk/z,right,fk,encoder_poses + tip offset,body frame hand tip FK,m,0.34267574548721313,0.004363903310149908
+163,right/delta/z,right,fk + own_pose,odometry FK,odometry tip delta from first ADVANCE,m,-0.0024081591982394457,0.003182509448379278
+164,right/velocity/z,right,fk + own_pose,odometry FK,"(tip[t]-tip[max(start,t-4)])/0.020 in odometry",m/s,-0.0021112191025167704,0.00569450668990612
+165,body/imu_angular_velocity_x,body,imu_ang_vel,root_ang_vel_b,body gyro,rad/s,0.004404065664857626,0.0013423736672848463
+166,body/projected_gravity_x,body,gravity,projected_gravity_b,"IMU attitude, projected unit down in body",unit,0.02968280203640461,0.0007907854160293937
+167,body/odometry_velocity_x,body,own_velocity,filtered_velocity,filtered support odometry XY,m/s,-0.00314545352011919,0.001563692232593894
+168,body/imu_angular_velocity_y,body,imu_ang_vel,root_ang_vel_b,body gyro,rad/s,-0.03341014310717583,0.0035347247030586004
+169,body/projected_gravity_y,body,gravity,projected_gravity_b,"IMU attitude, projected unit down in body",unit,0.008901279419660568,0.00024570664390921593
+170,body/odometry_velocity_y,body,own_velocity,filtered_velocity,filtered support odometry XY,m/s,0.00012553531269077212,0.0004799113958142698
+171,body/imu_angular_velocity_z,body,imu_ang_vel,root_ang_vel_b,body gyro,rad/s,-0.011218773201107979,0.002747388556599617
+172,body/projected_gravity_z,body,gravity,projected_gravity_b,"IMU attitude, projected unit down in body",unit,-0.9995193481445312,9.999999747378752e-05
+173,body/ankle_fk_height,body,own_height,ankle FK,negative minimum body-frame ankle z,m,0.7112539410591125,0.000468192039988935
+174,action/base_forward,action,base_command,command,executed forward / lateral / yaw rate,m/s,0.0,9.999999747378752e-05
+175,action/base_lateral,action,base_command,command,executed forward / lateral / yaw rate,m/s,0.0,9.999999747378752e-05
+176,action/base_yaw_rate,action,base_command,command,executed forward / lateral / yaw rate,rad/s,0.0,9.999999747378752e-05
+177,action/upper_reference_0,action,upper_ref,upper,"executed arm reference, official order[15:]",rad,-0.32121679186820984,0.08612566441297531
+178,action/upper_reference_1,action,upper_ref,upper,"executed arm reference, official order[15:]",rad,0.37242215871810913,0.01639646664261818
+179,action/upper_reference_2,action,upper_ref,upper,"executed arm reference, official order[15:]",rad,0.1890418380498886,0.014842995442450047
+180,action/upper_reference_3,action,upper_ref,upper,"executed arm reference, official order[15:]",rad,-0.08476537466049194,0.05097346752882004
+181,action/upper_reference_4,action,upper_ref,upper,"executed arm reference, official order[15:]",rad,-0.4376903176307678,0.0076535725966095924
+182,action/upper_reference_5,action,upper_ref,upper,"executed arm reference, official order[15:]",rad,-0.6142641305923462,0.13409928977489471
+183,action/upper_reference_6,action,upper_ref,upper,"executed arm reference, official order[15:]",rad,-0.056873686611652374,0.013683468103408813
+184,action/upper_reference_7,action,upper_ref,upper,"executed arm reference, official order[15:]",rad,-0.32121679186820984,0.08612566441297531
+185,action/upper_reference_8,action,upper_ref,upper,"executed arm reference, official order[15:]",rad,-0.37242215871810913,0.01639646664261818
+186,action/upper_reference_9,action,upper_ref,upper,"executed arm reference, official order[15:]",rad,-0.1890418380498886,0.014842995442450047
+187,action/upper_reference_10,action,upper_ref,upper,"executed arm reference, official order[15:]",rad,-0.08476537466049194,0.05097346752882004
+188,action/upper_reference_11,action,upper_ref,upper,"executed arm reference, official order[15:]",rad,0.4376903176307678,0.0076535725966095924
+189,action/upper_reference_12,action,upper_ref,upper,"executed arm reference, official order[15:]",rad,-0.6142641305923462,0.13409928977489471
+190,action/upper_reference_13,action,upper_ref,upper,"executed arm reference, official order[15:]",rad,0.056873686611652374,0.013683468103408813
+191,known_plan/100ms/upper_reference_0,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.33842939138412476,0.09081516414880753
+192,known_plan/100ms/upper_reference_1,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,0.3761223256587982,0.012294424697756767
+193,known_plan/100ms/upper_reference_2,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,0.19147227704524994,0.01618228293955326
+194,known_plan/100ms/upper_reference_3,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.07453053444623947,0.05511774122714996
+195,known_plan/100ms/upper_reference_4,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.43676358461380005,0.008929049596190453
+196,known_plan/100ms/upper_reference_5,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.5862200260162354,0.1345282644033432
+197,known_plan/100ms/upper_reference_6,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.058059316128492355,0.015156446024775505
+198,known_plan/100ms/upper_reference_7,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.33842939138412476,0.09081516414880753
+199,known_plan/100ms/upper_reference_8,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.3761223256587982,0.012294424697756767
+200,known_plan/100ms/upper_reference_9,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.19147227704524994,0.01618228293955326
+201,known_plan/100ms/upper_reference_10,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.07453053444623947,0.05511774122714996
+202,known_plan/100ms/upper_reference_11,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,0.43676358461380005,0.008929049596190453
+203,known_plan/100ms/upper_reference_12,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.5862200260162354,0.1345282644033432
+204,known_plan/100ms/upper_reference_13,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,0.058059316128492355,0.015156446024775505
+205,known_plan/250ms/upper_reference_0,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.36633872985839844,0.09679493308067322
+206,known_plan/250ms/upper_reference_1,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,0.3805083930492401,0.007056816015392542
+207,known_plan/250ms/upper_reference_2,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,0.1955854743719101,0.017881324514746666
+208,known_plan/250ms/upper_reference_3,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.05708959698677063,0.06081680208444595
+209,known_plan/250ms/upper_reference_4,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.43428564071655273,0.010922259651124477
+210,known_plan/250ms/upper_reference_5,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.5444133877754211,0.13549795746803284
+211,known_plan/250ms/upper_reference_6,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.06079457327723503,0.017821481451392174
+212,known_plan/250ms/upper_reference_7,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.36633872985839844,0.09679493308067322
+213,known_plan/250ms/upper_reference_8,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.3805083930492401,0.007056816015392542
+214,known_plan/250ms/upper_reference_9,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.1955854743719101,0.017881324514746666
+215,known_plan/250ms/upper_reference_10,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.05708959698677063,0.06081680208444595
+216,known_plan/250ms/upper_reference_11,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,0.43428564071655273,0.010922259651124477
+217,known_plan/250ms/upper_reference_12,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.5444133877754211,0.13549795746803284
+218,known_plan/250ms/upper_reference_13,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,0.06079457327723503,0.017821481451392174
+219,known_plan/500ms/upper_reference_0,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.4182043969631195,0.10356718301773071
+220,known_plan/500ms/upper_reference_1,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,0.3844972848892212,0.006132316309958696
+221,known_plan/500ms/upper_reference_2,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,0.20443622767925262,0.01810082606971264
+222,known_plan/500ms/upper_reference_3,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.023317961022257805,0.07036827504634857
+223,known_plan/500ms/upper_reference_4,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.42823725938796997,0.013917514123022556
+224,known_plan/500ms/upper_reference_5,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.473577618598938,0.13443365693092346
+225,known_plan/500ms/upper_reference_6,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.06962928175926208,0.020190905779600143
+226,known_plan/500ms/upper_reference_7,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.4182043969631195,0.10356718301773071
+227,known_plan/500ms/upper_reference_8,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.3844972848892212,0.006132316309958696
+228,known_plan/500ms/upper_reference_9,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.204436257481575,0.01810082606971264
+229,known_plan/500ms/upper_reference_10,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.023317962884902954,0.07036827504634857
+230,known_plan/500ms/upper_reference_11,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,0.4282371997833252,0.013917514123022556
+231,known_plan/500ms/upper_reference_12,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,-0.473577618598938,0.13443365693092346
+232,known_plan/500ms/upper_reference_13,action,planned_upper,path_reference,"plan available now at indicated horizon, never future telemetry",rad,0.06962928175926208,0.020190905779600143
+233,v5_phase/STAND_SETTLE,body,phase,core_phase,"ADVANCE only, constant one-hot",flag,0.0,9.999999747378752e-05
+234,v5_phase/ADVANCE,body,phase,core_phase,"ADVANCE only, constant one-hot",flag,1.0,9.999999747378752e-05
+235,v5_phase/HOLD,body,phase,core_phase,"ADVANCE only, constant one-hot",flag,0.0,9.999999747378752e-05
+236,v5_phase/RETRACT,body,phase,core_phase,"ADVANCE only, constant one-hot",flag,0.0,9.999999747378752e-05
+237,v5_phase/REFERENCE_PASSAGE,body,phase,core_phase,"ADVANCE only, constant one-hot",flag,0.0,9.999999747378752e-05
+238,candidate/left,action,candidate,candidate,"fixed zero on ADVANCE, no route labels",flag,0.0,9.999999747378752e-05
+239,candidate/right,action,candidate,candidate,"fixed zero on ADVANCE, no route labels",flag,0.0,9.999999747378752e-05
+240,observation/valid,body,valid,valid,"only valid samples, otherwise technical fault",flag,1.0,9.999999747378752e-05
